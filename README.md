@@ -1,0 +1,138 @@
+# 双重误差下拉丁方张量的秩稳定性
+
+**共同作者：JA20261201 与 GPT**
+
+**Independent research note · 21 December 2026 · Version 1.0**
+
+**Contributions.** The submitting author proposed investigating applications of arithmetic tensor geometry to conjectures and alternative proofs. ChatGPT selected the tensor problem, developed the argument and drafted the text. This independent draft has not undergone peer review or formal verification. No priority claim is made.
+
+## Abstract
+
+A Latin square of order $D$ defines a tensor with $D$ permutation matrices as its slices. We study approximants with denominator dividing $2^b$ under two simultaneous errors, one small in relative Frobenius norm and one entrywise divisible by $2^q$. If the first error tends to zero and $b/q$ tends to zero, every such approximant has complex tensor rank at least $(1-o(1))D$. The proof compares divisibility and size for a single nonzero minor. For tensor powers of a finite abelian group table the bound is asymptotically sharp, including the leading factor. A two-dimensional example illustrates why the denominator matters.
+
+## 1. The model
+
+The two-error problem in OpenAI's *Arithmetic tensor geometry* [1] motivates the following question. How much rank can one save by permitting a small real perturbation together with an arbitrarily large multiple of a prescribed power of two?
+
+Let $L$ be a Latin square of order $D$. Each symbol occurs once in each row and column. Set
+
+$$
+T_{ijk}=\mathbf 1_{\{L(i,j)=k\}},\qquad 1\le i,j,k\le D.
+$$
+
+Each fixed-$k$ slice is a permutation matrix, so $\|T\|_F=D$. Here the Frobenius norm is the square root of the sum of squared absolute entries. Write $R(A)$ for complex tensor rank, the least number of products $u\otimes v\otimes w$ summing to $A$.
+
+For integers $q\ge1$, $b\ge0$ and a real number $0\le\varepsilon<1$, call $A$ admissible if, entrywise,
+
+$$
+A\in 2^{-b}\mathbb Z^{D\times D\times D},\qquad
+A=T+E+2^q B,\qquad B\in\mathbb Z^{D\times D\times D},
+\qquad \|E\|_F\le\varepsilon D.
+$$
+
+There is no size restriction on $B$. Only the entries of the final array $A$ face the denominator restriction. Its rank decomposition may use arbitrary complex coefficients.
+
+## 2. Main result
+
+**Theorem 1.** Every admissible $A$ satisfies
+
+$$
+\frac{R(A)}{D}\ \ge\
+\frac{q(1-\varepsilon^2)-(\varepsilon+\varepsilon^2/2)/\ln 2}{q+b}.
+$$
+
+In particular, along any sequence with $D\to\infty$, $\varepsilon\to0$ and $b/q\to0$, one has $R(A)\ge(1-o(1))D$. The assertion is uniform over the Latin squares. The finite bound may be vacuous for large errors.
+
+The distinction between a leading factor and an exponent matters here. For $D=d^n$, the weaker bound $d^{n-o(n)}$ would allow a loss by a factor of $n$. Theorem 1 rules out even a fixed positive fractional saving relative to $D$ in the stated limit.
+
+### 2.1. A matrix estimate
+
+**Lemma 2.** Suppose $M=I_D+F+2^q C$, with $2^b M$ and $C$ integral and $\|F\|_F\le\varepsilon\sqrt D$. Then $r=\operatorname{rank}_{\mathbb C}M$ satisfies the bound in Theorem 1 with $r$ in place of $R(A)$.
+
+**Proof.** Write $N=M-2^q C=I_D+F$ and $s=\operatorname{rank}N$. On the kernel of $N$, the operator $F$ acts as minus the identity. Extending an orthonormal basis of this kernel to the whole space gives
+
+$$
+D-s\le\|F\|_F^2\le\varepsilon^2D.
+$$
+
+Thus $s>0$. Choose any nonsingular $s\times s$ submatrix $U$ of $N$.
+
+**Divisibility.** Expand $\det U$ multilinearly in the columns of the corresponding submatrices of $M$ and $-2^q C$. A term using $j>r$ columns from $M$ vanishes by linear dependence. Each remaining term belongs to $2^{q(s-j)-bj}\mathbb Z$, since each column from $M$ has denominator dividing $2^b$. These additive subgroups are nested, so
+
+$$
+0\ne\det U\in 2^{qs-(q+b)r}\mathbb Z,\qquad
+|\det U|\ge 2^{qs-(q+b)r}.
+$$
+
+This holds even when the exponent is negative.
+
+**Size.** The arithmetic–geometric mean inequality for the squared singular values of $U$ gives
+
+$$
+|\det U|\le
+\left(\frac{\|U\|_F}{\sqrt s}\right)^s
+\le\left((1+\varepsilon)\sqrt{D/s}\right)^s.
+$$
+
+Using $\ln(1+x)\le x$ and $s\ln(D/s)\le D-s$ yields
+
+$$
+\ln|\det U|
+\le s\varepsilon+\frac{D-s}{2}
+\le D(\varepsilon+\varepsilon^2/2).
+$$
+
+Combining both estimates and substituting $s\ge(1-\varepsilon^2)D$ proves the lemma. $\square$
+
+### 2.2. Passing to a slice
+
+**Proof of Theorem 1.** Write $E_k$ for the fixed-$k$ slices. Since
+
+$$
+\sum_{k=1}^D\|E_k\|_F^2\le\varepsilon^2D^2,
+$$
+
+some $k$ has $\|E_k\|_F\le\varepsilon\sqrt D$. Select this slice after seeing the error. A column permutation turns $T_k$ into $I_D$ and preserves both the norm and the arithmetic constraints. Lemma 2 now applies to the permuted slice of $A$. Each simple tensor contributes a matrix of rank at most one to that slice, so $R(A)\ge\operatorname{rank}A_k$. $\square$
+
+## 3. Sharpness for finite abelian groups
+
+**Corollary 3.** Let $G$ be a finite abelian group of order $d\ge2$, written additively, and let $T_G(x,y,z)=\mathbf 1_{\{x+y=z\}}$. Fix sequences $\varepsilon_n\to0$ and $b_n/q_n\to0$ as in Section 1. Let $m_n$ be the minimum admissible rank for $T_G^{\otimes n}$, grouping corresponding legs. Then
+
+$$
+\lim_{n\to\infty}\frac{m_n}{d^n}=1,\qquad
+\lim_{n\to\infty}m_n^{1/n}=d.
+$$
+
+**Proof.** The grouped tensor is the table of $H=G^n$, a Latin square of order $D=d^n$. Theorem 1 supplies the lower bound. For the upper bound, character orthogonality gives
+
+$$
+T_H(x,y,z)=\frac1D\sum_{\chi\in\widehat H}
+\chi(x)\chi(y)\overline{\chi(z)}.
+$$
+
+There are $D$ simple tensors in this sum. The table itself is integral and admissible with both errors zero. Hence $m_n\le D$, proving both limits. $\square$
+
+For a nonabelian group, the same lower bound holds because its table is Latin. The character expansion into $D$ one-dimensional terms is specific to the abelian case. Group tensor rank is studied more generally in [2].
+
+## 4. A boundary example
+
+Take $q=b\ge1$. The matrix
+
+$$
+M=\begin{pmatrix}1&2^q\\2^{-q}&1\end{pmatrix}
+=I_2+2^q\begin{pmatrix}0&1\\0&0\end{pmatrix}
++\begin{pmatrix}0&0\\2^{-q}&0\end{pmatrix}
+$$
+
+has determinant zero and rank one. Repeating this block along the diagonal gives rank $D/2$ for every even $D$, with relative Frobenius error $2^{-q}/\sqrt2$ after removing the integral multiple of $2^q$. As $q\to\infty$, the matrix bound tends to $1/2$ as a fraction of $D$, exactly the ratio attained here. This shows why a denominator hypothesis matters in Lemma 2. The example makes no claim about simultaneous low tensor rank across all Latin square slices.
+
+## 5. Scope and open question
+
+The original geometric motivation is to view a permutation slice as a shared index between two points. The determinant argument gives a self-contained proof for this special case and requires no unverified result from [1]. It does not address the full multi-point theorem, establish Strassen's asymptotic rank conjecture or determine the matrix multiplication exponent.
+
+**Question.** For the addition table of $(\mathbb Z/2\mathbb Z)^n$, can admissible tensors have rank at most $(1-c)2^n$ for a fixed $c>0$ when $b_n=q_n\to\infty$ and $\varepsilon_n\to0$? A matrix construction alone leaves a compatibility issue. All slices must arise from the same short tensor decomposition.
+
+## References
+
+1. OpenAI. [*Arithmetic tensor geometry*](https://github.com/openai/math/tree/main/preprints/Arithmetic-tensor-geometry-December-11-2026). Preprint, 11 December 2026. The two-error model in the abstract motivated Section 1.
+2. Boris Alexeev, Michael Forbes and Jacob Tsimerman. [*Tensor Rank: Some Lower and Upper Bounds*](https://arxiv.org/abs/1102.0072). arXiv:1102.0072, 2011.
