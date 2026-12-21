@@ -4,26 +4,17 @@
 
 ## 最新研究 · 三项够不够，为什么取决于两个平方数？
 
-*Conics and two-error tensor rank* · 2026 年 12 月 21 日 · v1.0 · **独立研究草稿，未经同行评审**
+*Conics and two-error tensor rank* · v1.1 · **独立研究，未经同行评审**
 
-**[阅读论文（PDF，11 页，含中文导读）](Conics-and-Two-Error-Rank.pdf)** · [复算脚本（Python）](check_conics.py) · [论文源码（LaTeX）](Conics-and-Two-Error-Rank.tex) · [下载源码、说明与脚本（ZIP）](Conics-and-Two-Error-Rank-source.zip)
+**[阅读新版论文（PDF）](Conics-and-Two-Error-Rank-v1.1.pdf)** · [新版 LaTeX 源码](Conics-and-Two-Error-Rank-v1.1.tex) · [三篇论文的 Lean 证明包](MATH-Lean-proofs.zip) · [形式化范围与复验说明](FORMAL-VERIFICATION.md) · [原 v1.0（PDF）](Conics-and-Two-Error-Rank.pdf)
 
-一张 $4\times4\times3$ 的整数表只改动一对互为相反数的系数，就能改变满足同样精度要求时所需的最少乘积项数。取 $e_{ij}(x,y)=x_i y_j-x_j y_i$，考虑下面三个双线性式的系数表。
+固定一张整数张量 $T_d=(e_{01}+d e_{23},e_{02}+e_{13},e_{03}-e_{12})$，其中 $d$ 为正整数，令 $Q=2^q$。每个近似值须落在二进制网格上。每个位置允许扣去 $Q$ 的任意整数倍，整张表剩下的相对 Frobenius 误差不超过 $1/Q$。
 
-$$
-T_d=(e_{01}+d e_{23},\quad e_{02}+e_{13},\quad e_{03}-e_{12}).
-$$
+当 $Q>(2d^2+10)^2/2$ 时，最少乘积项数恰为：$d$ 是两个整数的平方和时为 **3**，否则为 **4**。新版把旧版的充分门槛降低；没有声称它是最优门槛。三项、四项的结论也适用于实数、复数和复边界秩。
 
-设 $d$ 为正整数，$Q=2^q$。每个近似值都须是 $1/Q$ 的整数倍。每个位置允许扣去 $Q$ 的任意整数倍，整张表剩下的相对 Frobenius 误差不超过 $1/Q$。当 $Q>72(d+\sqrt{2d^2+10})^4$ 时，稿件给出一个精确分类。
+对满足非退化条件的一般交替张量，做适当的整数倍缩放后，判据变成对应圆锥曲线是否有有理点。这个更一般的结论是对固定缩放、足够大精度而言，并不声称缩放总可以取 1。
 
-| 参数条件 | 最少乘积项数 | $q=20$ 的例子 |
-| --- | --- | --- |
-| $d$ 是两个整数的平方和 | 3 | $1=1^2+0^2$，$2=1^2+1^2$ |
-| $d$ 无法写成两个整数的平方和 | 4 | $d=3$ |
-
-**关键步骤**　[OpenAI《Arithmetic tensor geometry》](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex) 定理 2.1 帮助排除两项。为了区分三项和四项，我们在放大后的整数误差处展开低秩方程，推出三项方案要求曲线 $dX^2=Y^2+Z^2$ 存在非零有理解。整数修正的大小没有上限。第 9 页将判据推广到一类更一般的交替张量，推广时允许先做固定的整数缩放。
-
-**复算与署名**　运行 `python3 check_conics.py` 可检查 256 个参数的四项构造、97 个参数的三项构造及相关矩阵恒等式。普遍下界见论文证明。JA20261201 选择研究方向，GPT 推导论证、编写程序并起草稿件。尚未经过形式化验证，未主张首创。
+原版的[数值复算脚本](check_conics.py)仍可单独使用。形式化覆盖范围与尚未解决的问题见[复验说明](FORMAL-VERIFICATION.md)。不主张首创。
 
 ## 异或张量降秩时，精度和修正量如何取舍？
 
@@ -55,13 +46,13 @@ $$
 >
 > **续稿 v1.1** 将两比特情形的误差预算上限从 $1/12$ 提高到 $5/32$（15.625%）。当 $q\ge 8$ 且 $\eta_q\le\varepsilon\le 5/32$ 时，最小秩恰好为 3。这里 $\eta_q$ 是构造实际达到的相对误差，定义见续稿定理 1。
 >
-> [中文导读与英文全文（PDF）](XOR-Tensor-Rank-at-Equal-Precision.pdf) · [验证脚本（Python）](verify_xor_rank.py)
+> [中文导读与英文全文（PDF）](XOR-Tensor-Rank-at-Equal-Precision.pdf) · [验证脚本（Python）](verify_xor_rank.py) · [Lean 定理 1 的验证范围](FORMAL-VERIFICATION.md#xor)
 
 ## 双重误差下拉丁方张量的秩稳定性
 
 **Independent research note · 21 December 2026 · Version 1.0**
 
-**Contributions.** The submitting author proposed investigating applications of arithmetic tensor geometry to conjectures and alternative proofs. ChatGPT selected the tensor problem, developed the argument and drafted the text. This independent draft has not undergone peer review or formal verification. No priority claim is made.
+**Contributions.** The submitting author proposed investigating applications of arithmetic tensor geometry to conjectures and alternative proofs. ChatGPT selected the tensor problem, developed the argument and drafted the text. This independent draft has not undergone peer review. See [the Lean proof coverage](FORMAL-VERIFICATION.md#latin-square) for Theorem 1 and Corollary 3. No priority claim is made.
 
 ## Abstract
 
