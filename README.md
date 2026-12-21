@@ -2,7 +2,15 @@
 
 **共同作者　JA20261201 与 GPT**
 
-## 后续研究 · 四阶拉丁方的精确秩仍未确定
+## 最新结果 · 四阶正交拉丁方：3 位起最小秩为 6
+
+**[论文与完整计算辅助证明](OLS3-Exact-Rank.md)** · [原始复算包](OLS3-Reproduction.zip) · [Lean 证书与独立核查](OLS3-Verification.zip) · [验收范围](FORMAL-VERIFICATION.md#ols3)
+
+令 $Q=2^q$。同一固定整数网格与双重误差预算下，每个 $q\ge1$ 都有六项构造；每个 $q\ge3$ 的最小复 CP 秩恰为 **6**。$q=1,2$ 仍只知 **5 至 6**；第二档的四个残差候选轨道不是四个五项解。
+
+六项构造及部分下界检查已通过 Lean 4.37.0。下界的上游枚举及其完备性推导仍不是端到端 Lean 证明。独立研究，未经同行评审。
+
+## 历史记录 · 四阶拉丁方的早期阶段结果
 
 - [第一档二进制精度的六项构造](OLS3-first-grid-six-terms.md) · [逐格复算](verify_ols3_first_grid_six_terms.py)。特定见证恰为秩 6，**全局最优还未确定**。
 - [有限精度的展开下界与二阶反例](OLS3-finite-balanced-cut-criteria.md) · [复算共享系数的奇偶矛盾](verify_ols3_finite_balanced_cut_example.py)。从 $q=3$ 起的有限筛选条件不是充分条件。
@@ -205,4 +213,5 @@ The original geometric motivation is to view a permutation slice as a shared ind
 
 1. OpenAI. [*Arithmetic tensor geometry*](https://github.com/openai/math/tree/main/preprints/Arithmetic-tensor-geometry-December-11-2026). Preprint, 11 December 2026. The two-error model in the abstract motivated Section 1.
 2. Boris Alexeev, Michael Forbes and Jacob Tsimerman. [*Tensor Rank: Some Lower and Upper Bounds*](https://arxiv.org/abs/1102.0072). arXiv:1102.0072, 2011.
+
 
