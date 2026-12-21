@@ -2,6 +2,15 @@
 
 **共同作者　JA20261201 与 GPT**
 
+## 后续研究 · 四阶拉丁方的精确秩仍未确定
+
+- [第一档二进制精度的六项构造](OLS3-first-grid-six-terms.md) · [逐格复算](verify_ols3_first_grid_six_terms.py)。特定见证恰为秩 6，**全局最优还未确定**。
+- [有限精度的展开下界与二阶反例](OLS3-finite-balanced-cut-criteria.md) · [复算共享系数的奇偶矛盾](verify_ols3_finite_balanced_cut_example.py)。从 $q=3$ 起的有限筛选条件不是充分条件。
+- [三个展开同为秩 6 仍不够](OLS3-Residue-Class-Obstruction.md)。严格排除一个固定残差下的整类整数修正，不是一般下界。
+- [六点 Pasch 交换：固定份数的双重误差分离](Pasch-Trade-Fixed-Power-Two-Error.md)。独立方向；份数趋于无穷时的结论未解决。
+
+以上是独立研究笔记，未经同行评审，未做 Lean 形式化。
+
 ## 新研究 · 两张三阶正交拉丁方：从 9 项降到 7 项
 
 **[定理与证明](OLS3-seven-terms.md)** · [精确复算脚本](verify_ols3_seven_terms.py) · 研究笔记，未经同行评审
@@ -196,3 +205,4 @@ The original geometric motivation is to view a permutation slice as a shared ind
 
 1. OpenAI. [*Arithmetic tensor geometry*](https://github.com/openai/math/tree/main/preprints/Arithmetic-tensor-geometry-December-11-2026). Preprint, 11 December 2026. The two-error model in the abstract motivated Section 1.
 2. Boris Alexeev, Michael Forbes and Jacob Tsimerman. [*Tensor Rank: Some Lower and Upper Bounds*](https://arxiv.org/abs/1102.0072). arXiv:1102.0072, 2011.
+
