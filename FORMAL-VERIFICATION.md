@@ -25,7 +25,16 @@ Lean **4.37.1**；Mathlib **v4.37.1**，提交
 
 第 9 节关于固定误差倍数的稳健性说明、个别参数的二进制整除特例，以及第 10 节示例，仍按正文的数学证明或直接计算核对，不计作独立的 Lean 定理。
 
-## 从源码复验
+## S₃
+
+独立证书 [S3SixTerm.lean](S3SixTerm.lean) 用 Lean **4.37.0**（无需 Mathlib）核验：
+
+- `sixTermCoefficientIdentity`：在 $\mathbb{Z}[W]/(W^2+W+1)$ 中，六项构造按 $Q$ 的三个次数逐项系数相等。
+- `residualHasEighteenUnits`：缩放后的小误差恰有 18 个单位条目。
+
+运行 `lean S3SixTerm.lean`。未使用 `sorry` 或 `native_decide`。复数 CP 秩解释、精确下界及 [16 位充分门槛](S3-Precision-Threshold-16.md) 不属于这个 Lean 证书；下界可用独立的整数和模运算脚本复算。[四阶正交拉丁方笔记](OLS3-seven-terms.md) 目前没有 Lean 证书。
+
+## 原三篇从源码复验
 
 把证明包解压，分别准备指定版 Lean 和 Mathlib。让 `lean --version` 与
 `lake env lean --version` 都显示 4.37.1；在 Mathlib 目录执行 `lake exe cache get`。
