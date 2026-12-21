@@ -1,0 +1,383 @@
+% Compile twice with XeLaTeX. See README.md for font names and checks.
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=22mm,right=22mm,top=25mm,bottom=24mm,headheight=22pt,headsep=12pt,footskip=32pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array,fontspec,xcolor,fancyhdr,hyperref}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Open Sans}
+\setmonofont{DejaVu Sans Mono}[Scale=.84]
+\newfontfamily\zh{Noto Sans CJK SC}
+\definecolor{ink}{HTML}{132B3B}
+\definecolor{teal}{HTML}{006B65}
+\definecolor{muted}{HTML}{426071}
+\definecolor{paper}{HTML}{EAF5F2}
+\definecolor{rust}{HTML}{A54A28}
+\definecolor{rulecol}{HTML}{A9C9C4}
+\hypersetup{pdftitle={Conics and two-error tensor rank},pdfauthor={JA20261201 and GPT},colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\newcommand{\band}{}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\fontsize{8.6}{10}\selectfont\color{teal}\bfseries TENSOR RANK\quad /\quad ARITHMETIC APPROXIMATION}
+\fancyhead[R]{\sffamily\fontsize{8.6}{10}\selectfont\color{muted}\band}
+\fancyfoot[L]{\sffamily\fontsize{8.3}{10}\selectfont\color{muted}WORKING PAPER\qquad 21 DEC 2026\qquad JA20261201\enspace +\enspace GPT}
+\fancyfoot[R]{\sffamily\fontsize{9.2}{11}\selectfont\color{teal}\bfseries\thepage\hspace{3pt}/\hspace{3pt}\pageref*{endnote}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulecol}\leaders\hrule height .5pt\hfill}}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{rulecol}\leaders\hrule height .5pt\hfill}\vspace{5pt}}
+\newcommand{\parttitle}[3]{\clearpage\renewcommand{\band}{#1}\pdfbookmark[1]{#2}{#1}{\sffamily\bfseries\fontsize{18}{22}\selectfont\color{ink}#3\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\sffamily\bfseries\fontsize{12}{14}\selectfont\color{teal}#1\par}\nobreak}
+\newcommand{\lead}[1]{\textbf{\color{teal}#1.}\enspace}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{paper}{\begin{minipage}{\dimexpr\linewidth-20pt\relax}\setlength{\parskip}{3pt}#1\end{minipage}}\endgroup\par\smallskip}
+\newcommand{\ZZ}{\mathbb Z}\newcommand{\CC}{\mathbb C}\newcommand{\RR}{\mathbb R}
+\newcommand{\rk}{\operatorname{rank}}\newcommand{\br}{\underline{\mathrm R}}\newcommand{\im}{\operatorname{im}}
+\newcommand{\adj}{\operatorname{adj}}\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\sm}[1]{\textcolor{muted}{#1}}
+\newcommand{\cs}[1]{\par\vspace{6pt}{\zh\bfseries\fontsize{13}{18}\selectfont\color{teal}#1\par}\nobreak}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\pf}{\operatorname{Pf}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\kk}{\mathcal K}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cp}{\operatorname{R}}
+\newcommand{\sq}[1]{#1^{\otimes 2}}
+\raggedbottom
+\begin{document}\color{ink}
+\renewcommand{\band}{CHINESE GUIDE}
+\pdfbookmark[1]{中文导读}{overview}
+\begingroup\zh
+\XeTeXlinebreaklocale "zh"\XeTeXlinebreakskip=0pt plus 1pt
+\fontsize{11.1}{17.6}\selectfont
+{\bfseries\fontsize{21.5}{27}\selectfont 三项够不够，为什么取决于两个平方数？\par}
+{\color{teal}\fontsize{10.2}{14}\selectfont JA20261201 与 GPT\qquad 独立研究草稿\quad / \quad 2026 年 12 月 21 日\par}
+\vspace{4pt}
+一张 $4\times4\times3$ 的表有 48 个位置。把它写成若干张简单表的和，每张简单表在位置 $(i,j,k)$ 上填入 $u_i v_j w_k$。我们想知道，允许两种误差同时存在时，最少要用多少张简单表。
+
+\cs{把 1 改成 3，会发生什么？}
+取四维向量 $x,y$，记 $e_{ij}(x,y)=x_i y_j-x_j y_i$。下面三个式子各给出一张 $4\times4$ 的系数表。正整数 $d$ 只改变一对互为相反数的系数。
+\[
+ T_d=(e_{01}+d\,e_{23},\quad e_{02}+e_{13},\quad e_{03}-e_{12}).
+\]
+令 $Q=2^q$。要求近似表 $A$ 的每个数都是 $1/Q$ 的整数倍。每个位置都可独立扣去 $Q$ 的任意整数倍，余下的误差按整张表计算。把误差平方和开根号，再除以原表的同一范数，要求结果不超过 $1/Q$。
+
+\panel{{\zh\bfseries\color{teal}稿中的结论}\quad 对每个固定的正整数 $d$，当 $q$ 充分大时，
+\[
+ \text{\zh 最少项数}=
+ \begin{cases}3,&d=s^2+t^2,\quad s,t\in\ZZ,\\
+ 4,&\text{\zh 其余情形。}\end{cases}
+\]
+例如 $q=20$ 时，$d=1$ 和 $d=2$ 都只需 3 项，$d=3$ 需要 4 项。允许用复数作分解，甚至允许取低秩张量的极限，答案仍然一样。}
+
+\cs{如何排除所有三项方案}
+令 $B$ 记录扣掉的倍数。它可以任意大，逐个尝试无法解决问题。但误差放大 $Q$ 倍以后，得到一张有界的整数表 $C$。把低秩必须满足的方程在 $C$ 处展开，整除性迫使其中一些系数精确为零。从这些等式可以推出，若三项可行，曲线 $dX^2=Y^2+Z^2$ 就必须有非零有理解。对 $d=3$，平方数除以 3 的余数只能是 0 或 1，由此就能排除这种解。
+
+\cs{误差预算放宽十倍呢？}
+只要 $q$ 足够大，把容许误差从 $1/Q$ 放宽到 $10/Q$，分类仍然成立。更一般地，10 可以换成任何不小于 1 的固定常数。这里的门槛随常数改变。
+\cs{适用范围与复核}
+第 2 页列出精确条件，第 3 至 7 页证明下界，第 8 至 10 页给出构造、推广与精度推论。一般情形需要先把目标表乘以一个固定整数，以上 $T_d$ 无需缩放。第 11 页说明来源与复算范围。本文未经同行评审或形式化验证，尚未确认首创性。
+\endgroup
+
+\parttitle{01\quad STATEMENTS}{Statements}{Conics and two-error tensor rank}
+{\sffamily\color{teal}JA20261201 and GPT\qquad 21 December 2026\qquad Preprint v1.0}\par
+\fontsize{11.4}{15.9}\selectfont
+\lead{Abstract}We study fixed integral alternating tensors with two four-dimensional inputs and a three-dimensional output. A rational point on a plane conic decides whether three terms suffice at matched precision, after a fixed integer scaling. For one family the criterion holds at the original scale. The necessity argument extracts equations at the small residual, including a first-order commutation identity. No bound is imposed on the divisible part.
+
+\sub{1\quad Model and results}
+Let $V=\QQ^4$, $W=\QQ^3$. A tensor is a bilinear map $V\times V\to W$, with the indicated coordinates fixed throughout the approximation problem. For integers $p\ge 0$, $q\ge 1$ set $P=2^p$, $Q=2^q$. For an integral target $T\ne0$ we require
+\[
+ A=T+QB+E,\qquad PA,\ B\ \text{integral},\qquad
+ \eps=\norm E_F/\norm T_F. \tag{1}
+\]
+Each CP term is a product $u(x)v(y)w$ of two linear forms and one output vector. The grid restricts the entries of $A$. Neither factors nor $B$ have a height bound. The approximant has no symmetry constraint. In the matched regime $P=Q$, $\eps\le 1/Q$, write $r_q(T)$ for the least CP rank of $A$ over $\QQ$. All stated minima also hold for real or complex CP rank and for complex border rank (limits of tensors of bounded CP rank).
+
+Let $e_i$ be the coordinate covectors, numbered from $0$, and $e_{ij}=e_i\wedge e_j=e_i\otimes e_j-e_j\otimes e_i$. Set
+\[
+ T_d=(e_{01}+d e_{23},\, e_{02}+e_{13},\,e_{03}-e_{12}),\quad
+ N_d=\norm{T_d}_F=\sqrt{2d^2+10}.
+\]
+\panel{\lead{Theorem 1}For every integer $d\ge1$ and every $Q>72(d+N_d)^4$,
+\[
+ r_q(T_d)=\begin{cases}
+ 3&\text{if }d=s^2+t^2\text{ for some }s,t\in\ZZ,\\
+ 4&\text{otherwise.}
+ \end{cases}\tag{2}
+\]
+Both upper bounds use $\norm B_\infty\le d$. Here $\norm{\cdot}_\infty$ is the maximum absolute entry.}
+
+\lead{Theorem 2}Let $T=(X,Y,Z)$ have alternating $4\times4$ integral slices. Suppose $f_T(\lambda)=\pf(\lambda_1 X+\lambda_2Y+\lambda_3Z)$ is a nonsingular ternary quadratic form. There is an integer $m_0>0$ such that for every fixed positive multiple $m$ of $m_0$, for all sufficiently large $q$,
+\[
+ r_q(mT)=3\ \text{if } f_T=0 \text{ has a rational projective point},\quad
+ r_q(mT)=4\ \text{otherwise.}
+\]
+The lower bounds hold for every fixed $m>0$ integral. The threshold may depend on $m,T$. We do not assume that $m_0=1$ in this generality.
+
+\parttitle{02\quad RANK BOUND}{The rank bound}{Why at least three terms are necessary}
+\sub{2\quad Applying the two-error bound to a matrix}
+For three matrix slices define the Koszul flattening [2]
+\[
+ \kk(X,Y,Z)=\begin{pmatrix}0&Z&-Y\\-Z&0&X\\Y&-X&0\end{pmatrix}.
+\]
+Each simple tensor gives a skew $3\times3$ matrix tensored with a matrix of rank at most one. Subadditivity and closedness of matrix rank bounds give
+$\rk\kk(A)\le 2\br_{\CC}(A)$, where $\br$ denotes border rank.
+
+For $F_{abc}=(e_{01}+a e_{23},e_{02}+b e_{31},e_{03}+c e_{12})$, $abc\ne0$, simultaneously permute block rows and columns into order $1,3,2$. The leading block is $H=\left(\begin{smallmatrix}0&-Y\\Y&0\end{smallmatrix}\right)$. Multiplication gives the Schur complement
+\[
+ XY^{-1}Z-ZY^{-1}X
+ =\diag(-2/b,-2c,-2ac/b,-2a),\quad
+ \det\kk(F_{abc})=16a^2b^2c^2. \tag{3}
+\]
+Let $J$ retain the leading ten rows and columns in that order. For $T_d=F_{d,-1,-1}$ the Schur complement in $J_0=J(T_d)$ is $2I_2$. The block $H$ is a signed permutation matrix. With $U$ the upper right $8\times2$ block, symmetry gives
+\[
+ J_0^{-1}=\diag(H^{-1},0_2)+\tfrac12
+ \binom{-H^{-1}U}{I_2}\begin{pmatrix}-U^\top H^{-1}&I_2\end{pmatrix}.
+\]
+Thus $2J_0^{-1}$ is integral and $\norm{J_0^{-1}}_{\op}\le1+(d+2)^2/2$, since $\norm U_{\op}\le \norm X_{\op}+\norm Z_{\op}=d+1$.
+
+\lead{Direct use of [1, Theorem 2.1]}In (1) take $P=Q$ and $T=T_d$. Write
+\[
+ I_{10}=R+G+L,\quad R=J_0^{-1}J(A),\quad
+ G=-QJ_0^{-1}J(B),\quad L=-J_0^{-1}J(E).
+\]
+The identity is one shared index. Here $2^{q+1}R$ is integral, $G$ is divisible by $2^{q-1}$ and $\eta=\norm L_F/\sqrt{10}\le(1+(d+2)^2/2)N_d/(\sqrt5\,Q)$ since $\norm{\kk(E)}_F=\sqrt2\norm E_F$. The threshold in (2) gives $\eta<1/10$ and $q\ge15$. The cited theorem gives
+\[
+ \rk R\ \ge\ 10(1-\eta^2)
+ \frac{q-1-\log_2(1+\eta/\sqrt{1-\eta^2})}{2q}
+ \ \ge\ 9.9\,\frac{q-2}{2q}>4.
+\]
+As $R$ has rank at most $2\br_{\CC}(A)$, every admissible tensor needs at least three terms. Section 9 gives a separate determinant proof as well.
+
+\parttitle{03\quad RESIDUAL}{The residual}{Extracting exact equations from a small error}
+\sub{3\quad A criterion with no bound on the integer correction}
+\panel{\lead{Proposition 3}Assume (1) for an alternating integral $T$ of format $4\times4\times3$ with $\br_{\CC}(A)\le3$. Put $C=PE$. If
+\[
+ 72\bigl(\norm C_\infty+\norm T_\infty\bigr)^4 < \min(P,Q), \tag{4}
+\]
+then there exist linearly independent $u,v\in\QQ^4$ with $T(u,v)=0$. In particular $f_T$ has a rational projective zero.}
+The proof occupies Sections 3--6. The useful expansion point is $C$, which is integral by (1), even when the coefficients of $B$ are arbitrarily large. Indeed,
+\[
+ PA=C+P(T+QB). \tag{5}
+\]
+
+\lead{Coefficient extraction}Let $F$ be an integral homogeneous quartic vanishing at $PA$ with sum of absolute coefficients at most $72$. Expand in a scalar $z$,
+\[
+ F(C+zD)=\sum_{j=0}^4 z^j f_j(D).
+\]
+If $f_j$ vanishes identically as a polynomial in $D$ for $j<h$, divide the identity at (5) by $P^h$ and reduce modulo $\min(P,Q)$. This modulus divides both $P$ and $Q$, so $f_h(T)\equiv0$. Expanding monomials shows
+\[
+ |f_h(T)|\le72\binom4h\norm C_\infty^{4-h}\norm T_\infty^h
+ \le72(\norm C_\infty+\norm T_\infty)^4.
+\]
+Thus $f_h(T)=0$ under (4). We will use $h=0$, then apply the argument again with an order justified separately for each equation.
+
+\lead{The equations}For a tensor $S$, write $S_1(u)=S(u,\cdot)$, $S_2(v)=S(\cdot,v)$, as maps $V\to\operatorname{Hom}(V,W)$. Every $4\times4$ minor of either $12\times4$ matrix vanishes on complex border rank at most three, with coefficient sum at most $24$.
+
+Also take each coordinate three-space $U\subset V$. Restrict both inputs to $U$ and let $M_x(S)$ be the $3\times3$ matrix $S(x,\cdot)|_U$, for $x\in U$. Suppress $S$ in the notation. Use every coefficient in the formal vectors $x,y,w$ of each entry of
+\[
+ M_x\adj(M_w)M_y-M_y\adj(M_w)M_x. \tag{6}
+\]
+These are the degree-four commutation equations of Strassen [3,4]. The coefficient sum is at most $2\cdot9\cdot2\cdot2=72$, from two products, nine internal index pairs, two cofactor terms and at most two assignments of the $w$ variables.
+
+\parttitle{04\quad KERNELS}{Kernel lifting}{From the input kernels to a unit}
+\sub{4\quad Two lifts from the minors}
+For three simple summands the matrices in (6) have the form $L\diag(\ell_i(x))R$ with common factors $L,R$. When $L,R,M_w$ are invertible, the matrices $M_xM_w^{-1}$ commute by this factorization. Clearing the determinant gives (6). Polynomial continuation from the dense open set of such factors proves the identities for all sums of three terms and their limits. The equations therefore vanish at $PA$.
+
+At $h=0$ Section 3 gives $\rk C_i\le3$ for $i=1,2$, and (6) at $C$. For (6), the constant coefficient in the expansion now vanishes identically in $D$. Taking $h=1$ yields (6) at $C+\tau T$ over $\QQ[\tau]/(\tau^2)$, as an identity in $x,y,w$.
+
+\lead{Lemma 4}For each $i=1,2$ there is a nonzero rational $u_i\in\ker C_i$ such that $T_i(u_i)\in\im C_i$.
+
+\emph{Proof.} Put $s=\rk C_i$. In a maximal minor of $C_i+zD_i$, terms of degree below $4-s$ use more than $s$ columns of $C_i$, hence vanish identically. At $h=4-s$ the coefficient for $D=T$ vanishes by Section 3. This last property is preserved by rational row and column operations by Cauchy--Binet. Reduce the pair to
+\[
+ C_i=\begin{pmatrix}I_s&0\\0&0\end{pmatrix},\qquad
+ T_i=\begin{pmatrix}*&*\\ *&D'\end{pmatrix}.
+\]
+The minors retaining the first $s$ rows show that every $(4-s)$-row maximal minor of $D'$ vanishes. A nonzero rational vector in its kernel gives the assertion in the original coordinates. This includes $s=0$.\hfill$\square$
+
+\lead{Consequence}Write $u=u_1$, $v=u_2$. The first lift implies $T(u,z)=0$ for all $z\in\ker C_2$. The second gives $T(z,v)=0$ for all $z\in\ker C_1$. In particular $T(u,v)=0$.
+
+If no independent rational pair annihilates $T$, then for each nonzero $a\in V$, $\ker T(a,\cdot)=\QQ a$ by alternation. The preceding consequence forces
+\[
+ \ker C_1=\ker C_2=\QQ u.
+\]
+Choose a coordinate three-space $U$ complementary to $\QQ u$, omitting a coordinate where $u$ is nonzero. Then $J=T(u,\cdot)|_U:U\to W$ is an isomorphism. This is why the equations were imposed on all four coordinate three-spaces before choosing $u$.
+
+\panel{\lead{Why both inputs matter}The first lift puts $T(u,\cdot)$ in the image of $C_1$ and pins down the kernel of $C_2$. The second supplies the corresponding conclusion with the two inputs exchanged. No symmetry of $C$ is available at this step. Section 5 will deduce commutativity on $U$ from the equations.}
+
+\parttitle{05\quad FIRST ORDER}{First-order commutation}{How the alternating direction is constrained}
+\sub{5\quad A three-dimensional algebra}
+Continue under the assumption that no independent rational pair annihilates $T$. On $U$ normalize the output by $J^{-1}$ and set
+\[
+ x*y=J^{-1}C(x,y),\qquad D(x,y)=J^{-1}T(x,y).
+\]
+The lift $T_1(u)\in\im C_1$ gives a left unit for $*$ after projecting its preimage to $U$ along $\QQ u$. The second lift also works with $u$, since $v$ is a nonzero multiple of $u$. As $T(x,u)=-Jx$, the negative of its projected preimage is a right unit. Evaluating the product of the two units shows they coincide. Denote the unit by $e$.
+
+Write $L_xy=x*y$ and $D_xy=D(x,y)$. Apply (6) at $C+\tau T$ with $w=e$. The normalized slice at $e$ is $I+\tau D_e$, invertible over the dual numbers. Normalizing the output conjugates each ratio of slices. Consequently
+\[
+ (L_x+\tau D_x)(I+\tau D_e)^{-1}
+   =L_x+\tau N_x,\qquad N_x=D_x-L_xD_e
+\]
+commute pairwise modulo $\tau^2$. The constant term gives $[L_x,L_y]=0$. Applying this to $e$ proves $x*y=y*x$. Then
+$(x*y)*z=z*(x*y)=x*(z*y)=x*(y*z)$, so $*$ is associative.
+
+\lead{The first-order term}We have $[N_x,L_y]+[L_x,N_y]=0$. Here $N_xe=-D(e,x)$ and $N_xy=D(x,y)-x*D(e,y)$. Evaluating the commutator on $e$ and using alternation gives
+\[
+ 0=2\bigl(D(x,y)-x*D(e,y)+y*D(e,x)\bigr).
+\]
+In particular,
+\[
+ \boxed{\,D(x,y)=x*D(e,y)-y*D(e,x).\,} \tag{7}
+\]
+
+\lead{A character over an odd-degree field}A maximal ideal of this three-dimensional commutative unital $\QQ$-algebra gives a field quotient of degree $1$, $2$ or $3$. In degree $2$ the ideal has dimension one. Multiplication on that ideal is a unital algebra homomorphism to $\operatorname{End}_{\QQ}(\QQ)\simeq\QQ$. In every case we have a unital homomorphism $\chi:U\to K$ for a field $K$ of degree one or three over $\QQ$.
+
+After scalar extension to $K$, the map $U_K\to K$ obtained by $K$-linearity is surjective and its kernel is a two-dimensional ideal. Choose a basis $x,y$ of that ideal. Equation (7) implies $D(x,y)$ lies in the same ideal.
+
+\parttitle{06\quad DESCENT}{Descent to the rationals}{Recovering a rational point on the conic}
+\sub{6\quad From the algebra to a zero pair}
+Write $D(x,y)=\alpha x+\beta y$ in the ideal basis from Section 5. Using $J^{-1}T(u,y)=y$ and $J^{-1}T(x,u)=-x$, we obtain
+\[
+ T(x-\beta u,\,y+\alpha u)=0. \tag{8}
+\]
+The two arguments are independent over $K$ by projection onto $U_K$. The coefficients of the shifts in (8) need only belong to $K$. We next recover existence over $\QQ$ without trying to descend these particular vectors.
+
+\lead{The Pfaffian test}For an alternating $4\times4$ matrix $M=(m_{ij})$ define
+\[
+ \pf M=m_{01}m_{23}-m_{02}m_{13}+m_{03}m_{12},\qquad
+ \det M=(\pf M)^2.
+\]
+Over any extension field of $\QQ$, the existence of an independent zero pair for $T$ is equivalent to a projective zero of $f_T$. Indeed, a zero pair $a,b$ gives $\rk T(a,\cdot)\le2$, so a nonzero output covector $\lambda$ kills its image. The alternating form $\lambda T$ has $a$ in its radical. Conversely if $\lambda T$ is singular for $\lambda\ne0$, any nonzero radical vector $a$ gives $\rk T(a,\cdot)\le2$, leaving room for an independent $b$ in the kernel.
+
+\lead{Cubic descent}For the cubic case of Springer’s theorem, suppose a rational ternary quadratic form $f$ has a nonzero zero over a cubic field $\QQ[t]/(h)$ with $h$ irreducible of degree three. Represent the point by a vector $g(t)$ of polynomials of degree at most two. Then
+\[
+ f(g(t))=h(t)\,\ell(t),\qquad \deg\ell\le1
+\]
+unless the left side vanishes identically, when a rational specialization with $g\ne0$ suffices. If $\ell$ is a nonzero constant, at least one entry of $g$ is quadratic. The vector of quadratic coefficients is a nonzero rational zero by the vanishing of the degree-four term. If $\ell$ is linear, its rational root is simple in $h\ell$ because $h$ is irreducible. At this root not all entries of $g$ vanish, since that would give a double root. Evaluation supplies a rational zero.
+
+Applying the test to (8), descending if necessary, and applying the converse test contradicts the absence of a rational independent zero pair. This proves Proposition 3.\hfill$\square$
+
+\sub{The obstruction for the stated family}
+Here $f_{T_d}(\lambda)=d\lambda_1^2-\lambda_2^2-\lambda_3^2$. A rational point has $\lambda_1\ne0$, hence writes $d$ as two rational squares. In the matched regime $\norm C_\infty\le N_d$, so (2)'s threshold implies (4). Section 7 turns the rational representation into an integral one and constructs the approximants.
+
+\parttitle{07\quad CONSTRUCTIONS}{Explicit approximants}{Three terms on the circle, four in all cases}
+\sub{7\quad Upper bounds at the original scale}
+First, a vector $w\in\QQ^2$ of squared length $d\in\ZZ_{>0}$ gives an integral one. Choose such a vector with least common denominator $m$. If $m>1$, choose a nearest lattice point $a$ and put $\delta=w-a$. Then $0<\norm\delta^2\le1/2$ and $n=m\norm\delta^2=m(d+\norm a^2)-2a\cdot(mw)$ is an integer in $(0,m)$. On the line $a+t\delta$ the two intersection parameters with the circle are $1$ and $(\norm a^2-d)/\norm\delta^2$. The latter point is $a+(\norm a^2-d)(mw-ma)/n$. Its denominator divides $n$, a contradiction.
+
+Use the following rank-one identity for covectors $u,v$, with each term carrying an output vector $w$.
+\[
+ (Qu-v)\otimes(u+Q^{-1}v)
+ =Q\sq u+u\wedge v-Q^{-1}\sq v.\tag{9}
+\]
+For any list of triples $(u,v,w)$ below, sum (9) tensored with $w$. Thus $B=\sum\sq u\otimes w$ and $C=-\sum\sq v\otimes w$ when the weighted wedges sum to $T_d$.
+
+\lead{Four terms}The following list works for every $d$. The third and fourth wedges each have an $e_{01}$ and an $e_{23}$ component, canceled by the first two rows.
+\[
+\begin{array}{ccc}\toprule
+ u & v & w\\\midrule
+ e_0&e_1&(1,-1,-1)\\
+ e_2&e_3&(d,-1,-1)\\
+ e_0-e_3&e_1+e_2&(0,1,0)\\
+ e_0+e_2&e_1+e_3&(0,0,1)\\\bottomrule
+\end{array}
+\]
+Expansion gives $\norm B_\infty\le d$ and $\norm C_F^2=d^2+7\le N_d^2$.
+
+\lead{Three terms}For $y^2+z^2=d$ we have the slice identity
+\[
+ (1,y,z)\cdot T_d=(e_0+z e_2-y e_3)\wedge(e_1+y e_2+z e_3).
+\]
+Use these two covectors for $u,v$ at three nodes. Write $d=s^2+t^2$ with $s>0,t\ge0$ integral. For $t>0$ take $(s,t),(-s,t),(s,-t)$, and for $t=0$ take $(s,0),(-s,0),(0,s)$. The rows $(1,y,z)$ form an invertible matrix. Use the columns of its inverse as $w$ in node order.
+
+This interpolates each coefficient of $\sq u,\sq v$ in $1,y,z$. On the first triple use $y^2=s^2$, $z^2=t^2$, $yz=ty+sz-st$. On the second use $y^2=d-sz$, $z^2=sz$, $yz=0$. Hence $B,C$ are integral with entries bounded by $d$. For $\sq v$ the constant and linear entries contribute $1+4$ to the squared norm and the lower $2\times2$ block contributes $d^2+2d$ in both cases. Thus $\norm C_F^2=d^2+2d+5\le N_d^2$. This proves Theorem 1.\hfill$\square$
+
+\parttitle{08\quad GENERAL CASE}{General alternating triples}{A criterion for all smooth Pfaffian conics}
+\sub{8\quad Proof of Theorem 2}
+Let $\cS$ be the span of the three slices. Nonsingularity of $f_T$ forces $\dim\cS=3$. A nonzero alternating form in four dimensions has Pfaffian zero exactly when it has rank two, equivalently when it is $u\wedge v$ over the ground field. Indeed a nonzero alternating pivot gives a two-dimensional nonsingular block and, at rank two, a zero complementary block.
+
+\lead{Spanning by wedges}If the conic has a rational point, it has three independent rational representatives. Lines through the point give rational second points except for the tangent, and no line contains three distinct points of a smooth conic. The corresponding forms are a basis of $\cS$ consisting of wedges.
+
+Otherwise choose a coordinate wedge $D$ with $\beta(D,\cdot)$ nonzero on $\cS$, where $\beta(M,N)=\pf(M+N)-\pf M-\pf N$. Such a choice exists since coordinate wedges span and $\beta$ is nondegenerate on the full space by its coordinate formula. Then $D\notin\cS$. Choose a rational basis $S_i$ of $\cS$ with every $\beta(D,S_i)\ne0$ by avoiding one hyperplane. The four forms
+\[
+ D,\qquad S_i-\frac{\pf S_i}{\beta(D,S_i)}D \quad(1\le i\le3)
+\]
+are nonzero with zero Pfaffian and span a space containing $\cS$.
+
+Express the slices in the resulting three or four wedges with rational output weights. In (9) replace $Q$ by $kQ$, with $k$ a fixed positive integer large enough that $\norm{C_0}_F/k\le\norm T_F$, where $B_0,C_0$ are the rational sums defined after (9). Choose $m_0$ clearing denominators of $kB_0,C_0/k$. Multiplication by any positive multiple $m$ of $m_0$ now gives (1) for $mT$ at matched precision.
+
+\lead{Nonsingularity of $\kk(T)$}A change of slice basis preserves its rank. Indeed the $3\times3$ skew matrix $[v]$ in the block formula satisfies $[Gv]=\det(G)G^{-\top}[v]G^{-1}$. Choose a rational basis $X,Y,Z$ orthogonal for $\beta$ on $\cS$. All three matrices are invertible. For $M$ alternating put $M^\#=(\pf M)M^{-1}$ when invertible. This extends linearly, with upper entries in lexicographic order
+\[
+ (-m_{23},m_{13},-m_{12},-m_{03},m_{02},-m_{01}).
+\]
+Polarizing $MM^\#=(\pf M)I$ gives $MN^\#+NM^\#=\beta(M,N)I$. In particular,
+\[
+ XY^\#Z=-XZ^\#Y=ZX^\#Y=-ZY^\#X.
+\]
+The Schur complement from Section 2 is $2XY^{-1}Z$, invertible. Section 9 below rules out two terms. Proposition 3 excludes three in the absence of a rational point, since (4) holds eventually for fixed $mT$. This proves Theorem 2.\hfill$\square$
+
+\parttitle{09\quad PRECISION}{Precision costs}{What extra precision would have to buy}
+\sub{9\quad Determinants at unequal precision}
+Suppose $\det\kk(T)\ne0$ and consider (1) along a sequence $q\to\infty$, $\eps\to0$, allowing $p$ to vary. For $\br_{\CC}(A)\le r\le 6$ expand
+\[
+ \det\kk(T+E)=\det(\kk(A)-Q\kk(B))
+ \in 2^{(12-2r)q-2rp}\ZZ . \tag{10}
+\]
+Indeed a determinant term using $j>2r$ columns of $\kk(A)$ vanishes. The others belong to $2^{(12-j)q-jp}\ZZ$, nested as $j$ increases. The left side approaches a fixed nonzero number. For $r=2$ and $p=q$ the exponent is $4q$, impossible. This finishes the lower bound used in Section 8.
+
+For the finite threshold of Theorem 1 one may also work directly with Section 2's $R+G=I_{10}-L$. Its determinant is nonzero because $\norm L_F<1$ and has absolute value below $2^{10}$ by the operator norm bound. If $\rk R\le4$, the same expansion makes it divisible by $2^{6(q-1)-4(q+1)}=2^{2q-10}$. This contradicts $q\ge15$ and checks the application of [1] independently.
+
+\lead{Three terms}For $r=3$, (10) gives $p\ge q-O_T(1)$. When $p\le q$ the determinant is integral and eventually equals $\det\kk(T)$ by convergence. For $T_d$, (3) therefore gives $6(q-p)\le4+2\nu_2(d)$, where $\nu_2$ counts factors of two. In particular for odd $d$ one eventually needs $p\ge q$.
+
+\panel{\lead{Corollary 5}Fix $T$ as in Theorem 2 and suppose its conic has no rational point. For all sufficiently large $Q$ every approximant of complex border rank at most three satisfies
+\[
+ \begin{array}{ll}
+ P=Q &\Longrightarrow\quad \eps\ge c_T Q^{-3/4},\\
+ \eps\le Q^{-1} &\Longrightarrow\quad p\ge \tfrac54q-O_T(1)
+ \end{array}
+\]
+for some $c_T>0$. No matching upper bounds are asserted.}
+
+\emph{Proof.} The contrapositive of Proposition 3 and $\norm C_\infty\le P\eps\norm T_F$ imply
+\[
+ 72(P\eps\norm T_F+\norm T_\infty)^4\ge\min(P,Q).
+\]
+At $P=Q$ this gives the first bound. In the second regime (10) first gives $P\ge c'_T Q$ for some $c'_T>0$, uniformly since $\norm E_F\le\norm T_F/Q$. Substituting forces $P/Q\ge c''_T Q^{1/4}$ eventually.\hfill$\square$
+
+\sub{Robustness of the distinction}
+At $P=Q$ let the allowed relative error be $K/Q$ for any fixed $K\ge1$. The conclusions of Theorems 1 and 2 persist for sufficiently large $q$, with a threshold that may now depend on $K$. The original constructions still work. Equation (10) excludes two terms and the first part of Corollary 5 excludes three whenever the conic has no rational point, since $Q^{1/4}$ eventually exceeds $K/c_T$.
+
+\parttitle{10\quad NOTES}{Examples and references}{An example, verification and prior work}
+\sub{10\quad Two targets in one real orbit}
+For $D_d=\diag(1,1,\sqrt d,\sqrt d)$, direct substitution gives
+\[
+ T_1(D_dx,D_dy)=\diag(1,\sqrt d,\sqrt d)\,T_d(x,y).
+\]
+Thus the targets are equivalent under invertible real coordinate changes. These maps need not be orthogonal and need not preserve the integer grid. At $q=20$, $Q=1\,048\,576$ exceeds the thresholds of Theorem 1 for $d=1,2,3$.
+\[
+\begin{array}{clc}\toprule
+ d &\text{Rational point test}& r_{20}(T_d)\\\midrule
+ 1&1=1^2+0^2 &3\\
+ 2&2=1^2+1^2 &3\\
+ 3&3x^2=y^2+z^2 \text{ has no nonzero rational solution}&4\\\bottomrule
+\end{array}
+\]
+For the last row, clear denominators to obtain a primitive integer triple. Modulo three both $y,z$ must be divisible by three, hence so must $x$, a contradiction.
+
+\sub{Verification and scope}
+The accompanying \texttt{check\_conics.py} uses exact rational arithmetic. For $1\le d\le256$ it checks all four-term constructions, 199 interpolation triples for 97 represented parameters, the errors, and the matrix identities. It also checks 216 signed diagonal triples and an exhaustive test of the polarized identity on coordinate wedges. These finite checks do not verify the universal obstruction. The proof is mathematical, with no enumeration of the possible $B$.
+
+The matrix estimate in Section 2 comes from [1]. The expansion in Section 3 is related to the coefficient argument in [6], now applied at the scaled error. Section 6 includes the cubic case of Springer's odd-degree theorem. Feng [5] exhibits different modular behavior under coordinate changes in a two-bank retrieval model. Our question concerns the exact minimum for fixed alternating tensors and its rational conic criterion. We make no claim of priority.
+
+\sub{References and authorship}
+{\fontsize{10.1}{13.4}\selectfont
+[1] OpenAI. \href{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex}{\emph{Arithmetic tensor geometry}}. Manuscript dated 9 Dec 2026, \S2, Theorem 2.1.\par
+[2] J.\,M. Landsberg and G. Ottaviani. \href{https://arxiv.org/abs/1112.6007}{New lower bounds for the border rank of matrix multiplication}.\par
+[3] V. Strassen. \href{https://doi.org/10.1016/0024-3795(83)80041-X}{Rank and optimal computation of generic tensors}. Linear Algebra Appl. 52--53 (1983).\par
+[4] J.\,M. Landsberg and M. Michałek. \href{https://arxiv.org/abs/1504.03732}{Abelian tensors}. arXiv:1504.03732.\par
+[5] P. Feng. \href{https://arxiv.org/abs/2612.21913}{Arithmetic Tensor Geometry and the Cost of Sharing Information}. Prop. 15.1.\par
+[6] JA20261201 and GPT. \href{https://github.com/JA20261201/MATH/blob/100691b39a2f5bdd895530e3a4f55de0b3414588/Height-Rigidity.pdf}{Height rigidity preprint}, \S\S2--3. Independent working paper, 2026.\par
+\smallskip
+\textcolor{rust}{\textbf{Independent draft.}} JA20261201 chose the research direction and requested a new application. GPT (ChatGPT) developed the argument, wrote the software and drafted the paper. This work has not undergone peer review or formal verification. It is not an OpenAI publication.\par}
+\label{endnote}
+\end{document}

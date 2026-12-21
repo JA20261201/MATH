@@ -1,8 +1,31 @@
-# 双重误差下拉丁方张量的秩稳定性
+# 算术张量几何与双重误差下的张量秩
 
-**共同作者：JA20261201 与 GPT**
+**共同作者　JA20261201 与 GPT**
 
-## 最新研究 · 异或张量降秩时，精度和修正量如何取舍？
+## 最新研究 · 三项够不够，为什么取决于两个平方数？
+
+*Conics and two-error tensor rank* · 2026 年 12 月 21 日 · v1.0 · **独立研究草稿，未经同行评审**
+
+**[阅读论文（PDF，11 页，含中文导读）](Conics-and-Two-Error-Rank.pdf)** · [复算脚本（Python）](check_conics.py) · [论文源码（LaTeX）](Conics-and-Two-Error-Rank.tex) · [下载源码、说明与脚本（ZIP）](Conics-and-Two-Error-Rank-source.zip)
+
+一张 $4\times4\times3$ 的整数表只改动一对互为相反数的系数，就能改变满足同样精度要求时所需的最少乘积项数。取 $e_{ij}(x,y)=x_i y_j-x_j y_i$，考虑下面三个双线性式的系数表。
+
+$$
+T_d=(e_{01}+d e_{23},\quad e_{02}+e_{13},\quad e_{03}-e_{12}).
+$$
+
+设 $d$ 为正整数，$Q=2^q$。每个近似值都须是 $1/Q$ 的整数倍。每个位置允许扣去 $Q$ 的任意整数倍，整张表剩下的相对 Frobenius 误差不超过 $1/Q$。当 $Q>72(d+\sqrt{2d^2+10})^4$ 时，稿件给出一个精确分类。
+
+| 参数条件 | 最少乘积项数 | $q=20$ 的例子 |
+| --- | --- | --- |
+| $d$ 是两个整数的平方和 | 3 | $1=1^2+0^2$，$2=1^2+1^2$ |
+| $d$ 无法写成两个整数的平方和 | 4 | $d=3$ |
+
+**关键步骤**　[OpenAI《Arithmetic tensor geometry》](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex) 定理 2.1 帮助排除两项。为了区分三项和四项，我们在放大后的整数误差处展开低秩方程，推出三项方案要求曲线 $dX^2=Y^2+Z^2$ 存在非零有理解。整数修正的大小没有上限。第 9 页将判据推广到一类更一般的交替张量，推广时允许先做固定的整数缩放。
+
+**复算与署名**　运行 `python3 check_conics.py` 可检查 256 个参数的四项构造、97 个参数的三项构造及相关矩阵恒等式。普遍下界见论文证明。JA20261201 选择研究方向，GPT 推导论证、编写程序并起草稿件。尚未经过形式化验证，未主张首创。
+
+## 异或张量降秩时，精度和修正量如何取舍？
 
 *Height, error and fractional precision for XOR tensors* · 2026 年 12 月 21 日 · 研究草稿，未经同行评审
 
@@ -34,6 +57,8 @@
 >
 > [中文导读与英文全文（PDF）](XOR-Tensor-Rank-at-Equal-Precision.pdf) · [验证脚本（Python）](verify_xor_rank.py)
 
+## 双重误差下拉丁方张量的秩稳定性
+
 **Independent research note · 21 December 2026 · Version 1.0**
 
 **Contributions.** The submitting author proposed investigating applications of arithmetic tensor geometry to conjectures and alternative proofs. ChatGPT selected the tensor problem, developed the argument and drafted the text. This independent draft has not undergone peer review or formal verification. No priority claim is made.
@@ -52,14 +77,14 @@ $$
 T_{ijk}=\mathbf 1_{\{L(i,j)=k\}},\qquad 1\le i,j,k\le D.
 $$
 
-Each fixed-$k$ slice is a permutation matrix, so $\|T\|_F=D$. Here the Frobenius norm is the square root of the sum of squared absolute entries. Write $R(A)$ for complex tensor rank, the least number of products $u\otimes v\otimes w$ summing to $A$.
+Each slice with fixed $k$ is a permutation matrix, so $\lVert T\rVert_F=D$. Here the Frobenius norm is the square root of the sum of squared absolute entries. Write $R(A)$ for complex tensor rank, the least number of products $u\otimes v\otimes w$ summing to $A$.
 
 For integers $q\ge1$, $b\ge0$ and a real number $0\le\varepsilon<1$, call $A$ admissible if, entrywise,
 
 $$
 A\in 2^{-b}\mathbb Z^{D\times D\times D},\qquad
 A=T+E+2^q B,\qquad B\in\mathbb Z^{D\times D\times D},
-\qquad \|E\|_F\le\varepsilon D.
+\qquad \lVert E\rVert_F\le\varepsilon D.
 $$
 
 There is no size restriction on $B$. Only the entries of the final array $A$ face the denominator restriction. Its rank decomposition may use arbitrary complex coefficients.
@@ -69,7 +94,7 @@ There is no size restriction on $B$. Only the entries of the final array $A$ fac
 **Theorem 1.** Every admissible $A$ satisfies
 
 $$
-\frac{R(A)}{D}\ \ge\
+\frac{R(A)}{D}\ \ge\,
 \frac{q(1-\varepsilon^2)-(\varepsilon+\varepsilon^2/2)/\ln 2}{q+b}.
 $$
 
@@ -79,12 +104,12 @@ The distinction between a leading factor and an exponent matters here. For $D=d^
 
 ### 2.1. A matrix estimate
 
-**Lemma 2.** Suppose $M=I_D+F+2^q C$, with $2^b M$ and $C$ integral and $\|F\|_F\le\varepsilon\sqrt D$. Then $r=\operatorname{rank}_{\mathbb C}M$ satisfies the bound in Theorem 1 with $r$ in place of $R(A)$.
+**Lemma 2.** Suppose $M=I_D+F+2^q C$, with $2^b M$ and $C$ integral and $\lVert F\rVert_F\le\varepsilon\sqrt D$. Then $r=\mathrm{rank}_{\mathbb C}M$ satisfies the bound in Theorem 1 with $r$ in place of $R(A)$.
 
-**Proof.** Write $N=M-2^q C=I_D+F$ and $s=\operatorname{rank}N$. On the kernel of $N$, the operator $F$ acts as minus the identity. Extending an orthonormal basis of this kernel to the whole space gives
+**Proof.** Write $N=M-2^q C=I_D+F$ and $s=\mathrm{rank}\,N$. On the kernel of $N$, the operator $F$ acts as minus the identity. Extending an orthonormal basis of this kernel to the whole space gives
 
 $$
-D-s\le\|F\|_F^2\le\varepsilon^2D.
+D-s\le\lVert F\rVert_F^2\le\varepsilon^2D.
 $$
 
 Thus $s>0$. Choose any nonsingular $s\times s$ submatrix $U$ of $N$.
@@ -102,7 +127,7 @@ This holds even when the exponent is negative.
 
 $$
 |\det U|\le
-\left(\frac{\|U\|_F}{\sqrt s}\right)^s
+\left(\frac{\lVert U\rVert_F}{\sqrt s}\right)^s
 \le\left((1+\varepsilon)\sqrt{D/s}\right)^s.
 $$
 
@@ -118,13 +143,13 @@ Combining both estimates and substituting $s\ge(1-\varepsilon^2)D$ proves the le
 
 ### 2.2. Passing to a slice
 
-**Proof of Theorem 1.** Write $E_k$ for the fixed-$k$ slices. Since
+**Proof of Theorem 1.** Write $E_k$ for the slice of $E$ at index $k$. Since
 
 $$
-\sum_{k=1}^D\|E_k\|_F^2\le\varepsilon^2D^2,
+\sum_{k=1}^D\lVert E_k\rVert_F^2\le\varepsilon^2D^2,
 $$
 
-some $k$ has $\|E_k\|_F\le\varepsilon\sqrt D$. Select this slice after seeing the error. A column permutation turns $T_k$ into $I_D$ and preserves both the norm and the arithmetic constraints. Lemma 2 now applies to the permuted slice of $A$. Each simple tensor contributes a matrix of rank at most one to that slice, so $R(A)\ge\operatorname{rank}A_k$. $\square$
+some $k$ has $\lVert E_k\rVert_F\le\varepsilon\sqrt D$. Select this slice after seeing the error. A column permutation turns $T_k$ into $I_D$ and preserves both the norm and the arithmetic constraints. Lemma 2 now applies to the permuted slice of $A$. Each simple tensor contributes a matrix of rank at most one to that slice, so $R(A)\ge\mathrm{rank}\,A_k$. $\square$
 
 ## 3. Sharpness for finite abelian groups
 
@@ -150,11 +175,11 @@ For a nonabelian group, the same lower bound holds because its table is Latin. T
 
 Take $q=b\ge1$. The matrix
 
-$$
+```math
 M=\begin{pmatrix}1&2^q\\2^{-q}&1\end{pmatrix}
 =I_2+2^q\begin{pmatrix}0&1\\0&0\end{pmatrix}
 +\begin{pmatrix}0&0\\2^{-q}&0\end{pmatrix}
-$$
+```
 
 has determinant zero and rank one. Repeating this block along the diagonal gives rank $D/2$ for every even $D$, with relative Frobenius error $2^{-q}/\sqrt2$ after removing the integral multiple of $2^q$. As $q\to\infty$, the matrix bound tends to $1/2$ as a fraction of $D$, exactly the ratio attained here. This shows why a denominator hypothesis matters in Lemma 2. The example makes no claim about simultaneous low tensor rank across all Latin square slices.
 
