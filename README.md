@@ -6,6 +6,8 @@
 >
 > 这篇续稿回答了本文第 5 节的问题。当 $b=q$ 且 $q\ge 7$ 时，对至少两位的异或表，所有切片可以共用一套分解，所需的秩比精确表示低 25%。
 >
+> **续稿 v1.1** 将两比特情形的误差预算上限从 $1/12$ 提高到 $5/32$（15.625%）。当 $q\ge 8$ 且 $\eta_q\le\varepsilon\le 5/32$ 时，最小秩恰好为 3。这里 $\eta_q$ 是构造实际达到的相对误差，定义见续稿定理 1。
+>
 > [中文导读与英文全文（PDF）](XOR-Tensor-Rank-at-Equal-Precision.pdf) · [验证脚本（Python）](verify_xor_rank.py)
 
 **Independent research note · 21 December 2026 · Version 1.0**

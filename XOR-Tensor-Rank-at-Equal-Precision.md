@@ -1,10 +1,10 @@
 # Saving one quarter of the rank of XOR tensors under two simultaneous errors
 
-**JA20261201 and GPT** · Independent research note · 21 December 2026
+**JA20261201 and GPT** · Independent research note · 21 December 2026 · Version 1.1
 
 ## Abstract
 
-Let $T_n$ be the addition table tensor of the $n$-bit XOR group, of order $D=2^n$. We answer the question in Section 5 of [1]. For every $n\ge 2$ and every integer $q\ge 7$ we give a tensor of complex rank exactly $3D/4$ whose entries lie in $2^{-q}\mathbb Z$. After subtracting an entrywise integer multiple of $2^q$, its relative Frobenius error from $T_n$ is at most $4\cdot 2^{-q/2}$. One rank-three decomposition handles all four slices of a two-bit block. Conversely, relative error at most $1/(3D)$ forces rank strictly greater than $D/2$. This determines the minimum rank for the two-bit problem on an explicit interval of error budgets.
+Let $T_n$ be the addition table tensor of the $n$-bit XOR group, of order $D=2^n$. We answer the question in Section 5 of [1]. For $n\ge 2$ and $q\ge 7$ we construct a tensor of complex rank $3D/4$ with entries in $2^{-q}\mathbb Z$. After subtracting an entrywise integer multiple of $2^q$, its relative Frobenius error from $T_n$ is $\eta_q\le 4\cdot 2^{-q/2}$. A single rank-three decomposition handles all four slices of a two-bit block. Conversely, for $n\ge 2$ a relative error of at most $5/(8D)$ forces rank strictly greater than $D/2$. For two bits the minimum rank is exactly three whenever $q\ge 8$ and $\eta_q\le\varepsilon\le 5/32$.
 
 ## 1. The question and the result
 
@@ -16,7 +16,7 @@ $$
 
 Here $\oplus$ is bitwise XOR. There are $D^2$ ones, so $\|T_n\|_F=D$. Write $R$ for ordinary tensor rank over $\mathbb C$, the least number of outer products of three vectors whose sum is the tensor. The matrix with rows indexed by $x$ and columns by $(y,z)$ is the first flattening. Its rank is a lower bound on $R$.
 
-For $Q=2^q$ and $0\le\varepsilon<1$, call $A$ admissible if
+Let $q\ge 1$ be an integer and put $Q=2^q$. For $0\le\varepsilon<1$, call $A$ admissible if
 
 $$
 QA\ \text{is integral},\qquad
@@ -38,14 +38,16 @@ $$
 $$
 
 1. For every $n\ge 2$ and $q\ge 7$ there is an admissible tensor of rank exactly $3D/4$ with relative error $\eta_q\le 4/\sqrt Q$.
-2. For every $n\ge 1$ and $q\ge 1$, if $\varepsilon\le 1/(3D)$ then $m(n,q,\varepsilon)>D/2$.
-3. In particular, for $q\ge10$ and $\eta_q\le\varepsilon\le1/12$ we have $m(2,q,\varepsilon)=3$.
+2. For $n\ge 2$ and $q\ge 1$, if $\varepsilon\le 5/(8D)$ then $m(n,q,\varepsilon)>D/2$. For $n=1$ the same conclusion holds when $q\ge 1$ and $\varepsilon\le 1/6$.
+3. For $q\ge 8$ and $\eta_q\le\varepsilon\le 5/32$ we have $m(2,q,\varepsilon)=3$.
 
 Thus the answer to the existence question in [1] is **yes**, with $c=1/4$. One may take any $q_n\to\infty$ and the budgets $\varepsilon_n=\eta_{q_n}$ for all sufficiently large $n$. The error budget matters. If $\varepsilon=0$, an identity slice modulo $Q$ forces rank at least $D$.
 
 | $q$ | Relative error $\eta_q$ | Rank of the constructed two-bit tensor |
 |---:|---:|---:|
 | 7 | 0.27001203 | 3 |
+| 8 | 0.15244388 | 3 |
+| 9 | 0.13456025 | 3 |
 | 10 | 0.07586451 | 3 |
 | 20 | 0.00236703 | 3 |
 | 32 | 0.00003698 | 3 |
@@ -134,7 +136,7 @@ For equality, let $[v_1,v_2,v_3]_{012}$ denote the determinant of the first thre
 
 $$
 \begin{aligned}
-[X_0,X_1,p]_{012}&\equiv
+{}[X_0,X_1,p]_{012}&\equiv
 \begin{cases}
 8\pmod {16}&e=0,\\
 2\pmod 8&e=1,
@@ -224,21 +226,37 @@ The target, error and integer correction are respectively $T_n$, $E\otimes T_{n-
 
 ## 4. A lower bound from all maximal minors
 
-We prove Theorem 1(2). Write $S=A-QB=T_n+E$ and suppose $R(A)\le D/2$. Consider each of the first two flattenings, with $D$ rows and $D^2$ columns.
+We prove Theorem 1(2). Suppose $R(A)\le D/2$ and set $S=A-QB=T_n+E$. Write $\tau=\|E\|_F\le\varepsilon D$. Thus $\tau\le 5/8$ for $D\ge 4$ and $\tau\le 1/3$ for $D=2$. Apply the following argument to each of the first two flattenings, both of size $D\times D^2$.
 
 **Integrality.** Every maximal minor of either flattening of $S$ is an integer. In the column expansion, a term using $j>D/2$ columns from $A$ vanishes. Each surviving term is a multiple of $Q^{D-2j}$ by factoring out $1/Q$ from each column of $A$ and $Q$ from each column of $-QB$. The exponent is nonnegative.
 
-**Equal columns.** In either flattening of $T_n$ each column is a standard basis vector, with $D$ copies of each. In each class of equal columns select one with the smallest Euclidean error. The sum of the squared errors of the selected columns is at most $\|E\|_F^2/D$. The sum of their error norms is therefore at most $\|E\|_F\le1/3$.
-
-Order the selected columns so their target submatrix is the identity. Take this selection or replace any one column by any column of the flattening. The sum of the column error norms is at most $2/3$, since one additional error has norm at most $\|E\|_F$. Let $H$ denote the corresponding target submatrix, allowing repeated columns. Each column of $H$ has norm one. If the errors are $d_i$, multilinearity and Hadamard's inequality give
+**A basis with integer coordinates.** Each standard basis vector $e_i$ occurs $D$ times in the target. Among the corresponding columns of $S$ choose $u_i$ minimizing $\|u_i-e_i\|_2$. Put $M=[u_1,\ldots,u_D]$ and $\rho=\|M-I\|_F$. Then $D\rho^2\le\tau^2$, so $\sum_i\|u_i-e_i\|_2\le\sqrt D\,\rho\le\tau$. By multilinearity and Hadamard's inequality,
 
 $$
-\left|\det(H+[d_1,\ldots,d_D])-\det H\right|
-\le\prod_i(1+\|d_i\|_2)-1
-\le\exp(2/3)-1<1.
+|\det M-1|\le\prod_i(1+\|u_i-e_i\|_2)-1
+\le \exp(5/8)-1<1.
 $$
 
-The difference is integral, hence zero. In particular the determinant of the ordered selected columns of $S$ is one. By Cramer's rule any column has exactly the coordinates of its class representative in this basis. Thus columns equal in the target remain equal in $S$.
+Hence $\det M=1$. Replacing one column of $M$ by any column of $S$ gives an integer determinant, so Cramer's rule gives integer coordinates in this basis for every column of $S$.
+
+**Equal columns.** Suppose a column $v$ with target $e_i$ differs from $u_i$. Write $r=\|v-e_i\|_2$. Removing $v$ leaves at least $D-1$ columns in every class, each with error at least that of its representative. Thus $r^2+(D-1)\rho^2\le\tau^2$. Now $v-u_i=Mk$ for some nonzero $k\in\mathbb Z^D$. Since $\|M-I\|_{\mathrm{op}}\le\rho<1$,
+
+$$
+1-\rho\le(1-\rho)\|k\|_2\le\|Mk\|_2=\|v-u_i\|_2\le r+\rho.
+$$
+
+Thus $r+2\rho\ge 1$. Applying Cauchy–Schwarz to $(r,\sqrt{D-1}\,\rho)$ and $(1,2/\sqrt{D-1})$ gives
+
+$$
+1\le(r+2\rho)^2\le
+\left(1+\frac{4}{D-1}\right)\tau^2
+\le\begin{cases}
+175/192 & D\ge 4,\\
+5/9 & D=2.
+\end{cases}
+$$
+
+Both bounds are below one. Thus columns equal in the target remain equal in $S$.
 
 **XOR symmetry.** The first flattening now shows that $S(x,y,z)$ depends only on $(x,y\oplus z)$. The second shows dependence only on $(y,x\oplus z)$. In particular,
 
@@ -246,24 +264,18 @@ $$
 S(x,y,z)=S(x,0,y\oplus z)=S(0,0,x\oplus y\oplus z).
 $$
 
-Write the last expression as $c(x\oplus y\oplus z)$. Each value occurs $D^2$ times, so $\|c-\delta_0\|_2\le\varepsilon$. The slice $S(x,y,0)=c(x\oplus y)$ has determinant one because its columns are the selected representatives in order.
+Write the last expression as $c(x\oplus y\oplus z)$. Each argument of $c$ occurs $D^2$ times, so $\|c-\delta_0\|_2\le\varepsilon$. The slice $S(x,y,0)=c(x\oplus y)$ has determinant one because its columns are the selected representatives in order.
 
-**Dyadic units.** The eigenvalues of this slice in the Walsh basis are
-
-$$
-\lambda_s=\sum_{u\in G_n}c(u)\chi_s(u).
-$$
-
-They are dyadic rationals with product one. Each must be a signed power of two, since any odd prime in a reduced numerator would survive in the product. Yet
+**Dyadic units.** The Walsh eigenvalues $\lambda_s=\sum_{u\in G_n}c(u)\chi_s(u)$ are dyadic rationals with product one. Each is a signed power of two, since any odd prime in a reduced numerator would survive in the product. Cauchy–Schwarz gives
 
 $$
 |\lambda_s-1|\le\sqrt D\,\varepsilon
-\le\frac1{3\sqrt D}<\frac12 .
+\le\frac{5}{8\sqrt D}<\frac12 .
 $$
 
 Thus every eigenvalue is one. It follows that $c=\delta_0$ and $S=T_n$. Now $A=T_n+QB$ is integral. Its slice at $z=0$ reduces to the identity modulo two, so its determinant is odd. This gives $R(A)\ge D$, a contradiction. $\square$
 
-For $D=4$ the lower bound is three. The explicit error formula is decreasing within each parity, and $\eta_{10},\eta_{11}<1/12$. This proves Theorem 1(3).
+**Two bits.** For $D=4$ the lower bound is three up to $\varepsilon=5/32$. The formula for $\eta_q$ decreases within each parity and gives $\eta_9^2=9493/524288<\eta_8^2=1523/65536<(5/32)^2$. The construction therefore attains the lower bound for every $q\ge 8$ and $\eta_q\le\varepsilon\le 5/32$, proving Theorem 1(3).
 
 ## 5. Scope and verification
 
@@ -278,7 +290,9 @@ $$
 
 The first term is the target. The second is the small real residual at this position, obtained from $(4+2t)/t^2$. The last is an allowed integer multiple of $1024$. The magnitude of the raw entry explains why the saving in rank has no immediate interpretation as a reduction in machine storage or runtime.
 
-### Limits of the result
+### The revised bound and its limits
+
+Section 4 now estimates a single determinant in each flattening and uses integer coordinates to compare columns. This extends the two-bit interval from $[\eta_q,1/12]$ for $q\ge 10$ to $[\eta_q,5/32]$ for $q\ge 8$. The construction is unchanged. At $q=7$ it gives rank three with $\eta_7>5/32$, so these bounds leave the minimum at that budget open.
 
 The lower bound in Section 4 applies to smaller errors as the dimension grows. It does not prove that $3D/4$ is optimal for general $D$. The construction permits large entries in $QB$. It gives no compression guarantee for ordinary norm approximation alone. It also makes no claim about Strassen's asymptotic rank conjecture or the matrix multiplication exponent.
 
@@ -292,9 +306,9 @@ Run [verify_xor_rank.py](verify_xor_rank.py) with Python 3.9 or later. It uses o
 python3 verify_xor_rank.py
 ```
 
-The verifier checks polynomial coefficients, the signs of the constant and leading terms of the matrix pencil, and the two determinant congruences. A second implementation evaluates 62 precisions with exact fractions. Decimal values are used only for display. The general lower bound is a mathematical argument in Section 4. No exhaustive search or formal proof assistant is claimed.
+The verifier checks polynomial coefficients, the signs of the constant and leading terms of the matrix pencil, the two determinant congruences and the numerical inequalities in Section 4. A second implementation checks 62 precisions with exact fractions, including $q=7,8,9$. Decimal values are used only for display. The proof of the general lower bound is in Section 4. The script checks its constants only.
 
-**Contributions and status.** JA20261201 proposed pursuing applications of arithmetic tensor geometry and initiated the follow-up. ChatGPT developed the construction and proofs, wrote the verifier and drafted this note. This working draft has not been peer reviewed. No priority claim is made.
+**Contributions and status.** JA20261201 proposed pursuing applications of arithmetic tensor geometry and initiated the follow-up. ChatGPT developed the construction and proofs, wrote the verifier and drafted this note. Feedback from Gemini prompted the reexamination of the error budget in Section 4. This working draft has not been peer reviewed. No priority claim is made.
 
 ## References
 

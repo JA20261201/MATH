@@ -4,7 +4,7 @@
 Run: python3 verify_xor_rank.py
 All calculations in the polynomial checks take place in Z[t]. The program
 also checks concrete matrices by a second implementation using fractions.
-It does not use floating-point rank or test the general lower bound by search.
+For the lower bound it checks only the constants in the proof in Section 4.
 """
 from fractions import Fraction as F
 from itertools import product
@@ -13,6 +13,8 @@ from math import sqrt
 I = range(4)
 CELLS = list(product(I, repeat=3))
 BITS = list(product(range(2), repeat=3))
+MAX_ERROR_NORM = F(5, 8)  # For D >= 4. The relative budget is this divided by D.
+TWO_BIT_LIMIT = MAX_ERROR_NORM / 4
 
 
 def check(ok, detail):
@@ -171,6 +173,17 @@ def direct_entries(q):
     return result
 
 
+def check_bound_constants():
+    """Check the scalar inequalities used in Section 4, all with exact fractions."""
+    # Each upper bound is largest at D=4 among D>=4. Check D=2 separately.
+    for D, tau in [(2, F(1, 3)), (4, MAX_ERROR_NORM)]:
+        # exp(tau) <= (1-tau/4)^(-4), by exp(-x) >= 1-x.
+        check((1 - tau/4)**4 > F(1, 2), ("determinant estimate", D))
+        check((1 + F(4, D-1))*tau**2 < 1, ("column separation", D))
+        check(4*tau**2 < D, ("dyadic units", D))
+    check(TWO_BIT_LIMIT == F(5, 32), "two-bit endpoint")
+
+
 def check_instance(q, polys):
     t, Q = 2**(q//2), 2**q
     A = direct_entries(q)
@@ -185,18 +198,28 @@ def check_instance(q, polys):
         check((Q*A[key]).denominator == B.denominator == 1, ("integrality", q, key))
         norm2 += E*E
     check(norm2 < 16, "relative error bound")
-    if q >= 10:
-        check(144*norm2 <= 16, "four-point lower-bound range")
-    return norm2 / 16
+    eps2 = norm2 / 16
+    if q >= 8:
+        check(eps2 <= TWO_BIT_LIMIT**2, ("two-bit rank-three interval", q))
+    elif q == 7:
+        check(eps2 > TWO_BIT_LIMIT**2, "q=7 construction lies outside the interval")
+    return eps2
 
 
 def main():
+    check_bound_constants()
     polys = [polynomial_proof(e) for e in range(2)]
-    for q in [*range(7, 65), 127, 128, 511, 512]:
+    precisions = [*range(7, 65), 127, 128, 511, 512]
+    for q in precisions:
         eps2 = check_instance(q, polys[q % 2])
-        if q in [7, 8, 10, 20, 32, 64]:
+        if q == 8:
+            check(eps2 == F(1523, 65536), "first even endpoint")
+        if q == 9:
+            check(eps2 == F(9493, 524288), "first odd endpoint")
+        if q in [7, 8, 9, 10, 20, 32, 64]:
             print("q = %2d   relative Frobenius error = %.12g" % (q, sqrt(eps2)))
-    print("PASS. Both polynomial identities, the rank certificates and 62 exact instances.")
+    print("PASS. Polynomial identities, rank certificates, Section 4 constants and",
+          len(precisions), "exact instances.")
 
 
 if __name__ == "__main__":
