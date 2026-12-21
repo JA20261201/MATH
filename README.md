@@ -2,6 +2,12 @@
 
 **共同作者：JA20261201 与 GPT**
 
+> **后续研究 · [双重误差下异或张量的秩可以降低四分之一](XOR-Tensor-Rank-at-Equal-Precision.md)**
+>
+> 这篇续稿回答了本文第 5 节的问题。当 $b=q$ 且 $q\ge 7$ 时，对至少两位的异或表，所有切片可以共用一套分解，所需的秩比精确表示低 25%。
+>
+> [中文导读与英文全文（PDF）](XOR-Tensor-Rank-at-Equal-Precision.pdf) · [验证脚本（Python）](verify_xor_rank.py)
+
 **Independent research note · 21 December 2026 · Version 1.0**
 
 **Contributions.** The submitting author proposed investigating applications of arithmetic tensor geometry to conjectures and alternative proofs. ChatGPT selected the tensor problem, developed the argument and drafted the text. This independent draft has not undergone peer review or formal verification. No priority claim is made.
