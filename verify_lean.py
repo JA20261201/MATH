@@ -1,0 +1,115 @@
+"""In Mathlib v4.37.1, run lake env python3 /path/to/MATH/verify_lean.py."""
+import json
+import os
+import re
+import shutil
+import subprocess
+from graphlib import TopologicalSorter
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+ROOT = Path(__file__).resolve().parent
+ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
+# Fail if a module or any of the currently audited reports disappears.
+MIN_REPORTS = {
+    "RankSavingLaw": 8, "RankSavingBounds": 8, "RankSavingBlocks": 13,
+    "RankSavingScale": 6, "RankSavingXor": 4, "S3SixTerm": 2,
+    "RankSavingWeighted": 4, "RankSavingFour": 10,
+    "OLS3Upper": 4, "OLS3ComplexUpper": 2, "OLSPfaffian": 2,
+    "OLSPfaffianRat": 2, "OLSTerminal": 48,
+}
+FORBIDDEN = re.compile(r"\b(?:sorry|admit|axiom|native_decide)\b")
+PRINT = re.compile(r"#print\s+axioms\s+([^\s]+)")
+REPORT = re.compile(r"'(.+)' (?:depends on axioms:\s*\[(.*?)\]|does not depend on any axioms)", re.S)
+# Outside block comments, skip line comments, raw strings and escaped quotes.
+SKIP = re.compile(r'/-|--[^\n]*|\br(#+)".*?"\1|"(?:\\.|[^"\\])*"|\'(?:"|\\.)\'', re.S)
+BLOCK = re.compile(r"/-|-/")
+
+
+def clean(text):
+    """Mask comments (including nested /- ... -/) and literals, preserving lines."""
+    pos = 0
+    pieces = []
+    while match := SKIP.search(text, pos):
+        pieces.append(text[pos:match.start()])
+        pos = match.end()
+        if match[0] == "/-":
+            depth = 1
+            while depth:
+                token = BLOCK.search(text, pos)
+                if not token:
+                    raise SystemExit("Unterminated Lean comment")
+                depth += 1 if token[0] == "/-" else -1
+                pos = token.end()
+        pieces.append(re.sub(r"[^\n]", " ", text[match.start():pos]))
+    return "".join(pieces) + text[pos:]
+
+
+def scan(path):
+    code = clean(path.read_text(encoding="utf-8"))
+    if bad := FORBIDDEN.search(code):
+        line = code.count("\n", 0, bad.start()) + 1
+        raise SystemExit(f"{path.name}:{line}: forbidden token {bad[0]}")
+    expected = {code.count("\n", 0, m.start()) + 1: m[1] for m in PRINT.finditer(code)}
+    if len(expected) < MIN_REPORTS.get(path.stem, 1):
+        raise SystemExit(f"{path.name}: missing #print axioms checks")
+    return expected
+
+
+def audit(module, output, expected):
+    """Match each requested report by source line and (possibly qualified) name."""
+    pending = expected.copy()
+    for line in output.splitlines():
+        item = json.loads(line)
+        data = item["data"]
+        print(data, flush=True)
+        at = item["pos"]["line"]
+        if at not in pending:
+            continue
+        report = REPORT.fullmatch(data)
+        if not report or not ("." + report[1]).endswith("." + pending[at]):
+            raise SystemExit(f"{module}:{at}: unexpected axiom report")
+        names = {name.strip() for name in (report[2] or "").split(",") if name.strip()}
+        if extra := names - ALLOWED:
+            raise SystemExit(f"{module}:{at}: unexpected axioms {sorted(extra)}")
+        del pending[at]
+    if pending:
+        raise SystemExit(f"{module}: missing axiom reports {pending}")
+
+
+def verify(work):
+    paths = sorted(ROOT.glob("*.lean")) + sorted((ROOT / "lean").glob("*.lean"))
+    sources = {p.stem: p for p in paths}
+    if len(sources) != len(paths):
+        raise SystemExit("Duplicate Lean module name")
+    if missing := MIN_REPORTS.keys() - sources.keys():
+        raise SystemExit(f"Missing modules: {sorted(missing)}")
+    env = os.environ.copy()
+    for key in ("LEAN_PATH", "LEAN_SRC_PATH"):
+        env[key] = os.pathsep.join(filter(None, [str(work), env.get(key)]))
+    for path in sources.values():
+        shutil.copyfile(path, work / path.name)
+    checks = {mod: scan(work / src.name) for mod, src in sources.items()}
+    # Ask Lean's own import parser. Only the local sources need compiling.
+    graph = TopologicalSorter()
+    for mod, src in sources.items():
+        deps = subprocess.check_output(["lean", "--src-deps", work / src.name], env=env, text=True)
+        graph.add(mod, *(p.stem for p in map(Path, deps.splitlines()) if p.parent == work))
+    for mod in graph.static_order():
+        print(f"\nChecking {mod}", flush=True)
+        result = subprocess.run(
+            ["lean", "--json", f"--root={work}", "-DwarningAsError=true",
+             "-o", work / f"{mod}.olean", work / f"{mod}.lean"],
+            stdout=subprocess.PIPE, env=env, text=True,
+        )
+        if result.returncode:
+            raise SystemExit(result.stdout or f"Lean failed for {mod}")
+        audit(mod, result.stdout, checks[mod])
+        subprocess.run(["leanchecker", "-v", mod], env=env, check=True)
+    print(f"PASS: {len(sources)} modules replayed, {sum(map(len, checks.values()))} axiom checks")
+
+
+if __name__ == "__main__":
+    subprocess.run(["lean", "--version"], check=True)
+    with TemporaryDirectory() as tmp:
+        verify(Path(tmp).resolve())
