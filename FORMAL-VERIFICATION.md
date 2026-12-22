@@ -6,12 +6,13 @@
 
 [自动验证记录](https://github.com/JA20261201/MATH/actions/workflows/verify.yml) · [工作流源码](.github/workflows/verify.yml) · [Lean 源码索引](lean/README.md)
 
-每次向 main 推送或提交以 main 为目标的拉取请求时，分别执行两组检查。第一组验证文档约定、相对链接和七份精确复算脚本。第二组按固定版本编译根目录和 lean 子目录的模块，核对公理依赖并重放证明。工作流不运行压缩包里的外部搜索器，也不判定稿件是否首创。
+每次向 main 推送或提交以 main 为目标的拉取请求时，分别执行两组检查。第一组验证文档约定、相对链接和八份精确复算脚本。第二组按固定版本编译根目录和 lean 子目录的模块，核对公理依赖并重放证明。工作流不运行压缩包里的外部搜索器，也不判定稿件是否首创。
 
 | 研究问题 | 上界构造 | 下界障碍 | 原问题与证明的衔接 |
 | --- | --- | --- | --- |
+| [无缩放降秩](Unscaled-Rank-Saving.md) | Lean，所有 $`r\ge3`$ 的有理对角型目标 | Lean，高度与误差匹配，位数有缺口 | 主定理含原坐标下界及异或推论。有限精度参数另有分项证书 |
 | [降秩定理 A、B](#rank-saving-law) | Lean，复 CP 分解和网格 | Lean，A 的三项下界及 B 的高度下界 | Lean，复边界秩到展开，再回到原坐标 |
-| [加权 Walsh 插值](Weighted-Walsh-Interpolation.md) | Lean，十五项有理节点构造。二进有理节点的一般构造为纸面证明 | Lean，七项、十五项与一般逐素数障碍 | 两个模块分别处理原坐标下界与显式构造，参数对照见论文第 1、2 节 |
+| [加权 Walsh 插值](Weighted-Walsh-Interpolation.md) | Lean，十五项有理节点构造与二进有理节点的一般构造 | Lean，七项、十五项与一般逐素数障碍 | 二进有理节点最小倍数已合并证明，参数对照见论文第 1、2 节 |
 | [拉丁方](#latin-square) | Lean，有限阿贝尔群的渐近构造 | Lean，定量下界 | 证明包内的展开和极限步骤 |
 | [等精度异或](#xor) | Lean，四分之三构造 | Lean，误差下界及两比特区间 | 证明包内的实数容差版本 |
 | [圆锥曲线](#conics) | Lean，指定倍数和判别条件 | Lean，边界秩障碍 | 证明包内的四类秩，例外见下文 |
@@ -91,7 +92,7 @@ python3 replay-source.py --mathlib /path/to/mathlib --src sources --out replay -
 
 [论文与证明](Rank-Saving-Law.md) · [从源码复验](check_rank_saving.sh) · [独立整数检查](verify_rank_law.py)
 
-**定理 A、B 已通过 Lean 4.37.1 核验。** 使用 Mathlib v4.37.1。根目录和 [lean 目录](lean/README.md)的 13 个源码模块从空的临时目录构建，编译时将警告视为错误，再用 `leanchecker` 逐个重放。113 个列出公理依赖的入口仅报告 `propext`、`Classical.choice`、`Quot.sound`。这些检查验证形式命题的推导，首创性及学术评价仍需独立审查。
+**无缩放主定理及定理 A、B 已通过 Lean 4.37.1 核验。** 使用 Mathlib v4.37.1。根目录和 [lean 目录](lean/README.md)的 22 个源码模块从空的临时目录构建，编译时将警告视为错误，再用 `leanchecker` 逐个重放。137 个列出公理依赖的入口仅报告 `propext`、`Classical.choice`、`Quot.sound`。这些检查验证形式命题的推导，首创性及学术评价仍需独立审查。
 
 ### 复验
 
@@ -104,16 +105,23 @@ lake exe cache get
 lake env bash "$MATH_DIR/check_rank_saving.sh"
 python3 "$MATH_DIR/verify_rank_law.py"
 python3 "$MATH_DIR/check_weighted.py"
+python3 "$MATH_DIR/check_unscaled.py"
 ```
 
-检查器将 13 份源码复制到新的临时目录，验证后自动清理。它扫描占位证明、自定义公理与原生决策调用，按依赖顺序编译，并匹配每条公理报告的行号和名称。压缩包内的源码不在自动检查范围内。
+检查器将 22 份源码复制到新的临时目录，验证后自动清理。它扫描占位证明、自定义公理与原生决策调用，按依赖顺序编译，并匹配每条公理报告的行号和名称。压缩包内的源码不在自动检查范围内。
 
-`verify_rank_law.py` 独立检查 30 个多项式张量、46,800 个坐标和 140,400 次网格条件，并复算三比特实例的七种余数。`check_weighted.py` 检查加权模板的系数与四比特网格。仅复验旧版有理计算时，`RankSavingLaw.lean` 可单独用 Lean 4.37.1 和 Std 编译。
+`verify_rank_law.py` 独立检查 30 个多项式张量、46,800 个坐标和 140,400 次网格条件，并复算三比特实例的七种余数。`check_weighted.py` 检查加权模板的系数与四比特网格。`check_unscaled.py` 用整数算术检查两组无缩放构造的 25 个样本，共 54,016 个坐标，并计算有限域展开秩。仅复验旧版有理计算时，`RankSavingLaw.lean` 可单独用 Lean 4.37.1 和 Std 编译。
 
 ### 证明入口
 
 | 源码 | 主要入口 | 核验内容 |
 | --- | --- | --- |
+| [Unscaled.lean](lean/Unscaled.lean) | `Saving.NoScale.unscaled`、`unscaledXor`、`xorSeven`、`xorFifteen` | 原目标的完整上、下界命题及充分高精度时的秩。小数位只给区间 |
+| [UniformBlocks.lean](lean/UniformBlocks.lean) · [NoScaleBase.lean](lean/NoScaleBase.lean) | `Saving.uniformBlocks`、`Saving.NoScale.build` | 在保持目标不变的条件下构造整数输入与整数高次系数，控制误差 |
+| [NoScaleCore.lean](lean/NoScaleCore.lean) | `Saving.NoScale.grid`、`roundCP` | 网格指数和舍入误差，保留等输入分解 |
+| [CenteredBounds.lean](lean/CenteredBounds.lean) · [RankCertificate.lean](lean/RankCertificate.lean) | `Saving.Centered.dataSeven`、`dataFifteen`、`entrySeven`、`entryFifteen`、`Saving.borderCertificate` | 两组节点整性与数值界、给定输入界和系数界的逐项估计、通用边界秩证书。第 4 节将引理用于特定异或公式的连接步骤仍在纸面 |
+| [GridPenalty.lean](lean/GridPenalty.lean) | `Saving.Template.Walsh.walshGridPenalty` | 给定投影系数以指定速率接近非二进有理极限时的位数障碍。第 5 节的具体代入见论文 |
+| [WeightedSuffices.lean](lean/WeightedSuffices.lean) · [WeightedMinimal.lean](lean/WeightedMinimal.lean) | `Saving.WalshScale.weightedScale`、`weightedMinimum` | 对二进有理节点，原加权模板内最小倍数的整除证明和构造 |
 | [RankSavingBlocks.lean](RankSavingBlocks.lean) | `Saving.theoremA`、`Saving.theoremB` | 原始秩、分块构造、复 CP 分解、网格、相对 Frobenius 误差、临界高度和更小秩的排除。定理 A 还给出误差与位数的匹配下界 |
 | [RankSavingBounds.lean](RankSavingBounds.lean) | `Saving.borderCap`、`Saving.rationalLower` | 由复边界秩推出展开秩限制。通过整数变基、行列式体积、重根及模二论证，在原坐标得到统一的有限不等式 |
 | [RankSavingScale.lean](RankSavingScale.lean) | `Saving.WalshScale.xorSharp` | 任意比特数的 Walsh 展开、阶乘分母、网格平移，以及把固定缩放降到阶乘的奇数部分 |
@@ -126,9 +134,10 @@ python3 "$MATH_DIR/check_weighted.py"
 
 源码把第一输入放在最后一个参数，即 `T y z i` 对应 $`T_{iyz}`$。取 $`r=n+1`$、$`m=l(n+1)`$、$`Q=2^q`$、$`x=Q^{1/r}`$。高度用任意满足 $`H\ge1`$ 且逐项覆盖 $`|B|`$ 的上界表示，因此结论也适用于最小的这类上界。相对误差用交叉相乘的 Frobenius 范数不等式表达。下界甚至允许省去 $`QA`$ 整数这一条件。
 
+- `Saving.NoScale.matched` 直接在 $`T`$ 上给出 $`p\le\min(q,3\lceil q/r\rceil)`$ 及相同两项预算，`tight` 同时排除更低的复边界秩，后者只对充分大的 $`q`$ 保证。`unscaled` 无需目标本身逐项为整数。
 - `attainable`、`rounding` 给出一个固定常数 $`C`$ 和所有 $`q\ge6`$ 的分解，满足 $`H\le Cx`$、$`x\varepsilon\le C`$、$`p\le 2\lceil q/r\rceil`$。
 - `heightLaw` 给出误差足够小时的 $`x\le WH`$，并在任意固定临界预算 $`H\le Mx`$ 下排除边界秩 $`m-1`$ 及以下。
 - `precisionLaw` 在 $`H\le Mx`$ 时给出 $`1\le Wx\varepsilon`$。若还满足 $`x\varepsilon\le M`$，则对每个可用的网格指数 $`p`$ 有 $`2q\le r(p+a)`$。$`W,a`$ 与 $`q`$ 无关。
 - `WalshScale.shifted` 给出另一套网格。若需吸收 $`2^s`$，则 $`q\ge6+5s`$ 足够，位数为 $`s+2\lceil(q+s)/r\rceil`$。三比特中心化节点另有更小的构造门槛 $`q\ge15`$。
 
-**边界**　定理 B 对一般循环块只给出误差和位数的上界。45 倍的必要性已推广到[加权模板](Weighted-Walsh-Interpolation.md)，形式化按单个正交块陈述。构造可用于 $`q\ge15`$，七项最优性只保证对充分大的 $`q`$ 成立。现有结果未判定所有有限 $`q`$ 的最佳值，也未排除模板以外的未缩放构造。
+**边界**　定理 B 对一般循环块只给出误差和位数的上界。45 倍的必要性已推广到[加权模板](Weighted-Walsh-Interpolation.md)，形式化按单个正交块陈述。构造可用于 $`q\ge15`$，七项最优性只保证对充分大的 $`q`$ 成立。[后续定理](Unscaled-Rank-Saving.md)已在模板之外去掉固定缩放，仍未判定一般无缩放分解的最优位数或所有有限 $`q`$ 的最优秩。

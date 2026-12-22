@@ -14,6 +14,9 @@ ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 MIN_REPORTS = {
     "RankSavingLaw": 8, "RankSavingBounds": 8, "RankSavingBlocks": 13,
     "RankSavingScale": 6, "RankSavingXor": 4, "S3SixTerm": 2,
+    "UniformBlocks": 1, "NoScaleCore": 2, "NoScaleBase": 2, "Unscaled": 4,
+    "RankCertificate": 1, "CenteredBounds": 4,
+    "GridPenalty": 2, "WeightedSuffices": 5, "WeightedMinimal": 3,
     "RankSavingWeighted": 4, "RankSavingFour": 10,
     "OLS3Upper": 4, "OLS3ComplexUpper": 2, "OLSPfaffian": 2,
     "OLSPfaffianRat": 2, "OLSTerminal": 48,

@@ -11,6 +11,8 @@
 | 三比特，8 项降至 7 项 | 45 | 45 | 45 |
 | 四比特，16 项降至 15 项 | 42,567,525 | 14,189,175 | 1,576,575 |
 
+**后续进展**　[输出舍入构造](Unscaled-Rank-Saving.md)已在两种维数上达到 $`L=1`$ 和相同的高度、误差量级，所用网格更细。它改变了第 1 节的输出及误差公式，因此与表中的模板下界相容。
+
 ## 1. 构造及其允许的变化
 
 令 $`D=2^d=r+1`$，$`r\ge3`$。用 $`j`$ 表示常数 1 向量，$`f_i`$ 为其余 $`r`$ 个未经归一化的 Walsh 特征。异或表为
@@ -151,8 +153,8 @@ c=\frac{119200376319231601624103}{6596029440}.
 
 - [RankSavingWeighted.lean](lean/RankSavingWeighted.lean) 的 `Saving.Template.weightedObstruction` 从原坐标的整性推出七项和十五项的两个具体整除结论，以及任意二进有理节点的平方整除条件。`weightedPrime` 证明逐个奇素数的障碍。形式化允许更一般的输出扰动，只要求两项混合系数和输入权重的乘积等于 $`\lambda_i^2`$。
 - [RankSavingFour.lean](lean/RankSavingFour.lean) 的 `Saving.Four.optimalFour` 使用上述十五个节点，从系数整性和 Walsh 恒等式推到原坐标的复 CP 分解、网格、相对误差、三个量级及充分大精度下的秩。两个模块分别证明必要性和可达性。公式与下界模块参数的对应由第 1、2 节给出。
-- 定理 2 的一般充分性在本文给出纸面证明。[精确复算](check_weighted.py)检查 $`r=3,7,15,31`$ 的整数节点、非对称七项例子和十五项有理节点。一般充分性尚未形式化。
+- [WeightedSuffices.lean](lean/WeightedSuffices.lean) 给出定理 2 的一般构造。[WeightedMinimal.lean](lean/WeightedMinimal.lean) 的 `Saving.WalshScale.weightedMinimum` 将整除下界与达到该缩放的构造合并。[精确复算](check_weighted.py)检查 $`r=3,7,15,31`$ 的整数节点、非对称七项例子和十五项有理节点。
 
-**仍然开放**　对 $`r\ge31`$ 的任意有理节点，式 (2) 是否总能达到？不限定 Walsh 插值形式时，三比特和四比特各自最小的固定缩放是多少？
+**仍然开放**　对 $`r\ge31`$ 的任意有理节点，式 (2) 是否总能达到？脱离模板后，能否在 $`L=1`$ 时仍用 $`2q/r+O(1)`$ 位达到同样的高度和误差量级？
 
 **来源与分工**　沿用[原稿](Rank-Saving-Law.md)的双重误差模型和插值恒等式。JA20261201 选定研究方向与目标，GPT 推导、编程和起草。本文不主张首创。
