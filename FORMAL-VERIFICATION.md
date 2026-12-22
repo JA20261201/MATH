@@ -70,3 +70,27 @@ python3 replay-source.py --mathlib /path/to/mathlib --src sources --out replay -
 
 脚本从源码依照导入顺序构建，并保留逐模块日志。请用一个新的 `--out` 目录做干净复验。
 
+
+## Rank Saving Law
+
+[论文](Rank-Saving-Law.md) · [Lean 源码](RankSavingLaw.lean) · [整数复算](verify_rank_law.py)
+
+使用 Lean **4.37.1**，仅导入 Std。下载源码后在同一目录运行下列命令。第二行适用于 Linux 或 macOS，并要求同版 lean 和 leanchecker 在 PATH 中。
+
+```sh
+lean -DwarningAsError=true -o RankSavingLaw.olean RankSavingLaw.lean
+LEAN_PATH=. leanchecker -v RankSavingLaw
+```
+
+定理均在 `RankSaving` 命名空间内，源码末尾及各节列出公理依赖。八个入口只依赖 Lean 的常用公理 `propext`、`Classical.choice`、`Quot.sound`。
+
+| 入口 | 核验内容 |
+| --- | --- |
+| `rankSaving` | 对任意非空互异有理节点列表和任意有理坐标，证明第 4 节的完整逐坐标恒等式。包含权重矩和中间幂次消去 |
+| `grid` | 整数系数下，从两条尺度整除条件推出网格及高次项整除 |
+| `sevenNecessity`、`sevenIff` | 对任意整数参数，存在七个互异有理节点满足两组权重整性条件，当且仅当 45 整除缩放倍数。充分性使用中心化节点 |
+| `walshObstruction` | 从第 6 节两类 Walsh 坐标清分母后的等式推出 45 整除缩放倍数。坐标等式作为假设输入 |
+| `sevenProducts`、`symmetric` | 指定三比特近似有共用的七个有理外积，前两轴对称 |
+| `xor45` | 对全部三比特坐标及每个 $q\ge15$，取 $t=2^{\lfloor(q+13)/7\rfloor}$，证明 $2^q A$ 逐项为整数，且 $A=45T+2^q B+(a+tc)/(128t^2)$，其中 $B$ 为整数，整数 $a,c$ 只依赖坐标 |
+
+**尚未覆盖**　一般张量的变基和分块、复数单位根构造、从任意原坐标网格推导两类 Walsh 假设的完整过程、范数与高度的渐近估计、定理 A 和 B 的最优性下界。七项分解给出上界，未形式化七项最优。复算脚本与 Lean 各自独立运行。
