@@ -4,6 +4,10 @@
 
 ## 核验总览
 
+[自动验证记录](https://github.com/JA20261201/MATH/actions/workflows/verify.yml) · [工作流源码](.github/workflows/verify.yml) · [Lean 源码索引](lean/README.md)
+
+每次向 main 推送或提交以 main 为目标的拉取请求时，分别执行两组检查。第一组验证文档约定、相对链接和七份精确复算脚本。第二组按固定版本编译根目录和 lean 子目录的模块，核对公理依赖并重放证明。工作流不运行压缩包里的外部搜索器，也不判定稿件是否首创。
+
 | 研究问题 | 上界构造 | 下界障碍 | 原问题与证明的衔接 |
 | --- | --- | --- | --- |
 | [降秩定理 A、B](#rank-saving-law) | Lean，复 CP 分解和网格 | Lean，A 的三项下界及 B 的高度下界 | Lean，复边界秩到展开，再回到原坐标 |
@@ -50,13 +54,13 @@
 
 [新版论文](OLS3-Exact-Rank.md)的六项构造和部分下界步骤已通过 Lean 4.37.0，并在 [4.37.1 下从源码重验](lean/README.md)。见[证书与复验说明](OLS3-Verification.zip)。检查包括任意正整数尺度（含所有二进制精度）的复数六项外积分解、81 格的整数网格恒等式、误差平方和 9、六阶 Pfaffian 与行列式恒等式，以及 48 个终筛输入的有限模运算证明。终筛输入可从完整复算生成，逐字节重建。上游枚举覆盖性、张量秩与切片条件之间的数学归约，以及完整精确秩定理尚未端到端形式化。
 
-[原始复算包](OLS3-Reproduction.zip)已重跑全部阶段，并用独立程序复核末端。$`q\ge3`$ 的最终候选为零；$q=2$ 有四个未排除残差轨道，$q=1,2$ 的精确秩尚未确定。几何与整数论证没有被脚本输出替代。
+[原始复算包](OLS3-Reproduction.zip)已重跑全部阶段，并用独立程序复核末端。$`q\ge3`$ 的最终候选为零；$`q=2`$ 有四个未排除残差轨道，$`q=1,2`$ 的精确秩尚未确定。几何与整数论证没有被脚本输出替代。
 
 ## S₃
 
 独立证书 [S3SixTerm.lean](S3SixTerm.lean) 已用 Lean **4.37.1**（无需 Mathlib）核验：
 
-- `sixTermCoefficientIdentity`：在 $`\mathbb{Z}[W]/(W^2+W+1)`$ 中，六项构造按 $Q$ 的三个次数逐项系数相等。
+- `sixTermCoefficientIdentity`：在 $`\mathbb{Z}[W]/(W^2+W+1)`$ 中，六项构造按 $`Q`$ 的三个次数逐项系数相等。
 - `residualHasEighteenUnits`：缩放后的小误差恰有 18 个单位条目。
 
 运行 `lean S3SixTerm.lean`。未使用 `sorry` 或 `native_decide`。复数 CP 秩解释、精确下界及 [16 位充分门槛](S3-Precision-Threshold-16.md) 不属于这个 Lean 证书；下界可用独立的整数和模运算脚本复算。
@@ -120,11 +124,11 @@ python3 "$MATH_DIR/check_weighted.py"
 
 ### 如何对照论文
 
-源码把第一输入放在最后一个参数，即 `T y z i` 对应 $`T_{iyz}`$。取 $r=n+1$、$m=l(n+1)$、$Q=2^q$、$x=Q^{1/r}$。高度用任意满足 $`H\ge1`$ 且逐项覆盖 $`|B|`$ 的上界表示，因此结论也适用于最小的这类上界。相对误差用交叉相乘的 Frobenius 范数不等式表达。下界甚至允许省去 $QA$ 整数这一条件。
+源码把第一输入放在最后一个参数，即 `T y z i` 对应 $`T_{iyz}`$。取 $`r=n+1`$、$`m=l(n+1)`$、$`Q=2^q`$、$`x=Q^{1/r}`$。高度用任意满足 $`H\ge1`$ 且逐项覆盖 $`|B|`$ 的上界表示，因此结论也适用于最小的这类上界。相对误差用交叉相乘的 Frobenius 范数不等式表达。下界甚至允许省去 $`QA`$ 整数这一条件。
 
-- `attainable`、`rounding` 给出一个固定常数 $C$ 和所有 $`q\ge6`$ 的分解，满足 $`H\le Cx`$、$`x\varepsilon\le C`$、$`p\le 2\lceil q/r\rceil`$。
-- `heightLaw` 给出误差足够小时的 $`x\le WH`$，并在任意固定临界预算 $`H\le Mx`$ 下排除边界秩 $m-1$ 及以下。
-- `precisionLaw` 在 $`H\le Mx`$ 时给出 $`1\le Wx\varepsilon`$。若还满足 $`x\varepsilon\le M`$，则对每个可用的网格指数 $p$ 有 $`2q\le r(p+a)`$。$W,a$ 与 $q$ 无关。
-- `WalshScale.shifted` 给出另一套网格。若需吸收 $2^s$，则 $`q\ge6+5s`$ 足够，位数为 $`s+2\lceil(q+s)/r\rceil`$。三比特中心化节点另有更小的构造门槛 $`q\ge15`$。
+- `attainable`、`rounding` 给出一个固定常数 $`C`$ 和所有 $`q\ge6`$ 的分解，满足 $`H\le Cx`$、$`x\varepsilon\le C`$、$`p\le 2\lceil q/r\rceil`$。
+- `heightLaw` 给出误差足够小时的 $`x\le WH`$，并在任意固定临界预算 $`H\le Mx`$ 下排除边界秩 $`m-1`$ 及以下。
+- `precisionLaw` 在 $`H\le Mx`$ 时给出 $`1\le Wx\varepsilon`$。若还满足 $`x\varepsilon\le M`$，则对每个可用的网格指数 $`p`$ 有 $`2q\le r(p+a)`$。$`W,a`$ 与 $`q`$ 无关。
+- `WalshScale.shifted` 给出另一套网格。若需吸收 $`2^s`$，则 $`q\ge6+5s`$ 足够，位数为 $`s+2\lceil(q+s)/r\rceil`$。三比特中心化节点另有更小的构造门槛 $`q\ge15`$。
 
-**边界**　定理 B 对一般循环块只给出误差和位数的上界。45 倍的必要性已推广到[加权模板](Weighted-Walsh-Interpolation.md)，形式化按单个正交块陈述。构造可用于 $`q\ge15`$，七项最优性只保证对充分大的 $q$ 成立。现有结果未判定所有有限 $q$ 的最佳值，也未排除模板以外的未缩放构造。
+**边界**　定理 B 对一般循环块只给出误差和位数的上界。45 倍的必要性已推广到[加权模板](Weighted-Walsh-Interpolation.md)，形式化按单个正交块陈述。构造可用于 $`q\ge15`$，七项最优性只保证对充分大的 $`q`$ 成立。现有结果未判定所有有限 $`q`$ 的最佳值，也未排除模板以外的未缩放构造。

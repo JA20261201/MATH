@@ -13,8 +13,8 @@ LINK = re.compile(r'\[[^\]]*\]\(([^\s)]+)(?:\s+"[^"]*")?\)')
 def check_math(where, body):
     if not body or body != body.strip() or "`" in body or "$" in body:
         raise ValueError(f"{where} malformed math delimiters or padding")
-    if re.search(r"\\operatorname\b(?!\*?\s*\{)", body):
-        raise ValueError(f"{where} missing braces after operatorname")
+    if re.search(r"\\operatorname\b", body):
+        raise ValueError(f"{where} use mathrm in place of operatorname on GitHub")
     depth = 0
     for brace in re.findall(r"(?<!\\)[{}]", body):
         depth += 1 if brace == "{" else -1
@@ -41,9 +41,11 @@ def scan(path, links):
                 body.append(line)
             continue
         marker = re.match(r"^(`{3,}|~{3,})(.*)$", text)
-        if marker or text == "$$":
-            fence = marker[1] if marker else "$$"
-            math_block = not marker or marker[2].strip() == "math"
+        if text == "$$":
+            raise ValueError(f"{where} use a fenced math block to preserve matrix rows")
+        if marker:
+            fence = marker[1]
+            math_block = marker[2].strip() == "math"
             start, body = where, []
             continue
 
@@ -52,6 +54,8 @@ def scan(path, links):
             if expr is not None:
                 if expr.startswith("`") and expr.endswith("`"):
                     expr = expr[1:-1]
+                else:
+                    raise ValueError(f"{where} use GitHub backtick-delimited inline math")
                 check_math(where, expr)
                 count += 1
             elif not token[1] and token[0] != r"\$":
@@ -76,7 +80,7 @@ def scan(path, links):
 def main():
     links, headings = [], {}
     formulas = 0
-    for path in sorted(ROOT.glob("*.md")):
+    for path in sorted(ROOT.glob("*.md")) + sorted((ROOT / "lean").glob("*.md")):
         headings[path], count = scan(path, links)
         formulas += count
     if not headings:
