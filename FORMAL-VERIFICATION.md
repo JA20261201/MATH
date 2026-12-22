@@ -70,27 +70,43 @@ python3 replay-source.py --mathlib /path/to/mathlib --src sources --out replay -
 
 脚本从源码依照导入顺序构建，并保留逐模块日志。请用一个新的 `--out` 目录做干净复验。
 
-
 ## Rank Saving Law
 
-[论文](Rank-Saving-Law.md) · [Lean 源码](RankSavingLaw.lean) · [整数复算](verify_rank_law.py)
+[论文与证明](Rank-Saving-Law.md) · [从源码复验](check_rank_saving.sh) · [独立整数检查](verify_rank_law.py)
 
-使用 Lean **4.37.1**，仅导入 Std。下载源码后在同一目录运行下列命令。第二行适用于 Linux 或 macOS，并要求同版 lean 和 leanchecker 在 PATH 中。
+**定理 A、B 已通过 Lean 4.37.1 核验。** 使用 Mathlib v4.37.1。五个源码模块从空的临时目录构建，编译时将警告视为错误，再用 `leanchecker` 逐个重放。39 个列出公理依赖的入口仅报告 `propext`、`Classical.choice`、`Quot.sound`。这些检查验证形式命题的推导，首创性及学术评价仍需独立审查。
 
-```sh
-lean -DwarningAsError=true -o RankSavingLaw.olean RankSavingLaw.lean
-LEAN_PATH=. leanchecker -v RankSavingLaw
+### 复验
+
+在 Linux 或 macOS 上安装与仓库版本匹配的 Lean，准备 Mathlib v4.37.1 的检出目录。将下表五份 Lean 源码和脚本放在同一目录。以下示例假设当前目录为 MATH，Mathlib 是相邻目录。
+
+```bash
+MATH_DIR="$PWD"
+cd ../mathlib4
+lake exe cache get
+lake env bash "$MATH_DIR/check_rank_saving.sh"
+python3 "$MATH_DIR/verify_rank_law.py"
 ```
 
-定理均在 `RankSaving` 命名空间内，源码末尾及各节列出公理依赖。八个入口只依赖 Lean 的常用公理 `propext`、`Classical.choice`、`Quot.sound`。
+脚本只将这五份源码复制到新的临时目录，验证后自动清理。最后的 Python 命令独立检查 30 个多项式张量、46,800 个坐标和 140,400 次网格条件，并复算三比特实例的七种余数。仅复验旧版有理计算时，`RankSavingLaw.lean` 可单独用 Lean 4.37.1 和 Std 编译。
 
-| 入口 | 核验内容 |
-| --- | --- |
-| `rankSaving` | 对任意非空互异有理节点列表和任意有理坐标，证明第 4 节的完整逐坐标恒等式。包含权重矩和中间幂次消去 |
-| `grid` | 整数系数下，从两条尺度整除条件推出网格及高次项整除 |
-| `sevenNecessity`、`sevenIff` | 对任意整数参数，存在七个互异有理节点满足两组权重整性条件，当且仅当 45 整除缩放倍数。充分性使用中心化节点 |
-| `walshObstruction` | 从第 6 节两类 Walsh 坐标清分母后的等式推出 45 整除缩放倍数。坐标等式作为假设输入 |
-| `sevenProducts`、`symmetric` | 指定三比特近似有共用的七个有理外积，前两轴对称 |
-| `xor45` | 对全部三比特坐标及每个 $q\ge15$，取 $t=2^{\lfloor(q+13)/7\rfloor}$，证明 $2^q A$ 逐项为整数，且 $A=45T+2^q B+(a+tc)/(128t^2)$，其中 $B$ 为整数，整数 $a,c$ 只依赖坐标 |
+### 证明入口
 
-**尚未覆盖**　一般张量的变基和分块、复数单位根构造、从任意原坐标网格推导两类 Walsh 假设的完整过程、范数与高度的渐近估计、定理 A 和 B 的最优性下界。七项分解给出上界，未形式化七项最优。复算脚本与 Lean 各自独立运行。
+| 源码 | 主要入口 | 核验内容 |
+| --- | --- | --- |
+| [RankSavingBlocks.lean](RankSavingBlocks.lean) | `Saving.theoremA`、`Saving.theoremB` | 原始秩、分块构造、复 CP 分解、网格、相对 Frobenius 误差、临界高度和更小秩的排除。定理 A 还给出误差与位数的匹配下界 |
+| [RankSavingBounds.lean](RankSavingBounds.lean) | `Saving.borderCap`、`Saving.rationalLower` | 由复边界秩推出展开秩限制。通过整数变基、行列式体积、重根及模二论证，在原坐标得到统一的有限不等式 |
+| [RankSavingScale.lean](RankSavingScale.lean) | `Saving.WalshScale.xorSharp` | 任意比特数的 Walsh 展开、阶乘分母、网格平移，以及把固定缩放降到阶乘的奇数部分 |
+| [RankSavingXor.lean](RankSavingXor.lean) | `Saving.Xor.optimal45`、`Saving.Template.template45`、`Saving.Template.templateFactorial` | 45 倍实例的三项量级和七项最优性。对一个满足 Walsh 正交条件的模板块，直接从原坐标整性推出缩放的必要条件 |
+| [RankSavingLaw.lean](RankSavingLaw.lean) | `RankSaving.rankSaving`、`sevenIff`、`xor45`、`sevenProducts` | 任意互异有理节点的插值消去、七节点权重条件的充要判据，以及具体实例的逐坐标整性和七项分解 |
+
+### 如何对照论文
+
+源码把第一输入放在最后一个参数，即 `T y z i` 对应 $T_{iyz}$。取 $r=n+1$、$m=l(n+1)$、$Q=2^q$、$x=Q^{1/r}$。高度用任意满足 $H\ge1$ 且逐项覆盖 $|B|$ 的上界表示，因此结论也适用于最小的这类上界。相对误差用交叉相乘的 Frobenius 范数不等式表达。下界甚至允许省去 $QA$ 整数这一条件。
+
+- `attainable`、`rounding` 给出一个固定常数 $C$ 和所有 $q\ge6$ 的分解，满足 $H\le Cx$、$x\varepsilon\le C$、$p\le 2\lceil q/r\rceil$。
+- `heightLaw` 给出误差足够小时的 $x\le WH$，并在任意固定临界预算 $H\le Mx$ 下排除边界秩 $m-1$ 及以下。
+- `precisionLaw` 在 $H\le Mx$ 时给出 $1\le Wx\varepsilon$。若还满足 $x\varepsilon\le M$，则对每个可用的网格指数 $p$ 有 $2q\le r(p+a)$。$W,a$ 与 $q$ 无关。
+- `WalshScale.shifted` 给出另一套网格。若需吸收 $2^s$，则 $q\ge6+5s$ 足够，位数为 $s+2\lceil(q+s)/r\rceil$。三比特中心化节点另有更小的构造门槛 $q\ge15$。
+
+**边界**　定理 B 对一般循环块只给出误差和位数的上界。45 倍的必要性限于第 6 节的模板，形式化按单个正交块陈述。构造可用于 $q\ge15$，七项最优性只保证对充分大的 $q$ 成立。现有结果未判定所有有限 $q$ 的最佳值，也未排除模板以外的未缩放构造。

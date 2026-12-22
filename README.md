@@ -8,9 +8,9 @@
 
 ## 降秩比例与整数修正的代价
 
-[论文与证明](Rank-Saving-Law.md) · [精确整数检查](verify_rank_law.py) · [Lean 4.37.1 源码](RankSavingLaw.lean) · [核验范围](FORMAL-VERIFICATION.md#rank-saving-law) · 未经同行评审
+[论文与证明](Rank-Saving-Law.md) · [精确整数检查](verify_rank_law.py) · [Lean 定理 A、B](RankSavingBlocks.lean) · [核验范围与复验命令](FORMAL-VERIFICATION.md#rank-saving-law) · 未经同行评审
 
-每组从 $r+1$ 项降到 $r$ 项，整数修正需要多大？对每个固定整数 $r\ge2$，新稿给出达到高度下界的张量族。对具有有理对角分解的目标，允许一次与精度无关的固定整数缩放后，在输入对称的条件下得到三项最优量级。
+每组从 $r+1$ 项降到 $r$ 项，整数修正需要多大？对每个固定整数 $r\ge2$，本文给出达到高度下界的张量族。对具有有理对角分解的目标，允许一次与精度无关的固定整数缩放后，在输入对称的条件下得到三项最优量级。
 
 | 临界修正高度 | 该高度下的最小相对误差 | 同时满足两项预算的最少小数位数 |
 | --- | --- | --- |
@@ -18,7 +18,9 @@
 
 **三比特异或的例子**　把目标固定放大 45 倍，可从八项降到七项。论文第 6 节证明，在文中指定的固定有理节点插值构造内，缩放倍数必须是 45 的倍数。其他方法能否直接处理未缩放目标仍待解决。
 
-Lean 已核验有理节点插值恒等式、七节点权重条件与三比特构造在 $q\ge15$ 时的七项分解和网格等式。一般渐近最优性仍为纸面证明。
+**Lean 4.37.1 已验证定理 A、B。** [一般下界](RankSavingBounds.lean)覆盖输入对称的复边界秩。[分块构造](RankSavingBlocks.lean)给出实际的复 CP 分解。定理 B 只断言高度最优，误差和小数位数给出上界。
+
+[任意比特数的异或推论](RankSavingScale.lean)与[三比特实例和模板限制](RankSavingXor.lean)也已验证。45 倍实例在所有 $q\ge15$ 时有七项构造，对充分大的 $q$，其复 CP 秩和复边界秩都恰为 7。五个模块可用[同一脚本](check_rank_saving.sh)从源码复验。
 
 ## OLS3 的精确秩
 
@@ -49,6 +51,7 @@ Lean 已核验六项构造、部分代数恒等式和末轮 48 个输入的模�
 
 ## 复算与源码
 
+- **降秩比例**的[五模块复验脚本](check_rank_saving.sh)与[说明](FORMAL-VERIFICATION.md#rank-saving-law)覆盖定理 A、B 和异或推论。
 - **拉丁方、等精度异或与圆锥曲线**共用 [Lean 4.37.1 证明包](MATH-Lean-proofs.zip) 和[源码复验说明](FORMAL-VERIFICATION.md)。OLS3 和 S₃ 的独立证书使用 Lean 4.37.0。
 - **异或张量**有[等精度论文 PDF](XOR-Tensor-Rank-at-Equal-Precision.pdf)、[构造验证脚本](verify_xor_rank.py)、[整数修正论文源码与脚本](Height-Rigidity-source.zip)和[精度权衡论文源码与脚本](XOR-Height-Tradeoff-source.zip)。
 - **圆锥曲线**提供 [v1.1 LaTeX 源码](Conics-and-Two-Error-Rank-v1.1.tex)，另保留 [v1.0 论文](Conics-and-Two-Error-Rank.pdf)与[原版数值检查](check_conics.py)。
