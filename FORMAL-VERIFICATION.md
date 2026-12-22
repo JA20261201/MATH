@@ -1,10 +1,14 @@
 # 形式化验证的范围
 
-Lean **4.37.1**；Mathlib **v4.37.1**，提交
+[返回首页](README.md) · [下载拉丁方、等精度异或与圆锥曲线证明包](MATH-Lean-proofs.zip)
+
+前三节使用 Lean **4.37.1**；Mathlib **v4.37.1**，提交
 `58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf`。验证的是下列明确陈述，
 不等于同行评审、首创审查，也不覆盖仓库里另外两篇异或张量手稿。
 
 ## Latin square
+
+[拉丁方张量的秩稳定性](Latin-Square-Tensor-Rank.md)
 
 - `LatinTheorem.finite_tensor_bound_unscaled` 对应拉丁方论文定理 1：给定二进制网格、模误差和 Frobenius 误差，验证复 CP 秩的定量下界。
 - `LatinMatrix.finite_rank_bound` 对应引理 2 的单个矩阵下界。
@@ -12,11 +16,15 @@ Lean **4.37.1**；Mathlib **v4.37.1**，提交
 
 ## XOR
 
+[等精度异或张量论文](XOR-Tensor-Rank-at-Equal-Precision.md)
+
 - `XorMain.theorem_one_construction`：对应 *XOR Tensor Rank at Equal Precision* v1.1 定理 1 的构造部分，至少两位，$q\ge 7$，秩至多精确秩的四分之三。
 - `XorRealInterval.original_lower`：对应同一定理的一般下界，使用实数误差容差，不要求近似张量对称。
 - `XorRealInterval.original_endpoint`、`XorRealInterval.eta_original_bound`：对应两位、$q\ge 8$ 时的精确最小秩区间及构造的误差上界。
 
 ## Conics
+
+[圆锥曲线论文 v1.1](Conics-and-Two-Error-Rank-v1.1.pdf)
 
 - `ConicsClassification.theorem_one`、`ConicsClassification.theorem_one_all_four_ranks`：对应 v1.1 定理 1，在较低的充分精度门槛下，按整数平方和判据分别得到 3 或 4。包括有理、实数、复数 CP 秩和复边界秩；没有对整数修正大小加上额外的下界假设。
 - `ConicsSharpObstruction.zero_pair_sharp`：对应证明中的强形式障碍。下界在复边界秩下成立，不靠假设有理分解。
@@ -38,9 +46,11 @@ Lean **4.37.1**；Mathlib **v4.37.1**，提交
 - `sixTermCoefficientIdentity`：在 $\mathbb{Z}[W]/(W^2+W+1)$ 中，六项构造按 $Q$ 的三个次数逐项系数相等。
 - `residualHasEighteenUnits`：缩放后的小误差恰有 18 个单位条目。
 
-运行 `lean S3SixTerm.lean`。未使用 `sorry` 或 `native_decide`。复数 CP 秩解释、精确下界及 [16 位充分门槛](S3-Precision-Threshold-16.md) 不属于这个 Lean 证书；下界可用独立的整数和模运算脚本复算。[四阶正交拉丁方笔记](OLS3-seven-terms.md) 目前没有 Lean 证书。
+运行 `lean S3SixTerm.lean`。未使用 `sorry` 或 `native_decide`。复数 CP 秩解释、精确下界及 [16 位充分门槛](S3-Precision-Threshold-16.md) 不属于这个 Lean 证书；下界可用独立的整数和模运算脚本复算。
 
 ## 原三篇从源码复验
+
+本节适用于拉丁方、等精度异或与圆锥曲线。
 
 把证明包解压，分别准备指定版 Lean 和 Mathlib。让 `lean --version` 与
 `lake env lean --version` 都显示 4.37.1；在 Mathlib 目录执行 `lake exe cache get`。
