@@ -34,10 +34,10 @@ private theorem sep_ext (s : B ⊆ V) (u : C ⊆ V) (gap : Gap R B C)
   rw [card_union_of_disjoint dis, (g b (s bb)).1, ← bd_card R js] at h
   omega
 
-private theorem sep_cover (s : B ⊆ V) (u : C ⊆ V) (gap : Gap R B C)
+private theorem sep_cover (o : Oriented R V) (s : B ⊆ V) (u : C ⊆ V) (gap : Gap R B C)
     (g : Reg R V r) (p : Blocks R V r) (hj : J ∈ p.parts)
     (nt : (B ∩ J).Nonempty) (large : p.h ≤ r) (cm : p.κ < C.card)
-    (tight : (bd R V B).card + p.κ + p.a < 2*r) :
+    (tight : (bd R V B).card + p.κ + p.a ≤ 2*r) :
     bd R V J ⊆ bd R V (B ∩ J) := by
   obtain ⟨js,_,_,_,jk⟩ := p.part J hj
   have bu := union_subset s js
@@ -45,11 +45,15 @@ private theorem sep_cover (s : B ⊆ V) (u : C ⊆ V) (gap : Gap R B C)
     (sep_ext s u gap g p hj nt large cm)
   have sm := submod R s js
   obtain ⟨b,hb⟩ := nt
-  have reachB : out R V b ⊆ reach R V (B ∩ J) := by
+  have bv := s (mem_inter.mp hb).1
+  have bb : b ∉ out R V b := fun h =>
+    o b bv b bv (mem_filter.mp h).2 (mem_filter.mp h).2
+  have reachB : insert b (out R V b) ⊆ reach R V (B ∩ J) := by
+    refine insert_subset (mem_filter.mpr ⟨bv,.inl hb⟩) ?_
     intro v hv
     exact mem_filter.mpr ⟨(mem_filter.mp hv).1,.inr ⟨b,hb,(mem_filter.mp hv).2⟩⟩
   have lb := card_le_card reachB
-  rw [(g b (s (mem_inter.mp hb).1)).1, ← bd_card R (inter_subset_left.trans s)] at lb
+  rw [card_insert_of_notMem bb, (g b bv).1, ← bd_card R (inter_subset_left.trans s)] at lb
   have big : p.κ + p.a < (B ∩ J).card + r := by omega
   intro v hv
   obtain ⟨vr,vj⟩ := mem_sdiff.mp hv
@@ -86,7 +90,7 @@ private theorem sep_cover (s : B ⊆ V) (u : C ⊆ V) (gap : Gap R B C)
 private theorem mixed_bd (o : Oriented R V) (f : Free R V) (p : Blocks R V r)
     (hj : J ∈ p.parts) (mix : (C ∩ J).Nonempty) (nt : (B ∩ J).Nonempty)
     (gap : Gap R B C) (cov : bd R V J ⊆ bd R V (B ∩ J))
-    (large : p.h ≤ 6*p.a) : 2*p.κ + p.a < 2*(bd R V (B ∩ J)).card := by
+    (large : p.h ≤ 6*p.a+1) : 2*p.κ + p.a < 2*(bd R V (B ∩ J)).card := by
   obtain ⟨js,jh,jt,jg,jk⟩ := p.part J hj
   have ext : (reach R J (B ∩ J)).card < J.card := by
     apply card_lt_card
@@ -97,7 +101,7 @@ private theorem mixed_bd (o : Oriented R V) (f : Free R V) (p : Blocks R V r)
     rcases (mem_filter.mp (sub cj)).2 with h|⟨v,hv,e⟩
     · exact disjoint_left.mp gap.1 (mem_inter.mp h).1 cc
     · exact gap.2 v (mem_inter.mp hv).1 c cc e
-  have ib := inner_expand (o.sub js) (f.sub js) jt jg (by omega)
+  have ib := inner_expand_sharp (o.sub js) (f.sub js) jt jg (by omega)
     (by have := p.hp; omega) inter_subset_right nt ext
   have sub : bd R V J ∪ bd R J (B ∩ J) ⊆ bd R V (B ∩ J) := by
     refine union_subset cov ?_
@@ -111,7 +115,7 @@ private theorem mixed_bd (o : Oriented R V) (f : Free R V) (p : Blocks R V r)
   omega
 
 private theorem unique_mix (o : Oriented R V) (f : Free R V) (p : Blocks R V r)
-    (s : B ⊆ V) (gap : Gap R B C) (large : p.h ≤ 6*p.a)
+    (s : B ⊆ V) (gap : Gap R B C) (large : p.h ≤ 6*p.a+1)
     (low : (bd R V B).card < p.κ + p.a)
     (cov : ∀ J ∈ p.parts, (B ∩ J).Nonempty → bd R V J ⊆ bd R V (B ∩ J))
     (Q : Finset α) (qv : Q ⊆ V) (bq : B ⊆ Q) (small : Q.card + p.κ ≤ V.card)
@@ -147,10 +151,10 @@ private theorem unique_mix (o : Oriented R V) (f : Free R V) (p : Blocks R V r)
   omega
 
 /-- Compress the occupied blocks to a single mixed block. -/
-private theorem compress (o : Oriented R V) (f : Free R V) (p : Blocks R V r)
+theorem compress (o : Oriented R V) (f : Free R V) (p : Blocks R V r)
     (s : B ⊆ V) (u : C ⊆ V) (gap : Gap R B C)
     (cov : ∀ J ∈ p.parts, (B ∩ J).Nonempty → bd R V J ⊆ bd R V (B ∩ J))
-    (large : p.h ≤ 6*p.a) (low : (bd R V B).card < p.κ + p.a)
+    (large : p.h ≤ 6*p.a+1) (low : (bd R V B).card < p.κ + p.a)
     (eq : V.card = 3*p.κ + p.h) (kh : p.h ≤ p.κ)
     (bm : p.κ < B.card) (cm : p.κ < C.card) :
     ∃ J ∈ p.parts, B.card ≤ (B ∩ J).card + p.κ ∧ C.card ≤ (C ∩ J).card + p.κ := by
@@ -234,11 +238,11 @@ private theorem compress (o : Oriented R V) (f : Free R V) (p : Blocks R V r)
 private theorem descend (o : Oriented R V) (f : Free R V) (g : Reg R V r)
     (s : B ⊆ V) (u : C ⊆ V) (gap : Gap R B C)
     (b : V.card < 2*B.card + C.card) (c : V.card < B.card + 2*C.card)
-    (bad : 4*V.card ≤ 3*(B.card+C.card)+6*r) (vr : 3*r < V.card)
+    (bad : 4*V.card ≤ 3*(B.card+C.card)+6*r+1) (vr : 3*r < V.card)
     (p : Blocks R V r) :
     ∃ (J : Finset α) (a : ℕ), J ⊆ V ∧ J.card < V.card ∧ VT R J ∧ Reg R J a ∧
       J.card < 2*(B ∩ J).card + (C ∩ J).card ∧ J.card < (B ∩ J).card + 2*(C ∩ J).card ∧
-      4*J.card ≤ 3*((B ∩ J).card+(C ∩ J).card)+6*a := by
+      4*J.card ≤ 3*((B ∩ J).card+(C ∩ J).card)+6*a+1 := by
   have sg := gap_card s u gap
   have bn : B.Nonempty := card_pos.mp (by omega)
   have low := p.lower _ s bn (by have := bd_card R s; omega)
@@ -258,18 +262,19 @@ private theorem descend (o : Oriented R V) (f : Free R V) (g : Reg R V r)
   have kh := Nat.le_of_dvd (show 0 < p.κ by omega) p.kdiv
   have cov : ∀ K ∈ p.parts, (B ∩ K).Nonempty → bd R V K ⊆ bd R V (B ∩ K) := by
     intro K hK nt
-    exact sep_cover s u gap g p hK nt (by omega) (by omega) (by omega)
+    exact sep_cover o s u gap g p hK nt (by omega) (by omega) (by omega)
   obtain ⟨K,hK,bc,cc⟩ := compress o f p s u gap cov (by omega) (by omega)
     eq kh (by omega) (by omega)
   obtain ⟨ks,kc,kt,kg,_⟩ := p.part K hK
   exact ⟨K,p.a,ks,by omega,kt,kg,by omega,by omega,by omega⟩
 
-/-- If no arc goes from B to C and each side is larger than the
-unused remainder, their combined size obeys a strict separation bound. -/
-theorem cut (o : Oriented R V) (f : Free R V) (t : VT R V) (g : Reg R V r)
+/-- When both sides exceed the unused remainder the separation bound
+has at least two units of slack. The extra unit matters for orders
+congruent to one modulo three. -/
+theorem cut_sharp (o : Oriented R V) (f : Free R V) (t : VT R V) (g : Reg R V r)
     (s : B ⊆ V) (u : C ⊆ V) (gap : Gap R B C)
     (b : V.card < 2*B.card + C.card) (c : V.card < B.card + 2*C.card) :
-    3*(B.card+C.card)+6*r < 4*V.card := by
+    3*(B.card+C.card)+6*r+1 < 4*V.card := by
   induction n : V.card using Nat.strong_induction_on generalizing R V B C r with
   | ind n ih =>
     by_contra! bad
@@ -279,7 +284,7 @@ theorem cut (o : Oriented R V) (f : Free R V) (t : VT R V) (g : Reg R V r)
     have step : ∀ {Q : α → α → Prop} {L K : Finset α}, Oriented Q V → Free Q V →
         Reg Q V r → L ⊆ V → K ⊆ V → Gap Q L K →
         V.card < 2*L.card + K.card → V.card < L.card + 2*K.card →
-        4*V.card ≤ 3*(L.card+K.card)+6*r → Blocks Q V r → False := by
+        4*V.card ≤ 3*(L.card+K.card)+6*r+1 → Blocks Q V r → False := by
       intro Q L K oq fq gq ls ks lk bl ck bad' p
       obtain ⟨J,a,js,jl,jt,jg,bj,cj,opp⟩ := descend oq fq gq ls ks lk bl ck bad' vr p
       have gj : Gap Q (L ∩ J) (K ∩ J) :=
@@ -291,6 +296,16 @@ theorem cut (o : Oriented R V) (f : Free R V) (t : VT R V) (g : Reg R V r)
     · exact step o f g s u gap b c (by omega) p
     · exact step o.rev f.rev g.rev u s gap.rev (by omega) (by omega) (by omega) p
 
+/-- If no arc goes from B to C and each side is larger than the
+unused remainder, their combined size obeys a strict separation bound. -/
+theorem cut (o : Oriented R V) (f : Free R V) (t : VT R V) (g : Reg R V r)
+    (s : B ⊆ V) (u : C ⊆ V) (gap : Gap R B C)
+    (b : V.card < 2*B.card + C.card) (c : V.card < B.card + 2*C.card) :
+    3*(B.card+C.card)+6*r < 4*V.card := by
+  have := cut_sharp o f t g s u gap b c
+  omega
+
 end CH
 
+#print axioms CH.cut_sharp
 #print axioms CH.cut

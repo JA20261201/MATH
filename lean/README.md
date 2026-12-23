@@ -6,14 +6,17 @@
 
 [Three-part paper](../CH-Three-Parts.md) · [中文论文](../CH-Three-Parts.zh-CN.md) · [Earlier paper](../CH-Partitions.md) · [Verification](../FORMAL-VERIFICATION.md#directed-triangles)
 
-The graph development in the main check comprises 65 modules. The main three-part theorem allows arbitrary edges between parts under internal hypotheses. The general triangle conjecture is still open in this project.
+The graph development in the main check comprises 81 modules. The main three-part theorem allows arbitrary edges between parts under internal hypotheses. The general triangle conjecture is still open in this project.
 
 ### Unequal parts and finite orders
 
 [New paper](../CH-Finite-and-Unequal.md) · [中文论文](../CH-Finite-and-Unequal.zh-CN.md)
 
 - [CHInCap.lean](CHInCap.lean) bounds each indegree. [CHSingleCount.lean](CHSingleCount.lean) counts arcs entering the remainder. [CHSingleArithmetic.lean](CHSingleArithmetic.lean) compares the two directions. [CHSmallThird.lean](CHSmallThird.lean) proves `CH.triangle_small_third` including arbitrary nonempty transitive parts plus one or two extra vertices. [CHDenseArithmetic.lean](CHDenseArithmetic.lean) and [CHDenseThird.lean](CHDenseThird.lean) add a three-vertex case using a quarter-order boundary.
-- [CHArbitraryThird.lean](CHArbitraryThird.lean) proves `CH.triangle_remainder_budget` and `CH.triangle_arbitrary_third` with just one transitive part. [CHLargeObstruction.lean](CHLargeObstruction.lean) exhibits an infinite family with nonexpanding first part.
+- [CHThreeExtra.lean](CHThreeExtra.lean) proves `CH.three_extra_reduction` and `CH.triangle_three_extra_orders`. [CHFifteen.lean](CHFifteen.lean) and [CHProfiles.lean](CHProfiles.lean) give local bounds. [CHWeightedCount.lean](CHWeightedCount.lean), [CHWeightedUpper.lean](CHWeightedUpper.lean) and [CHResidueTwo.lean](CHResidueTwo.lean) settle order two modulo three.
+- At orders divisible by three, [CHSharpThird.lean](CHSharpThird.lean) uses the stronger separation estimate. [CHHighDeficit.lean](CHHighDeficit.lean) and [CHDeficitFive.lean](CHDeficitFive.lean) handle one tight part with remaining defect at least eight or exactly five. See [CHFiveTraffic.lean](CHFiveTraffic.lean) and [CHFiveArithmetic.lean](CHFiveArithmetic.lean).
+- [CHDeficitTwo.lean](CHDeficitTwo.lean) derives the exceptional vertices using [CHDivisorGap.lean](CHDivisorGap.lean), [CHTwoTraffic.lean](CHTwoTraffic.lean) and [CHTwoArithmetic.lean](CHTwoArithmetic.lean).
+- [CHArbitraryThird.lean](CHArbitraryThird.lean) proves `CH.triangle_remainder_budget` and `CH.triangle_arbitrary_third` with just one transitive part. [CHLargeObstruction.lean](CHLargeObstruction.lean) exhibits an infinite family with nonexpanding first part. [CHLargeExample.lean](CHLargeExample.lean) realizes the degree condition by explicit cross arcs.
 - [CHUneven.lean](CHUneven.lean) proves the common bounds, [CHUnevenOne.lean](CHUnevenOne.lean) and [CHUnevenTwo.lean](CHUnevenTwo.lean) treat one and two smaller parts, and [CHRounded.lean](CHRounded.lean) assembles the cases.
 - [CHArithmetic.lean](CHArithmetic.lean) and [CHWeakArithmetic.lean](CHWeakArithmetic.lean) prove the divisor tests. [CHAtomTight.lean](CHAtomTight.lean), [CHAtomOrbit.lean](CHAtomOrbit.lean) and [CHAtomQuotient.lean](CHAtomQuotient.lean) derive the structure of a small atom boundary. [CHLex.lean](CHLex.lean) proves `CH.nonexpanding_iff_lex` for orders $`3r+1`$ to $`3r+3`$.
 - [CHPower.lean](CHPower.lean) proves the strict shift by a finite descent. [CHFiniteTransfer.lean](CHFiniteTransfer.lean) takes a uniform bound as an explicit premise. The [separate proof](../supplements/ch96a/Finite.lean) imports Anders Houlberg's theorem. Run `bash supplements/ch96a/check.sh` at the repository root to check it with Lean 4.36.0. This supplement is outside the default 4.37.1 build.

@@ -8,7 +8,7 @@ Let $`G`$ be a finite nonempty oriented graph with no loops or opposite arcs. Wr
 
 ## Results and limits
 
-- **One or two extra vertices.** Take two nonempty induced vertex-transitive graphs of any orders and any degrees. Add one or two vertices. The resulting graph contains a triangle. Neither internal expansion nor matching sizes or degrees are required. The three-vertex extension has additional conditions in Section 2.
+- **One or two extra vertices.** Take two nonempty induced vertex-transitive graphs of any orders and any degrees. Add one or two vertices. The resulting graph contains a triangle. Neither internal expansion nor matching sizes or degrees are required. For three extra vertices, Theorem 1A confines a possible counterexample to orders $`3r+1`$ and $`3s+2`$ with the former divisible by four, plus a prescribed pattern of arcs.
 - **An unrestricted third interior.** In Section 3 the third part may have any positive size. Only the first part needs symmetry. Two explicit inequalities on the sizes and internal degrees suffice.
 - **Nearly equal parts.** Section 4 allows sizes and degrees to vary together. For vertex-transitive parts a divisor test can supply the necessary boundary bound. Section 5 characterizes exactly how full expansion can fail in a range of orders.
 - **Without a partition.** Section 6 applies Anders Houlberg's density theorem to all orders through $`65`$ and some larger orders. This includes three arbitrary groups of $`16`$ vertices.
@@ -103,6 +103,67 @@ For $`z\in Z`$ sending to $`y\in Y`$, the out-neighbors of $`y`$ in $`X`$ avoid 
 
 Summing and using $`e_Z\le3`$ gives $`4(I_Z-e_Z)\le5(m+n)`$. In one direction (1) forces strictly more. See [the sharpened integer comparison](lean/CHDenseArithmetic.lean) and [CH.triangle_dense_third](lean/CHDenseThird.lean).
 
+### Reduction for three extra vertices
+
+**Theorem 1A.** Let $`t=3`$. Keep both transitivity hypotheses of Theorem 1. If there is no directed triangle, then after possibly interchanging $`X,Y`$ all of the following hold.
+
+1. $`m=3r+1`$, $`n=3s+2`$ and $`4\mid m`$. In particular $`3\mid N`$ and $`m\equiv4\pmod{12}`$.
+2. Some vertex of $`Y`$ sends to all three vertices of $`Z`$, sends to exactly $`r-1`$ vertices of $`X`$ and receives from exactly $`r+3`$ vertices of $`X`$.
+3. If $`n\ge2m`$, then $`5\mid n`$ and some vertex of $`X`$ sends to all of $`Z`$, sends to exactly $`s-1`$ vertices of $`Y`$ and receives from exactly $`s+4`$ vertices of $`Y`$.
+
+This is a [necessary condition for a counterexample](lean/CHThreeExtra.lean). It does not establish that any such counterexample exists. In particular, if neither of the two transitive orders is $`4`$ modulo $`12`$, every three-vertex remainder is allowed.
+
+**Details of the proof.** Write $`S=m+n`$, $`A=\sum_{z\in Z}c_X(z)`$ and $`B=\sum_{z\in Z}c_Y(z)`$. For a fixed $`z\in Z`$ abbreviate the outgoing counts into $`X,Y,Z`$ by $`b,d,e`$ and the incoming counts by $`x,y,i`$. Thus $`e+i\le2`$ and $`\sum e=\sum i\le3`$. All estimates below assume there is no triangle.
+
+- **Sharper separation.** In the first alternative of the cut bound one can use $`3(b+c)+6r+2\le4m`$. Here the two separated sets have sizes $`b,c`$ and both exceed $`g=m-b-c`$. To see the improvement, suppose $`m+3g\le6r+1`$. Then $`m\ge3g+2`$ forces $`g<r`$. In the [atom argument](lean/CHCut.lean) of Section 5 use the orientation with an atom of order $`h`$, degree $`a`$ and boundary $`\kappa\le g`$. Since $`h\mid m-3\kappa`$ and $`0<m-3\kappa\le6a+1<2h`$, we have $`m=3\kappa+h`$. In particular $`g+\kappa+a\le2r`$. The covering step counts the chosen point itself together with its $`r`$ successors. This extra point allows equality in the last inequality. The [inner boundary estimate](lean/CHBound.lean) remains valid up to $`h=6a+1`$, since two parts of order at least $`3a+1`$ would already require $`6a+2`$ points. Compression now gives a smaller atom with separated sets of sizes at least $`b-\kappa,c-\kappa`$ and unused size $`g'\le g`$. Thus $`h+3g'\le6a+1`$, contradicting induction. Two disjoint directed four-cycles, one on each side, give equality in the improved bound.
+- **Sharper indegrees.** In a triangle-free orientation of order $`p\ge2`$ the minimum outdegree $`k`$ satisfies $`5k+3\le2p`$. Otherwise apply the Section 1 bound with slack $`3k-p\ge0`$ to a vertex of indegree at least $`k`$. Apply this new bound inside an out-neighborhood. Counting the remaining available vertices as in Section 1 gives [the estimate](lean/CHFifteen.lean) $`15(x+y+i)+24+8(3q-N)\le7N`$.
+
+**When $`3\nmid N`$.** Theorem 1 handles $`N\equiv1\pmod3`$. For $`N\equiv2\pmod3`$ it leaves only $`a=m-3r=1`$ or $`n-3s=1`$. Suppose first that $`a\ge4`$ and $`n-3s=1`$. Since $`15I_Z+33\le21S`$, the two counts from (1) imply $`m(2a-1)+3S/5<n(4a-3)`$ and $`n+3S/5<m`$. The second forces $`4n<m`$, contradicting the first. The other order is symmetric.
+
+When both differences equal one, $`q=r+s+2`$. For $`v\in Y`$ the cut estimate gives $`3c_X(v)+3\le3r+4b_Z(v)`$. [Counting in both directions](lean/CHWeightedCount.lean) yields $`3A+4B\ge5m+4n`$ and $`4A+3B\ge4m+5n`$. Assume $`m\ge n`$. We must have $`7(A+B)\ge9S`$. For $`S<20`$ this contradicts the improved indegree estimate. For $`m\ge4n`$ use the same estimate and $`B\le3n`$ in the first bound. Otherwise use the quarter bounds above when both directions are present. When $`d>0`$, avoidance of a triangle gives $`3x\le2m+1`$ and likewise $`3y\le2n+1`$ when $`b>0`$. Substituting these bounds and $`b+d+e\ge q`$, splitting at $`x=0`$ and $`y=0`$, gives the following [local inequalities](lean/CHWeightedUpper.lean).
+
+```math
+\begin{cases}
+14(x+y)+11<6S+11e & 5m\le7n,\\
+9x+12y+9<5m+4n+9e & 5m>7n.
+\end{cases}
+```
+
+Summing gives a contradiction in either case. This proves [the entire residue class](lean/CHResidueTwo.lean).
+
+**When $`3\mid N`$.** If $`m-3r,n-3s\ge2`$, replace the subtraction of one by two in the first term of $`U`$ in (1). The resulting two strict counts are incompatible by [the integer comparison](lean/CHSharpThird.lean), which follows the comparison in Theorem 1 with the new rounding. There is no size comparison or density hypothesis. Thus take $`m=3r+1`$ and $`n-3s\equiv2\pmod3`$.
+
+If $`n-3s\ge8`$, the cut bound gives $`2c_X(v)+3\le2r+b_Z(v)`$ for $`v\in Y`$. Counting gives $`6A+3B\ge8m+11n`$. But the cut applied at $`z`$, together with $`d+y\le n`$ and the indegree bound, gives $`36x+18y+12<16m+22n+12e`$. Summing contradicts the lower bound. [This argument](lean/CHHighDeficit.lean) only needs an internal outdegree upper bound in $`Y`$.
+
+**Incidence counts for the last two cases.** Every successor of $`z`$ in $`Y`$ must avoid the $`x`$ predecessors of $`z`$ in $`X`$. At either end of such an arc there are at most two successors in $`Z`$. Count these arcs using the minimum outdegree at their sources and separation at their targets. The results are as follows.
+
+| $`n-3s`$ | Necessary inequalities |
+| --- | --- |
+| $`5`$ | $`(r+1)d\le(m-x)(s+5)`$, with $`s+5`$ replaced by $`5`$ when $`s=1`$ |
+| $`2`$ | $`rd\le(m-x)(s+2)`$ and $`sb\le(n-y)(r+1)`$ |
+
+In the first row with $`s=1`$, six predecessors would leave a two-point set with positive internal minimum outdegree. See the counts for [five](lean/CHFiveTraffic.lean) and [two](lean/CHTwoTraffic.lean).
+
+For $`n-3s=5`$ we have $`3c_X(v)+3\le3r+2b_Z(v)`$ for $`v\in Y`$, hence $`3A+2B\ge4S`$. In contrast the [first incidence bound gives](lean/CHFiveArithmetic.lean)
+
+```math
+18x+12y+9i<8S+9e.
+```
+
+Here are details of the elimination. A violation implies $`m+28n\le36d+24y`$ and $`36(m-x)+16n\le20m+24y+36`$ by the quarter bound in $`X`$. Multiply the first by $`m+2`$ and use $`(m+2)d\le(n+10)(m-x)`$ and the second bound. For $`n\ge14`$, the cut in $`Y`$ also gives $`m+48y\le8n`$. Substitution gives $`3m^2+(9n-384)m+24n^2+264n-720\le0`$, although the left side is at least $`3(m-43)^2+2133`$. The linked calculation checks $`n=5,8,11`$ separately. Summing proves [the case of five](lean/CHDeficitFive.lean).
+
+For $`n-3s=2`$, the [second pair of incidence bounds](lean/CHTwoArithmetic.lean) yields
+
+```math
+18(x+y)+9i<8S+9e,\qquad 3(A+B)<4S.
+```
+
+Indeed if both incoming counts are positive, the two quarter bounds contradict the reverse inequality for $`m\ge4,n\ge10`$. If just $`x`$ is positive, elimination as above would give $`m^2+8mn+16n^2\le81m+144`$. With just $`y`$ positive it gives $`n^2+8mn+16m^2\le42n+60m+72`$ when the corresponding quarter bound applies. The integer proof includes the small orders, using the cut and $`15(x+y+i)+3\le7S`$.
+
+If every $`v\in Y`$ satisfies $`c_X(v)+1\le r+b_Z(v)`$, counting instead gives $`3(A+B)\ge4S`$. Thus some $`v`$ violates this inequality. Separation and the minimum outdegree force exactly the counts in item 2. In the other direction, $`c_Y(v)\le s+b_Z(v)`$ for all $`v\in X`$ would give $`3(A+B)\ge2m+5n`$, impossible for $`n\ge2m`$. This proves the [witness statements](lean/CHDeficitTwo.lean).
+
+Finally, in an interior of order $`3r+u`$ with $`1\le u\le3`$, separated sets of sizes at least $`r-1,r+u+2`$ force $`3+u`$ to divide the order. For $`r=1`$ this is immediate. Otherwise the unused size is at most $`r-1`$. In the decomposition of Section 5 an atom has order $`3a+u`$ and $`r=\kappa+a`$. If $`a=1`$ the assertion follows from divisibility. If $`a>1`$ both sides exceed $`\kappa`$ and compression loses at most $`\kappa`$ from each side. Induct on the order of the interior. Applying [this lemma](lean/CHDivisorGap.lean) with $`u=1,2`$ proves the two claimed divisibilities.
+
 ## 3. An arbitrary number of extra vertices
 
 **Theorem 2.** Suppose $`X`$ is nonempty and vertex-transitive of internal degree $`r`$, $`b_Y(y)\le s`$ for all $`y\in Y`$, and $`t>0`$. A triangle is forced if
@@ -127,7 +188,7 @@ m=48t+16,\qquad r=16t+5.
 
 This interior is vertex-transitive and triangle-free. A whole copy has only $`16t`$ boundary vertices, so expansion by $`r`$ fails. Take $`Y`$ of order $`n=42t+8`$ and maximum internal outdegree at most $`s=7t+1`$. Then $`m+3t\le2n`$ and $`3s+2(m-3r)+4t\le n`$. The conclusion holds for any internal orientation of $`Z`$, with all cross arcs arbitrary subject to the global hypotheses.
 
-Here is one way to attain the minimum outdegree. Split $`Y`$ into two disjoint directed circulants of order $`3s+1`$ and forward steps $`1,\ldots,s`$. Number the vertices of $`X`$ and $`Y`$ consecutively within each part. Direct each pair from $`X`$ to $`Y`$ if the indices have equal parity and the other way otherwise. Direct all pairs from $`Z`$ toward $`X`$ and $`Y`$. Since $`m,n`$ are even, the three outdegree lower bounds are $`37t+9`$, $`31t+9`$ and $`90t+24`$. Each reaches $`\lceil(91t+24)/3\rceil`$. [CHLargeObstruction.lean](lean/CHLargeObstruction.lean) verifies the first interior, the theorem for arbitrary extensions with these parameters and the last three numerical inequalities. The explicit parity construction is given here on paper.
+Here is one way to attain the minimum outdegree. Split $`Y`$ into two disjoint directed circulants of order $`3s+1`$ and forward steps $`1,\ldots,s`$. In each 16-vertex copy in $`X`$, use the parity of its first coordinate. In $`Y`$, use the circulant index, zero or one. Direct each pair from $`X`$ to $`Y`$ if the indices have equal parity and the other way otherwise. Leave $`Z`$ independent and direct all pairs from $`Z`$ toward $`X`$ and $`Y`$. Since $`m,n`$ are even, the three outdegree lower bounds are $`37t+9`$, $`31t+9`$ and $`90t+24`$. Each reaches $`\lceil(91t+24)/3\rceil`$. [CHLargeObstruction.lean](lean/CHLargeObstruction.lean) verifies the first interior, the theorem for arbitrary extensions with these parameters and the last three numerical inequalities. [CHLargeExample.lean](lean/CHLargeExample.lean) proves orientation, exact degrees, the global degree condition and the triangle conclusion for this explicit construction.
 
 ## 4. Three regular parts near the rounded threshold
 

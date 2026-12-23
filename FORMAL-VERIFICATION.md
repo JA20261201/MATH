@@ -29,7 +29,7 @@
 
 [Three-part paper](CH-Three-Parts.md) · [三块情形中文论文](CH-Three-Parts.zh-CN.md) · [前篇英文版](CH-Partitions.md) · [前篇中文版](CH-Partitions.zh-CN.md) · [源码索引](lean/README.md#directed-triangles)
 
-图论部分有 65 个默认检查的 Lean 模块，157 个公理报告。`CH.Oriented` 排除自环和双向边，`CH.MinThird` 表示对每个顶点，出度的三倍至少为全图顶点数。`CH.VT` 仅要求诱导子图顶点传递。结论 `¬ CH.Free R V` 表示存在有向三角形。
+图论部分有 81 个默认检查的 Lean 模块，186 个公理报告。`CH.Oriented` 排除自环和双向边，`CH.MinThird` 表示对每个顶点，出度的三倍至少为全图顶点数。`CH.VT` 仅要求诱导子图顶点传递。结论 `¬ CH.Free R V` 表示存在有向三角形。
 
 ### 大小不同的群体与有限阶结论
 
@@ -38,7 +38,8 @@
 | 论文 | Lean 入口 | 核验范围 |
 | --- | --- | --- |
 | 第 1、2 节 | [入度上界](lean/CHInCap.lean)、[双重计数](lean/CHSingleCount.lean)、[整数比较](lean/CHSingleArithmetic.lean)、[CH.triangle_small_third](lean/CHSmallThird.lean) | 两块各自非空、顶点传递，大小和度数任意。额外一或两点均成立。三点仍有参数条件，另见[稠密情形](lean/CHDenseThird.lean)和[整数比较](lean/CHDenseArithmetic.lean) |
-| 第 3 节 | [CH.triangle_remainder_budget 和 CH.triangle_arbitrary_third](lean/CHArbitraryThird.lean) | 第三块任意大，需满足文中数值判据。第二块无须正则。[无穷族](lean/CHLargeObstruction.lean)验证第一块、参数应用与出度算术，奇偶连边只在正文说明 |
+| 定理 1A | [CH.three_extra_reduction](lean/CHThreeExtra.lean)、[余二情形](lean/CHResidueTwo.lean)、[加强分离](lean/CHCut.lean)、[三的倍数](lean/CHSharpThird.lean) | 三点情形的反例必须在交换两块后满足文中的度数、整除性与顶点连边条件。其余分支见[差额至少八](lean/CHHighDeficit.lean)、[差额五](lean/CHDeficitFive.lean)、[差额二](lean/CHDeficitTwo.lean) |
+| 第 3 节 | [CH.triangle_remainder_budget 和 CH.triangle_arbitrary_third](lean/CHArbitraryThird.lean) | 第三块任意大，需满足文中数值判据。第二块无须正则。[无穷族](lean/CHLargeObstruction.lean)验证第一块、参数应用与出度算术，[具体奇偶连边](lean/CHLargeExample.lean)验证了全图定向、出度门槛及三角形存在性 |
 | 第 4 节 | [共同估计](lean/CHUneven.lean)、[一个小块](lean/CHUnevenOne.lean)、[两个小块](lean/CHUnevenTwo.lean)、[汇总](lean/CHRounded.lean) | 最大块大小等于向上取整的门槛，允许大小和内部度数相差一或二，仍需相应的边界下界 |
 | 第 5 节 | [余数](lean/CHArithmetic.lean)、[整除检验](lean/CHWeakArithmetic.lean)、[取等结构](lean/CHAtomTight.lean)、[自同构](lean/CHAtomOrbit.lean)、[商图](lean/CHAtomQuotient.lean)、[充要条件](lean/CHLex.lean) | 16、18、18 点的特例见第 4 节汇总文件。扩张失效的充要条件限于无三角形的顶点传递块，大小为 $`3r+u`$，其中 $`1\le u\le3`$ |
 | 第 6 节 | [CH.forcing_shift](lean/CHPower.lean)、[CH.finite_transfer](lean/CHFiniteTransfer.lean) | 主检查证明一般门槛转换和有限阶算术，密度定理是显式前提 |
@@ -154,7 +155,7 @@ python3 replay-source.py --mathlib /path/to/mathlib --src sources --out replay -
 
 [论文与证明](Rank-Saving-Law.md) · [从源码复验](check_rank_saving.sh) · [独立整数检查](verify_rank_law.py)
 
-**无缩放主定理及定理 A、B 已通过 Lean 4.37.1 核验。** 使用 Mathlib v4.37.1。根目录和 [lean 目录](lean/README.md)的 87 个源码模块从空的临时目录构建，编译时将警告视为错误，再用 `leanchecker` 逐个重放。294 个列出公理依赖的入口仅报告 `propext`、`Classical.choice`、`Quot.sound`。这些检查验证形式命题的推导，首创性及学术评价仍需独立审查。
+**无缩放主定理及定理 A、B 已通过 Lean 4.37.1 核验。** 使用 Mathlib v4.37.1。根目录和 [lean 目录](lean/README.md)的 103 个源码模块从空的临时目录构建，编译时将警告视为错误，再用 `leanchecker` 逐个重放。323 个列出公理依赖的入口仅报告 `propext`、`Classical.choice`、`Quot.sound`。这些检查验证形式命题的推导，首创性及学术评价仍需独立审查。
 
 ### 复验
 
@@ -170,7 +171,7 @@ python3 "$MATH_DIR/check_weighted.py"
 python3 "$MATH_DIR/check_unscaled.py"
 ```
 
-检查器将 87 份源码复制到新的临时目录，验证后自动清理。它扫描占位证明、自定义公理与原生决策调用，按依赖顺序编译，并匹配每条公理报告的行号和名称。压缩包内的源码不在自动检查范围内。
+检查器将 103 份源码复制到新的临时目录，验证后自动清理。它扫描占位证明、自定义公理与原生决策调用，按依赖顺序编译，并匹配每条公理报告的行号和名称。压缩包内的源码不在自动检查范围内。
 
 `verify_rank_law.py` 独立检查 30 个多项式张量、46,800 个坐标和 140,400 次网格条件，并复算三比特实例的七种余数。`check_weighted.py` 检查加权模板的系数与四比特网格。`check_unscaled.py` 用整数算术检查两组无缩放构造的 25 个样本，共 54,016 个坐标，并计算有限域展开秩。仅复验旧版有理计算时，`RankSavingLaw.lean` 可单独用 Lean 4.37.1 和 Std 编译。
 

@@ -63,7 +63,7 @@ theorem vt_bound (ne : V.Nonempty) (o : Oriented R V) (f : Free R V) (t : VT R V
       omega
 
 private theorem inner_step (o : Oriented R J) (f : Free R J)
-    {a : ℕ} (p : Blocks R J a) (large : J.card ≤ 6*a) (pos : 0 < J.card) :
+    {a : ℕ} (p : Blocks R J a) (large : J.card ≤ 6*a+1) (pos : 0 < J.card) :
     a < 2*p.κ := by
   obtain ⟨v,hv⟩ := card_pos.mp pos
   obtain ⟨L,hL,hvL⟩ := p.cover v hv
@@ -75,9 +75,10 @@ private theorem inner_step (o : Oriented R J) (f : Free R J)
   have := Nat.le_of_dvd kp p.kdiv
   omega
 
-/-- An internal cut with nonempty exterior in a sufficiently dense block. -/
-theorem inner_expand (o : Oriented R J) (f : Free R J) (t : VT R J) {a : ℕ}
-    (g : Reg R J a) (large : J.card ≤ 6*a) (pos : 0 < J.card) (s : T ⊆ J)
+/-- The endpoint 6a+1 is allowed because two disjoint blocks of order
+at least 3a+1 would already require 6a+2 vertices. -/
+theorem inner_expand_sharp (o : Oriented R J) (f : Free R J) (t : VT R J) {a : ℕ}
+    (g : Reg R J a) (large : J.card ≤ 6*a+1) (pos : 0 < J.card) (s : T ⊆ J)
     (nt : T.Nonempty) (ext : (reach R J T).card < J.card) :
     a < 2*(bd R J T).card := by
   have size : 2 ≤ J.card := by
@@ -92,6 +93,14 @@ theorem inner_expand (o : Oriented R J) (f : Free R J) (t : VT R J) {a : ℕ}
     have lb : p.κ ≤ (bd R J T).card := p.lower_rev T s nt ext
     omega
 
+/-- An internal cut with nonempty exterior in a sufficiently dense block. -/
+theorem inner_expand (o : Oriented R J) (f : Free R J) (t : VT R J) {a : ℕ}
+    (g : Reg R J a) (large : J.card ≤ 6*a) (pos : 0 < J.card) (s : T ⊆ J)
+    (nt : T.Nonempty) (ext : (reach R J T).card < J.card) :
+    a < 2*(bd R J T).card :=
+  inner_expand_sharp o f t g (by omega) pos s nt ext
+
 #print axioms CH.vt_bound
+#print axioms CH.inner_expand_sharp
 #print axioms CH.inner_expand
 end CH

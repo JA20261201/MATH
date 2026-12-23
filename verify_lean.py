@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parent
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 # Fail if a module or any of the currently audited reports disappears.
 MIN_REPORTS = {
-    "CHBase": 3, "CHAtom": 1, "CHBound": 2, "CHCut": 1, "CHParts": 8,
+    "CHBase": 3, "CHAtom": 1, "CHBound": 3, "CHCut": 2, "CHParts": 8,
     "CHThree": 1, "CHRoute": 1, "CHFlow": 1,
     "CHHigh": 1, "CHCount": 1, "CHLift": 4, "CHSpreadExample": 1, "CHApply": 1,
     "CHExample": 2, "CHTriangles": 4, "CHSharp": 8,
@@ -26,8 +26,12 @@ MIN_REPORTS = {
     "CHArbitraryThird": 2, "CHArithmetic": 3, "CHAtomOrbit": 2, "CHAtomQuotient": 4,
     "CHAtomTight": 4, "CHDenseArithmetic": 1, "CHDenseThird": 2, "CHFiniteTransfer": 2,
     "CHInCap": 3, "CHLargeObstruction": 4, "CHLex": 4, "CHPower": 4, "CHRounded": 3,
-    "CHSingleArithmetic": 2, "CHSingleCount": 2, "CHSmallThird": 3, "CHUneven": 5,
+    "CHSingleArithmetic": 2, "CHSingleCount": 3, "CHSmallThird": 3, "CHUneven": 5,
     "CHUnevenOne": 1, "CHUnevenTwo": 1, "CHWeakArithmetic": 3,
+    "CHDeficitFive": 1, "CHDeficitTwo": 2, "CHDivisorGap": 1, "CHFifteen": 1,
+    "CHFiveArithmetic": 1, "CHFiveTraffic": 1, "CHHighDeficit": 1, "CHLargeExample": 4,
+    "CHProfiles": 3, "CHResidueTwo": 1, "CHSharpThird": 3, "CHThreeExtra": 2,
+    "CHTwoArithmetic": 2, "CHTwoTraffic": 1, "CHWeightedCount": 1, "CHWeightedUpper": 1,
     "RankSavingLaw": 8, "RankSavingBounds": 8, "RankSavingBlocks": 13,
     "RankSavingScale": 6, "RankSavingXor": 4, "S3SixTerm": 2,
     "UniformBlocks": 1, "NoScaleCore": 2, "NoScaleBase": 2, "Unscaled": 4,
