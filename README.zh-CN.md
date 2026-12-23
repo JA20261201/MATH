@@ -8,16 +8,21 @@
 
 ## 有向三角形与 Caccetta–Häggkvist 猜想
 
-[English paper](CH-Partitions.md) · [中文论文](CH-Partitions.zh-CN.md) · [Lean 源码索引](lean/README.md#directed-triangles) · [形式化范围](FORMAL-VERIFICATION.md#directed-triangles)
+[English paper](CH-Three-Parts.md) · [三块情形中文论文](CH-Three-Parts.zh-CN.md) · [前篇](CH-Partitions.zh-CN.md) · [Lean 源码索引](lean/README.md#directed-triangles) · [形式化范围](FORMAL-VERIFICATION.md#directed-triangles)
 
-在非空的 $`n`$ 点定向图中，若每个顶点的出度至少为 $`n/3`$，是否必有有向三角形？我们证明了以下特例。下面各部分的诱导子图都顶点传递，内部对称性无需保持跨部分的边。
+在非空的 $`n`$ 点定向图中，若每个顶点的出度至少为 $`n/3`$，是否必有有向三角形？**我们证明了若干特例。一般三块情形和完整猜想仍未解决。**
 
-- **[两个部分](lean/CHParts.lean)** 可以大小不同，彼此间的边任意。另一个出度序列判据只要求其中一部分顶点传递。
-- **[任意有限多个部分](lean/CHFlow.lean)** 需要一个附加条件。每部分指定另一部分，该部分每个顶点仅靠这两部分就有至少 $`n/3`$ 个出邻点。其余边可以任意存在。
-- **[前两个判据的局限](lean/CHSharp.lean)** 可以在一族三层图中看到。取 $`n=12`$，每个顶点的出度为 4。全图有 4 个有向三角形，但删掉任意一层就一个也不剩。任取一层代入出度序列判据，两边都恰好相等。
-- **[出边分散到多个部分](lean/CHLift.lean)** 时，如果每部分大小都是 $`3r+1`$，并且跨部分的出度和邻集满足第 6 节的条件，可以处理三个部分的情形。如果标记方向组成的图能再分成两个各自顶点传递的组，部分数可以任意。新判据[覆盖上述整族三层图](lean/CHApply.lean)。
+### 三个群体之间可以任意连边的情形
 
-**本文尚未解决完整的有向三角形猜想。** 即使只有三个部分，顶点也可能必须同时向另外两部分发出边才能达到门槛。
+- **[三个等大的块](lean/CHQuarter.lean)** 各有 $`m`$ 个点，每个点的块内出度和入度都为 $`r`$。若 $`4r\le m+2`$，且每块满足[内部扩张条件](CH-Three-Parts.zh-CN.md)，则必有三角形。素数阶顶点传递块自动满足该条件。允许某个点完全不向另外一块发边。
+- **[增加一个或两个顶点](lean/CHSingleton.lean)** 也可以。原来的两块各自顶点传递，大小为 $`3r+1`$ 和 $`3s+1`$，内部度数分别为 $`r`$ 和 $`s`$。增加两个顶点时，它们之间可以无边，也可以沿任一方向连边。
+
+### 其他已证情形
+
+- **[三块大小均为 $`3r+1`$](lean/CHCeiling.lean)**，各自顶点传递，内部度数都是 $`r`$ 时，只需每个点向每块至多发出 $`r+1`$ 条边。前篇三块证明里的方向标记与大点集连边要求都已去掉。改用[各目标块的出度下界](lean/CHThreeBalance.lean)，还可以处理大小不同的三块。若各块大小均为 $`3r_i+1`$，这个结论可推广到五块。
+- **[等大的扩张块超出上述范围时](lean/CHContact.lean)**，若 $`3r<m`$，并且只要一个点不向某块发边，它从该块收到的边就至多有 $`m-r`$ 条，那么仍可推出三角形。用到的[第二邻域定理](lean/CHSeymour.lean)已独立形式化，来源与证明见[附录](CH-Three-Parts.zh-CN.md)。
+- **[两个顶点传递块](lean/CHParts.lean)** 可以大小不同，彼此间的边任意。另一个出度序列判据只要求其中一块顶点传递。
+- **[任意有限多个顶点传递块](lean/CHFlow.lean)** 可用指定目标的判据。每块指定另一块，该块每个点只计这两块就有至少 $`n/3`$ 个出邻点。另一个针对等大块的[标记方向判据](lean/CHLift.lean)可以[检测出](lean/CHApply.lean)逐对检查会漏掉的[三层图中的三角形](lean/CHSharp.lean)。
 
 ## 双重误差下的张量秩
 
@@ -102,7 +107,7 @@ Lean 已核验六项构造、部分代数恒等式和末轮 48 个输入的模�
 
 首页各专题链接指向当前稿。保留原路径供既有引用使用。压缩包保留各自的复算环境。自动检查以根目录及 [lean](lean/README.md) 中的源码为准。
 
-- **当前 Lean 源码**使用 [Lean 4.37.1](lean-toolchain)。[统一检查](verify_lean.py)覆盖 38 个模块（张量 22 个、图论 16 个）及 177 个公理报告，见[复验步骤](FORMAL-VERIFICATION.md#rank-saving-law)。
+- **当前 Lean 源码**使用 [Lean 4.37.1](lean-toolchain)。[统一检查](verify_lean.py)覆盖 61 个模块（张量 22 个、图论 39 个）及 227 个公理报告，见[复验步骤](FORMAL-VERIFICATION.md#rank-saving-law)。
 - **拉丁方、等精度异或与圆锥曲线**共用 [Lean 4.37.1 证明包](MATH-Lean-proofs.zip) 和[源码复验说明](FORMAL-VERIFICATION.md)。[OLS3 活跃源码](lean/README.md)已用 4.37.1 重验，原证书包保留 4.37.0 记录。
 - **异或张量**有[等精度论文 PDF](XOR-Tensor-Rank-at-Equal-Precision.pdf)、[构造验证脚本](verify_xor_rank.py)、[整数修正论文源码与脚本](Height-Rigidity-source.zip)和[精度权衡论文源码与脚本](XOR-Height-Tradeoff-source.zip)。
 - **圆锥曲线**提供 [v1.1 LaTeX 源码](Conics-and-Two-Error-Rank-v1.1.tex)，另保留 [v1.0 论文](Conics-and-Two-Error-Rank.pdf)与[原版数值检查](check_conics.py)。
@@ -110,7 +115,7 @@ Lean 已核验六项构造、部分代数恒等式和末轮 48 个输入的模�
 
 ## 尚未解决的问题
 
-- **有向三角形** 三个部分之间任意连边时能否证明猜想？能否利用各部分的内部对称性，放宽第 6 节对两组顶点之间连边的要求？
+- **有向三角形** 在 $`m=4r-3`$ 时，两个邻域能否恰好分完其余 $`m-1`$ 个点？能否去掉内部扩张、等大和共同度数假设，处理三个任意顶点传递块？
 - **加权插值** 允许任意有理节点时，31 项及以上的逐素数下界何时可达？在无缩放下能否达到 $`2q/r+O(1)`$ 位？一般 $`r=2`$ 情形能否去掉固定缩放？
 - **OLS3** 在前两档精度下能否只用五项？第二档的四个轨道只是残差候选。
 - **S₃** 从哪一档开始，最小秩一直等于 6？

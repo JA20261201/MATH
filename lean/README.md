@@ -4,9 +4,27 @@
 
 ## Directed triangles
 
-[English paper](../CH-Partitions.md) · [中文论文](../CH-Partitions.zh-CN.md) · [Verification](../FORMAL-VERIFICATION.md#directed-triangles)
+[Three-part paper](../CH-Three-Parts.md) · [中文论文](../CH-Three-Parts.zh-CN.md) · [Earlier paper](../CH-Partitions.md) · [Verification](../FORMAL-VERIFICATION.md#directed-triangles)
 
-The statements concern the triangle case of Caccetta–Häggkvist. They cover two transitive parts with arbitrary cross arcs and two conditional extensions to any finite number of transitive parts. The unrestricted conjecture is outside their scope.
+The graph development comprises 39 modules. The main three-part theorem allows arbitrary edges between parts under internal hypotheses. The general triangle conjecture is still open in this project.
+
+### Three parts
+
+- [CHQuarter.lean](CHQuarter.lean) proves `CH.triangle_three_expanding` and `CH.triangle_three_prime` for $`4r\le m+2`$. [CHPrime.lean](CHPrime.lean) derives expansion at prime order and the local inequality. [CHContact.lean](CHContact.lean) covers all $`3r<m`$ under an incoming degree restriction at vertices that miss a part.
+- [CHOpposite.lean](CHOpposite.lean) shows why one direction of each pair obeys the incoming bound. [CHPair.lean](CHPair.lean) and [CHRow.lean](CHRow.lean) bound the same total in opposite directions. [CHTight.lean](CHTight.lean) proves the resulting equalities and combines the counts in [CHRectangle.lean](CHRectangle.lean) and [CHCyclicBound.lean](CHCyclicBound.lean).
+- [CHStrict.lean](CHStrict.lean) forces a strict deficit at a predecessor. [CHClash.lean](CHClash.lean) rules out two large neighborhoods inside a part after a vertex has been excluded.
+- [CHSingleton.lean](CHSingleton.lean) proves `CH.triangle_singleton` and `CH.triangle_two_extra` for two tight transitive parts and a remainder of size one or two. It uses [CHBalance.lean](CHBalance.lean) and does not require the second-neighborhood theorem.
+- [CHBalance.lean](CHBalance.lean) sums the local degree inequalities. [CHThreeBalance.lean](CHThreeBalance.lean) proves the triangle results under lower bounds on individual destinations. [CHCeiling.lean](CHCeiling.lean) derives them from upper bounds in the three-part case.
+
+### Second neighborhoods
+
+This is an independent formalization of the [OpenAI reduction](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/docs/173.md) and the [extension argument of Bourneuf, Charbit, Coulomb and Thomassé](https://arxiv.org/abs/2611.32872).
+
+- [CHReduction.lean](CHReduction.lean) passes from singleton failures to failures for proper nonempty sets. [CHResidual.lean](CHResidual.lean) builds oriented extensions and residuals. [CHSaturate.lean](CHSaturate.lean) selects minimizing extensions.
+- [CHMatching.lean](CHMatching.lean) obtains distinct representatives by Hall's theorem. [CHTournament.lean](CHTournament.lean) gives the base case of the induction in [CHPotential.lean](CHPotential.lean).
+- [CHSeymour.lean](CHSeymour.lean) proves `CH.seymour` for every nonempty oriented graph. [CHRegular.lean](CHRegular.lean) takes a second-neighborhood witness as an explicit input. [CHThreeBalance.lean](CHThreeBalance.lean) supplies it and proves `CH.triangle_semidegree` and `CH.triangle_capped`.
+
+### Earlier partition results
 
 - [CHBase.lean](CHBase.lean) defines oriented graphs on finite sets, induced transitivity and counting lemmas.
 - [CHAtom.lean](CHAtom.lean) builds a partition from minimum boundaries. [CHBound.lean](CHBound.lean) proves the transitive case and internal expansion. [CHCut.lean](CHCut.lean) proves the separation inequality.
@@ -15,6 +33,8 @@ The statements concern the triangle case of Caccetta–Häggkvist. They cover tw
 - [CHExample.lean](CHExample.lean) constructs the three-layer family. [CHTriangles.lean](CHTriangles.lean) classifies every triangle. [CHSharp.lean](CHSharp.lean) checks the degrees and equality in the numerical test.
 - [CHCount.lean](CHCount.lean) transfers the degree condition to the indices. [CHHigh.lean](CHHigh.lean) handles opposite marked directions. [CHLift.lean](CHLift.lean) proves the reduction and both distributed-degree corollaries without relying on an unproved instance of the conjecture.
 - [CHSpreadExample.lean](CHSpreadExample.lean) proves growth under consecutive translations. [CHApply.lean](CHApply.lean) applies the three-part corollary to the full example family.
+
+### Reproduction
 
 From the repository root, with a sibling Mathlib v4.37.1 checkout at the pinned commit and its cache present, run the following to compile all modules, inspect axiom reports and replay the proofs.
 

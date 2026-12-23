@@ -4,6 +4,8 @@ JA20261201 and GPT · Unreviewed preprint · 23 December 2026 · No claim of pri
 
 [简体中文](CH-Partitions.zh-CN.md) · [Lean sources](lean/README.md) · [Verification](FORMAL-VERIFICATION.md#directed-triangles)
 
+The [follow-up paper](CH-Three-Parts.md) gives two cases with unrestricted edges between three parts and removes the marked directions and large-subset requirement in the three-part corollary of Section 6.
+
 ## Scope
 
 An oriented graph is finite, loopless and simple, with no pair of opposite arcs. The triangle case of the Caccetta–Häggkvist conjecture asks whether minimum outdegree at least $`n/3`$ forces a directed triangle on a nonempty graph of order $`n`$. Throughout, a triangle means a directed cycle of length three.
@@ -195,7 +197,7 @@ By averaging there is some $`x\in P_i`$ receiving at least $`r+1`$ arcs from $`P
 
 **Applying the test to Section 5.** The marked directions are precisely the cyclic steps to the next layer. If a set of first coordinates is $`A`$, its out-neighbors in the next layer have first coordinates $`A+\{0,1,\dots,r\}`$ modulo $`m`$. Starting from a nonempty $`A`$, each new offset adds at least one point until the whole cycle is covered. Otherwise the current set would be closed under adding one, so it would already contain every residue. Thus any $`r+1`$ points reach at least $`2r+1`$ points in the next layer. This proves the required intersection property for every $`r\ge1`$. The formal application uses the new criterion independently of the explicit triangles in Section 5.
 
-**Remaining gap.** The minimum outdegree alone gives neither this distribution among layers nor the required intersections. The argument leaves the unrestricted three-part case unresolved. In particular, the reduction to $`D`$ does not assume the general conjecture in either numbered case.
+**Update.** For the three-part case here the cap of $`r+1`$ outgoing arcs per vertex into each part suffices, by the [new degree argument](lean/CHCeiling.lean). The unrestricted three-part problem remains unresolved here.
 
 [Degree count](lean/CHCount.lean) · [Opposite directions](lean/CHHigh.lean) · [Lifting and both corollaries](lean/CHLift.lean) · [Growth on the cycle](lean/CHSpreadExample.lean) · [Application to the family](lean/CHApply.lean)
 
