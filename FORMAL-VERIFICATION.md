@@ -29,15 +29,17 @@
 
 [Three-part paper](CH-Three-Parts.md) · [三块情形中文论文](CH-Three-Parts.zh-CN.md) · [前篇英文版](CH-Partitions.md) · [前篇中文版](CH-Partitions.zh-CN.md) · [源码索引](lean/README.md#directed-triangles)
 
-图论部分有 39 个 Lean 模块，90 个公理报告。`CH.Oriented` 排除自环和双向边，`CH.MinThird` 表示对每个顶点，出度的三倍至少为全图顶点数。`CH.VT` 仅要求诱导子图顶点传递。结论 `¬ CH.Free R V` 表示存在有向三角形。
+图论部分有 45 个 Lean 模块，102 个公理报告。`CH.Oriented` 排除自环和双向边，`CH.MinThird` 表示对每个顶点，出度的三倍至少为全图顶点数。`CH.VT` 仅要求诱导子图顶点传递。结论 `¬ CH.Free R V` 表示存在有向三角形。
 
 ### 三块情形与第二邻域
 
 | 论文 | Lean 入口 | 核验范围 |
 | --- | --- | --- |
-| 定理 A | [CH.triangle_three_expanding、CH.triangle_three_prime](lean/CHQuarter.lean) | 三块等大，内部出入度同为 $`r`$，满足扩张条件且 $`4r\le m+2`$。无跨块连边假设。素数阶顶点传递时自动扩张 |
+| 定理 A | [CH.triangle_three_expanding_all、CH.triangle_three_prime_all](lean/CHFullDegree.lean) | 三块等大，内部出入度同为 $`r`$，满足扩张条件。无额外度数上界，无跨块连边假设。素数阶顶点传递时自动扩张 |
+| 第 2 节匹配论证 | [违反上界的方向](lean/CHIsolated.lean)、[第一项上界](lean/CHMissing.lean)、[第二项上界](lean/CHMissingOut.lean)、[Hall 匹配及求和](lean/CHDenseMatch.lean) | 两个总数各至多为 $`r^2`$，匹配却迫使两者之和至少为 $`(2r+1)(r+1)`$ |
+| 第 2 节例子 | [CH.Example.nonexpanding](lean/CHNonExpanding.lean) | 16 点图顶点传递且无有向三角形，内部出入度为 5，扩张条件不成立。39 点示例只作说明，未单独形式化 |
 | 第 1、2 节 | [CH.expands_prime、CH.incoming_expand](lean/CHPrime.lean)、[CH.no_opposite](lean/CHOpposite.lean)、[CH.Triple.tight](lean/CHTight.lean)、[CH.Triple.strict_in](lean/CHStrict.lean)、[CH.clash](lean/CHClash.lean) | 素数阶扩张、一个方向的入度上界、计数取等、严格不等式以及邻域相交 |
-| 第 2 节延伸 | [CH.triangle_three_contact、CH.triangle_three_prime_contact](lean/CHContact.lean) | 超过定理 A 的度数范围时，保留对不向某块发边的点的入度约束 |
+| 较早的充分条件 | [CH.triangle_three_expanding](lean/CHQuarter.lean)、[CH.triangle_three_contact](lean/CHContact.lean) | 前者要求 $`4r\le m+2`$，后者对不向某块发边的点有入度约束。上面的定理 A 去掉了这些限制 |
 | 定理 B | [CH.triangle_singleton、CH.triangle_two_extra](lean/CHSingleton.lean) | 两个内部度数为 $`r,s`$ 的顶点传递块大小为 $`3r+1,3s+1`$，外加任意一或两点。无需第二邻域定理 |
 | 定理 C | [局部估计](lean/CHBalance.lean)、[CH.triangle_three_balanced、CH.triangle_small_remainder、CH.triangle_up_to_five](lean/CHThreeBalance.lean)、[CH.triangle_three_ceiling_general](lean/CHCeiling.lean) | 不等大块的出度下界与三块的上界推论，去掉前篇三块判据的方向标记和大点集连边要求 |
 | 附录 | [CH.seymour](lean/CHSeymour.lean)、[入度判据](lean/CHRegular.lean)、[应用](lean/CHThreeBalance.lean) | 第二邻域定理采用已有证明并独立形式化。所有使用见证的最终结论都在 Lean 中提供了见证。出处见[附录](CH-Three-Parts.zh-CN.md) |
@@ -132,7 +134,7 @@ python3 replay-source.py --mathlib /path/to/mathlib --src sources --out replay -
 
 [论文与证明](Rank-Saving-Law.md) · [从源码复验](check_rank_saving.sh) · [独立整数检查](verify_rank_law.py)
 
-**无缩放主定理及定理 A、B 已通过 Lean 4.37.1 核验。** 使用 Mathlib v4.37.1。根目录和 [lean 目录](lean/README.md)的 61 个源码模块从空的临时目录构建，编译时将警告视为错误，再用 `leanchecker` 逐个重放。227 个列出公理依赖的入口仅报告 `propext`、`Classical.choice`、`Quot.sound`。这些检查验证形式命题的推导，首创性及学术评价仍需独立审查。
+**无缩放主定理及定理 A、B 已通过 Lean 4.37.1 核验。** 使用 Mathlib v4.37.1。根目录和 [lean 目录](lean/README.md)的 67 个源码模块从空的临时目录构建，编译时将警告视为错误，再用 `leanchecker` 逐个重放。239 个列出公理依赖的入口仅报告 `propext`、`Classical.choice`、`Quot.sound`。这些检查验证形式命题的推导，首创性及学术评价仍需独立审查。
 
 ### 复验
 
@@ -148,7 +150,7 @@ python3 "$MATH_DIR/check_weighted.py"
 python3 "$MATH_DIR/check_unscaled.py"
 ```
 
-检查器将 61 份源码复制到新的临时目录，验证后自动清理。它扫描占位证明、自定义公理与原生决策调用，按依赖顺序编译，并匹配每条公理报告的行号和名称。压缩包内的源码不在自动检查范围内。
+检查器将 67 份源码复制到新的临时目录，验证后自动清理。它扫描占位证明、自定义公理与原生决策调用，按依赖顺序编译，并匹配每条公理报告的行号和名称。压缩包内的源码不在自动检查范围内。
 
 `verify_rank_law.py` 独立检查 30 个多项式张量、46,800 个坐标和 140,400 次网格条件，并复算三比特实例的七种余数。`check_weighted.py` 检查加权模板的系数与四比特网格。`check_unscaled.py` 用整数算术检查两组无缩放构造的 25 个样本，共 54,016 个坐标，并计算有限域展开秩。仅复验旧版有理计算时，`RankSavingLaw.lean` 可单独用 Lean 4.37.1 和 Std 编译。
 

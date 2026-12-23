@@ -6,11 +6,13 @@
 
 [Three-part paper](../CH-Three-Parts.md) · [中文论文](../CH-Three-Parts.zh-CN.md) · [Earlier paper](../CH-Partitions.md) · [Verification](../FORMAL-VERIFICATION.md#directed-triangles)
 
-The graph development comprises 39 modules. The main three-part theorem allows arbitrary edges between parts under internal hypotheses. The general triangle conjecture is still open in this project.
+The graph development comprises 45 modules. The main three-part theorem allows arbitrary edges between parts under internal hypotheses. The general triangle conjecture is still open in this project.
 
 ### Three parts
 
-- [CHQuarter.lean](CHQuarter.lean) proves `CH.triangle_three_expanding` and `CH.triangle_three_prime` for $`4r\le m+2`$. [CHPrime.lean](CHPrime.lean) derives expansion at prime order and the local inequality. [CHContact.lean](CHContact.lean) covers all $`3r<m`$ under an incoming degree restriction at vertices that miss a part.
+- [CHFullDegree.lean](CHFullDegree.lean) proves `CH.triangle_three_expanding_all` and `CH.triangle_three_prime_all` for every common degree. [CHPrime.lean](CHPrime.lean) gives the prime-order expansion lemma. [CHNonExpanding.lean](CHNonExpanding.lean) verifies a composite-order obstruction to automatic expansion.
+- [CHIsolated.lean](CHIsolated.lean) excludes simultaneous violations of the incoming bound on certain pairs. [CHMissing.lean](CHMissing.lean) and [CHMissingOut.lean](CHMissingOut.lean) bound the two sums. [CHDenseMatch.lean](CHDenseMatch.lean) supplies the Hall matching and the lower bound for their sum.
+- [CHQuarter.lean](CHQuarter.lean) contains the earlier special case $`4r\le m+2`$ and the witness lemma used by the stronger theorem. [CHContact.lean](CHContact.lean) proves a sufficient criterion under an additional assumption at vertices that miss a part.
 - [CHOpposite.lean](CHOpposite.lean) shows why one direction of each pair obeys the incoming bound. [CHPair.lean](CHPair.lean) and [CHRow.lean](CHRow.lean) bound the same total in opposite directions. [CHTight.lean](CHTight.lean) proves the resulting equalities and combines the counts in [CHRectangle.lean](CHRectangle.lean) and [CHCyclicBound.lean](CHCyclicBound.lean).
 - [CHStrict.lean](CHStrict.lean) forces a strict deficit at a predecessor. [CHClash.lean](CHClash.lean) rules out two large neighborhoods inside a part after a vertex has been excluded.
 - [CHSingleton.lean](CHSingleton.lean) proves `CH.triangle_singleton` and `CH.triangle_two_extra` for two tight transitive parts and a remainder of size one or two. It uses [CHBalance.lean](CHBalance.lean) and does not require the second-neighborhood theorem.

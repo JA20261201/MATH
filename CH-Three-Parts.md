@@ -8,12 +8,12 @@ English · [简体中文](CH-Three-Parts.zh-CN.md) · [Earlier paper](CH-Partiti
 
 Let $`G`$ be a finite nonempty oriented graph, with no loops or opposite arcs. Write $`n=|V(G)|`$ and suppose every vertex has outdegree at least $`\lceil n/3\rceil`$. A triangle is a directed cycle of length three. We prove two results with **no conditions on the edges between parts**.
 
-- **Theorem A.** Split the vertices into three parts of the same size $`m`$. In each part let every internal indegree and outdegree equal $`r`$, and assume the internal expansion property below. If $`4r\le m+2`$, then $`G`$ contains a triangle. Expansion is automatic when $`m`$ is prime and each part induces a vertex-transitive graph.
+- **Theorem A.** Split the vertices into three parts of the same size $`m`$. In each part let every internal indegree and outdegree equal $`r`$, and assume the internal expansion property below. Then $`G`$ contains a triangle for every common degree $`r`$. Expansion is automatic when $`m`$ is prime and each part induces a vertex-transitive graph.
 - **Theorem B.** Two induced vertex-transitive parts of sizes $`3r+1`$ and $`3s+1`$ and internal degrees $`r`$ and $`s`$ may be augmented by one or two arbitrary vertices. A triangle must exist. Even the edge between the two additional vertices is optional and may point either way.
 
 Section 4 separately treats denser parts with constraints on degrees into individual parts. It removes the marked directions and the requirement on pairs of large subsets from the three-part application in [Section 6 of the earlier paper](CH-Partitions.md).
 
-**Scope.** Theorems A and B leave open the case of three arbitrary vertex-transitive parts and the full directed triangle conjecture. For instance, $`m=13,r=4`$ lies outside Theorem A. The proofs and the earlier second-neighborhood result used here have been formalized in Lean.
+**Scope.** Theorems A and B leave open the case of three arbitrary vertex-transitive parts and the full directed triangle conjecture. Theorem A needs a common size, common internal degree and expansion. The theorems and the earlier second-neighborhood result used here have been formalized in Lean.
 
 ## 1. Two local estimates
 
@@ -68,7 +68,7 @@ Indeed every local inequality in a sum attaining its bound must be tight. On the
 
 [Opposite sides](lean/CHOpposite.lean) · [Pair bound](lean/CHPair.lean) · [Row bound](lean/CHRow.lean) · [Equality](lean/CHTight.lean) · [Strict inequality](lean/CHStrict.lean)
 
-### Excluding a violation
+### Consequences of a violation
 
 Suppose $`S(X,Y)`$ fails at $`v`$. Let $`A`$ be its out-neighbors in $`Z`$ and $`B`$ its in-neighbors in $`Y`$. Then $`|A|\ge D`$, $`|B|>D`$, and $`r\ge1`$. There are no arcs from $`A`$ to $`B`$. Therefore every $`z\in A`$ has $`b_Y(z)\le r-1`$ and
 
@@ -76,46 +76,77 @@ Suppose $`S(X,Y)`$ fails at $`v`$. Let $`A`$ be its out-neighbors in $`Z`$ and $
 b_X(z)\ge L,\qquad L=m-2r+1. \tag{3}
 ```
 
-We use the following observation twice. Given $`v`$ and (3), there cannot be a $`y\in Y`$ with no arc $`v\to y`$ and both $`b_Z(y),c_X(y)\ge L`$. Indeed, $`D+L>m`$ gives a common out-neighbor $`z\in Z`$ of $`v`$ and $`y`$. The out-neighbors of $`z`$ and in-neighbors of $`y`$ in $`X`$ are disjoint because $`y\to z`$. They both miss $`v`$. This forces $`2L\le m-1`$, contrary to $`4r\le m+2`$.
+### Why both directions between Y and Z obey the bound
 
-1. Suppose $`S(Y,Z)`$ holds. Every $`y\in B`$ receives arcs from $`Z`$ only from $`Z\setminus A`$, of size at most $`r`$. Some $`y\in B`$ receives strictly fewer than $`r`$. Otherwise all $`r`$ vertices there would send to all of $`B`$, contradicting the bound $`b_Y(z)\le D`$ from equality on the side $`S(Y,Z)`$. For this $`y`$, (2) gives $`p_X(y)=c_Z(y)<r`$, hence $`p_Z(y)\ge L`$. Also $`S(Y,X)`$ holds, so $`c_X(y)=p_Z(y)`$. Since $`y\to v`$, the observation applies.
-2. Suppose $`S(Y,Z)`$ fails at $`w\in Y`$. Rotate (3) to $`w`$. It sends at least $`D`$ arcs to $`X`$ and every such neighbor sends at least $`L`$ arcs to $`Y`$. Take any $`z\in A`$. Now $`S(Z,Y)`$ holds, so $`c_Y(z)=p_X(z)\ge L`$ by (3) and $`L\le D`$. Also $`w`$ sends no arcs to $`Z`$. Apply the same observation with $`(X,Y,Z,v,y)`$ replaced by $`(Y,Z,X,w,z)`$.
+We claim that $`S(Y,X),S(Z,Y),S(Y,Z)`$ all hold. The first was proved by the argument for opposite directions.
 
-Thus all six assertions hold. By (2) the indegree of each vertex is $`r+D=m`$, contradicting the indegree criterion. This proves Theorem A.
+If $`S(Z,Y)`$ also failed, its witness in $`Z`$ and $`v`$ would have a common predecessor $`y`$ in $`Y`$. The witness in $`Z`$ sends at least $`D`$ arcs to $`X`$, while $`v`$ sends at least $`D`$ to $`Z`$. Hence $`c_X(y),c_Z(y)\le r`$. But the reverse directions $`S(Y,X),S(Y,Z)`$ hold, so (2) gives $`c_X(y)+c_Z(y)=D>2r`$.
 
-[Overlap argument](lean/CHClash.lean) · [Theorem A and its prime-order corollary](lean/CHQuarter.lean)
+Next suppose $`S(Y,Z)`$ fails at $`w\in Y`$. Applying the preceding argument to this new violation gives $`S(X,Z)`$. Let $`C`$ be the out-neighbors of $`w`$ in $`X`$. Then $`|C|\ge D`$ and each $`x\in C`$ has $`b_Y(x)\ge L`$ by the rotated form of (3). Thus $`v\notin C`$. Moreover $`c_Z(x)=p_Y(x)\ge L`$ by (2), since $`r\ge1`$ and $`L\le D`$. No $`x\in C`$ can send to $`v`$, as $`c_Z(x)+b_Z(v)\ge L+D>m`$. But $`\Gamma_X(C)=X`$ by expansion, a contradiction.
 
-### A 33-vertex illustration
+Consequently every vertex in $`Y`$ has at most $`r`$ non-neighbors in $`Z`$ and conversely. Indeed (2) gives $`b_Z(y)+c_Z(y)\ge D`$, and likewise on the other side.
 
-Take three copies of the residues modulo $`11`$, indexed cyclically. Within each copy use steps $`1,2,3`$. From position $`t`$ send arcs to the next copy at positions $`t,t+1,\ldots,t+7`$. At $`t=5`$ replace the last of those arcs by one to position $`8`$ in the previous copy. Finally add any missing arcs to position $`0`$ in the next copy. The reverse of the replacement arc would require step $`8`$ to position $`5`$, so no opposite arcs arise.
+[Isolation of a violation](lean/CHIsolated.lean) · [Cross degrees](lean/CHMissing.lean)
 
-All outdegrees are at least $`11`$. Each position $`5`$ splits its external arcs $`7+1`$, so no single other copy suffices there. Each position $`0`$ sends nothing to the previous copy and receives all $`11`$ arcs from it, exceeding $`D=8`$. Thus even the side condition $`S`$ can fail in graphs covered by Theorem A. Here $`m=11,r=3`$ and internal translations give vertex transitivity. This illustration is separate from the Lean proof of the general theorem.
+### Two counts of at most r squared
 
-### What survives beyond the bound
+For $`y\in B`$ put $`u(y)=c_Z(y)`$. For $`z\in A`$ put $`w(z)=b_Y(z)`$. We claim
 
-For $`3r<m`$ the equalities (2) still hold with the indicated side condition. If all six assertions $`S`$ are assumed, or every vertex sends at least one edge to each other part, the [same triangle conclusion](lean/CHContact.lean) follows without $`4r\le m+2`$.
+```math
+\sum_{y\in B}u(y)\le r^2,\qquad \sum_{z\in A}w(z)\le r^2. \tag{4}
+```
 
-Any counterexample with the stated internal expansion and common degree therefore has a violation, after relabeling, as above. At least $`D`$ vertices in $`Z`$ lose at least $`L`$ each from their allowance into $`Y`$. Equality for this pair and the cyclic equalities yield $`DL\le F(X,Y)`$. Counting triples with one vertex from each part gives $`3F(X,Y)\le 2m^2`$, since each triple realizes at most two of the three cyclic arcs and each actual arc occurs in $`m`$ triples. See [the missing rectangle](lean/CHRectangle.lean), [the cyclic count](lean/CHCyclicBound.lean) and [both bounds](lean/CHTight.lean).
+For the first sum only vertices $`t\in Z\setminus A`$ can send to $`B`$. There are at most $`r`$ such $`t`$. Fix one and choose $`z\in A`$ with $`z\to t`$, possible since $`\Gamma_Z(A)=Z`$. Every $`y\in B`$ with $`t\to y`$ is nonadjacent to $`z`$. Indeed $`z\to y`$ is impossible by the definition of $`A,B`$, and $`y\to z`$ would close a triangle through $`t`$. Thus there are at most $`r`$ choices of $`y`$.
 
-The first unresolved equality in the overlap argument occurs at $`m=4r-3`$. The two neighborhoods of size $`L`$ could then partition $`X\setminus\{v\}`$ exactly. The count alone cannot exclude this. It does not supply a counterexample.
+For the second sum only vertices $`t\in Y\setminus B`$ can receive from $`A`$. There are fewer than $`r`$ such vertices. Since $`t`$ has $`r`$ internal out-neighbors, choose $`y\in B`$ with $`t\to y`$. Each $`z\in A`$ sending to $`t`$ is nonadjacent to $`y`$ by the same two exclusions. Again there are at most $`r`$ choices.
+
+[Arcs into B](lean/CHMissing.lean) · [Arcs out of A](lean/CHMissingOut.lean)
+
+### A matching forces a larger sum
+
+Choose $`2r+1`$ vertices in each of $`A`$ and $`B`$, possible since $`|B|>D`$ and $`|A|\ge D>2r`$. Every adjacency between them goes from $`B`$ to $`A`$, and each vertex misses at most $`r`$ vertices on the other side. Hall's condition holds. A nonempty set of at most $`r`$ chosen vertices in $`B`$ reaches at least $`r+1`$ vertices in $`A`$ even from a single row. A larger set reaches every chosen vertex of $`A`$. We therefore have $`2r+1`$ disjoint arcs $`y\to z`$.
+
+For each matched arc, (2) gives $`c_X(y)=D-u(y)`$ and $`b_X(z)\ge D-w(z)`$. The in-neighbors of $`y`$ in $`X`$ and out-neighbors of $`z`$ in $`X`$ are disjoint. Hence
+
+```math
+u(y)+w(z)\ge 2D-m=m-2r\ge r+1.
+```
+
+Summing over the matching and using (4) gives $`(2r+1)(r+1)\le2r^2`$, impossible. Thus every $`S(X,Y)`$ holds. By (2) the indegree of each vertex is $`r+D=m`$, contradicting the indegree criterion. This proves Theorem A for every internal degree.
+
+[Hall matching and summation](lean/CHDenseMatch.lean) · [Theorem A and the prime-order corollary](lean/CHFullDegree.lean)
+
+### A 39-vertex illustration
+
+Take three copies of the residues modulo $`13`$, indexed cyclically. Within each copy use steps $`1,2,3,4`$. From position $`t`$ send arcs to the next copy at positions $`t,t+1,\ldots,t+8`$. At $`t=6`$ replace the last of those arcs by one to position $`10`$ in the previous copy. Finally add any missing arcs to position $`0`$ in the next copy. The reverse of the replacement arc would require step $`9`$ to position $`6`$, so no opposite arcs arise.
+
+All outdegrees are at least $`13`$. Each position $`6`$ splits its external arcs $`8+1`$, so no single other copy suffices there. Each position $`0`$ sends nothing to the previous copy and receives all $`13`$ arcs from it, exceeding $`D=9`$. Thus the side condition $`S`$ can fail in graphs covered by Theorem A. Here $`m=13,r=4`$, internal translations give vertex transitivity, and the earlier bound $`4r\le m+2`$ fails. This illustration is separate from the Lean proof of the general theorem.
+
+### Where expansion matters
+
+The [earlier proof](lean/CHQuarter.lean) used [strictness](lean/CHStrict.lean) and [one neighborhood overlap](lean/CHClash.lean). It required $`4r\le m+2`$. The matching argument removes that restriction. The [criterion assuming all six bounds](lean/CHContact.lean) and the [auxiliary flow bounds](lean/CHTight.lean) remain available separately.
+
+The key outstanding problem is (1) when a vertex-transitive part has smaller boundary than its degree. For example, take four groups of four indexed cyclically. Join each vertex to all four vertices of the next group and to its successor in a directed four-cycle inside its own group. The resulting graph on $`16`$ vertices is vertex-transitive, triangle-free and regular of degree $`5`$. A whole group has boundary of size $`4`$. In fact, take $`B`$ to be that group and $`C`$ the two groups beyond its closed neighborhood. No edge runs from $`B`$ to $`C`$, yet $`|B|+|C|=12>16-5`$. Thus even the separated sets underlying (1) need a different argument here.
+
+[Lean example](lean/CHNonExpanding.lean). This graph demonstrates a limitation of the hypothesis. Its degree is below the triangle threshold.
 
 ## 3. Two transitive parts and a small third part
 
 Here and in Section 4 we use [Theorem 1 of the earlier paper](CH-Partitions.md). In a triangle-free vertex-transitive part of order $`m=3r+u`$, degree $`r`$ and $`1\le u\le3`$, write $`b=b_P(v)`$ and $`c=c_P(v)`$. For $`b\ge r`$,
 
 ```math
-c+\min\{b-r,2\}\le r+u. \tag{4}
+c+\min\{b-r,2\}\le r+u. \tag{5}
 ```
 
-Indeed if $`2b+c\le m`$ or $`b+2c\le m`$, substitution of $`b=r+e`$ gives $`c\le r+u-2e`$ or $`2c\le2r+u-e`$, respectively. Both imply (4) by integrality. Otherwise the strict cut bound gives $`3(b+c)+6r<4m`$, whence $`b+c\le2r+u`$ for these values of $`u`$.
+Indeed if $`2b+c\le m`$ or $`b+2c\le m`$, substitution of $`b=r+e`$ gives $`c\le r+u-2e`$ or $`2c\le2r+u-e`$, respectively. Both imply (5) by integrality. Otherwise the strict cut bound gives $`3(b+c)+6r<4m`$, whence $`b+c\le2r+u`$ for these values of $`u`$.
 
-**Proof of Theorem B.** Write $`X,Y`$ for the two transitive parts and $`Z`$ for the additional $`t\in\{1,2\}`$ vertices. The threshold is $`r+s+t`$. Assume there is no triangle. For $`x\in X`$ we have $`b_Y(x)+b_Z(x)\ge s+t`$. For $`y\in Y`$, $`b_X(y)\ge r+t-b_Z(y)\ge r`$, so (4) gives $`c_X(y)\le r+1-t+b_Z(y)`$. Sum and cancel the $`X`$ to $`Y`$ count. The number $`E`$ of arcs entering $`Z`$ from the two parts satisfies
+**Proof of Theorem B.** Write $`X,Y`$ for the two transitive parts and $`Z`$ for the additional $`t\in\{1,2\}`$ vertices. The threshold is $`r+s+t`$. Assume there is no triangle. For $`x\in X`$ we have $`b_Y(x)+b_Z(x)\ge s+t`$. For $`y\in Y`$, $`b_X(y)\ge r+t-b_Z(y)\ge r`$, so (5) gives $`c_X(y)\le r+1-t+b_Z(y)`$. Sum and cancel the $`X`$ to $`Y`$ count. The number $`E`$ of arcs entering $`Z`$ from the two parts satisfies
 
 ```math
 E\ge (3r+1)(s+t)+(3s+1)t-(3s+1)(r+1).
 ```
 
-For any $`z\in Z`$, either $`b_Y(z)\ge s+1`$ or $`b_X(z)\ge r+1`$, since $`b_Z(z)\le t-1`$. In the first case (4) gives $`c_Y(z)\le s`$. Choose $`y`$ with $`z\to y`$ in $`Y`$. Then $`b_Z(y)\le t-1`$, so $`b_X(y)\ge r+1`$ and $`c_X(z)\le 2r`$. Thus $`z`$ receives at most $`2r+s`$ arcs from the two parts. The other case gives $`r+2s`$.
+For any $`z\in Z`$, either $`b_Y(z)\ge s+1`$ or $`b_X(z)\ge r+1`$, since $`b_Z(z)\le t-1`$. In the first case (5) gives $`c_Y(z)\le s`$. Choose $`y`$ with $`z\to y`$ in $`Y`$. Then $`b_Z(y)\le t-1`$, so $`b_X(y)\ge r+1`$ and $`c_X(z)\le 2r`$. Thus $`z`$ receives at most $`2r+s`$ arcs from the two parts. The other case gives $`r+2s`$.
 
 For $`t=1`$, label the parts so the first case holds. The lower bound is $`2r+s+1`$. For $`t=2`$ it is $`5r+4s+3`$, whereas both vertices together receive at most $`4r+4s`$. Both are contradictions.
 
@@ -128,7 +159,7 @@ For $`t=1`$, label the parts so the first case holds. The lower bound is $`2r+s+
 - There are three parts, each with $`u_i\in\{1,2\}`$.
 - All $`1\le u_i\le3`$ and $`\sum_i u_i\le5`$. This permits up to five parts of sizes $`3r_i+1`$.
 
-Let $`R=\sum_i r_i`$, $`U=\sum_i u_i`$ and $`t=\lceil U/3\rceil`$. Assuming there is no triangle, sum (4) outside the home part $`i`$ of a vertex $`v`$. Both home degrees equal $`r_i`$, and the sum of the truncated nonnegative excesses is at least the truncated sum. Thus
+Let $`R=\sum_i r_i`$, $`U=\sum_i u_i`$ and $`t=\lceil U/3\rceil`$. Assuming there is no triangle, sum (5) outside the home part $`i`$ of a vertex $`v`$. Both home degrees equal $`r_i`$, and the sum of the truncated nonnegative excesses is at least the truncated sum. Thus
 
 ```math
 d^-(v)+u_i+\min\{d^+(v)-R,2\}\le R+U.

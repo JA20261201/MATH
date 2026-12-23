@@ -14,13 +14,13 @@ Does minimum outdegree at least $`n/3`$ force a directed triangle in a nonempty 
 
 ### Three parts with arbitrary arcs between them
 
-- **[Three equal parts](lean/CHQuarter.lean)** of size $`m`$ and common internal indegree and outdegree $`r`$ suffice when $`4r\le m+2`$ and each part [expands by $`r`$](CH-Three-Parts.md). This expansion is automatic for vertex-transitive parts of prime order. The proof allows a vertex to send no arcs at all to one of the other parts.
+- **[Three equal parts](lean/CHFullDegree.lean)** of size $`m`$ with common internal indegree and outdegree $`r`$ suffice if each part [expands by $`r`$](CH-Three-Parts.md). This holds at **every common degree**. For vertex-transitive parts of prime order the expansion follows automatically. Even a vertex sending no arcs to one of the two other parts is allowed.
 - **[One or two extra vertices](lean/CHSingleton.lean)** may be added to two vertex-transitive parts of sizes $`3r+1`$ and $`3s+1`$ and internal degrees $`r`$ and $`s`$. The two extra vertices may also be adjacent in either direction.
 
 ### Other proved cases
 
 - **[Three parts of size $`3r+1`$](lean/CHCeiling.lean)** with vertex-transitive interiors of degree $`r`$ need only the cap of $`r+1`$ outgoing arcs per vertex into each part. Both marked directions and the large-subset condition of the earlier three-part proof can be dropped. [A lower bound per destination](lean/CHThreeBalance.lean) also works for unequal sizes and in certain cases with up to five parts.
-- **[Equal expanding parts beyond the size bound](lean/CHContact.lean)** suffice for $`3r<m`$ if each vertex missing a part receives at most $`m-r`$ arcs from it. The [second-neighborhood theorem](lean/CHSeymour.lean) used here is formalized with attribution in the [appendix](CH-Three-Parts.md).
+- **[The second-neighborhood theorem](lean/CHSeymour.lean)** gives triangles when the minimum indegree also reaches $`n/3`$. The [appendix](CH-Three-Parts.md) credits the original arguments and describes the independent Lean formalization.
 - **[Two vertex-transitive parts](lean/CHParts.lean)** may have unequal sizes and arbitrary arcs between them. A separate degree-sequence criterion requires symmetry in only one part.
 - **[Any finite number of vertex-transitive parts](lean/CHFlow.lean)** works if each part selects a second part and every vertex of the first has at least $`n/3`$ out-neighbors in their union. A [different criterion](lean/CHLift.lean) uses marked directions between equal parts and [detects](lean/CHApply.lean) a [three-layer family](lean/CHSharp.lean) that defeats separate tests on pairs.
 
@@ -107,7 +107,7 @@ Each result below uses the assumptions in its paper. The last column links to th
 
 The topic links on this page point to the current drafts. Earlier files keep their original paths so existing references still work. Each archive preserves its own reproduction environment. Automated checks use the source files at the repository root and in the [Lean directory](lean/README.md).
 
-- **Current Lean sources.** The project uses [Lean 4.37.1](lean-toolchain). The [verification script](verify_lean.py) covers 61 modules (22 tensor and 39 graph modules) with 227 axiom reports. See the [reproduction instructions](FORMAL-VERIFICATION.md#rank-saving-law).
+- **Current Lean sources.** The project uses [Lean 4.37.1](lean-toolchain). The [verification script](verify_lean.py) covers 67 modules (22 tensor and 45 graph modules) with 239 axiom reports. See the [reproduction instructions](FORMAL-VERIFICATION.md#rank-saving-law).
 - **Latin squares, equal-precision XOR and conics.** These papers share a [Lean 4.37.1 proof archive](MATH-Lean-proofs.zip) and [source verification guide](FORMAL-VERIFICATION.md). The [active OLS3 sources](lean/README.md) have been rechecked with 4.37.1. The original certificate archive retains the 4.37.0 record.
 - **XOR tensors.** The archive includes the [equal-precision paper](XOR-Tensor-Rank-at-Equal-Precision.pdf), its [construction checker](verify_xor_rank.py), [sources and scripts for the correction-height paper](Height-Rigidity-source.zip) and [sources and scripts for the precision trade-off paper](XOR-Height-Tradeoff-source.zip).
 - **Conics.** The [v1.1 LaTeX source](Conics-and-Two-Error-Rank-v1.1.tex) accompanies the current paper. The [v1.0 paper](Conics-and-Two-Error-Rank.pdf) and [original numerical checks](check_conics.py) remain available.
@@ -115,7 +115,7 @@ The topic links on this page point to the current drafts. Earlier files keep the
 
 ## Open questions
 
-- **Directed triangles.** At $`m=4r-3`$, can the two neighborhoods partition all $`m-1`$ remaining vertices? Can the expansion, equal size and common degree assumptions be removed for three vertex-transitive parts?
+- **Directed triangles.** A [16-vertex example](lean/CHNonExpanding.lean) shows why vertex transitivity alone cannot guarantee expansion by the internal degree. Can the proof handle such parts, unequal sizes and different degrees?
 - **Weighted interpolation.** With arbitrary rational nodes and at least 31 terms, when can the lower bounds for individual primes be attained simultaneously? Without scaling, can we achieve $`2q/r+O(1)`$ fractional bits? Can the fixed scale be removed for general $`r=2`$?
 - **OLS3.** Do five terms suffice at either of the first two precision levels? The four orbits at the second level are candidate residuals only.
 - **S₃.** What is the smallest precision from which the minimum rank stays at 6?
