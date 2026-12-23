@@ -12,6 +12,10 @@ ROOT = Path(__file__).resolve().parent
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 # Fail if a module or any of the currently audited reports disappears.
 MIN_REPORTS = {
+    "CHBase": 3, "CHAtom": 1, "CHBound": 2, "CHCut": 1, "CHParts": 8,
+    "CHThree": 1, "CHRoute": 1, "CHFlow": 1,
+    "CHHigh": 1, "CHCount": 1, "CHLift": 4, "CHSpreadExample": 1, "CHApply": 1,
+    "CHExample": 2, "CHTriangles": 4, "CHSharp": 8,
     "RankSavingLaw": 8, "RankSavingBounds": 8, "RankSavingBlocks": 13,
     "RankSavingScale": 6, "RankSavingXor": 4, "S3SixTerm": 2,
     "UniformBlocks": 1, "NoScaleCore": 2, "NoScaleBase": 2, "Unscaled": 4,

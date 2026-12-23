@@ -1,6 +1,6 @@
 # 形式化验证的范围
 
-[返回首页](README.md) · [下载拉丁方、等精度异或与圆锥曲线证明包](MATH-Lean-proofs.zip)
+[English](README.md) · [中文首页](README.zh-CN.md) · [下载拉丁方、等精度异或与圆锥曲线证明包](MATH-Lean-proofs.zip)
 
 ## 核验总览
 
@@ -10,6 +10,7 @@
 
 | 研究问题 | 上界构造 | 下界障碍 | 原问题与证明的衔接 |
 | --- | --- | --- | --- |
+| [有向三角形](#directed-triangles) | Lean，双块与任意多块的充分条件 | Lean，三层例子及判据取等 | 一般三块和无条件的任意多块仍未解决 |
 | [无缩放降秩](Unscaled-Rank-Saving.md) | Lean，所有 $`r\ge3`$ 的有理对角型目标 | Lean，高度与误差匹配，位数有缺口 | 主定理含原坐标下界及异或推论。有限精度参数另有分项证书 |
 | [降秩定理 A、B](#rank-saving-law) | Lean，复 CP 分解和网格 | Lean，A 的三项下界及 B 的高度下界 | Lean，复边界秩到展开，再回到原坐标 |
 | [加权 Walsh 插值](Weighted-Walsh-Interpolation.md) | Lean，十五项有理节点构造与二进有理节点的一般构造 | Lean，七项、十五项与一般逐素数障碍 | 二进有理节点最小倍数已合并证明，参数对照见论文第 1、2 节 |
@@ -23,6 +24,32 @@
 活跃源码和原三篇证明包使用 Lean **4.37.1** 与 Mathlib **v4.37.1**，提交
 `58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf`。验证的是下列明确陈述，
 不等于同行评审、首创审查，也不覆盖仓库里另外两篇异或张量手稿。
+
+## Directed triangles
+
+[English paper](CH-Partitions.md) · [中文论文](CH-Partitions.zh-CN.md) · [源码索引](lean/README.md#directed-triangles)
+
+图论部分有 16 个 Lean 模块，40 个公理报告。`CH.Oriented` 排除自环和双向边，`CH.MinThird` 表示对每个顶点，出度的三倍至少为全图顶点数。`CH.VT` 仅要求诱导子图顶点传递。结论 `¬ CH.Free R V` 表示存在有向三角形。
+
+| 论文 | Lean 入口 | 核验范围 |
+| --- | --- | --- |
+| 第 1 节 | [CH.getBlocks](lean/CHAtom.lean)、[CH.vt_bound、CH.inner_expand](lean/CHBound.lean) | 最小边界分解、已知的顶点传递情形和块内边界估计 |
+| 定理 1 | [CH.cut](lean/CHCut.lean) | 两个隔开集合各自大于剩余部分时的严格不等式 |
+| 定理 2 | [CH.triangle_two_parts、CH.triangle_of_degree_cap](lean/CHParts.lean) | 双块之间任意连边。也允许一块只满足最大出度上界 |
+| 定理 3 | [CH.degree_sequence_bound、CH.triangle_of_partition、CH.triangle_with_exceptions](lean/CHParts.lean) | 出度序列的必要条件、分组上界和允许例外的充分条件 |
+| 定理 4 | [CH.short_route](lean/CHRoute.lean)、[CH.triangle_three_cycle](lean/CHThree.lean)、[CH.triangle_of_destinations](lean/CHFlow.lean) | 任意有限多块。每块指定一个目标，块中所有点只计本块及目标块就达到全图门槛 |
+| 第 5 节 | [构造](lean/CHExample.lean)、[三角形刻画和任意两层无三角形](lean/CHTriangles.lean)、[出度与等号](lean/CHSharp.lean) | 全参数证明两个判据在该划分上的局限。全图含三角形 |
+| 定理 5 | [CH.high_count](lean/CHCount.lean)、[CH.high_pair](lean/CHHigh.lean)、[CH.triangle_of_quotient 和两个推论](lean/CHLift.lean) | 等大块的出度分布和连边条件。分别验证三块和编号图可分为两组的任意多块情形 |
+| 第 6 节应用 | [CH.Example.spread_next](lean/CHSpreadExample.lean)、[CH.Example.detected](lean/CHApply.lean) | 连续平移的集合增长，以及直接调用定理 5 检测第 5 节的三层图 |
+
+从仓库根目录按下列命令可检查所有活跃源码。假定相邻目录 `mathlib4` 是上述固定提交，且已安装对应 Lean 版本。
+
+```bash
+MATH_DIR="$PWD"
+cd ../mathlib4
+lake exe cache get
+lake env python3 -I "$MATH_DIR/verify_lean.py"
+```
 
 ## Latin square
 
@@ -92,7 +119,7 @@ python3 replay-source.py --mathlib /path/to/mathlib --src sources --out replay -
 
 [论文与证明](Rank-Saving-Law.md) · [从源码复验](check_rank_saving.sh) · [独立整数检查](verify_rank_law.py)
 
-**无缩放主定理及定理 A、B 已通过 Lean 4.37.1 核验。** 使用 Mathlib v4.37.1。根目录和 [lean 目录](lean/README.md)的 22 个源码模块从空的临时目录构建，编译时将警告视为错误，再用 `leanchecker` 逐个重放。137 个列出公理依赖的入口仅报告 `propext`、`Classical.choice`、`Quot.sound`。这些检查验证形式命题的推导，首创性及学术评价仍需独立审查。
+**无缩放主定理及定理 A、B 已通过 Lean 4.37.1 核验。** 使用 Mathlib v4.37.1。根目录和 [lean 目录](lean/README.md)的 38 个源码模块从空的临时目录构建，编译时将警告视为错误，再用 `leanchecker` 逐个重放。177 个列出公理依赖的入口仅报告 `propext`、`Classical.choice`、`Quot.sound`。这些检查验证形式命题的推导，首创性及学术评价仍需独立审查。
 
 ### 复验
 
@@ -108,7 +135,7 @@ python3 "$MATH_DIR/check_weighted.py"
 python3 "$MATH_DIR/check_unscaled.py"
 ```
 
-检查器将 22 份源码复制到新的临时目录，验证后自动清理。它扫描占位证明、自定义公理与原生决策调用，按依赖顺序编译，并匹配每条公理报告的行号和名称。压缩包内的源码不在自动检查范围内。
+检查器将 38 份源码复制到新的临时目录，验证后自动清理。它扫描占位证明、自定义公理与原生决策调用，按依赖顺序编译，并匹配每条公理报告的行号和名称。压缩包内的源码不在自动检查范围内。
 
 `verify_rank_law.py` 独立检查 30 个多项式张量、46,800 个坐标和 140,400 次网格条件，并复算三比特实例的七种余数。`check_weighted.py` 检查加权模板的系数与四比特网格。`check_unscaled.py` 用整数算术检查两组无缩放构造的 25 个样本，共 54,016 个坐标，并计算有限域展开秩。仅复验旧版有理计算时，`RankSavingLaw.lean` 可单独用 Lean 4.37.1 和 Std 编译。
 

@@ -1,110 +1,127 @@
-# 算术张量几何与双重误差下的张量秩
+English · [简体中文](README.zh-CN.md)
+
+# Arithmetic Tensor Geometry, Tensor Rank with Two Sources of Error, and Finite Graphs
 
 [![Verify](https://github.com/JA20261201/MATH/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/JA20261201/MATH/actions/workflows/verify.yml)
 
-**JA20261201 与 GPT** · 独立研究 · 未经同行评审 · 不主张首创
+**JA20261201 and GPT** · Independent research · Unreviewed preprints · No claim of priority
 
-允许两种误差时，表示一张表最少需要多少个乘积项？一种误差很小，另一种可以很大，但每个位置都必须是 $`Q=2^q`$ 的整数倍。各篇论文研究网格精度、误差预算和表的结构如何影响最小秩。
+## Directed triangles and the Caccetta–Häggkvist conjecture
 
-[从拉丁方的基本模型读起](Latin-Square-Tensor-Rank.md) · [查看 Lean 覆盖范围与复验命令](FORMAL-VERIFICATION.md) · [版本与历史材料](#版本与历史材料)
+[Paper in English](CH-Partitions.md) · [中文论文](CH-Partitions.zh-CN.md) · [Lean sources](lean/README.md#directed-triangles) · [Verification](FORMAL-VERIFICATION.md#directed-triangles)
 
-## 原异或表可以直接降秩
+Does minimum outdegree at least $`n/3`$ force a directed triangle in a nonempty oriented graph on $`n`$ vertices? We prove the following special cases. Each part below induces a vertex-transitive graph. Its symmetries need only preserve edges within that part.
 
-[无缩放论文](Unscaled-Rank-Saving.md) · [Lean 主定理](lean/Unscaled.lean) · [逐项整数复算](check_unscaled.py)
+- **[Two parts](lean/CHParts.lean)** can have unequal sizes and arbitrary arcs between them. A separate degree-sequence criterion needs symmetry in only one part.
+- **[Any finite number of parts](lean/CHFlow.lean)** works under an extra condition. Each part selects one other part. Every vertex in the source part must have at least $`n/3`$ out-neighbors in those two parts combined. Other arcs are allowed.
+- **[A limitation of the first two tests](lean/CHSharp.lean)** appears in a family with three layers. At $`n=12`$ every vertex has outdegree 4. There are four directed triangles, yet deleting any layer destroys all four. The degree-sequence bound holds with equality for each choice of one layer.
+- **[Distributed outdegrees](lean/CHLift.lean)** can be treated in equal parts of size $`3r+1`$ under additional degree and neighborhood conditions. This works for three parts and also for any number of parts when their marked directions form two internally vertex-transitive groups. It [detects the entire three-layer family](lean/CHApply.lean).
 
-**取 $`L=1`$，三比特异或从 8 项降到 7 项，四比特从 16 项降到 15 项。** 目标仍是原来的 0、1 表。先让高次项给出整数修正，再单独舍入每个乘积项的输出向量，两个输入向量保持相同。
+**The unrestricted triangle conjecture remains unresolved here.** The general three-part case already allows a vertex to split its required outdegree across both other parts.
 
-更一般地，对 $`r\ge3`$、$`D=l(r+1)`$ 的有理对角型目标，`Saving.NoScale.unscaled` 证明了原目标的高度和误差能同时达到最优量级。每个 $`q\ge6`$ 都有至多 $`lr`$ 项的分解，充分大的 $`q`$ 时其复 CP 秩与复边界秩都恰为 $`lr`$。
+## Tensor rank with two sources of error
 
-| 未放大的目标 | 结果 |
+How many rank-one terms does it take to represent a table if we allow two kinds of error? One must be small. The other may be large, but every entry must be an integer multiple of $`Q=2^q`$. The tensor papers study how the minimum rank depends on the precision of the grid, the error budgets and the structure of the table.
+
+[Start with the Latin square model](Latin-Square-Tensor-Rank.md) · [Lean coverage and verification instructions](FORMAL-VERIFICATION.md) · [Versions and archives](#versions-and-archives)
+
+## Reducing the rank of the original XOR table
+
+[Paper on unscaled targets](Unscaled-Rank-Saving.md) · [Main theorem in Lean](lean/Unscaled.lean) · [Entrywise integer checks](check_unscaled.py)
+
+**With $`L=1`$, three-bit XOR goes from 8 terms to 7, and four-bit XOR from 16 to 15.** The target is the original table of zeros and ones. The construction uses higher-degree terms to produce an integer correction, then rounds the output vector of each rank-one term separately. The two input vectors in each term remain identical.
+
+More generally, consider a target of dimension $`D=l(r+1)`$ that admits a diagonal decomposition over the rationals, with $`r\ge3`$. The Lean theorem `Saving.NoScale.unscaled` proves that the unscaled target attains the optimal asymptotic orders of correction height and error simultaneously. For every $`q\ge6`$ there is an approximation with at most $`lr`$ terms. For all sufficiently large $`q`$, its complex CP rank and complex border rank are both exactly $`lr`$.
+
+| Quantity for the unscaled target | Bound |
 | --- | --- |
-| 整数修正高度 | $`\Theta(Q^{1/r})`$ |
-| 临界高度下的最小相对误差 | $`\Theta(Q^{-1/r})`$ |
-| 同时达到上述量级所需的最少小数位 | $`2q/r-O(1)\le p_{\min}\le\min(q,3\lceil q/r\rceil)`$ |
+| Height of the integer correction | $`\Theta(Q^{1/r})`$ |
+| Minimum relative error at the critical height | $`\Theta(Q^{-1/r})`$ |
+| Minimum fractional bits needed to attain both orders | $`2q/r-O(1)\le p_{\min}\le\min(q,3\lceil q/r\rceil)`$ |
 
-**有限精度**　[论文第 4 节](Unscaled-Rank-Saving.md)另给出带固定附加位数的参数。三比特从 $`q=24`$、四比特从 $`q=43`$ 起，相对误差均小于 $`1/2`$。这是充分条件。四比特在起点的修正高度约为 $`1.64\times10^{65}`$。主定理已完整形式化，有限精度推论的 Lean 覆盖范围见[核验说明](FORMAL-VERIFICATION.md#rank-saving-law)。
+**Finite precision.** [Section 4 of the paper](Unscaled-Rank-Saving.md) gives parameters with a fixed number of extra bits. They guarantee relative error below $`1/2`$ for three-bit XOR from $`q=24`$ onward and for four-bit XOR from $`q=43`$ onward. These thresholds are sufficient. At $`q=43`$, the four-bit correction height is about $`1.64\times10^{65}`$. The main theorem is fully formalized. The [verification guide](FORMAL-VERIFICATION.md#rank-saving-law) details which finite-precision corollaries Lean covers.
 
-## 旧插值公式为什么需要放大目标
+## Why the earlier interpolation formulas require scaling
 
-[加权 Walsh 插值的最小缩放](Weighted-Walsh-Interpolation.md) · [必要性证明](lean/RankSavingWeighted.lean) · [构造与量级证明](lean/RankSavingFour.lean) · [精确复算](check_weighted.py)
+[Minimum scale for weighted Walsh interpolation](Weighted-Walsh-Interpolation.md) · [Lower bound](lean/RankSavingWeighted.lean) · [Construction and asymptotic bounds](lean/RankSavingFour.lean) · [Exact checks](check_weighted.py)
 
-把异或表从 16 项降至 15 项，给两个输入加权并允许节点有奇分母，可将原模板的固定放大倍数降至 **1/27**。下表只比较这三种插值模板。加入输出舍入后，下面的最小倍数限制不再适用。
+For four-bit XOR with 15 terms, weighting both inputs and allowing odd denominators in the interpolation nodes reduces the fixed scale to **1/27 of the original factor**. The minima below apply only to the three specified interpolation formulas. Rounding the output vectors changes the formula and removes this restriction.
 
-| 模板内的最小正整数倍数 | 三比特，8 项降至 7 项 | 四比特，16 项降至 15 项 |
+| Interpolation formula | Minimum integer scale for three bits, 8 to 7 terms | Minimum integer scale for four bits, 16 to 15 terms |
 | --- | ---: | ---: |
-| 不加权，二进有理节点 | 45 | 42,567,525 |
-| 加权，二进有理节点 | 45 | 14,189,175 |
-| 加权，任意有理节点 | **45** | **1,576,575** |
+| Unweighted, dyadic rational nodes | 45 | 42,567,525 |
+| Weighted, dyadic rational nodes | 45 | 14,189,175 |
+| Weighted, arbitrary rational nodes | **45** | **1,576,575** |
 
-四比特的有理节点构造在所有 $`q\ge32`$ 时满足网格与整数修正条件。给定构造自身的复 CP 秩和复边界秩都为 15。**这组参数的相对误差从 $`q=307`$ 起才小于 1**，详见论文第 4 节的有限精度计算。Lean 分别核验了有理节点的缩放下界和达到该值的构造。[二进有理节点的一般最小倍数定理](lean/WeightedMinimal.lean)也已通过 Lean。
+The four-bit construction with rational nodes satisfies the grid and integer-correction constraints for all $`q\ge32`$. The resulting tensor has complex CP rank and complex border rank 15. **For these parameters the relative error first falls below 1 at $`q=307`$.** Section 4 gives the finite-precision calculation. Lean verifies both the lower bound on the scale for rational nodes and a construction attaining it. The [general minimum-scale theorem for dyadic nodes](lean/WeightedMinimal.lean) is also verified.
 
-## 降秩比例与整数修正的代价
+## The cost of saving one term per block
 
-[论文与证明](Rank-Saving-Law.md) · [精确整数检查](verify_rank_law.py) · [Lean 定理 A、B](RankSavingBlocks.lean) · [核验范围与复验命令](FORMAL-VERIFICATION.md#rank-saving-law) · 未经同行评审
+[Paper and proofs](Rank-Saving-Law.md) · [Exact integer checks](verify_rank_law.py) · [Theorems A and B in Lean](RankSavingBlocks.lean) · [Verification scope and instructions](FORMAL-VERIFICATION.md#rank-saving-law) · Unreviewed preprint
 
-每组从 $`r+1`$ 项降到 $`r`$ 项，整数修正需要多大？对每个固定整数 $`r\ge2`$，本文给出达到高度下界的张量族。对具有有理对角分解的目标，允许一次与精度无关的固定整数缩放后，在输入对称的条件下得到三项最优量级。
+How large must the integer correction be to reduce each block from $`r+1`$ terms to $`r`$? For every fixed integer $`r\ge2`$, the paper gives a family of tensors attaining the lower bound on the correction height. For targets with a rational diagonal decomposition, a fixed integer scale independent of precision suffices to achieve all three asymptotic optima under input symmetry.
 
-| 临界修正高度 | 该高度下的最小相对误差 | 同时满足两项预算的最少小数位数 |
+| Critical correction height | Minimum relative error at that height | Minimum fractional bits under both budgets |
 | --- | --- | --- |
 | $`\Theta(Q^{1/r})`$ | $`\Theta(Q^{-1/r})`$ | $`2q/r+O(1)`$ |
 
-**三比特异或的例子**　把目标固定放大 45 倍，可从八项降到七项。论文第 6 节证明，在文中指定的有理节点插值构造内，缩放倍数必须是 45 的倍数。第 6 节的下界只约束该插值公式。
+**Three-bit XOR.** Scaling the target by 45 reduces the term count from eight to seven. Section 6 proves that the scale must be a multiple of 45 within the specified rational-node interpolation formula. This divisibility constraint is specific to that formula.
 
-**Lean 4.37.1 已验证定理 A、B。** [一般下界](RankSavingBounds.lean)覆盖输入对称的复边界秩。[分块构造](RankSavingBlocks.lean)给出实际的复 CP 分解。定理 B 只断言高度最优，误差和小数位数给出上界。
+**Lean 4.37.1 verifies Theorems A and B.** The [general lower bound](RankSavingBounds.lean) applies to complex border rank under input symmetry. The [block construction](RankSavingBlocks.lean) gives an explicit complex CP decomposition. Theorem B establishes optimality for the height and gives upper bounds for the error and number of fractional bits.
 
-[任意比特数的异或推论](RankSavingScale.lean)与[三比特实例和模板限制](RankSavingXor.lean)也已验证。45 倍实例在所有 $`q\ge15`$ 时有七项构造，对充分大的 $`q`$，其复 CP 秩和复边界秩都恰为 7。
+Lean also verifies the [XOR corollary for arbitrary bit widths](RankSavingScale.lean) and the [three-bit example and interpolation constraints](RankSavingXor.lean). The target scaled by 45 admits a seven-term construction for every $`q\ge15`$. For all sufficiently large $`q`$, the construction has complex CP rank and complex border rank exactly 7.
 
-## OLS3 的精确秩
+## Exact rank for OLS3
 
-两张三阶正交拉丁方给出一个四阶张量，精确复 CP 秩为 9。把近似值限制在 $`1/Q`$ 网格上，扣除 $`Q`$ 的整数倍修正后，要求相对 Frobenius 误差至多为 $`1/Q`$。
+Two orthogonal Latin squares of order three define a fourth-order tensor of complex CP rank 9. We require the approximation to lie on the $`1/Q`$ grid. After subtracting the entrywise integer multiples of $`Q`$, the relative Frobenius error must be at most $`1/Q`$.
 
-| 二进制精度 | 最小复 CP 秩 | 证明进展 |
+| Binary precision | Minimum complex CP rank | What is known |
 | --- | --- | --- |
-| $`q\ge 3`$ | **恰为 6** | 六项构造给出上界，计算辅助证明排除五项及以下 |
-| $`q=2`$ | 5 或 6 | 五项解若存在，残差只能落在四个候选轨道中 |
-| $`q=1`$ | 5 或 6 | 已有六项构造，五项能否实现仍未知 |
+| $`q\ge3`$ | **Exactly 6** | A six-term construction gives the upper bound. A computer-assisted proof rules out five terms or fewer. |
+| $`q=2`$ | 5 or 6 | Any five-term solution must have a residual in one of four candidate orbits. |
+| $`q=1`$ | 5 or 6 | A six-term construction is known. Whether five terms suffice remains open. |
 
-Lean 已核验六项构造、部分代数恒等式和末轮 48 个输入的模运算。完整下界还需形式化上游枚举的完备性，以及从张量秩到切片条件的推导。
+Lean verifies the six-term construction, selected algebraic identities and the modular arithmetic for the final 48 inputs. Formalizing the full lower bound still requires a proof that the preceding enumeration is exhaustive and a derivation of the slice conditions from the tensor-rank bound.
 
-[论文与证明](OLS3-Exact-Rank.md) · [完整复算包](OLS3-Reproduction.zip) · [Lean 证书与独立核查](OLS3-Verification.zip) · [验证详情](FORMAL-VERIFICATION.md#ols3)
+[Paper and proofs](OLS3-Exact-Rank.md) · [Full reproduction package](OLS3-Reproduction.zip) · [Lean certificates and independent checks](OLS3-Verification.zip) · [Verification details](FORMAL-VERIFICATION.md#ols3)
 
-## 其他研究
+## Other research
 
-下表列出各篇在自身假设下的结果。点击篇名查看具体条件，点击验证项查看 Lean 覆盖的定理。
+Each result below uses the assumptions in its paper. The last column links to the statements verified in Lean.
 
-| 论文 | 主要结果 | Lean 验证范围 |
+| Paper | Main result | Lean coverage |
 | --- | --- | --- |
-| [拉丁方张量的秩稳定性](Latin-Square-Tensor-Rank.md) | 当相对误差和 $`b/q`$ 趋于零时，$`D`$ 阶拉丁方的近似秩至少为 $`(1-o(1))D`$。这里 $`b`$ 是网格的小数位数 | [定理 1、引理 2、推论 3](FORMAL-VERIFICATION.md#latin-square) |
-| [异或张量的等精度降秩](XOR-Tensor-Rank-at-Equal-Precision.md) | 至少两比特且 $`b=q\ge 7`$ 时，显式构造可节省四分之一的乘积项 | [定理 1](FORMAL-VERIFICATION.md#xor) |
-| [圆锥曲线与张量秩 v1.1](Conics-and-Two-Error-Rank-v1.1.pdf) | 对文中的张量族，精度充分高时，参数能写成两个整数的平方和则最小秩为 3，否则为 4 | [定理 1、2 与推论 5 等](FORMAL-VERIFICATION.md#conics) |
-| [S₃ 群乘法张量](S3-Precision-Threshold-16.md) | [16 位精度起](S3-Precision-Threshold-16.md)最小秩恰为 6，最低门槛未知 | [六项构造的系数恒等式与误差计数](S3SixTerm.lean) |
-| [异或张量的整数修正下界](Height-Rigidity.pdf) | 两比特、秩至多 3、误差至多 $`4/\sqrt Q`$ 时，修正乘数高度至少为 $`\Omega(Q^{1/6})`$ | 暂无 |
-| [异或张量的高度、误差与精度](XOR-Height-Tradeoff.pdf) | 固定位数、输入对称且修正高度 $`H\le 10Q^{1/3}`$ 时，秩至多为原秩的四分之三所需的最小误差为 $`\Theta_n(Q^{-1/3})`$ | 暂无 |
+| [Rank stability of Latin square tensors](Latin-Square-Tensor-Rank.md) | If the relative error and $`b/q`$ both tend to zero, the approximate rank of a Latin square of order $`D`$ is at least $`(1-o(1))D`$. Here $`b`$ counts the fractional bits of the grid. | [Theorem 1, Lemma 2 and Corollary 3](FORMAL-VERIFICATION.md#latin-square) |
+| [XOR tensor rank at equal precision](XOR-Tensor-Rank-at-Equal-Precision.md) | For at least two bits and $`b=q\ge7`$, an explicit construction saves one quarter of the rank-one terms. | [Theorem 1](FORMAL-VERIFICATION.md#xor) |
+| [Conics and tensor rank, v1.1](Conics-and-Two-Error-Rank-v1.1.pdf) | At sufficiently high precision, the minimum rank in this family is 3 if the parameter is a sum of two integer squares and 4 otherwise. | [Theorems 1 and 2, Corollary 5 and related results](FORMAL-VERIFICATION.md#conics) |
+| [The S₃ multiplication tensor](S3-Precision-Threshold-16.md) | The minimum rank is exactly 6 [from 16 bits onward](S3-Precision-Threshold-16.md). The smallest such threshold is unknown. | [Coefficient identities and error counts for the six-term construction](S3SixTerm.lean) |
+| [Lower bound on the integer correction for XOR](Height-Rigidity.pdf) | For two-bit XOR at rank at most 3 and error at most $`4/\sqrt Q`$, the height of the integer multiplier is $`\Omega(Q^{1/6})`$. | None yet |
+| [Height, error and precision for XOR tensors](XOR-Height-Tradeoff.pdf) | For a fixed bit width, symmetric inputs and correction height $`H\le10Q^{1/3}`$, the minimum error at rank at most three quarters of the original rank is $`\Theta_n(Q^{-1/3})`$. | None yet |
 
-## 版本与历史材料
+## Versions and archives
 
-首页各专题链接指向当前稿。保留原路径供既有引用使用。压缩包保留各自的复算环境。自动检查以根目录及 [lean](lean/README.md) 中的源码为准。
+The topic links on this page point to the current drafts. Earlier files keep their original paths so existing references still work. Each archive preserves its own reproduction environment. Automated checks use the source files at the repository root and in the [Lean directory](lean/README.md).
 
-- **当前 Lean 源码**使用 [Lean 4.37.1](lean-toolchain)。[统一检查](verify_lean.py)覆盖 22 个模块及 137 个公理报告，见[复验步骤](FORMAL-VERIFICATION.md#rank-saving-law)。
-- **拉丁方、等精度异或与圆锥曲线**共用 [Lean 4.37.1 证明包](MATH-Lean-proofs.zip) 和[源码复验说明](FORMAL-VERIFICATION.md)。[OLS3 活跃源码](lean/README.md)已用 4.37.1 重验，原证书包保留 4.37.0 记录。
-- **异或张量**有[等精度论文 PDF](XOR-Tensor-Rank-at-Equal-Precision.pdf)、[构造验证脚本](verify_xor_rank.py)、[整数修正论文源码与脚本](Height-Rigidity-source.zip)和[精度权衡论文源码与脚本](XOR-Height-Tradeoff-source.zip)。
-- **圆锥曲线**提供 [v1.1 LaTeX 源码](Conics-and-Two-Error-Rank-v1.1.tex)，另保留 [v1.0 论文](Conics-and-Two-Error-Rank.pdf)与[原版数值检查](check_conics.py)。
-- **S₃** 见[模型与渐近证明](S3-Matched-Two-Error-Rank.md)。可分别复算[渐近下界](S3-Rank-Reproduction.zip)和 [16 位充分门槛](S3-Precision-Threshold-16-Reproduction.zip)。[早期门槛推导](S3-Effective-Precision-Threshold.md)保留供对照。
+- **Current Lean sources.** The project uses [Lean 4.37.1](lean-toolchain). The [verification script](verify_lean.py) covers 38 modules (22 tensor and 16 graph modules) with 177 axiom reports. See the [reproduction instructions](FORMAL-VERIFICATION.md#rank-saving-law).
+- **Latin squares, equal-precision XOR and conics.** These papers share a [Lean 4.37.1 proof archive](MATH-Lean-proofs.zip) and [source verification guide](FORMAL-VERIFICATION.md). The [active OLS3 sources](lean/README.md) have been rechecked with 4.37.1. The original certificate archive retains the 4.37.0 record.
+- **XOR tensors.** The archive includes the [equal-precision paper](XOR-Tensor-Rank-at-Equal-Precision.pdf), its [construction checker](verify_xor_rank.py), [sources and scripts for the correction-height paper](Height-Rigidity-source.zip) and [sources and scripts for the precision trade-off paper](XOR-Height-Tradeoff-source.zip).
+- **Conics.** The [v1.1 LaTeX source](Conics-and-Two-Error-Rank-v1.1.tex) accompanies the current paper. The [v1.0 paper](Conics-and-Two-Error-Rank.pdf) and [original numerical checks](check_conics.py) remain available.
+- **S₃.** The [model and asymptotic proof](S3-Matched-Two-Error-Rank.md) have separate reproduction packages for the [asymptotic lower bound](S3-Rank-Reproduction.zip) and the [sufficient 16-bit threshold](S3-Precision-Threshold-16-Reproduction.zip). The [earlier threshold derivation](S3-Effective-Precision-Threshold.md) is included for comparison.
 
-## 尚未解决的问题
+## Open questions
 
-- **加权插值** 允许任意有理节点时，31 项及以上的逐素数下界何时可达？在无缩放下能否达到 $`2q/r+O(1)`$ 位？一般 $`r=2`$ 情形能否去掉固定缩放？
+- **Directed triangles.** Can the three-part case be proved with arbitrary arcs between parts? Can the large-set condition of Section 6 be weakened using the internal symmetry of the parts?
+- **Weighted interpolation.** With arbitrary rational nodes and at least 31 terms, when can the lower bounds for individual primes be attained simultaneously? Without scaling, can we achieve $`2q/r+O(1)`$ fractional bits? Can the fixed scale be removed for general $`r=2`$?
+- **OLS3.** Do five terms suffice at either of the first two precision levels? The four orbits at the second level are candidate residuals only.
+- **S₃.** What is the smallest precision from which the minimum rank stays at 6?
+- **XOR tensors.** For two-bit XOR with symmetric inputs, rank at most 3 and relative error at most $`4/\sqrt Q`$, what is the growth exponent of the minimum correction height? For sufficiently large $`q`$, the [follow-up paper](XOR-Height-Tradeoff.pdf) gives $`cQ^{3/8}\le H_{\min}\le Q/8`$.
+- **[The six-point Pasch trade](Pasch-Trade-Fixed-Power-Two-Error.md).** The separation result holds for a fixed number of copies. Does it persist as the number of copies tends to infinity?
 
-- **OLS3** 在前两档精度下能否只用五项？第二档的四个轨道只是残差候选。
-- **S₃** 从哪一档开始，最小秩一直等于 6？
-- **异或张量** 在两比特、输入对称、秩至多 3、相对误差至多 $`4/\sqrt Q`$ 时，最小修正高度的增长指数是多少？[后续论文](XOR-Height-Tradeoff.pdf)给出的范围是 $`cQ^{3/8}\le H_{\min}\le Q/8`$，适用于充分大的 $`q`$。
-- **[六点 Pasch 交换](Pasch-Trade-Fixed-Power-Two-Error.md)** 的分离结果已覆盖固定份数。份数趋于无穷时是否仍成立？
+## Early OLS3 notes
 
-## OLS3 早期笔记
+These notes record earlier constructions and exclusion arguments. The [exact-rank paper](OLS3-Exact-Rank.md) gives the current minimum-rank results.
 
-以下笔记记录了不同阶段的构造与排除方法。当前的最小秩结论见[精确秩论文](OLS3-Exact-Rank.md)。
-
-- [从九项到七项](OLS3-seven-terms.md) · [精确复算](verify_ols3_seven_terms.py)
-- [第一档精度的六项构造](OLS3-first-grid-six-terms.md) · [逐格复算](verify_ols3_first_grid_six_terms.py)
-- [有限精度下的展开下界与二阶反例](OLS3-finite-balanced-cut-criteria.md) · [奇偶矛盾复算](verify_ols3_finite_balanced_cut_example.py)
-- [三个展开同为秩 6 仍不够](OLS3-Residue-Class-Obstruction.md)
+- [From nine terms to seven](OLS3-seven-terms.md) · [Exact checks](verify_ols3_seven_terms.py)
+- [Six terms at the first precision level](OLS3-first-grid-six-terms.md) · [Entrywise checks](verify_ols3_first_grid_six_terms.py)
+- [Finite-precision flattening bounds and a second-order counterexample](OLS3-finite-balanced-cut-criteria.md) · [Parity contradiction check](verify_ols3_finite_balanced_cut_example.py)
+- [Why three rank-six flattenings do not guarantee a six-term decomposition](OLS3-Residue-Class-Obstruction.md)

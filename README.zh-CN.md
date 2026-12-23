@@ -1,0 +1,127 @@
+[English](README.md) · 简体中文
+
+# 算术张量几何、双重误差下的张量秩与有限图
+
+[![Verify](https://github.com/JA20261201/MATH/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/JA20261201/MATH/actions/workflows/verify.yml)
+
+**JA20261201 与 GPT** · 独立研究 · 未经同行评审 · 不主张首创
+
+## 有向三角形与 Caccetta–Häggkvist 猜想
+
+[English paper](CH-Partitions.md) · [中文论文](CH-Partitions.zh-CN.md) · [Lean 源码索引](lean/README.md#directed-triangles) · [形式化范围](FORMAL-VERIFICATION.md#directed-triangles)
+
+在非空的 $`n`$ 点定向图中，若每个顶点的出度至少为 $`n/3`$，是否必有有向三角形？我们证明了以下特例。下面各部分的诱导子图都顶点传递，内部对称性无需保持跨部分的边。
+
+- **[两个部分](lean/CHParts.lean)** 可以大小不同，彼此间的边任意。另一个出度序列判据只要求其中一部分顶点传递。
+- **[任意有限多个部分](lean/CHFlow.lean)** 需要一个附加条件。每部分指定另一部分，该部分每个顶点仅靠这两部分就有至少 $`n/3`$ 个出邻点。其余边可以任意存在。
+- **[前两个判据的局限](lean/CHSharp.lean)** 可以在一族三层图中看到。取 $`n=12`$，每个顶点的出度为 4。全图有 4 个有向三角形，但删掉任意一层就一个也不剩。任取一层代入出度序列判据，两边都恰好相等。
+- **[出边分散到多个部分](lean/CHLift.lean)** 时，如果每部分大小都是 $`3r+1`$，并且跨部分的出度和邻集满足第 6 节的条件，可以处理三个部分的情形。如果标记方向组成的图能再分成两个各自顶点传递的组，部分数可以任意。新判据[覆盖上述整族三层图](lean/CHApply.lean)。
+
+**本文尚未解决完整的有向三角形猜想。** 即使只有三个部分，顶点也可能必须同时向另外两部分发出边才能达到门槛。
+
+## 双重误差下的张量秩
+
+允许两种误差时，表示一张表最少需要多少个乘积项？一种误差很小，另一种可以很大，但每个位置都必须是 $`Q=2^q`$ 的整数倍。各篇论文研究网格精度、误差预算和表的结构如何影响最小秩。
+
+[从拉丁方的基本模型读起](Latin-Square-Tensor-Rank.md) · [查看 Lean 覆盖范围与复验命令](FORMAL-VERIFICATION.md) · [版本与历史材料](#版本与历史材料)
+
+## 原异或表可以直接降秩
+
+[无缩放论文](Unscaled-Rank-Saving.md) · [Lean 主定理](lean/Unscaled.lean) · [逐项整数复算](check_unscaled.py)
+
+**取 $`L=1`$，三比特异或从 8 项降到 7 项，四比特从 16 项降到 15 项。** 目标仍是原来的 0、1 表。先让高次项给出整数修正，再单独舍入每个乘积项的输出向量，两个输入向量保持相同。
+
+更一般地，对 $`r\ge3`$、$`D=l(r+1)`$ 的有理对角型目标，`Saving.NoScale.unscaled` 证明了原目标的高度和误差能同时达到最优量级。每个 $`q\ge6`$ 都有至多 $`lr`$ 项的分解，充分大的 $`q`$ 时其复 CP 秩与复边界秩都恰为 $`lr`$。
+
+| 未放大的目标 | 结果 |
+| --- | --- |
+| 整数修正高度 | $`\Theta(Q^{1/r})`$ |
+| 临界高度下的最小相对误差 | $`\Theta(Q^{-1/r})`$ |
+| 同时达到上述量级所需的最少小数位 | $`2q/r-O(1)\le p_{\min}\le\min(q,3\lceil q/r\rceil)`$ |
+
+**有限精度**　[论文第 4 节](Unscaled-Rank-Saving.md)另给出带固定附加位数的参数。三比特从 $`q=24`$、四比特从 $`q=43`$ 起，相对误差均小于 $`1/2`$。这是充分条件。四比特在起点的修正高度约为 $`1.64\times10^{65}`$。主定理已完整形式化，有限精度推论的 Lean 覆盖范围见[核验说明](FORMAL-VERIFICATION.md#rank-saving-law)。
+
+## 旧插值公式为什么需要放大目标
+
+[加权 Walsh 插值的最小缩放](Weighted-Walsh-Interpolation.md) · [必要性证明](lean/RankSavingWeighted.lean) · [构造与量级证明](lean/RankSavingFour.lean) · [精确复算](check_weighted.py)
+
+把异或表从 16 项降至 15 项，给两个输入加权并允许节点有奇分母，可将原模板的固定放大倍数降至 **1/27**。下表只比较这三种插值模板。加入输出舍入后，下面的最小倍数限制不再适用。
+
+| 模板内的最小正整数倍数 | 三比特，8 项降至 7 项 | 四比特，16 项降至 15 项 |
+| --- | ---: | ---: |
+| 不加权，二进有理节点 | 45 | 42,567,525 |
+| 加权，二进有理节点 | 45 | 14,189,175 |
+| 加权，任意有理节点 | **45** | **1,576,575** |
+
+四比特的有理节点构造在所有 $`q\ge32`$ 时满足网格与整数修正条件。给定构造自身的复 CP 秩和复边界秩都为 15。**这组参数的相对误差从 $`q=307`$ 起才小于 1**，详见论文第 4 节的有限精度计算。Lean 分别核验了有理节点的缩放下界和达到该值的构造。[二进有理节点的一般最小倍数定理](lean/WeightedMinimal.lean)也已通过 Lean。
+
+## 降秩比例与整数修正的代价
+
+[论文与证明](Rank-Saving-Law.md) · [精确整数检查](verify_rank_law.py) · [Lean 定理 A、B](RankSavingBlocks.lean) · [核验范围与复验命令](FORMAL-VERIFICATION.md#rank-saving-law) · 未经同行评审
+
+每组从 $`r+1`$ 项降到 $`r`$ 项，整数修正需要多大？对每个固定整数 $`r\ge2`$，本文给出达到高度下界的张量族。对具有有理对角分解的目标，允许一次与精度无关的固定整数缩放后，在输入对称的条件下得到三项最优量级。
+
+| 临界修正高度 | 该高度下的最小相对误差 | 同时满足两项预算的最少小数位数 |
+| --- | --- | --- |
+| $`\Theta(Q^{1/r})`$ | $`\Theta(Q^{-1/r})`$ | $`2q/r+O(1)`$ |
+
+**三比特异或的例子**　把目标固定放大 45 倍，可从八项降到七项。论文第 6 节证明，在文中指定的有理节点插值构造内，缩放倍数必须是 45 的倍数。第 6 节的下界只约束该插值公式。
+
+**Lean 4.37.1 已验证定理 A、B。** [一般下界](RankSavingBounds.lean)覆盖输入对称的复边界秩。[分块构造](RankSavingBlocks.lean)给出实际的复 CP 分解。定理 B 只断言高度最优，误差和小数位数给出上界。
+
+[任意比特数的异或推论](RankSavingScale.lean)与[三比特实例和模板限制](RankSavingXor.lean)也已验证。45 倍实例在所有 $`q\ge15`$ 时有七项构造，对充分大的 $`q`$，其复 CP 秩和复边界秩都恰为 7。
+
+## OLS3 的精确秩
+
+两张三阶正交拉丁方给出一个四阶张量，精确复 CP 秩为 9。把近似值限制在 $`1/Q`$ 网格上，扣除 $`Q`$ 的整数倍修正后，要求相对 Frobenius 误差至多为 $`1/Q`$。
+
+| 二进制精度 | 最小复 CP 秩 | 证明进展 |
+| --- | --- | --- |
+| $`q\ge 3`$ | **恰为 6** | 六项构造给出上界，计算辅助证明排除五项及以下 |
+| $`q=2`$ | 5 或 6 | 五项解若存在，残差只能落在四个候选轨道中 |
+| $`q=1`$ | 5 或 6 | 已有六项构造，五项能否实现仍未知 |
+
+Lean 已核验六项构造、部分代数恒等式和末轮 48 个输入的模运算。完整下界还需形式化上游枚举的完备性，以及从张量秩到切片条件的推导。
+
+[论文与证明](OLS3-Exact-Rank.md) · [完整复算包](OLS3-Reproduction.zip) · [Lean 证书与独立核查](OLS3-Verification.zip) · [验证详情](FORMAL-VERIFICATION.md#ols3)
+
+## 其他研究
+
+下表列出各篇在自身假设下的结果。点击篇名查看具体条件，点击验证项查看 Lean 覆盖的定理。
+
+| 论文 | 主要结果 | Lean 验证范围 |
+| --- | --- | --- |
+| [拉丁方张量的秩稳定性](Latin-Square-Tensor-Rank.md) | 当相对误差和 $`b/q`$ 趋于零时，$`D`$ 阶拉丁方的近似秩至少为 $`(1-o(1))D`$。这里 $`b`$ 是网格的小数位数 | [定理 1、引理 2、推论 3](FORMAL-VERIFICATION.md#latin-square) |
+| [异或张量的等精度降秩](XOR-Tensor-Rank-at-Equal-Precision.md) | 至少两比特且 $`b=q\ge 7`$ 时，显式构造可节省四分之一的乘积项 | [定理 1](FORMAL-VERIFICATION.md#xor) |
+| [圆锥曲线与张量秩 v1.1](Conics-and-Two-Error-Rank-v1.1.pdf) | 对文中的张量族，精度充分高时，参数能写成两个整数的平方和则最小秩为 3，否则为 4 | [定理 1、2 与推论 5 等](FORMAL-VERIFICATION.md#conics) |
+| [S₃ 群乘法张量](S3-Precision-Threshold-16.md) | [16 位精度起](S3-Precision-Threshold-16.md)最小秩恰为 6，最低门槛未知 | [六项构造的系数恒等式与误差计数](S3SixTerm.lean) |
+| [异或张量的整数修正下界](Height-Rigidity.pdf) | 两比特、秩至多 3、误差至多 $`4/\sqrt Q`$ 时，修正乘数高度至少为 $`\Omega(Q^{1/6})`$ | 暂无 |
+| [异或张量的高度、误差与精度](XOR-Height-Tradeoff.pdf) | 固定位数、输入对称且修正高度 $`H\le 10Q^{1/3}`$ 时，秩至多为原秩的四分之三所需的最小误差为 $`\Theta_n(Q^{-1/3})`$ | 暂无 |
+
+## 版本与历史材料
+
+首页各专题链接指向当前稿。保留原路径供既有引用使用。压缩包保留各自的复算环境。自动检查以根目录及 [lean](lean/README.md) 中的源码为准。
+
+- **当前 Lean 源码**使用 [Lean 4.37.1](lean-toolchain)。[统一检查](verify_lean.py)覆盖 38 个模块（张量 22 个、图论 16 个）及 177 个公理报告，见[复验步骤](FORMAL-VERIFICATION.md#rank-saving-law)。
+- **拉丁方、等精度异或与圆锥曲线**共用 [Lean 4.37.1 证明包](MATH-Lean-proofs.zip) 和[源码复验说明](FORMAL-VERIFICATION.md)。[OLS3 活跃源码](lean/README.md)已用 4.37.1 重验，原证书包保留 4.37.0 记录。
+- **异或张量**有[等精度论文 PDF](XOR-Tensor-Rank-at-Equal-Precision.pdf)、[构造验证脚本](verify_xor_rank.py)、[整数修正论文源码与脚本](Height-Rigidity-source.zip)和[精度权衡论文源码与脚本](XOR-Height-Tradeoff-source.zip)。
+- **圆锥曲线**提供 [v1.1 LaTeX 源码](Conics-and-Two-Error-Rank-v1.1.tex)，另保留 [v1.0 论文](Conics-and-Two-Error-Rank.pdf)与[原版数值检查](check_conics.py)。
+- **S₃** 见[模型与渐近证明](S3-Matched-Two-Error-Rank.md)。可分别复算[渐近下界](S3-Rank-Reproduction.zip)和 [16 位充分门槛](S3-Precision-Threshold-16-Reproduction.zip)。[早期门槛推导](S3-Effective-Precision-Threshold.md)保留供对照。
+
+## 尚未解决的问题
+
+- **有向三角形** 三个部分之间任意连边时能否证明猜想？能否利用各部分的内部对称性，放宽第 6 节对两组顶点之间连边的要求？
+- **加权插值** 允许任意有理节点时，31 项及以上的逐素数下界何时可达？在无缩放下能否达到 $`2q/r+O(1)`$ 位？一般 $`r=2`$ 情形能否去掉固定缩放？
+- **OLS3** 在前两档精度下能否只用五项？第二档的四个轨道只是残差候选。
+- **S₃** 从哪一档开始，最小秩一直等于 6？
+- **异或张量** 在两比特、输入对称、秩至多 3、相对误差至多 $`4/\sqrt Q`$ 时，最小修正高度的增长指数是多少？[后续论文](XOR-Height-Tradeoff.pdf)给出的范围是 $`cQ^{3/8}\le H_{\min}\le Q/8`$，适用于充分大的 $`q`$。
+- **[六点 Pasch 交换](Pasch-Trade-Fixed-Power-Two-Error.md)** 的分离结果已覆盖固定份数。份数趋于无穷时是否仍成立？
+
+## OLS3 早期笔记
+
+以下笔记记录了不同阶段的构造与排除方法。当前的最小秩结论见[精确秩论文](OLS3-Exact-Rank.md)。
+
+- [从九项到七项](OLS3-seven-terms.md) · [精确复算](verify_ols3_seven_terms.py)
+- [第一档精度的六项构造](OLS3-first-grid-six-terms.md) · [逐格复算](verify_ols3_first_grid_six_terms.py)
+- [有限精度下的展开下界与二阶反例](OLS3-finite-balanced-cut-criteria.md) · [奇偶矛盾复算](verify_ols3_finite_balanced_cut_example.py)
+- [三个展开同为秩 6 仍不够](OLS3-Residue-Class-Obstruction.md)
