@@ -8,21 +8,29 @@ English · [简体中文](README.zh-CN.md)
 
 ## Directed triangles and the Caccetta–Häggkvist conjecture
 
-[Three-part paper](CH-Three-Parts.md) · [中文论文](CH-Three-Parts.zh-CN.md) · [Earlier partition results](CH-Partitions.md) · [Lean sources](lean/README.md#directed-triangles) · [Verification](FORMAL-VERIFICATION.md#directed-triangles)
+[New paper](CH-Finite-and-Unequal.md) · [中文论文](CH-Finite-and-Unequal.zh-CN.md) · [Previous paper](CH-Three-Parts.md) · [Earlier partition results](CH-Partitions.md) · [Lean sources](lean/README.md#directed-triangles) · [Verification](FORMAL-VERIFICATION.md#directed-triangles)
 
-Does minimum outdegree at least $`n/3`$ force a directed triangle in a nonempty oriented graph on $`n`$ vertices? **We prove special cases. The general three-part problem and the full conjecture remain open here.**
+Does minimum outdegree at least $`N/3`$ force a directed triangle in a nonempty oriented graph on $`N`$ vertices? **We prove special cases. The general three-part problem and the full conjecture remain open here.**
 
 ### Three parts with arbitrary arcs between them
 
-- **[Three equal parts](lean/CHFullDegree.lean)** of size $`m`$ with common internal indegree and outdegree $`r`$ suffice if each part [expands by $`r`$](CH-Three-Parts.md). This holds at **every common degree**. For vertex-transitive parts of prime order the expansion follows automatically. Even a vertex sending no arcs to one of the two other parts is allowed.
-- **[One or two extra vertices](lean/CHSingleton.lean)** may be added to two vertex-transitive parts of sizes $`3r+1`$ and $`3s+1`$ and internal degrees $`r`$ and $`s`$. The two extra vertices may also be adjacent in either direction.
+Vertex transitivity is internal to each indicated part. Its automorphisms need not preserve any cross arcs.
+
+- **[Two arbitrary vertex-transitive parts plus one or two vertices](lean/CHSmallThird.lean)** suffice, with no internal expansion, common order or common degree required. The extra vertices may be adjacent in either direction. [Theorem 1](CH-Finite-and-Unequal.md) also treats some three-vertex remainders.
+- **[An arbitrarily large third part](lean/CHArbitraryThird.lean)** works under two inequalities. For sizes $`m,n,t`$ with $`t>0`$, the first part is nonempty and vertex-transitive of degree $`r`$, the second has internal outdegree at most $`s`$ and the third has arbitrary interior. It suffices that $`m+3t\le2n`$ and $`3s+2(m-3r)+4t\le n`$. An [infinite family](lean/CHLargeObstruction.lean) uses the 16-vertex example inside the first part. The three orders are $`48t+16,42t+8,t`$ and a boundary in the first part falls five short of its degree.
+- **[Nearly equal parts](lean/CHRounded.lean)** may vary in size and regular degree together. If the largest has order $`q=\lceil N/3\rceil`$ and degree $`r`$, a part smaller by $`j`$ can have degree up to $`j`$ lower, subject to a boundary bound. A [divisor test](lean/CHWeakArithmetic.lean) handles vertex-transitive interiors. For orders $`3r+u`$ with $`1\le u\le3`$, failure of expansion by the degree in triangle-free vertex-transitive parts has an [exact characterization](lean/CHLex.lean).
+
+### Finite orders without a partition
+
+**[All orders through 65](supplements/ch96a/Finite.lean)** are covered, as are orders through 187 for $`N\equiv1\pmod3`$ and through 125 for $`N\equiv2\pmod3`$. This includes every 48-vertex instance. The proof combines [lexicographic squaring](lean/CHPower.lean) with [Anders Houlberg's degree bound](https://aixiv.online/pdf/2612.09102v1). The default check covers the [conditional transfer](lean/CHFiniteTransfer.lean). A [separate Lean 4.36.0 check](supplements/ch96a/check.sh) includes the external proof.
 
 ### Other proved cases
 
+- **[Three equal parts](lean/CHFullDegree.lean)** of size $`m`$ with common internal indegree and outdegree $`r`$ suffice if each part [expands by $`r`$](CH-Three-Parts.md). This holds at **every common degree**. For vertex-transitive parts of prime order the expansion follows automatically. Even a vertex sending no arcs to one of the two other parts is allowed.
 - **[Three parts of size $`3r+1`$](lean/CHCeiling.lean)** with vertex-transitive interiors of degree $`r`$ need only the cap of $`r+1`$ outgoing arcs per vertex into each part. Both marked directions and the large-subset condition of the earlier three-part proof can be dropped. [A lower bound per destination](lean/CHThreeBalance.lean) also works for unequal sizes and in certain cases with up to five parts.
-- **[The second-neighborhood theorem](lean/CHSeymour.lean)** gives triangles when the minimum indegree also reaches $`n/3`$. The [appendix](CH-Three-Parts.md) credits the original arguments and describes the independent Lean formalization.
+- **[The second-neighborhood theorem](lean/CHSeymour.lean)** gives triangles when the minimum indegree also reaches $`N/3`$. The [appendix](CH-Three-Parts.md) credits the original arguments and describes the independent Lean formalization.
 - **[Two vertex-transitive parts](lean/CHParts.lean)** may have unequal sizes and arbitrary arcs between them. A separate degree-sequence criterion requires symmetry in only one part.
-- **[Any finite number of vertex-transitive parts](lean/CHFlow.lean)** works if each part selects a second part and every vertex of the first has at least $`n/3`$ out-neighbors in their union. A [different criterion](lean/CHLift.lean) uses marked directions between equal parts and [detects](lean/CHApply.lean) a [three-layer family](lean/CHSharp.lean) that defeats separate tests on pairs.
+- **[Any finite number of vertex-transitive parts](lean/CHFlow.lean)** works if each part selects a second part and every vertex of the first has at least $`N/3`$ out-neighbors in their union. A [different criterion](lean/CHLift.lean) uses marked directions between equal parts and [detects](lean/CHApply.lean) a [three-layer family](lean/CHSharp.lean) that defeats separate tests on pairs.
 
 ## Tensor rank with two sources of error
 
@@ -107,7 +115,7 @@ Each result below uses the assumptions in its paper. The last column links to th
 
 The topic links on this page point to the current drafts. Earlier files keep their original paths so existing references still work. Each archive preserves its own reproduction environment. Automated checks use the source files at the repository root and in the [Lean directory](lean/README.md).
 
-- **Current Lean sources.** The project uses [Lean 4.37.1](lean-toolchain). The [verification script](verify_lean.py) covers 67 modules (22 tensor and 45 graph modules) with 239 axiom reports. See the [reproduction instructions](FORMAL-VERIFICATION.md#rank-saving-law).
+- **Current Lean sources.** The project uses [Lean 4.37.1](lean-toolchain). The [verification script](verify_lean.py) covers 87 modules (22 tensor and 65 graph modules) with 294 axiom reports. See the [reproduction instructions](FORMAL-VERIFICATION.md#rank-saving-law).
 - **Latin squares, equal-precision XOR and conics.** These papers share a [Lean 4.37.1 proof archive](MATH-Lean-proofs.zip) and [source verification guide](FORMAL-VERIFICATION.md). The [active OLS3 sources](lean/README.md) have been rechecked with 4.37.1. The original certificate archive retains the 4.37.0 record.
 - **XOR tensors.** The archive includes the [equal-precision paper](XOR-Tensor-Rank-at-Equal-Precision.pdf), its [construction checker](verify_xor_rank.py), [sources and scripts for the correction-height paper](Height-Rigidity-source.zip) and [sources and scripts for the precision trade-off paper](XOR-Height-Tradeoff-source.zip).
 - **Conics.** The [v1.1 LaTeX source](Conics-and-Two-Error-Rank-v1.1.tex) accompanies the current paper. The [v1.0 paper](Conics-and-Two-Error-Rank.pdf) and [original numerical checks](check_conics.py) remain available.
@@ -115,7 +123,7 @@ The topic links on this page point to the current drafts. Earlier files keep the
 
 ## Open questions
 
-- **Directed triangles.** A [16-vertex example](lean/CHNonExpanding.lean) shows why vertex transitivity alone cannot guarantee expansion by the internal degree. Can the proof handle such parts, unequal sizes and different degrees?
+- **Directed triangles.** Can the result cover three vertex-transitive parts of arbitrary orders and degrees? Even after the [fiber decomposition](lean/CHLex.lean), cross arcs may distinguish individual members of the same fiber.
 - **Weighted interpolation.** With arbitrary rational nodes and at least 31 terms, when can the lower bounds for individual primes be attained simultaneously? Without scaling, can we achieve $`2q/r+O(1)`$ fractional bits? Can the fixed scale be removed for general $`r=2`$?
 - **OLS3.** Do five terms suffice at either of the first two precision levels? The four orbits at the second level are candidate residuals only.
 - **S₃.** What is the smallest precision from which the minimum rank stays at 6?

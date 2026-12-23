@@ -4,6 +4,8 @@ JA20261201 and GPT · Unreviewed preprint · 23 December 2026 · No claim of pri
 
 English · [简体中文](CH-Three-Parts.zh-CN.md) · [Earlier paper](CH-Partitions.md) · [Lean index](lean/README.md#directed-triangles) · [Verification](FORMAL-VERIFICATION.md#directed-triangles)
 
+**Follow-up.** [Unequal parts and finite orders](CH-Finite-and-Unequal.md) removes the order and degree restrictions in Theorem B and gives other cases allowing internal expansion to fail.
+
 ## What is proved
 
 Let $`G`$ be a finite nonempty oriented graph, with no loops or opposite arcs. Write $`n=|V(G)|`$ and suppose every vertex has outdegree at least $`\lceil n/3\rceil`$. A triangle is a directed cycle of length three. We prove two results with **no conditions on the edges between parts**.
@@ -127,6 +129,8 @@ All outdegrees are at least $`13`$. Each position $`6`$ splits its external arcs
 The [earlier proof](lean/CHQuarter.lean) used [strictness](lean/CHStrict.lean) and [one neighborhood overlap](lean/CHClash.lean). It required $`4r\le m+2`$. The matching argument removes that restriction. The [criterion assuming all six bounds](lean/CHContact.lean) and the [auxiliary flow bounds](lean/CHTight.lean) remain available separately.
 
 The key outstanding problem is (1) when a vertex-transitive part has smaller boundary than its degree. For example, take four groups of four indexed cyclically. Join each vertex to all four vertices of the next group and to its successor in a directed four-cycle inside its own group. The resulting graph on $`16`$ vertices is vertex-transitive, triangle-free and regular of degree $`5`$. A whole group has boundary of size $`4`$. In fact, take $`B`$ to be that group and $`C`$ the two groups beyond its closed neighborhood. No edge runs from $`B`$ to $`C`$, yet $`|B|+|C|=12>16-5`$. Thus even the separated sets underlying (1) need a different argument here.
+
+The [follow-up](CH-Finite-and-Unequal.md) covers infinite families containing this example and the case of three 16-vertex parts.
 
 [Lean example](lean/CHNonExpanding.lean). This graph demonstrates a limitation of the hypothesis. Its degree is below the triangle threshold.
 

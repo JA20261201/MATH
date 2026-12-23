@@ -8,21 +8,29 @@
 
 ## 有向三角形与 Caccetta–Häggkvist 猜想
 
-[English paper](CH-Three-Parts.md) · [三块情形中文论文](CH-Three-Parts.zh-CN.md) · [前篇](CH-Partitions.zh-CN.md) · [Lean 源码索引](lean/README.md#directed-triangles) · [形式化范围](FORMAL-VERIFICATION.md#directed-triangles)
+[English paper](CH-Finite-and-Unequal.md) · [新结果中文稿](CH-Finite-and-Unequal.zh-CN.md) · [三块情形中文论文](CH-Three-Parts.zh-CN.md) · [前篇](CH-Partitions.zh-CN.md) · [Lean 源码索引](lean/README.md#directed-triangles) · [形式化范围](FORMAL-VERIFICATION.md#directed-triangles)
 
-在非空的 $`n`$ 点定向图中，若每个顶点的出度至少为 $`n/3`$，是否必有有向三角形？**我们证明了若干特例。一般三块情形和完整猜想仍未解决。**
+在非空的 $`N`$ 点定向图中，若每个顶点的出度至少为 $`N/3`$，是否必有有向三角形？**我们证明了若干特例。一般三块情形和完整猜想仍未解决。**
 
-### 三个群体之间可以任意连边的情形
+### 哪些限制已经去掉
 
-- **[三个等大的块](lean/CHFullDegree.lean)** 各有 $`m`$ 个点，每个点的块内出度和入度都为 $`r`$。只要每块满足[内部扩张条件](CH-Three-Parts.zh-CN.md)，就必有三角形。**对共同度数 $`r`$ 没有额外限制。** 素数阶顶点传递块自动满足扩张条件。允许某个点完全不向另外一块发边。
-- **[增加一个或两个顶点](lean/CHSingleton.lean)** 也可以。原来的两块各自顶点传递，大小为 $`3r+1`$ 和 $`3s+1`$，内部度数分别为 $`r`$ 和 $`s`$。增加两个顶点时，它们之间可以无边，也可以沿任一方向连边。
+以下结论都允许任意跨块连边。顶点传递指同一块内任意两点都可以通过该块的自同构互相对应，跨块的邻接关系不必保持。
+
+- **[两个任意顶点传递块，加一个或两个点](lean/CHSmallThird.lean)** 必有三角形。两块的大小、内部度数都可以不同，无须内部扩张。额外顶点之间也可任意连边。第三块有三个点时，[定理 1](CH-Finite-and-Unequal.zh-CN.md)给出部分情形。
+- **[第三块可任意大](lean/CHArbitraryThird.lean)**。三块大小为 $`m,n,t`$，其中 $`t>0`$。只要求第一块非空、顶点传递、内部度数为 $`r`$，第二块的内部出度至多为 $`s`$，且 $`m+3t\le2n`$、$`3s+2(m-3r)+4t\le n`$。第三块内部任意。[无穷族](lean/CHLargeObstruction.lean)把原 16 点图放进第一块，三块大小分别为 $`48t+16,42t+8,t`$。第一块的边界可比内部度数少五。
+- **[三块大小接近时](lean/CHRounded.lean)**，最大块大小为 $`q=\lceil N/3\rceil`$、内部度数为 $`r`$。小块少 $`j`$ 个点时，正则度数可少至多 $`j`$，仍需边界下界。顶点传递时可用[整除检验](lean/CHWeakArithmetic.lean)。若块大小为 $`3r+u`$、$`1\le u\le3`$，则无三角形的顶点传递块不按度数扩张的情形已有[精确结构刻画](lean/CHLex.lean)。
+
+### 不需要分块的有限阶结论
+
+**[所有不超过 65 点的图](supplements/ch96a/Finite.lean)**，以及 $`N\equiv1\pmod3`$ 时至多 187 点、$`N\equiv2\pmod3`$ 时至多 125 点的图，达到 CH 门槛就必有三角形。包含任意 48 点图。证明将[字典序平方](lean/CHPower.lean)与 [Anders Houlberg 的出度界](https://aixiv.online/pdf/2612.09102v1)结合。默认检验覆盖[带前提的转换](lean/CHFiniteTransfer.lean)。[单独复验](supplements/ch96a/check.sh)使用 Lean 4.36.0 并引入外部证明。
 
 ### 其他已证情形
 
+- **[三个等大的块](lean/CHFullDegree.lean)** 各有 $`m`$ 个点，每个点的块内出度和入度都为 $`r`$。只要每块满足[内部扩张条件](CH-Three-Parts.zh-CN.md)，就必有三角形。**对共同度数 $`r`$ 没有额外限制。** 素数阶顶点传递块自动满足扩张条件。允许某个点完全不向另外一块发边。
 - **[三块大小均为 $`3r+1`$](lean/CHCeiling.lean)**，各自顶点传递，内部度数都是 $`r`$ 时，只需每个点向每块至多发出 $`r+1`$ 条边。前篇三块证明里的方向标记与大点集连边要求都已去掉。改用[各目标块的出度下界](lean/CHThreeBalance.lean)，还可以处理大小不同的三块。若各块大小均为 $`3r_i+1`$，这个结论可推广到五块。
-- **[第二邻域定理](lean/CHSeymour.lean)** 可处理最小入度也达到 $`n/3`$ 的情形。本文独立形式化了已有证明，来源与论证见[附录](CH-Three-Parts.zh-CN.md)。
+- **[第二邻域定理](lean/CHSeymour.lean)** 可处理最小入度也达到 $`N/3`$ 的情形。本文独立形式化了已有证明，来源与论证见[附录](CH-Three-Parts.zh-CN.md)。
 - **[两个顶点传递块](lean/CHParts.lean)** 可以大小不同，彼此间的边任意。另一个出度序列判据只要求其中一块顶点传递。
-- **[任意有限多个顶点传递块](lean/CHFlow.lean)** 可用指定目标的判据。每块指定另一块，该块每个点只计这两块就有至少 $`n/3`$ 个出邻点。另一个针对等大块的[标记方向判据](lean/CHLift.lean)可以[检测出](lean/CHApply.lean)逐对检查会漏掉的[三层图中的三角形](lean/CHSharp.lean)。
+- **[任意有限多个顶点传递块](lean/CHFlow.lean)** 可用指定目标的判据。每块指定另一块，该块每个点只计这两块就有至少 $`N/3`$ 个出邻点。另一个针对等大块的[标记方向判据](lean/CHLift.lean)可以[检测出](lean/CHApply.lean)逐对检查会漏掉的[三层图中的三角形](lean/CHSharp.lean)。
 
 ## 双重误差下的张量秩
 
@@ -107,7 +115,7 @@ Lean 已核验六项构造、部分代数恒等式和末轮 48 个输入的模�
 
 首页各专题链接指向当前稿。保留原路径供既有引用使用。压缩包保留各自的复算环境。自动检查以根目录及 [lean](lean/README.md) 中的源码为准。
 
-- **当前 Lean 源码**使用 [Lean 4.37.1](lean-toolchain)。[统一检查](verify_lean.py)覆盖 67 个模块（张量 22 个、图论 45 个）及 239 个公理报告，见[复验步骤](FORMAL-VERIFICATION.md#rank-saving-law)。
+- **当前 Lean 源码**使用 [Lean 4.37.1](lean-toolchain)。[统一检查](verify_lean.py)覆盖 87 个模块（张量 22 个、图论 65 个）及 294 个公理报告，见[复验步骤](FORMAL-VERIFICATION.md#rank-saving-law)。
 - **拉丁方、等精度异或与圆锥曲线**共用 [Lean 4.37.1 证明包](MATH-Lean-proofs.zip) 和[源码复验说明](FORMAL-VERIFICATION.md)。[OLS3 活跃源码](lean/README.md)已用 4.37.1 重验，原证书包保留 4.37.0 记录。
 - **异或张量**有[等精度论文 PDF](XOR-Tensor-Rank-at-Equal-Precision.pdf)、[构造验证脚本](verify_xor_rank.py)、[整数修正论文源码与脚本](Height-Rigidity-source.zip)和[精度权衡论文源码与脚本](XOR-Height-Tradeoff-source.zip)。
 - **圆锥曲线**提供 [v1.1 LaTeX 源码](Conics-and-Two-Error-Rank-v1.1.tex)，另保留 [v1.0 论文](Conics-and-Two-Error-Rank.pdf)与[原版数值检查](check_conics.py)。
@@ -115,7 +123,7 @@ Lean 已核验六项构造、部分代数恒等式和末轮 48 个输入的模�
 
 ## 尚未解决的问题
 
-- **有向三角形** [16 点例子](lean/CHNonExpanding.lean)说明顶点传递不能保证所需的内部扩张。怎样处理这类块？能否同时去掉等大和共同度数假设？
+- **有向三角形**　能否覆盖三个任意大小、任意内部度数的顶点传递块？特别要处理[子块分解](lean/CHLex.lean)后，跨块边可以区分同一子块内各点的情形。
 - **加权插值** 允许任意有理节点时，31 项及以上的逐素数下界何时可达？在无缩放下能否达到 $`2q/r+O(1)`$ 位？一般 $`r=2`$ 情形能否去掉固定缩放？
 - **OLS3** 在前两档精度下能否只用五项？第二档的四个轨道只是残差候选。
 - **S₃** 从哪一档开始，最小秩一直等于 6？

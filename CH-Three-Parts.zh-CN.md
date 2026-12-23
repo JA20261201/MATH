@@ -4,6 +4,8 @@ JA20261201 与 GPT · 未经同行评审的预印本 · 2026 年 12 月 23 日 �
 
 [English](CH-Three-Parts.md) · 简体中文 · [前篇](CH-Partitions.zh-CN.md) · [Lean 索引](lean/README.md#directed-triangles) · [复验说明](FORMAL-VERIFICATION.md#directed-triangles)
 
+**后续工作。** [不等大分块与有限阶结论](CH-Finite-and-Unequal.zh-CN.md)去掉了定理 B 中两块的大小和内部度数限制，并给出允许内部扩张失效的其他情形。
+
 ## 证明了什么
 
 设 $`G`$ 是有限非空定向图，无自环、无双向边。记 $`n=|V(G)|`$，假设每个顶点的出度至少为 $`\lceil n/3\rceil`$。下文的三角形指有向三环。以下两条定理都**允许群体之间任意连边**。
@@ -129,6 +131,8 @@ u(y)+w(z)\ge 2D-m=m-2r\ge r+1.
 [前一版证明](lean/CHQuarter.lean)使用了[严格不等式](lean/CHStrict.lean)和[一次邻域相交](lean/CHClash.lean)，需要 $`4r\le m+2`$。匹配论证去掉了这个限制。[假设六个方向的上界成立时的判据](lean/CHContact.lean)和[辅助计数结果](lean/CHTight.lean)也单独保留。
 
 目前的一处关键困难是，顶点传递块的边界可能小于内部度数，导致式 (1) 失效。例如把四组点按循环顺序排列，每组四个点。每个点都向下一组的四个点连边，并向自己所在组的有向四环上的后继连边。这张 $`16`$ 点图顶点传递，没有有向三角形，每个点的出入度都是 $`5`$，但取一整组时，外边界只有 $`4`$ 个点。取这一组为 $`B`$，取闭出邻域以外的两组为 $`C`$，则从 $`B`$ 到 $`C`$ 没有边，却有 $`|B|+|C|=12>16-5`$。所以只凭这两组邻点之间没有边，无法得到原来的上界。
+
+[后续论文](CH-Finite-and-Unequal.zh-CN.md)给出容纳这个例子的无穷族，以及三个 16 点块的有限阶证明。
 
 [Lean 例子](lean/CHNonExpanding.lean)验证了扩张条件的局限。这张图的出度低于猜想要求的门槛。
 
