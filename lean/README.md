@@ -6,12 +6,15 @@
 
 [Three-part paper](../CH-Three-Parts.md) · [中文论文](../CH-Three-Parts.zh-CN.md) · [Earlier paper](../CH-Partitions.md) · [Verification](../FORMAL-VERIFICATION.md#directed-triangles)
 
-The graph development in the main check comprises 107 modules. The main three-part theorem allows arbitrary edges between parts under internal hypotheses. The general triangle conjecture is still open in this project.
+The graph development in the main check comprises 116 modules. The main three-part theorem allows arbitrary edges between parts under internal hypotheses. The general triangle conjecture is still open in this project.
 
 ### Three arbitrary extra vertices
 
 [Paper](../CH-Three-Extra.md) · [中文论文](../CH-Three-Extra.zh-CN.md)
 
+- [CHThrough98.lean](CHThrough98.lean) proves `CH.triangle_three_extra_66_to_98` directly. The combined result through 98 uses the external density theorem through 65. The order-99 example in this file is a solution of a reduced system of inequalities only.
+- [CHCutTest.lean](CHCutTest.lean) states the two sets of constraints with a common total. [CHCutReduction.lean](CHCutReduction.lean) proves necessity when both quotient degrees are at most four. [CHCutOrders.lean](CHCutOrders.lean) reduces orders 75 through 98 to seven pairs, and [CHCutArithmetic.lean](CHCutArithmetic.lean) excludes them.
+- [CHCutBounds.lean](CHCutBounds.lean) joins the [predecessor fiber](CHFourWitness.lean) with the [common successor](CHWitnessEscape.lean). [CHSeventyFivePoint.lean](CHSeventyFivePoint.lean) gives a separate derivation of the large cut used in the order-75 example.
 - [CHThrough74.lean](CHThrough74.lean) proves `CH.triangle_three_extra_66_to_74` without a density input. Only the combined result through order 74 uses the separate finite theorem. The size test accepts 40 and 32 at order 75.
 - [CHSixtySix.lean](CHSixtySix.lean) excludes 28 and 35. [CHSevenFibers.lean](CHSevenFibers.lean) characterizes equality in a cut. [CHSixtySixPoint.lean](CHSixtySixPoint.lean) forces simultaneous equality at one extra vertex. [CHSevenTriple.lean](CHSevenTriple.lean) finds a vertex with both successors inside a prescribed triple. [CHCommonTarget.lean](CHCommonTarget.lean) forces all witnesses to send to a common target.
 - Start with [CHBothQuotients.lean](CHBothQuotients.lean). The main statement is `CH.three_extra_quotients`. The same file gives the expansion, prime, small-interior and order tests, the family `CH.triangle_four_five`, and the necessary structure at order 66. [CHThreeExtraAllOrders.lean](CHThreeExtraAllOrders.lean) joins the finite range with an explicit density premise.

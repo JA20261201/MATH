@@ -19,7 +19,7 @@ variable {α : Type*} [DecidableEq α] {R : α → α → Prop} {X Y Z : Finset 
 
 namespace Remainder
 
-private theorem sink_three (o : Oriented R Z) (f : Free R Z) (tz : Z.card = 3) :
+theorem sink_three (o : Oriented R Z) (f : Free R Z) (tz : Z.card = 3) :
     ∃ z ∈ Z, (out R Z z).card = 0 := by
   by_contra! bad
   have d : ∀ z ∈ Z, Z.card+0 ≤ 3*(out R Z z).card :=
@@ -121,3 +121,4 @@ theorem perfect_extra (xy : Disjoint X Y) (rest : Disjoint (X ∪ Y) Z)
 
 end CH
 #print axioms CH.perfect_extra
+#print axioms CH.Remainder.sink_three

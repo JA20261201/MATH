@@ -8,7 +8,7 @@ Take a finite oriented graph with no loops or opposite arcs. Partition its verti
 
 ## Results
 
-**Every graph in this model on at most 74 vertices has a directed triangle.** The two orders and degrees may differ. Neither interior needs to expand. The [Lean proof for orders 66 through 74](lean/CHThrough74.lean) combines the [order-66 argument](lean/CHSixtySix.lean) with an arithmetic exclusion of the other eight orders.
+**Every graph in this model on at most 98 vertices has a directed triangle.** The two orders and degrees may differ. Neither interior needs to expand. The [Lean proof for orders 66 through 98](lean/CHThrough98.lean) combines the [two seven-vertex quotients at order 66](lean/CHSixtySix.lean) with the size test and a count using a common successor.
 
 **Theorem.** A triangle exists if **either** interior expands by its internal degree. Here expansion by $`r`$ means that a nonempty set in the interior has at least $`r`$ successors outside itself in that interior whenever its closed out-neighborhood misses a vertex. The other interior need not expand. In particular, a triangle exists if either order is prime. A triangle also exists when either order is less than 28, including the [16-vertex obstruction to expansion](lean/CHNonExpanding.lean).
 
@@ -27,7 +27,7 @@ Assume there is no triangle and $`N\ge66`$. After interchanging the two interior
 
 A lexicographic decomposition partitions an interior into isomorphic vertex-transitive fibers. Every pair of distinct fibers has all arcs in one direction or none, as specified by the quotient. **External vertices may distinguish individual vertices of any fiber.** No contraction of the whole graph is assumed.
 
-The [order test](lean/CHBothQuotients.lean) is necessary only. At $`N=66`$ it leaves just $`28+35+3`$. The formal result $`\mathrm{TwoQuotients.at\_66}`$ forces degrees 9 and 11 and two seven-vertex quotients of degree two, with fiber orders four and five. The final section uses both quotient graphs to rule out this pair.
+The [order test](lean/CHBothQuotients.lean) is necessary only. At $`N=66`$ it leaves just $`28+35+3`$. The formal result $`\mathrm{TwoQuotients.at\_66}`$ forces degrees 9 and 11 and two seven-vertex quotients of degree two, with fiber orders four and five. We use both quotient graphs below to rule out this pair.
 
 ## Proof
 
@@ -103,4 +103,60 @@ Choose $`v`$ in the resulting fiber. The vertex $`z`$ sends to $`v`$, and every 
 
 **The contradiction.** Since $`z\to v`$, at most two of the successors of $`v`$ are in $`Z`$. It must send to at least $`22-9-2=11`$ vertices of $`Y`$. These avoid the fifteen predecessors of $`z`$ in $`Y`$, which are three whole fibers containing all witnesses. Thus these eleven or more successors meet at least three fibers, and the twelve or more witnesses meet at least three other fibers. An arc from a successor to a witness would close a triangle through $`v`$. Their two supports are therefore separated in the quotient, where expansion by two allows at most five fibers altogether. This proves [the order-66 theorem](lean/CHSixtySix.lean).
 
-**Through order 74 in this model.** Between orders 67 and 74, the sum of the two orders lies between 64 and 71. Both are at least 28. Thus $`n\le43`$, and the factorization in item 3 gives $`n\in\{20,32,35\}`$ in that upper range. The lower bound removes 20. Neither 32 nor 35 works with $`m\equiv4\pmod{12}`$ in the required interval. The [Lean interval proof](lean/CHThrough74.lean) checks 66 through 74 directly. With the separate theorem through 65 this settles all orders through 74 **under the two transitivity assumptions**. The order test accepts $`40+32+3=75`$. Whether any graph of those sizes violates the conjecture remains unresolved here.
+**Through order 74 in this model.** Between orders 67 and 74, the sum of the two orders lies between 64 and 71. Both are at least 28. Thus $`n\le43`$, and the factorization in item 3 gives $`n\in\{20,32,35\}`$ in that upper range. The lower bound removes 20. Neither 32 nor 35 works with $`m\equiv4\pmod{12}`$ in the required interval. The [Lean interval proof](lean/CHThrough74.lean) checks 66 through 74 directly. With the separate theorem through 65 this settles all orders through 74 **under the two transitivity assumptions**. The order test accepts $`40+32+3=75`$. The next section rules it out with a stronger test.
+
+## From 75 through 98 vertices
+
+The next argument uses two vertices of $`Z`$. They need not be distinct. One has $`e=0`$ because $`Z`$ has no directed cycle. The other satisfies $`T+3e\le3(x+y+1)`$ by averaging, since the three values of $`e`$ sum to at most three. **The same $`T`$ must work at both vertices.**
+
+### Two cuts with a common total
+
+Write $`k,j`$ for the quotient degrees and $`a,c`$ for the fiber degrees in $`X,Y`$. Put $`h=3a+1`$, $`g=3c+2`$. Thus $`m=(3k+1)h`$ and $`n=(3j+1)g`$. For $`k,j\le4`$ the [fiber bounds](lean/CHCutBounds.lean) give
+
+```math
+U=m-kh=2r+1+a,\qquad V=n-jg=2s+2+c,\qquad T\le3(U+V)-m-n.
+```
+
+When $`b,x>0`$ we have $`b+x\le U`$, and equality implies $`h\mid b`$. When $`d,y>0`$ the corresponding bound is $`d+y\le V`$, and equality implies $`g\mid d`$. Indeed at equality the coverage exceeds eleven sixteenths and the gap is smaller than the degree. Rounding each side up to whole fibers therefore costs nothing. For either chosen vertex the previous counts give
+
+```math
+4(m+n)\le3(T+y),\qquad 2m+5n\le3(T+x).
+```
+
+If $`5\nmid n`$, a reverse witness is impossible by the fiber divisor lemma, so $`2m+5n\le3T`$. We also use $`y+s\le n`$ if $`b>0`$ and $`x+r\le m`$ if $`d>0`$. For example, a successor of $`z`$ in $`X`$ needs at least $`s`$ successors in $`Y`$ and must avoid all $`y`$ predecessors there.
+
+### An additional forbidden fiber
+
+Suppose $`j=1`$, $`c\ge2`$, $`b\ge r`$, $`d>0`$, $`16(d+y)>11n`$ and $`K>g`$. Then
+
+```math
+s+g+y\le n.
+```
+
+To see this, take a fiber $`A`$ containing a successor of $`z`$ in $`Y`$. No fiber meets both sides of this cut by the rounding lemma. Neither $`A`$ nor the next fiber $`D`$ contains a predecessor of $`z`$. Every witness in $`Y`$ is a predecessor of $`z`$, and more than one fiber is needed to hold them. Thus some witness $`w`$ lies in the [fiber following $`D`$](lean/CHFourWitness.lean). Every vertex in $`D`$ sends to $`w`$.
+
+In $`X`$ the $`r+3`$ predecessors of $`w`$ avoid the $`b`$ successors of $`z`$, since $`w\to z`$. They also avoid the $`r-1`$ successors of $`w`$. But $`b+(r+3)+(r-1)>m`$, so $`w,z`$ have a [common successor](lean/CHWitnessEscape.lean) $`v`$ in $`X`$. This vertex needs at least $`s`$ successors in $`Y`$. It must avoid the $`y`$ predecessors of $`z`$ and all $`g`$ vertices of $`D`$, two disjoint sets. This proves the inequality. In the [arithmetic test](lean/CHCutTest.lean) we use it when $`3(T+g)<4(m+n)`$, which guarantees $`K>g`$.
+
+### The seven cases
+
+The [factorization check](lean/CHCutOrders.lean) leaves just the following possibilities. Indeed $`n\ge32`$ gives $`m\le63`$, so $`m`$ is 28, 40 or 52. In each case $`h=4`$. The second factorization has $`j\le3`$. If $`m=28`$, we must also have $`5\mid n`$. The [reduction](lean/CHCutReduction.lean) and [seven exclusions](lean/CHCutArithmetic.lean) give the following contradictions.
+
+| $`N`$ | $`m,n`$ | $`U,V`$ | Reason |
+| --- | --- | --- | --- |
+| 75 | 40, 32 | 28, 24 | The common successor needs 10 places, but at most 9 are available. |
+| 78 | 40, 35 | 28, 25 | The sink needs $`T\ge82`$ and the adjusted average needs $`T\le81`$. |
+| 81 | 28, 50 | 20, 35 | $`T\le87`$ forces $`x\ge15,y\ge17`$. At the sink $`b+d\le5+18<27`$. |
+| 87 | 40, 44 | 28, 33 | $`T\le99`$, whereas $`5\nmid44`$ forces $`T\ge100`$. |
+| 87 | 52, 32 | 36, 24 | The common successor needs 10 places, but at most 8 are available. |
+| 90 | 52, 35 | 36, 25 | $`T\le96`$ forces $`y\ge20`$. At the sink $`b\ge25`$, violating $`11b\le18(35-y)\le270`$. |
+| 93 | 40, 50 | 28, 35 | $`T\le99`$ gives $`x\ge11,y\ge21`$. The sink needs $`b=17,d=14`$. Equality in the second cut would require $`5\mid14`$. |
+
+For [order 75](lean/CHSeventyFivePoint.lean), $`80\le T\le84`$ and $`K\ge12`$. At the adjusted average, $`x+y\ge26+e`$ and $`b+d\ge25-e`$. Thus $`d\le12`$, $`b>0`$, $`y\le22`$ and $`x>0`$. Hence $`d+y\ge23`$ and $`d>0`$. The five-sevenths lemma gives $`d\le8`$ since $`y\ge12`$. Now $`b\ge15`$, $`y\ge15`$ and $`10+8+15>32`$.
+
+For $`52,32`$, $`88\le T\le96`$, $`K\ge16`$ and $`d\le8`$. At the adjusted average $`b\ge19`$, $`y\le22`$, $`x+y\ge29+e`$ and $`x>0`$. If $`d+y\le22`$, adding the two cuts gives $`T\le90`$. This forces $`y\ge22`$, $`d=0`$ and $`b\ge27`$, contradicting $`10b\le18(32-y)`$. Thus $`d+y\ge23`$, and $`10+8+16>32`$.
+
+For $`40,35`$, $`T\le84`$. If $`T\le81`$, the sink has $`y\ge19`$, $`d\le6`$, $`b\ge20`$. The bound $`11b\le14(35-y)`$ forces $`b=20,y=19`$, hence $`d=6`$, contrary to divisibility by five. If $`T\ge82`$, the adjusted average has $`x+y\ge27+e`$. Since $`y\ge16`$, we have $`d\le9`$, $`b>0`$, $`y\le24`$ and $`x>0`$. It follows that $`d+y\ge25`$, so both cuts are tight. Then $`4\mid b`$, $`5\mid d`$ and $`24\le b+d\le26`$ force $`b=20,d=5,y=20`$, violating the same incidence bound.
+
+### Scope of the result
+
+[Lean proves orders 66 through 98](lean/CHThrough98.lean) in this model independently of the external density theorem. The combined result through 98 uses the separate input through 65. The reduced test alone admits $`64+32+3=99`$ with $`r=21,s=10,a=5,c=2,T=120`$. In the order $`(e,b,d,x,y)`$, the two numerical rows are $`(0,25,8,22,16)`$ and $`(1,16,16,32,8)`$. The lemma $`\mathrm{cut\_test\_at\_99}`$ checks just these inequalities. In fact the first row already fails the stronger rounding condition in $`X`$, since 25 and 22 each need two fibers of order 16 and at most three are available. No graph is constructed.
