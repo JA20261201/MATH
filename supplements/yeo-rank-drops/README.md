@@ -91,3 +91,5 @@ The actual open question is from Junho Yeo, [The First Two Rank Drops under a No
 [Robust nil-angle entropy bound](Robust-Nil-Angle-Entropy.md): dimension-independent continuity when both cross-block energy and nil singular AMGM deficit tend to zero; no q34 closure.
 
 **Fixed fourth-drop q33 closed:** [F₄=64 for all n≥4, q≥33](Q33-Fourth-Drop-Saturation.md). Earlier E=62 forest, structural singular-block reductions and final E=63,s=2 exact 16,415-node forest close all cases. [Near-reducing rank continuity](Near-Reducing-Rank-Continuity.md) and [regularized-determinant angle upper](Robust-Nil-Angle-Regularized-Determinant.md) are dimension-independent analytic results only. General q34 remains open.
+
+**Fixed fifth-drop q34:** [F₅=80 for all n≥5,q≥34](Q34-Fifth-Drop-Saturation.md); exact 48-degree Gram table and mathematical reuse of the q34 R47,H3 forest, zero unresolved in that completed forest. [Three-log Gram resource](Three-Log-Gram-Resource.md) and [Poisson-angle improvement](Robust-Nil-Angle-Poisson.md) are independently reviewed general inequalities; no unrestricted q34 closure.
