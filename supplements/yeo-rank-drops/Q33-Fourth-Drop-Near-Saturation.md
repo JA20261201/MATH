@@ -2,7 +2,7 @@
 
 JA20261201 and GPT · 25 December 2026 · Independent research, not peer reviewed. No priority claim.
 
-**Theorem.** For d=4, q=33, and every n≥4, the minimum energy F₄ is either 63 or 64. The case E≤62 is excluded by the reduction and complete exact certificate below; diagonal deletion attains 64. The E=63 cases are unresolved. This is an independently reviewed written/computer-assisted bound, not a new Lean theorem.
+**Historical intermediate theorem.** For d=4, q=33, and every n≥4, the minimum energy F₄ is either 63 or 64. The case E≤62 is excluded by the reduction and complete exact certificate below; diagonal deletion attains 64. The E=63 cases are unresolved. This is an independently reviewed written/computer-assisted bound, not a new Lean theorem.
 
 ## Reduction
 
@@ -34,3 +34,5 @@ Source [exact source](evidence/q33-k4-discrete-certificate.js). It uses exact Bi
 ## Exact replay and remaining cases
 
 The E=62, s=1, R=46, H=3 forest completes in native Node and independently hosted V8 with identical 20,593 roots, 42,019 visits, 10,713 splits, 31,306 terminals, histogram `[21,13753,3350,5183,248,150,0,0,8601,0]`, zero unresolved. The two E=63 runs return unresolved boxes, not counterexamples or proof of feasibility. For example, the initial unresolved r1=r2 boxes are invalid for positive nil rank; the stricter r1−r2≥1 condition still leaves additional unresolved cases. The verified E=62 exclusion does not depend on that extra restriction. The executable prints per-case PASS only if exact forest closure succeeds; a normal process exit is not a claim that all three cases are proved. Native [receipt](evidence/q33-k4-discrete-certificate.log) and [source](evidence/q33-k4-discrete-certificate.js), source SHA-256 `1258beac9d7003acf729176804210b41193e950e8dc9fa86043ddec666b685b5`. The verified result improves the all-dimension lower bound to 63, one unit below the available upper bound. The q33 all-k case remains open.
+
+**Update:** [complete q33 proof](Q33-Fourth-Drop-Saturation.md) now excludes both remaining energy-63 cases and establishes F₄=64. The earlier incomplete boxes below remain preserved as proof history.
