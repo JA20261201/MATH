@@ -8,6 +8,8 @@ Let $`G`$ be a finite nonempty oriented graph with no loops or opposite arcs. Wr
 
 ## Results and limits
 
+**Follow-up.** [Three extra vertices](CH-Three-Extra.md) sharpens Theorem 1A. Either interior expanding suffices. The new order tests include families in which neither interior is required to expand.
+
 - **One or two extra vertices.** Take two nonempty induced vertex-transitive graphs of any orders and any degrees. Add one or two vertices. The resulting graph contains a triangle. Neither internal expansion nor matching sizes or degrees are required. For three extra vertices, Theorem 1A confines a possible counterexample to orders $`3r+1`$ and $`3s+2`$ with the former divisible by four, plus a prescribed pattern of arcs.
 - **An unrestricted third interior.** In Section 3 the third part may have any positive size. Only the first part needs symmetry. Two explicit inequalities on the sizes and internal degrees suffice.
 - **Nearly equal parts.** Section 4 allows sizes and degrees to vary together. For vertex-transitive parts a divisor test can supply the necessary boundary bound. Section 5 characterizes exactly how full expansion can fail in a range of orders.

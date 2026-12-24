@@ -6,7 +6,16 @@
 
 [Three-part paper](../CH-Three-Parts.md) · [中文论文](../CH-Three-Parts.zh-CN.md) · [Earlier paper](../CH-Partitions.md) · [Verification](../FORMAL-VERIFICATION.md#directed-triangles)
 
-The graph development in the main check comprises 81 modules. The main three-part theorem allows arbitrary edges between parts under internal hypotheses. The general triangle conjecture is still open in this project.
+The graph development in the main check comprises 101 modules. The main three-part theorem allows arbitrary edges between parts under internal hypotheses. The general triangle conjecture is still open in this project.
+
+### Three arbitrary extra vertices
+
+[Paper](../CH-Three-Extra.md) · [中文论文](../CH-Three-Extra.zh-CN.md)
+
+- Start with [CHBothQuotients.lean](CHBothQuotients.lean). The main statement is `CH.three_extra_quotients`. The same file gives the expansion, prime, small-interior and order tests, the family `CH.triangle_four_five`, and the necessary structure at order 66. [CHThreeExtraAllOrders.lean](CHThreeExtraAllOrders.lean) joins the finite range with an explicit density premise.
+- [CHWitnessCount.lean](CHWitnessCount.lean) counts witnesses. [CHRatio.lean](CHRatio.lean) and [CHRatioArithmetic.lean](CHRatioArithmetic.lean) bound the relative sizes using [CHFiveSevenths.lean](CHFiveSevenths.lean). [CHJointArithmetic.lean](CHJointArithmetic.lean) and [CHJointCount.lean](CHJointCount.lean) control all three cuts.
+- [CHSmallQuotient.lean](CHSmallQuotient.lean) and [CHQuotientSteps.lean](CHQuotientSteps.lean) turn a large separated pair into a quotient and round both sides to whole fibers. [CHForcedContact.lean](CHForcedContact.lean) and [CHForcedQuotient.lean](CHForcedQuotient.lean) force a quotient of order at most thirteen on at least one side.
+- [CHCycle.lean](CHCycle.lean), [CHFourCover.lean](CHFourCover.lean) and [CHReverseWindow.lean](CHReverseWindow.lean) place the first cut in a four-cycle and give a common successor for every witness. [CHExpandingExact.lean](CHExpandingExact.lean) and [CHBothFail.lean](CHBothFail.lean) rule out expansion in the second part. [CHExpandingArithmetic.lean](CHExpandingArithmetic.lean) and [CHSecondContact.lean](CHSecondContact.lean) bound its quotient degree. [CHWindow.lean](CHWindow.lean) gives a complementary estimate when the four-cycle occurs in the second part.
 
 ### Unequal parts and finite orders
 
