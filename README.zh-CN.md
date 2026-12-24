@@ -32,6 +32,8 @@
 
 **q34 新增任意阶结构子类：** [核格判别群与精确秩体积](supplements/yeo-rank-drops/Kernel-Discriminant-Rank-Bridge.md)证明 r₁−R≤ln J，其中 J=|4D_K| 是核格判别群乘 4 的像的阶。J≤2、各支撑强连通块的零特征值均半单（不要求 −4 半单）、或存在 s 个不重叠的奇异坐标主块（包括核有互不重叠支撑的基）时，q34 任意阶均达到精确下界。一般 q34 新下界为 F_k≥min(16k, floor((512k+32)/33)+1)。普通数学证明经独立审计；一般 q34 和更宽区间仍未闭合。
 
+**核格扭结量惩罚与精确局部化：** [非正交格拼接与斜对称体积下界](supplements/yeo-rank-drops/Kernel-Discriminant-Torsion-Penalty.md)为首个未过滤转移提供严格扣减项，原来可行的有理松弛见证现已被精确排除，但还有其它松弛参数未排除。[剩余矩阵的稀疏坐标局部化](supplements/yeo-rank-drops/Sparse-Residual-Localization.md)把任意维数的剩余修正严格限制在 O_d(R) 个坐标内；[显式整数格商](supplements/yeo-rank-drops/Localized-Integral-Quotient.md)只依赖局部块，高位有限 Smith 因子计数至多损失 b 位精度。书面数学证明与精确点复验均通过独立审计；一般 q34 尚未闭合，没有新增 Lean 定理数。
+
 **[四分之一网格的三次降秩完整下界](supplements/yeo-rank-drops/Q31-Closure.md)** · [中文摘要与复验](supplements/yeo-rank-drops/README.md) · [Lean 验证范围](supplements/yeo-rank-drops/VERIFICATION.md#q31-closure)
 
 对 $`b=2,k=3`$，任意正整数精度 $`q`$ 和 $`n\ge3`$，我们证明 $`F_3(n;2,q)\ge3\min(\lceil q/2\rceil,16)`$。因此 q≥31 在所有维数精确代价为 48；q≤30 若三条路径放得下，则下界取等。Yeo 第 9 节中 d=4、k=3 的特定下界问题至此闭合。一般 b、k 以及路径放不下时的精确代价仍待研究。最后一段矩阵证明经过独立数学复核和精确有限行包络检查，尚非端到端 Lean 形式化。
