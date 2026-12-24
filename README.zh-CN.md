@@ -13,6 +13,8 @@
 令 $`d=2^b,Q=2^q,t=\lceil q/b\rceil`$，允许对整数矩阵 $`dI+A`$ 加任意 $`dQ`$ 整数倍误差。任意降秩次数 $`k`$ 所需的网格误差平方和至少为 $`k\min(t,2d)`$。当 $`t\le2d,t<d^2`$ 时给出取等充要条件；$`b=1,t\ge4`$ 时精确最小值为 $`4k`$。这是 Yeo 原文第 9 节明确开放问题的部分解答；此首版未覆盖更高精度和路径放不下时的精确代价。25 个新增模块经 Lean 4.34.1 独立复编通过，219 个定理对象另经内核重放；独立补充包不属于默认 CI。
 **高精度新进展：** [书面证明与精确复算](supplements/yeo-rank-drops/High-Precision-Extensions.md) 给出与矩阵维数及降秩次数均无关的充分精度阈值，并把可达路径下界推广到更宽区间。例如 $`d=8,t\le29`$ 时路径放得下即可取等；$`d=4,k=3`$ 时 $`q=17`$ 至 24 以及 26 的下界为 $`3t`$，$`q\ge40`$ 时精确最小值为 48。新增定理尚未完成 Lean 形式化，仍有中间精度区间待研究。
 
+**进一步进展：** [精度插值、正规矩阵完整下界及 q=25](supplements/yeo-rank-drops/Precision-Interpolation.md) 把 $`d=8,b\mid q`$ 的路径精确区间推进至 $`t=56`$（须路径能放下）；$`d=4,k=3`$ 的 $`q=17`$ 至 26 均得到完整下界；正规整数残差及实谱、零点半单的残差满足完整猜想下界。原始整数模型中 $`b\ge2,q>2bd`$ 的严格下界 $`F_k\ge2dk+1`$ 已完成新增 Lean 形式化。 [28 模块联合内核重放](supplements/yeo-rank-drops/VERIFICATION.md#high-precision-addendum)通过；其余新的矩阵定理仍为独立复核的书面证明。
+
 ## 高距离编码张量的多切面精度保护
 
 [英文论文](supplements/oa-cut-rigidity/Simultaneous-Cut-Rigidity.md) · [中文摘要](supplements/oa-cut-rigidity/研究摘要.md) · [Lean 验证与复验](supplements/oa-cut-rigidity/VERIFICATION.md) · 未经同行评审

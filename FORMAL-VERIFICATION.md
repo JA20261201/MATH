@@ -31,7 +31,7 @@
 
 [论文](supplements/yeo-rank-drops/Rank-Drops-Beyond-Two.md) · [复验说明](supplements/yeo-rank-drops/VERIFICATION.md) · [实际模型入口](supplements/yeo-rank-drops/src/YeoMain.lean)
 
-独立固定版本 Lean 4.34.1 补充包：25 个干净目录复编的新模块，219 个定理对象独立内核重放，310 个新声明，仅标准公理；相关原论文依赖实际复编。不是默认 4.37.1 CI 的覆盖范围。仅证实文中明确的下界和部分精确最优区间。[后续高精度论文](supplements/yeo-rank-drops/High-Precision-Extensions.md) 已有独立数学复核及精确复算，但未纳入以上形式化统计。
+独立固定版本 Lean 4.34.1 补充包：25 个干净目录复编的新模块，219 个定理对象独立内核重放，310 个新声明，仅标准公理；相关原论文依赖实际复编。不是默认 4.37.1 CI 的覆盖范围。仅证实文中明确的下界和部分精确最优区间。[后续高精度论文](supplements/yeo-rank-drops/High-Precision-Extensions.md) 已有独立数学复核及精确复算，但未纳入以上形式化统计。[后续补充验收](supplements/yeo-rank-drops/VERIFICATION.md#high-precision-addendum)新增 3 模块：实际模型严格下界、条件标量推论及整数筛选；合计 28 模块、233 个定理对象另行内核重放通过。新增一般矩阵论证仍非端到端形式化。
 ## 多切面精度保护
 
 [论文](supplements/oa-cut-rigidity/Simultaneous-Cut-Rigidity.md) · [证明范围与复验命令](supplements/oa-cut-rigidity/VERIFICATION.md) · [复编日志](supplements/oa-cut-rigidity/SUPPLEMENT-REPLAY.log)

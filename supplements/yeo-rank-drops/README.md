@@ -6,6 +6,8 @@ The actual open question is from Junho Yeo, [The First Two Rank Drops under a No
 
 **Update:** [Higher-precision extensions](High-Precision-Extensions.md) prove a uniform high-precision saturation threshold and a wider exact interval, with written proofs and exact diagnostics; the new statements are not yet Lean-verified. The first note and its formal proof remain unchanged.
 
+**Further update:** [precision interpolation, normal-residual theorem, and q=25](Precision-Interpolation.md) give stronger independently reviewed written results. [Three additional Lean modules](VERIFICATION.md#high-precision-addendum) prove a strict original-model bound and conditional checks; they do not formalize the new full matrix arguments.
+
 - [Mathematical argument (English and Chinese summary)](Rank-Drops-Beyond-Two.md)
 - [Verification scope and commands](VERIFICATION.md)
 - [Final original-model Lean entry points](src/YeoMain.lean)

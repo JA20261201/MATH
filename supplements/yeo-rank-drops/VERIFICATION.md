@@ -31,3 +31,16 @@ The source order is in order.txt. The mathematical proof is split among Rayleigh
 All 25 required new modules (2,888 source lines) were successfully rebuilt from clean source copies with Lean 4.34.1 under warnings-as-errors; see evidence/CLEAN-REPLAY.log. A separate kernel-replay run of the locally compiled new module set (KernelReplay.lean, adapted from upstream's MIT replay script) checked 219 distinct theorem objects and confirmed 310 total new project declarations in a reference environment containing only upstream/Mathlib imports. No new project axioms were accepted. The actual run ended exit 0; see evidence/KERNEL-REPLAY.log. The separately compiled upstream prerequisite modules are not counted as our 25 new modules.
 
 The complete proof range is not the full Yeo open problem: b≥2,t>2d is beyond this result. The exact value if t<d² and n<k(t+1) still needs study; the strict unattainability statement is not a formula for that value. Prior literature overlaps paths/nonsingular cases; check priority separately before publication. No peer review claim.
+
+
+## High-precision addendum
+
+The [precision interpolation note](Precision-Interpolation.md) publishes additional written research, not a claim that the full high-precision matrix problem is machine-verified.
+
+- [HighPrecisionStrict.lean](high-precision-lean/HighPrecisionStrict.lean): the original integer lift model, with no extra matrix premise; strict bound for b≥2, q>2bd, k≥1.
+- [HighPrecisionScalar.lean](high-precision-lean/HighPrecisionScalar.lean): scalar implication from the explicit tree/Gram/divisibility inequalities, conditional on those inequalities; not their matrix-level derivation.
+- [HighPrecisionConstants.lean](high-precision-lean/HighPrecisionConstants.lean): four exact natural-number comparisons and an integer filter for q=25, not the complete exclusion of matrices.
+
+The original upstream prerequisites and all original 25 compiled modules were rebuilt from clean source; these three new modules additionally compiled with warnings-as-errors in the same pinned Lean 4.34.1 environment. [Compile evidence](evidence/HIGH-PRECISION-COMPILE.log). A separate combined kernel replay returned exit 0 for **28 modules, 233 distinct theorem objects, 324 project declarations**. [Replay evidence](evidence/HIGH-PRECISION-KERNEL-REPLAY.log). Only standard axioms appear. The [extended replay script](high-precision-lean/replay.sh) uses the exact same upstream project and recompiles the full module list before kernel replay. This new script packages the commands used; the actual independent compile used the listed parallel levels for the first 25 and compiled each of the remaining three directly, with the separately run combined replay.
+
+The main high-precision saturation, interpolation matrix inequalities, and normal/real-spectrum subclass proofs remain written proofs beyond the explicitly checked statements. Default 4.37.1 repository CI does not cover this separately pinned supplement.
