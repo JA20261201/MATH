@@ -43,3 +43,5 @@ assert 2*F(2,3)-1>c
 Independent mathematical review passes: fixed-product bound, derivative and root bracket, rational exponent comparison. No additional threshold asserted until the full dual checker passes.
 
 [Exact rational verifier](evidence/trace-strong-constants.py) and [output](evidence/trace-strong-constants.log).
+
+The [composed-resultant refinement](Composed-Resultant-Trace.md) further raises this trace coefficient from 127/200 to 261/400, and identifies a near-optimality obstruction for this particular bound.

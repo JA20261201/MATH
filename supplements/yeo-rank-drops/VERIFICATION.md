@@ -128,3 +128,7 @@ Status: the special b=2,k=3 lower-bound question has a complete written proof wi
 ## Stronger trace and joint entropy resources
 
 [Stronger trace](Cyclotomic-Trace-Strong.md) is a written auxiliary proof with [exact rational comparisons](evidence/trace-strong-constants.py). [Normalized spectral coefficient](Q35-Normalized-Spectral.md) was independently audited and [exactly replayed](evidence/q35-normalized-auxiliary.log) over 9,565 nodes (4,783 terminals, zero unresolved), [source](evidence/q35-normalized-auxiliary.js). [Joint entropy and LP elimination](Joint-Entropy-LP-Resources.md) is an independently reviewed written necessary-constraint method; no completed outer q35 coverage is claimed. 36-module / 267-theorem combined Lean count unchanged.
+
+## Composed resultant trace comparison
+
+[Composed trace proof](Composed-Resultant-Trace.md), with independently audited resultant identity, elementary tails and exact [standalone checker](evidence/composed-trace-certificate.js). [Native replay](evidence/composed-trace-certificate.log) passed 70,797 nodes and 35,399 terminal prunes, zero unresolved. The example g(t)=t²−2t+2 bounds the possible universal trace coefficient; it is not a rank conjecture counterexample. No q35 or additional Lean claim.
