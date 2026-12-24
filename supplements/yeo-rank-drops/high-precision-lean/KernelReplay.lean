@@ -7,11 +7,11 @@ pinned upstream ATG and Mathlib dependencies, but no new modules. -/
 open Lean
 
 private def projectModule (n : Name) : Bool :=
-  ([`IncidentEnergy, `PrincipalDeletion, `RegularHarmonic, `RegularNonzero, `SchurGap, `SignConnectivity, `YeoInductionCore, `ActiveConnected, `ComponentAccounting, `IncidentSigns, `PathEnergy, `RegularCofactor, `RegularMinor, `YeoBoundaryInduction, `YeoInduction, `BoundaryMatrix, `RegularBlock, `UnsignedRegular, `YeoMatrixBridge, `RegularExponent, `YeoIncidentBridge, `YeoAssembly, `YeoFinal, `YeoRealClosure, `YeoMain, `HighPrecisionStrict, `HighPrecisionScalar, `HighPrecisionConstants, `HighPrecisionFiniteFilter, `TorsionScalar, `TerminalScalar, `Q31Arithmetic, `TorsionKernel, `ProjectionRemoval ] : List Name).contains n
+  ([`IncidentEnergy, `PrincipalDeletion, `RegularHarmonic, `RegularNonzero, `SchurGap, `SignConnectivity, `YeoInductionCore, `ActiveConnected, `ComponentAccounting, `IncidentSigns, `PathEnergy, `RegularCofactor, `RegularMinor, `YeoBoundaryInduction, `YeoInduction, `BoundaryMatrix, `RegularBlock, `UnsignedRegular, `YeoMatrixBridge, `RegularExponent, `YeoIncidentBridge, `YeoAssembly, `YeoFinal, `YeoRealClosure, `YeoMain, `HighPrecisionStrict, `HighPrecisionScalar, `HighPrecisionConstants, `HighPrecisionFiniteFilter, `TorsionScalar, `TerminalScalar, `Q31Arithmetic, `TorsionKernel, `ProjectionRemoval, `TransposeTorsion ] : List Name).contains n
 
 def main : IO Unit := do
   initSearchPath (← findSysroot)
-  let src ← importModules #[{module := `YeoMain}, {module := `HighPrecisionStrict}, {module := `HighPrecisionScalar}, {module := `HighPrecisionConstants}, {module := `HighPrecisionFiniteFilter}, {module := `TorsionScalar}, {module := `TerminalScalar}, {module := `Q31Arithmetic}, {module := `TorsionKernel}, {module := `ProjectionRemoval}] {}
+  let src ← importModules #[{module := `YeoMain}, {module := `HighPrecisionStrict}, {module := `HighPrecisionScalar}, {module := `HighPrecisionConstants}, {module := `HighPrecisionFiniteFilter}, {module := `TorsionScalar}, {module := `TerminalScalar}, {module := `Q31Arithmetic}, {module := `TorsionKernel}, {module := `ProjectionRemoval}, {module := `TransposeTorsion}] {}
   let mut deps : Array Import := #[]
   let mut count := 0
   let mut proofCount := 0
