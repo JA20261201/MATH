@@ -55,3 +55,17 @@ D_norm≤A0+b_j−2 tau.
 Cases with zero rank or zero energies follow by limit or contradict positive torsion.
 
 The generalized filtered quotient refinement is independently reviewed, but is not required by the separate exact d8 q203 proof. Full matrix results in this note are written proofs, not end-to-end Lean.
+
+## Exact removal of the filtered rank-loss variable
+
+In the last section, drop favorable −(2d+1)gamma and replace tau by tau_+=max(tau,0), to enlarge S0 and ensure S0²≥A0 d². Use the earlier simpler stacked bound log S0+euler d² eta/(2 S0²), whose penalty may be further enlarged to euler eta/(2A0). This is valid even when the actual bottom radical is smaller: choose the enlarged S0 as the scalar L in the full stacked lemma, and bottom nuclear term ≤1 can be dropped.
+
+Set p=b_j−gamma>0, a=A0−gamma>0, B=A0+2d tau_+>0, H(p)=sqrt(A0(d² p+B))+eta. Then S0=H(p)/sqrt(p). With D_norm=A0+b_j−2tau>0 (upper Frobenius bound of X-I restriction), the normalized filtered log bound becomes
+F(gamma)=p[ln H(p)−((j+3)/2) ln p+(j/2)ln a+(1/2)ln D_norm+euler eta/(2A0)].
+Here H is increasing in p. Its derivative wrt gamma is exactly
+F'(gamma)=−F(gamma)/p−p H'(p)/H(p)+(j+3)/2−j p/(2a).
+Whenever F(gamma)≥req, use a≤A0≤1 and AMGM:
+F'(gamma)≤(j+3)/2−req/p−j p/(2a)≤(j+3)/2−sqrt(2j req).
+If req>(j+3)^2/(8j), the derivative is strictly negative throughout the superlevel. Thus F(gamma)≥req anywhere in the admissible interval implies F(0)≥req. Proof by continuity: if F(0)<req and F(gamma)≥req, its first crossing from below has nonnegative derivative, contradicting the strict inequality. Endpoint p=0 or a=0 cannot have positive actual exterior volume; handle them separately. This argument does not claim global monotonicity of F, only that the superlevel cannot be entered from below.
+
+Consequently one can test a single filtered bound at the actual unfiltered rank b_j, with no extra gamma subdivision, when req is above the elementary threshold. This applies for d8,j3,q202 and d16,j4 near high precision. The result uses the higher-power quotient-by-ker(X-I) factor proved above. At gamma=0 it is the usual filtered scalar log expression evaluated at z=1/b_j rather than maximized over arbitrary filtered rank. It may be combined with previous filtered tangent by taking min of necessary upper tests. The separate [q202 d8 proof](D8-Q202-Higher-Power.md) turns this new necessary bound into an exact all-domain threshold certificate.

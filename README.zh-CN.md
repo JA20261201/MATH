@@ -8,7 +8,7 @@
 
 ## 算术矩阵逼近中的高阶降秩
 
-**最新无条件充分门槛：** d=4/q≥36、d=8/q≥203、d=16/q≥1055，任意 n≥k。[高次幂扭结与三阶秩熵证明](supplements/yeo-rank-drops/D8-Q203-Higher-Power.md) 将 d=8 的门槛再降低两位，38,259 个精确参数节点、零未决，独立审查与复跑通过。[有界零主子空间幂零指数](supplements/yeo-rank-drops/Bounded-Nilpotency-Saturation.md) 证明 d=4、幂零指数≤j 的全局子类，充分门槛 q≥28+2(j−1)，无需 Gram 不变性（j=3 达到 q≥32）；[一般高次幂约束](supplements/yeo-rank-drops/Higher-Power-Norm-Entropy.md)。d=4 的一般 q35、d=8 的一般 q202 及完整猜想仍未解决。新矩阵证明非端到端 Lean。
+**最新无条件充分门槛：** d=4/q≥36、d=8/q≥202、d=16/q≥1050，任意 n≥k。[d8 q202 高次幂证明](supplements/yeo-rank-drops/D8-Q202-Higher-Power.md)与[d16 q1050 高次幂证明](supplements/yeo-rank-drops/D16-Q1050-Higher-Power.md)较此前 q205/q1055 分别再降低三位和五位；109,817、89,051 个精确参数节点，均零未决，独立审查及复跑通过。[有界零主子空间幂零指数](supplements/yeo-rank-drops/Bounded-Nilpotency-Saturation.md)给出 d=4、指数≤j 的全局子类 q≥28+2(j−1)，无需 Gram 不变性。[一般高次幂约束](supplements/yeo-rank-drops/Higher-Power-Norm-Entropy.md)、[多次幂联合熵](supplements/yeo-rank-drops/Multi-Power-Joint-Entropy.md)、[d8 优化谱系数](supplements/yeo-rank-drops/D8-Q202-Normalized-Auxiliary.md)提供进一步必要条件。d4 一般 q35、d8 q201、d16 q1049 及完整猜想尚未证明。新矩阵证明非端到端 Lean。
 
 **[四分之一网格的三次降秩完整下界](supplements/yeo-rank-drops/Q31-Closure.md)** · [中文摘要与复验](supplements/yeo-rank-drops/README.md) · [Lean 验证范围](supplements/yeo-rank-drops/VERIFICATION.md#q31-closure)
 
