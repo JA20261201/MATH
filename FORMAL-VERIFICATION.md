@@ -259,3 +259,5 @@ python3 "$MATH_DIR/check_unscaled.py"
 [Stronger cyclotomic trace resource](supplements/yeo-rank-drops/Cyclotomic-Trace-Strong.md), [normalized q35 spectral coefficient](supplements/yeo-rank-drops/Q35-Normalized-Spectral.md), and [joint entropy / LP bounds](supplements/yeo-rank-drops/Joint-Entropy-LP-Resources.md) are independently reviewed mathematical inequalities. The scalar interval certificate has zero unresolved boxes (9,565 visits); the full q35 matrix proof has not completed exact parameter coverage. No added Lean count.
 
 [Composed-resultant trace](supplements/yeo-rank-drops/Composed-Resultant-Trace.md) has independently audited mathematical reduction and exact scalar certificate (70,797 nodes, 35,399 terminals, zero unresolved). Improves a necessary q35 constraint only. No new Lean count.
+
+[Exceptional-orbit tradeoff](supplements/yeo-rank-drops/Exceptional-Orbit-Trace.md) has an independently audited exact scalar certificate (112,569 nodes, zero unresolved) and a written elimination of the exceptional orbit. The .665 coefficient applies to an adjusted LP variable, not universally to the true spectral trace. It does not solve q35. No new Lean count.

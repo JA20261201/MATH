@@ -65,3 +65,5 @@ The actual open question is from Junho Yeo, [The First Two Rank Drops under a No
 **Stronger q35 resources:** [trace bound](Cyclotomic-Trace-Strong.md), [normalized spectral coefficient C<0.897](Q35-Normalized-Spectral.md) and [joint entropy/LP inequalities](Joint-Entropy-LP-Resources.md) improve the necessary constraints; no full q35 proof yet.
 
 **Composed resultant trace:** [stronger resource and its method-specific ceiling](Composed-Resultant-Trace.md) improves the coefficient to 261/400; q35 remains open.
+
+**Exceptional-orbit compensation:** [adjusted trace resource](Exceptional-Orbit-Trace.md) isolates the near-extremal factor and uses its actual low valuation, yielding effective coefficient .665 for the q35 LP, not a universal trace inequality.

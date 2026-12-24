@@ -132,3 +132,7 @@ Status: the special b=2,k=3 lower-bound question has a complete written proof wi
 ## Composed resultant trace comparison
 
 [Composed trace proof](Composed-Resultant-Trace.md), with independently audited resultant identity, elementary tails and exact [standalone checker](evidence/composed-trace-certificate.js). [Native replay](evidence/composed-trace-certificate.log) passed 70,797 nodes and 35,399 terminal prunes, zero unresolved. The example g(t)=t²−2t+2 bounds the possible universal trace coefficient; it is not a rank conjecture counterexample. No q35 or additional Lean claim.
+
+## Exceptional-orbit trace compensation
+
+[Exceptional-orbit proof](Exceptional-Orbit-Trace.md) combines a scalar bound away from the exceptional factor and a rigorously reviewed variable change. [Standalone exact checker](evidence/exceptional-trace-certificate.js) and [native replay](evidence/exceptional-trace-certificate.log) pass 112,569 nodes, 56,285 terminal boxes, zero unresolved. Both independent analytic and arithmetic audit pass. No complete q35 coverage or additional Lean theorem count is claimed.
