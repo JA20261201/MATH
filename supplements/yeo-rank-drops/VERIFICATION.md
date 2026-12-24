@@ -188,3 +188,7 @@ Independent original-root q35 V8 replay subsequently completed with [exact recei
 ## Fixed fifth-drop q34 and general resources
 
 [Complete written reduction](Q34-Fifth-Drop-Saturation.md), [Gram orbit table source](evidence/q34-k5-gram-orbit-table.js) and [native receipt](evidence/q34-k5-gram-orbit-table.log). All 48 degrees accounted for (44 positive-mean strict exclusions, 4 nonpositive means impossible); independent mathematical review passed. The remaining normalized R47,H3 forest is identical in every input to the published q34 fourth-drop source (30,682 exact visits, zero unresolved); it need not be re-run. [Three-log Gram resource](Three-Log-Gram-Resource.md) with [exact source](evidence/three-log-gram-certificate.js) and [native log](evidence/three-log-gram-certificate.log) has three positive scalar margins, independently matching hosted V8. [Poisson-angle refinement](Robust-Nil-Angle-Poisson.md) independently checked written math. No further Lean count; unrestricted q34 remains open.
+
+## q34 rank-bounded complement
+
+[Written proof and subclass interpolation](Q34-Rank-Bounded-Subclass.md); [exact source](evidence/q34-rank-bounded-certificate.js) and [native log](evidence/q34-rank-bounded-certificate.log). Independent review of q changes, safe spectral/trace constants and compact domain passed. Native and V8 whole-domain 58,133 visits, 29,066 splits, 29,067 terminals, zero unresolved. The condition rank X≤R is essential; unrestricted q34 remains unproved. No extra Lean count.

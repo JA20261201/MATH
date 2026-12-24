@@ -20,6 +20,8 @@
 
 **q34 五次降秩闭合：** [五次降秩完整饱和证明](supplements/yeo-rank-drops/Q34-Fifth-Drop-Saturation.md)证明任意 n≥5、q≥34 的精确代价 F₅=80。新结构化简和 48 个代数次数的精确 Gram 检查，将最后情形严格归约到已验证的 R=47,H=3 四次降秩区间森林，并非直接外推。[三对数整数 Gram 约束](supplements/yeo-rank-drops/Three-Log-Gram-Resource.md)将 d=4 的能量减秩下界提高到代数重数的 13.186 倍以上，[Poisson 平均角度界](supplements/yeo-rank-drops/Robust-Nil-Angle-Poisson.md)强化先前解析估计。任意阶 q34 仍开放，无新增 Lean 计数。
 
+**q34 任意降秩次数的一类结构定理：** [补空间秩受限饱和](supplements/yeo-rank-drops/Q34-Rank-Bounded-Subclass.md)证明当正交核分解中 rank X≤R 时，任意维数及次数都有 E≥16h。包含约化核，以及每个含 −4 特征值的强连通块代数重数为一的任意跨块耦合。原生及独立 V8 精确复跑共 58,133 节点、零未决；并得到该子类的低精度插值下界。一般 q34 尚未闭合。
+
 **[四分之一网格的三次降秩完整下界](supplements/yeo-rank-drops/Q31-Closure.md)** · [中文摘要与复验](supplements/yeo-rank-drops/README.md) · [Lean 验证范围](supplements/yeo-rank-drops/VERIFICATION.md#q31-closure)
 
 对 $`b=2,k=3`$，任意正整数精度 $`q`$ 和 $`n\ge3`$，我们证明 $`F_3(n;2,q)\ge3\min(\lceil q/2\rceil,16)`$。因此 q≥31 在所有维数精确代价为 48；q≤30 若三条路径放得下，则下界取等。Yeo 第 9 节中 d=4、k=3 的特定下界问题至此闭合。一般 b、k 以及路径放不下时的精确代价仍待研究。最后一段矩阵证明经过独立数学复核和精确有限行包络检查，尚非端到端 Lean 形式化。
