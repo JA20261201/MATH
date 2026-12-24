@@ -208,3 +208,5 @@ Independent original-root q35 V8 replay subsequently completed with [exact recei
 ## General algebraic multiplicity and correlated row
 
 [Local all-multiplicity Gram theorem](Local-Gram-Surplus-All-Multiplicity.md), independently audited ordinary proof including defective case, [exact rational check](evidence/local-gram-all-multiplicity-check.py) and [native receipt](evidence/local-gram-all-multiplicity-check.log) pass. [Exact correlated row option](Q34-Correlated-Row-Integration.md) independently audited, including signed coefficient lower endpoints and active-envelope logic. No completed broadened checker run or unrestricted q34 claim; no added Lean count.
+
+[Kernel discriminant rank bridge](Kernel-Discriminant-Rank-Bridge.md): independent mathematical audits of exact covolume, discriminant divisibility, SCC nil rank and disjoint principal blocks; previously replayed q34 restricted certificate reused. No new Lean theorem objects or completed wider fringe.

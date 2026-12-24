@@ -103,3 +103,5 @@ The actual open question is from Junho Yeo, [The First Two Rank Drops under a No
 **Fixed seventh-drop q34:** [F₇=112 all n≥7,q≥34](Q34-Seventh-Drop-Saturation.md), local W41/W54 and three high-orbit exact tables, four independent native/V8 forests 59,744 visits, zero unresolved. [Unfiltered nil-column factorization](Unfiltered-Nil-Column-Determinant.md) is an independently reviewed necessary volume estimate, not unrestricted q34.
 
 **All-multiplicity local Gram resource:** [W≥13a+2 without semisimplicity](Local-Gram-Surplus-All-Multiplicity.md); SCC sum W_A≥13a_A+2c and necessary inequality 13a+2c<15s for q34 counterexamples. [Correlated-row integration](Q34-Correlated-Row-Integration.md) gives an independently audited necessary predicate for future exact checker runs, not full coverage.
+
+**Kernel lattice and local structure:** [exact projection discriminant volume and q34 structural conditions](Kernel-Discriminant-Rank-Bridge.md), including J≤2, semisimple local zero without a −4 condition, disjoint singular principal blocks and a global q34 lower bound. No unrestricted proof or new Lean count.
