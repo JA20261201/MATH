@@ -26,6 +26,8 @@
 
 **任意阶的新算术资源与角度方法限制：** [两进截断根估值和中心结式](supplements/yeo-rank-drops/Truncated-Root-Resultant-Resource.md)把 Smith 约束转换为两组截断根估值，并引入中心结式估值约束，共根例外须逐一核验。[奇异值正对数尾的逐点障碍](supplements/yeo-rank-drops/Pointwise-Singular-Tail-Obstruction.md)与[完整幂零熵系数下界](supplements/yeo-rank-drops/Full-Nil-Entropy-Coefficient-Benchmark.md)分别证明：实幂零矩阵的未缩放正对数尾没有统一有限倍数界，平均能量不超过 0.675 时完整熵的独立线性系数也必须大于 15。这是对辅助方法的严谨限制，而非原整数矩阵猜想反例或新阈值。
 
+**q34 七次降秩闭合：** [完整七次降秩饱和证明](supplements/yeo-rank-drops/Q34-Seventh-Drop-Saturation.md)对任意 n≥7、q≥34 得到 F₇=112。半单重数三、四的局部整数 Gram 余量分别至少 41、54，缩小了结构残余；四组独立精确森林共 59,744 个节点，零未决。[未过滤幂零列行列式分解](supplements/yeo-rank-drops/Unfiltered-Nil-Column-Determinant.md)给出另一类尺度 d 的必要体积约束，但数值松弛仍有可行点。任意阶 q34 尚未解决，无新增 Lean 定理。
+
 **[四分之一网格的三次降秩完整下界](supplements/yeo-rank-drops/Q31-Closure.md)** · [中文摘要与复验](supplements/yeo-rank-drops/README.md) · [Lean 验证范围](supplements/yeo-rank-drops/VERIFICATION.md#q31-closure)
 
 对 $`b=2,k=3`$，任意正整数精度 $`q`$ 和 $`n\ge3`$，我们证明 $`F_3(n;2,q)\ge3\min(\lceil q/2\rceil,16)`$。因此 q≥31 在所有维数精确代价为 48；q≤30 若三条路径放得下，则下界取等。Yeo 第 9 节中 d=4、k=3 的特定下界问题至此闭合。一般 b、k 以及路径放不下时的精确代价仍待研究。最后一段矩阵证明经过独立数学复核和精确有限行包络检查，尚非端到端 Lean 形式化。

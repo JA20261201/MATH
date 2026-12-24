@@ -200,3 +200,7 @@ Independent original-root q35 V8 replay subsequently completed with [exact recei
 ## Truncated p-adic roots and angle-method obstructions
 
 [Truncated root/resultant proof](Truncated-Root-Resultant-Resource.md) independently audited, including exterior Smith prefix inequality, capped subgroup/quotient counts, ultrametric centered resultant, nonnegative scalar weights and common-root exceptions. [Unscaled singular-tail obstruction](Pointwise-Singular-Tail-Obstruction.md) and [full entropy coefficient benchmark](Full-Nil-Entropy-Coefficient-Benchmark.md) independently audited, including Poisson constants, polynomial approximation, singular value comparison and Cauchy–Hadamard growth. Both are real-matrix auxiliary-method examples, not integer rank-drop counterexamples. No new Lean count or unrestricted q34 proof.
+
+## Seventh drop q34 and nil-column determinant bound
+
+[Written proof](Q34-Seventh-Drop-Saturation.md), [final exact source](evidence/q34-k7-discrete-certificate.js), [native receipt](evidence/q34-k7-discrete-certificate.log). Independent review of local W41/W54, global Smith and exact high-orbit tables, component reductions and narrow rank domains. Four native/V8 forests agree: 12,140; 15,657; 22,829; 9,118 visits, respectively; total 59,744; all zero unresolved. [Unfiltered nil-column determinant](Unfiltered-Nil-Column-Determinant.md) has independent written review, no new threshold or Lean count.
