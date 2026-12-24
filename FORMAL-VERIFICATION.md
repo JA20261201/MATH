@@ -10,6 +10,7 @@
 
 | 研究问题 | 上界构造 | 下界障碍 | 原问题与证明的衔接 |
 | --- | --- | --- | --- |
+| [算术矩阵高阶降秩](supplements/yeo-rank-drops/VERIFICATION.md) | Lean，路径构造与对角删除 | Lean，任意降秩次数的部分精度下界与等号判据 | 独立 4.34.1 包，实际整数和实数模型；高精度仍开放 |
 | [多切面精度保护](supplements/oa-cut-rigidity/VERIFICATION.md) | Lean，坐标分解达到支撑大小 | Lean，两格及三格误差下界（任意偶数阶） | 独立的 Lean 4.19.0 证明包，包含任意字母表转移和 OLS3 推论 |
 | [有向三角形](#directed-triangles) | Lean，双块、三块和多块的充分条件 | Lean，三层例子及判据取等 | 一般三块和无条件的任意多块仍未解决 |
 | [无缩放降秩](Unscaled-Rank-Saving.md) | Lean，所有 $`r\ge3`$ 的有理对角型目标 | Lean，高度与误差匹配，位数有缺口 | 主定理含原坐标下界及异或推论。有限精度参数另有分项证书 |
@@ -26,6 +27,11 @@
 `58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf`。验证的是下列明确陈述，
 不等于同行评审、首创审查，也不覆盖仓库里另外两篇异或张量手稿。
 
+## 算术矩阵高阶降秩
+
+[论文](supplements/yeo-rank-drops/Rank-Drops-Beyond-Two.md) · [复验说明](supplements/yeo-rank-drops/VERIFICATION.md) · [实际模型入口](supplements/yeo-rank-drops/src/YeoMain.lean)
+
+独立固定版本 Lean 4.34.1 补充包：25 个干净目录复编的新模块，219 个定理对象独立内核重放，310 个新声明，仅标准公理；相关原论文依赖实际复编。不是默认 4.37.1 CI 的覆盖范围。仅证实文中明确的下界和部分精确最优区间。
 ## 多切面精度保护
 
 [论文](supplements/oa-cut-rigidity/Simultaneous-Cut-Rigidity.md) · [证明范围与复验命令](supplements/oa-cut-rigidity/VERIFICATION.md) · [复编日志](supplements/oa-cut-rigidity/SUPPLEMENT-REPLAY.log)

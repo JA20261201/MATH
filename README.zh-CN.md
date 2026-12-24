@@ -6,6 +6,11 @@
 
 **JA20261201 与 GPT** · 独立研究 · 未经同行评审 · 不主张首创
 
+## 算术矩阵逼近中的高阶降秩
+
+[英文稿](supplements/yeo-rank-drops/Rank-Drops-Beyond-Two.md) · [中文摘要与复验](supplements/yeo-rank-drops/README.md) · [Lean 验证范围](supplements/yeo-rank-drops/VERIFICATION.md) · 未经同行评审
+
+令 $`d=2^b,Q=2^q,t=\lceil q/b\rceil`$，允许对整数矩阵 $`dI+A`$ 加任意 $`dQ`$ 整数倍误差。任意降秩次数 $`k`$ 所需的网格误差平方和至少为 $`k\min(t,2d)`$。当 $`t\le2d,t<d^2`$ 时给出取等充要条件；$`b=1,t\ge4`$ 时精确最小值为 $`4k`$。这是 Yeo 原文第 9 节明确开放问题的部分解答；更高精度及路径放不下时的精确代价仍待研究。25 个新增模块经 Lean 4.34.1 独立复编通过，219 个定理对象另经内核重放；独立补充包不属于默认 CI。
 ## 高距离编码张量的多切面精度保护
 
 [英文论文](supplements/oa-cut-rigidity/Simultaneous-Cut-Rigidity.md) · [中文摘要](supplements/oa-cut-rigidity/研究摘要.md) · [Lean 验证与复验](supplements/oa-cut-rigidity/VERIFICATION.md) · 未经同行评审

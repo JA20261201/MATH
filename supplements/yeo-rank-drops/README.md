@@ -1,0 +1,16 @@
+# Beyond two rank drops — formal proof bundle
+
+JA20261201 and GPT · public research note · 25 December 2026 (UTC+8) · Unreviewed, no priority claim.
+
+The actual open question is from Junho Yeo, [The First Two Rank Drops under a Norm Error and a Divisible Error](https://hexagonmath.org/pdf/2612.05691v1), §9 p.17 (singular corrected matrices for k≥3). Our extension gives an arbitrary-k lower bound, exact attainment in a specified finite precision regime, and exact optimality of ordinary diagonal deletion at b=1,q≥4. This is not the entire open question.
+
+- [Mathematical argument (English and Chinese summary)](Rank-Drops-Beyond-Two.md)
+- [Verification scope and commands](VERIFICATION.md)
+- [Final original-model Lean entry points](src/YeoMain.lean)
+- [Independent clean replay output](evidence/CLEAN-REPLAY.log) · [Separate kernel replay](evidence/KERNEL-REPLAY.log)
+- [Prior prerequisite audit](evidence/prereq-audit.log)
+- [Finite exact diagnostics](evidence/validation.log) are independent tests, not a substitute for proof.
+
+## 中文要点
+
+这不是自造小问题，而是回应已有数学论文明确提出的困难。原论文的非奇异情形和此前路径构造均受到明确引用；我们补齐的是原本未解决的奇异情形的一段广泛、有限参数范围。实际主定理的形式化不依赖额外的几何假设。25 个新增模块独立复编通过；Lean 内核额外重放了 219 项定理对象，共 310 项新声明。更高精度区间以及路径放不下时的精确误差仍未解决。此版本公开发布已验证的阶段性结果，尚未同行评审，不主张首创。

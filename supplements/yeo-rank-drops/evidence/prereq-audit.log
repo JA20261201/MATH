@@ -1,0 +1,54 @@
+ATG.path_rigidity {n : ℕ} (b q k t : ℕ) (hb : 0 < b) (ht : b * t < b + q) (A K : Matrix (Fin n) (Fin n) ℤ)
+  (hn : (2 ^ b • 1 + A).det ≠ 0) (hr : ((2 ^ b • 1 + A + (2 ^ b * 2 ^ q) • K).map fun z => ↑z).rank + k ≤ n) :
+  ↑k * ↑t ≤ ∑ i, ∑ j, A i j ^ 2 ∧ (∑ i, ∑ j, A i j ^ 2 = ↑k * ↑t → ATG.SignedPaths A k t)
+ATG.path_rigidity_real {n : ℕ} (b q k t : ℕ) (hb : 0 < b) (ht : b * t < b + q) (Z : Matrix (Fin n) (Fin n) ℝ)
+  (K : Matrix (Fin n) (Fin n) ℤ) (hg : ATG.Grid (2 ^ b) Z) (hr : Z.rank + k ≤ n)
+  (hn : (Z - 2 ^ q • K.map fun z => ↑z).det ≠ 0) :
+  √(↑k * ↑t) / 2 ^ b ≤ ATG.error (2 ^ q) Z K ∧
+    (ATG.error (2 ^ q) Z K = √(↑k * ↑t) / 2 ^ b →
+      ∃ A, ATG.SignedPaths A k t ∧ ∀ (i j : Fin n), 2 ^ b * Z i j = ↑((2 ^ b • 1 + A + (2 ^ b * 2 ^ q) • K) i j))
+ATG.signedPaths_iff {n : ℕ} (b q k t : ℕ) (hb : 0 < b) (ht : b * t < b + q) (hq : q ≤ b * t)
+  (A : Matrix (Fin n) (Fin n) ℤ) :
+  ATG.SignedPaths A k t ↔
+    ∑ i, ∑ j, A i j ^ 2 = ↑k * ↑t ∧
+      (2 ^ b • 1 + A).det ≠ 0 ∧ ∃ K, ((2 ^ b • 1 + A + (2 ^ b * 2 ^ q) • K).map fun z => ↑z).rank + k ≤ n
+ATG.SignedPaths.dimension {n k t : ℕ} {A : Matrix (Fin n) (Fin n) ℤ} (h : ATG.SignedPaths A k t) : k * (t + 1) ≤ n
+ATG.SignedPaths.det {n k t : ℕ} {A : Matrix (Fin n) (Fin n) ℤ} (h : ATG.SignedPaths A k t) (d : ℤ) :
+  (d • 1 + A).det = d ^ n
+ATG.smith_iff.{u_1} {ι : Type u_1} [Fintype ι] (p : ℕ) (C : Matrix ι ι ℤ) (k : ℕ) :
+  (∃ K, ((C + 2 ^ p • K).map fun z => ↑z).rank + k ≤ Fintype.card ι) ↔ k ≤ ATG.smithCount p C
+ATG.smith_min_rank.{u_1} {ι : Type u_1} [Fintype ι] (p : ℕ) (C : Matrix ι ι ℤ) :
+  IsLeast (Set.range fun K => ((C + 2 ^ p • K).map fun z => ↑z).rank) (Fintype.card ι - ATG.smithCount p C)
+ATG.smithCount_bound.{u_1} {ι : Type u_1} [Fintype ι] (p : ℕ) (C K : Matrix ι ι ℤ) :
+  Fintype.card ι ≤ ((C + 2 ^ p • K).map fun z => ↑z).rank + ATG.smithCount p C
+ATG.smith_exists_lift.{u_1} {ι : Type u_1} [Fintype ι] (p : ℕ) (C : Matrix ι ι ℤ) (k : ℕ)
+  (hr : k ≤ ATG.smithCount p C) : ∃ K, ((C + 2 ^ p • K).map fun z => ↑z).rank + k ≤ Fintype.card ι
+ATG.smithCount_fromBlocks.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} [Fintype ι] [Fintype κ] (p : ℕ) (C : Matrix ι ι ℤ)
+  (D : Matrix κ κ ℤ) : ATG.smithCount p (Matrix.fromBlocks C 0 0 D) = ATG.smithCount p C + ATG.smithCount p D
+ATG.smithCount_submatrix_equiv.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} [Fintype ι] [Fintype κ] (p : ℕ)
+  (A : Matrix ι ι ℤ) (e : κ ≃ ι) : ATG.smithCount p (A.submatrix ⇑e ⇑e) = ATG.smithCount p A
+ATG.dvd_pow_rank {n : ℕ} (C K : Matrix (Fin n) (Fin n) ℤ) (M : ℤ) (k : ℕ)
+  (hr : ((C + M • K).map fun z => ↑z).rank + k ≤ n) : M ^ k ∣ C.det
+ATG.model_rank {n : ℕ} (d M : ℤ) (hd : 0 < d) (Z : Matrix (Fin n) (Fin n) ℝ) (K : Matrix (Fin n) (Fin n) ℤ)
+  (hg : ATG.Grid d Z) :
+  ∃ A, ((d • 1 + A + (d * M) • K).map fun z => ↑z).rank = Z.rank ∧ √↑(∑ i, ∑ j, A i j ^ 2) / ↑d = ATG.error M Z K
+ATG.Support.shifted_submatrix.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} [DecidableEq ι] [DecidableEq κ] (d : ℤ)
+  (A : Matrix ι ι ℤ) (e : κ ≃ ι) : (d • 1 + A).submatrix ⇑e ⇑e = d • 1 + A.submatrix ⇑e ⇑e
+ATG.Support.shifted_blocks.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} [DecidableEq ι] [DecidableEq κ] (d : ℤ)
+  (A : Matrix ι ι ℤ) (B : Matrix κ κ ℤ) :
+  d • 1 + Matrix.fromBlocks A 0 0 B = Matrix.fromBlocks (d • 1 + A) 0 0 (d • 1 + B)
+'ATG.path_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATG.path_rigidity_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATG.signedPaths_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATG.SignedPaths.dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATG.SignedPaths.det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATG.smith_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATG.smith_min_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATG.smithCount_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATG.smith_exists_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATG.smithCount_fromBlocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATG.smithCount_submatrix_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATG.dvd_pow_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATG.model_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATG.Support.shifted_submatrix' depends on axioms: [propext, Quot.sound]
+'ATG.Support.shifted_blocks' depends on axioms: [propext, Quot.sound]

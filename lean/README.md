@@ -2,6 +2,9 @@
 
 [Verification guide](../FORMAL-VERIFICATION.md) · [Repository](../README.md)
 
+## Arithmetic matrix rank drops
+
+The [separate Lean 4.34.1 supplement](../supplements/yeo-rank-drops/VERIFICATION.md) verifies the original integer and real error models, the all-k lower bound, the path equality test, and one-bit exactness in the stated ranges. [YeoMain.lean](../supplements/yeo-rank-drops/src/YeoMain.lean) exposes the final theorems. This supplement uses a pinned upstream project and is not part of the default CI.
 ## Simultaneous-cut rigidity
 
 This [separate Lean 4.19.0 supplement](../supplements/oa-cut-rigidity/VERIFICATION.md) verifies both sparse-error exact rank-minimum theorems for every even order starting at four. It is not part of the default Lean 4.37.1 check. Main declarations: [OAGeneralRigidity](../supplements/oa-cut-rigidity/source/OAGeneralRigidity.lean), [OAThreeComplete](../supplements/oa-cut-rigidity/supplemental/OAThreeComplete.lean), [OLS3Application](../supplements/oa-cut-rigidity/source/OLS3Application.lean).

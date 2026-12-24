@@ -1,0 +1,33 @@
+# Verification scope
+
+Pinned toolchain: Lean 4.34.1, commit 5045d0056413266e57c625dcd7c365b10e377c52; Mathlib Git revision d13f23b723b8a846827a245b89c10fc7d3f11612.
+
+Upstream source and license: [Junho Yeo versioned Zenodo supplement](https://doi.org/10.5281/zenodo.25507291). Archive first-rank-drop-Supplement.zip SHA256 09f4f03832a5a23815c35a592a20976318c2eab8b7230c37b9251b6d47bb20d0. All 154 entries in supplied SHA256SUMS checked. Original code is MIT licensed per upstream README; we do **not** redistribute its source in this archive. This package imports the original project with its pinned dependencies. Original prerequisite declarations were built from sources (not merely cited). See evidence/prior-build.log and prereq-audit.log. Only the relevant modules were rebuilt, not the entire upstream project.
+
+## Verified entry points (all in src/YeoMain.lean)
+
+- RezeYeo.main_integer_lower: actual integral correction model, no nonsingularity or extra geometry premise. For positive b and t=ceil(q/b), cost ≥ k min(t,2d) where d=2^b. Cost is upstream ATG.Support.cost, sum of squared integer residuals.
+- RezeYeo.main_real_lower: actual Grid, real matrix rank, integral wrap K and decoded Frobenius error through upstream ATG.model_rank.
+- RezeYeo.main_paths_exact: actual attained minimum for t≤2d and n≥k(t+1), via upstream path construction.
+- RezeYeo.main_paths_exact_iff: lower-bound attainment iff paths fit, for t≤2d,t<d², including t=2d,d≥4.
+- RezeYeo.main_one_bit_exact: b=1,q≥4, any k≤n, the original absolute error minimum equals sqrt(k), by diagonal deletion.
+- YeoMatrixBridge.matrix_lower and matrix_equality in src/YeoFinal.lean are the actual integral core and signed-path equality characterization; regular_base removes the remaining explicit geometry premises. No new theorem is stated as a custom axiom.
+
+## Structure and scope
+The source order is in order.txt. The mathematical proof is split among Rayleigh inequalities/rigidity, principal deletion, actual component/Smith accounting, unsigned regular block and principal-minor estimates, signed-path contraction and equality cut, abstract induction, actual matrix instantiation, and original real model/attainment. Intermediate conditional modules keep their hypotheses explicit; YeoFinal discharges them before YeoMain exposes the claims above. We do not conflate finite matrix tests with the new arbitrary-dimensional proof.
+
+## Replay from clean source
+1. Obtain the versioned upstream supplement from the DOI above, verify its SHA256SUMS, and install its Lean 4.34.1 toolchain. Its lake-manifest.json pins Mathlib to the stated commit.
+2. At the upstream project root, prepare pinned cache and prerequisite modules:
+   ```bash
+   lake exe cache get
+   lake build +ATG.Paths.Basic +ATG.Support.Basic +ATG.RankModel +ATG.Smith +ATG.PathRigidity +ATG.DetBound +ATG.Delete
+   ```
+   The narrower import list in cache-targets.txt may be used instead of the entire Mathlib cache if desired; the verified run used precisely that route.
+3. Run `bash replay.sh /path/to/upstream/project` from this bundle directory. The script copies the new Lean source to a fresh temp directory and compiles all listed modules in dependency order with `-DwarningAsError=true`. It does not modify upstream sources. The independent parallel replay implementation in replay_parallel.py uses the same source and options, with three concurrent independent modules maximum. The sequential script also runs KernelReplay.lean after compilation to replay the new declarations in isolation.
+4. The compiler output prints the transitive axioms of the exposed declarations. Only [propext, Classical.choice, Quot.sound] are allowed. Do not accept a build with sorryAx, native-code proof assumptions or a custom axiom.
+
+## Independent acceptance result
+All 25 required new modules (2,888 source lines) were successfully rebuilt from clean source copies with Lean 4.34.1 under warnings-as-errors; see evidence/CLEAN-REPLAY.log. A separate kernel-replay run of the locally compiled new module set (KernelReplay.lean, adapted from upstream's MIT replay script) checked 219 distinct theorem objects and confirmed 310 total new project declarations in a reference environment containing only upstream/Mathlib imports. No new project axioms were accepted. The actual run ended exit 0; see evidence/KERNEL-REPLAY.log. The separately compiled upstream prerequisite modules are not counted as our 25 new modules.
+
+The complete proof range is not the full Yeo open problem: b≥2,t>2d is beyond this result. The exact value if t<d² and n<k(t+1) still needs study; the strict unattainability statement is not a formula for that value. Prior literature overlaps paths/nonsingular cases; check priority separately before publication. No peer review claim.

@@ -6,6 +6,11 @@ English · [简体中文](README.zh-CN.md)
 
 **JA20261201 and GPT** · Independent research · Unreviewed preprints · No claim of priority
 
+## Beyond two rank drops in arithmetic matrix approximation
+
+[Research note](supplements/yeo-rank-drops/Rank-Drops-Beyond-Two.md) · [中文摘要 / reproduction](supplements/yeo-rank-drops/README.md) · [Lean verification](supplements/yeo-rank-drops/VERIFICATION.md) · Unreviewed preprint
+
+For an integral correction $`C=dI+A`$ with $`d=2^b,Q=2^q,t=\lceil q/b\rceil`$, the squared grid-unit error needed to lose $`k`$ ranks after unrestricted integral wraps by $`dQ`$ is at least $`k\min(t,2d)`$. Equality and attainment are characterized when $`t\le2d,t<d^2`$, and for $`b=1,t\ge4`$ the exact cost is $`4k`$ in every dimension at least $`k`$. This addresses part of Yeo's explicit open question in §9; the high-precision regime $`b\ge2,t>2d`$ and the exact costs when paths do not fit are not settled here. All 25 new modules were independently rebuilt with Lean 4.34.1; 219 theorem objects passed a separate kernel replay. The pinned supplement has its own replay commands, not the repository's default CI.
 ## Simultaneous-cut rigidity of high-distance code tensors
 
 [Paper](supplements/oa-cut-rigidity/Simultaneous-Cut-Rigidity.md) · [中文摘要](supplements/oa-cut-rigidity/研究摘要.md) · [Lean verification and reproduction](supplements/oa-cut-rigidity/VERIFICATION.md) · Unreviewed preprint
