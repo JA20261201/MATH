@@ -19,6 +19,8 @@ For an integral correction $`C=dI+A`$ with $`d=2^b,Q=2^q,t=\lceil q/b\rceil`$, t
 
 **Terminal-chain refinement:** [a rank-one obstruction with coordinate deletion](supplements/yeo-rank-drops/Terminal-Chain-Obstruction.md) moves the uniform three-drop plateau for $`d=4,k=3`$ from 35 to 33. The entire intermediate lower-bound gap for these parameters is now $`q=29,30,31,32`$, without claiming the small-dimension path costs. The written matrix argument is independently reviewed, with conditional scalar Lean checks.
 
+**Two-kernel refinement:** [new proof](supplements/yeo-rank-drops/Two-Kernel-Exclusion.md) excludes the true-nullity-two branch throughout 29–32 at $`d=4,k=3`$ and settles the path lower at q=30 (exact if n≥48). The only remaining complete-lower-bound cases in this codimension are q=29,31,32, each restricted to true-nullity one. This new matrix proof is written and independently reviewed, not yet end-to-end Lean.
+
 ## Simultaneous-cut rigidity of high-distance code tensors
 
 [Paper](supplements/oa-cut-rigidity/Simultaneous-Cut-Rigidity.md) · [中文摘要](supplements/oa-cut-rigidity/研究摘要.md) · [Lean verification and reproduction](supplements/oa-cut-rigidity/VERIFICATION.md) · Unreviewed preprint

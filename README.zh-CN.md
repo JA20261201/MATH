@@ -19,6 +19,8 @@
 
 **终端链障碍：** [新书面证明](supplements/yeo-rank-drops/Terminal-Chain-Obstruction.md)通过秩一障碍及删坐标归纳，把 $`d=4,k=3`$ 的任意维数精确平台从 35 提前至 33。该组参数仅 $`q=29,30,31,32`$ 的完整下界仍待攻克（路径放不下时的精确代价另论）。矩阵级论证已独立复核，条件标量检查经 Lean 验证。
 
+**排除双奇异分支：** [最新证明](supplements/yeo-rank-drops/Two-Kernel-Exclusion.md)排除了 $`d=4,k=3,q=29`$ 至 32 的真零空间维数为二的反例，故 q=30 完整下界闭合（n≥48 时取等）。仅余 q=29、31、32，均只能出现在真零空间维数为一的情形。该更新为独立复核的书面证明及精确复算，尚非端到端 Lean。
+
 ## 高距离编码张量的多切面精度保护
 
 [英文论文](supplements/oa-cut-rigidity/Simultaneous-Cut-Rigidity.md) · [中文摘要](supplements/oa-cut-rigidity/研究摘要.md) · [Lean 验证与复验](supplements/oa-cut-rigidity/VERIFICATION.md) · 未经同行评审
