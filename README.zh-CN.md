@@ -24,6 +24,8 @@
 
 **q34 六次降秩闭合，q32 四次降秩推进：** [六次降秩完整证明](supplements/yeo-rank-drops/Q34-Sixth-Drop-Saturation.md)给出任意 n≥6、q≥34 的 F₆=96；最后两组精确森林分别 9,539 与 27,490 节点，独立复跑零未决。[q32 四次降秩](supplements/yeo-rank-drops/Q32-Fourth-Drop-Near-Saturation.md)在任意 n≥4 得到 63≤F₄≤64，E=62 的 16,517 个节点零未决，E=63 仍开放。[Riccati 谱因子角度界](supplements/yeo-rank-drops/Robust-Nil-Angle-Riccati.md)给出更强的奇异值尾部解析估计。任意阶 q34 尚未解决，无新增 Lean 计数。
 
+**任意阶的新算术资源与角度方法限制：** [两进截断根估值和中心结式](supplements/yeo-rank-drops/Truncated-Root-Resultant-Resource.md)把 Smith 约束转换为两组截断根估值，并引入中心结式估值约束，共根例外须逐一核验。[奇异值正对数尾的逐点障碍](supplements/yeo-rank-drops/Pointwise-Singular-Tail-Obstruction.md)与[完整幂零熵系数下界](supplements/yeo-rank-drops/Full-Nil-Entropy-Coefficient-Benchmark.md)分别证明：实幂零矩阵的未缩放正对数尾没有统一有限倍数界，平均能量不超过 0.675 时完整熵的独立线性系数也必须大于 15。这是对辅助方法的严谨限制，而非原整数矩阵猜想反例或新阈值。
+
 **[四分之一网格的三次降秩完整下界](supplements/yeo-rank-drops/Q31-Closure.md)** · [中文摘要与复验](supplements/yeo-rank-drops/README.md) · [Lean 验证范围](supplements/yeo-rank-drops/VERIFICATION.md#q31-closure)
 
 对 $`b=2,k=3`$，任意正整数精度 $`q`$ 和 $`n\ge3`$，我们证明 $`F_3(n;2,q)\ge3\min(\lceil q/2\rceil,16)`$。因此 q≥31 在所有维数精确代价为 48；q≤30 若三条路径放得下，则下界取等。Yeo 第 9 节中 d=4、k=3 的特定下界问题至此闭合。一般 b、k 以及路径放不下时的精确代价仍待研究。最后一段矩阵证明经过独立数学复核和精确有限行包络检查，尚非端到端 Lean 形式化。
