@@ -231,3 +231,7 @@ python3 "$MATH_DIR/check_unscaled.py"
 - `WalshScale.shifted` 给出另一套网格。若需吸收 $`2^s`$，则 $`q\ge6+5s`$ 足够，位数为 $`s+2\lceil(q+s)/r\rceil`$。三比特中心化节点另有更小的构造门槛 $`q\ge15`$。
 
 **边界**　定理 B 对一般循环块只给出误差和位数的上界。45 倍的必要性已推广到[加权模板](Weighted-Walsh-Interpolation.md)，形式化按单个正交块陈述。构造可用于 $`q\ge15`$，七项最优性只保证对充分大的 $`q`$ 成立。[后续定理](Unscaled-Rank-Saving.md)已在模板之外去掉固定缩放，仍未判定一般无缩放分解的最优位数或所有有限 $`q`$ 的最优秩。
+
+[Quarter-grid three-drop closure](supplements/yeo-rank-drops/Q31-Closure.md): complete lower bound at b=2,k=3 by independently reviewed written proof. [Four new arithmetic checks](supplements/yeo-rank-drops/VERIFICATION.md#q31-closure) increase the separate pinned replay to 32 modules and 252 theorem objects, without claiming a complete machine-checked matrix proof.
+
+[General polynomial transfer kernel](supplements/yeo-rank-drops/high-precision-lean/TorsionKernel.lean) is also a verified concrete integer-matrix implication. Final separate replay: 33 modules, 256 theorem objects, 348 declarations. The complete d=4,k=3 written proof still has unformalized group order and structural matrix steps.

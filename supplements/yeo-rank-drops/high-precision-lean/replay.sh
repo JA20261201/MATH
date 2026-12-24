@@ -9,11 +9,11 @@ test "$(git -C "$PROJECT/.lake/packages/mathlib" rev-parse HEAD)" = d13f23b723b8
 echo 'Mathlib: d13f23b723b8a846827a245b89c10fc7d3f11612'
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
-cp "$BASE"/src/*.lean "$HERE"/HighPrecision*.lean "$HERE"/TorsionScalar.lean "$HERE"/TerminalScalar.lean "$TMP/"
+cp "$BASE"/src/*.lean "$HERE"/HighPrecision*.lean "$HERE"/TorsionScalar.lean "$HERE"/TerminalScalar.lean "$HERE"/Q31Arithmetic.lean "$HERE"/TorsionKernel.lean "$TMP/"
 export LEAN_PATH="$TMP:$(lake env printenv LEAN_PATH)"
 while read -r m; do
   echo "=== $m ==="
   lean -DwarningAsError=true --root="$TMP" -o "$TMP/$m.olean" "$TMP/$m.lean"
-done < <(cat "$BASE/order.txt"; printf '%s\n' HighPrecisionStrict HighPrecisionScalar HighPrecisionConstants HighPrecisionFiniteFilter TorsionScalar TerminalScalar)
-echo ALL_31_MODULES_COMPILED
+done < <(cat "$BASE/order.txt"; printf '%s\n' HighPrecisionStrict HighPrecisionScalar HighPrecisionConstants HighPrecisionFiniteFilter TorsionScalar TerminalScalar Q31Arithmetic TorsionKernel)
+echo ALL_33_MODULES_COMPILED
 lean --run "$HERE/KernelReplay.lean"

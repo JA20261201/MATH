@@ -1,4 +1,13 @@
-# Beyond two rank drops — formal proof bundle
+# Yeo arithmetic matrix rank-drop research
+
+**Latest result:** [complete three-drop lower bound on the quarter grid](Q31-Closure.md). For d=4,k=3, all positive integer precisions and all dimensions n≥3 satisfy the conjectured lower bound. Exact cost 48 for q≥31; exact path lower for q≤30 whenever paths fit. General d,k and the exact path-insufficient cases remain open. Written proof with independent mathematical audits and exact arithmetic; not yet a full matrix Lean formalization. [Verification scope](VERIFICATION.md).
+
+## 中文摘要
+
+d=4、k=3 时，所有正整数精度与 n≥3 的矩阵中，网格误差平方和已证明不低于 3 min(ceil(q/2),16)。对 q≥31，任意维数精确最小值为 48；q≤30 若容得下三条路径即取等。一般 b、k 仍未闭合。最后一个精度值 q=31 的完整书面证明已独立复核并附精确整数检查；整篇新矩阵证明仍待 Lean 形式化。当前 33 个模块、256 个定理对象通过内核重放，范围详见验证说明。
+
+## Proof development
+
 
 JA20261201 and GPT · public research note · 25 December 2026 (UTC+8) · Unreviewed, no priority claim.
 

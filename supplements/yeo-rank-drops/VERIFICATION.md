@@ -63,3 +63,19 @@ The [terminal-chain note](Terminal-Chain-Obstruction.md) proves d=4,k=3 saturati
 [The two-kernel exclusion](Two-Kernel-Exclusion.md) adds a reviewed written matrix proof and [exact rational scalar diagnostics](evidence/two_kernel_checks.py), without changing the 31-module Lean scope.
 
 [The one-kernel trace obstruction](One-Kernel-Trace-Obstruction.md) adds an independently reviewed written proof and [exact integer row-envelope and rational Gram checks](evidence/one_kernel_trace.py), without changing the 31-module Lean scope. The finite checks enumerate only scalar envelopes, not the original matrices.
+
+
+## Q31 closure
+
+[Complete d=4,k=3 lower bound](Q31-Closure.md) is the independently audited written closure of the final precision q=31. It is not a matrix-level Lean certificate. [Exact scalar arithmetic](evidence/q31_arithmetic.py) and [independent signed row-envelope certificate](evidence/q31_pf_certificate.py) reproduce the finite comparisons and the 86,652 row-multiset screen. The latter leaves just two trace-nonnegative envelope patterns, excluded in the written proof by strong connectivity.
+
+[Q31Arithmetic.lean](high-precision-lean/Q31Arithmetic.lean) proves four exact integer comparison lemmas used in the written argument; these are not the determinant, Gram, or signed-envelope arguments themselves. Warnings-as-errors compile [log](evidence/Q31-ARITHMETIC-COMPILE.log), separate combined kernel replay [log](evidence/Q31-KERNEL-REPLAY.log): **32 modules, 252 distinct theorem objects, 343 project declarations**, exit 0. The [extended replay](high-precision-lean/replay.sh) recreates this separately pinned Lean 4.34.1 build.
+
+Status: the special b=2,k=3 lower-bound question has a complete written proof with matching high-precision upper construction. The unrestricted b,k general problem is not solved; neither is the exact minimum where low-precision paths do not fit. The whole new written argument is not yet end-to-end machine-verified.
+
+
+### General polynomial transfer kernel, now machine-checked
+
+[TorsionKernel.lean](high-precision-lean/TorsionKernel.lean) proves for arbitrary integer square matrix A, integer d and integer polynomial p that p(A)−p(−d)I factors on the left by A+dI, and p(A) commutes with the correction matrix. It further proves the actual integer-vector implication: if p(A)z=(A+dI)p(A)w, there exists an explicit integral vector t with p(−d)z=(A+dI)t. These are matrix-level lemmas used in the written torsion argument (not merely scalar comparisons). The finite-group order and spectral estimates of the complete argument are not automatically formalized by this module.
+
+[Compile evidence](evidence/TORSION-KERNEL-COMPILE.log); [final combined kernel replay](evidence/Q31-FINAL-KERNEL-REPLAY.log): **33 modules, 256 distinct theorem objects, 348 declarations**, exit 0. Updated [extended replay command](high-precision-lean/replay.sh) includes both Q31Arithmetic and TorsionKernel. Only the usual standard axioms. The complete quarter-grid three-drop theorem remains independently checked written mathematics, not an end-to-end Lean theorem.

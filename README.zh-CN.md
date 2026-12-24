@@ -8,20 +8,13 @@
 
 ## 算术矩阵逼近中的高阶降秩
 
-[英文稿](supplements/yeo-rank-drops/Rank-Drops-Beyond-Two.md) · [中文摘要与复验](supplements/yeo-rank-drops/README.md) · [Lean 验证范围](supplements/yeo-rank-drops/VERIFICATION.md) · 未经同行评审
+**[四分之一网格的三次降秩完整下界](supplements/yeo-rank-drops/Q31-Closure.md)** · [中文摘要与复验](supplements/yeo-rank-drops/README.md) · [Lean 验证范围](supplements/yeo-rank-drops/VERIFICATION.md#q31-closure)
 
-令 $`d=2^b,Q=2^q,t=\lceil q/b\rceil`$，允许对整数矩阵 $`dI+A`$ 加任意 $`dQ`$ 整数倍误差。任意降秩次数 $`k`$ 所需的网格误差平方和至少为 $`k\min(t,2d)`$。当 $`t\le2d,t<d^2`$ 时给出取等充要条件；$`b=1,t\ge4`$ 时精确最小值为 $`4k`$。这是 Yeo 原文第 9 节明确开放问题的部分解答；此首版未覆盖更高精度和路径放不下时的精确代价。25 个新增模块经 Lean 4.34.1 独立复编通过，219 个定理对象另经内核重放；独立补充包不属于默认 CI。
-**高精度新进展：** [书面证明与精确复算](supplements/yeo-rank-drops/High-Precision-Extensions.md) 给出与矩阵维数及降秩次数均无关的充分精度阈值，并把可达路径下界推广到更宽区间。例如 $`d=8,t\le29`$ 时路径放得下即可取等；$`d=4,k=3`$ 时 $`q=17`$ 至 24 以及 26 的下界为 $`3t`$，$`q\ge40`$ 时精确最小值为 48。新增定理尚未完成 Lean 形式化，仍有中间精度区间待研究。
+对 $`b=2,k=3`$，任意正整数精度 $`q`$ 和 $`n\ge3`$，我们证明 $`F_3(n;2,q)\ge3\min(\lceil q/2\rceil,16)`$。因此 q≥31 在所有维数精确代价为 48；q≤30 若三条路径放得下，则下界取等。Yeo 第 9 节中 d=4、k=3 的特定下界问题至此闭合。一般 b、k 以及路径放不下时的精确代价仍待研究。最后一段矩阵证明经过独立数学复核和精确有限行包络检查，尚非端到端 Lean 形式化。
 
-**进一步进展：** [精度插值、正规矩阵完整下界及 q=25](supplements/yeo-rank-drops/Precision-Interpolation.md) 把 $`d=8,b\mid q`$ 的路径精确区间推进至 $`t=56`$（须路径能放下）；$`d=4,k=3`$ 的 $`q=17`$ 至 26 均得到完整下界；正规整数残差及实谱、零点半单的残差满足完整猜想下界。原始整数模型中 $`b\ge2,q>2bd`$ 的严格下界 $`F_k\ge2dk+1`$ 已完成新增 Lean 形式化。 [28 模块联合内核重放](supplements/yeo-rank-drops/VERIFICATION.md#high-precision-addendum)通过；其余新的矩阵定理仍为独立复核的书面证明。
+对任意 $`d=2^b,Q=2^q,t=\lceil q/b\rceil`$，[首版定理](supplements/yeo-rank-drops/Rank-Drops-Beyond-Two.md)给出 $`F_k\ge k\min(t,2d)`$、平台之前的取等判据及 b=1 的完整下界和可达结果。[高精度扩展](supplements/yeo-rank-drops/High-Precision-Extensions.md)给出与维数及降秩次数均无关的充分精度阈值。[精度插值](supplements/yeo-rank-drops/Precision-Interpolation.md)将 $`d=8,b\mid q`$ 的路径精确区间推进到 $`t=56`$（路径须能放下），证明正规整数残差及实谱、零点半单残差的完整下界。原整数模型中 $`b\ge2,q>2bd`$ 的严格下界 $`F_k\ge2dk+1`$ 已完成 Lean 验证。
 
-**三次降秩再推进：** [最新书面证明](supplements/yeo-rank-drops/Three-Drop-Refinement.md)把 $`d=4,k=3`$ 的路径下界推进至 $`q=28`$（路径可容纳时取等），$`q\ge35`$ 时任意维数的精确代价为 48。该组参数剩余 29–34 的一般下界尚未完全解决。新增两个条件 Lean 引理并通过 [30 模块内核重放](supplements/yeo-rank-drops/VERIFICATION.md#three-drop-refinement)；整个矩阵证明仍为书面证明。
-
-**终端链障碍：** [新书面证明](supplements/yeo-rank-drops/Terminal-Chain-Obstruction.md)通过秩一障碍及删坐标归纳，把 $`d=4,k=3`$ 的任意维数精确平台从 35 提前至 33。该组参数仅 $`q=29,30,31,32`$ 的完整下界仍待攻克（路径放不下时的精确代价另论）。矩阵级论证已独立复核，条件标量检查经 Lean 验证。
-
-**排除双奇异分支：** [最新证明](supplements/yeo-rank-drops/Two-Kernel-Exclusion.md)排除了 $`d=4,k=3,q=29`$ 至 32 的真零空间维数为二的反例，故 q=30 完整下界闭合（n≥48 时取等）。仅余 q=29、31、32，均只能出现在真零空间维数为一的情形。该更新为独立复核的书面证明及精确复算，尚非端到端 Lean。
-
-**仅余一个精度值：** [迹与有限行包络证明](supplements/yeo-rank-drops/One-Kernel-Trace-Obstruction.md)闭合 $`d=4,k=3`$ 的 q=29 和 32。该组参数的完整下界仅余 q=31；q≤30 的路径下界已证（路径可容纳时取等），q≥32 任意维数精确代价 48。新矩阵论证为独立复核的书面证明及精确复算，尚未全量 Lean 形式化。
+按时间顺序可复验：[三次降秩推进](supplements/yeo-rank-drops/Three-Drop-Refinement.md)、[终端链](supplements/yeo-rank-drops/Terminal-Chain-Obstruction.md)、[双奇异排除](supplements/yeo-rank-drops/Two-Kernel-Exclusion.md)、[单奇异迹障碍](supplements/yeo-rank-drops/One-Kernel-Trace-Obstruction.md)、[q=31 闭合](supplements/yeo-rank-drops/Q31-Closure.md)。固定 Lean 4.34.1 的补充包已有 **33 模块、256 个定理对象**经独立内核重放通过；其覆盖范围仅限列出的已形式化定理、矩阵多项式转移核引理和条件算术引理，未覆盖最终完整矩阵证明，且与仓库默认 CI 分开。
 
 ## 高距离编码张量的多切面精度保护
 

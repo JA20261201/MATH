@@ -91,3 +91,7 @@ lake env python3 -I "$MATH_DIR/verify_lean.py"
 - `OLSPfaffian.lean`, `OLSPfaffianRat.lean` and `OLSTerminal.lean` verify identities and the final 48 inputs. Enumeration completeness and the rank-to-slice reduction remain open in Lean.
 
 The checker builds this directory and the existing root modules together in a fresh directory. The five OLS3 sources are taken unchanged from [the archived certificate](../OLS3-Verification.zip).
+
+[Q31 closure arithmetic](../supplements/yeo-rank-drops/VERIFICATION.md#q31-closure) adds four exact integer comparison theorems. Combined pinned replay: 32 modules and 252 theorem objects; final matrix proof remains written.
+
+[General polynomial transfer kernel](../supplements/yeo-rank-drops/high-precision-lean/TorsionKernel.lean) establishes the explicit integer matrix/vector witness and correction commutation, as a verified building block. Final separate replay: 33 modules, 256 theorem objects.
