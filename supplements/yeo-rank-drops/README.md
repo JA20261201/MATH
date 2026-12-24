@@ -41,3 +41,5 @@ The actual open question is from Junho Yeo, [The First Two Rank Drops under a No
 **Stacked-volume refinement:** [q≥38 uniform saturation for d=4](Stacked-Volume-Threshold.md) via an orthogonal stacked determinant inequality, independently audited written proof. [Exact scalar certificates](evidence/stacked-volume-constants.py) and [concrete Lean transpose transfer](high-precision-lean/TransposeTorsion.lean) included. Full general threshold remains open.
 
 **Higher-base stacked-volume thresholds:** [general refinement](General-Stacked-Thresholds.md) proves unconditional exact all-k saturation from d=8,q≥206 and d=16,q≥1056. Explicit rational certificates included; complete argument remains written.
+
+**Filter refinement:** [stronger higher-base stacked thresholds](Filtered-Stacked-Thresholds.md) proves d=8,q≥205 and d=16,q≥1055, independent of n and k. The [scalar logarithmic inequality](high-precision-lean/StackedVolume.lean) is Lean-verified; the full matrix arguments are written proofs.

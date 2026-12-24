@@ -94,3 +94,7 @@ Status: the special b=2,k=3 lower-bound question has a complete written proof wi
 ## Higher-base stacked-volume thresholds
 
 [General refinement](General-Stacked-Thresholds.md) derives the two higher-base thresholds in independently reviewed written proofs. [Exact rational certificates](evidence/general-stack-constants.py) pass. The earlier 35-module Lean replay count is unchanged; neither higher-base volume argument is claimed formalized.
+
+## Filtered stacked-volume refinement
+
+[Filtered refinement](Filtered-Stacked-Thresholds.md) derives the improved thresholds in independently reviewed written proofs; [exact rational certificate](evidence/refined-stack-constants.py) passes. [StackedVolume.lean](high-precision-lean/StackedVolume.lean) proves the actual scalar inequality used in the determinant estimate; [compilation](evidence/STACKED-VOLUME-COMPILE.log) passes warnings-as-errors with only standard axioms. [Combined kernel replay](evidence/STACKED-VOLUME-KERNEL-REPLAY.log) returns exit 0: **36 modules, 267 distinct theorem objects, 360 declarations**. Included in [extended replay](high-precision-lean/replay.sh). The group-order, matrix determinant and trace estimates are not yet end-to-end formalized.
