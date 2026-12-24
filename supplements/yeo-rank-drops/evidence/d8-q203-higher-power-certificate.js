@@ -1,0 +1,113 @@
+const S=1000000000n; const Z=0n, ONE=S;
+function fl(a,b){if(b<=0n)throw Error("bad denominator");let q=a/b;return a<0n&&a%b!==0n?q-1n:q}
+function ce(a,b){return -fl(-a,b)}
+function rat(a,b=1){a=BigInt(a);b=BigInt(b);return [fl(a*S,b),ce(a*S,b)]}
+function add(a,b){return [a[0]+b[0],a[1]+b[1]]}
+function neg(a){return [-a[1],-a[0]]}
+function sub(a,b){return add(a,neg(b))}
+function mul(a,b){let A=[a[0]*b[0],a[0]*b[1],a[1]*b[0],a[1]*b[1]];let lo=A.reduce((x,y)=>x<y?x:y),hi=A.reduce((x,y)=>x>y?x:y);return [fl(lo,S),ce(hi,S)]}
+function sc(a,n,d=1){n=BigInt(n);d=BigInt(d);return n>=0n?[fl(a[0]*n,d),ce(a[1]*n,d)]:[fl(a[1]*n,d),ce(a[0]*n,d)]}
+function div(a,b){if(b[0]<=0n)throw Error("nonpositive interval divisor");let A=[];for(let x of a)for(let y of b)A.push([fl(x*S,y),ce(x*S,y)]);return [A.map(x=>x[0]).reduce((x,y)=>x<y?x:y),A.map(x=>x[1]).reduce((x,y)=>x>y?x:y)]}
+function isqrt(n){if(n<0n)throw Error("negative sqrt");if(n<=1n)return n;let x=1n<<BigInt(Math.ceil(n.toString(2).length/2));while(true){let y=(x+n/x)>>1n;if(y>=x)return x;x=y;}}
+function sqrt(a){if(a[1]<0n)throw Error("negative sqrt box");let lo=isqrt((a[0]<0n?0n:a[0])*S),hi=isqrt(a[1]*S);return [lo,hi*hi===a[1]*S?hi:hi+1n]}
+function point(x){return [x,x]}
+const lncache=new Map();
+function lnMant(p,q){let t=[fl((p-q)*S,p+q),ce((p-q)*S,p+q)];let v=t,t2=mul(t,t),res=[0n,0n];for(let i=0;i<12;i++){res=add(res,sc(v,2,2*i+1));v=mul(v,t2)}return [res[0],res[1]+1n]}
+const LN2=lnMant(2n,1n);
+function lnP(x){if(x<=0n)throw Error("log nonpositive");let old=lncache.get(x);if(old!==undefined)return old;let p=x,q=S,k=0;while(p<q){p*=2n;k--}while(p>=2n*q){q*=2n;k++}let y=add(lnMant(p,q),sc(LN2,k));if(lncache.size<200000)lncache.set(x,y);return y;}
+function log(a){return [lnP(a[0])[0],lnP(a[1])[1]]}
+function expP(x){if(x<0n){let v=expP(-x);return div(rat(1),v)}let k=0,den=1n;while(x>den*S){den*=2n;k++}let y=[fl(x,den),ce(x,den)],term=rat(1),res=term;for(let i=1;i<=16;i++){term=sc(mul(term,y),1,i);res=add(res,term)}res=[res[0],res[1]+1n];for(let i=0;i<k;i++)res=mul(res,res);return res}
+function max(a,b){return a>b?a:b}function min(a,b){return a<b?a:b}
+
+const Q=197,REQ=rat(Q*6931,64*10000)[0],J=3,EULER=rat(2719,1000);
+const TN=rat(Q,192),CN=rat(971,1000),RR=rat(127,200),CHI=add(rat(1),sc(LN2,18,Q)),A00=sub(rat(63),sc(LN2,6)),H4=sub(add(rat(72),sc(RR,63)),sc(LN2,3)),K4=add(RR,sc(LN2,9,Q)),E4=add(rat(1),RR);
+function upperTimes(a,b){return b>=0n?ce(a[1]*b,S):ce(a[0]*b,S)}
+function fU(b,e,t){
+ let z=div(rat(1),b),sq=sqrt(z),lp=log(b),ee=sub(rat(1),e);
+ let base_inner=add(add(log(add(rat(8),sq)),sc(lp,-2)),sc(log(ee),3,2))[1];
+ let ub=upperTimes(b,base_inner);
+ let ss=mul(ee,add(rat(64),mul(add(sc(t,16),ee),z)));
+ if(ss[0]<=0n)return ub;
+ let S0=add(sqrt(ss),mul(e,sq));if(S0[0]<=0n)return ub;
+ let penalty=div(mul(sc(EULER,32),e),mul(S0,S0));
+ let f2=add(add(add(log(S0),sc(lp,-2)),sc(log(ee),3,2)),penalty)[1];
+ let L=point(sc(add(point(S0[1]),sqrt(add(mul(point(S0[1]),point(S0[1])),mul(sc(EULER,128),e)))),1,2)[1]);
+ let better=add(add(add(add(log(L),sub(div(S0,L),rat(1))),div(mul(sc(EULER,32),e),mul(L,L))),sc(lp,-2)),sc(log(ee),3,2))[1];
+ return min(min(ub,upperTimes(b,f2)),upperTimes(b,better));
+}
+function fF(b,e,t){
+ let D=sub(add(sub(rat(1),e),b),sc(t,2));if(D[1]<=0n)return -100n*S;
+ let tt=[max(0n,t[0]),max(0n,t[1])],ee=sub(rat(1),e);
+ let ss=mul(ee,add(sub(rat(65),e),sc(tt,16))),S10=sqrt(ss),S1=add(S10,e);
+ let c=div(add(div(mul(ee,add(sub(rat(1),e),sc(tt,16))),sc(S10,2)),sc(e,1,2)),S1);
+ let L=add(sub(sc(log(S1),2),sc(c,2)),add(sc(log(ee),3),add(point(lnP(D[1])[1]),div(mul(EULER,e),ee))));
+ let xp=ce(L[1],5n)-S;
+ let ex=expP(xp)[1];return c[1]+ce(5n*ex,2n)
+}
+function check(ok,msg){if(!ok)throw Error("coarse certificate: "+msg)}
+check(18n*S<200n*3n**25n,"log tail");
+let fac=1n;for(let i=2n;i<=17n;i++)fac*=i;
+check(2n*S<fac,"exp tail");
+check(LN2[0]>rat(6931,10000)[1],"ln2 lower");
+check(expP(S)[1]<EULER[0],"Euler upper");
+check(mul(CN,mul(LN2,sc(add(rat(1),sc(LN2,18,Q)),3)))[0] > sc(log(rat(73)),1,2)[1],"norm coeff");
+const cc=rat(1,18),al=sub(log(rat(9)),cc);
+function env(z){return add(cc,div(add(al,sc(log(z),2)),z))}
+function der(z){return sub(sub(rat(2),al),sc(log(z),2))}
+let zlo=rat(2,5),zhi=rat(2);
+check(env(zlo)[1]<REQ && env(zhi)[1]<REQ && der(zlo)[0]>0n && der(zhi)[1]<0n,"rank domain");
+let etacut=add(cc,sc(expP(sub(sc(add(al,sc(log(rat(4,5)),3,2)),1,2),rat(1))[1]),2));
+check(etacut[1]<REQ,"eta cutoff");
+function lpCheck(lines, b1,e,t){
+ let A=sub(rat(1),e),B=sub(A,t);
+ // lines consist of upper slope and offset for j0. j0=max allowable min(lines) is beneficial in all constraints.
+ for(let i=0;i<lines.length;i++){
+  let [aa,bb]=lines[i],lo=0n,hi=A[1],ok=true;
+  if(hi<0n)continue;
+  for(let k=0;k<lines.length;k++)if(k!==i){
+   let [c,d]=lines[k],a=aa-c,b=d-bb;
+   if(a===0n){if(b<0n){ok=false;break}}
+   else if(a>0n)hi=min(hi,ce(b*S,a));
+   else lo=max(lo,fl(-b*S,-a));
+  }
+  if(!ok||lo>hi)continue;
+  let nv=sub(rat(1),mul(CHI,point(aa)))[0],nr=add(sub(sub(A,sc(LN2,6,64)),b1),mul(CHI,point(bb)))[1];
+  let v4=sub(E4,mul(K4,point(aa)))[0],rhs4=add(sub(sub(sub(mul(E4,A),mul(RR,b1)),sc(LN2,3,64)),t),mul(K4,point(bb)))[1];
+  // rows [gCoeff,xCoeff,vCoeff,RHS], all fixed scale S.
+  let rows=[[64n*S,S,S,A[1]],[72n*S,S/2n,S,B[1]],[H4[0],RR[0],v4,rhs4]];
+  let L=[[S,0n,0n],[0n,S,lo],[0n,S,hi],[A00[0],nv,nr]];
+  for(let [g,x,v,r] of rows)L.push([g,v,r]);
+  for(let a=0;a<rows.length;a++)for(let b=a+1;b<rows.length;b++){
+   let [g,x,v,r]=rows[a],[G,X,V,R]=rows[b];L.push([g*X-G*x,v*X-V*x,r*X-R*x]);
+  }
+  for(let a=0;a<L.length;a++)for(let b=a+1;b<L.length;b++){
+   let [g,v,r]=L[a],[G,V,R]=L[b],D=g*V-G*v;if(D===0n)continue;
+   let nG=r*V-R*v,nV=g*R-G*r;if(D<0n){D=-D;nG=-nG;nV=-nV}
+   if(nG<0n||nV*S<lo*D||nV*S>hi*D||A00[0]*nG+nv*nV>nr*D)continue;
+   let xn,xden;
+   for(let row of rows){
+    let n=row[3]*D-row[0]*nG-row[2]*nV;
+    if(n<0n){xn=-1n;break}
+    if(xn===undefined||n*xden<xn*row[1]){xn=n;xden=row[1]}
+   }
+   if(xn===undefined||xn<0n)continue;
+   if((64n*TN[1]*nG+aa*nV+(bb-TN[0])*D)*xden+CN[1]*xn>=0n)return false;
+  }
+ }
+ return true;
+}
+function test(box){
+ let [b,e,t]=box;let U=fU(b,e,t);if(U<REQ)return 1;
+ if(fF(b,e,t)<REQ)return 2;
+ let A=sub(rat(1),e),k=div(b,A),delta=point(max(0n,U-REQ));
+ let lines=[[k[1],sqrt(mul(b,delta))[1]],[0n,b[1]]];
+ for(let ii of [2,3,4,5])for(let vv of [3,4,5]){
+  let mu=rat(ii,4),u0=rat(vv,10),a=sub(expP(mu[0]),rat(1)),D=add(rat(1),mul(a,u0));
+  let sl=div(a,mul(mu,D)),c0=add(sub(log(D),rat(1)),div(rat(1),D));
+  lines.push([mul(k,sl)[1],div(add(sc(delta,2),mul(b,c0)),mu)[1]]);
+ }
+ if(lpCheck(lines,b,e,t))return 3;return -1;
+}
+function solve(limit=500000){let q=[[[rat(1,2)[0],rat(5,2)[1]],[0n,rat(1,5)[1]],[rat(-2)[0],rat(2)[1]]]],count=0,hist=Array(4).fill(0);while(q.length&&count<limit){let box=q.pop();count++;let [b,e,t]=box;let cap=sqrt(mul(sub(rat(1),point(e[0])),point(b[1])))[1];t[0]=max(t[0],-cap);t[1]=min(t[1],cap);if(t[0]>t[1]){hist[0]++;continue}let tt=test(box);if(tt>=0){hist[tt]++;continue}let widths=box.map((x,i)=>(x[1]-x[0])*(i===1?2n:1n));let aa=widths.reduce((x,y)=>x>y?x:y),ia=widths.indexOf(aa);if(aa<1000n)throw Error("unresolved "+box.map(x=>x.map(String)));let m=fl(box[ia][0]+box[ia][1],2n),l=box.map(x=>[...x]),r=box.map(x=>[...x]);l[ia][1]=m;r[ia][0]=m;q.push(l,r);}
+return {count,hist,left:q.length};}
+let result=solve();check(result.left===0,"incomplete");console.log(JSON.stringify(result));

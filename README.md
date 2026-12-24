@@ -8,6 +8,8 @@ English · [简体中文](README.zh-CN.md)
 
 ## Beyond two rank drops in arithmetic matrix approximation
 
+**Latest unrestricted thresholds:** d=4, q≥36; d=8, q≥203; d=16, q≥1055, for all n≥k. [New higher-power torsion and rank-3 entropy proof](supplements/yeo-rank-drops/D8-Q203-Higher-Power.md) lowers the d=8 threshold by two bits, with 38,259 exact interval nodes, zero unresolved, independently audited and replayed. [Bounded zero-primary nilpotency](supplements/yeo-rank-drops/Bounded-Nilpotency-Saturation.md) gives d=4, q≥28+2(j−1) when the zero-primary nilpotency index is at most j, without Gram invariance (j=3 reaches q≥32); [generalized resources](supplements/yeo-rank-drops/Higher-Power-Norm-Entropy.md). General q35 at d=4 and q202 at d=8 remain open. These proofs are not end-to-end Lean.
+
 **[Complete three-drop lower bound on the quarter grid](supplements/yeo-rank-drops/Q31-Closure.md)** · [Reproduction and Chinese summary](supplements/yeo-rank-drops/README.md) · [Lean verification](supplements/yeo-rank-drops/VERIFICATION.md#q31-closure)
 
 For $`b=2,k=3`$, every positive integer $`q`$ and dimension $`n\ge3`$ satisfy $`F_3(n;2,q)\ge3\min(\lceil q/2\rceil,16)`$. Thus $`q\ge31`$ has exact cost 48 in all dimensions; for $`q\le30`$ the lower bound is attained whenever the three paths fit. This closes the specific d=4,k=3 lower-bound question from Yeo §9. The general b,k problem and exact costs in path-insufficient dimensions remain open. The last matrix proof is independently reviewed written mathematics with exact arithmetic and row-envelope certificates; it is not yet an end-to-end Lean proof.

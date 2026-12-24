@@ -261,3 +261,5 @@ python3 "$MATH_DIR/check_unscaled.py"
 [Composed-resultant trace](supplements/yeo-rank-drops/Composed-Resultant-Trace.md) has independently audited mathematical reduction and exact scalar certificate (70,797 nodes, 35,399 terminals, zero unresolved). Improves a necessary q35 constraint only. No new Lean count.
 
 [Exceptional-orbit tradeoff](supplements/yeo-rank-drops/Exceptional-Orbit-Trace.md) has an independently audited exact scalar certificate (112,569 nodes, zero unresolved) and a written elimination of the exceptional orbit. The .665 coefficient applies to an adjusted LP variable, not universally to the true spectral trace. It does not solve q35. No new Lean count.
+
+[Higher-power torsion and rank entropy](supplements/yeo-rank-drops/Higher-Power-Norm-Entropy.md), [bounded nilpotency subclass](supplements/yeo-rank-drops/Bounded-Nilpotency-Saturation.md), and [unrestricted d8 q203](supplements/yeo-rank-drops/D8-Q203-Higher-Power.md) are independently audited written/computer-assisted proofs. The exact q203 checker passes 38,259 nodes and zero unresolved boxes in separate V8 and native Node replay. No added Lean count.

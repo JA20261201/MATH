@@ -8,6 +8,8 @@
 
 ## 算术矩阵逼近中的高阶降秩
 
+**最新无条件充分门槛：** d=4/q≥36、d=8/q≥203、d=16/q≥1055，任意 n≥k。[高次幂扭结与三阶秩熵证明](supplements/yeo-rank-drops/D8-Q203-Higher-Power.md) 将 d=8 的门槛再降低两位，38,259 个精确参数节点、零未决，独立审查与复跑通过。[有界零主子空间幂零指数](supplements/yeo-rank-drops/Bounded-Nilpotency-Saturation.md) 证明 d=4、幂零指数≤j 的全局子类，充分门槛 q≥28+2(j−1)，无需 Gram 不变性（j=3 达到 q≥32）；[一般高次幂约束](supplements/yeo-rank-drops/Higher-Power-Norm-Entropy.md)。d=4 的一般 q35、d=8 的一般 q202 及完整猜想仍未解决。新矩阵证明非端到端 Lean。
+
 **[四分之一网格的三次降秩完整下界](supplements/yeo-rank-drops/Q31-Closure.md)** · [中文摘要与复验](supplements/yeo-rank-drops/README.md) · [Lean 验证范围](supplements/yeo-rank-drops/VERIFICATION.md#q31-closure)
 
 对 $`b=2,k=3`$，任意正整数精度 $`q`$ 和 $`n\ge3`$，我们证明 $`F_3(n;2,q)\ge3\min(\lceil q/2\rceil,16)`$。因此 q≥31 在所有维数精确代价为 48；q≤30 若三条路径放得下，则下界取等。Yeo 第 9 节中 d=4、k=3 的特定下界问题至此闭合。一般 b、k 以及路径放不下时的精确代价仍待研究。最后一段矩阵证明经过独立数学复核和精确有限行包络检查，尚非端到端 Lean 形式化。
