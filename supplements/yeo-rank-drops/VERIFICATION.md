@@ -156,3 +156,7 @@ Status: the special b=2,k=3 lower-bound question has a complete written proof wi
 ## Sublinear precision overhead and quotient-chain entropy
 
 [Every-power quotient-chain entropy](Quotient-Chain-Nil-Entropy.md) independently audited: Euclidean quotient ranks, determinant factorization and nil-primary energy bounds, KL/Pinsker and variational inequality, with replacement rather than double counting of the previous single-factor bound. [Universal sublinear additive gap](Universal-Sublinear-Precision-Gap.md) independently audited in both the original o(d) and stronger wide-bracket polynomial-saving variants. Analytic discriminant trace estimate, exact inequalities throughout, explicit b≥300. No interval search or new finite threshold claim; no end-to-end Lean verification or added combined theorem objects.
+
+## Fixed-point trace saving
+
+[Fixed-point refinement](Universal-Fixed-Point-Power-Saving.md), independent mathematical audit passed for all wide-bracket rank, trace-dependent stack, epsilon bounds, quotient-chain and discriminant constants, and fixed-point inequalities. The strict integer comparisons 3·26^8<2·64^7 and 168²<144·200 were also evaluated exactly. Gives O(d^(6/7)b^(-1/7)+b²) additive precision overhead for b≥300, not a finite optimality or complete Lean claim.

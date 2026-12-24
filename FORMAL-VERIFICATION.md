@@ -271,3 +271,5 @@ python3 "$MATH_DIR/check_unscaled.py"
 [Universal adjacent-power entropy](supplements/yeo-rank-drops/Universal-Adjacent-Power-Saturation.md) and [independent Mirsky proof](supplements/yeo-rank-drops/Universal-Mirsky-Saturation.md) establish all-base dimension-independent sufficient saturation bounds with O(d) overhead by independently audited written analytic arguments; finite parameter comparisons are exact rational arithmetic. No new combined Lean count or ideal-cutoff proof.
 
 [Quotient-chain entropy](supplements/yeo-rank-drops/Quotient-Chain-Nil-Entropy.md) and [universal sublinear precision gap](supplements/yeo-rank-drops/Universal-Sublinear-Precision-Gap.md) have independent mathematical review, including a stronger O(d^(7/8)b^(-1/8)+b²) additive overhead for b≥300. Analytic written proofs only, not additional Lean theorem objects.
+
+[Universal fixed-point power saving](supplements/yeo-rank-drops/Universal-Fixed-Point-Power-Saving.md) extends the independent analytic proof to overhead O(d^(6/7)b^(-1/7)+b²) for b≥300. Independent mathematical audit passed; no numerical interval search or additional Lean count.
