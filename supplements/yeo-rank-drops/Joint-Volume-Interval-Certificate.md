@@ -40,6 +40,8 @@ Let singular values of X in descending order σ₁,…,σ_{r₁}>0, and u=(∑_{
 c₁=(1/2)[b₂ ln(u b₁/b₂)+(b₁−b₂)ln((1−u)b₁/(b₁−b₂))]
 =−(b₁/2) KL(p||u),
 where KL(p||u)=p ln(p/u)+(1−p)ln((1−p)/(1−u)). If r₁=r₂ then p=u=1 and correction is zero (continuous convention).
+The interior monotonicity and nonnegativity of this Bernoulli KL function are separately Lean-verified in [BernoulliKL.lean](high-precision-lean/BernoulliKL.lean). The full interval proof remains computer-assisted.
+
 Necessary u≥exp((req₂−U₂)/b₂) whenever U₂≥req₂; if U₂<req₂ already contradiction. For a rectangular box, let U₂^hi be an outward upper bound, req₂^lo lower, and b₂^lo lower. Since req₂^lo−U₂^hi≤0, get rigorous u_min=exp_lower((req₂^lo−U₂^hi)/b₂^lo). Let p_max=min(1,b₂^hi/b₁^lo). If u_min>p_max, then KL(p||u)≥KL(p_max||u_min): KL decreases in p and increases in u for 0<p<u<1. Thus U₁^hi−(b₁^lo/2)KL_lower<req₁^lo prunes. This uses no unverified monotonicity in the matrix itself. Checker clips u_min to 1−1/S_fixed to avoid the endpoint 1 (conservative).
 
 ## 5. Filtered bounds and elimination of filtered ranks

@@ -1,10 +1,16 @@
 # Yeo arithmetic matrix rank-drop research
 
-**Latest result:** [complete three-drop lower bound on the quarter grid](Q31-Closure.md). For d=4,k=3, all positive integer precisions and all dimensions n≥3 satisfy the conjectured lower bound. Exact cost 48 for q≥31; exact path lower for q≤30 whenever paths fit. General d,k and the exact path-insufficient cases remain open. Written proof with independent mathematical audits and exact arithmetic; not yet a full matrix Lean formalization. [Verification scope](VERIFICATION.md).
+## Current synopsis (25 December 2026)
+
+The strongest unrestricted all-k sufficient saturation thresholds are **d=4, q≥37; d=8, q≥205; d=16, q≥1055**. For d=4,k=3 the conjectured lower bound holds at every precision. Subclass thresholds reach q≥34 for d=4 and q≥199/1036 for d=8/16 under the [primary/SCC conditions](SCC-Primary-Composition.md). The full general conjecture remains open. [Verification](VERIFICATION.md): 36 modules / 267 distinct theorem objects in the latest completed pinned kernel replay; the additional Bernoulli KL scalar module passed separate compilation, not a completed combined replay. New full matrix results remain written or computer-assisted proofs.
+
+**当前结论：** 任意 k 的无条件充分门槛 d=4/q≥37、d=8/q≥205、d=16/q≥1055；d=4、k=3 的全精度下界已证。局部矩阵条件下的门槛更低，但并非一般猜想。已完成的独立内核重放为 **36 个 Lean 模块、267 个定理对象**；新增 KL 标量引理单独编译通过，未增加综合重放计数。以下是按时间顺序保留的各阶段结果。
+
+**Complete three-drop milestone (historical):** [complete three-drop lower bound on the quarter grid](Q31-Closure.md). For d=4,k=3, all positive integer precisions and all dimensions n≥3 satisfy the conjectured lower bound. Exact cost 48 for q≥31; exact path lower for q≤30 whenever paths fit. General d,k and the exact path-insufficient cases remain open. Written proof with independent mathematical audits and exact arithmetic; not yet a full matrix Lean formalization. [Verification scope](VERIFICATION.md).
 
 ## 中文摘要
 
-d=4、k=3 时，所有正整数精度与 n≥3 的矩阵中，网格误差平方和已证明不低于 3 min(ceil(q/2),16)。对 q≥31，任意维数精确最小值为 48；q≤30 若容得下三条路径即取等。一般 b、k 仍未闭合。最后一个精度值 q=31 的完整书面证明已独立复核并附精确整数检查；整篇新矩阵证明仍待 Lean 形式化。当前 33 个模块、256 个定理对象通过内核重放，范围详见验证说明。
+d=4、k=3 时，所有正整数精度与 n≥3 的矩阵中，网格误差平方和已证明不低于 3 min(ceil(q/2),16)。对 q≥31，任意维数精确最小值为 48；q≤30 若容得下三条路径即取等。一般 b、k 仍未闭合。最后一个精度值 q=31 的完整书面证明已独立复核并附精确整数检查；整篇新矩阵证明仍待 Lean 形式化。当时 33 个模块、256 个定理对象通过内核重放，范围详见验证说明。
 
 ## Proof development
 
@@ -47,3 +53,5 @@ The actual open question is from Junho Yeo, [The First Two Rank Drops under a No
 **Joint two-multiplier bound:** [q≥37 unrestricted quarter-grid saturation](Joint-Volume-Interval-Certificate.md) proves the stronger threshold by coupled singular-energy allocation and exact fixed-point interval coverage. Independently audited proof and [reproduction script](evidence/q37-interval-certificate.js). No full general conjecture claim.
 
 **Semisimple-zero and structural reductions:** [new algebraic subclass theorem](Semisimple-Zero-and-Q36-Obstacle.md) covers complex spectra with semisimple 0 at q≥36/199/1036 on d=4/8/16 and proves a small-nilpotent-rank extension. [Discrete structural reductions](Discrete-Structural-Reduction.md) bound strongly connected counterexample candidates and show direct rounded-tail block charging fails. Neither proves unrestricted q36.
+
+**Cyclotomic and primary-subspace refinements:** [q≥34 in the d=4 semisimple-zero subclass](Cyclotomic-Spectral-Charge.md), [Gram-invariant zero-primary and conditional bounds](Nilpotent-Primary-Subclasses.md), and [composed SCC class](SCC-Primary-Composition.md). Further progress below q37 is still conditional on the stated hypotheses.

@@ -106,3 +106,9 @@ Status: the special b=2,k=3 lower-bound question has a complete written proof wi
 ## Arithmetic subclass and discrete reductions
 
 [Semisimple-zero proof](Semisimple-Zero-and-Q36-Obstacle.md) and [discrete reductions](Discrete-Structural-Reduction.md) have independently reviewed written proofs. The [q36 relaxation and threshold certificate](evidence/q36-witness-semisimple-certificate.py) and [exact local Smith obstruction](evidence/rounded-tail-obstruction.py) pass; corresponding replay logs are included. The published general q≥37 threshold is unchanged. These are not end-to-end Lean proofs, so the separate 36-module/267-theorem count is unchanged.
+
+## Resultant and primary-subspace refinements
+
+[Cyclotomic spectral charge](Cyclotomic-Spectral-Charge.md) has an [exact BigInt interval checker](evidence/q34-cyclotomic-certificate.js), independent mathematical/arithmetic audits, and [native replay log](evidence/q34-cyclotomic-certificate.log) showing 23,417 nodes, 11,709 pruned terminal boxes, zero unresolved. [Nilpotent subclasses](Nilpotent-Primary-Subclasses.md) and [SCC composition](SCC-Primary-Composition.md) are independently reviewed written proofs. No unrestricted q34 claim.
+
+[BernoulliKL.lean](high-precision-lean/BernoulliKL.lean) verifies the ratio identity, nonnegativity and two ordered-interval monotonicity bounds for the scalar KL function. [Separate pinned compilation evidence](evidence/BERNOULLI-KL-COMPILE.log): exact source SHA, two successful standalone compilations, only standard axioms. From the pinned upstream project with Mathlib cache available, run `lake env lean -DwarningAsError=true /path/to/BernoulliKL.lean`. Combined replay including this additional module was interrupted by environment loss; no combined count increment. The prior independent 36-module and 267-theorem-object count remains valid.
