@@ -273,3 +273,5 @@ python3 "$MATH_DIR/check_unscaled.py"
 [Quotient-chain entropy](supplements/yeo-rank-drops/Quotient-Chain-Nil-Entropy.md) and [universal sublinear precision gap](supplements/yeo-rank-drops/Universal-Sublinear-Precision-Gap.md) have independent mathematical review, including a stronger O(d^(7/8)b^(-1/8)+b²) additive overhead for b≥300. Analytic written proofs only, not additional Lean theorem objects.
 
 [Universal fixed-point power saving](supplements/yeo-rank-drops/Universal-Fixed-Point-Power-Saving.md) extends the independent analytic proof to overhead O(d^(6/7)b^(-1/7)+b²) for b≥300. Independent mathematical audit passed; no numerical interval search or additional Lean count.
+
+[Complete unrestricted d4 q35](supplements/yeo-rank-drops/Rank-Entropy-FM-Q35.md) proves exact all-k saturation with independently reviewed written math and a native whole-domain BigInt certificate of 591,711 nodes and zero unresolved. Independently audited exact frontier forest replay matches all counts. No end-to-end Lean proof or extra combined theorem objects.
