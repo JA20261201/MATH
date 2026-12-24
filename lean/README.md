@@ -95,3 +95,5 @@ The checker builds this directory and the existing root modules together in a fr
 [Q31 closure arithmetic](../supplements/yeo-rank-drops/VERIFICATION.md#q31-closure) adds four exact integer comparison theorems. Combined pinned replay: 32 modules and 252 theorem objects; final matrix proof remains written.
 
 [General polynomial transfer kernel](../supplements/yeo-rank-drops/high-precision-lean/TorsionKernel.lean) establishes the explicit integer matrix/vector witness and correction commutation, as a verified building block. Final separate replay: 33 modules, 256 theorem objects.
+
+[Integral projection energy](../supplements/yeo-rank-drops/high-precision-lean/ProjectionRemoval.lean) proves a concrete matrix identity; the separate combined replay now comprises 34 modules and 260 distinct theorem objects, not the complete general conjecture.

@@ -14,7 +14,9 @@
 
 对任意 $`d=2^b,Q=2^q,t=\lceil q/b\rceil`$，[首版定理](supplements/yeo-rank-drops/Rank-Drops-Beyond-Two.md)给出 $`F_k\ge k\min(t,2d)`$、平台之前的取等判据及 b=1 的完整下界和可达结果。[高精度扩展](supplements/yeo-rank-drops/High-Precision-Extensions.md)给出与维数及降秩次数均无关的充分精度阈值。[精度插值](supplements/yeo-rank-drops/Precision-Interpolation.md)将 $`d=8,b\mid q`$ 的路径精确区间推进到 $`t=56`$（路径须能放下），证明正规整数残差及实谱、零点半单残差的完整下界。原整数模型中 $`b\ge2,q>2bd`$ 的严格下界 $`F_k\ge2dk+1`$ 已完成 Lean 验证。
 
-按时间顺序可复验：[三次降秩推进](supplements/yeo-rank-drops/Three-Drop-Refinement.md)、[终端链](supplements/yeo-rank-drops/Terminal-Chain-Obstruction.md)、[双奇异排除](supplements/yeo-rank-drops/Two-Kernel-Exclusion.md)、[单奇异迹障碍](supplements/yeo-rank-drops/One-Kernel-Trace-Obstruction.md)、[q=31 闭合](supplements/yeo-rank-drops/Q31-Closure.md)。固定 Lean 4.34.1 的补充包已有 **33 模块、256 个定理对象**经独立内核重放通过；其覆盖范围仅限列出的已形式化定理、矩阵多项式转移核引理和条件算术引理，未覆盖最终完整矩阵证明，且与仓库默认 CI 分开。
+**一般化进展：** [统一高精度平台及结构化约简](supplements/yeo-rank-drops/Uniform-Saturation-and-Structure.md)把无条件任意 k 的充分平台推进到 $`d=4,q\ge39`$、$`d=8,q\ge209`$、$`d=16,q\ge1060`$；证明指定奇异强连通分量类别在任意非奇异块及跨块耦合下的累计尾界，并给出整数缩放核投影约简与只在一端接入核心的任意有向单位边树的排除定理。新增矩阵能量恒等式经 Lean 验证，余下新矩阵与群论证明仍属书面证明。一般理想阈值仍未解决。
+
+按时间顺序可复验：[三次降秩推进](supplements/yeo-rank-drops/Three-Drop-Refinement.md)、[终端链](supplements/yeo-rank-drops/Terminal-Chain-Obstruction.md)、[双奇异排除](supplements/yeo-rank-drops/Two-Kernel-Exclusion.md)、[单奇异迹障碍](supplements/yeo-rank-drops/One-Kernel-Trace-Obstruction.md)、[q=31 闭合](supplements/yeo-rank-drops/Q31-Closure.md)。固定 Lean 4.34.1 的补充包已有 **34 模块、260 个定理对象**经独立内核重放通过；其覆盖范围仅限列出的已形式化定理、矩阵多项式转移核引理和条件算术引理，未覆盖最终完整矩阵证明，且与仓库默认 CI 分开。
 
 ## 高距离编码张量的多切面精度保护
 

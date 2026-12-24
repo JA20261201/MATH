@@ -35,3 +35,5 @@ The actual open question is from Junho Yeo, [The First Two Rank Drops under a No
 **Two-kernel exclusion:** [new written proof](Two-Kernel-Exclusion.md) closes the true-nullity-two branch for q29–32, and therefore settles q30 in this codimension. Remaining q29,31,32 can be obstructed only by true-nullity-one residuals.
 
 **One remaining precision:** [trace and finite row-envelope obstruction](One-Kernel-Trace-Obstruction.md) closes q29 and q32; only q31 remains for the complete lower-bound question at d=4,k=3. Written proof and exact arithmetic, not full Lean.
+
+**General extension:** [uniform saturation and structural reductions](Uniform-Saturation-and-Structure.md) proves unrestricted all-k exact saturation for d=4,q≥39 (improved from 42), and new uniform thresholds at d=8,16; arbitrary SCC coupling with a specified singular-block class, integral projection reduction, and any one-ended signed unit forest attachments are also treated. Written proofs reviewed independently; matrix projection energy identity Lean verified.

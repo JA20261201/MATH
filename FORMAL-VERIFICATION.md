@@ -235,3 +235,5 @@ python3 "$MATH_DIR/check_unscaled.py"
 [Quarter-grid three-drop closure](supplements/yeo-rank-drops/Q31-Closure.md): complete lower bound at b=2,k=3 by independently reviewed written proof. [Four new arithmetic checks](supplements/yeo-rank-drops/VERIFICATION.md#q31-closure) increase the separate pinned replay to 32 modules and 252 theorem objects, without claiming a complete machine-checked matrix proof.
 
 [General polynomial transfer kernel](supplements/yeo-rank-drops/high-precision-lean/TorsionKernel.lean) is also a verified concrete integer-matrix implication. Final separate replay: 33 modules, 256 theorem objects, 348 declarations. The complete d=4,k=3 written proof still has unformalized group order and structural matrix steps.
+
+[General structural extension](supplements/yeo-rank-drops/Uniform-Saturation-and-Structure.md) adds exact matrix projection energy lemmas (34 modules, 260 replayed theorem objects in the independently pinned package). General improvements to the plateau and the SCC/attachment theorems remain independently audited written proofs.
