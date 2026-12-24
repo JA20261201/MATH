@@ -43,3 +43,5 @@ The actual open question is from Junho Yeo, [The First Two Rank Drops under a No
 **Higher-base stacked-volume thresholds:** [general refinement](General-Stacked-Thresholds.md) proves unconditional exact all-k saturation from d=8,q≥206 and d=16,q≥1056. Explicit rational certificates included; complete argument remains written.
 
 **Filter refinement:** [stronger higher-base stacked thresholds](Filtered-Stacked-Thresholds.md) proves d=8,q≥205 and d=16,q≥1055, independent of n and k. The [scalar logarithmic inequality](high-precision-lean/StackedVolume.lean) is Lean-verified; the full matrix arguments are written proofs.
+
+**Joint two-multiplier bound:** [q≥37 unrestricted quarter-grid saturation](Joint-Volume-Interval-Certificate.md) proves the stronger threshold by coupled singular-energy allocation and exact fixed-point interval coverage. Independently audited proof and [reproduction script](evidence/q37-interval-certificate.js). No full general conjecture claim.
