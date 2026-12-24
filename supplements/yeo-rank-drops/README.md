@@ -24,3 +24,5 @@ The actual open question is from Junho Yeo, [The First Two Rank Drops under a No
 **Terminal-chain refinement:** [terminal nilpotent-chain obstruction](Terminal-Chain-Obstruction.md) moves the exact three-drop plateau at d=4 to q≥33; q=29–32 remain open in the full model. Independently reviewed written proof; [conditional scalar Lean checks](VERIFICATION.md#terminal-chain-obstruction).
 
 **Two-kernel exclusion:** [new written proof](Two-Kernel-Exclusion.md) closes the true-nullity-two branch for q29–32, and therefore settles q30 in this codimension. Remaining q29,31,32 can be obstructed only by true-nullity-one residuals.
+
+**One remaining precision:** [trace and finite row-envelope obstruction](One-Kernel-Trace-Obstruction.md) closes q29 and q32; only q31 remains for the complete lower-bound question at d=4,k=3. Written proof and exact arithmetic, not full Lean.

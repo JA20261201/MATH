@@ -21,6 +21,8 @@
 
 **排除双奇异分支：** [最新证明](supplements/yeo-rank-drops/Two-Kernel-Exclusion.md)排除了 $`d=4,k=3,q=29`$ 至 32 的真零空间维数为二的反例，故 q=30 完整下界闭合（n≥48 时取等）。仅余 q=29、31、32，均只能出现在真零空间维数为一的情形。该更新为独立复核的书面证明及精确复算，尚非端到端 Lean。
 
+**仅余一个精度值：** [迹与有限行包络证明](supplements/yeo-rank-drops/One-Kernel-Trace-Obstruction.md)闭合 $`d=4,k=3`$ 的 q=29 和 32。该组参数的完整下界仅余 q=31；q≤30 的路径下界已证（路径可容纳时取等），q≥32 任意维数精确代价 48。新矩阵论证为独立复核的书面证明及精确复算，尚未全量 Lean 形式化。
+
 ## 高距离编码张量的多切面精度保护
 
 [英文论文](supplements/oa-cut-rigidity/Simultaneous-Cut-Rigidity.md) · [中文摘要](supplements/oa-cut-rigidity/研究摘要.md) · [Lean 验证与复验](supplements/oa-cut-rigidity/VERIFICATION.md) · 未经同行评审
