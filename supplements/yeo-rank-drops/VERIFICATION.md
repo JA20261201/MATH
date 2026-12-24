@@ -124,3 +124,7 @@ Status: the special b=2,k=3 lower-bound question has a complete written proof wi
 ## Additional local criterion and trace inequality
 
 [Valuation residual criterion](Valuation-Residual-Block-Criterion.md) and [cyclotomic trace resource](Cyclotomic-Trace-Resource.md) are independently reviewed written arguments; the [exact defective-primary matrix witness](evidence/residual-block-witness.py) and [exact rational trace comparisons](evidence/trace-dual-constants.py) pass. These new results are limited to their stated hypotheses and resource inequality, not a complete unrestricted q35 proof. No extra Lean count.
+
+## Stronger trace and joint entropy resources
+
+[Stronger trace](Cyclotomic-Trace-Strong.md) is a written auxiliary proof with [exact rational comparisons](evidence/trace-strong-constants.py). [Normalized spectral coefficient](Q35-Normalized-Spectral.md) was independently audited and [exactly replayed](evidence/q35-normalized-auxiliary.log) over 9,565 nodes (4,783 terminals, zero unresolved), [source](evidence/q35-normalized-auxiliary.js). [Joint entropy and LP elimination](Joint-Entropy-LP-Resources.md) is an independently reviewed written necessary-constraint method; no completed outer q35 coverage is claimed. 36-module / 267-theorem combined Lean count unchanged.

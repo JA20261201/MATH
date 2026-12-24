@@ -61,3 +61,5 @@ The actual open question is from Junho Yeo, [The First Two Rank Drops under a No
 **Unrestricted q36:** [rank–norm three-resource dual proof](Rank-Norm-Dual-Q36.md) lowers the d=4 all-k sufficient saturation threshold to q≥36 (all dimensions) using the norm-aware inequality, zero-primary KL rank-volume bound and exact interval coverage. No full general conjecture claim.
 
 **Further structural resources:** [valuation residual criterion](Valuation-Residual-Block-Criterion.md) permits some defective local −d blocks under arbitrary triangular coupling; [new cyclotomic trace resource](Cyclotomic-Trace-Resource.md) gives a fourth exact linear inequality for q35. Unrestricted q35 remains open.
+
+**Stronger q35 resources:** [trace bound](Cyclotomic-Trace-Strong.md), [normalized spectral coefficient C<0.897](Q35-Normalized-Spectral.md) and [joint entropy/LP inequalities](Joint-Entropy-LP-Resources.md) improve the necessary constraints; no full q35 proof yet.
