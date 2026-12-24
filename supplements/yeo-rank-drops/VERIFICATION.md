@@ -204,3 +204,7 @@ Independent original-root q35 V8 replay subsequently completed with [exact recei
 ## Seventh drop q34 and nil-column determinant bound
 
 [Written proof](Q34-Seventh-Drop-Saturation.md), [final exact source](evidence/q34-k7-discrete-certificate.js), [native receipt](evidence/q34-k7-discrete-certificate.log). Independent review of local W41/W54, global Smith and exact high-orbit tables, component reductions and narrow rank domains. Four native/V8 forests agree: 12,140; 15,657; 22,829; 9,118 visits, respectively; total 59,744; all zero unresolved. [Unfiltered nil-column determinant](Unfiltered-Nil-Column-Determinant.md) has independent written review, no new threshold or Lean count.
+
+## General algebraic multiplicity and correlated row
+
+[Local all-multiplicity Gram theorem](Local-Gram-Surplus-All-Multiplicity.md), independently audited ordinary proof including defective case, [exact rational check](evidence/local-gram-all-multiplicity-check.py) and [native receipt](evidence/local-gram-all-multiplicity-check.log) pass. [Exact correlated row option](Q34-Correlated-Row-Integration.md) independently audited, including signed coefficient lower endpoints and active-envelope logic. No completed broadened checker run or unrestricted q34 claim; no added Lean count.
