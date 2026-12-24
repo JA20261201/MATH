@@ -172,3 +172,9 @@ Status: the special b=2,k=3 lower-bound question has a complete written proof wi
 ## Fourth-drop q34 and interpolation
 
 [Written reduction and exact proof](Q34-Fourth-Drop-Saturation.md), [resource interpolation](Precision-Resource-Interpolation.md): independent mathematical and source review passed. [Checker](evidence/q34-k4-restricted-certificate.js) and [native receipt](evidence/q34-k4-restricted-certificate.log): native Node and independent V8 give 17,420 roots, 30,682 visits, 6,631 splits, 24,051 terminals, zero unresolved. [Relaxation diagnostic](Q34-Rational-Relaxation-Witness.md) has [exact source](evidence/q34-rational-relaxation-witness.js) and [receipt](evidence/q34-rational-relaxation-witness.json): 82 positive interval checks, minimum margin 0.000075. [Filtered +1-primary proof](Filtered-Plus-One-Entropy.md) has independent mathematical review and excludes that particular boundary point under the stronger conditions, not its neighborhood. No new end-to-end Lean claim. General q34 remains open.
+
+## Fourth-drop q33 and angle-volume resources
+
+[Written proof and scope](Q33-Fourth-Drop-Near-Saturation.md); independent arithmetic/source audit, [exact source](evidence/q33-k4-discrete-certificate.js) and [native log](evidence/q33-k4-discrete-certificate.log). E=62: 20,593 roots, 42,019 exact visits, 10,713 splits, zero unresolved, native and independent V8 agreement. The E=63 boxes are unresolved, not feasible matrix witnesses. [Filtered +1 angle-volume](Filtered-Plus-One-Angle-Volume.md) and [nil-filter discontinuity](Nil-Filter-Angle-Discontinuity.md) both passed independent mathematical review; the latter is an integer auxiliary-estimate counterexample, not a rank-drop counterexample. No extra Lean count.
+
+[Robust nil-angle entropy](Robust-Nil-Angle-Entropy.md) independently audited, including constant bounds and KL endpoint conventions. No q34 closure.

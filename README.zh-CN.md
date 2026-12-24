@@ -14,6 +14,8 @@
 
 **四次降秩的新定理：** [q34 精确饱和证明](supplements/yeo-rank-drops/Q34-Fourth-Drop-Saturation.md)对任意 n≥4、q≥34 得出精确代价 F₄=64。原生与独立 V8 精确复跑一致，共 30,682 个节点，零未决。[资源插值定理](supplements/yeo-rank-drops/Precision-Resource-Interpolation.md)对任意 n≥k、4≤q<35 给出 F_k≥floor(16(q−2)k/33)+1。[有理标量松弛见证](supplements/yeo-rank-drops/Q34-Rational-Relaxation-Witness.md)不是矩阵反例，[+1 主空间过滤熵](supplements/yeo-rank-drops/Filtered-Plus-One-Entropy.md)又在零剩余能量边界排除了该见证。任意 k 的 q34 仍未解决；无新增 Lean 定理计数。
 
+**q33 只差一个单位：** [固定四次降秩近饱和定理](supplements/yeo-rank-drops/Q33-Fourth-Drop-Near-Saturation.md)对任意 n≥4 证明 63≤F₄≤64。E=62 的 42,019 个精确节点全部排除，E=63 仍未解决。[+1 主空间角度—体积不等式](supplements/yeo-rank-drops/Filtered-Plus-One-Angle-Volume.md)与[整数矩阵的零主空间角度不连续例子](supplements/yeo-rank-drops/Nil-Filter-Angle-Discontinuity.md)分别给出辅助估计与方法障碍；不是原降秩问题的反例。 [稳健零主空间角度熵界](supplements/yeo-rank-drops/Robust-Nil-Angle-Entropy.md)在额外控制奇异值离散程度时恢复连续估计，但尚不足以证明 q34。
+
 **[四分之一网格的三次降秩完整下界](supplements/yeo-rank-drops/Q31-Closure.md)** · [中文摘要与复验](supplements/yeo-rank-drops/README.md) · [Lean 验证范围](supplements/yeo-rank-drops/VERIFICATION.md#q31-closure)
 
 对 $`b=2,k=3`$，任意正整数精度 $`q`$ 和 $`n\ge3`$，我们证明 $`F_3(n;2,q)\ge3\min(\lceil q/2\rceil,16)`$。因此 q≥31 在所有维数精确代价为 48；q≤30 若三条路径放得下，则下界取等。Yeo 第 9 节中 d=4、k=3 的特定下界问题至此闭合。一般 b、k 以及路径放不下时的精确代价仍待研究。最后一段矩阵证明经过独立数学复核和精确有限行包络检查，尚非端到端 Lean 形式化。
