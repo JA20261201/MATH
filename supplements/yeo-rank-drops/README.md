@@ -20,3 +20,5 @@ The actual open question is from Junho Yeo, [The First Two Rank Drops under a No
 ## 中文要点
 
 这不是自造小问题，而是回应已有数学论文明确提出的困难。原论文的非奇异情形和此前路径构造均受到明确引用；我们补齐的是原本未解决的奇异情形的一段广泛、有限参数范围。实际主定理的形式化不依赖额外的几何假设。25 个新增模块独立复编通过；Lean 内核额外重放了 219 项定理对象，共 310 项新声明。第一版未覆盖更高精度及路径放不下时的精确误差；[后续书面证明](High-Precision-Extensions.md)进一步覆盖多个精度区间，仍有中间范围待攻克，尚未完成新增部分的 Lean 验证。此版本公开发布已验证的阶段性结果，尚未同行评审，不主张首创。
+
+**Terminal-chain refinement:** [terminal nilpotent-chain obstruction](Terminal-Chain-Obstruction.md) moves the exact three-drop plateau at d=4 to q≥33; q=29–32 remain open in the full model. Independently reviewed written proof; [conditional scalar Lean checks](VERIFICATION.md#terminal-chain-obstruction).

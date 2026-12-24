@@ -17,6 +17,8 @@ For an integral correction $`C=dI+A`$ with $`d=2^b,Q=2^q,t=\lceil q/b\rceil`$, t
 
 **Three-drop refinement:** for $`d=4,k=3`$, [the new proof](supplements/yeo-rank-drops/Three-Drop-Refinement.md) establishes the path lower through $`q=28`$ (exact if paths fit) and exact cost 48 uniformly for $`q\ge35`$. Only the middle precisions 29–34 remain open for the full lower-bound question at these b,k. Two additional conditional Lean modules passed a separate [30-module kernel replay](supplements/yeo-rank-drops/VERIFICATION.md#three-drop-refinement); the matrix-level argument remains a written proof.
 
+**Terminal-chain refinement:** [a rank-one obstruction with coordinate deletion](supplements/yeo-rank-drops/Terminal-Chain-Obstruction.md) moves the uniform three-drop plateau for $`d=4,k=3`$ from 35 to 33. The entire intermediate lower-bound gap for these parameters is now $`q=29,30,31,32`$, without claiming the small-dimension path costs. The written matrix argument is independently reviewed, with conditional scalar Lean checks.
+
 ## Simultaneous-cut rigidity of high-distance code tensors
 
 [Paper](supplements/oa-cut-rigidity/Simultaneous-Cut-Rigidity.md) · [中文摘要](supplements/oa-cut-rigidity/研究摘要.md) · [Lean verification and reproduction](supplements/oa-cut-rigidity/VERIFICATION.md) · Unreviewed preprint

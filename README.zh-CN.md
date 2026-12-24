@@ -17,6 +17,8 @@
 
 **三次降秩再推进：** [最新书面证明](supplements/yeo-rank-drops/Three-Drop-Refinement.md)把 $`d=4,k=3`$ 的路径下界推进至 $`q=28`$（路径可容纳时取等），$`q\ge35`$ 时任意维数的精确代价为 48。该组参数剩余 29–34 的一般下界尚未完全解决。新增两个条件 Lean 引理并通过 [30 模块内核重放](supplements/yeo-rank-drops/VERIFICATION.md#three-drop-refinement)；整个矩阵证明仍为书面证明。
 
+**终端链障碍：** [新书面证明](supplements/yeo-rank-drops/Terminal-Chain-Obstruction.md)通过秩一障碍及删坐标归纳，把 $`d=4,k=3`$ 的任意维数精确平台从 35 提前至 33。该组参数仅 $`q=29,30,31,32`$ 的完整下界仍待攻克（路径放不下时的精确代价另论）。矩阵级论证已独立复核，条件标量检查经 Lean 验证。
+
 ## 高距离编码张量的多切面精度保护
 
 [英文论文](supplements/oa-cut-rigidity/Simultaneous-Cut-Rigidity.md) · [中文摘要](supplements/oa-cut-rigidity/研究摘要.md) · [Lean 验证与复验](supplements/oa-cut-rigidity/VERIFICATION.md) · 未经同行评审
