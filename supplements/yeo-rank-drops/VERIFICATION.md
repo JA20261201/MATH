@@ -192,3 +192,7 @@ Independent original-root q35 V8 replay subsequently completed with [exact recei
 ## q34 rank-bounded complement
 
 [Written proof and subclass interpolation](Q34-Rank-Bounded-Subclass.md); [exact source](evidence/q34-rank-bounded-certificate.js) and [native log](evidence/q34-rank-bounded-certificate.log). Independent review of q changes, safe spectral/trace constants and compact domain passed. Native and V8 whole-domain 58,133 visits, 29,066 splits, 29,067 terminals, zero unresolved. The condition rank X≤R is essential; unrestricted q34 remains unproved. No extra Lean count.
+
+## Sixth drop q34 and fourth drop q32
+
+[Sixth-drop proof](Q34-Sixth-Drop-Saturation.md), [source](evidence/q34-k6-discrete-certificate.js), [native receipt](evidence/q34-k6-discrete-certificate.log). Mathematically audited finite branches R63,H4,r1=64 and R47,H3,r1=49…52, independent V8/native exact forests 3,607/9,136 roots, 9,539/27,490 visits, zero unresolved; r65 Gram table exact. [Fourth-drop q32 proof](Q32-Fourth-Drop-Near-Saturation.md), [structural exact source](evidence/q32-k4-structural-certificate.js) and [receipt](evidence/q32-k4-structural-certificate.log), [E62 exact source](evidence/q32-k4-E62-certificate.js) and [receipt](evidence/q32-k4-E62-certificate.log). Independent math/source review, structural exact comparisons pass; E=62 exact 6,659 roots, 16,517 visits, 4,929 splits, zero unresolved. E=63 remains open. [Riccati angle theorem](Robust-Nil-Angle-Riccati.md) independently audited ordinary mathematics. No added Lean verification.

@@ -14,13 +14,15 @@
 
 **四次降秩的新定理：** [q34 精确饱和证明](supplements/yeo-rank-drops/Q34-Fourth-Drop-Saturation.md)对任意 n≥4、q≥34 得出精确代价 F₄=64。原生与独立 V8 精确复跑一致，共 30,682 个节点，零未决。[资源插值定理](supplements/yeo-rank-drops/Precision-Resource-Interpolation.md)对任意 n≥k、4≤q<35 给出 F_k≥floor(16(q−2)k/33)+1。[有理标量松弛见证](supplements/yeo-rank-drops/Q34-Rational-Relaxation-Witness.md)不是矩阵反例，[+1 主空间过滤熵](supplements/yeo-rank-drops/Filtered-Plus-One-Entropy.md)又在零剩余能量边界排除了该见证。任意 k 的 q34 仍未解决；无新增 Lean 定理计数。
 
-**q33 只差一个单位：** [固定四次降秩近饱和定理](supplements/yeo-rank-drops/Q33-Fourth-Drop-Near-Saturation.md)对任意 n≥4 证明 63≤F₄≤64。E=62 的 42,019 个精确节点全部排除，E=63 仍未解决。[+1 主空间角度—体积不等式](supplements/yeo-rank-drops/Filtered-Plus-One-Angle-Volume.md)与[整数矩阵的零主空间角度不连续例子](supplements/yeo-rank-drops/Nil-Filter-Angle-Discontinuity.md)分别给出辅助估计与方法障碍；不是原降秩问题的反例。 [稳健零主空间角度熵界](supplements/yeo-rank-drops/Robust-Nil-Angle-Entropy.md)在额外控制奇异值离散程度时恢复连续估计，但尚不足以证明 q34。
+**历史阶段：q33 曾只差一个单位（现已闭合）：** [固定四次降秩近饱和定理](supplements/yeo-rank-drops/Q33-Fourth-Drop-Near-Saturation.md)对任意 n≥4 证明 63≤F₄≤64。E=62 的 42,019 个精确节点全部排除，当时 E=63 尚未排除，现已[完成证明](supplements/yeo-rank-drops/Q33-Fourth-Drop-Saturation.md)。[+1 主空间角度—体积不等式](supplements/yeo-rank-drops/Filtered-Plus-One-Angle-Volume.md)与[整数矩阵的零主空间角度不连续例子](supplements/yeo-rank-drops/Nil-Filter-Angle-Discontinuity.md)分别给出辅助估计与方法障碍；不是原降秩问题的反例。 [稳健零主空间角度熵界](supplements/yeo-rank-drops/Robust-Nil-Angle-Entropy.md)在额外控制奇异值离散程度时恢复连续估计，但尚不足以证明 q34。
 
 **q33 四次降秩已闭合：** [完整 q33 饱和证明](supplements/yeo-rank-drops/Q33-Fourth-Drop-Saturation.md)证明任意 n≥4、q≥33 的精确代价 F₄=64。强连通分块与整数 Gram 约束排除 E=63 的单核情形并缩小双核情形，最后 16,415 个精确节点独立复跑一致、零未决。[近约化核的秩连续性](supplements/yeo-rank-drops/Near-Reducing-Rank-Continuity.md)及[正则化行列式角度界](supplements/yeo-rank-drops/Robust-Nil-Angle-Regularized-Determinant.md)分别处理两个结构性障碍。任意阶 q34 仍开放，无新增 Lean 计数。 任意阶 q35 另获[独立全域 V8 复跑](supplements/yeo-rank-drops/evidence/q35-independent-full-v8-receipt.json)，591,711 个节点及全部统计与原生运行一致。
 
 **q34 五次降秩闭合：** [五次降秩完整饱和证明](supplements/yeo-rank-drops/Q34-Fifth-Drop-Saturation.md)证明任意 n≥5、q≥34 的精确代价 F₅=80。新结构化简和 48 个代数次数的精确 Gram 检查，将最后情形严格归约到已验证的 R=47,H=3 四次降秩区间森林，并非直接外推。[三对数整数 Gram 约束](supplements/yeo-rank-drops/Three-Log-Gram-Resource.md)将 d=4 的能量减秩下界提高到代数重数的 13.186 倍以上，[Poisson 平均角度界](supplements/yeo-rank-drops/Robust-Nil-Angle-Poisson.md)强化先前解析估计。任意阶 q34 仍开放，无新增 Lean 计数。
 
 **q34 任意降秩次数的一类结构定理：** [补空间秩受限饱和](supplements/yeo-rank-drops/Q34-Rank-Bounded-Subclass.md)证明当正交核分解中 rank X≤R 时，任意维数及次数都有 E≥16h。包含约化核，以及每个含 −4 特征值的强连通块代数重数为一的任意跨块耦合。原生及独立 V8 精确复跑共 58,133 节点、零未决；并得到该子类的低精度插值下界。一般 q34 尚未闭合。
+
+**q34 六次降秩闭合，q32 四次降秩推进：** [六次降秩完整证明](supplements/yeo-rank-drops/Q34-Sixth-Drop-Saturation.md)给出任意 n≥6、q≥34 的 F₆=96；最后两组精确森林分别 9,539 与 27,490 节点，独立复跑零未决。[q32 四次降秩](supplements/yeo-rank-drops/Q32-Fourth-Drop-Near-Saturation.md)在任意 n≥4 得到 63≤F₄≤64，E=62 的 16,517 个节点零未决，E=63 仍开放。[Riccati 谱因子角度界](supplements/yeo-rank-drops/Robust-Nil-Angle-Riccati.md)给出更强的奇异值尾部解析估计。任意阶 q34 尚未解决，无新增 Lean 计数。
 
 **[四分之一网格的三次降秩完整下界](supplements/yeo-rank-drops/Q31-Closure.md)** · [中文摘要与复验](supplements/yeo-rank-drops/README.md) · [Lean 验证范围](supplements/yeo-rank-drops/VERIFICATION.md#q31-closure)
 
