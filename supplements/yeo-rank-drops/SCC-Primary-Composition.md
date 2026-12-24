@@ -2,7 +2,7 @@
 
 JA20261201 and GPT · 25 December 2026 (UTC+8) · Independent research · Unreviewed, no priority claim.
 
-This written proof combines the nilpotent-primary subclasses with the block-kernel-count inequality. It permits arbitrary directed cross-block entries and globally defective eigenvalues, but imposes an explicit condition on each singular diagonal SCC. No unrestricted new threshold is claimed.
+This written proof combines the nilpotent-primary subclasses with the block-kernel-count inequality. It permits arbitrary directed cross-block entries and globally defective eigenvalues, but imposes an explicit condition on each singular diagonal SCC. No unrestricted new threshold is claimed. The later [norm-aware truncated torsion theorem](Norm-Aware-Truncated-Torsion.md) improves this same local class to the ideal q=b d² for d=4,8,16,32,64, with arbitrary retained irreducible degrees.
 
 Let d=2^b≥2, N=d·2^q, A integral, C=dI+A, E=||A||²_F, h number of Smith factors of C divisible by N including zeros. Form the directed support graph of A off the diagonal (arc i→j when i≠j and A_ij≠0). Order its strongly connected components so A and C are block upper triangular; use their actual integer principal blocks A_i,C_i.
 
