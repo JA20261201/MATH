@@ -269,3 +269,5 @@ python3 "$MATH_DIR/check_unscaled.py"
 [d16 q1049](supplements/yeo-rank-drops/D16-Q1049-Higher-Power.md) and [optimized d16 spectral coefficient](supplements/yeo-rank-drops/D16-Q1047-Normalized-Auxiliary.md) add independently audited written/computer-assisted theorems with exact native interval replay. No additional combined Lean theorem count.
 
 [Universal adjacent-power entropy](supplements/yeo-rank-drops/Universal-Adjacent-Power-Saturation.md) and [independent Mirsky proof](supplements/yeo-rank-drops/Universal-Mirsky-Saturation.md) establish all-base dimension-independent sufficient saturation bounds with O(d) overhead by independently audited written analytic arguments; finite parameter comparisons are exact rational arithmetic. No new combined Lean count or ideal-cutoff proof.
+
+[Quotient-chain entropy](supplements/yeo-rank-drops/Quotient-Chain-Nil-Entropy.md) and [universal sublinear precision gap](supplements/yeo-rank-drops/Universal-Sublinear-Precision-Gap.md) have independent mathematical review, including a stronger O(d^(7/8)b^(-1/8)+b²) additive overhead for b≥300. Analytic written proofs only, not additional Lean theorem objects.
