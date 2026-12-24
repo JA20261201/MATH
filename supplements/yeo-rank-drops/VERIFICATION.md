@@ -120,3 +120,7 @@ Status: the special b=2,k=3 lower-bound question has a complete written proof wi
 ## Rank–norm dual q36 theorem
 
 [Complete written reduction](Rank-Norm-Dual-Q36.md) establishes d=4,q≥36 all-k saturation, independently audited by two reviewers. [Exact BigInt checker](evidence/q36-third-dual-certificate.js) and [native replay](evidence/q36-third-dual-certificate.log) cover 432,501 nodes (216,250 splits, 216,251 terminal prunes, zero unresolved); all compact-domain and outward-arithmetic checks are included. Prior weaker two-resource candidate hit its cap and is not a proof. This result is computer-assisted, not end-to-end Lean. The independent combined Lean replay remains 36 modules / 267 distinct theorem objects plus separate KL compilation.
+
+## Additional local criterion and trace inequality
+
+[Valuation residual criterion](Valuation-Residual-Block-Criterion.md) and [cyclotomic trace resource](Cyclotomic-Trace-Resource.md) are independently reviewed written arguments; the [exact defective-primary matrix witness](evidence/residual-block-witness.py) and [exact rational trace comparisons](evidence/trace-dual-constants.py) pass. These new results are limited to their stated hypotheses and resource inequality, not a complete unrestricted q35 proof. No extra Lean count.
