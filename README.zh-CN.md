@@ -6,6 +6,12 @@
 
 **JA20261201 与 GPT** · 独立研究 · 未经同行评审 · 不主张首创
 
+## 高距离编码张量的多切面精度保护
+
+[英文论文](supplements/oa-cut-rigidity/Simultaneous-Cut-Rigidity.md) · [中文摘要](supplements/oa-cut-rigidity/研究摘要.md) · [Lean 验证与复验](supplements/oa-cut-rigidity/VERIFICATION.md) · 未经同行评审
+
+任意偶数阶 $`2k\ge4`$、任意 $`k`$ 坐标投影均单射的有限高距离支撑，令 $`A=T+QB+R/d`$，$`B,R`$ 为整数张量，$`d=a^b,Q=a^q`$，底数 $`a\ge2`$ 可为任意整数。当 $`q>b\ge1`$ 且 $`\sum R_x^2<3`$，最小复 CP 秩恰等于支撑大小；若 $`q>2b`$，残差平方和小于 4 仍成立。两条定理（包括四阶）已在单独锁定版本的 Lean 4.19.0 证明包中端到端验证。OLS3 保持原误差预算、少一位精度时最小秩为 9；之前同精度的下界是另一项结果。
+
 ## 有向三角形与 Caccetta–Häggkvist 猜想
 
 [English paper](CH-Three-Extra.md) · [新结果中文稿](CH-Three-Extra.zh-CN.md) · [不等大与有限阶](CH-Finite-and-Unequal.zh-CN.md) · [三块情形中文论文](CH-Three-Parts.zh-CN.md) · [前篇](CH-Partitions.zh-CN.md) · [Lean 源码索引](lean/README.md#directed-triangles) · [形式化范围](FORMAL-VERIFICATION.md#directed-triangles)

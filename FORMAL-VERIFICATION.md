@@ -10,6 +10,7 @@
 
 | 研究问题 | 上界构造 | 下界障碍 | 原问题与证明的衔接 |
 | --- | --- | --- | --- |
+| [多切面精度保护](supplements/oa-cut-rigidity/VERIFICATION.md) | Lean，坐标分解达到支撑大小 | Lean，两格及三格误差下界（任意偶数阶） | 独立的 Lean 4.19.0 证明包，包含任意字母表转移和 OLS3 推论 |
 | [有向三角形](#directed-triangles) | Lean，双块、三块和多块的充分条件 | Lean，三层例子及判据取等 | 一般三块和无条件的任意多块仍未解决 |
 | [无缩放降秩](Unscaled-Rank-Saving.md) | Lean，所有 $`r\ge3`$ 的有理对角型目标 | Lean，高度与误差匹配，位数有缺口 | 主定理含原坐标下界及异或推论。有限精度参数另有分项证书 |
 | [降秩定理 A、B](#rank-saving-law) | Lean，复 CP 分解和网格 | Lean，A 的三项下界及 B 的高度下界 | Lean，复边界秩到展开，再回到原坐标 |
@@ -24,6 +25,12 @@
 默认检查的源码和原三篇证明包使用 Lean **4.37.1** 与 Mathlib **v4.37.1**，提交
 `58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf`。验证的是下列明确陈述，
 不等于同行评审、首创审查，也不覆盖仓库里另外两篇异或张量手稿。
+
+## 多切面精度保护
+
+[论文](supplements/oa-cut-rigidity/Simultaneous-Cut-Rigidity.md) · [证明范围与复验命令](supplements/oa-cut-rigidity/VERIFICATION.md) · [复编日志](supplements/oa-cut-rigidity/SUPPLEMENT-REPLAY.log)
+
+独立补充包使用 Lean 4.19.0，包含 21 个干净目录复编的模块，两条普通复 CP 最小秩定理端到端验证（四阶及以上）。四阶包含 625 个相等模式的内核检查和任意字母表的符号转移；本仓库默认的 4.37.1 CI 不覆盖此补充包。
 
 ## Directed triangles
 

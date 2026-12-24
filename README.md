@@ -6,6 +6,12 @@ English · [简体中文](README.zh-CN.md)
 
 **JA20261201 and GPT** · Independent research · Unreviewed preprints · No claim of priority
 
+## Simultaneous-cut rigidity of high-distance code tensors
+
+[Paper](supplements/oa-cut-rigidity/Simultaneous-Cut-Rigidity.md) · [中文摘要](supplements/oa-cut-rigidity/研究摘要.md) · [Lean verification and reproduction](supplements/oa-cut-rigidity/VERIFICATION.md) · Unreviewed preprint
+
+For any finite high-distance support of even order $`2k\ge4`$ whose projection on each $`k`$ coordinates is injective, write $`A=T+QB+R/d`$ with integral $`B,R`$. Let $`d=a^b,Q=a^q`$ for any integer base $`a\ge2`$. The minimum ordinary complex CP rank is exactly the support size if $`q>b\ge1`$ and $`\sum R_x^2<3`$. Under $`q>2b`$, the same result holds with $`\sum R_x^2<4`$. Both are verified end-to-end in Lean 4.19.0, including the four-site case, in a separate pinned supplement. The OLS3 application gives minimum rank 9 at one fewer fractional bit with the original error budget; the previous matched-grid lower bound is separate.
+
 ## Directed triangles and the Caccetta–Häggkvist conjecture
 
 [New paper](CH-Three-Extra.md) · [中文论文](CH-Three-Extra.zh-CN.md) · [Unequal parts and finite orders](CH-Finite-and-Unequal.md) · [Previous paper](CH-Three-Parts.md) · [Earlier partition results](CH-Partitions.md) · [Lean sources](lean/README.md#directed-triangles) · [Verification](FORMAL-VERIFICATION.md#directed-triangles)

@@ -2,6 +2,10 @@
 
 [Verification guide](../FORMAL-VERIFICATION.md) · [Repository](../README.md)
 
+## Simultaneous-cut rigidity
+
+This [separate Lean 4.19.0 supplement](../supplements/oa-cut-rigidity/VERIFICATION.md) verifies both sparse-error exact rank-minimum theorems for every even order starting at four. It is not part of the default Lean 4.37.1 check. Main declarations: [OAGeneralRigidity](../supplements/oa-cut-rigidity/source/OAGeneralRigidity.lean), [OAThreeComplete](../supplements/oa-cut-rigidity/supplemental/OAThreeComplete.lean), [OLS3Application](../supplements/oa-cut-rigidity/source/OLS3Application.lean).
+
 ## Directed triangles
 
 [Three-part paper](../CH-Three-Parts.md) · [中文论文](../CH-Three-Parts.zh-CN.md) · [Earlier paper](../CH-Partitions.md) · [Verification](../FORMAL-VERIFICATION.md#directed-triangles)
