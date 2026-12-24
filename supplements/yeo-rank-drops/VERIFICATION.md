@@ -90,3 +90,7 @@ Status: the special b=2,k=3 lower-bound question has a complete written proof wi
 ## Stacked-volume threshold
 
 [Stacked-volume threshold](Stacked-Volume-Threshold.md) proves unrestricted d=4 all-k saturation for q≥38 by an independently reviewed written argument. [Exact rational comparisons](evidence/stacked-volume-constants.py) pass. [TransposeTorsion.lean](high-precision-lean/TransposeTorsion.lean) proves four actual integer-matrix implications with no commutativity assumption on the transpose. [Compilation](evidence/TRANSPOSE-TORSION-COMPILE.log) passes under warnings-as-errors with only standard axioms; [combined kernel replay](evidence/TRANSPOSE-TORSION-KERNEL-REPLAY.log) returns exit 0: **35 modules, 266 distinct theorem objects, 359 declarations**. [Extended replay](high-precision-lean/replay.sh) includes the new module. The stacked determinant and finite-group order arguments remain written, not end-to-end Lean formalized.
+
+## Higher-base stacked-volume thresholds
+
+[General refinement](General-Stacked-Thresholds.md) derives the two higher-base thresholds in independently reviewed written proofs. [Exact rational certificates](evidence/general-stack-constants.py) pass. The earlier 35-module Lean replay count is unchanged; neither higher-base volume argument is claimed formalized.

@@ -239,3 +239,5 @@ python3 "$MATH_DIR/check_unscaled.py"
 [General structural extension](supplements/yeo-rank-drops/Uniform-Saturation-and-Structure.md) adds exact matrix projection energy lemmas (34 modules, 260 replayed theorem objects in the independently pinned package). General improvements to the plateau and the SCC/attachment theorems remain independently audited written proofs.
 
 [Stacked-volume threshold](supplements/yeo-rank-drops/Stacked-Volume-Threshold.md) improves d=4 all-k saturation to q≥38 in independently audited writing. [TransposeTorsion.lean](supplements/yeo-rank-drops/high-precision-lean/TransposeTorsion.lean) proves four concrete integral-matrix kernel/transfer lemmas, including the actual noncommuting left multiplier. Pinned replay: 35 modules, 266 distinct theorem objects, 359 declarations. The spectral volume bound and group order argument are not yet Lean-formalized.
+
+[General stacked-volume thresholds](supplements/yeo-rank-drops/General-Stacked-Thresholds.md) extends the written bounds to d=8,q≥206 and d=16,q≥1056, with exact scalar certificates. No extra Lean theorem objects are counted.

@@ -39,3 +39,5 @@ The actual open question is from Junho Yeo, [The First Two Rank Drops under a No
 **General extension:** [uniform saturation and structural reductions](Uniform-Saturation-and-Structure.md) proves unrestricted all-k exact saturation for d=4,q≥39 (improved from 42), and new uniform thresholds at d=8,16; arbitrary SCC coupling with a specified singular-block class, integral projection reduction, and any one-ended signed unit forest attachments are also treated. Written proofs reviewed independently; matrix projection energy identity Lean verified.
 
 **Stacked-volume refinement:** [q≥38 uniform saturation for d=4](Stacked-Volume-Threshold.md) via an orthogonal stacked determinant inequality, independently audited written proof. [Exact scalar certificates](evidence/stacked-volume-constants.py) and [concrete Lean transpose transfer](high-precision-lean/TransposeTorsion.lean) included. Full general threshold remains open.
+
+**Higher-base stacked-volume thresholds:** [general refinement](General-Stacked-Thresholds.md) proves unconditional exact all-k saturation from d=8,q≥206 and d=16,q≥1056. Explicit rational certificates included; complete argument remains written.
