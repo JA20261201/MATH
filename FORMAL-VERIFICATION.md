@@ -245,3 +245,5 @@ python3 "$MATH_DIR/check_unscaled.py"
 [Filtered stacked-volume refinement](supplements/yeo-rank-drops/Filtered-Stacked-Thresholds.md) improves the written bounds to d=8,q≥205 and d=16,q≥1055. [StackedVolume.lean](supplements/yeo-rank-drops/high-precision-lean/StackedVolume.lean) verifies the exact real scalar logarithmic inequality via log tangents. Pinned replay: 36 modules, 267 theorem objects, 360 declarations; only standard axioms. Not the full matrix proof.
 
 [Joint-volume interval certificate](supplements/yeo-rank-drops/Joint-Volume-Interval-Certificate.md) proves d=4,q≥37 all-k saturation with written mathematical reduction and exact BigInt interval verification. No additional Lean theorem objects counted; the full finite-domain argument is not Lean formalized.
+
+[Semisimple-zero saturation](supplements/yeo-rank-drops/Semisimple-Zero-and-Q36-Obstacle.md) and [discrete structural reductions](supplements/yeo-rank-drops/Discrete-Structural-Reduction.md) add independently reviewed subclass/structural proofs with exact scalar and Smith-minor certificates. General q36 remains open. No new Lean theorem objects are counted for these written arguments.

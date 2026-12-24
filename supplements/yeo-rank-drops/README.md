@@ -45,3 +45,5 @@ The actual open question is from Junho Yeo, [The First Two Rank Drops under a No
 **Filter refinement:** [stronger higher-base stacked thresholds](Filtered-Stacked-Thresholds.md) proves d=8,q≥205 and d=16,q≥1055, independent of n and k. The [scalar logarithmic inequality](high-precision-lean/StackedVolume.lean) is Lean-verified; the full matrix arguments are written proofs.
 
 **Joint two-multiplier bound:** [q≥37 unrestricted quarter-grid saturation](Joint-Volume-Interval-Certificate.md) proves the stronger threshold by coupled singular-energy allocation and exact fixed-point interval coverage. Independently audited proof and [reproduction script](evidence/q37-interval-certificate.js). No full general conjecture claim.
+
+**Semisimple-zero and structural reductions:** [new algebraic subclass theorem](Semisimple-Zero-and-Q36-Obstacle.md) covers complex spectra with semisimple 0 at q≥36/199/1036 on d=4/8/16 and proves a small-nilpotent-rank extension. [Discrete structural reductions](Discrete-Structural-Reduction.md) bound strongly connected counterexample candidates and show direct rounded-tail block charging fails. Neither proves unrestricted q36.

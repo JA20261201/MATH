@@ -102,3 +102,7 @@ Status: the special b=2,k=3 lower-bound question has a complete written proof wi
 ## Joint two-multiplier interval certificate
 
 [Joint-volume proof](Joint-Volume-Interval-Certificate.md) gives a dimension- and codimension-uniform d=4,q≥37 saturation bound using written analytic reductions, two independent mathematical and arithmetic audits, and a [standalone exact BigInt checker](evidence/q37-interval-certificate.js) with integer outward rounding and explicit rational series tails. Run with Node; [independent replay log](evidence/q37-interval-certificate.log) confirms 137,003 nodes, 68,501 splits, 68,502 pruned terminal boxes, zero unresolved. The compact-domain prechecks are included. The pinned Lean count remains 36 modules and 267 distinct theorem objects; interval coverage and full matrix argument are not claimed Lean-verified.
+
+## Arithmetic subclass and discrete reductions
+
+[Semisimple-zero proof](Semisimple-Zero-and-Q36-Obstacle.md) and [discrete reductions](Discrete-Structural-Reduction.md) have independently reviewed written proofs. The [q36 relaxation and threshold certificate](evidence/q36-witness-semisimple-certificate.py) and [exact local Smith obstruction](evidence/rounded-tail-obstruction.py) pass; corresponding replay logs are included. The published general q≥37 threshold is unchanged. These are not end-to-end Lean proofs, so the separate 36-module/267-theorem count is unchanged.
