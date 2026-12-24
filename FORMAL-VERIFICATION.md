@@ -29,7 +29,7 @@
 
 [Three-part paper](CH-Three-Parts.md) · [三块情形中文论文](CH-Three-Parts.zh-CN.md) · [前篇英文版](CH-Partitions.md) · [前篇中文版](CH-Partitions.zh-CN.md) · [源码索引](lean/README.md#directed-triangles)
 
-图论部分有 101 个默认检查的 Lean 模块，238 个公理报告。`CH.Oriented` 排除自环和双向边，`CH.MinThird` 表示对每个顶点，出度的三倍至少为全图顶点数。`CH.VT` 仅要求诱导子图顶点传递。结论 `¬ CH.Free R V` 表示存在有向三角形。
+图论部分有 107 个默认检查的 Lean 模块，252 个公理报告。`CH.Oriented` 排除自环和双向边，`CH.MinThird` 表示对每个顶点，出度的三倍至少为全图顶点数。`CH.VT` 仅要求诱导子图顶点传递。结论 `¬ CH.Free R V` 表示存在有向三角形。
 
 ### 两个顶点传递块加三个任意顶点
 
@@ -39,7 +39,8 @@
 | --- | --- | --- |
 | 总阶至少 66 | [CH.three_extra_quotients](lean/CHBothQuotients.lean) | 两块都必须能分解。交换后，第一块的子块大小被四整除，第二块可取至多 67 点的商图。另有[至多 13 点的商图](lean/CHForcedQuotient.lean)出现在至少一侧 |
 | 总阶至少 66 | [单块扩张、素数、少于 28 点和数值判据](lean/CHBothQuotients.lean) | 只需一块满足对应条件。四倍与五倍族由 `CH.triangle_four_five` 直接证明。论文中的 76、95 点循环构造为说明性例子 |
-| 总阶恰为 66 | [CH.Remainder.TwoQuotients.at_66](lean/CHBothQuotients.lean) | 由结构定理推出两块大小为 28 和 35、内部度数为 9 和 11、商图各有七个顶点。这些是必要条件，尚未证明该组合必有三角形 |
+| 总阶恰为 66 | [CH.Remainder.TwoQuotients.at_66](lean/CHBothQuotients.lean) | 由结构定理推出两块大小为 28 和 35、内部度数为 9 和 11、商图各有七个顶点。随后由 [CH.triangle_three_extra_66](lean/CHSixtySix.lean) 排除该组合 |
+| 66 至 74 点 | [CH.triangle_three_extra_66_to_74](lean/CHThrough74.lean) | 无须扩张、同阶、同度或外部密度输入。合并至多 65 点时，`CH.triangle_three_extra_through_74` 显式使用下文的独立密度结果。`CH.Remainder.possible_at_75` 仅验证大小判据接受 40 和 32 |
 | 合并全部阶数 | [CHThreeExtraAllOrders.lean](lean/CHThreeExtraAllOrders.lean) | 仅合并小阶时使用显式前提 `Forcing 16933 50000`。下文的独立构建证明这一前提，默认检查不编译上游证书 |
 
 ### 大小不同的群体与有限阶结论
@@ -166,7 +167,7 @@ python3 replay-source.py --mathlib /path/to/mathlib --src sources --out replay -
 
 [论文与证明](Rank-Saving-Law.md) · [从源码复验](check_rank_saving.sh) · [独立整数检查](verify_rank_law.py)
 
-**无缩放主定理及定理 A、B 已通过 Lean 4.37.1 核验。** 使用 Mathlib v4.37.1。根目录和 [lean 目录](lean/README.md)的 123 个源码模块从空的临时目录构建，编译时将警告视为错误，再用 `leanchecker` 逐个重放。375 个列出公理依赖的入口仅报告 `propext`、`Classical.choice`、`Quot.sound`。这些检查验证形式命题的推导，首创性及学术评价仍需独立审查。
+**无缩放主定理及定理 A、B 已通过 Lean 4.37.1 核验。** 使用 Mathlib v4.37.1。根目录和 [lean 目录](lean/README.md)的 129 个源码模块从空的临时目录构建，编译时将警告视为错误，再用 `leanchecker` 逐个重放。389 个列出公理依赖的入口仅报告 `propext`、`Classical.choice`、`Quot.sound`。这些检查验证形式命题的推导，首创性及学术评价仍需独立审查。
 
 ### 复验
 
@@ -182,7 +183,7 @@ python3 "$MATH_DIR/check_weighted.py"
 python3 "$MATH_DIR/check_unscaled.py"
 ```
 
-检查器将 123 份源码复制到新的临时目录，验证后自动清理。它扫描占位证明、自定义公理与原生决策调用，按依赖顺序编译，并匹配每条公理报告的行号和名称。压缩包内的源码不在自动检查范围内。
+检查器将 129 份源码复制到新的临时目录，验证后自动清理。它扫描占位证明、自定义公理与原生决策调用，按依赖顺序编译，并匹配每条公理报告的行号和名称。压缩包内的源码不在自动检查范围内。
 
 `verify_rank_law.py` 独立检查 30 个多项式张量、46,800 个坐标和 140,400 次网格条件，并复算三比特实例的七种余数。`check_weighted.py` 检查加权模板的系数与四比特网格。`check_unscaled.py` 用整数算术检查两组无缩放构造的 25 个样本，共 54,016 个坐标，并计算有限域展开秩。仅复验旧版有理计算时，`RankSavingLaw.lean` 可单独用 Lean 4.37.1 和 Std 编译。
 

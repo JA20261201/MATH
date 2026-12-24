@@ -20,7 +20,7 @@ variable {α : Type*} [DecidableEq α] {R : α → α → Prop}
 
 namespace LexPartition
 
-private theorem union_size (l : LexPartition R X P r u a k) (s : S ⊆ P) :
+theorem union_size (l : LexPartition R X P r u a k) (s : S ⊆ P) :
     (S.biUnion id).card = S.card * (3*a+u) := by
   have dis : (↑S : Set (Finset α)).PairwiseDisjoint id :=
     fun A ha B hb ne => l.disj A (s ha) B (s hb) ne
@@ -29,7 +29,7 @@ private theorem union_size (l : LexPartition R X P r u a k) (s : S ⊆ P) :
 
 /-- Even if every block is reached, the predecessors of a block containing
 a point of the second side all lie outside the first support. -/
-private theorem lift_boundary (l : LexPartition R X P r u a k)
+theorem lift_boundary (l : LexPartition R X P r u a k)
     (bs : B ⊆ X) (cs : C ⊆ X) (gap : Gap R B C) (nb : B.Nonempty) (nc : C.Nonempty)
     (support : S = P.filter (fun J => (B ∩ J).Nonempty)) :
     let W := (bd (blockEdge R) P S).biUnion id

@@ -18,7 +18,8 @@
 
 - **[两个任意顶点传递块，加一个或两个点](lean/CHSmallThird.lean)** 必有三角形。两块的大小、内部度数都可以不同，无须内部扩张。额外顶点之间也可任意连边。
 - **[额外加入三个任意顶点](CH-Three-Extra.zh-CN.md)** 时，只要前两块中有一块按度数扩张、大小为素数或少于 28 点，就必有三角形。这覆盖了原来的 16 点扩张障碍与任意非空顶点传递块搭配的情况。[大阶证明](lean/CHBothQuotients.lean)从 $`N=66`$ 开始，[全阶推论](lean/CHThreeExtraAllOrders.lean)还用到下方单独核验的有限阶结果。
-- **[两块都不要求扩张](lean/CHBothQuotients.lean)** 的一族大小为 $`4q,5q`$，其中 $`q\ge7`$ 是奇数且不被 7 或 13 整除。一般情形下，反例的两块都必须能分解，其中一块有 4、7、10 或 13 点的商图。$`N=66`$ 时，判据只留下 $`28+35+3`$，两块都必须有七点商图。
+- **[两块都不要求扩张](lean/CHBothQuotients.lean)** 的一族大小为 $`4q,5q`$，其中 $`q\ge7`$ 是奇数且不被 7 或 13 整除。一般情形下，反例的两块都必须能分解，其中一块有 4、7、10 或 13 点的商图。
+- **[两块顶点传递加三个任意点，已覆盖至 74 点](lean/CHThrough74.lean)**。两块的大小和内部度数可以不同，都无须扩张。[66 点的证明](lean/CHSixtySix.lean)利用两个七点商图排除了 $`28+35+3`$。67 至 74 点由大小判据排除，至多 65 点使用下方独立的有限阶结论。$`40+32+3=75`$ 通过大小判据，这一组合仍待解决。
 - **[第三块可任意大](lean/CHArbitraryThird.lean)**。三块大小为 $`m,n,t`$，其中 $`t>0`$。只要求第一块非空、顶点传递、内部度数为 $`r`$，第二块的内部出度至多为 $`s`$，且 $`m+3t\le2n`$、$`3s+2(m-3r)+4t\le n`$。第三块内部任意。[无穷族](lean/CHLargeObstruction.lean)把原 16 点图放进第一块，三块大小分别为 $`48t+16,42t+8,t`$。第一块的边界可比内部度数少五。[达到门槛的具体连边](lean/CHLargeExample.lean)也已形式化。
 - **[三块大小接近时](lean/CHRounded.lean)**，最大块大小为 $`q=\lceil N/3\rceil`$、内部度数为 $`r`$。小块少 $`j`$ 个点时，正则度数可少至多 $`j`$，仍需边界下界。顶点传递时可用[整除检验](lean/CHWeakArithmetic.lean)。若块大小为 $`3r+u`$、$`1\le u\le3`$，则无三角形的顶点传递块不按度数扩张的情形已有[精确结构刻画](lean/CHLex.lean)。
 
@@ -117,7 +118,7 @@ Lean 已核验六项构造、部分代数恒等式和末轮 48 个输入的模�
 
 首页各专题链接指向当前稿。保留原路径供既有引用使用。压缩包保留各自的复算环境。自动检查以根目录及 [lean](lean/README.md) 中的源码为准。
 
-- **当前 Lean 源码**使用 [Lean 4.37.1](lean-toolchain)。[统一检查](verify_lean.py)覆盖 123 个模块（张量 22 个、图论 101 个）及 375 个公理报告，见[复验步骤](FORMAL-VERIFICATION.md#rank-saving-law)。
+- **当前 Lean 源码**使用 [Lean 4.37.1](lean-toolchain)。[统一检查](verify_lean.py)覆盖 129 个模块（张量 22 个、图论 107 个）及 389 个公理报告，见[复验步骤](FORMAL-VERIFICATION.md#rank-saving-law)。
 - **拉丁方、等精度异或与圆锥曲线**共用 [Lean 4.37.1 证明包](MATH-Lean-proofs.zip) 和[源码复验说明](FORMAL-VERIFICATION.md)。[OLS3 活跃源码](lean/README.md)已用 4.37.1 重验，原证书包保留 4.37.0 记录。
 - **异或张量**有[等精度论文 PDF](XOR-Tensor-Rank-at-Equal-Precision.pdf)、[构造验证脚本](verify_xor_rank.py)、[整数修正论文源码与脚本](Height-Rigidity-source.zip)和[精度权衡论文源码与脚本](XOR-Height-Tradeoff-source.zip)。
 - **圆锥曲线**提供 [v1.1 LaTeX 源码](Conics-and-Two-Error-Rank-v1.1.tex)，另保留 [v1.0 论文](Conics-and-Two-Error-Rank.pdf)与[原版数值检查](check_conics.py)。

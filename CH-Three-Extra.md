@@ -8,6 +8,8 @@ Take a finite oriented graph with no loops or opposite arcs. Partition its verti
 
 ## Results
 
+**Every graph in this model on at most 74 vertices has a directed triangle.** The two orders and degrees may differ. Neither interior needs to expand. The [Lean proof for orders 66 through 74](lean/CHThrough74.lean) combines the [order-66 argument](lean/CHSixtySix.lean) with an arithmetic exclusion of the other eight orders.
+
 **Theorem.** A triangle exists if **either** interior expands by its internal degree. Here expansion by $`r`$ means that a nonempty set in the interior has at least $`r`$ successors outside itself in that interior whenever its closed out-neighborhood misses a vertex. The other interior need not expand. In particular, a triangle exists if either order is prime. A triangle also exists when either order is less than 28, including the [16-vertex obstruction to expansion](lean/CHNonExpanding.lean).
 
 **A family requiring no expansion assumption.** Orders $`4q,5q`$ suffice whenever $`q\ge7`$ is odd and divisible by neither 7 nor 13. This includes $`76,95`$. To see why the example is relevant, take 19 cyclically ordered fibers of size four in one part and five in the other. Within each fiber draw a directed cycle. From each fiber send all arcs to the next six fibers in its own part. These vertex-transitive interiors have degrees 25 and 31. Neither contains a triangle, since a cycle crossing fibers would have to advance by a positive multiple of 19 in at most three steps of length at most six. Each whole fiber has boundary one below the internal degree. The [family theorem](lean/CHBothQuotients.lean) applies to every choice of interiors of those orders satisfying the hypotheses. The explicit cyclic construction here illustrates the statement.
@@ -25,7 +27,7 @@ Assume there is no triangle and $`N\ge66`$. After interchanging the two interior
 
 A lexicographic decomposition partitions an interior into isomorphic vertex-transitive fibers. Every pair of distinct fibers has all arcs in one direction or none, as specified by the quotient. **External vertices may distinguish individual vertices of any fiber.** No contraction of the whole graph is assumed.
 
-The [order test](lean/CHBothQuotients.lean) is necessary only. At $`N=66`$ it leaves just $`28+35+3`$. The formal result $`\mathrm{TwoQuotients.at\_66}`$ forces degrees 9 and 11 and two seven-vertex quotients of degree two, with fiber orders four and five. This supplies a concrete remaining case. No counterexample is asserted.
+The [order test](lean/CHBothQuotients.lean) is necessary only. At $`N=66`$ it leaves just $`28+35+3`$. The formal result $`\mathrm{TwoQuotients.at\_66}`$ forces degrees 9 and 11 and two seven-vertex quotients of degree two, with fiber orders four and five. The final section uses both quotient graphs to rule out this pair.
 
 ## Proof
 
@@ -78,3 +80,27 @@ When $`n<350`$, any nontrivial decomposition of $`Y`$ has fiber size at least fi
 If $`7(b+x)\le5m`$, then $`T\le8m/7+71n/70`$. Combining the counts gives $`19n\le20m+30`$, $`210b\ge110m-4n-210`$ and $`210(n-y)\le143n-40m`$. Hence $`2b>m`$. When $`10(b+x)>7m`$, rounding on the quotient gives $`7x\le m`$. Otherwise use $`b+x\le7m/10`$ directly. In either case $`2m+5n\le3(T+x)`$ forces $`n\le m`$, so $`210(n-y)\le103n`$. This contradicts $`sb\le(n-y)(r+1)`$. Thus the four-cycle argument applies again, and the bounds force $`K>s+2`$, again impossible. Hence [some contact exceeds the threshold](lean/CHSecondContact.lean). Taking $`j=23`$ in the quotient bound gives degree at most 22.
 
 The lower cutoff for both orders follows immediately. If $`m<28`$, then $`m\le16`$ by congruence, so $`n\le35`$, contradicting $`m+n\ge63`$. If $`n<28`$, the second decomposition forces $`n=20`$. The bound $`m\le49`$ and the congruence then give $`m\le40`$, again impossible. A prime-order interior expands by its degree by the [prime-order lemma](lean/CHPrime.lean). At $`N=66`$ the bounds restrict $`m`$ to the interval from 28 to 35, so $`m=28`$. The first fiber divisor and the second factorization now force quotient order seven on each side.
+
+## Excluding order 66
+
+We now eliminate the only pair left at order 66. The argument uses both quotient graphs, without classifying either of them.
+
+**A vertex attaining both cut bounds.** Let $`m=28,n=35`$, so $`r=9,s=11`$. Every vertex must send at least 22 arcs. Each quotient has seven vertices, degree two and expansion by two. A separated pair with both sides nonempty leaves at least two fibers' worth of vertices unused. Thus $`b+x\le20`$ and $`d+y\le25`$ when the respective counts are positive. Equality forces both sets to be unions of whole fibers by the [seven-fiber lemma](lean/CHSevenFibers.lean).
+
+The joint count with $`U=20,V=25`$ gives $`T\le72`$. The two witness counts imply $`T+K\ge84`$ and $`T+L\ge77`$, so $`y\ge K\ge12`$ and $`x\ge L\ge5`$ at every extra vertex. Some $`z`$ has $`x+y\ge23+e`$. Otherwise $`T\le66+\sum e\le69`$. At a sink of the triangle-free three-vertex set $`Z`$, the lower bounds would give $`x+y\ge161-2T\ge23`$, a contradiction.
+
+At this $`z`$, both outgoing counts are positive. Indeed $`b\le15`$, so $`d\ge5`$, hence $`d\le13`$ and $`b>0`$. Adding the degree requirement and the lower bound on $`x+y`$ forces equality in both cut bounds. We have $`4\mid b`$, $`5\mid d`$ and $`20\le b+d\le22`$. The [unique solution](lean/CHSixtySixPoint.lean) is
+
+```math
+(b,d,x,y,e)=(12,10,8,15,0).
+```
+
+**A common target.** The twelve successors of $`z`$ in $`X`$ are three fibers, and its eight predecessors there are two fibers. Write $`S_0,T_0`$ for the corresponding quotient sets. There are no arcs from $`S_0`$ to $`T_0`$. We claim that some member of $`S_0`$ has both successors in $`S_0`$.
+
+First, the two successors of every quotient vertex are adjacent. The endpoints of an arc each have four undirected neighbors among seven vertices, hence a common neighbor. The resulting triangle is transitive, so its source has adjacent successors. Vertex transitivity propagates this property. Take a sink of $`S_0`$. Its two successors must be the two remaining quotient vertices $`p,q`$, say $`p\to q`$. The sink and $`p`$ exhaust the two predecessors of $`q`$. If every member of $`S_0`$ had an external successor, all three would therefore send to $`p`$, impossible. This proves the [triple lemma](lean/CHSevenTriple.lean).
+
+Choose $`v`$ in the resulting fiber. The vertex $`z`$ sends to $`v`$, and every successor of $`v`$ in $`X`$ is also reached by $`z`$. Every witness in $`Y`$ has eight successors and twelve predecessors in $`X`$. Its predecessors avoid all successors of $`z`$. If it did not send to $`v`$, we could add $`v`$ to the successor side of this separated pair, raising the total from 20 to 21. Hence [all witnesses send to the same vertex](lean/CHCommonTarget.lean).
+
+**The contradiction.** Since $`z\to v`$, at most two of the successors of $`v`$ are in $`Z`$. It must send to at least $`22-9-2=11`$ vertices of $`Y`$. These avoid the fifteen predecessors of $`z`$ in $`Y`$, which are three whole fibers containing all witnesses. Thus these eleven or more successors meet at least three fibers, and the twelve or more witnesses meet at least three other fibers. An arc from a successor to a witness would close a triangle through $`v`$. Their two supports are therefore separated in the quotient, where expansion by two allows at most five fibers altogether. This proves [the order-66 theorem](lean/CHSixtySix.lean).
+
+**Through order 74 in this model.** Between orders 67 and 74, the sum of the two orders lies between 64 and 71. Both are at least 28. Thus $`n\le43`$, and the factorization in item 3 gives $`n\in\{20,32,35\}`$ in that upper range. The lower bound removes 20. Neither 32 nor 35 works with $`m\equiv4\pmod{12}`$ in the required interval. The [Lean interval proof](lean/CHThrough74.lean) checks 66 through 74 directly. With the separate theorem through 65 this settles all orders through 74 **under the two transitivity assumptions**. The order test accepts $`40+32+3=75`$. Whether any graph of those sizes violates the conjecture remains unresolved here.
