@@ -61,3 +61,11 @@ so q < b d²+2b(ln d−1)+2d/ln2. In particular (1) suffices. In fact equality o
 For a simple integer sufficient bound, 2/3<ln2<7/10 follows from the convergent series ln2=2Σ_{m≥0}(1/3)^(2m+1)/(2m+1) (first term lower; remaining terms ≤1/36 by geometric bound). Hence overhead in (1) is strictly less than (7/5)b²−2b+3d. The inequality (7/5)b²−2b≤2^b=d holds for b≥2: check b=2,3,4; for b≥4 if F(b)≤2^b then F(b+1)≤2F(b) because 2F(b)−F(b+1)=(7b²−24b+3)/5>0. Thus overhead<4d, proving the clean q≥b d²+4d threshold for all b≥2.
 
 For a desired rank loss k, Smith-lift equivalence gives k≤h; E≥d²h implies E≥d²k. Attainment: choose A diagonal with k entries −d and remaining entries0, no modular correction. Then E=d²k and rank C=n−k. No assumption on strong connectivity, real versus algebraic nullity, nilpotent Jordan structure, row-space dimension, or n,k is required. Nothing here covers q below the threshold, nor is a priority claim made. This analytic uniform estimate is weaker than the separate sharp computer-assisted finite d thresholds but establishes an O(d) conceptual overhead by a self-contained adjacent-power combination.
+
+## Derivative-free positive-part inequality
+
+There is a shorter proof of the scalar bound in Section 3, including equal coefficients. Let 0<r≤1≤s, 0≤θ≤1, θr+(1−θ)s=1 and 1/r−1/s≤1. For every x>0,
+
+θ max(1+r ln x,0)+(1−θ) max(1+s ln x,0) ≤ x.
+
+Set z=exp(−1/s) and B=1−r/s. The reciprocal gap gives 0≤B≤r, and the weighted mean gives θB=1−1/s≤z by the exponential tangent. For x≤z put y=x/z∈(0,1]. The high-coefficient term is inactive; the logarithmic tangent gives 1+r ln x≤B+r(y−1)≤By. Therefore θ max(1+r ln x,0)≤θBy≤zy=x. For x≥z both terms are nonnegative, yielding 1+ln x≤x. The argument covers r=s=1 without dividing by s−r, and applies to the coefficients in Section 3. Ordinary written proof; no additional Lean verification.

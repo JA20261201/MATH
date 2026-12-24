@@ -275,3 +275,5 @@ python3 "$MATH_DIR/check_unscaled.py"
 [Universal fixed-point power saving](supplements/yeo-rank-drops/Universal-Fixed-Point-Power-Saving.md) extends the independent analytic proof to overhead O(d^(6/7)b^(-1/7)+b²) for b≥300. Independent mathematical audit passed; no numerical interval search or additional Lean count.
 
 [Complete unrestricted d4 q35](supplements/yeo-rank-drops/Rank-Entropy-FM-Q35.md) proves exact all-k saturation with independently reviewed written math and a native whole-domain BigInt certificate of 591,711 nodes and zero unresolved. Independently audited exact frontier forest replay matches all counts. No end-to-end Lean proof or extra combined theorem objects.
+
+[Strengthened norm-rank tangents](supplements/yeo-rank-drops/Strengthened-Norm-Rank-Tangents.md), [joint spectral-trace](supplements/yeo-rank-drops/Joint-Spectral-Trace-Resource.md), and [nested rank-three mixed entropy](supplements/yeo-rank-drops/Nested-Rank3-Mixed-Entropy.md) give independently audited q34 necessary inequalities. Exact native/V8 scalar certificate covers 7,239 nodes, zero unresolved; does not imply q34 or new Lean verification.
