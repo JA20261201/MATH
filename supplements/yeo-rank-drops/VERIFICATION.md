@@ -44,3 +44,13 @@ The [precision interpolation note](Precision-Interpolation.md) publishes additio
 The original upstream prerequisites and all original 25 compiled modules were rebuilt from clean source; these three new modules additionally compiled with warnings-as-errors in the same pinned Lean 4.34.1 environment. [Compile evidence](evidence/HIGH-PRECISION-COMPILE.log). A separate combined kernel replay returned exit 0 for **28 modules, 233 distinct theorem objects, 324 project declarations**. [Replay evidence](evidence/HIGH-PRECISION-KERNEL-REPLAY.log). Only standard axioms appear. The [extended replay script](high-precision-lean/replay.sh) uses the exact same upstream project and recompiles the full module list before kernel replay. This new script packages the commands used; the actual independent compile used the listed parallel levels for the first 25 and compiled each of the remaining three directly, with the separately run combined replay.
 
 The main high-precision saturation, interpolation matrix inequalities, and normal/real-spectrum subclass proofs remain written proofs beyond the explicitly checked statements. Default 4.37.1 repository CI does not cover this separately pinned supplement.
+
+
+## Three-drop refinement
+
+[Three-Drop-Refinement.md](Three-Drop-Refinement.md) proves the path lower through q=28 and plateau q≥35 for d=4,k=3, with q=29,…,34 not fully resolved. The proof is independently reviewed mathematics rather than a complete matrix Lean proof. Additional explicit machine checks:
+
+- [HighPrecisionFiniteFilter.lean](high-precision-lean/HighPrecisionFiniteFilter.lean) checks the finite integer tuple implication without enumerating actual matrices.
+- [TorsionScalar.lean](high-precision-lean/TorsionScalar.lean) proves the scalar logarithmic coefficient used in the torsion-transfer proof for real d,z,j in the required ranges; it does not prove the underlying torsion-group or matrix steps.
+
+Both new modules compiled under the pinned Lean 4.34.1 with warnings-as-errors ([compile log](evidence/FURTHER-PRECISION-COMPILE.log)). A combined separate kernel replay of the original 25 and all five new modules returned exit 0: **30 modules, 243 distinct theorem objects, 334 project declarations**, only standard axioms ([log](evidence/FURTHER-PRECISION-KERNEL-REPLAY.log)). The updated [extended replay script](high-precision-lean/replay.sh) includes all 30 in dependency order. The separate [exact finite arithmetic diagnostics](evidence/three_drop_refinement.py) certify the scalar constants and enumerated integer filter, not completeness of any matrix search.

@@ -8,6 +8,8 @@ The actual open question is from Junho Yeo, [The First Two Rank Drops under a No
 
 **Further update:** [precision interpolation, normal-residual theorem, and q=25](Precision-Interpolation.md) give stronger independently reviewed written results. [Three additional Lean modules](VERIFICATION.md#high-precision-addendum) prove a strict original-model bound and conditional checks; they do not formalize the new full matrix arguments.
 
+**Three-drop refinement:** [d=4, k=3](Three-Drop-Refinement.md) now has the sharp path lower through q=28 and exact saturation for q≥35 (all dimensions n≥3). The [additional Lean filter and scalar estimate](VERIFICATION.md#three-drop-refinement) are conditional parts of the written proof.
+
 - [Mathematical argument (English and Chinese summary)](Rank-Drops-Beyond-Two.md)
 - [Verification scope and commands](VERIFICATION.md)
 - [Final original-model Lean entry points](src/YeoMain.lean)

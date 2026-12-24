@@ -15,6 +15,8 @@
 
 **进一步进展：** [精度插值、正规矩阵完整下界及 q=25](supplements/yeo-rank-drops/Precision-Interpolation.md) 把 $`d=8,b\mid q`$ 的路径精确区间推进至 $`t=56`$（须路径能放下）；$`d=4,k=3`$ 的 $`q=17`$ 至 26 均得到完整下界；正规整数残差及实谱、零点半单的残差满足完整猜想下界。原始整数模型中 $`b\ge2,q>2bd`$ 的严格下界 $`F_k\ge2dk+1`$ 已完成新增 Lean 形式化。 [28 模块联合内核重放](supplements/yeo-rank-drops/VERIFICATION.md#high-precision-addendum)通过；其余新的矩阵定理仍为独立复核的书面证明。
 
+**三次降秩再推进：** [最新书面证明](supplements/yeo-rank-drops/Three-Drop-Refinement.md)把 $`d=4,k=3`$ 的路径下界推进至 $`q=28`$（路径可容纳时取等），$`q\ge35`$ 时任意维数的精确代价为 48。该组参数剩余 29–34 的一般下界尚未完全解决。新增两个条件 Lean 引理并通过 [30 模块内核重放](supplements/yeo-rank-drops/VERIFICATION.md#three-drop-refinement)；整个矩阵证明仍为书面证明。
+
 ## 高距离编码张量的多切面精度保护
 
 [英文论文](supplements/oa-cut-rigidity/Simultaneous-Cut-Rigidity.md) · [中文摘要](supplements/oa-cut-rigidity/研究摘要.md) · [Lean 验证与复验](supplements/oa-cut-rigidity/VERIFICATION.md) · 未经同行评审
