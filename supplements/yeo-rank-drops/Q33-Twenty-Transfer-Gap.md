@@ -1,0 +1,19 @@
+# A stronger finite q33 transfer obstruction
+
+JA20261201 and GPT. Computer-assisted written proof; not peer reviewed.
+
+For Yeo's model with grid parameter d=4 and precision q≥33, every admissible rank drop k≤28 has exact cost 16k whenever n≥k. This result by itself leaves unbounded k open.
+
+**Reduction.** Use the definitions and matrix-to-transfer reductions of [the twelve-transfer result](Q33-Twelve-Transfer-Gap.md). At q=33 let h count Smith valuations at least 35 including the zero factors, g be the rational nullity, H=h−g, E the integer perturbation's squared Frobenius norm, δ=16h−E, R=E−16g=16H−δ, T_j=Σ(ν−2j)₊ over finite valuations and V=Σ_{ν≥35}(ν−35)+Σ_{ν<35}(ν−4)₊ over finite valuations. Assume δ>0, so H/R>1/16 and R>0. Every unresolved parameter point lies in the closed box [0.95,1.07]×[0.90,1.04]×[0.025,0.1]×[0.03,0.2]. The earlier reduction bounds the two transfer quantities below by T₁ ln 2 / R and T₂ ln 2 / R.
+
+**Exact cover.** If 319T₁≥660R and 319T₂≥620R, those lower bounds are at least (660/319) ln 2 and (620/319) ln 2. Start from the pinned q33 predicates, SHA-256 f577daf77de9b76ee0880d932a566bb7ffe3c2bbe1d37e9ce33f9289a7d7d0b3, and replace only the two transfer targets by (660/319)·0.6931 and (620/319)·0.6931 (retaining intrinsic H/R>1/16). Since 0.6931<ln 2, rejecting these weaker necessary conditions suffices. From the single closed box, the exact outward-rounded DFS and independently run BFS each visit 46,599 boxes, with 23,299 splits and no pending boxes. Terminal histogram [0,2160,0,11,0,0,469,0,20660,0] has 23,300 leaves. The independently reconstructed BFS driver traverses the complete single-root cover and matches the separate DFS/BFS receipts exactly. This proves 319T₁<660R or 319T₂<620R. Place the drivers dfs20.js and bfs20.js beside q33-entropy-box-enhanced.js and invoke each with Node. This is not an independent proof of the shared matrix-to-interval predicates.
+
+**Integer step.** T₁≥33H+V and T₂≥31H+V. The first alternative immediately gives 660δ+319V<33H. The second gives 620δ+319V<31H, hence 20δ<H; adding 40δ<2H gives the same common inequality. In particular H≥20δ+1+⌊319V/33⌋. Substitution into the published affine inequality 15823069338δ≤41992313600g−10591534669h gives 855669341338δ≤31400778931h−41992313600. Thus E≥15.96330h, and for positive deficit, h≥29. For h≤28 we have E≥16h; for h≥29 the unconditional bound gives E>16·28. Hence E≥16k whenever h≥k and k≤28; diagonal deletion attains equality for every n≥k. Monotonicity extends the bound to q≥33.
+
+**Residual profile.** Every positive deficit requires g≥8 and R≥335. At h=29 necessarily (δ,g,H,V)=(1,8,21,0); at R=335 necessarily (δ,H,V)=(1,21,0) regardless of h. These are necessary conditions, not existence statements. V>0 forces h≥41, g≥11 and R≥479 by substituting H≥20δ+10 into the residual and affine bounds. Thus even before any discrete refinements, a deficit at h≤40 can have only finite valuations ≤4 or exactly 35.
+
+All twelve conditional arithmetic deductions in N20.lean check with Lean 4.37.1, using only propext, Classical.choice and Quot.sound. The box cover and the reduction from the matrix problem are not proved by that module.
+
+[Independent BFS driver](evidence/independent-transfer-bfs.js), run with argument 20 beside the pinned source; [native receipt](evidence/independent-N20-bfs.log). [Conditional Lean arithmetic](../../lean/Cycle74Transfer20.lean) · [compiler/kernel receipt](evidence/Cycle74Transfer20.log). The subsequent [discrete finite-residual profile](Finite-Residual-Profile-Q33.md) independently excludes H=21,δ=1 and proves the stronger k≤29, R≥351.
+
+[DFS driver](evidence/dfs20.js) · [DFS receipt](evidence/dfs20.log) · [BFS driver](evidence/bfs20.js) · [BFS receipt](evidence/bfs20.log). Both actual traversals completed successfully and agree with the independent BFS.

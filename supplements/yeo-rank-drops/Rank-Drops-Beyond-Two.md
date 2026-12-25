@@ -136,3 +136,7 @@ For replay of Yeo's prior source, use the versioned Zenodo record above, Lean 4.
 **Round 72 fixed-drop improvement.** [Continuous transfer gap](Q33-Continuous-Transfer-Gap.md) gives q33 exact saturation for k≤12, all dimensions, and the unconditional bound E≥15.91073h. It does not settle all k.
 
 **Round 73.** [Uniform exterior completion](Exterior-Completion.md) proves a dimension bound <177.4R at all precision layers simultaneously for R>0, not a solution of the full conjecture. [Seventeen exact q33 drops](Q33-Twelve-Transfer-Gap.md) and [matched Gram ideal full length](Matched-Gram-Ideal.md) enlarge the proved classes. [Oblique deletion and numerical range](Oblique-Deletion-Numerical-Range.md) strengthens local certificates.
+
+**Round 74 structural improvements.** [Primitive islands](Primitive-Islands.md) and [all-size oblique matching](Oblique-Blocks-and-Boundary.md) sharpen the earlier uniform same-precision representative and its deletion tests; [packed double-null envelope](Packed-Double-Null.md) narrows the local scalar domain without enumerating original matrices. General ideal and first-excess plateaux remain open.
+
+**Round 74 exact rank-drop extension.** [Continuous N20 transfer proof](Q33-Twenty-Transfer-Gap.md) combined with [H21 discrete exclusion](Finite-Residual-Profile-Q33.md) proves F_k=16k through k=29 for arbitrary n≥k at q≥33. All-k proof remains open.
