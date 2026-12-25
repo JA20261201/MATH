@@ -20,6 +20,8 @@
 
 **Three further q33 inner shells complete:** [exact proof](supplements/yeo-rank-drops/Q33-Inner-Shells.md) excludes high b1, low trace and low η, 11,589 visits, independent matching replays and no pending. Only .95<b1<1.07, .9<b2<1.04, .025<η<.1, .03<τ<.2 remains. General q33 still open.
 
+**Exact nil-power Smith loss and checked conditional algebra:** [nil-power Smith loss](supplements/yeo-rank-drops/Nil-Power-Smith-Loss-Saturation.md) yields an exact truncated-group identity and strictly enlarges the sufficient q32/q33 classes, with exact integer inclusion and limitation witnesses. [Leftover Smith-factor budget](supplements/yeo-rank-drops/Nil-Group-Leftover-Smith-Budget.md) and [three-rational-resultant log deficit](supplements/yeo-rank-drops/Log-Deficit-Three-Rational-Resultants.md) supply audited necessary inequalities. New [curvature algebra](lean/KernelLayerCurvature.lean) and [Smith loss algebra](lean/NilSmithLossAlgebra.lean) add seven conditional Lean theorem objects, compiled and leanchecker replayed under pinned Lean 4.37.1/Mathlib with standard axioms only. This is not formalization of the underlying lattice/finite-group constructions or a complete q33 theorem.
+
 
 [English](README.md) · [中文首页](README.zh-CN.md) · [下载拉丁方、等精度异或与圆锥曲线证明包](MATH-Lean-proofs.zip)
 

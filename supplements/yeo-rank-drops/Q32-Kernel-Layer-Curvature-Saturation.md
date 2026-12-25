@@ -2,7 +2,7 @@
 
 JA20261201 and GPT · 25 December 2026 · Independent research, not peer reviewed. No priority claim.
 
-Ordinary mathematical theorem, based on the previously certified norm-aware truncated torsion inequality. No unrestricted q32 claim or new Lean formalization. The endpoint criterion permits nonorthogonal generalized primary spaces, arbitrary Jordan defect at −4, and arbitrary dimensions.
+Ordinary mathematical theorem, based on the previously certified norm-aware truncated torsion inequality. No unrestricted q32 claim. The conditional scalar consequences and telescoping have also been Lean-checked; see the end of this note. The endpoint criterion permits nonorthogonal generalized primary spaces, arbitrary Jordan defect at −4, and arbitrary dimensions.
 
 ## Theorem
 
@@ -118,3 +118,8 @@ It suffices that this right side be at least J_X (for q32) or at least J_X−R'/
 The flag and original nil-row bridge are independent of d (replace 4 by d in the defining graph equation and bottom-row energy). Existing elementary norm-aware coefficients $`\alpha=\ln d`$, $`c=\tfrac12\log_2(d^2+d+1)`$ give ideal q=b d² for any d=2^b satisfying $`c\le b+2b\alpha/d^2`$, since then x+J≤E−d²a yields the same proof of the ideal plateau. In particular d=4,8,16,32,64 satisfy this inequality by the [earlier certified](Norm-Aware-Truncated-Torsion.md) $`d+1\le4(\ln d)^2`$; d=2 was already unrestricted. No assertion is made that this elementary coefficient condition holds for all d.
 
 A non-Gram-invariant variant: enlarge the sharp example by a nonzero scalar block 1 coupled into the nil block. In block form take A=diag(−4, [[N,e3],[0,1]]) with N as above. The generalized zero-primary is still the coordinate first three axes of the four-dimensional complement; Nᵀe3=(−1,1,0)≠0, so AᵀA does not preserve this primary. Its kernel flags and covolumes D0=D3=1, D1=D2=sqrt2 are unchanged because the extra scalar 1 is invertible and creates no zero-primary vectors. The strict endpoint criterion remains true. This illustrates that Gram invariance is not required, while correctly remaining within the previously known nil row-energy sufficient condition E_0≥J. The novelty here is the exact lattice-curvature certificate for that condition, not a claim to enlarge the class beyond it.
+
+
+## Conditional Lean verification
+
+[KernelLayerCurvature.lean](../../lean/KernelLayerCurvature.lean) compiles under pinned Lean 4.37.1/Mathlib and passes independent leanchecker replay with five audited theorem objects: the exponential-to-additive inequality, exact finite telescoping, the combined finite bound, and q32/q33 conditional saturation arithmetic. See [replay receipt](evidence/kernel-layer-smith-loss-lean-replay.log). The geometric quotient-lattice volumes, original-row/Schur bridge and group inequality remain ordinary proof premises, not end-to-end Lean-verified.
