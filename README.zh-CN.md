@@ -52,6 +52,8 @@
 
 **直接的全幂主动格体积约束：** [新的整系数限制定理](supplements/yeo-rank-drops/Direct-Active-Lattice-Volume.md)由 A 与 AᵀA 在每个本原主动格上的像体积限制实际核行列式，并保留子式整除信息。对旧难点的 L1 下界提升到 .135199617，而原分配仅 .015091。仅简单的一次幂切线就严格排除了四个四维连续盒（三个新区域，一个更简洁的重证），有理乘子分别 12/12/12/11 个，无自适应行。[联合 Gram 能量与代数缺陷](supplements/yeo-rank-drops/Joint-Gram-Energy-Algebraic-Defect.md)用实际总耦合能量加强有效秩必要条件。普通证明及局部精确计算经独立审核；一般 q34 仍未解决。
 
+**反向格传递与秩面积约束：** [无维数限制的全幂定理](supplements/yeo-rank-drops/Reverse-Active-Lattice-Propagation.md)通过整数转置像联系相邻核行列式，仅用前两个秩及能量就得到慢速降秩的必要约束。[主动交叉秩熵](supplements/yeo-rank-drops/Active-Cross-Rank-Entropy.md)通过本原对偶格和 Smith 因子控制主动交叉块。[有效 Gram 缺根不超过二且秩盈余至多一](supplements/yeo-rank-drops/Q34-Effective-Gram-Two-Unit-Excess.md)为新的完整 q34 子类；最后两个森林共 15,887 个根盒、16,465 次精确访问，零未决。独立审查及原生/托管精确复算通过；并非一般 q34 或新增 Lean 定理。
+
 **[四分之一网格的三次降秩完整下界](supplements/yeo-rank-drops/Q31-Closure.md)** · [中文摘要与复验](supplements/yeo-rank-drops/README.md) · [Lean 验证范围](supplements/yeo-rank-drops/VERIFICATION.md#q31-closure)
 
 对 $`b=2,k=3`$，任意正整数精度 $`q`$ 和 $`n\ge3`$，我们证明 $`F_3(n;2,q)\ge3\min(\lceil q/2\rceil,16)`$。因此 q≥31 在所有维数精确代价为 48；q≤30 若三条路径放得下，则下界取等。Yeo 第 9 节中 d=4、k=3 的特定下界问题至此闭合。一般 b、k 以及路径放不下时的精确代价仍待研究。最后一段矩阵证明经过独立数学复核和精确有限行包络检查，尚非端到端 Lean 形式化。
