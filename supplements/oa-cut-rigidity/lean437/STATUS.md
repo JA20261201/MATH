@@ -49,3 +49,8 @@ Fresh complete replay: 66 current modules, 171 expected named axiom reports, eve
 ## Exact matched Fourier CP witnesses
 
 The new [FourierMatchedWitness.lean](current/FourierMatchedWitness.lean) was compiled with warnings as errors and individually kernel-replayed on the pinned toolchain. Four named axiom reports use only the standard axioms ([targeted receipt](evidence/fourier-matched-witness-replay.log)). It proves actual canonical ternary OA9 complex CP≤8 and CP≤7 at matched integer Q=d≥2, with exact integer residual energies 1 and 2, including the actual grid identity. The generic optimality lower bound, arbitrary full-OA relabeling, additive packing and complex border statements are separate written proofs, not asserted here as Lean-covered. The complete new live-tree CI replay is pending; the frozen original publication snapshot is unchanged.
+
+
+## End-to-end canonical matched minimum energies
+
+The [general energy-count lower bound](current/GeneralEnergyLower.lean) and [exact matched energy interface](current/MatchedEnergyExact.lean) now compile with warnings-as-errors and independently replay in the Lean kernel. The lower bound is actual CP length r plus integer residual energy E ≥ code cardinality for any projection-injective support with a balanced cut, positive d and integer Q≥2. The two `IsLeast` statements combine this lower bound and the actual Fourier witnesses for canonical OA9 at integer Q=d≥2, proving exact ordinary complex CP energy minima 1 and 2. Five named reports use standard axioms only. The [targeted replay receipt](evidence/matched-energy-exact-replay.log) does not claim a full live-tree replay, arbitrary OA normalization, packed-array or border-rank formalization. Original frozen certXiv source is unchanged.

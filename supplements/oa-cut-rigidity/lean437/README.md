@@ -89,3 +89,5 @@ were checked in this package; theorem reproducibility is not peer review.
 
 
 - [Fourier-completed canonical OA9 matched witnesses](current/FourierMatchedWitness.lean) verify actual ordinary complex CP≤8 at E=1 and CP≤7 at E=2 for every integer d≥2, with Q=d and explicit integral grid lifts. [Targeted compiler/kernel receipt](evidence/fourier-matched-witness-replay.log). The written optimality lower bound, arbitrary OA relabeling and packing, and border-rank statements are not machine claims in this module.
+
+- [Exact canonical matched CP energy](current/MatchedEnergyExact.lean) proves the actual `IsLeast` statements for losses one and two using [a generic projection-injective lower bound](current/GeneralEnergyLower.lean). Both compiled and individually kernel-replayed. General OA relabeling, packing and border claims remain written.
