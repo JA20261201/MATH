@@ -54,3 +54,8 @@ The new [FourierMatchedWitness.lean](current/FourierMatchedWitness.lean) was com
 ## End-to-end canonical matched minimum energies
 
 The [general energy-count lower bound](current/GeneralEnergyLower.lean) and [exact matched energy interface](current/MatchedEnergyExact.lean) now compile with warnings-as-errors and independently replay in the Lean kernel. The lower bound is actual CP length r plus integer residual energy E ≥ code cardinality for any projection-injective support with a balanced cut, positive d and integer Q≥2. The two `IsLeast` statements combine this lower bound and the actual Fourier witnesses for canonical OA9 at integer Q=d≥2, proving exact ordinary complex CP energy minima 1 and 2. Five named reports use standard axioms only. The [targeted replay receipt](evidence/matched-energy-exact-replay.log) does not claim a full live-tree replay, arbitrary OA normalization, packed-array or border-rank formalization. Original frozen certXiv source is unchanged.
+
+
+## Fixed intermediate precision: actual exact rank-seven witness
+
+The [fixed rational eight-term witness](current/IntermediateFixedWitness.lean) establishes the grid identity at d=16 and Q=32, residual energy 236<256, and complex CP≤8. The [fixed complex Fourier witness](current/IntermediateFixedFourierWitness.lean) supplies seven terms and a rank-seven triangular minor for the same tensor, proving actual ordinary complex CP rank exactly 7. Both compiled warnings-as-errors and independently replayed in the Lean kernel. The [targeted replay receipt](evidence/intermediate-fixed-replay.log) lists six named reports, all standard axioms. The general intermediate family and global energy optimum remain written/open as appropriate; no full live-tree replay claim in this receipt.

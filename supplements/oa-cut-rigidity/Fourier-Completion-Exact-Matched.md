@@ -31,3 +31,6 @@ For the lower bound flatten (first axis, first suffix axis) versus the remaining
 
 
 [Exact cyclotomic replay](../../check_matched_fourier.py) checks 99 actual Fourier decompositions over Q(ω), all 81 entries and all three balanced flattenings for each. This complements the analytic proof, not a global computational proof.
+
+
+The intermediate example at d=16, Q=32 described above now has a [kernel-replayed exact rank-seven proof](lean437/current/IntermediateFixedFourierWitness.lean), on the same fixed tensor with integral residual energy 236. This verifies ordinary complex CP minimality for that tensor, not the global error-energy minimum or the full intermediate parameter family.

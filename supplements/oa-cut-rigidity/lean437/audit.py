@@ -11,6 +11,7 @@ wanted.update({'SymmetryEnergy.full_rank_of_orbit_energy','OASupportRank.convolu
 wanted.update({'LongWalkSpectrum.exact_spectrum_medium','LongWalkSpectrum.optimal_energy_off_zero_medium_conditioned','LongWalkSpectrum.exact_spectrum_medium_conditioned_strict','OAGeneralCuts.exists_zero_medium_charge_conditioned','MatchedLayerWitness.exists_matched_rank_eight_energy_two'})
 wanted.update({'FourierMatchedWitness.exists_one', 'FourierMatchedWitness.exists_two'})
 wanted.update({'GeneralEnergyLower.rank_add_energy', 'MatchedEnergyExact.matched_one_exact', 'MatchedEnergyExact.matched_two_exact'})
+wanted.update({'IntermediateFixedWitness.exists_intermediate_d16', 'IntermediateFixedFourierWitness.exists_intermediate_seven', 'IntermediateFixedFourierWitness.actual_rank16_exact'})
 standard = {'propext', 'Classical.choice', 'Quot.sound'}
 logdir = Path(sys.argv[1])
 total = 0
