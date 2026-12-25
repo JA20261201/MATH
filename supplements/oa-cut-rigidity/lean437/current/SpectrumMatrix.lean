@@ -10,7 +10,9 @@ open Matrix Finset
 
 variable {ι : Type*} [DecidableEq ι] [Fintype ι]
 
-private lemma det_of_even_kernel {m : ℤ} (hm2 : 2 ≤ m) (M : Matrix ι ι ℤ)
+/-- If every integral kernel vector is coordinatewise divisible by an integer m ≥ 2,
+then there is no nonzero integral kernel vector, by infinite descent. -/
+theorem det_of_divisible_kernel {m : ℤ} (hm2 : 2 ≤ m) (M : Matrix ι ι ℤ)
     (h : ∀ x : ι → ℤ, M *ᵥ x=0 → ∀ i, m ∣ x i) : M.det ≠ 0 := by
   intro hm
   obtain ⟨v,hv,hM⟩ := Matrix.exists_mulVec_eq_zero_iff.mpr hm
@@ -47,7 +49,7 @@ empty index type is included. -/
 theorem diagonal_lift_det_ne_zero {p W : ℤ} {e : ℕ} (hp : Prime p) (hp2 : 2 ≤ p)
     (hW : p^e ∣ W) (a : ι → ℤ) (ha : ∀ i, ¬ p^e ∣ a i) (K : Matrix ι ι ℤ) :
     (diagonal a + W • K).det ≠ 0 := by
-  apply det_of_even_kernel hp2
+  apply det_of_divisible_kernel hp2
   intro x hker i
   by_contra hx
   apply ha i

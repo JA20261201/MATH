@@ -15,7 +15,7 @@ if [[ ${FETCH_CACHE:-0} == 1 ]]; then
 fi
 export LEAN_PATH="$TMP:$(lake env printenv LEAN_PATH)"
 # Kernel-check the complete Solution environment and audit actual declared results.
-for mod in Challenge OAGeneralCuts ModErrors OAEnergy OAGeneralRigidity OLS3Application TwoErrors ThreeSteps ThreeBlock ThreeRigidity OAEnergyThree OAGeneralPairBound OASmallPairBound OAThree OAThreeClosure ModThreeSteps ModThreeBlock ModThreeRigidity OAThreeModClosure OAK2FinitePatterns OAK2Transfer OAThreeComplete HighDistance HighDistanceAveraging ShadowBound ShadowAveraging SpectrumMatrix HighDistanceWitness HighDistanceSpectrum PlotkinBound RefinedPlotkin ShadowWeight ShadowFibers ListShadowIncidence ListShadowSpectrum FixedAlphabetCriterion VisibilityMean RefinedListShadow Solution; do
+for mod in Challenge OAGeneralCuts ModErrors OAEnergy OAGeneralRigidity OLS3Application TwoErrors ThreeSteps ThreeBlock ThreeRigidity OAEnergyThree OAGeneralPairBound OASmallPairBound OAThree OAThreeClosure ModThreeSteps ModThreeBlock ModThreeRigidity OAThreeModClosure OAK2FinitePatterns OAK2Transfer OAThreeComplete HighDistance HighDistanceAveraging ShadowBound ShadowAveraging SpectrumMatrix HighDistanceWitness HighDistanceSpectrum PlotkinBound RefinedPlotkin ShadowWeight ShadowFibers ListShadowIncidence ListShadowSpectrum FixedAlphabetCriterion VisibilityMean RefinedListShadow NoThreeWalkMatrix NoThreeWalkAfterDeletion LongJoinBound LongJoinAverage LongJoinCentral LongWalk LongWalkSpectrum LongJoinEnergy LongJoinPrune LongJoinExact LowCongruenceWitness Solution; do
   printf 'Compiling %s\n' "$mod"
   lean -DwarningAsError=true --root="$HERE/current" -o "$TMP/$mod.olean" "$HERE/current/$mod.lean" | tee "$TMP/$mod.log"
 done

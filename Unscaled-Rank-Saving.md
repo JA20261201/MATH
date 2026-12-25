@@ -400,3 +400,6 @@ The [automatic normalization theorem](supplements/unscaled-rank-saving/Automatic
 **仍待解决**　一般无缩放目标能否同时达到高度、误差和 $`2q/r+O(1)`$ 位？对二进单位权重、四条以上分支，不能仅通过优化第 5 节定义的星形分解达到这一目标；需要跳出该类。$`r=2`$ 时能否对任意有理对角型目标去除固定缩放？原两比特异或的 $`4/\sqrt Q`$ 严格误差问题也没有由此解决。
 
 **来源与分工**　沿用[降秩比例论文](Rank-Saving-Law.md)的双重误差模型、分块恒等式和下界。JA20261201 提出研究目标，GPT 完成推导、编程和起草。不主张首创。
+
+
+**Beyond sparse input architectures.** The independent written [critical dense normal-form theorem](supplements/unscaled-rank-saving/Critical-Dense-Normal-Form.md) treats real first-two-mode symmetric corrections under the critical height/small-error and low-first-unfolding-rank conditions. It derives finite rational normal directions and correction column spaces, and in the full-support limit a fixed rational regular nilpotent algebra. These are necessary structural constraints; no proof of the general optimal dyadic-grid precision is claimed.

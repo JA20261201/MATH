@@ -156,6 +156,9 @@
 
 **固定字母表与编码率。** [固定字母表定理](supplements/oa-cut-rigidity/Fixed-Alphabet-Visibility.md)与[双区域精化 Plotkin 界](supplements/oa-cut-rigidity/Refined-List-Shadow.md)现已在明确的有限条件下给出端到端 Lean 精确普通复 CP 秩谱，包括简明的二项式充分判据。即使 D≥k+1，固定字母表的单点出现率仍指数下降；固定 d 充分大维数具有全代价谱。固定超额距离下二元情形精确指数底数为 1/2，三元改进上界为 3√3/8（未证最优）。[编码率桥梁](supplements/oa-cut-rigidity/Visibility-Code-Rate-Bridge.md)给出真实出现率均值恒等式的 Lean 证明，并结合经典 TVZ 码显示不存在所有固定字母表统一小于 1 的指数底数。熵渐近、TVZ 推论及完全可见的字母表必要条件仍为书面证明。另有[原三误差精度下的四误差端点定理](supplements/oa-cut-rigidity/Four-Unit-Endpoint.md)覆盖所有 ≥8 的偶数阶、d≥3；[提高一阶整除精度](supplements/oa-cut-rigidity/Four-Unit-Stronger-Precision.md)覆盖所有 ≥4 的偶数阶。一般完整 OA 的全代价谱仍未解决。
 
+
+**完整正交阵：精度决定秩稳定与失稳。** [长连接秩谱](supplements/oa-cut-rigidity/Minimal-Distance-Long-Join-Spectrum.md)适用于最小码距 k+1，即使每个非支撑点在每个切分都可见；改为计数长距离残差对、删除其公共顶点，排除任意三边游走（含往返环）。在文中充分整除精度和指数级增长的误差对预算下，[平均剪枝精确普通 CP 谱](supplements/oa-cut-rigidity/lean437/current/LongJoinExact.lean)已完整 Lean 验证：任意符合条件的降秩次数 j 最小能量为 jd²，且等号时无非支撑残差。更精细的书面系数、边界秩及符号分类单独列明。[与维数无关的高精度定理及 Fourier 最优构造](supplements/oa-cut-rigidity/High-Precision-Uniform-Spectrum.md)给出另一套书面精确谱及线性 MDS 阵列真实非删除型最优残差（例如三元秩 9→6，d=3，能量 27，在充分高精度下最优）。相反，[弱整除八项见证](supplements/oa-cut-rigidity/TwoWord-Rank-Saving.md)在 d=8、Q=2 时把三元完整阵列秩从 9 降至至多 8，能量 40<64，[真实张量与 CP 因子已通过 Lean](supplements/oa-cut-rigidity/lean437/current/LowCongruenceWitness.lean)。[通用双码字替换及秩一位置编码基线](supplements/oa-cut-rigidity/Positional-Rank-One.md)解释了高精度条件不能随意省略。这些构造允许无限制的整除修正，尚未确定两类精度之间的最优界限。
+
 ## 有向三角形与 Caccetta–Häggkvist 猜想
 
 [English paper](CH-Three-Extra.md) · [新结果中文稿](CH-Three-Extra.zh-CN.md) · [不等大与有限阶](CH-Finite-and-Unequal.zh-CN.md) · [三块情形中文论文](CH-Three-Parts.zh-CN.md) · [前篇](CH-Partitions.zh-CN.md) · [Lean 源码索引](lean/README.md#directed-triangles) · [形式化范围](FORMAL-VERIFICATION.md#directed-triangles)
@@ -210,6 +213,8 @@
 **构造的极限**　[自适应星形分解障碍](Unscaled-Rank-Saving.md#adaptive-star-obstruction)证明：对于对角权的绝对值均为 2 的整数次幂、四条及以上分支，若两个输入相同且满足文中的整数互素和平衡条件，则即使节点随精度改变、输出任意，也不能以仅差常数的最优位数同时达到高度、误差最优量级。三条分支有可达构造。结论限制现有的单块 Walsh 构造，而非所有 CP 分解；纸面证明已独立复核，尚未 Lean 形式化。
 
 **整个双坐标构造类的障碍。** [自适应稀疏输入的自动规范化](supplements/unscaled-rank-saving/Automatic-Sparse-Inputs.md)取消公共星形输入原来需要的有理性和系数高度假设（包括最初不相同的复系数输入），并证明在临界原始高度下任意双坐标支撑图均被迫进入上述星形障碍。单纯重连稀疏图不足以走出旧构造，一般稠密分解仍开放。独立复核纸面证明，非 Lean 形式化。
+
+**临界高度稠密正规形（书面证明）。** [整数展开正规形](supplements/unscaled-rank-saving/Critical-Dense-Normal-Form.md)突破稀疏输入限制：对实数、前两输入对称、第一展开秩≤r、临界整数修正高度和小误差的序列，非对角展开精确秩为 r，极限核方向只有有限多个有理候选，且修正列空间也只有有限种。在核全支撑情形，取子序列后修正矩阵只能落在固定有理截断多项式（正则幂零）代数中，排除了该情形下的半单多特征代数路线。若再限制输出展开秩，还产生平衡符号数及偶数维判别式平方类条件。二进制网格、核部分支撑或不对称稠密 CP 情形未解决；独立书面复核，未作 Lean 形式化。
 
 ## 旧插值公式为什么需要放大目标
 
