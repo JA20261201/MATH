@@ -38,6 +38,8 @@
 
 **任意幂的新判别式资源：** [共享核格判别群分母](supplements/yeo-rank-drops/Common-Discriminant-Powers.md)给出新的高次幂下界；[嵌套 D₂ 转移惩罚](supplements/yeo-rank-drops/Nested-Discriminant-D2.md)进一步排除一个此前未排除的精确参数点，仍有其它未排除点。[任意幂嵌套传播](supplements/yeo-rank-drops/All-Power-Nested-Discriminant.md)用固定的图角度损失与不同层的商空间恢复逐级秩约束。三个普通数学证明均独立验收，精确测试点双环境一致，尚无新的全域闭合或 Lean 定理数。
 
+**投影余数结构与共享奇异值资源：** [投影余数秩界](supplements/yeo-rank-drops/Projection-Residue-Rank-Classes.md)证明 d4 时 J≤4 均可精确饱和，并给出任意判别群下的加权对角余数充分条件。[首幂共享判别式线性资源](supplements/yeo-rank-drops/Common-D1-Affine-Resource.md)保留双倍体积成本与零主空间秩，在 141 个原未排除精确测试点中再排除 31 个。[共享奇异值组的约束](supplements/yeo-rank-drops/Joint-Singular-Discriminant-Quotas.md)给出任意幂精确恢复体积与共享能量预算；所列有理诊断点仍通过这部分约束。均经独立数学及精确点复验，非全域证明或新增 Lean 验证。
+
 **[四分之一网格的三次降秩完整下界](supplements/yeo-rank-drops/Q31-Closure.md)** · [中文摘要与复验](supplements/yeo-rank-drops/README.md) · [Lean 验证范围](supplements/yeo-rank-drops/VERIFICATION.md#q31-closure)
 
 对 $`b=2,k=3`$，任意正整数精度 $`q`$ 和 $`n\ge3`$，我们证明 $`F_3(n;2,q)\ge3\min(\lceil q/2\rceil,16)`$。因此 q≥31 在所有维数精确代价为 48；q≤30 若三条路径放得下，则下界取等。Yeo 第 9 节中 d=4、k=3 的特定下界问题至此闭合。一般 b、k 以及路径放不下时的精确代价仍待研究。最后一段矩阵证明经过独立数学复核和精确有限行包络检查，尚非端到端 Lean 形式化。

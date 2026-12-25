@@ -216,3 +216,5 @@ Independent original-root q35 V8 replay subsequently completed with [exact recei
 [Rank-ratio 1.01 subclass](Q34-Rank-Ratio-101.md) complete segmented exact proof: native 300,000 prefix, native/V8 matched continuation 450,000 pending 15, and eight clipped roots closed in 45,480 visits both native/V8. All geometry/raw initialization/predicate changes independently audited; wider domain unfinished. [Exact high Smith compression](Exact-High-Smith-Compression.md) and [quadratic localization](Quadratic-Localization-Bound.md) independently reviewed ordinary proofs.
 
 [Common powers](Common-Discriminant-Powers.md), [nested D2](Nested-Discriminant-D2.md), [all-power nested propagation](All-Power-Nested-Discriminant.md) independently audited ordinary proofs. Both point diagnostics native/V8 outputs match exactly. No new full parameter coverage or Lean theorem.
+
+[Projection residue](Projection-Residue-Rank-Classes.md), [common D1 affine](Common-D1-Affine-Resource.md), [joint quotas](Joint-Singular-Discriminant-Quotas.md) independently audited. Diagnostic 801 finite points and separate exact rational j3 point match native/V8; no complete domain coverage or Lean.
