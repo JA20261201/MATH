@@ -36,9 +36,9 @@
 | 研究问题 | 上界构造 | 下界障碍 | 原问题与证明的衔接 |
 | --- | --- | --- | --- |
 | [算术矩阵高阶降秩](supplements/yeo-rank-drops/VERIFICATION.md) | Lean，路径构造与对角删除 | Lean，任意降秩次数的部分精度下界与等号判据 | 独立 4.34.1 包，实际整数和实数模型；高精度仍开放 |
-| [多切面精度保护](supplements/oa-cut-rigidity/VERIFICATION.md) | Lean，坐标分解达到支撑大小 | Lean，两格及三格误差下界（任意偶数阶） | 独立的 Lean 4.19.0 证明包，包含任意字母表转移和 OLS3 推论 |
+| [多切面精度保护](supplements/oa-cut-rigidity/VERIFICATION.md) | Lean，坐标分解达到支撑大小 | Lean，两格及三格误差下界（任意偶数阶） | 原 Lean 4.19.0 证明包保留；[4.37.1 迁移及四项独立题面](supplements/oa-cut-rigidity/lean437/README.md)，包含任意字母表转移和 OLS3 推论 |
 | [有向三角形](#directed-triangles) | Lean，双块、三块和多块的充分条件 | Lean，三层例子及判据取等 | 一般三块和无条件的任意多块仍未解决 |
-| [无缩放降秩](Unscaled-Rank-Saving.md) | Lean，所有 $`r\ge3`$ 的有理对角型目标 | Lean，高度与误差匹配，位数有缺口 | 主定理含原坐标下界及异或推论。有限精度参数另有分项证书 |
+| [无缩放降秩](Unscaled-Rank-Saving.md) | Lean，所有 $`r\ge3`$ 的有理对角型目标 | Lean，高度与误差匹配，位数有缺口 | 主定理含原坐标下界及异或推论。有限精度参数另有分项证书；[自适应星形障碍](Unscaled-Rank-Saving.md#adaptive-star-obstruction)仅有独立复核的纸面证明 |
 | [降秩定理 A、B](#rank-saving-law) | Lean，复 CP 分解和网格 | Lean，A 的三项下界及 B 的高度下界 | Lean，复边界秩到展开，再回到原坐标 |
 | [加权 Walsh 插值](Weighted-Walsh-Interpolation.md) | Lean，十五项有理节点构造与二进有理节点的一般构造 | Lean，七项、十五项与一般逐素数障碍 | 二进有理节点最小倍数已合并证明，参数对照见论文第 1、2 节 |
 | [拉丁方](#latin-square) | Lean，有限阿贝尔群的渐近构造 | Lean，定量下界 | 证明包内的展开和极限步骤 |
@@ -61,7 +61,7 @@
 
 [论文](supplements/oa-cut-rigidity/Simultaneous-Cut-Rigidity.md) · [证明范围与复验命令](supplements/oa-cut-rigidity/VERIFICATION.md) · [复编日志](supplements/oa-cut-rigidity/SUPPLEMENT-REPLAY.log)
 
-独立补充包使用 Lean 4.19.0，包含 21 个干净目录复编的模块，两条普通复 CP 最小秩定理端到端验证（四阶及以上）。四阶包含 625 个相等模式的内核检查和任意字母表的符号转移；本仓库默认的 4.37.1 CI 不覆盖此补充包。
+独立补充包使用 Lean 4.19.0，包含 21 个干净目录复编的模块，两条普通复 CP 最小秩定理端到端验证（四阶及以上）。四阶包含 625 个相等模式的内核检查和任意字母表的符号转移；原版保留，历史 CI 不覆盖 4.19.0 补充包。新版 [Lean 4.37.1 迁移](supplements/oa-cut-rigidity/lean437/README.md)以单独、可直接阅读的题面陈述完整数组和部分码的两条严格能量阈值，23 个模块（21 原模块、题面、解答）均已经空目录编译及逐模块内核复验。独立审查证据：[审查](supplements/oa-cut-rigidity/lean437/evidence/independent-audit.md)；[完整日志](supplements/oa-cut-rigidity/lean437/evidence/independent-v2-replay.log)。迁移是复现能力提升，不是新增数学结论。
 
 ## Directed triangles
 
@@ -255,7 +255,7 @@ python3 "$MATH_DIR/check_unscaled.py"
 - `precisionLaw` 在 $`H\le Mx`$ 时给出 $`1\le Wx\varepsilon`$。若还满足 $`x\varepsilon\le M`$，则对每个可用的网格指数 $`p`$ 有 $`2q\le r(p+a)`$。$`W,a`$ 与 $`q`$ 无关。
 - `WalshScale.shifted` 给出另一套网格。若需吸收 $`2^s`$，则 $`q\ge6+5s`$ 足够，位数为 $`s+2\lceil(q+s)/r\rceil`$。三比特中心化节点另有更小的构造门槛 $`q\ge15`$。
 
-**边界**　定理 B 对一般循环块只给出误差和位数的上界。45 倍的必要性已推广到[加权模板](Weighted-Walsh-Interpolation.md)，形式化按单个正交块陈述。构造可用于 $`q\ge15`$，七项最优性只保证对充分大的 $`q`$ 成立。[后续定理](Unscaled-Rank-Saving.md)已在模板之外去掉固定缩放，仍未判定一般无缩放分解的最优位数或所有有限 $`q`$ 的最优秩。
+**边界**　定理 B 对一般循环块只给出误差和位数的上界。45 倍的必要性已推广到[加权模板](Weighted-Walsh-Interpolation.md)，形式化按单个正交块陈述。构造可用于 $`q\ge15`$，七项最优性只保证对充分大的 $`q`$ 成立。[后续定理](Unscaled-Rank-Saving.md)已在模板之外去掉固定缩放，仍未判定一般无缩放分解的最优位数或所有有限 $`q`$ 的最优秩。[定理 4、5](Unscaled-Rank-Saving.md#adaptive-star-obstruction)限制自适应的平衡互素星形分解，并非一般 CP 位数下界；纸面证明已独立复核，使用 Schlickewei 子空间定理，未增加 Lean 声明或证书。
 
 [Quarter-grid three-drop closure](supplements/yeo-rank-drops/Q31-Closure.md): complete lower bound at b=2,k=3 by independently reviewed written proof. [Four new arithmetic checks](supplements/yeo-rank-drops/VERIFICATION.md#q31-closure) increase the separate pinned replay to 32 modules and 252 theorem objects, without claiming a complete machine-checked matrix proof.
 

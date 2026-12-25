@@ -150,7 +150,7 @@ Chronological proof notes: [wider three-drop interval](supplements/yeo-rank-drop
 
 [Paper](supplements/oa-cut-rigidity/Simultaneous-Cut-Rigidity.md) · [中文摘要](supplements/oa-cut-rigidity/研究摘要.md) · [Lean verification and reproduction](supplements/oa-cut-rigidity/VERIFICATION.md) · Unreviewed preprint
 
-For any finite high-distance support of even order $`2k\ge4`$ whose projection on each $`k`$ coordinates is injective, write $`A=T+QB+R/d`$ with integral $`B,R`$. Let $`d=a^b,Q=a^q`$ for any integer base $`a\ge2`$. The minimum ordinary complex CP rank is exactly the support size if $`q>b\ge1`$ and $`\sum R_x^2<3`$. Under $`q>2b`$, the same result holds with $`\sum R_x^2<4`$. Both are verified end-to-end in Lean 4.19.0, including the four-site case, in a separate pinned supplement. The OLS3 application gives minimum rank 9 at one fewer fractional bit with the original error budget; the previous matched-grid lower bound is separate.
+For any finite high-distance support of even order $`2k\ge4`$ whose projection on each $`k`$ coordinates is injective, write $`A=T+QB+R/d`$ with integral $`B,R`$. Let $`d=a^b,Q=a^q`$ for any integer base $`a\ge2`$. The minimum ordinary complex CP rank is exactly the support size if $`q>b\ge1`$ and $`\sum R_x^2<3`$. Under $`q>2b`$, the same result holds with $`\sum R_x^2<4`$. Both are verified end-to-end, including the four-site case. The original Lean 4.19.0 package remains frozen; the [Lean 4.37.1 migration](supplements/oa-cut-rigidity/lean437/README.md) exposes four independently readable exact-minimum statements and all 23 unpacked source modules, freshly compiled and replayed. The OLS3 application gives minimum rank 9 at one fewer fractional bit with the original error budget; the previous matched-grid lower bound is separate.
 
 ## Directed triangles and the Caccetta–Häggkvist conjecture
 
@@ -202,6 +202,8 @@ More generally, consider a target of dimension $`D=l(r+1)`$ that admits a diagon
 | Minimum fractional bits needed to attain both orders | $`2q/r-O(1)\le p_{\min}\le\min(q,3\lceil q/r\rceil)`$ |
 
 **Finite precision.** [Section 4 of the paper](Unscaled-Rank-Saving.md) gives parameters with a fixed number of extra bits. They guarantee relative error below $`1/2`$ for three-bit XOR from $`q=24`$ onward and for four-bit XOR from $`q=43`$ onward. These thresholds are sufficient. At $`q=43`$, the four-bit correction height is about $`1.64\times10^{65}`$. The main theorem is fully formalized. The [verification guide](FORMAL-VERIFICATION.md#rank-saving-law) details which finite-precision corollaries Lean covers.
+
+**Architecture limit.** The [adaptive star obstruction](Unscaled-Rank-Saving.md#adaptive-star-obstruction) shows that, for dyadic-unit diagonal weights and four or more leaves, the balanced primitive star with identical inputs cannot attain the optimal height and error orders with $`p\le2q/r+O(1)`$, even with adaptive nodes and arbitrary outputs. It applies to the existing one-block Walsh constructions, not to all CP decompositions. The three-leaf comparator attains the bounds. Written proof independently reviewed; not Lean formalized.
 
 ## Why the earlier interpolation formulas require scaling
 

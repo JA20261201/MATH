@@ -1,0 +1,31 @@
+"""Check all named axiom reports in a fresh per-module replay."""
+from collections import Counter
+from pathlib import Path
+import re
+import sys
+
+ROOT = Path(__file__).resolve().parent
+wanted = {f'OACutChallenge.{x}' for x in ('partial_two', 'full_two', 'partial_three', 'full_three')}
+standard = {'propext', 'Classical.choice', 'Quot.sound'}
+logdir = Path(sys.argv[1])
+total = 0
+for source in sorted((ROOT / 'current').glob('*.lean')):
+    expected = re.findall(r'^\s*#print axioms\s+([A-Za-z0-9_.]+)', source.read_text(), re.M)
+    log = (logdir / (source.stem + '.log')).read_text()
+    reports = re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", log)
+    remaining = list(reports)
+    for goal in expected:
+        matches = [i for i, (name, _) in enumerate(remaining) if name == goal or name.endswith('.' + goal)]
+        if len(matches) != 1:
+            raise SystemExit(f'{source.stem}: missing or ambiguous report for {goal}')
+        name, axioms = remaining.pop(matches[0])
+        extra = {x.strip() for x in axioms.split(',') if x.strip()} - standard
+        if extra:
+            raise SystemExit(f'{name}: non-standard axiom {extra}')
+        wanted.discard(name)
+        total += 1
+    if remaining:
+        raise SystemExit(f'{source.stem}: unexpected reports {remaining}')
+if wanted:
+    raise SystemExit(f'Missing flagship reports: {sorted(wanted)}')
+print(f'All {total} expected named axiom reports checked; four exact-minimum statements found.')

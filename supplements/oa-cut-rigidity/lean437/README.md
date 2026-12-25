@@ -1,0 +1,79 @@
+# Simultaneous-cut rigidity: a statement a reviewer can challenge
+
+This is a **migration and reproducibility artifact**, not a claim
+of a new bound, priority, or peer review. Upstream snapshot:
+[`JA20261201/MATH@afd7801`](https://github.com/JA20261201/MATH/tree/afd780120b072f83116dd69bbaf90d02aa3282bb/supplements/oa-cut-rigidity).
+The authors' original materials and receipts are preserved in the [parent supplement](../README.md). The [repository licence](../../../LICENSE) and [scope](../../../LICENSE-SCOPE.md) are unchanged; no external submission or relicensing is implied. See `STATUS.md` for exactly what was run.
+
+**Problem.** Index a complex tensor by words of length 2k (k≥2) over any finite
+alphabet. Start with the 0/1 indicator of a partial code: knowing *any* k
+coordinates identifies a codeword. A full array also realizes every k-tuple
+exactly once. How many rank-one tensors are necessary after a bounded
+perturbation and an unrestricted integer lift may be used together? Counting
+nonzeros or maximizing an individual flattening's rank does not, by itself,
+answer this question.
+
+**The exact claim.** There is one approximant A, with integer dA, of the form
+A = indicator + QB + E, where B is integer-valued. The witnesses B,E apply to
+every cut simultaneously. The cost r is the length of an ordinary complex CP
+decomposition (a sum of r products of one-coordinate functions). The theorems
+give the *minimum over admissible A*, not equality for every A.
+
+| Regime | Conditions | Minimum r |
+|---|---|---|
+| Partial array; scaled squared error <3 | integer m≥2, d≠0, m divides d, md divides Q | number of codewords |
+| Full array; scaled squared error <3 | integer m≥2, d=m^b, Q=m^q, 1≤b<q | alphabet size to power k |
+| Partial array; scaled squared error <4 | integer m≥2, d≠0, m divides d, md² divides Q | number of codewords |
+| Full array; scaled squared error <4 | integer m≥2, d=m^b, Q=m^q, 1≤b, 2b<q | alphabet size to power k |
+
+`PartialTwo` and `FullTwo` express the exact-CP-minimum consequence of
+the manuscript's Theorem 1; `PartialThree` and `FullThree` express that
+of Theorem 2. The original end-to-end proofs establish the balanced-cut
+argument internally; this independent challenge interface states the ordinary
+CP optimum, not a separately quantified nonsingular-minor claim. In these
+four statements m denotes the modulus/base (the manuscript calls the number
+of support words m). The OLS3 application is rebuilt and its printed axiom dependencies are
+inspected in its original module, outside the four general challenge statements.
+
+“Scaled squared error” means d² times the sum of |E(w)|² over **all** words.
+The hypotheses are sufficient; no sharp converse is claimed at equality,
+without divisibility, or for error ≥4. This is not a statement about border rank.
+
+**Proof idea and audit route.** The integer grid turns a small norm budget into
+at most two or three signed erroneous entries. A combinatorial argument chooses
+a balanced cut where these entries cannot form a specified directed path; the
+three-error, four-coordinate case transfers a 625-pattern kernel calculation.
+A determinant obstruction on that cut forces the rank lower bound. The support
+indicators give a decomposition attaining it. Thus choosing a good cut is a
+proof step, not an assumption that the tensor changes from one cut to another.
+
+1. Read `current/Challenge.lean` first: it imports **only Mathlib**, explicitly
+   defines the data, the budget, and CP rank, and states `PartialTwo`, `FullTwo`,
+   `PartialThree`, `FullThree` as least-element propositions. It does not
+   depend on the solution modules.
+2. Read `current/Solution.lean`: the attainment and lower-bound halves are each
+   supplied by substantive upstream end-to-end results: respectively
+   `OAGeneralRigidity.minimum_exact_{partial,power}` and
+   `OAThreeComplete.minimum_exact_{partial,power}`.
+3. To replay, obtain Mathlib commit `58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf`,
+   use the Lean 4.37.1 toolchain, and run
+   `FETCH_CACHE=1 bash replay437.sh /absolute/path/to/mathlib4`.
+   The script compiles the statement first, then all sources in dependency order
+   in a fresh directory, with warnings as errors, followed by an axiom audit
+   and kernel replay. The migrated proof sources are rebuilt; no cached project .olean files are used. The pinned Mathlib dependency .olean cache is reused.
+4. For the original 4.19.0 verifier, use the unmodified [parent guide](../VERIFICATION.md).
+
+**Useful next question, not an established result.** At scaled energy exactly
+4, an integral residual may contain one entry of magnitude 2 or four unit
+entries. Whether either mechanism *actually lowers the global CP minimum* is
+stronger than producing a bad cut; the same perturbation must work across all
+cuts. An explicit admissible lower-rank decomposition would disprove a
+candidate extension, whereas a failed enumeration would not prove it.
+
+For full per-module kernel replay and the wrong-minimum negative control, set
+`EXTRA_CHECKS=1` on the same replay command. The four flagship statements
+were checked in this package; theorem reproducibility is not peer review.
+
+[Independent evaluation](evidence/independent-audit.md) · [independent replay](evidence/independent-v2-replay.log). The audit refers to the original standalone v2 archive; the 23 mathematical source files in this directory are identical, while the repository representation avoids duplicating the frozen parent package. The repository CI replay checks all named axiom reports in addition to the four main conclusions.
+
+[Repository-layout replay](evidence/repository-replay.log) independently checks all 49 printed axiom reports and all 23 modules from fresh output directories. The additional [partial-code composite-base test](examples/NonFull.lean) is included in the extra semantic checks; see its independent audit above. The workflow runs the same pinned replay on the current Mathlib toolchain.

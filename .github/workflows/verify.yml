@@ -54,3 +54,8 @@ jobs:
           test "${#imports[@]}" -gt 0
           lake exe cache get "${imports[@]}"
           lake env python3 -I "$GITHUB_WORKSPACE/verify_lean.py"
+      - name: Replay OA cut-rigidity flagship on the same toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          FETCH_CACHE=1 EXTRA_CHECKS=1 bash "$GITHUB_WORKSPACE/supplements/oa-cut-rigidity/lean437/replay437.sh" "$RUNNER_TEMP/mathlib4"
