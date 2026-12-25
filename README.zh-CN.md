@@ -42,6 +42,8 @@
 
 **部分层判别式与更强图空间体积界：** [部分层传播](supplements/yeo-rank-drops/Common-Discriminant-Partial-Layer.md)适用于残余幂次秩比 Xʲ 高的情形，保留精确体积补偿并进一步加强 L₁ 下界。[首幂双倍体积及共享耦合分配](supplements/yeo-rank-drops/Doubled-First-Power-Discriminant.md)以严格 .00649 间隙排除前一有理诊断点，另一个点仍满足这些特定约束。[图空间归一化体积界](supplements/yeo-rank-drops/Graph-Normalized-Eta0-Stack.md)利用实际零列耦合能量 η₀，缩紧该点前三幂未过滤上界。普通证明经独立审核，精确点双环境复验，无无限制 q34 结论。
 
+**交叉分母与精确联合局部排除：** [交叉分母秩盈余界](supplements/yeo-rank-drops/Cross-Denominator-Rank-Surplus.md)把关键预算收紧为实际交叉块 dU 的分母群；dU 整数时 q34 达到饱和，并给出不能单靠小交叉能量控制分母群的反例族。[三幂联合 Farkas 局部盒证明](supplements/yeo-rank-drops/Q34-Coherent-Local-Box.md)用 20 个有理乘子排除五个参数各自 ±.00005 的整个区域（不论内部参数如何选择）。[共享对数精确诊断](supplements/yeo-rank-drops/Q34-Shared-Logs-Diagnostic.md)复现较强的 148 项约束旧见证及新图空间界对其的严格排除。均经独立数学及精确复验；一般 q34 尚未证明。
+
 **[四分之一网格的三次降秩完整下界](supplements/yeo-rank-drops/Q31-Closure.md)** · [中文摘要与复验](supplements/yeo-rank-drops/README.md) · [Lean 验证范围](supplements/yeo-rank-drops/VERIFICATION.md#q31-closure)
 
 对 $`b=2,k=3`$，任意正整数精度 $`q`$ 和 $`n\ge3`$，我们证明 $`F_3(n;2,q)\ge3\min(\lceil q/2\rceil,16)`$。因此 q≥31 在所有维数精确代价为 48；q≤30 若三条路径放得下，则下界取等。Yeo 第 9 节中 d=4、k=3 的特定下界问题至此闭合。一般 b、k 以及路径放不下时的精确代价仍待研究。最后一段矩阵证明经过独立数学复核和精确有限行包络检查，尚非端到端 Lean 形式化。

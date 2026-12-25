@@ -115,3 +115,5 @@ The actual open question is from Junho Yeo, [The First Two Rank Drops under a No
 **Projection residue and stronger shared discriminant:** [J≤4 and fractional row criteria](Projection-Residue-Rank-Classes.md), [doubled first-power affine resource](Common-D1-Affine-Resource.md) and [shared singular-group quotas](Joint-Singular-Discriminant-Quotas.md). Exact tests confirm added prunes and remaining unexcluded parameters; still no unrestricted q34 proof.
 
 **Partial-layer determinant and shared null-column coupling:** [all-rank-gap partial compensation](Common-Discriminant-Partial-Layer.md), [doubled first-power allocation](Doubled-First-Power-Discriminant.md), [η₀ graph-normalized stack](Graph-Normalized-Eta0-Stack.md). Exact diagnostic exclusions and remaining point-specific slack, not domain-wide closure.
+
+**Cross denominator and coherent local box:** [cross-denominator rank bound](Cross-Denominator-Rank-Surplus.md), [exact five-dimensional local-box exclusion](Q34-Coherent-Local-Box.md) and [shared-log diagnostic point](Q34-Shared-Logs-Diagnostic.md). Center and robust-box dual strictly pass; general q34 remains open.

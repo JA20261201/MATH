@@ -220,3 +220,5 @@ Independent original-root q35 V8 replay subsequently completed with [exact recei
 [Projection residue](Projection-Residue-Rank-Classes.md), [common D1 affine](Common-D1-Affine-Resource.md), [joint quotas](Joint-Singular-Discriminant-Quotas.md) independently audited. Diagnostic 801 finite points and separate exact rational j3 point match native/V8; no complete domain coverage or Lean.
 
 [Partial-layer shared discriminant](Common-Discriminant-Partial-Layer.md), [doubled-group resource](Doubled-First-Power-Discriminant.md), [graph-normalized stack](Graph-Normalized-Eta0-Stack.md) independently audited; exact diagnostic scripts native/V8 match. No new Lean or complete q34 domain claim.
+
+[Cross denominator and chain limitation](Cross-Denominator-Rank-Surplus.md) independent ordinary proof audit. [Exact local box](Q34-Coherent-Local-Box.md) independent native/V8 center and box exact replay, rational Farkas support signs checked (20 weights, 22 columns). [Shared-log diagnostic](Q34-Shared-Logs-Diagnostic.md) 148 checks native/V8 equal, exact new stack exclusion. No general q34 or added Lean theorem.
