@@ -55,3 +55,5 @@ All constants and inequalities are elementary.
 A new dimension-free exact localization property for integer matrices close in squared Frobenius energy to a scaled orthogonal projection. It uses the integral quadratic identity A(A+dI), not just spectral approximation. Constants are deliberately crude. At d=4, K_d=33,509; useful as a structural finite-core bound, not numerically competitive with q34 rank-volume resources. This is **not** a proof of the saturation problem at q34. The next section gives an explicit bounded-dimensional quotient sufficient to retain finite high factors with one d-power loss, not exact equality.
 
 The explicit follow-on [localized integral quotient](Localized-Integral-Quotient.md) supplies the promised finite-rank lattice presentation and shows that each finite Smith factor at exponent b+q gives at least the same count at exponent q in the quotient. It does not assume integral orthogonal splitting or preserve Euclidean energy automatically.
+
+A subsequent [sharper quadratic bound](Quadratic-Localization-Bound.md) reduces the coordinate-support constant from 33,509 to 220 at d=4, with proof using only good outside vertices.

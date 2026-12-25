@@ -63,3 +63,5 @@ The snake lemma applied to 0→L→Λ→Λ/L→0 with C actions gives a map coke
 Indeed quotient by image of the active d^j torsion map is a quotient of T/im(T_L), of order at most 2^nu_2 I. This is a quantitative local restriction comparison; the quotient construction of sections 2–3 is usually stronger because the high-exponent shift is only b rather than a potentially large discriminant.
 
 Both formulations explicitly account for nonintegral gluing. Do not replace finite-index direct sums by integral direct sums without checking I=1, or claim equality of Smith factors. No native computer/Codex/Lean run is needed for these elementary exact arguments.
+
+The later [exact high 2-primary compression](Exact-High-Smith-Compression.md) preserves finite exponents above b exactly by including a bounded set of exterior coupling classes, obtainable using rational lattice operations and base-d arithmetic. That theorem is distinct from the F,B-only quotient comparison above.

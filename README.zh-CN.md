@@ -34,6 +34,8 @@
 
 **核格扭结量惩罚与精确局部化：** [非正交格拼接与斜对称体积下界](supplements/yeo-rank-drops/Kernel-Discriminant-Torsion-Penalty.md)为首个未过滤转移提供严格扣减项，原来可行的有理松弛见证现已被精确排除，但还有其它松弛参数未排除。[剩余矩阵的稀疏坐标局部化](supplements/yeo-rank-drops/Sparse-Residual-Localization.md)把任意维数的剩余修正严格限制在 O_d(R) 个坐标内；[显式整数格商](supplements/yeo-rank-drops/Localized-Integral-Quotient.md)只依赖局部块，高位有限 Smith 因子计数至多损失 b 位精度。书面数学证明与精确点复验均通过独立审计；一般 q34 尚未闭合，没有新增 Lean 定理数。
 
+**q34 精确子类扩展与高阶 Smith 精确压缩：** [r₁≤1.01R](supplements/yeo-rank-drops/Q34-Rank-Ratio-101.md)时任意维数任意次数均精确饱和，尤其 s≤H/12。八个截断区间的 45,480 个精确节点双环境通过；一般 q34 下界提高到 min(16k, floor(505344k/32491)+1)，另有加性改进。[高阶有限 2-主 Smith 因子的精确压缩](supplements/yeo-rank-drops/Exact-High-Smith-Compression.md)仅需有界表示和基础模数的外部拼接信息，并非保能量归约。[二次阶局部化界](supplements/yeo-rank-drops/Quadratic-Localization-Bound.md)把 d4 坐标常数降到 220。独立审计通过；更宽区间和一般 q34 尚未解决。
+
 **[四分之一网格的三次降秩完整下界](supplements/yeo-rank-drops/Q31-Closure.md)** · [中文摘要与复验](supplements/yeo-rank-drops/README.md) · [Lean 验证范围](supplements/yeo-rank-drops/VERIFICATION.md#q31-closure)
 
 对 $`b=2,k=3`$，任意正整数精度 $`q`$ 和 $`n\ge3`$，我们证明 $`F_3(n;2,q)\ge3\min(\lceil q/2\rceil,16)`$。因此 q≥31 在所有维数精确代价为 48；q≤30 若三条路径放得下，则下界取等。Yeo 第 9 节中 d=4、k=3 的特定下界问题至此闭合。一般 b、k 以及路径放不下时的精确代价仍待研究。最后一段矩阵证明经过独立数学复核和精确有限行包络检查，尚非端到端 Lean 形式化。
