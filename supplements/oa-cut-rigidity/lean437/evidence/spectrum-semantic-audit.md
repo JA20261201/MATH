@@ -1,0 +1,10 @@
+# Semantic audit of the rank-energy spectrum
+
+Independent re-reading of the statements and proofs (2026-12-25), separate from the compiler check.
+
+- `HighDistanceSpectrum.exact_spectrum` and `HighDistanceSpectrum.exact_spectrum_shadow_one` quantify over actual complex tensor functions and `CPAtMost`, the finite sum of products of one-coordinate functions. The error cost is the actual sum of squares of integer residual coordinates.
+- The model is the entrywise identity dV=dT+R+dQB with one shared pair of integral witnesses B,R over all words, not witnesses chosen separately for cuts. The prime-power hypothesis p^e divides dQ, p≥2, p^e≥2d, d>0 is the stated divisibility regime. Allowing Q=0 in Lean is harmless and slightly stronger than the written Q≠0 setup.
+- The lower-bound proof charges bad diagonal sites and touched rows, deletes both, and shows the surviving actual integer principal submatrix is nonsingular by prime-power cancellation and descent on a kernel vector. The map into complex matrices and scaling preserve the rank; the actual CP decomposition bounds it. No matrix nonsingularity/rank hypothesis is smuggled into the final theorem.
+- The upper witness explicitly deletes j of the actual support words. Its residual is −d exactly at those coordinates, with B=0, energy jd² and a coordinate CP decomposition of length |C|−j.
+- In the sharp-distance case the selected-cut incidence estimate is derived for 2s<k. In the one-step shadow case s+1<k and the stated cross-multiplied binomial condition suffice, by actual mandatory-site injection plus complement pairing and averaging.
+- These checks validate the ordinary complex CP exact spectrum in the two stated regimes. Border rank, strict optimizer classification, sharp occurrence attainment, general multi-step/full-shadow estimates, and fixed-alphabet list-shadow are separate written proofs; they are not claimed to be kernel-proved. The mathematical audit does not establish publication priority or substitute for peer review.
