@@ -2,7 +2,7 @@
 
 JA20261201 and GPT · 25 December 2026 · Independent research, not peer reviewed. No priority claim.
 
-This is a fixed-k result only, not unrestricted q32 and not exact F4=64. Independent mathematical and source audit passed, and native exact replay matched the hosted counts. The upper diagonal-deletion witness gives F4≤64.
+**Historical result:** This document records the former fixed-k gap. The [Round 78 triple-null theorem](Triple-Null-Full-Length.md) now excludes E=63 and gives unrestricted F4=64 for every n≥4 and q≥32. The original proof below was not itself an exact F4=64 proof. Independent mathematical and source audit passed, and native exact replay matched the hosted counts. The upper diagonal-deletion witness gives F4≤64.
 
 Combine Sections 1–3 in [structural reduction](Q32-Fourth-Drop-Structural-Reduction.md) (exact integral tuple reduction, excluded a>s, all s1 excluded) with the following E62,s2 argument. At E≤62, s3 excluded by q35 ratio simulation; s0 impossible nonsingular. Thus only E62,s2,a=s=2,H2,R30 remains. Work weak connected as usual: if every block h_i≤3, existing exact d4 k≤3 q32 lower contradicts E<64. Otherwise restrict to one h=4 block, not increasing E; lower E already excluded by preceding reductions, so E62. −4 semisimple, local W15/W28 Gram lemma gives w=E−rank A≥28 (if multiplicity split into two SCCs, w≥30). Rank X=r=E−w−2≤32.
 
