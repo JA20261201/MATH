@@ -8,7 +8,7 @@ Let A be an integral m by m matrix with no zero rows or columns, d≥2 an intege
 
 Here is a slightly more precise inequality. Denote by s the number of singular squares at least D and let κ=(1+1/d)/2. Then
 
-    2(e−m) ≥ D g + [D−1−κ/(1−κ)](s−g).
+    2(e−m) ≥ D g + [D−1−κ/(1−κ)] · (s−g).
 
 The coefficient in square brackets is nonnegative for d≥2: (d²−1)(d−1)≥d+1 is equivalent to (d−1)²≥1. And s≥g, by min–max on the genuine eigenspace of A at −d.
 
@@ -103,3 +103,5 @@ Independent AI mathematical reviews checked the bipartite and square-label proof
 The [finite support-count module](../../lean/StarSupportCounts.lean) proves the conditional integer per-piece bounds, summation over finite lists, combination with given half-star or trace inequalities, and the sharper arithmetic excess. It has nine theorem axiom reports with exactly standard axioms, and [actual compiler/kernel replay](evidence/star-support-lean-replay.log) under Lean 4.37.1. The inputs concerning graph connectivity, Perron-Frobenius, singular-value counts, eigenspaces, Smith factors and the analytic constants are not formalized by this module.
 
 A sharp example for the excess coefficient, not a q33 extremizer: take the negative adjacency matrix of the undirected star with D=d² leaves, on the common D+1 labels. The two oppositely oriented bipartite good stars give e=2D, m=D+1, g=1, s=2. Both sides of the stronger inequality in §4 equal 2D−2. [Exact rational inertia test](evidence/square-star-matrix-exact.py) and [receipt](evidence/square-star-matrix-exact.log) verify this for d=2,3,4 along with 68 active square test matrices; the script also checks the K5 doubled circulation counts from the cographic companion. No completeness claim for these tests.
+
+**Later strengthening.** [Round 70 comparison](Entropy-Norm-Q33-Comparison.md) gives the stronger unrestricted 4.914g ratio, [quarter support](Quarter-Unit-Square-Support.md) and [linear-in-base support](Linear-High-Base-Square-Support.md) strengthen the active-square coefficient, and [path ranges](Projection-Entropy-Path-Ranges.md) enlarge the original all-k results.

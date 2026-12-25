@@ -353,3 +353,7 @@ python3 "$MATH_DIR/check_unscaled.py"
 
 
 [Square support count addendum](supplements/yeo-rank-drops/VERIFICATION.md#square-support-new-gram-and-cofactor-height): [StarSupportCounts.lean](lean/StarSupportCounts.lean), nine conditional piece/list/counting and aggregate-inference theorem reports, Lean 4.37.1 compiler and kernel replay verified with standard axioms only. This does not formalize the spectral/graph input or entire matrix proof. The new unrestricted q33 ratio condition and original exact path ranges are independent written proofs with exact rational verification; general q33 remains open.
+
+## Joint projection entropy and norm transfer (round 70)
+
+[JointSupportCounts.lean](lean/JointSupportCounts.lean) (18 reports) and [NormOrbitTransferCounts.lean](lean/NormOrbitTransferCounts.lean) (3 reports) add conditional arithmetic only: finite support/Gram summation, weak-block transfer, feedback and maximal-minor count arithmetic, three strict active-square ledgers, the two-choice cofactor payment, and scaled integer norm/affine ratio implications. Both modules compiled with warnings as errors and passed actual Lean 4.37.1 kernel replay; 20 reports have the standard axiom list and one is axiom-free. [Compiler and kernel receipts](supplements/yeo-rank-drops/VERIFICATION.md#projection-entropy-norm-and-cofactor). No end-to-end formalization of the underlying graphs, spectral order, logarithmic, determinant-entropy, Smith or orbit arguments. The unrestricted q33 problem remains open.

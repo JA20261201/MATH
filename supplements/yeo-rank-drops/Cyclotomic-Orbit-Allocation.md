@@ -22,3 +22,5 @@ Ordinary mathematics plus exact rational verification; not a full Lean proof. Th
 
 
 [Reproducible exact certificate](evidence/cyclotomic-orbit-exact.py) and [native receipt](evidence/cyclotomic-orbit-exact.log). The written proof and every rational covering comparison were independently reviewed and replayed. No new end-to-end Lean validation.
+
+**Later degree-free progress.** [Reciprocal-resultant entropy](Reciprocal-Orbit-Entropy.md) gives a degree-free allowance and degree 46 exact payment; [norm-aware transfer](Norm-Orbit-Transfer.md) retains the norm budget to remove the allowance globally and validates a distinct small-x slope for the five-factor Gram function.
