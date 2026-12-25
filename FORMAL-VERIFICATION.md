@@ -361,3 +361,9 @@ python3 "$MATH_DIR/check_unscaled.py"
 ## Strong joint support–orbit and forest repayment (round 71)
 
 [Cycle71Counts.lean](lean/Cycle71Counts.lean) proves eight conditional arithmetic implications (forest repayment/size and zero-transport case, joint budget, conservative scaled affine envelope, strict 3.965 comparison, additivity, localized cancellation). All eight have standard axiom lists and passed warnings-as-errors Lean 4.37.1 compilation and independent kernel replay. [Compiler and kernel receipts](supplements/yeo-rank-drops/VERIFICATION.md#strong-joint-support-orbit-and-generator-localization). The real/logarithmic support and spectral inequalities, forest/primary lattice proofs, and matrix/group theorem are premises, not formally derived by this module.
+
+## Capped composition and subcritical Smith reserve (round 72)
+
+[Cycle72Deficit.lean](lean/Cycle72Deficit.lean) contains five conditional integer implications from the joint-affine and subcritical-profile premises: integrality, the deficit envelope, its uniform floor, local small-nullity implications, and the nullity-two necessary cases. All five compiled with warnings as errors and independently passed leanchecker under Lean 4.37.1; see [receipt](supplements/yeo-rank-drops/evidence/cycle72-deficit-lean.log). No end-to-end Lean proof of the matrix, modular group, or analytic theorem is claimed.
+
+[Cycle72Continuous.lean](lean/Cycle72Continuous.lean) derives eight conditional integer consequences of the new transfer-gap inequality, including the full profile rebate, uniform floor and exact fixed-drop implication through twelve. All eight passed warnings-as-errors compilation and kernel replay with only standard axiom reports ([receipt](supplements/yeo-rank-drops/evidence/cycle72-continuous-lean.log)). The continuous interval forest and its mathematical premises are not formalized by this module.
