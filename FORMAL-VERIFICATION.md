@@ -405,3 +405,7 @@ python3 "$MATH_DIR/check_unscaled.py"
 ## Round 81: exact eighth drop and all-reserve local slack
 
 [Cycle81Final.lean](lean/Cycle81Final.lean) verifies four conditional integer consequences: exact eighth-drop lower bound, one-bit local-slack composition, the finite local decision domain, and ninth-drop boundary reduction. [Pinned compiler/kernel receipt](supplements/yeo-rank-drops/evidence/Cycle81Final.log), no additional axioms beyond the standard Lean axioms. The [matrix proof](supplements/yeo-rank-drops/Ideal-Eighth-Final.md), scalar inequalities and full exact forests remain written/computer-assisted proofs, not end-to-end Lean.
+
+## Round 82: ninth near-saturation and general four-nullity structure
+
+[Cycle82Local.lean](lean/Cycle82Local.lean) checks five conditional integer consequences: all-four local length, single-four composition, zero-slack large reserve, ninth lower bound and the last ninth parameter branch. [Official compiler/kernel receipt](supplements/yeo-rank-drops/evidence/Cycle82Local.log). The [written and finite-cover theorem](supplements/yeo-rank-drops/Ideal-Ninth-Near.md) is not a full matrix Lean formalization, and does not close the remaining E143 branch.

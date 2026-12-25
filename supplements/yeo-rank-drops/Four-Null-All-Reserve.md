@@ -23,3 +23,5 @@ The independent replay uses an even weaker bound, ln G≤4ln16+w−60 by ln t≤
 **Composition.** When at most one singular strong diagonal block has semisimple nullity four and every other singular strong block has nullity at most three, the previous [full local theorem through three](Triple-Null-Full-Length.md) and [arbitrary-coupling composition](SCC-Primary-Composition.md) give L32(C)≤2E+1. Hence h high factors imply E≥16h by integrality. More generally if there are t such nullity-four blocks and no other singular block exceeds nullity three, L32(C)≤2E+t. This proves the ideal lower bound in the one-block class, not in arbitrary nullity. The diagonal deletion witness attains 16h. By monotonicity of normalized clipped length the one-block ideal lower bound extends to q≥32.
 
 [Conditional integer implications](../../lean/Cycle81Final.lean) · [compiler and kernel receipt](evidence/Cycle81Final.log).
+
+**Later extensions:** [nonsemisimple four-nullity](Defective-Four-All-Reserve.md) removes semisimplicity from the all-reserve one-bit bound; [large-reserve result](Four-Null-Large-Reserve.md) improves it to zero local slack for semisimple R≥48.
