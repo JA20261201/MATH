@@ -152,6 +152,8 @@
 
 任意偶数阶 $`2k\ge4`$、任意 $`k`$ 坐标投影均单射的有限高距离支撑，令 $`A=T+QB+R/d`$，$`B,R`$ 为整数张量，$`d=a^b,Q=a^q`$，底数 $`a\ge2`$ 可为任意整数。当 $`q>b\ge1`$ 且 $`\sum R_x^2<3`$，最小复 CP 秩恰等于支撑大小；若 $`q>2b`$，残差平方和小于 4 仍成立。两条定理（包括四阶）已经端到端验证。原 Lean 4.19.0 证明包完整保留；[Lean 4.37.1 迁移](supplements/oa-cut-rigidity/lean437/README.md)提供四个独立可读的最小秩命题和全部 23 个展开源码模块，均已重新编译和内核复验。OLS3 保持原误差预算、少一位精度时最小秩为 9；之前同精度的下界是另一项结果。
 
+**新的一般精确降秩代价谱。** [高距离增益及秩—能量定理](supplements/oa-cut-rigidity/Excess-Distance-Rank-Spectrum.md)证明更高码距带来的切面误差出现率下降；在高距离区间得到锐利的单点组合常数。在文中明确的码距与精度条件下，**任意降秩次数 j 的最小整数网格误差能量均恰为 j·d²**（复边界秩也成立）；严格条件且 |Q|≥3 下，最优误差只能删去码字。显式二次多项式求值码有 M³ 个非对角支撑点，d=Q=4 时精确代价为 16j。[真实切面计数定理](supplements/oa-cut-rigidity/lean437/current/HighDistance.lean)已编译和内核复验；完整秩—能量曲线为独立复核的书面证明。另有[原三误差精度下的四误差端点定理](supplements/oa-cut-rigidity/Four-Unit-Endpoint.md)覆盖所有 ≥8 的偶数阶、d≥3；[提高一阶整除精度](supplements/oa-cut-rigidity/Four-Unit-Stronger-Precision.md)覆盖所有 ≥4 的偶数阶。一般完整 OA 的全代价谱仍未解决。
+
 ## 有向三角形与 Caccetta–Häggkvist 猜想
 
 [English paper](CH-Three-Extra.md) · [新结果中文稿](CH-Three-Extra.zh-CN.md) · [不等大与有限阶](CH-Finite-and-Unequal.zh-CN.md) · [三块情形中文论文](CH-Three-Parts.zh-CN.md) · [前篇](CH-Partitions.zh-CN.md) · [Lean 源码索引](lean/README.md#directed-triangles) · [形式化范围](FORMAL-VERIFICATION.md#directed-triangles)
@@ -204,6 +206,8 @@
 **有限精度**　[论文第 4 节](Unscaled-Rank-Saving.md)另给出带固定附加位数的参数。三比特从 $`q=24`$、四比特从 $`q=43`$ 起，相对误差均小于 $`1/2`$。这是充分条件。四比特在起点的修正高度约为 $`1.64\times10^{65}`$。主定理已完整形式化，有限精度推论的 Lean 覆盖范围见[核验说明](FORMAL-VERIFICATION.md#rank-saving-law)。
 
 **构造的极限**　[自适应星形分解障碍](Unscaled-Rank-Saving.md#adaptive-star-obstruction)证明：对于对角权的绝对值均为 2 的整数次幂、四条及以上分支，若两个输入相同且满足文中的整数互素和平衡条件，则即使节点随精度改变、输出任意，也不能以仅差常数的最优位数同时达到高度、误差最优量级。三条分支有可达构造。结论限制现有的单块 Walsh 构造，而非所有 CP 分解；纸面证明已独立复核，尚未 Lean 形式化。
+
+**整个双坐标构造类的障碍。** [自适应稀疏输入的自动规范化](supplements/unscaled-rank-saving/Automatic-Sparse-Inputs.md)取消公共星形输入原来需要的有理性和系数高度假设（包括最初不相同的复系数输入），并证明在临界原始高度下任意双坐标支撑图均被迫进入上述星形障碍。单纯重连稀疏图不足以走出旧构造，一般稠密分解仍开放。独立复核纸面证明，非 Lean 形式化。
 
 ## 旧插值公式为什么需要放大目标
 

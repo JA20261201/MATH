@@ -6,6 +6,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parent
 wanted = {f'OACutChallenge.{x}' for x in ('partial_two', 'full_two', 'partial_three', 'full_three')}
+wanted.add('OAGeneralCuts.surviving_count_bound')
 standard = {'propext', 'Classical.choice', 'Quot.sound'}
 logdir = Path(sys.argv[1])
 total = 0
@@ -28,4 +29,4 @@ for source in sorted((ROOT / 'current').glob('*.lean')):
         raise SystemExit(f'{source.stem}: unexpected reports {remaining}')
 if wanted:
     raise SystemExit(f'Missing flagship reports: {sorted(wanted)}')
-print(f'All {total} expected named axiom reports checked; four exact-minimum statements found.')
+print(f'All {total} expected named axiom reports checked; four exact-minimum statements and the high-distance incidence bound found.')

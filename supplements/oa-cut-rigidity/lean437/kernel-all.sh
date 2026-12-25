@@ -6,4 +6,4 @@ for f in "$HERE"/current/*.lean; do
   mod=$(basename "$f" .lean)
   leanchecker -v "$mod"
 done
-printf 'ALL_23_MODULES_REPLAYED\n'
+printf 'ALL_CURRENT_MODULES_REPLAYED\n'
