@@ -56,6 +56,8 @@
 
 **高秩比 q34 完整证明：** [全高秩比区域定理](supplements/yeo-rank-drops/Q34-High-Rank-Ratio.md)证明 b1≥1.12 时任意维数、降秩次数均达到饱和；19,087 次精确访问、9,543 次细分、零未决。结合已有 b1≤1.01 的定理，一般问题只剩 1.01<b1<1.12。[反向有理两对数](supplements/yeo-rank-drops/Reverse-Rational-Two-Log.md)、[半根敏感三对数](supplements/yeo-rank-drops/Half-Root-Active-Rank-Three-Log.md)、[完整 Gram 的 Schur 余式](supplements/yeo-rank-drops/Active-Half-Root-Schur-Resultant.md)给出经审核的新约束。并非一般 q34 或新增 Lean 定理。
 
+**有效 Gram 缺根不超过二：任意维数、任意降秩次数。** [完整子类定理](supplements/yeo-rank-drops/Q34-Effective-Gram-Two-Saturation.md)去掉了此前秩盈余至多一的限制；剩余 107 个归一化整数参数森林全部严格排除，共 10,421 个根盒、39,679 次精确访问、14,629 次细分、零未决。原生与独立托管精确复算逐项一致。没有限制耦合块 U 的秩；一般 q34 仍未完整证明，未新增 Lean 定理。
+
 **[四分之一网格的三次降秩完整下界](supplements/yeo-rank-drops/Q31-Closure.md)** · [中文摘要与复验](supplements/yeo-rank-drops/README.md) · [Lean 验证范围](supplements/yeo-rank-drops/VERIFICATION.md#q31-closure)
 
 对 $`b=2,k=3`$，任意正整数精度 $`q`$ 和 $`n\ge3`$，我们证明 $`F_3(n;2,q)\ge3\min(\lceil q/2\rceil,16)`$。因此 q≥31 在所有维数精确代价为 48；q≤30 若三条路径放得下，则下界取等。Yeo 第 9 节中 d=4、k=3 的特定下界问题至此闭合。一般 b、k 以及路径放不下时的精确代价仍待研究。最后一段矩阵证明经过独立数学复核和精确有限行包络检查，尚非端到端 Lean 形式化。
