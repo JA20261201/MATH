@@ -2,6 +2,8 @@
 
 JA20261201 and GPT · Written proof and exact finite certificate with independent replay. Not peer reviewed, no priority claim.
 
+**Historical stage, now closed by [Round 80](Ideal-Seventh-Final.md): F₇=112 for every n≥7 and q≥32.** This document preserves the earlier E110 proof.
+
 For q=32, every n≥7, the [finite-Smith-gap theorem](Ideal-Two-Finite-Drops.md) restricts any hypothetical counterexample E≤111,h≥7 to global true nullity s=4 and H=h−s=3, with (E,R)=(110,46) or (111,47). This follows directly from s≥4,H≥3,R>15H and E=16s+R. The two cases are not themselves counterexamples.
 
 **Defective exceptional spectrum, both energies.** By Schur, algebraic multiplicity a≤6. If a>s, then a≥5 and the global Gram surplus satisfies w≥13a+2≥67 by the [all-multiplicity Gram theorem](Local-Gram-Surplus-All-Multiplicity.md). Hence the rank r of X in the true-kernel orthogonal split is at most E−67−4=R−7. As in the [earlier structural transfer](Q32-Fourth-Drop-Structural-Reduction.md), X has an eigenvalue −4; its largest singular value is at least four. The first transfer volume is at least 2^(32H)=2^96. The squared unfiltered volume cap is

@@ -397,3 +397,7 @@ python3 "$MATH_DIR/check_unscaled.py"
 ## Round 79: the ideal fifth and sixth drops
 
 [Cycle79Ideal.lean](lean/Cycle79Ideal.lean) proves eight conditional integer consequences: the ideal general lower bound, fifth-drop lower bound, sixth-boundary reduction, local integer slack, finite Smith gap, sixth-drop consequence, seventh-boundary reduction and seventh near-saturation consequence. [Official compiler and kernel receipt](supplements/yeo-rank-drops/evidence/Cycle79Ideal.log). The q34 resource simulation, matrix inequalities and finite interval certificate are not formalized end-to-end.
+
+## Round 80: exact seventh and near eighth drops
+
+[Cycle80Final.lean](lean/Cycle80Final.lean) checks six conditional integer implications: seventh exact, local slack composition, shared glue, capped nil glue, eighth-boundary and eighth near-saturation. [Compiler and kernel receipt](supplements/yeo-rank-drops/evidence/Cycle80Final.log). The analytic and exact-cover arguments remain written/computer-assisted proofs, not end-to-end Lean matrix proofs.
