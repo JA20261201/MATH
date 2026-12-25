@@ -17,3 +17,5 @@ The characteristic polynomial is the product over the strong diagonal blocks. Th
 Both pure and mixed cases are impossible, so E≥144. Increasing q restricts the feasible set and the same diagonal witness works at every q≥32. This finishes the ninth fixed rank drop. The arbitrary-k ideal cutoff at q32 remains an open problem.
 
 [Conditional integer implications](../../lean/Cycle83Final.lean) · [compiler/kernel receipt](evidence/Cycle83Final.log) · [independent proof and source audit](evidence/cycle83-independent-audit.md). The analytic, lattice and finite-cover arguments are independently checked written/computer-assisted mathematics, not complete matrix Lean formalization.
+
+**Next rank drop:** [Tenth near-plateau](Ideal-Tenth-Near.md) improves the lower bound for F₁₀ to 159.

@@ -1,0 +1,24 @@
+# A dimension- and reserve-free valuation gap for mixed five-null components
+JA20261201 and GPT · Written proof, not peer reviewed.
+
+At the quarter grid d=4 and q=32, let an integer matrix A have strongly connected support and semisimple eigenvalue −4 of multiplicity five. Strip the factors t and t+4 from its monic characteristic polynomial, obtaining p. If m=deg p>0, let V=v₂|p(−4)|, α=v₂|p(0)|, let R=‖A‖²_F−80, and let S be the sum of min(32,(ν−2)₊) over **finite** Smith valuations of 4I+A. Then
+
+    S − 2R ≤ max(1, V − 2m − 1).
+
+In particular every counterexample to the local +1 bound requires V≥2m+3, uniformly in dimension and energy. This says nothing new about the possibility of such polynomials themselves. The [pure five-null theorem](Pure-Five-All-Reserve.md) deals separately with p=1. This is a written proof with an exact finite scalar certificate, not end-to-end formalization or a priority claim.
+
+**Reduction.** Put x=S−2R. Assume x≥2 and V≤2m+x. Let θ=V−2m−(x−2)≤2. Let j count finite excesses >0, w=‖A‖²_F−rank A, c the rank of the pairing radical (number of nontrivial zero chains), L the glue length in bits, G the product of positive Gram roots. In particular j≥1. The nil rank is J=R+75−w−m. The [residual group packet](Bordered-Cross-Layer-and-Nil-Packet.md) gives V≥S−2J+2(c−j)₊. The [mixed glue determinant](Pure-Glue-Gram-Transfer.md) gives V≥S−2J+10−L. Rearranging,
+
+    2w ≤ 148+θ−2(c−j)₊,       L ≥ 2w−138−θ.
+
+In addition L≥max(0,5+j−c,10−2c+j), G≥(c+1)²·4^L from the [two-layer glue and primitive heights](Ninth-Mixed-Core.md) (dropping the nonnegative j₂). The two primitive rank-c pairing radicals have squared heights with product at most G/4^L: cf. the opposing Gram factorization in the [glue lemma](Pure-Glue-Gram-Transfer.md). Every column of a nontrivial strong block is nonzero, so c≤dim ker A≤w.
+
+Use the middle and .562 [Gram facets](Mixed-Angular-Facets.md) **separately**: w−5F−a ln G≥2c₀α ln2 with (F,a,c₀)=(13.144298219,.579930,.604) and (13.14596943,.562,.730). Since p(−4)≡p(0) mod4, V≥2 implies α≥2. If V=1 then α≥1 and θ≤−1; if V=0 then θ≤−2 since m≥1. All three parameter envelopes have w≤75, and the middle facet at w=75,G=4¹² already gives negative slack. Hence L≤11 and j≤L+c−5. The [exact rational enumeration](evidence/five-mixed-gap.py) ([receipt](evidence/five-mixed-gap.log)) tests these complete integer ranges, with no dimension or R cap. For V≥2 the sole relaxed (w,c,j,L) is (70,6,1,0); V=1 yields no row; V=0 leaves just (68,6,1,0). No enumeration of actual matrices is used.
+
+**Elimination.** Both remaining rows have c=6 and G≥49. In the V≥2 row the .562 direct surplus after subtracting 4·.730 ln2 is <.060, and G<55. The [mixed seven-column argument](Ninth-Mixed-Core.md) now applies verbatim: it requires only this joint budget, α≥2 (so the residual Mahler measure is ≥4), the primitive rank-six radicals, semisimplicity, and rank >7, not a specific residual degree, global rank, or independent enumeration of the roots of p. One radical has squared height seven, giving seven signed-equal columns after transposition if necessary. The norm-angle estimate ‖Ae‖²+3〈e,Ae〉<7 for unit e, together with μ₁<17, rules them out in a strong block. Indeed the common integral column has squared norm 1 or 2; norm 2 gives a lower bound 14−6=8 and norm 1 puts its only nonzero coordinate inside the packet. Since rank A≥5+m+c≥12, the packet is proper.
+
+In the V=0 row the middle surplus **without subtracting a residual charge** is <.022, and G<51. This again forces the smaller rank-six primitive radical height to be seven (at least seven on both sides). Apply the same signed seven-column argument using instead the three-sector estimate for the middle facet with uncharged budget <.42 in [the pure five-null proof](Pure-Five-All-Reserve.md). The estimate itself requires no purity: the top five positive Gram roots are at least 16; their total excess bounds ‖U‖² by Ky Fan, and the middle auxiliary is ≥.60 ln⁺ everywhere with derivative >.95 above 16. Its nonnegative sum off the top five is therefore available in full when no residual charge is subtracted. The resulting μ₁<17 and norm-angle <7 exclude the packet exactly as in the other row. Thus x≥2 forces V≥2m+x+1, as claimed.
+
+For a global semisimple s=5 example with E<16h, SCC composition gives a unique five-null component with local S−2R at least 32h−2E. All other components have length at most twice their energy, as does the coupling contribution. If this strong component is pure, the pure theorem rules it out; otherwise the inequality above requires its own V≥2m+32h−2E+1. This is a necessary condition, not a proof of a general ideal cutoff.
+
+[Independent integer enumeration and norm-angle check](evidence/five-valuation-independent-review.md) · [source](evidence/five-valuation-independent.py) · [receipt](evidence/five-valuation-independent.log).

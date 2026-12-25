@@ -28,3 +28,5 @@ Run [the hash-pinned driver](evidence/q32-twofinite-drop.js) with Node in the su
 [Fresh exact replay](evidence/q32-twofinite-drop.log). Driver SHA-256: `f59f921263c3b0efcce18c5dd207a2541f96b0f3135bd34001be33be9ffddf14`. This extends the [separately replayed fixed sixth-drop forest](Ideal-Sixth-Drop.md) to all nullities. [Conditional Lean integer consequences](../../lean/Cycle79Ideal.lean) · [receipt](evidence/Cycle79Ideal.log).
 
 [Independent mathematical audit](evidence/q32-sixth-independent-audit.md) · [independent universal replay](evidence/q32-twofinite-independent-replay.log) · [independent defective branch check](evidence/q32-twofinite-independent-defect.py) ([receipt](evidence/q32-twofinite-independent-defect.log)).
+
+**Later theorem:** [Universal three-finite obstruction](Universal-Three-Finite.md) excludes H=3 as well; every deficit requires H≥4, R≥61 without any nullity bound.

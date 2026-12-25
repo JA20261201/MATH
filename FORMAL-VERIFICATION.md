@@ -413,3 +413,5 @@ python3 "$MATH_DIR/check_unscaled.py"
 ## Round 83: exact ninth ideal drop and general defective obstruction
 
 [Cycle83Final.lean](lean/Cycle83Final.lean) verifies seven conditional integer implications: ninth exact, five-core composition, tenth boundary, consecutive defective lower counts and reserve restrictions. [Pinned compiler/kernel receipt](supplements/yeo-rank-drops/evidence/Cycle83Final.log). See [ninth proof](supplements/yeo-rank-drops/Ideal-Ninth-Final.md) and [general defective proof](supplements/yeo-rank-drops/Directional-Trace-Centered-Row.md) for the independently reviewed written matrix and finite-cover arguments. No end-to-end matrix Lean proof.
+
+[Cycle84Bounds.lean](lean/Cycle84Bounds.lean) verifies ten conditional integer implications for the tenth boundary, defective-chain density, finite high-factor count and dimension gap. [Pinned compiler/kernel receipt](supplements/yeo-rank-drops/evidence/Cycle84Bounds.log). The hypotheses come from the separate written and computer-assisted proofs; this is not a formal proof of the full matrix conjecture.
