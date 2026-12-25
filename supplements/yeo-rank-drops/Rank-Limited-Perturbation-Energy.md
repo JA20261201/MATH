@@ -64,3 +64,6 @@ satisfies XᵀX=(d−1)I₄ by direct multiplication. For any j=2,3,4 stack I_j 
 **Interpretation.** The scalar one-channel Frobenius barrier is paid once per channel, but dimensions can be shared by orthogonal columns. The binary image of the integral correction, not a presumed cost of nonnormality, supplies the dimension obstruction. No claim of a new theorem about binary codes is made.
 
 The [exact integer replay](evidence/rank-coupling-exact.log), with [source](evidence/rank-coupling-exact.py), checks 30 individual and summed rank-equals-drop witnesses, 24 four-channel quaternion instances, and 128 sharp-dimension constructions for b=1,…,8 and H=1,…,8. The proof of optimality is the binary-code argument, not finite enumeration. Independent AI mathematical review checked the full dimension law, exact energy inequality, and equality constructions.
+
+
+**Subsequent results.** The [near-floor energy classification](Near-Floor-Energy-Classification.md) proves the exact nonsingular rank-equals-drop minimum for every n≥2H, and the [singular equality dimension law](Singular-Equality-Dimension.md) gives the exact minimum dimension when a≥1. They build on, rather than modify, the earlier rank-price and nonsingular equality proofs.
