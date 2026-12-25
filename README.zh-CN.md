@@ -46,6 +46,8 @@
 
 **投影角度反馈与第二个精确排除点：** [角度约束](supplements/yeo-rank-drops/Projection-Angle-Leverage.md)由嵌套行列式界限制幂像上的实际耦合能量，对测试点的 U₂ 图空间上界至少改进 .019815402；[仿射反馈形式](supplements/yeo-rank-drops/Affine-Projection-Angle-Leverage.md)可直接用于联合线性约束，不增加外层维数。[第二个精确 Farkas 排除点](supplements/yeo-rank-drops/Q34-Coherent-Local-Box.md#5-independent-second-fixed-outer-point)由 19 个有理乘子证明，不限制 γ。独立审核和精确复验通过；无完整 q34 结论。
 
+**降至四维的联合精确排除与总交叉秩：** [三个四维连续参数盒](supplements/yeo-rank-drops/Q34-Reduced-Four-Dimensional-Boxes.md)在不固定第三次幂秩与 +1 几何重数的条件下得到严格排除，15、22、17 个有理对偶乘子精确重放；中间盒使用新的联合角度约束。[Gram Schur 不变量](supplements/yeo-rank-drops/Gram-Schur-Resultant-Continuity.md)给出无维数限制的秩连续性、新的 q34 充分条件 m≤5R/907（m 为缺失的精确 Gram 特征根数）及 Smith 整除与代数重数约束。[总交叉秩判别式](supplements/yeo-rank-drops/Total-Cross-Rank-Discriminant.md)将整个耦合块的秩与共同格分母相连；[联合抵消](supplements/yeo-rank-drops/Joint-Nested-Cross-Cancellation.md)和[秩敏感投影重叠](supplements/yeo-rank-drops/Rank-Sensitive-Projection-Overlap.md)加强公共能量约束。普通数学证明经独立审核，局部证书精确复验；一般 q34 仍未解决，未新增端到端 Lean 验证。
+
 **[四分之一网格的三次降秩完整下界](supplements/yeo-rank-drops/Q31-Closure.md)** · [中文摘要与复验](supplements/yeo-rank-drops/README.md) · [Lean 验证范围](supplements/yeo-rank-drops/VERIFICATION.md#q31-closure)
 
 对 $`b=2,k=3`$，任意正整数精度 $`q`$ 和 $`n\ge3`$，我们证明 $`F_3(n;2,q)\ge3\min(\lceil q/2\rceil,16)`$。因此 q≥31 在所有维数精确代价为 48；q≤30 若三条路径放得下，则下界取等。Yeo 第 9 节中 d=4、k=3 的特定下界问题至此闭合。一般 b、k 以及路径放不下时的精确代价仍待研究。最后一段矩阵证明经过独立数学复核和精确有限行包络检查，尚非端到端 Lean 形式化。
