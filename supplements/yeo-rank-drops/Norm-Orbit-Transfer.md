@@ -41,3 +41,5 @@ On the other hand b ln2 Σ(G−1)≥2b ell ln2 ln M. For any 0<theta<chi, comple
 Use theta=chi/2 and the group cancellation above. Finally S_d≤1/(d²−1), and the elementary inequality b chi² ln2(1−1/d²)>3 already holds at b=3,d=8 and increases for larger b. This proves the clean sufficient range q≤(3/2)bD. This proof uses the integral group norm rather than assuming all retained conjugates have large Archimedean norms.
 
 [Exact scalar certificate](evidence/norm-orbit-transfer-exact.py). Existing finite-group, angular and Gram dependencies are linked above.
+
+**Later stronger joint and structural bounds.** [Generator-localized torsion](Generator-Localized-Torsion.md) jointly localizes both valuation budgets; [norm projection gain](Norm-Projection-Gain.md) retains the previous spectral value with new active-SCC nullity surplus. The [joint support–orbit argument](Joint-Support-Orbit-Q33.md) combines the energy and support before spectral transfer and obtains a 3.965 unrestricted sufficient ratio.

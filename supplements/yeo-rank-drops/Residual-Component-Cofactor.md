@@ -56,3 +56,5 @@ Here $`\gamma\ge2`$ for $`d\ge3`$, $`c\ge1`$ and $`u_L\le u_R`$. This proves the
 The resource enters both original maximal-minor bounds with **the same** $`\alpha K`$, $`\alpha=\log_d(1+1/d)`$; see [normalized null cofactor](Normalized-Null-Cofactor.md). It includes only an actually avoided signed unit, an existing quadratic-versus-unit energy slack, or the primitive divisor of the same maximal minor. It neither factors the Smith invariants across the residual pieces nor asserts that all pieces carry a high Smith factor. It applies to singular blocks independent of precision, and does not settle the unrestricted $`d=4,q=33`$ problem.
 
 [Exact finite regression](evidence/residual-component-cofactor.py) · [native receipt](evidence/residual-component-cofactor.log). These tests check 192 connected integer examples, not the universe of all matrices.
+
+**Later forest refinement.** [Directed-forest transport](Directed-Forest-Transport.md) and [low-block repayment](Forest-Low-Block-Repayment.md) give K≥5g+1+max(1,(11g+8)/67) at d=4, strengthening the resource without a restriction on overlap.

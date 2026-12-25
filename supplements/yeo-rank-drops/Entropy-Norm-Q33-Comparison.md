@@ -36,3 +36,5 @@ by an exact rational lower enclosure on α. For g=0 and h>0 the nonsingular boun
 A useful independent necessary condition for a putative E≤16h example follows from (1): h≤(16.5−5α−L)g−L(a−g). In particular the algebraic multiplicity is close to geometric one, a/g <1.48 when g>0 and h≥g. When a=g, (2) by itself gives the sharper sufficient ratio h≥4.5271g.
 
 The new theorem pushes the original problem in the direction of the general case rather than merely resolving another finite-size enumeration. It is an ordinary mathematical derivation using independently assessed dependencies. The [exact checker](evidence/entropy-norm-combined-exact.py) verifies the constants and implications; the graph, spectral, Smith and analytic arguments are not claimed as end-to-end Lean theorems.
+
+**Later result.** The [single joint support–orbit budget](Joint-Support-Orbit-Q33.md) and stronger [forest cofactor](Forest-Low-Block-Repayment.md) reduce the unrestricted ratio to 3.965. This earlier independent comparison remains valid.
