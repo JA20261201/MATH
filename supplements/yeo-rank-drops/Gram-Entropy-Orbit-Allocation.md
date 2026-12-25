@@ -22,3 +22,5 @@ Proof: The cycle-67 weighted AM–GM inequality remains unchanged, with B(x)=[7 
 Reproducible strict sign tests for derivative brackets, endpoints, and q33 margins are in [the independent exact rational certificate](evidence/gram-fraction-exact.py) and [receipt](evidence/gram-fraction-exact.log). All checks are exact rational logarithm enclosures. Written proof not formalized in Lean.
 
 Independent mathematical audit checked the convex log-majorization allocation even for defective matrices, weighted AM–GM, degree and algebraic overlap thresholds. No full-matrix Lean proof.
+
+**Next improvement.** [Cyclotomic angular penalties](Cyclotomic-Orbit-Allocation.md) retain this exact G* and enlarge the per-orbit degree acceptance from 14 to 28. The new [five-factor Gram function](Five-Factor-Gram-Resultant.md) has a separate algebraic-multiplicity surplus but is not substituted in this small-x allocation without a new proof.

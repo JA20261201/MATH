@@ -1,0 +1,24 @@
+# A quadratic Gram resultant and a uniform spectral-tail gain
+
+JA20261201 and GPT · 25 December 2026 · Independent AI mathematical review; not peer reviewed. No external priority claim.
+
+Let A be any integer square matrix, E=Σ A_ij², w=E−rank A and D=d² with d=2^b≥2. Write g for the dimension of ker(dI+A). For x>0 away from the roots of the displayed factors put
+f(x)=x−1−[4591 log x+247 log|x−1|+874 log|2x−1|+113 log|3x−1|+113 log|5x²−5x+1|]/10000,
+and set f(1)=0. Let S(D)=f(D). Then w≥g S(D) for all d≥2.
+
+To see this, the monic characteristic polynomial of AᵀA has integral coefficients and nonnegative real roots. Strip its zero and unit eigenvalues. The remaining polynomial is monic integral, and the product of each displayed factor over its eigenvalues is a nonzero integer (resultant, or symmetric polynomials). Indeed roots 1/2 or 1/3 are not algebraic integers, and 5x²−5x+1 is primitive and irreducible (discriminant 5), nonmonic, so neither root is an algebraic integer. Taking log absolute values yields w≥Σ_{λ>0} f(λ). On the g-dimensional kernel of dI+A, ||Av||²=d²||v||²; min–max gives at least g eigenvalues ≥D. The following scalar check guarantees f≥0 and f increasing on [4,∞), proving the claim. This proof does not require Gram eigenvalues to be integers.
+
+All singularities are real and simple as logarithmic factors, so f'' is a sum of positive multiples of inverse squared distances from the roots. Thus f' strictly increases on each of the six intervals cut out by 0, (5−√5)/10, 1/3, 1/2, (5+√5)/10, 1. On denominator 10^6, the six stationary points lie in [n,n+1]/10^6 for n=244400,304735,366176,667081,786472,1069567 respectively. Each derivative sign is checked by rational arithmetic, and on each bracket f is bounded below by its left endpoint minus one minus the sum of the weighted upper bounds for the logs. Each lower bound exceeds 7/10000. For the upper absolute values of the quadratic, endpoint values suffice as the brackets exclude its vertex 1/2. The last derivative is positive at x=4. All claims recheck using the supplied Python Fraction and atanh-series script, with tail 2t^49/[49(1−t²)] after 24 terms and exact integer binary log reduction. No floating point is needed.
+
+**How much better?** Compared with the previous S_old using x,x−1,2x−1 at .52,.04,.075, for D≥16 one has
+S(D)−S_old(D)≥.0299 log D+.0153 log(15/16)−.0124 log 2−.0113 log 3−.0113 log 5.
+Indeed D−1≥15D/16 and the factors in the subtracted terms are ≤2D,3D,5D². The displayed lower bound at D=16 exceeds .041 and grows without bound as D increases. At D=16 we have S>13.236451247. With α=log(5/4)/log4, 16.5−4α−(.75−α/2)S < 6.994101759; interpret using the companion cofactor argument and keep −α per mixed component.
+
+In the established original Yeo integral-precision criterion (q=bL), the unrefined cutoff L≤(1−α)S(D)+αd already exceeds the previous *refined* cutoff (1−α)S_old(D)+α(d+1) for the exact integer endpoint b=10, d=1024, L=1048419, q=10484190. Thus in sufficient dimension n≥1048420k the minimum is exactly 1048419k; the lower bound applies in all dimensions. Further exact gains over the old refined floor: b=11,13,16,20,32: one additional step; b=40: two; b=50,64: three. The floor advantage grows without bound as b→∞, since (1−α)(S−S_old)−α→∞. These are comparisons of the prior method's published criterion, not priority claims or assertions no alternative argument could cover an endpoint. This result is not a proof of unrestricted q33.
+
+Ordinary proof plus exact rational verification, not Lean formalized.
+
+
+The stronger [square support theorem](Square-Star-Surplus.md) now uses S(D) with the full support coefficient D in the fractional branch and gives the unconditional q33 mixed ratio exclusion h≥6.53g, h>0. The earlier ratio calculation in this note is only a comparison of the old support coefficient.
+
+The five-factor f also gives an algebraic-multiplicity version of the surplus bound. For u>0 the function F(u)=f(exp u) is convex: all real logarithmic roots lie in [0,1], and each term −c ln(exp u−r) contributes c r exp u/(exp u−r)^2 to the second derivative (r=0 contributes zero). The exp u term has positive second derivative. At D≥4, f(D)≤D−1, and the weighted root count is .6051, so F′(ln D)≥D[1−.6051/(D−1)]≥.7983D. Since ln D≥ln4>4/3 the tangent there has positive slope and negative intercept. The maximum of zero and this tangent is convex increasing, vanishes at zero, and equals S(D) at ln D. Applying the clipped log-majorization argument from [Gram entropy orbit allocation](Gram-Entropy-Orbit-Allocation.md) with this minorant yields w≥S(D)a for the algebraic multiplicity a of eigenvalue −d. The new f need not satisfy that earlier note's 5/8-log bound at small x; the old orbit resource remains separate. [Exact source](evidence/five-factor-gram-exact.py), [native receipt](evidence/five-factor-gram-exact.log).
