@@ -16,6 +16,8 @@
 
 **q33 nine positive-trace outer shells complete:** [exact partition theorem](supplements/yeo-rank-drops/Q33-Positive-Outer-Shells.md), 31,959 visits with independent matching exact replays, zero pending; only .95<b1<1.08, .9<b2<1.04, .015<η<.1, 0<τ<.2 remains. [Active Gram log-deficit/nonzero spectrum cancellation](supplements/yeo-rank-drops/Active-Log-Deficit-Nonzero-Spectrum.md) supplies a new all-power nil rank lower, independently audited with exact scalar verification. No new Lean count.
 
+**New ideal-q32 lattice-curvature criterion:** [kernel-layer lattice curvature](supplements/yeo-rank-drops/Q32-Kernel-Layer-Curvature-Saturation.md) gives a sufficient q32 subclass without Gram-invariant primary spaces, arbitrary dimension and −4 defect, a q33 tolerance and ideal-precision extensions at d=4,8,16,32,64. [Affine log-deficit endpoint](supplements/yeo-rank-drops/Active-Log-Deficit-Affine-Shift.md), [coupled stack/lattice tangents](supplements/yeo-rank-drops/Coupled-Stack-Lattice-Tangent.md), and [positive-trace joint nil entropy](supplements/yeo-rank-drops/Positive-Trace-Nil-Stack-Joint-Entropy.md) are independently audited resources; seven complete local replays improve 1,013→503 visits. No full q33 claim or new Lean count.
+
 
 [English](README.md) · [中文首页](README.zh-CN.md) · [下载拉丁方、等精度异或与圆锥曲线证明包](MATH-Lean-proofs.zip)
 
