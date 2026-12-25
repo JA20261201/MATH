@@ -86,3 +86,6 @@ were checked in this package; theorem reproducibility is not peer review.
 **Matched precision and intermediate components:** [scope and mathematical audit](../Matched-Precision-Summary.md). [Fresh complete replay](evidence/matched-precision-replay.log). Original frozen migration receipts are preserved.
 
 **Prime-power matched and exact intermediate precision:** [MatchedLayerWitness](current/MatchedLayerWitness.lean) verifies actual CP≤8 at energy 2 for all integer d≥2, Q=d, on the ternary full OA. [Intermediate spectrum](../Intermediate-Precision-Spectrum.md) gives the joint average and the stronger conditioned zero-charge exact optimum with a genuine CP lower bound. [Fresh replay](evidence/intermediate-overlap-replay.log).
+
+
+- [Fourier-completed canonical OA9 matched witnesses](current/FourierMatchedWitness.lean) verify actual ordinary complex CP≤8 at E=1 and CP≤7 at E=2 for every integer d≥2, with Q=d and explicit integral grid lifts. [Targeted compiler/kernel receipt](evidence/fourier-matched-witness-replay.log). The written optimality lower bound, arbitrary OA relabeling and packing, and border-rank statements are not machine claims in this module.

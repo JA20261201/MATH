@@ -44,3 +44,8 @@ Fresh full replay: 59 current modules, 153 expected named axiom reports, all cur
 The current extension includes genuine end-to-end CP results: joint averaging and conditioned-cut exact spectrum, including absence of off-code error at equality under the stronger binomial criterion; and the all-integer d≥2 matched canonical OA9 rank-eight witness with energy two. See [independent scope review](evidence/intermediate-overlap-semantic-audit.md). The large-array packing, written binomial range, folded-block bounds, and dense resolvent results are not asserted as Lean-formalized.
 
 Fresh complete replay: 66 current modules, 171 expected named axiom reports, every current module kernel-replayed, pinned Mathlib examples passed. [Exact replay](evidence/intermediate-overlap-replay.log).
+
+
+## Exact matched Fourier CP witnesses
+
+The new [FourierMatchedWitness.lean](current/FourierMatchedWitness.lean) was compiled with warnings as errors and individually kernel-replayed on the pinned toolchain. Four named axiom reports use only the standard axioms ([targeted receipt](evidence/fourier-matched-witness-replay.log)). It proves actual canonical ternary OA9 complex CP≤8 and CP≤7 at matched integer Q=d≥2, with exact integer residual energies 1 and 2, including the actual grid identity. The generic optimality lower bound, arbitrary full-OA relabeling, additive packing and complex border statements are separate written proofs, not asserted here as Lean-covered. The complete new live-tree CI replay is pending; the frozen original publication snapshot is unchanged.
