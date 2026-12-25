@@ -54,6 +54,8 @@
 
 **反向格传递与秩面积约束：** [无维数限制的全幂定理](supplements/yeo-rank-drops/Reverse-Active-Lattice-Propagation.md)通过整数转置像联系相邻核行列式，仅用前两个秩及能量就得到慢速降秩的必要约束。[主动交叉秩熵](supplements/yeo-rank-drops/Active-Cross-Rank-Entropy.md)通过本原对偶格和 Smith 因子控制主动交叉块。[有效 Gram 缺根不超过二且秩盈余至多一](supplements/yeo-rank-drops/Q34-Effective-Gram-Two-Unit-Excess.md)为新的完整 q34 子类；最后两个森林共 15,887 个根盒、16,465 次精确访问，零未决。独立审查及原生/托管精确复算通过；并非一般 q34 或新增 Lean 定理。
 
+**高秩比 q34 完整证明：** [全高秩比区域定理](supplements/yeo-rank-drops/Q34-High-Rank-Ratio.md)证明 b1≥1.12 时任意维数、降秩次数均达到饱和；19,087 次精确访问、9,543 次细分、零未决。结合已有 b1≤1.01 的定理，一般问题只剩 1.01<b1<1.12。[反向有理两对数](supplements/yeo-rank-drops/Reverse-Rational-Two-Log.md)、[半根敏感三对数](supplements/yeo-rank-drops/Half-Root-Active-Rank-Three-Log.md)、[完整 Gram 的 Schur 余式](supplements/yeo-rank-drops/Active-Half-Root-Schur-Resultant.md)给出经审核的新约束。并非一般 q34 或新增 Lean 定理。
+
 **[四分之一网格的三次降秩完整下界](supplements/yeo-rank-drops/Q31-Closure.md)** · [中文摘要与复验](supplements/yeo-rank-drops/README.md) · [Lean 验证范围](supplements/yeo-rank-drops/VERIFICATION.md#q31-closure)
 
 对 $`b=2,k=3`$，任意正整数精度 $`q`$ 和 $`n\ge3`$，我们证明 $`F_3(n;2,q)\ge3\min(\lceil q/2\rceil,16)`$。因此 q≥31 在所有维数精确代价为 48；q≤30 若三条路径放得下，则下界取等。Yeo 第 9 节中 d=4、k=3 的特定下界问题至此闭合。一般 b、k 以及路径放不下时的精确代价仍待研究。最后一段矩阵证明经过独立数学复核和精确有限行包络检查，尚非端到端 Lean 形式化。
