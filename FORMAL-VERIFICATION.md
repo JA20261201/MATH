@@ -409,3 +409,7 @@ python3 "$MATH_DIR/check_unscaled.py"
 ## Round 82: ninth near-saturation and general four-nullity structure
 
 [Cycle82Local.lean](lean/Cycle82Local.lean) checks five conditional integer consequences: all-four local length, single-four composition, zero-slack large reserve, ninth lower bound and the last ninth parameter branch. [Official compiler/kernel receipt](supplements/yeo-rank-drops/evidence/Cycle82Local.log). The [written and finite-cover theorem](supplements/yeo-rank-drops/Ideal-Ninth-Near.md) is not a full matrix Lean formalization, and does not close the remaining E143 branch.
+
+## Round 83: exact ninth ideal drop and general defective obstruction
+
+[Cycle83Final.lean](lean/Cycle83Final.lean) verifies seven conditional integer implications: ninth exact, five-core composition, tenth boundary, consecutive defective lower counts and reserve restrictions. [Pinned compiler/kernel receipt](supplements/yeo-rank-drops/evidence/Cycle83Final.log). See [ninth proof](supplements/yeo-rank-drops/Ideal-Ninth-Final.md) and [general defective proof](supplements/yeo-rank-drops/Directional-Trace-Centered-Row.md) for the independently reviewed written matrix and finite-cover arguments. No end-to-end matrix Lean proof.

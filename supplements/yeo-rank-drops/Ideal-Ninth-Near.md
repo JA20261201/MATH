@@ -22,3 +22,5 @@ All eight runs close with zero pending. See the [independent scope and arithmeti
 **Strong-core reduction.** For the last global semisimple branch, exceptional multiplicity adds over the strong diagonal blocks. The minimal polynomial of each invariant subquotient divides that of the full matrix; consequently the −4 eigenvalue in each is semisimple. If every geometric nullity is ≤4, at most one is four (total algebraic multiplicity five) and the published general local length bound plus twice the coupling energy gives L32≤2E+1≤287. Otherwise exactly one block has both multiplicities five and the others are nonsingular. Its local reserve is at most63 and it must violate S32≤2R+1. No larger-nullity local theorem has been proved here.
 
 [Conditional integer verification](../../lean/Cycle82Local.lean) · [compiler and kernel receipt](evidence/Cycle82Local.log). No full matrix Lean claim.
+
+**Later exact result:** [complete ninth theorem](Ideal-Ninth-Final.md) excludes the final s5 R63 branch and proves F₉=144 at q≥32.
