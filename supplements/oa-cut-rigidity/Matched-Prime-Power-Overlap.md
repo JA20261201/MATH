@@ -2,6 +2,8 @@
 
 **Status.** Written proof and symbolic and finite verification; not peer reviewed. This note concerns ordinary CP rank (over the rationals or complexes), not merely flattening ranks. No unrestricted optimality or priority claim is made.
 
+**Later refinement.** [Fourier completion](Fourier-Completion-Exact-Matched.md) proves the global matched ternary OA exact first and second losses, including the energy-one witness which was open in the initial version below; the five-word constant-coefficient fold gives exact complex CP and border rank 7. The original rational four-product block proof and restricted local rank obstruction below remain valid. [Strict intermediate constructions](Intermediate-Precision-Fold.md) extend the fold to Q=2d; they were not covered in the initial note.
+
 ## 1. Model and local theorem
 
 Let C be a finite set of distinct words in A₁×A₂×A₃×A₄; every pair of coordinate projections is jointly injective on C. Write n=|C|, T=Σ_{c∈C} e_c for its indicator tensor, using unit coordinate tensors. An admissible tensor is X=T+QB+R/d with B,R integral arrays; residual energy is E=Σ R_w². Here Q≥2, d>0 are integers and Q divides d. The matched setting is d=Q. Rank means ordinary CP rank; an explicit rational decomposition works over both ℚ and ℂ. The exact rank of T is n, because any 2|2 flattening is a partial permutation with n ones and the coordinate expansion attains n.

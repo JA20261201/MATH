@@ -16,3 +16,10 @@ See VERIFICATION.md for commands, exact versions and limitations.
 
 - [Actual prime-power matched overlapping CP savings and packing](Matched-Prime-Power-Overlap.md).
 - [Exact intermediate-precision spectrum, formal conditioned-cut method](Intermediate-Precision-Spectrum.md).
+
+- [Single-separating-cut uniform all-moduli spectrum](One-Cut-Uniform-Modulus.md).
+- [One-loss optimizer classification and block grouping](One-Loss-Equality-Classification.md).
+- [Strict intermediate precision actual CP counterexamples and sharp architecture-level cost](Intermediate-Precision-Fold.md), with [exact replay](../../check_intermediate_fold.py).
+- [Higher-order common-layer folding barrier](Higher-Order-Fold-Barrier.md).
+
+- [Fourier completion: exact matched complex CP and border energy F₁=1, F₂=2, and packed exact spectrum](Fourier-Completion-Exact-Matched.md).
