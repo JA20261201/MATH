@@ -14,6 +14,8 @@
 
 **q33 nonpositive trace and low second-rank subclasses complete:** [exact theorem](supplements/yeo-rank-drops/Q33-Nonpositive-Trace-Low-Second-Rank.md) excludes tau≤0 or b2≤.785 in arbitrary dimensions/drop counts, 2,261/463 exact visits with independent matching replays, no pending. With the outer-ratio theorem only .9<b1<1.12, b2>.785, tau>0 remains. [Lower-trace spectral and all-power lattice-log resources](supplements/yeo-rank-drops/Lower-Trace-Spectral-Resource.md) supply new independently audited necessary constraints. No extra Lean count.
 
+**q33 nine positive-trace outer shells complete:** [exact partition theorem](supplements/yeo-rank-drops/Q33-Positive-Outer-Shells.md), 31,959 visits with independent matching exact replays, zero pending; only .95<b1<1.08, .9<b2<1.04, .015<η<.1, 0<τ<.2 remains. [Active Gram log-deficit/nonzero spectrum cancellation](supplements/yeo-rank-drops/Active-Log-Deficit-Nonzero-Spectrum.md) supplies a new all-power nil rank lower, independently audited with exact scalar verification. No new Lean count.
+
 
 [English](README.md) · [中文首页](README.zh-CN.md) · [下载拉丁方、等精度异或与圆锥曲线证明包](MATH-Lean-proofs.zip)
 
