@@ -1,5 +1,8 @@
 # 形式化验证的范围
 
+**Unrestricted d=4, q≥34:** [full theorem](supplements/yeo-rank-drops/Q34-Unrestricted-Saturation.md). Complete fresh central root: 116,779 visits, 58,389 subdivisions, 58,390 terminals, no pending or failures. Native and independent hosted V8 match all fields, final assertion-bearing source replay matches. Two independent audits validate the new split active-lattice determinant bound, corrected positive-horizon endpoint, exact code diff, compact domain, low-ratio prefix/clipping provenance, union of low/central/high ratio classes and equality proof. This is an unrestricted computer-assisted matrix result, not an additional Lean theorem count. The ideal q32, q33 and full general problem remain open.
+
+
 [English](README.md) · [中文首页](README.zh-CN.md) · [下载拉丁方、等精度异或与圆锥曲线证明包](MATH-Lean-proofs.zip)
 
 ## 核验总览

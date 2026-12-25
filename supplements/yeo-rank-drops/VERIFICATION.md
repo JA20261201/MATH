@@ -1,5 +1,8 @@
 # Verification scope
 
+**Unrestricted d=4, q≥34:** [full theorem](Q34-Unrestricted-Saturation.md). Complete fresh central root: 116,779 visits, 58,389 subdivisions, 58,390 terminals, no pending or failures. Native and independent hosted V8 match all fields, final assertion-bearing source replay matches. Two independent audits validate the new split active-lattice determinant bound, corrected positive-horizon endpoint, exact code diff, compact domain, low-ratio prefix/clipping provenance, union of low/central/high ratio classes and equality proof. This is an unrestricted computer-assisted matrix result, not an additional Lean theorem count. The ideal q32, q33 and full general problem remain open.
+
+
 Pinned toolchain: Lean 4.34.1, commit 5045d0056413266e57c625dcd7c365b10e377c52; Mathlib Git revision d13f23b723b8a846827a245b89c10fc7d3f11612.
 
 Upstream source and license: [Junho Yeo versioned Zenodo supplement](https://doi.org/10.5281/zenodo.25507291). Archive first-rank-drop-Supplement.zip SHA256 09f4f03832a5a23815c35a592a20976318c2eab8b7230c37b9251b6d47bb20d0. All 154 entries in supplied SHA256SUMS checked. Original code is MIT licensed per upstream README; we do **not** redistribute its source in this archive. This package imports the original project with its pinned dependencies. Original prerequisite declarations were built from sources (not merely cited). See evidence/prior-build.log and prereq-audit.log. Only the relevant modules were rebuilt, not the entire upstream project.
