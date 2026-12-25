@@ -72,3 +72,17 @@ The factor M_grp/2 covers both group requirements because M_grp≥0 and Q₂=32.
 In particular Δ_eff≤1 suffices for saturation. This subsumes the simpler M_eff criterion. All T_j and M_grp are computed from actual integer Smith exponents and the algebraic −4 multiplicity; no numerical optimization is needed. If h≤a, Schur handles the result before these definitions. The entire q34 proof is reused only as a valid necessary-resource certificate.
 
 In particular the more elementary bound M<= (34−q)H yields the dimension-deficient estimate E>=16s+floor((q−2)H/2)+1 for H>0, and F_k>=floor((q−2)k/2)+1 for k>=1 (when E>=16h these inequalities follow directly). The mixed cap can be much sharper, especially when most large finite factors already meet the q34 cutoff. This is not a claim to settle generic q33 or q32.
+
+## 6. Nil-kernel cardinality refinement
+
+Ordinary integer resource, no q33 threshold by itself. Let d=4, integral A, C=dI+A, finite 2-primary subgroup G of coker C (any selected cyclic caps, including full finite summands), j≥1. Set L_j=ker_Q A^j, z_j=dim L_j. Its ambient lattice Λ_j=L_j∩Z^n is primitive, invariant under A and C. On L_j, A is nilpotent, hence C|L_j has determinant d^{z_j}, and CΛ_j⊂Λ_j has index d^{z_j}. The image Γ_j of Λ_j in coker C therefore has finite cardinality at most d^{z_j} (it is a quotient of Λ_j/CΛ_j).
+
+For unfiltered multiplier B=Aᵀ A^j, define homomorphism coker C→coker(Aᵀ C A^j) by [x]↦[Bx]. As already established, if the image is zero then x−Cy∈ker A^j for suitable integral y, because Aᵀ injective on im A. So the kernel on G lies in Γ_j and is killed by d^j (A acts as −d on coker C). Hence
+|ker(B|G)|≤min(|G[d^j]|, d^{z_j}).
+For filtered B=Aᵀ A^j(A−I), a kernel representative x−Cy lies in ker[A^j(A−I)]. Multiplying by A−I gives integral vector in ker A^j and acts as −(d+1) modulo C, which is an automorphism of finite 2-primary G since d even. Thus filtered kernel injects via this multiplication into Γ_j, and same cardinality bound holds. The usual killed by d^j bound holds since d+1 odd invertible on G.
+
+If G selected H high factors with exponents ν_i≥q+2 (uncapped or capped at36), this gives torsion-image order ≥2^{Σν_i−2 min(jH,z_j)} (all ν_i≥2j for j=1,2 in q≥4). More generally use log₂|G|−min(Σ min(ν_i,2j),2 z_j) with all finite factors. The existing transfer volume and primitive denominator upper bounds remain valid, but the lower can increase when z_j<jH.
+
+In orthogonal K⊕K⊥ splitting, rank A^j=s+rank X^j (top (−d)^j I invertible). Therefore z_j=n−s−r_j=z_A+r1−r_j with z_A=dim ker A. At q33, for H selected exactly exponent35, j1 lower reaches q34 target 34H if z_A≤H/2, and j2 lower reaches 32H if z_A+r1−r2≤3H/2. The separate norm-aware primary group still has the actual q33 lengths, unless mixed Smith surplus handles them. Thus no automatic q34 simulation or full q33 claim from this inequality alone. It is an additional exact structural resource for small nil-kernel/known Smith exponent regimes.
+
+In §5, therefore, the all-finite transfer T_j can be replaced by the stronger Σ finite ν_i − min(Σ min(ν_i,2j),2 z_j); retain M_grp unchanged, and use the same Δ_eff formula. This only changes the valid transfer lower, not the primary exponent cap.

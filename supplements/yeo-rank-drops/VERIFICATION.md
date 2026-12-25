@@ -6,6 +6,8 @@
 
 **Reducing-kernel q33 complete:** [all-dimensional saturation theorem](Q33-Reducing-Kernel-Saturation.md) when U=0, without limiting X nonnormality or nilpotency index. Analytic high-ratio exclusion and complete low-ratio exact forest: 699 visits, 349 splits, zero unresolved, independent native/hosted match. General q33 remains open; no added Lean count.
 
+[Positive near-reducing q33](Q33-Near-Reducing-Saturation.md): 877 visits, 438 splits, zero pending; identical exact native/hosted outputs and independent proof/source audit. [Active rational Gram](Active-Rational-Gram-Nil-Deficit.md), [complementary projected rank](Complementary-Active-Cross-Rank.md), [weighted nil-volume](Weighted-Nil-Volume-Propagation-Q33.md), [coordinate chart](Coordinate-Chart-Rank-Defect.md), [active nil energy](Coordinate-Chart-Active-Nil-Energy.md), [all-power pdet](All-Power-X-Pseudodeterminant.md): independently audited ordinary proof resources, no new Lean count or complete q33 domain.
+
 
 Pinned toolchain: Lean 4.34.1, commit 5045d0056413266e57c625dcd7c365b10e377c52; Mathlib Git revision d13f23b723b8a846827a245b89c10fc7d3f11612.
 
