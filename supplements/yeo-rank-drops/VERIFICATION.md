@@ -22,6 +22,8 @@
 
 **Exact nil-power Smith loss and checked conditional algebra:** [nil-power Smith loss](Nil-Power-Smith-Loss-Saturation.md) yields an exact truncated-group identity and strictly enlarges the sufficient q32/q33 classes, with exact integer inclusion and limitation witnesses. [Leftover Smith-factor budget](Nil-Group-Leftover-Smith-Budget.md) and [three-rational-resultant log deficit](Log-Deficit-Three-Rational-Resultants.md) supply audited necessary inequalities. New [curvature algebra](../../lean/KernelLayerCurvature.lean) and [Smith loss algebra](../../lean/NilSmithLossAlgebra.lean) add seven conditional Lean theorem objects, compiled and leanchecker replayed under pinned Lean 4.37.1/Mathlib with standard axioms only. This is not formalization of the underlying lattice/finite-group constructions or a complete q33 theorem.
 
+**All-horizon nil-group budget and interval relaxation diagnostic:** [all-horizon tail Smith bound](Nil-Group-All-Horizon-Tail-Budget.md) generalizes the leftover-factor constraint to every power. [Exact box-relaxation witness and coupled entropy bound](Q33-Interval-Witness-Entropy-Affine.md) verifies a rational point in the weakened interval LP, proves its center is infeasible, and excludes the box with the correlated entropy improvement. Neither an actual matrix counterexample nor a general q33 theorem.
+
 
 Pinned toolchain: Lean 4.34.1, commit 5045d0056413266e57c625dcd7c365b10e377c52; Mathlib Git revision d13f23b723b8a846827a245b89c10fc7d3f11612.
 
