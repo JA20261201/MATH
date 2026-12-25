@@ -18,6 +18,8 @@
 
 **New ideal-q32 lattice-curvature criterion:** [kernel-layer lattice curvature](supplements/yeo-rank-drops/Q32-Kernel-Layer-Curvature-Saturation.md) gives a sufficient q32 subclass without Gram-invariant primary spaces, arbitrary dimension and −4 defect, a q33 tolerance and ideal-precision extensions at d=4,8,16,32,64. [Affine log-deficit endpoint](supplements/yeo-rank-drops/Active-Log-Deficit-Affine-Shift.md), [coupled stack/lattice tangents](supplements/yeo-rank-drops/Coupled-Stack-Lattice-Tangent.md), and [positive-trace joint nil entropy](supplements/yeo-rank-drops/Positive-Trace-Nil-Stack-Joint-Entropy.md) are independently audited resources; seven complete local replays improve 1,013→503 visits. No full q33 claim or new Lean count.
 
+**Three further q33 inner shells complete:** [exact proof](supplements/yeo-rank-drops/Q33-Inner-Shells.md) excludes high b1, low trace and low η, 11,589 visits, independent matching replays and no pending. Only .95<b1<1.07, .9<b2<1.04, .025<η<.1, .03<τ<.2 remains. General q33 still open.
+
 
 [English](README.md) · [中文首页](README.zh-CN.md) · [下载拉丁方、等精度异或与圆锥曲线证明包](MATH-Lean-proofs.zip)
 
