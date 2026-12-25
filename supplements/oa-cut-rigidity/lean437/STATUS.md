@@ -38,3 +38,9 @@ Lean 自带内核检查器以各模块的导入环境重放本模块新增声明
 The current replay additionally covers the two composite actual CP witnesses, the full-array simultaneous flattening loss for general j, finite orbit energy and convolution support rank, and intermediate-precision matrix/marker/short-center lemmas. See [semantic review](evidence/matched-precision-semantic-audit.md) for precise limits. Unlike the frozen 23-module publication artifact, this is an extension of the live research repository.
 
 Fresh full replay: 59 current modules, 153 expected named axiom reports, all current modules kernel-replayed, pinned Mathlib examples passed. [Replay log](evidence/matched-precision-replay.log).
+
+## Exact intermediate precision and actual matched overlap
+
+The current extension includes genuine end-to-end CP results: joint averaging and conditioned-cut exact spectrum, including absence of off-code error at equality under the stronger binomial criterion; and the all-integer d≥2 matched canonical OA9 rank-eight witness with energy two. See [independent scope review](evidence/intermediate-overlap-semantic-audit.md). The large-array packing, written binomial range, folded-block bounds, and dense resolvent results are not asserted as Lean-formalized.
+
+Fresh complete replay: 66 current modules, 171 expected named axiom reports, every current module kernel-replayed, pinned Mathlib examples passed. [Exact replay](evidence/intermediate-overlap-replay.log).

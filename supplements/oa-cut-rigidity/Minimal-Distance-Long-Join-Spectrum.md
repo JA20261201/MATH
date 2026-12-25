@@ -165,3 +165,7 @@ For $`d=2`$, the exact minimum energy for at least $`j`$ losses is consequently 
 ```
 
 For every fixed $`j`$ this holds in all sufficiently large orders; indeed, for every fixed $`0<\epsilon<1/2`$ it holds uniformly for $`j\le(1/2-\epsilon)k`$ and sufficiently large $`k`$, because $`j-(4j-1)\gamma_k=(k-2j)/(4k-2)`$ while the quadratic term tends to zero uniformly there. For fixed $`d\ge2`$ the first loss needs energy at least four in sufficiently large orders; no equality claim beyond $`d=2`$ is made at this lower precision. These bounds also include complete arrays and border rank, but they are not a claim about matched precision.
+
+## 7. End-to-end intermediate precision and a stronger conditioned cut
+
+The [intermediate-precision extension](Intermediate-Precision-Spectrum.md) now formalizes the joint-averaged bound and actual exact CP optimum under an explicit natural-number criterion. The conditioned-cut method further gives a zero combined charge by fixing all short-center markers on the same side, permitting arbitrary d in a linear rank-drop range. The written stronger finite-range estimate is distinguished from the kernel-checked binomial criterion.

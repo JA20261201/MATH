@@ -29,6 +29,8 @@
 
 ## 核验总览
 
+**新增真实 CP 定理：** [任意 d 匹配三元构造](supplements/oa-cut-rigidity/lean437/current/MatchedLayerWitness.lean)精确能量 2、CP≤8；[中间精度完整证明](supplements/oa-cut-rigidity/Intermediate-Precision-Spectrum.md)包括联合切面平均、条件化零代价切面及精确最优能量和等号支撑条件。一般三次幂字母表叠加构造、高阶折叠障碍、有限范围二项式估计及稠密离对角误差必要性为独立审查的书面证明。
+
 **匹配精度新增证明：** [范围与结果](supplements/oa-cut-rigidity/Matched-Precision-Summary.md)区分真实 CP 构造、所有切面同时降秩与独立局部引理；一般重叠 CP 分解及傅里叶数论推导尚未端到端形式化。
 
 [自动验证记录](https://github.com/JA20261201/MATH/actions/workflows/verify.yml) · [工作流源码](.github/workflows/verify.yml) · [Lean 源码索引](lean/README.md)

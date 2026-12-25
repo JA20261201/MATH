@@ -148,6 +148,11 @@
 
 ## 高距离编码张量的多切面精度保护
 
+**匹配素数幂的真正重叠 CP 降秩。** [五项换四项构造](supplements/oa-cut-rigidity/Matched-Prime-Power-Overlap.md)：任意三元完整正交阵，在每个整数 Q=d≥2（含素数幂）下能量 2 即可实现 CP≤8；标准三元例的任意 d 构造已通过 Lean 完整核验。构造还能在字母表 h=3^m 的单个完整正交阵内叠加，匹配精度下以能量 2j 达到 CP≤h²−j，j≤floor(h/2)h/3。高阶计数障碍说明该局部模式不能直接推广到四因子以上。一般匹配精度的全局最优仍未确定。
+
+**任意网格分母的中间精度精确谱。** [条件化切面方法](supplements/oa-cut-rigidity/Intermediate-Precision-Spectrum.md)将全部短中心标记固定在同一半边，同时避开所有长连接；在明确二项式条件下，真正 CP 降秩 j 所需最低能量为 jd²，覆盖素数幂 q>b（不必 q>2b），更强条件还证明最优残差全在码支撑内，已端到端 Lean 化。[临界网格的离对角误差必要性](supplements/unscaled-rank-saving/Off-Support-Error-Necessity.md)则对称稠密候选必须有 Q^(-1/r) 量级的离支撑误差，并非一般网格不可能性。[互补的稠密预解式构造](supplements/unscaled-rank-saving/Dense-Resolvent-Diagonal-Construction.md)对任意固定非零有理对角权重，在不限分母的有理网格上实现临界整数修正高度、误差量级和精确 CP／边界秩；其奇数分母部分必为 Ω(Q)，故不能解决原二进制网格问题。
+
+
 **匹配精度及中间精度：结构性边界。** [新结果总览](supplements/oa-cut-rigidity/Matched-Precision-Summary.md)：素数幂网格下，单项替换或无重叠分解不能低成本降秩；合数网格则在 Q=d 和 Q=2d 存在真正降秩的无限族，两项 OA9 的八项 CP 构造已通过内核核验。另一项一般 Lean 定理证明在同一符号层允许的范围内，能量仅为 j 时所有平衡切面可同时降秩 j，但不代表 CP 降秩。[傅里叶对称性与不确定性](supplements/oa-cut-rigidity/Fourier-Symmetry-and-Arithmetic-Uncertainty.md)给出任意模数的对称型精确下界；中间精度的短路径和矩阵引理也已形式化。[临界网格多项式束](supplements/unscaled-rank-saving/Critical-Grid-Pencil.md)给出稠密候选的新必要条件；[强制有理预解式基](supplements/unscaled-rank-saving/Full-Support-Resolvent-Basis.md)将全支撑局部代数情形归约到单个正规幂零元。两者均非完整障碍。一般素数幂匹配 CP 问题仍开放。
 
 

@@ -13,3 +13,6 @@ This research package contains an unreviewed preprint and reproducible Lean proo
 See VERIFICATION.md for commands, exact versions and limitations.
 
 - [Matched and intermediate precision: theorem scope, actual counterexamples and structural obstructions](Matched-Precision-Summary.md).
+
+- [Actual prime-power matched overlapping CP savings and packing](Matched-Prime-Power-Overlap.md).
+- [Exact intermediate-precision spectrum, formal conditioned-cut method](Intermediate-Precision-Spectrum.md).
