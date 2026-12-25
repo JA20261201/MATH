@@ -6,7 +6,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parent
 wanted = {f'OACutChallenge.{x}' for x in ('partial_two', 'full_two', 'partial_three', 'full_three')}
-wanted.update({'OAGeneralCuts.surviving_count_bound', 'HighDistanceSpectrum.exact_spectrum', 'HighDistanceSpectrum.exact_spectrum_shadow_one', 'OAGeneralCuts.surviving_count_shadow_one'})
+wanted.update({'OAGeneralCuts.surviving_count_bound', 'HighDistanceSpectrum.exact_spectrum', 'HighDistanceSpectrum.exact_spectrum_shadow_one', 'OAGeneralCuts.surviving_count_shadow_one', 'OAGeneralCuts.surviving_count_shadow_multiple', 'OAGeneralCuts.surviving_count_list_shadow', 'OAGeneralCuts.visibility_sum_eq', 'ListShadowSpectrum.exact_spectrum_multiple', 'ListShadowSpectrum.exact_spectrum_list', 'ListShadowSpectrum.exact_spectrum_fixed_alphabet', 'ListShadowSpectrum.exact_spectrum_refined_list'})
 standard = {'propext', 'Classical.choice', 'Quot.sound'}
 logdir = Path(sys.argv[1])
 total = 0
@@ -29,4 +29,4 @@ for source in sorted((ROOT / 'current').glob('*.lean')):
         raise SystemExit(f'{source.stem}: unexpected reports {remaining}')
 if wanted:
     raise SystemExit(f'Missing flagship reports: {sorted(wanted)}')
-print(f'All {total} expected named axiom reports checked; four original exact-minimum statements, high-distance incidence and exact spectrum found.')
+print(f'All {total} expected named axiom reports checked; four original exact-minimum statements, high-distance and list-shadow spectra, and visibility identity found.')
