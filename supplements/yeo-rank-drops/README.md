@@ -117,3 +117,5 @@ The actual open question is from Junho Yeo, [The First Two Rank Drops under a No
 **Partial-layer determinant and shared null-column coupling:** [all-rank-gap partial compensation](Common-Discriminant-Partial-Layer.md), [doubled first-power allocation](Doubled-First-Power-Discriminant.md), [η₀ graph-normalized stack](Graph-Normalized-Eta0-Stack.md). Exact diagnostic exclusions and remaining point-specific slack, not domain-wide closure.
 
 **Cross denominator and coherent local box:** [cross-denominator rank bound](Cross-Denominator-Rank-Surplus.md), [exact five-dimensional local-box exclusion](Q34-Coherent-Local-Box.md) and [shared-log diagnostic point](Q34-Shared-Logs-Diagnostic.md). Center and robust-box dual strictly pass; general q34 remains open.
+
+**Angle and coherent feedback:** [projection-angle leverage](Projection-Angle-Leverage.md), [affine angle/cross-energy restrictions](Affine-Projection-Angle-Leverage.md), and [second fixed-point Farkas certificate](Q34-Coherent-Local-Box.md#5-independent-second-fixed-outer-point); ordinary proofs locally tested and independently audited, no unrestricted q34.

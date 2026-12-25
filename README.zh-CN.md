@@ -44,6 +44,8 @@
 
 **交叉分母与精确联合局部排除：** [交叉分母秩盈余界](supplements/yeo-rank-drops/Cross-Denominator-Rank-Surplus.md)把关键预算收紧为实际交叉块 dU 的分母群；dU 整数时 q34 达到饱和，并给出不能单靠小交叉能量控制分母群的反例族。[三幂联合 Farkas 局部盒证明](supplements/yeo-rank-drops/Q34-Coherent-Local-Box.md)用 20 个有理乘子排除五个参数各自 ±.00005 的整个区域（不论内部参数如何选择）。[共享对数精确诊断](supplements/yeo-rank-drops/Q34-Shared-Logs-Diagnostic.md)复现较强的 148 项约束旧见证及新图空间界对其的严格排除。均经独立数学及精确复验；一般 q34 尚未证明。
 
+**投影角度反馈与第二个精确排除点：** [角度约束](supplements/yeo-rank-drops/Projection-Angle-Leverage.md)由嵌套行列式界限制幂像上的实际耦合能量，对测试点的 U₂ 图空间上界至少改进 .019815402；[仿射反馈形式](supplements/yeo-rank-drops/Affine-Projection-Angle-Leverage.md)可直接用于联合线性约束，不增加外层维数。[第二个精确 Farkas 排除点](supplements/yeo-rank-drops/Q34-Coherent-Local-Box.md#5-independent-second-fixed-outer-point)由 19 个有理乘子证明，不限制 γ。独立审核和精确复验通过；无完整 q34 结论。
+
 **[四分之一网格的三次降秩完整下界](supplements/yeo-rank-drops/Q31-Closure.md)** · [中文摘要与复验](supplements/yeo-rank-drops/README.md) · [Lean 验证范围](supplements/yeo-rank-drops/VERIFICATION.md#q31-closure)
 
 对 $`b=2,k=3`$，任意正整数精度 $`q`$ 和 $`n\ge3`$，我们证明 $`F_3(n;2,q)\ge3\min(\lceil q/2\rceil,16)`$。因此 q≥31 在所有维数精确代价为 48；q≤30 若三条路径放得下，则下界取等。Yeo 第 9 节中 d=4、k=3 的特定下界问题至此闭合。一般 b、k 以及路径放不下时的精确代价仍待研究。最后一段矩阵证明经过独立数学复核和精确有限行包络检查，尚非端到端 Lean 形式化。
