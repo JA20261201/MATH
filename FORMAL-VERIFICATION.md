@@ -8,6 +8,8 @@
 
 [Positive near-reducing q33](supplements/yeo-rank-drops/Q33-Near-Reducing-Saturation.md): independent native and hosted exact replay 877 visits, 438 splits, zero pending; source/proof audit verifies positive rank/energy tolerance without g restriction. Independent ordinary audits: [active rational Gram](supplements/yeo-rank-drops/Active-Rational-Gram-Nil-Deficit.md), [complementary cross-rank](supplements/yeo-rank-drops/Complementary-Active-Cross-Rank.md), [weighted nil-volume](supplements/yeo-rank-drops/Weighted-Nil-Volume-Propagation-Q33.md), [coordinate-chart rank](supplements/yeo-rank-drops/Coordinate-Chart-Rank-Defect.md), [active-to-nil chart](supplements/yeo-rank-drops/Coordinate-Chart-Active-Nil-Energy.md), [all-power pdet](supplements/yeo-rank-drops/All-Power-X-Pseudodeterminant.md). No new Lean count or unrestricted q33 theorem.
 
+[q33 outer ratio theorem](supplements/yeo-rank-drops/Q33-Exact-Outer-Ratio-Certificate.md): independent complete native and hosted exact low/high replays 19,453/57,885 visits, no pending; full mathematical/source audit of new scalar rows, compact prechecks and half-resultant scalar certificate. Central ratio interval still open; no added Lean count.
+
 
 [English](README.md) · [中文首页](README.zh-CN.md) · [下载拉丁方、等精度异或与圆锥曲线证明包](MATH-Lean-proofs.zip)
 

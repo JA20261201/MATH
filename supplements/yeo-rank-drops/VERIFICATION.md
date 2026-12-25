@@ -8,6 +8,8 @@
 
 [Positive near-reducing q33](Q33-Near-Reducing-Saturation.md): 877 visits, 438 splits, zero pending; identical exact native/hosted outputs and independent proof/source audit. [Active rational Gram](Active-Rational-Gram-Nil-Deficit.md), [complementary projected rank](Complementary-Active-Cross-Rank.md), [weighted nil-volume](Weighted-Nil-Volume-Propagation-Q33.md), [coordinate chart](Coordinate-Chart-Rank-Defect.md), [active nil energy](Coordinate-Chart-Active-Nil-Energy.md), [all-power pdet](All-Power-X-Pseudodeterminant.md): independently audited ordinary proof resources, no new Lean count or complete q33 domain.
 
+[q33 outer ratios](Q33-Exact-Outer-Ratio-Certificate.md): two independent full exact root replays, 19,453 visits/9,726 splits and 57,885 visits/28,942 splits, zero remaining; native and hosted exact match, source and component proof audit. [Half-resultant scalar](Half-Resultant-Active-Nil-Deficit.md) exact native/hosted replay and [compact domain](Q33-Compact-Outer-Domain.md) exact prechecks. No unrestricted q33 or new Lean count.
+
 
 Pinned toolchain: Lean 4.34.1, commit 5045d0056413266e57c625dcd7c365b10e377c52; Mathlib Git revision d13f23b723b8a846827a245b89c10fc7d3f11612.
 
