@@ -2,6 +2,8 @@ English · [简体中文](README.zh-CN.md)
 
 # Arithmetic Tensor Geometry, Tensor Rank with Two Sources of Error, and Finite Graphs
 
+**License:** [MITNC-1.1 (MIT + No Capture)](LICENSE), source-available, not standard MIT. See [license scope and upstream notices](LICENSE-SCOPE.md).
+
 [![Verify](https://github.com/JA20261201/MATH/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/JA20261201/MATH/actions/workflows/verify.yml)
 
 **JA20261201 and GPT** · Independent research · Unreviewed preprints · No claim of priority

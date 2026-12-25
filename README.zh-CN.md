@@ -2,6 +2,8 @@
 
 # 算术张量几何、双重误差下的张量秩与有限图
 
+**许可：** [MITNC-1.1（MIT + No Capture）](LICENSE)，非标准 MIT。详见[许可范围与第三方声明](LICENSE-SCOPE.md)。
+
 [![Verify](https://github.com/JA20261201/MATH/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/JA20261201/MATH/actions/workflows/verify.yml)
 
 **JA20261201 与 GPT** · 独立研究 · 未经同行评审 · 不主张首创
