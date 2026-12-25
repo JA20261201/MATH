@@ -393,3 +393,7 @@ python3 "$MATH_DIR/check_unscaled.py"
 ## Round 78: simultaneous bordering and triple-null scope
 
 [Cycle78Borders.lean](lean/Cycle78Borders.lean) checks ten conditional integer deductions, including multi-layer cost bookkeeping, two-layer packet counts, the triple-null cofactor window, block-deficiency bound, paying deletion, unrestricted fourth-drop implication and finite-dimension domain. Official Lean 4.37.1 and leanchecker passed; [receipt](supplements/yeo-rank-drops/evidence/Cycle78Borders.log). The Smith group, Gram resultant and scalar envelope arguments are not formalized end-to-end.
+
+## Round 79: the ideal fifth and sixth drops
+
+[Cycle79Ideal.lean](lean/Cycle79Ideal.lean) proves eight conditional integer consequences: the ideal general lower bound, fifth-drop lower bound, sixth-boundary reduction, local integer slack, finite Smith gap, sixth-drop consequence, seventh-boundary reduction and seventh near-saturation consequence. [Official compiler and kernel receipt](supplements/yeo-rank-drops/evidence/Cycle79Ideal.log). The q34 resource simulation, matrix inequalities and finite interval certificate are not formalized end-to-end.
