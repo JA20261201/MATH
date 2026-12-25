@@ -1,0 +1,29 @@
+# Simultaneous omitted-row and omitted-column null flags
+
+JA20261201 and GPT · 25 December 2026 · Independent written proof, not peer reviewed. No priority claim.
+
+Let A be a weakly connected integral error block of order m, d=2^b, C=dI+A, g=dim ker C, h the number of N=dQ-divisible Smith factors including zeros, e=||A||², p=e−m+1, w=e−rank A. Suppose h>g≥1. Apply the [previous multiple-omitted-rows lemma](Multiple-Omitted-Rows-Cofactor.md). It yields a set I of g row indices that forms a coordinate evaluation basis of the original left kernel, and an auxiliary A' made by removing at least dg signed units of original A, all in I. The remaining directed support is still weakly connected. The original A,C and nullspaces are always retained separately.
+
+Set K=ker C and r_I=rank(z↦z_I | K). For 0≤t<g−r_I, after choosing t columns J_t take any nonzero z∈K vanishing on both I and J_t. Such a vector exists by the codimension bound ≤r_I+t; each new evaluation identified below adds a dimension modulo the evaluations on I and J_t. Let S=supp(z). On S×S, no row edit in I and no preceding column edit in J_t has changed the matrix. Since z vanishes outside S, C_aux[S,S] z_S=C[S,S] z_S=0. This principal A_aux[S,S] therefore has eigenvalue −d. Some diagonal SCC block B of its directed graph (row→column orientation) has that eigenvalue. Because spectral radius of B is bounded by the maximum column 1-norm, a column j∈B has at least d incoming absolute units inside B. Since j∈S, z_j≠0, so evaluation at j is independent of the previous evaluations modulo those of I. Erase only incoming entries to j from inside B in the auxiliary matrix. Connectivity is preserved: every vertex of B is reachable FROM j by a simple directed path, which never enters j again. An internal loop at j is unnecessary. Thus the subgraph on B remains weakly connected, and no link from B to another piece has been erased. The removed signed units are in original coordinates outside I and outside previously erased columns (B⊂S), so disjoint from all previous removals.
+
+After g−r_I steps, the new selected columns have independent evaluations on K. Extend this independent set to any g coordinate evaluations forming a basis on K, say J. Original rows Iᶜ and columns Jᶜ are respective full row/column bases: a dependency of the complement would correspond to a nonzero kernel vector vanishing on the basis of evaluations. Their intersection is a nonsingular (m−g) minor by a rank factorization C=UV, since selected U rows and selected V columns are individually invertible. The final auxiliary graph has a spanning tree; choose one remaining signed unit for each tree edge. This tree avoids ≥d(2g−r_I) distinct removed row/column units, none of which enter this selected ORIGINAL maximal minor. The previous forest/multilinearity bound now reads
+
+|minor|≤d^{m−g}(1+1/d)^{p−d(2g−r_I)}.
+
+This is a coordinate-overlap resource; do not assume r_I equals the rank of the abstract inner pairing between the left and right kernels. It holds for each I produced by the first flag; equivalently one may minimize over such flags. Transposition gives an alternate estimate. The two improvements must NOT simply be added if applied separately.
+
+Write α=ln(1+1/d)/ln d. As in cycle 67, replacing the total avoided edits dg by d(2g−r_I) in *both* minor inequalities gives, after mixing with weights α and 1−α respectively,
+
+e≥(q/b+α)(h−g)+(1−α)w+αd(2g−r_I)+α(g−1).
+
+For q33,d4, insert S=f(16)≈13.192382816 from the [companion three-resultant note](Third-Gram-Resultant-Path-Ranges.md). Sum over blocks, with H, g denoting total h and g (write h for total below), ρ=sum r_I ONLY over mixed blocks. For a nonsingular block e≥17h≥(16.5+α)h, since α<1/2. For h=g use e≥16g≥[(1−α)S+8α]g (coefficient less than 13). Therefore, dropping the nonnegative mixed-component extra α(g−1), yields
+
+E≥(16.5+α)(h−g)+[(1−α)S+8α]g−4αρ.
+
+Consequently if h≥7g and ρ≤g/2, then E−16h ≥ [6(1/2+α)+(1−α)S+6α−16]g > g/2500. The coefficient is 0.00045205188…; exact atanh rationals with the companion helper verify the margin. If g=0,h>0 use the nonsingular bound directly. Thus a counterexample with h≥7g would require substantial left/right coordinate overlap (ρ>g/2) as well as previous h<8g. This advances the mixed region but is not a general q33 proof.
+
+Example with only small error entries in the new h/g=7 range. At d=4,q=33 take C with a 2×2 top-left [[0,1],[0,0]] and six 18×18 signed-unit upper-bidiagonal path blocks (4 on diagonal, +1 on superdiagonal); add one +1 in row 1 at each path's first column. A=C−4I is weakly connected. Each bridge disappears on subtracting the singleton second column of C from the corresponding column, without disturbing the rest. The 2×2 block has Smith 1,0 and each path block has Smith 1 (17 times), 4^18, divisible by N=2^35. Hence h=7,g=1. Original row 2 and col 1 are zero, with left and right kernels spanned by e₂,e₁; necessarily I={2} and r_I=0. n=110, E=2·16+1+6(17+1)=141. This is an illustration, not an extremizer or claimed novel raw matrix. Simplest abstract example [[0,N],[0,0]] already gives g=1, h=2, and r_I=0.
+
+The [exact certificate](evidence/gram-fraction-exact.py) for the strict q33 coefficient uses d=4, D=16, fL=fLower(D,D), [al,ah] enclosing ln(5/4)/ln4 and checks 6(1/2+al)+(1−ah)fL+6al−16>1/2500. All numerical rounding in statements is illustrative; proofs use the interval enclosures.
+
+The [Gram spectrum-allocation companion](Gram-Entropy-Orbit-Allocation.md) replaces geometric by algebraic multiplicity in the surplus term and yields a second overlap-independent q33 sufficient condition. Independent AI mathematical audits checked the flag induction, connectivity and cofactor rank, no assumption of disjoint left/right coordinate bases. [Exact determinant and Smith replay](evidence/dual-cofactor-exact.log) checks the construction, including 22 examples with extra column charges, and the connected h=7,g=1 example.
