@@ -12,6 +12,8 @@
 
 **All-power structural and exact interval resources:** [active Gram nil-energy cancellation](All-Power-Active-Gram-Nil-Cancellation.md) eliminates the actual lattice determinant at every active complement level without orthogonal primary spaces; [signed filtered trace tangents](Signed-Filtered-Transfer-Tangent.md) treats both A±I; [stack concavity and coupled two-rank propagation](Coupled-Stack-Concavity-Tangent.md) reduces two exact local replays from 93/61 visits to 7/3. Independent mathematical audits and exact local diagnostic replays pass; these are not a full q33 central certificate or new Lean count.
 
+**q33 nonpositive trace and low second-rank subclasses complete:** [exact theorem](Q33-Nonpositive-Trace-Low-Second-Rank.md) excludes tau≤0 or b2≤.785 in arbitrary dimensions/drop counts, 2,261/463 exact visits with independent matching replays, no pending. With the outer-ratio theorem only .9<b1<1.12, b2>.785, tau>0 remains. [Lower-trace spectral and all-power lattice-log resources](Lower-Trace-Spectral-Resource.md) supply new independently audited necessary constraints. No extra Lean count.
+
 
 Pinned toolchain: Lean 4.34.1, commit 5045d0056413266e57c625dcd7c365b10e377c52; Mathlib Git revision d13f23b723b8a846827a245b89c10fc7d3f11612.
 
