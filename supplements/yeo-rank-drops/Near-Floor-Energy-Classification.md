@@ -68,3 +68,6 @@ This strictly strengthens the previous determinant-based price when z<H and the 
 ## Verification scope
 
 Independently audited written proof. The [integer witness replay](evidence/near-floor-exact.log) and its [source](evidence/near-floor-exact.py) test the constructions, including all deficient residues over a finite parameter range. The one-edge decoupling [Lean module](../../lean/SingleSkewEdge.lean), using actual finite integer matrix products under explicit enumeration, passed compiler warnings-as-errors and independent kernel replay under Lean 4.37.1; [receipt](evidence/single-skew-edge-replay.log). The two-edge classification, spectral rigidity, energy bounds and dimension formula are written proofs, not fully formalized. No unrestricted claim.
+
+
+**Subsequent refinement.** [Deficient-dimension energy gap](Deficient-Dimension-Energy-Gap.md) gives explicit strict improvements to the continuous rank-price in the nonsingular rank-equals-drop class H<n<2H. It does not claim the exact optimum in that range.

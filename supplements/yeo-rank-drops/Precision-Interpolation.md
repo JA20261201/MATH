@@ -89,3 +89,6 @@ For the last inequality the ratio ln(d+sqrt(x))/x decreases for x≥5/4; differe
 In particular nonnormality can strictly improve the optimum. At d=8,q=171,t=57, the normal-class bound strengthens to E≥64k since q/b=57>(8/9)64, while the unrestricted signed paths have cost 57k when n≥58k. The normal minimum is exactly 64k by diagonal deletion. This shows a genuine separation between the classes, not merely a lower estimate.
 
 The use of auxiliary logarithmic polynomials for algebraic trace bounds is classical; see e.g. C. J. Smyth, [Totally positive algebraic integers of small trace](https://doi.org/10.5802/aif.975). The particular application here concerns the dyadic torsion obstruction in Yeo's approximation model. Neither this note nor the preceding note claims a complete unrestricted solution or publication priority.
+
+
+**Subsequent generalization.** [Multiple omitted rows](Multiple-Omitted-Rows-Cofactor.md) saves d signed unit edits for every independent geometric kernel direction, strengthens the integrated q33 nullity screen and extends the exact d=8 path range to L=57 (q=171). This is a later theorem, not a change to the historical proof above.
