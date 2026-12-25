@@ -1,0 +1,22 @@
+# A third resultant attains the restricted ideal cutoff at d=256
+JA20261201 and GPT · 25 December 2026 · Independent research, Written computer-assisted certificate, not Lean formalization, peer review, or a priority claim. This strengthens only the same norm-aware actual-energy class and its existing consequences, not the unrestricted rank-drop problem.
+
+Start from the [d=128 two-resultant note](D128-Two-Resultant-Ideal-Plateau.md) and its [norm-aware theorem](Norm-Aware-Truncated-Torsion.md). Let F=Re z + (58/200)log|z−1|² + (45/200)log|z²−z+1|² + (18/200)log|z⁴−z³+z²−z+1|². For all z with nonzero polynomial values, r=|z|>0,
+
+    F ≤ 1400(r−1)² + (47/200)r².                                      (*)
+
+**Why a third polynomial matters.** On the unit circle place masses 3/5 and 2/5 at t=cos θ=−3/20 and 17/20. Their mean t is 1/4. For the first squared modulus the fifth power of its weighted geometric mean is (23/10)³(3/10)²=109503/100000>1; for the unsquared second modulus it is (13/10)³(7/10)²=107653/100000>1. Thus any nonnegative coefficients for those two log terms have sup F≥1/4 on the circle, whatever the radial penalty. This blocks their angular-envelope route to the ideal d=256; it does not block other methods. For the third polynomial Φ₁₀ the unit modulus expression is |4t²−2t−1|; at these same two points the respective values are .61 and .19, defeating that obstruction.
+
+**Certificate.** Write z=r exp(iθ). For r outside [0.94,1.06], each of the three monic polynomials is bounded in modulus by (1+r) to the power of its degree (triangle inequality), giving F≤[1+2(58+90+72)/200]r=(16/5)r. Since (r−1)²/r is increasing away from 1 and 1400(r−1)²>(16/5)r at both endpoints this proves (*).
+
+Inside the annulus, partition r and t in steps 1/500. Use the two squared-modulus identities and logarithm bounds of the d=128 note. For Φ₁₀,
+
+    |Φ₁₀(r exp(iθ))| ≤ |4t²−2t−1| + 12|r−1|,
+
+by the triangle inequality and the radial derivative bound 1+2(1.06)+3(1.06)²+4(1.06)³<12. For t∈[a,b] (unscaled),  |4t²−2t−1| is bounded by the maximum absolute endpoint of [4m²−2b−1,4M²−2a−1], with m=max(0,a,−b) and M=max(|a|,|b|). All interval bounds, squared quantities and logarithm upper bounds in [the exact checker](evidence/d256-triple-cyclo.js) are rational with outward rounding. All 60,000 closed boxes pass; largest residual upper bound = −499574/10⁸ in box with lower endpoints r=501/500, t=460/500. No numerical optimizer is needed for validation. [Independent exact replay receipt](evidence/d256-triple-cyclo.log).
+
+**Arithmetic transfer.** Set α=ln d, β=ln d+(47/200)/d+1/(2d²). For d=256, d ln d>1400 and (47/200)d+1/2<128(.693)²<2 ln²d. Use ln|d+z|≤ln d+Re z/d+r²/(2d²) and r²−1−ln r²≥(r−1)². These inequalities and (*) bound ln|d+z|+α ln r² plus the three log-squared auxiliary terms divided by d by βr². For the selected integer f retaining even-constant irreducibles and omitting the −d factor, the products of the three auxiliary polynomials over its roots are nonzero integer resultants (Φ₁, Φ₆ and Φ₁₀ are monic irreducible of odd constant). Therefore their log sums are nonnegative and ln|f(−d)|+α ln|f(0)|²≤βx.
+
+As in the d=128 note, with d=256, b=8, the requirement β≤ln d+2ln²d/d² holds; the ideal q≥524288 follows on precisely the same x+J≤R′ class, Gram-invariant generalized zero-primary subclass, and the previously specified [local SCC](SCC-Primary-Composition.md) and [lattice-curvature](Q32-Kernel-Layer-Curvature-Saturation.md) subclasses (each singular diagonal SCC has semisimple −d and Gram-invariant generalized zero; no extra conditions on nonsingular SCCs or cross-block couplings). Schur covers h≤a; selected factors are capped at q₀=8d² for higher q. For all dyadic d≥256 the same certificate may replace 5/16 by 47/200 in the previous general overhead expression (strictly smaller angular coefficient, not a uniform ideal result).
+
+For semisimple zero J=0 the sharper allowed q is 524287=q₀−1: explicitly (47/200)256+1/2+ln2<60.66+.70=61.36<128(.693)²<2 ln²(256). Hence q+2bα≥d²β/ln2 and the earlier estimate (q+2bα)(h−a)≤(β/ln2)R′ gives R′≥d²(h−a) here. This is a sufficient cutoff, not minimality. More generally for d=2ᵇ≥256, put H_d=ceil[bd²+((47/200)d+1/2−2 ln² d)/ln 2]. The actual-energy, eligible SCC, and curvature classes attain the plateau at q≥max(bd²,H_d). For J=0 the threshold is instead q≥max(b,H_d). The coefficient in the large-d additive overhead is 47/(200 ln2), a 24.8% reduction from 5/(16 ln2) in the earlier restricted bound; this percentage does not apply to the full q.
