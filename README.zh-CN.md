@@ -8,6 +8,8 @@
 
 **JA20261201 与 GPT** · 独立研究 · 未经同行评审 · 不主张首创
 
+**冻结版 OA 论文证明：** [独立 Lean 4.37.1 项目](publications/oa-rigidity-v1/README.md)包含提交 `7604fd720bf265953c0a07f8f341712a62c25eeb` 的全部 23 个原始模块。本地 Lake 构建和全模块内核复验通过；certXiv 复验配置仅选择该固定快照，尚未声称获得托管验证等级。这不是新增数学定理。
+
 ## 算术矩阵逼近中的高阶降秩
 
 **通用解析饱和定理（全部 d=2^b≥4）：** [相邻幂联合熵证明](supplements/yeo-rank-drops/Universal-Adjacent-Power-Saturation.md)给出 q≥jb+ceil(d² log₂(d+1))，其中 j=floor(2[ln(d+1)−1/(2(d+1))])−1。[独立 Mirsky 扰动证明](supplements/yeo-rank-drops/Universal-Mirsky-Saturation.md)给出更简洁的充分条件 q≥bd²+4d。因此对任意维数和降秩次数，充分门槛距理想 bd² 至多 O(d)，无需计算区间搜索。进一步的[判别式迹估计与商空间链证明](supplements/yeo-rank-drops/Universal-Sublinear-Precision-Gap.md)及新[不动点迹估计](supplements/yeo-rank-drops/Universal-Fixed-Point-Power-Saving.md)将 b≥300 的附加开销降至 O(d^(6/7)b^(-1/7)+b²)=o(d)，用到[每个幂次因子的联合幂零秩熵](supplements/yeo-rank-drops/Quotient-Chain-Nil-Entropy.md)、宽窗口秩约束和实际迹的自洽估计。并非最优有限门槛或完整猜想；下列具体基数更强的门槛仍保留。两种解析证明均独立审查通过，未端到端 Lean。

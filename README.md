@@ -8,6 +8,8 @@ English · [简体中文](README.zh-CN.md)
 
 **JA20261201 and GPT** · Independent research · Unreviewed preprints · No claim of priority
 
+**Frozen OA manuscript proof:** [standalone Lean 4.37.1 project](publications/oa-rigidity-v1/README.md) contains the 23 original modules from commit `7604fd720bf265953c0a07f8f341712a62c25eeb`. Local Lake build and all-module kernel replay passed; the certXiv replay configuration selects this snapshot alone, and no hosted tier is yet claimed. This is not a new mathematical result.
+
 ## Beyond two rank drops in arithmetic matrix approximation
 
 **Universal analytic plateau (all bases d=2^b≥4):** [adjacent-power entropy](supplements/yeo-rank-drops/Universal-Adjacent-Power-Saturation.md) proves exact saturation for q≥jb+ceil(d² log₂(d+1)), with j=floor(2[ln(d+1)−1/(2(d+1))])−1. An independent [Mirsky perturbation proof](supplements/yeo-rank-drops/Universal-Mirsky-Saturation.md) gives the simple sufficient condition q≥bd²+4d. Thus the unrestricted dimension-independent threshold differs from the ideal bd² by at most O(d), uniformly in all bases, without a computational interval search. The [discriminant trace and quotient-chain theorem](supplements/yeo-rank-drops/Universal-Sublinear-Precision-Gap.md) and new [fixed-point refinement](supplements/yeo-rank-drops/Universal-Fixed-Point-Power-Saving.md) improve the additive overhead for b≥300 to O(d^(6/7)b^(-1/7)+b²)=o(d), using [j-fold nilpotent-rank entropy](supplements/yeo-rank-drops/Quotient-Chain-Nil-Entropy.md), wide-bracket rank control, and a self-consistent bound on the actual trace. Neither result proves the ideal finite cutoff or every precision; the sharper specific thresholds below remain. Both arguments are independently reviewed written proofs, not end-to-end Lean.
