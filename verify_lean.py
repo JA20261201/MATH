@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parent
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 # Fail if a module or any of the currently audited reports disappears.
 MIN_REPORTS = {
-    "KernelLayerCurvature": 5, "NilSmithLossAlgebra": 2,
+    "KernelLayerCurvature": 5, "NilSmithLossAlgebra": 2, "SmithProfileThreshold": 6,
     "CHBase": 3, "CHAtom": 1, "CHBound": 3, "CHCut": 2, "CHParts": 8,
     "CHThree": 1, "CHRoute": 1, "CHFlow": 1,
     "CHHigh": 1, "CHCount": 1, "CHLift": 4, "CHSpreadExample": 1, "CHApply": 1,
