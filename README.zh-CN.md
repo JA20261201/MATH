@@ -48,6 +48,8 @@
 
 **降至四维的联合精确排除与总交叉秩：** [三个四维连续参数盒](supplements/yeo-rank-drops/Q34-Reduced-Four-Dimensional-Boxes.md)在不固定第三次幂秩与 +1 几何重数的条件下得到严格排除，15、22、17 个有理对偶乘子精确重放；中间盒使用新的联合角度约束。[Gram Schur 不变量](supplements/yeo-rank-drops/Gram-Schur-Resultant-Continuity.md)给出无维数限制的秩连续性、新的 q34 充分条件 m≤5R/907（m 为缺失的精确 Gram 特征根数）及 Smith 整除与代数重数约束。[总交叉秩判别式](supplements/yeo-rank-drops/Total-Cross-Rank-Discriminant.md)将整个耦合块的秩与共同格分母相连；[联合抵消](supplements/yeo-rank-drops/Joint-Nested-Cross-Cancellation.md)和[秩敏感投影重叠](supplements/yeo-rank-drops/Rank-Sensitive-Projection-Overlap.md)加强公共能量约束。普通数学证明经独立审核，局部证书精确复验；一般 q34 仍未解决，未新增端到端 Lean 验证。
 
+**有效 Gram 缺根不超过一：任意维数、任意降秩次数。** [完整 q34 子类定理](supplements/yeo-rank-drops/Q34-Effective-Gram-One-Saturation.md)证明只要预期的 s 个精确特征根 16 至多缺一个，就有 E≥16h；无需限制整个耦合块 U 的秩。任意可能反例都被严格缩减到六组剩余参数，四组复用已发表的精确域，最后 R=94、95 共 15,887 个根盒无须细分全部排除。[有理主动耦合包络](supplements/yeo-rank-drops/Active-Cross-Coupling-Hull.md)给出另一无维数限制的充分条件，特别包括 U_E=0 而 U0 非零。独立数学与精确计算审核通过；不是一般 q34 的完整证明，未新增 Lean 验证。
+
 **[四分之一网格的三次降秩完整下界](supplements/yeo-rank-drops/Q31-Closure.md)** · [中文摘要与复验](supplements/yeo-rank-drops/README.md) · [Lean 验证范围](supplements/yeo-rank-drops/VERIFICATION.md#q31-closure)
 
 对 $`b=2,k=3`$，任意正整数精度 $`q`$ 和 $`n\ge3`$，我们证明 $`F_3(n;2,q)\ge3\min(\lceil q/2\rceil,16)`$。因此 q≥31 在所有维数精确代价为 48；q≤30 若三条路径放得下，则下界取等。Yeo 第 9 节中 d=4、k=3 的特定下界问题至此闭合。一般 b、k 以及路径放不下时的精确代价仍待研究。最后一段矩阵证明经过独立数学复核和精确有限行包络检查，尚非端到端 Lean 形式化。
