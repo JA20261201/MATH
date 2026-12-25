@@ -2,6 +2,10 @@
 
 **Unrestricted d=4, q≥34:** [full theorem](supplements/yeo-rank-drops/Q34-Unrestricted-Saturation.md). Complete fresh central root: 116,779 visits, 58,389 subdivisions, 58,390 terminals, no pending or failures. Native and independent hosted V8 match all fields, final assertion-bearing source replay matches. Two independent audits validate the new split active-lattice determinant bound, corrected positive-horizon endpoint, exact code diff, compact domain, low-ratio prefix/clipping provenance, union of low/central/high ratio classes and equality proof. This is an unrestricted computer-assisted matrix result, not an additional Lean theorem count. The ideal q32, q33 and full general problem remain open.
 
+[Mixed-exponent Smith interpolation](supplements/yeo-rank-drops/Mixed-Smith-Interpolation-Q33.md) and [q33 nil-energy deficit](supplements/yeo-rank-drops/Q33-Nil-Energy-Deficit.md): independent written audits validate mixed exponent caps, all transfer/primary resource inequalities and the exact arithmetic lattice criterion. Reuses the full q34 proof; no unrestricted q33 or added Lean count. [Gram negative-part](supplements/yeo-rank-drops/Q33-Gram-Negative-Part.md) and [signed Schur nil-deficit](supplements/yeo-rank-drops/Q33-Signed-Schur-Nil-Deficit.md) give stronger actual nil-energy constraints; reducing kernels with b1≥609/640 now satisfy q33.
+
+**Reducing-kernel q33 complete:** [all-dimensional saturation theorem](supplements/yeo-rank-drops/Q33-Reducing-Kernel-Saturation.md) when U=0, without limiting X nonnormality or nilpotency index. Analytic high-ratio exclusion and complete low-ratio exact forest: 699 visits, 349 splits, zero unresolved, independent native/hosted match. General q33 remains open; no added Lean count.
+
 
 [English](README.md) · [中文首页](README.zh-CN.md) · [下载拉丁方、等精度异或与圆锥曲线证明包](MATH-Lean-proofs.zip)
 

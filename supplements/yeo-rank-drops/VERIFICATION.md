@@ -2,6 +2,10 @@
 
 **Unrestricted d=4, q≥34:** [full theorem](Q34-Unrestricted-Saturation.md). Complete fresh central root: 116,779 visits, 58,389 subdivisions, 58,390 terminals, no pending or failures. Native and independent hosted V8 match all fields, final assertion-bearing source replay matches. Two independent audits validate the new split active-lattice determinant bound, corrected positive-horizon endpoint, exact code diff, compact domain, low-ratio prefix/clipping provenance, union of low/central/high ratio classes and equality proof. This is an unrestricted computer-assisted matrix result, not an additional Lean theorem count. The ideal q32, q33 and full general problem remain open.
 
+[Mixed Smith interpolation](Mixed-Smith-Interpolation-Q33.md) and [nil-energy deficit q33](Q33-Nil-Energy-Deficit.md): independently checked mixed caps and primary exactness, resource simulation and lattice rank-volume/constant inequalities. No added Lean count or unrestricted q33 result. [Gram negative-part](Q33-Gram-Negative-Part.md) and [signed Schur nil-deficit](Q33-Signed-Schur-Nil-Deficit.md) give stronger actual nil-energy constraints; reducing kernels with b1≥609/640 now satisfy q33.
+
+**Reducing-kernel q33 complete:** [all-dimensional saturation theorem](Q33-Reducing-Kernel-Saturation.md) when U=0, without limiting X nonnormality or nilpotency index. Analytic high-ratio exclusion and complete low-ratio exact forest: 699 visits, 349 splits, zero unresolved, independent native/hosted match. General q33 remains open; no added Lean count.
+
 
 Pinned toolchain: Lean 4.34.1, commit 5045d0056413266e57c625dcd7c365b10e377c52; Mathlib Git revision d13f23b723b8a846827a245b89c10fc7d3f11612.
 
