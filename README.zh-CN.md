@@ -264,7 +264,7 @@ Lean 已核验六项构造、部分代数恒等式和末轮 48 个输入的模�
 
 首页各专题链接指向当前稿。保留原路径供既有引用使用。压缩包保留各自的复算环境。自动检查以根目录及 [lean](lean/README.md) 中的源码为准。
 
-- **当前 Lean 源码**使用 [Lean 4.37.1](lean-toolchain)。[统一检查](verify_lean.py)覆盖 138 个模块（张量 22 个、图论 116 个）及 408 个公理报告，见[复验步骤](FORMAL-VERIFICATION.md#rank-saving-law)。
+- **当前 Lean 源码**使用 [Lean 4.37.1](lean-toolchain)。[统一检查](verify_lean.py)当前配置 176 个模块、至少 660 个具名公理报告（图论 116 个，其余 60 个含条件算术和局部证书）。此为构建清单，不代表端到端数学成果数量，见[复验步骤](FORMAL-VERIFICATION.md#rank-saving-law)。
 - **拉丁方、等精度异或与圆锥曲线**共用 [Lean 4.37.1 证明包](MATH-Lean-proofs.zip) 和[源码复验说明](FORMAL-VERIFICATION.md)。[OLS3 活跃源码](lean/README.md)已用 4.37.1 重验，原证书包保留 4.37.0 记录。
 - **异或张量**有[等精度论文 PDF](XOR-Tensor-Rank-at-Equal-Precision.pdf)、[构造验证脚本](verify_xor_rank.py)、[整数修正论文源码与脚本](Height-Rigidity-source.zip)和[精度权衡论文源码与脚本](XOR-Height-Tradeoff-source.zip)。
 - **圆锥曲线**提供 [v1.1 LaTeX 源码](Conics-and-Two-Error-Rank-v1.1.tex)，另保留 [v1.0 论文](Conics-and-Two-Error-Rank.pdf)与[原版数值检查](check_conics.py)。
