@@ -29,6 +29,8 @@
 
 ## 核验总览
 
+**匹配精度新增证明：** [范围与结果](supplements/oa-cut-rigidity/Matched-Precision-Summary.md)区分真实 CP 构造、所有切面同时降秩与独立局部引理；一般重叠 CP 分解及傅里叶数论推导尚未端到端形式化。
+
 [自动验证记录](https://github.com/JA20261201/MATH/actions/workflows/verify.yml) · [工作流源码](.github/workflows/verify.yml) · [Lean 源码索引](lean/README.md)
 
 每次向 main 推送或提交以 main 为目标的拉取请求时，分别执行两组检查。第一组验证文档约定、相对链接和八份精确复算脚本。第二组按固定版本编译根目录和 lean 子目录的模块，核对公理依赖并重放证明。工作流不运行压缩包里的外部搜索器，也不判定稿件是否首创。

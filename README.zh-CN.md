@@ -148,6 +148,9 @@
 
 ## 高距离编码张量的多切面精度保护
 
+**匹配精度及中间精度：结构性边界。** [新结果总览](supplements/oa-cut-rigidity/Matched-Precision-Summary.md)：素数幂网格下，单项替换或无重叠分解不能低成本降秩；合数网格则在 Q=d 和 Q=2d 存在真正降秩的无限族，两项 OA9 的八项 CP 构造已通过内核核验。另一项一般 Lean 定理证明在同一符号层允许的范围内，能量仅为 j 时所有平衡切面可同时降秩 j，但不代表 CP 降秩。[傅里叶对称性与不确定性](supplements/oa-cut-rigidity/Fourier-Symmetry-and-Arithmetic-Uncertainty.md)给出任意模数的对称型精确下界；中间精度的短路径和矩阵引理也已形式化。[临界网格多项式束](supplements/unscaled-rank-saving/Critical-Grid-Pencil.md)给出稠密候选的新必要条件；[强制有理预解式基](supplements/unscaled-rank-saving/Full-Support-Resolvent-Basis.md)将全支撑局部代数情形归约到单个正规幂零元。两者均非完整障碍。一般素数幂匹配 CP 问题仍开放。
+
+
 [英文论文](supplements/oa-cut-rigidity/Simultaneous-Cut-Rigidity.md) · [中文摘要](supplements/oa-cut-rigidity/研究摘要.md) · [Lean 验证与复验](supplements/oa-cut-rigidity/VERIFICATION.md) · 未经同行评审
 
 任意偶数阶 $`2k\ge4`$、任意 $`k`$ 坐标投影均单射的有限高距离支撑，令 $`A=T+QB+R/d`$，$`B,R`$ 为整数张量，$`d=a^b,Q=a^q`$，底数 $`a\ge2`$ 可为任意整数。当 $`q>b\ge1`$ 且 $`\sum R_x^2<3`$，最小复 CP 秩恰等于支撑大小；若 $`q>2b`$，残差平方和小于 4 仍成立。两条定理（包括四阶）已经端到端验证。原 Lean 4.19.0 证明包完整保留；[Lean 4.37.1 迁移](supplements/oa-cut-rigidity/lean437/README.md)提供四个独立可读的最小秩命题和全部 23 个展开源码模块，均已重新编译和内核复验。OLS3 保持原误差预算、少一位精度时最小秩为 9；之前同精度的下界是另一项结果。

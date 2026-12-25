@@ -32,3 +32,9 @@
 独立重放，23/23 全部成功（`evidence/kernel23.log`）。这里“独立重放”指
 Lean 自带内核检查器以各模块的导入环境重放本模块新增声明，不代表由另一种
 证明器独立验证 Mathlib 本身或整篇自然语言论文。
+
+## Matched-precision and intermediate-congruence extension
+
+The current replay additionally covers the two composite actual CP witnesses, the full-array simultaneous flattening loss for general j, finite orbit energy and convolution support rank, and intermediate-precision matrix/marker/short-center lemmas. See [semantic review](evidence/matched-precision-semantic-audit.md) for precise limits. Unlike the frozen 23-module publication artifact, this is an extension of the live research repository.
+
+Fresh full replay: 59 current modules, 153 expected named axiom reports, all current modules kernel-replayed, pinned Mathlib examples passed. [Replay log](evidence/matched-precision-replay.log).

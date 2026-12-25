@@ -82,3 +82,5 @@ were checked in this package; theorem reproducibility is not peer review.
 
 
 **Minimum distance and weak congruence.** [LongJoinExact](current/LongJoinExact.lean) verifies the actual averaged rank-price argument for every projection-injective support, with energy jd² attained and no off-support residuals at equality in the stated coarse-coefficient regime. [LongJoinCentral](current/LongJoinCentral.lean) proves a sharper per-pair count separately. [LowCongruenceWitness](current/LowCongruenceWitness.lean) verifies an explicit actual CP≤8 construction on the full ternary OA9 at d=8,Q=2, energy 40. [Fresh complete replay](evidence/long-join-full-replay.log), [independent semantic review](evidence/precision-semantic-audit.md). The general higher-precision determinant/Fourier proof and weak-congruence constructions, sharper spectrum formula, strict sign and border-rank statements remain ordinary mathematics.
+
+**Matched precision and intermediate components:** [scope and mathematical audit](../Matched-Precision-Summary.md). [Fresh complete replay](evidence/matched-precision-replay.log). Original frozen migration receipts are preserved.

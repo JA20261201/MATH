@@ -11,3 +11,5 @@ This research package contains an unreviewed preprint and reproducible Lean proo
 - Exact finite illustrations: verify_examples.py and EXAMPLES.log. These are not a general proof.
 
 See VERIFICATION.md for commands, exact versions and limitations.
+
+- [Matched and intermediate precision: theorem scope, actual counterexamples and structural obstructions](Matched-Precision-Summary.md).
