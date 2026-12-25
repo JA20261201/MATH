@@ -401,3 +401,7 @@ python3 "$MATH_DIR/check_unscaled.py"
 ## Round 80: exact seventh and near eighth drops
 
 [Cycle80Final.lean](lean/Cycle80Final.lean) checks six conditional integer implications: seventh exact, local slack composition, shared glue, capped nil glue, eighth-boundary and eighth near-saturation. [Compiler and kernel receipt](supplements/yeo-rank-drops/evidence/Cycle80Final.log). The analytic and exact-cover arguments remain written/computer-assisted proofs, not end-to-end Lean matrix proofs.
+
+## Round 81: exact eighth drop and all-reserve local slack
+
+[Cycle81Final.lean](lean/Cycle81Final.lean) verifies four conditional integer consequences: exact eighth-drop lower bound, one-bit local-slack composition, the finite local decision domain, and ninth-drop boundary reduction. [Pinned compiler/kernel receipt](supplements/yeo-rank-drops/evidence/Cycle81Final.log), no additional axioms beyond the standard Lean axioms. The [matrix proof](supplements/yeo-rank-drops/Ideal-Eighth-Final.md), scalar inequalities and full exact forests remain written/computer-assisted proofs, not end-to-end Lean.
