@@ -10,6 +10,8 @@
 
 [q33 outer ratios](Q33-Exact-Outer-Ratio-Certificate.md): two independent full exact root replays, 19,453 visits/9,726 splits and 57,885 visits/28,942 splits, zero remaining; native and hosted exact match, source and component proof audit. [Half-resultant scalar](Half-Resultant-Active-Nil-Deficit.md) exact native/hosted replay and [compact domain](Q33-Compact-Outer-Domain.md) exact prechecks. No unrestricted q33 or new Lean count.
 
+**All-power structural and exact interval resources:** [active Gram nil-energy cancellation](All-Power-Active-Gram-Nil-Cancellation.md) eliminates the actual lattice determinant at every active complement level without orthogonal primary spaces; [signed filtered trace tangents](Signed-Filtered-Transfer-Tangent.md) treats both A±I; [stack concavity and coupled two-rank propagation](Coupled-Stack-Concavity-Tangent.md) reduces two exact local replays from 93/61 visits to 7/3. Independent mathematical audits and exact local diagnostic replays pass; these are not a full q33 central certificate or new Lean count.
+
 
 Pinned toolchain: Lean 4.34.1, commit 5045d0056413266e57c625dcd7c365b10e377c52; Mathlib Git revision d13f23b723b8a846827a245b89c10fc7d3f11612.
 

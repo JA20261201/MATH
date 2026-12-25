@@ -10,6 +10,8 @@
 
 [q33 outer ratio theorem](supplements/yeo-rank-drops/Q33-Exact-Outer-Ratio-Certificate.md): independent complete native and hosted exact low/high replays 19,453/57,885 visits, no pending; full mathematical/source audit of new scalar rows, compact prechecks and half-resultant scalar certificate. Central ratio interval still open; no added Lean count.
 
+**All-power structural and exact interval resources:** [active Gram nil-energy cancellation](supplements/yeo-rank-drops/All-Power-Active-Gram-Nil-Cancellation.md) eliminates the actual lattice determinant at every active complement level without orthogonal primary spaces; [signed filtered trace tangents](supplements/yeo-rank-drops/Signed-Filtered-Transfer-Tangent.md) treats both A±I; [stack concavity and coupled two-rank propagation](supplements/yeo-rank-drops/Coupled-Stack-Concavity-Tangent.md) reduces two exact local replays from 93/61 visits to 7/3. Independent mathematical audits and exact local diagnostic replays pass; these are not a full q33 central certificate or new Lean count.
+
 
 [English](README.md) · [中文首页](README.zh-CN.md) · [下载拉丁方、等精度异或与圆锥曲线证明包](MATH-Lean-proofs.zip)
 
