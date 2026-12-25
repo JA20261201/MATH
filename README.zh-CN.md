@@ -50,6 +50,8 @@
 
 **有效 Gram 缺根不超过一：任意维数、任意降秩次数。** [完整 q34 子类定理](supplements/yeo-rank-drops/Q34-Effective-Gram-One-Saturation.md)证明只要预期的 s 个精确特征根 16 至多缺一个，就有 E≥16h；无需限制整个耦合块 U 的秩。任意可能反例都被严格缩减到六组剩余参数，四组复用已发表的精确域，最后 R=94、95 共 15,887 个根盒无须细分全部排除。[有理主动耦合包络](supplements/yeo-rank-drops/Active-Cross-Coupling-Hull.md)给出另一无维数限制的充分条件，特别包括 U_E=0 而 U0 非零。独立数学与精确计算审核通过；不是一般 q34 的完整证明，未新增 Lean 验证。
 
+**直接的全幂主动格体积约束：** [新的整系数限制定理](supplements/yeo-rank-drops/Direct-Active-Lattice-Volume.md)由 A 与 AᵀA 在每个本原主动格上的像体积限制实际核行列式，并保留子式整除信息。对旧难点的 L1 下界提升到 .135199617，而原分配仅 .015091。仅简单的一次幂切线就严格排除了四个四维连续盒（三个新区域，一个更简洁的重证），有理乘子分别 12/12/12/11 个，无自适应行。[联合 Gram 能量与代数缺陷](supplements/yeo-rank-drops/Joint-Gram-Energy-Algebraic-Defect.md)用实际总耦合能量加强有效秩必要条件。普通证明及局部精确计算经独立审核；一般 q34 仍未解决。
+
 **[四分之一网格的三次降秩完整下界](supplements/yeo-rank-drops/Q31-Closure.md)** · [中文摘要与复验](supplements/yeo-rank-drops/README.md) · [Lean 验证范围](supplements/yeo-rank-drops/VERIFICATION.md#q31-closure)
 
 对 $`b=2,k=3`$，任意正整数精度 $`q`$ 和 $`n\ge3`$，我们证明 $`F_3(n;2,q)\ge3\min(\lceil q/2\rceil,16)`$。因此 q≥31 在所有维数精确代价为 48；q≤30 若三条路径放得下，则下界取等。Yeo 第 9 节中 d=4、k=3 的特定下界问题至此闭合。一般 b、k 以及路径放不下时的精确代价仍待研究。最后一段矩阵证明经过独立数学复核和精确有限行包络检查，尚非端到端 Lean 形式化。
