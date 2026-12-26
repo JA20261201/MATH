@@ -8,6 +8,9 @@ of global optimality or of the universal quantifiers in that proof.
 from fractions import Fraction as F
 from itertools import product
 
+if not __debug__:
+    raise SystemExit("Verification requires Python without -O/-OO; assertions are disabled.")
+
 WORDS = list(product(range(3), repeat=4))
 CODE = {(s, j, (s+j)%3, (2*s+j)%3) for s,j in product(range(3), repeat=2)}
 OLD = {(0, t, t, t) for t in (0,1)}

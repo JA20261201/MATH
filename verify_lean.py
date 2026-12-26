@@ -9,6 +9,25 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parent
+LEAN_TOOLCHAIN = "leanprover/lean4:v4.37.1"
+MATHLIB_PIN = "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf"
+
+
+def verify_toolchain():
+    """Fail closed unless the current Lake/Mathlib checkout matches the canonical pin."""
+    if (ROOT / "lean-toolchain").read_text().strip() != LEAN_TOOLCHAIN:
+        raise SystemExit("Repository Lean lock changed; review all replay routes")
+    version = subprocess.check_output(["lean", "--version"], text=True).strip()
+    print(version, flush=True)
+    if not version.startswith("Lean (version 4.37.1,"):
+        raise SystemExit("Expected Lean 4.37.1")
+    checkout = Path.cwd()
+    if not (checkout / "Mathlib").is_dir():
+        raise SystemExit("Run in the pinned Mathlib checkout: lake env python3 /path/to/MATH/verify_lean.py")
+    if subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip() != MATHLIB_PIN:
+        raise SystemExit("Mathlib checkout does not match the canonical commit")
+    if (checkout / "lean-toolchain").read_text().strip() != LEAN_TOOLCHAIN:
+        raise SystemExit("Mathlib Lean lock does not match the repository")
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 # Fail if a module or any of the currently audited reports disappears.
 MIN_REPORTS = {
@@ -50,7 +69,9 @@ MIN_REPORTS = {
     "GridPenalty": 2, "WeightedSuffices": 5, "WeightedMinimal": 3,
     "RankSavingWeighted": 4, "RankSavingFour": 10,
     "OLS3Upper": 4, "OLS3ComplexUpper": 2, "OLSPfaffian": 2,
-    "OLSPfaffianRat": 2, "OLSTerminal": 48,
+    "OLSPfaffianRat": 2, "OLSTerminal": 48, "OA9ThirdLossFinite": 3,
+    "OA9ThirdLossKernel": 3, "OA9ThirdLossSafeProjection": 6,
+    "OA9ThirdLossFiber": 2, "OA9ThirdLossInverseCongruence": 2,
 }
 FORBIDDEN = re.compile(r"\b(?:sorry|admit|axiom|native_decide)\b")
 PRINT = re.compile(r"#print\s+axioms\s+([^\s]+)")
@@ -144,6 +165,6 @@ def verify(work):
 
 
 if __name__ == "__main__":
-    subprocess.run(["lean", "--version"], check=True)
+    verify_toolchain()
     with TemporaryDirectory() as tmp:
         verify(Path(tmp).resolve())

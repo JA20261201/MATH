@@ -5,6 +5,9 @@ from itertools import product
 from math import prod
 
 
+if not __debug__:
+    raise SystemExit("Verification requires Python without -O/-OO; assertions are disabled.")
+
 def rank(rows):
     rows = [list(map(F, row)) for row in rows]
     i = 0
