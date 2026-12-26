@@ -302,7 +302,7 @@ The topic links on this page point to the current drafts. Earlier files keep the
 - **Conics.** The [v1.1 LaTeX source](Conics-and-Two-Error-Rank-v1.1.tex) accompanies the current paper. The [v1.0 paper](Conics-and-Two-Error-Rank.pdf) and [original numerical checks](check_conics.py) remain available.
 - **S₃.** The [model and asymptotic proof](S3-Matched-Two-Error-Rank.md) have separate reproduction packages for the [asymptotic lower bound](S3-Rank-Reproduction.zip) and the [sufficient 16-bit threshold](S3-Precision-Threshold-16-Reproduction.zip). The [earlier threshold derivation](S3-Effective-Precision-Threshold.md) is included for comparison.
 
-**Canonical verification:** [single-version replay and coverage table](LEAN-VERIFICATION.md). All current certificates target Lean 4.37.1 and the exact Mathlib commit; see the table for completed and pending runs.
+**Canonical verification:** [single-version replay and coverage table](LEAN-VERIFICATION.md). All current Lean replay routes passed together on Lean 4.37.1 and the exact Mathlib commit in [Verify run 51915590894](https://github.com/JA20261201/MATH/actions/runs/51915590894), including the previously older Yeo and CH supplements. Historical snapshots remain intact. Written-only results are not thereby formalized.
 
 ## Open questions
 

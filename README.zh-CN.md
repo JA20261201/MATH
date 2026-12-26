@@ -302,7 +302,7 @@ Lean 已核验六项构造、部分代数恒等式和末轮 48 个输入的模�
 - **圆锥曲线**提供 [v1.1 LaTeX 源码](Conics-and-Two-Error-Rank-v1.1.tex)，另保留 [v1.0 论文](Conics-and-Two-Error-Rank.pdf)与[原版数值检查](check_conics.py)。
 - **S₃** 见[模型与渐近证明](S3-Matched-Two-Error-Rank.md)。可分别复算[渐近下界](S3-Rank-Reproduction.zip)和 [16 位充分门槛](S3-Precision-Threshold-16-Reproduction.zip)。[早期门槛推导](S3-Effective-Precision-Threshold.md)保留供对照。
 
-**统一 Lean 验收：** [同一版本复验覆盖表](LEAN-VERIFICATION.md)。所有现行证书以 Lean 4.37.1 及指定 Mathlib 提交为目标，区分已通过和待复验。
+**统一 Lean 验收：** [同一版本复验覆盖表](LEAN-VERIFICATION.md)。[同一次 CI 运行](https://github.com/JA20261201/MATH/actions/runs/51915590894)已全部通过，统一使用 Lean 4.37.1 及指定 Mathlib 提交，包括原先使用旧版的 Yeo 和 CH 证明包。历史快照原样保留；书面结论不因此变成形式化证明。
 
 ## 尚未解决的问题
 
