@@ -6,6 +6,8 @@
 
 **Acceptance:** all five jobs passed in [Verify run 51915590894](https://github.com/JA20261201/MATH/actions/runs/51915590894) on proof-source commit `a99ba80cf8d9c29bfb47ee8760207f90eb455112` (2026-12-26). The CH job finished at 08:36 UTC. The documentation-only receipt update does not change those proof sources or their replay scripts.
 
+**New targeted proof replay:** [OA third-loss inverse-block and safe-projection bridges](supplements/oa-cut-rigidity/new-evidence/oa-third-loss-bridges-replay.log) independently compiled and kernel-replayed at the same exact pins, with the nine named axiom reports limited to standard axioms. They are added to the root manifest; the current full-repository CI must still pass on the new head. See the [claim ledger](RESEARCH-ROADMAP.md) for the unproved mathematical interfaces.
+
 ## Coverage and reproducibility
 
 | Proof family | Current replay route | Status and scope |

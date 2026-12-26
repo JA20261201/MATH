@@ -30,3 +30,30 @@ cyclic = [c for c in components if c["cycles"]]
 assert len(cyclic) == 6
 assert all(len(c["words"]) == 3 and c["cycles"] in ([3], [-3]) for c in cyclic)
 print("OA cycle 9: both support checkers and weighted fold graph replay passed.")
+
+# Finite regression checks of the two explicit single-cut construction formulas.
+# The necessity and all-parameter sufficiency are proved in the written note.
+blocks = 0
+for d in range(2, 21):
+    for Q in (*range(-20, -1), *range(2, 21)):
+        if d % Q == 0:
+            B = ((0, 0), (d // Q, 0))
+            R = ((0, 1), (0, 0))
+            cases = [(B, R)]
+        else:
+            cases = []
+        for sigma in (-1, 1):
+            if (d + sigma) % Q == 0:
+                t = (d + sigma) // Q
+                B = ((sigma * t, 1), (-t * t, -sigma * t))
+                R = ((sigma, 0), (0, 0))
+                cases.append((B, R))
+        assert bool(cases) == (d % abs(Q) in {0, 1, abs(Q) - 1})
+        for B, R in cases:
+            M = [[d * (int(i == k) + Q * B[i][k]) + R[i][k]
+                  for k in range(2)] for i in range(2)]
+            assert sum(v*v for row in R for v in row) == 1
+            assert M[0][0] * M[1][1] == M[0][1] * M[1][0]
+            assert any(v != 0 for row in M for v in row)
+            blocks += 1
+print(f"Single-cut witnesses: {blocks} exact 2-by-2 boundary regression cases passed.")

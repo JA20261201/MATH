@@ -27,4 +27,5 @@ For current verification, use the [Lean 4.37.1 migration and replay](lean437/REA
 - [Weighted ternary fold: exact ordinary and border ranks](Weighted-Ternary-Fold-Border-Rank.md).
 - [General rank-energy and fractional projector core](Rank-Energy-and-Fractional-Projector-Core.md).
 
+- [Exact unit-energy single-cut classification and simplified valuation bridge](Unit-Energy-Cut-Classification.md), with [inverse-block](../../lean/OA9ThirdLossKernel.lean) and [safe-coordinate lift](../../lean/OA9ThirdLossSafeProjection.lean) checked under explicit inputs; full tensor and border-rank bridging remains open.
 - [Global ternary third-loss modular obstruction](Ternary-Third-Loss-Modular-Obstruction.md); [direct exact replay wrapper](../../check_oa_cycle9.py) runs both support checkers and the weighted-fold graph; [Lean finite support proof](../../lean/OA9ThirdLossFinite.lean) verifies the exhaustive criterion (not the full rank proof).

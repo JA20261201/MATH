@@ -18,6 +18,8 @@
 
 [匹配精度](supplements/oa-cut-rigidity/Fourier-Completion-Exact-Matched.md)：三元 OA 第一、第二次降秩精确代价为 1、2，完整结论为书面证明，明确 CP 构造已通过 Lean。[第三次降秩障碍](supplements/oa-cut-rigidity/Ternary-Third-Loss-Modular-Obstruction.md)：满足指定素数赋值条件时书面下界 F₃≥4，[有限见证证书](lean/OA9ThirdLossFinite.lean) 已通过 Lean。衔接原题的两段逻辑尚未完整形式化，能量 4 是否可达仍开放。这是当前首要方向。
 
+**精确单切面分类（书面证明）：** [单位能量降秩与最小赋值桥接](supplements/oa-cut-rigidity/Unit-Energy-Cut-Classification.md)用维数和 d 模 |Q| 的余数完整刻画矩阵能量 j 能否降 j 阶，并给出匹配构造；必要条件可用于普通/边界张量秩，矩阵充分性不能直接推广到张量。同时简化了配对空间的证明。逆矩阵子块及安全坐标提升已通过[Lean 内核复验](lean/README.md#simultaneous-cut-rigidity)，仍非原张量主定理的完整形式化。
+
 [完整谱、高距离及中间精度结果](RESEARCH-HISTORY.zh-CN.md#高距离编码张量的多切面精度保护)区分端到端普通 CP 结论与书面推广。
 
 ## 算术矩阵逼近中的高阶降秩
@@ -66,7 +68,7 @@
 
 ## 版本与历史材料
 
-[根目录复验程序](verify_lean.py)当前配置 177 个模块、至少 663 个具名公理报告（图论 116 个，其余 61 个），仅是构建清单。统一使用 [Lean 4.37.1](lean-toolchain) 及 Mathlib 提交 `58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf`。[最近已验收基线](https://github.com/JA20261201/MATH/actions/runs/51923481770)为提交 `6bff7c105cb2fafe3fbedb6262acfbb17d58a135`，五个任务通过；新改动需要复验，见[覆盖与命令](LEAN-VERIFICATION.md)。
+[根目录复验程序](verify_lean.py)当前配置 179 个模块、至少 672 个具名公理报告（图论 116 个，其余 63 个），仅是构建清单。统一使用 [Lean 4.37.1](lean-toolchain) 及 Mathlib 提交 `58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf`。[最近已验收基线](https://github.com/JA20261201/MATH/actions/runs/51923481770)为提交 `6bff7c105cb2fafe3fbedb6262acfbb17d58a135`，五个任务通过；新改动需要复验，见[覆盖与命令](LEAN-VERIFICATION.md)。
 
 [早期三篇论文证明源码包](MATH-Lean-proofs.zip) · [完整历史研究索引](RESEARCH-HISTORY.zh-CN.md)。历史报告保留其原有版本。
 
