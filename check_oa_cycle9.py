@@ -57,3 +57,6 @@ for d in range(2, 21):
             assert any(v != 0 for row in M for v in row)
             blocks += 1
 print(f"Single-cut witnesses: {blocks} exact 2-by-2 boundary regression cases passed.")
+
+subprocess.run([sys.executable, "-I", "check_matched_third_upper.py"],
+               cwd=evidence, check=True)

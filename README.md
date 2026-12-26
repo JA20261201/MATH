@@ -20,6 +20,8 @@ This repository studies arithmetic constraints on low-rank tensor and matrix app
 
 **Exact single-cut classification (written):** [unit-energy cut theorem and valuation bridge](supplements/oa-cut-rigidity/Unit-Energy-Cut-Classification.md) characterizes when energy j achieves j matrix-rank losses by the dimension and residue of d modulo |Q|, gives explicit matching blocks, and simplifies the pair-space proof. The necessary obstruction transfers to ordinary and border tensor rank; single-cut sufficiency does not. The inverse-block and safe-coordinate lift are now [kernel-replayed Lean bridges](lean/README.md#simultaneous-cut-rigidity); the actual tensor theorem is not yet end-to-end.
 
+**Third-loss upper bound (written, independently audited):** [six-product Fourier completion and exact four-unit single-cut criterion](supplements/oa-cut-rigidity/Matched-Third-Loss-Upper-and-Four-Unit-Cuts.md) gives 4 ≤ F₃(d,d) ≤ d²+2 for ordinary and border complex CP. In particular d=2 leaves 4, 5 or 6. A reusable saturated-minor rank bound classifies four-unit residuals on one cut; it is not a simultaneous tensor construction. [Exact regression checker](supplements/oa-cut-rigidity/new-evidence/check_matched_third_upper.py).
+
 [Full spectrum, high-distance and intermediate-precision results](RESEARCH-HISTORY.md#simultaneous-cut-rigidity-of-high-distance-code-tensors) distinguish end-to-end ordinary CP claims from written extensions.
 
 ## Beyond two rank drops in arithmetic matrix approximation
@@ -68,7 +70,7 @@ Proved special cases with vertex-transitive interiors, including unequal orders;
 
 ## Versions and archives
 
-The [root checker](verify_lean.py) currently configures 179 modules and a minimum of 672 named axiom reports (116 graph modules; 63 other modules). This is a build inventory only. The canonical toolchain is [Lean 4.37.1](lean-toolchain) with Mathlib commit `58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf`; the [last verified baseline](https://github.com/JA20261201/MATH/actions/runs/51923481770) passed all five jobs at commit `6bff7c105cb2fafe3fbedb6262acfbb17d58a135`. New changes require new verification; see [coverage and commands](LEAN-VERIFICATION.md).
+The [root checker](verify_lean.py) currently configures 180 modules and a minimum of 674 named axiom reports (116 graph modules; 64 other modules). This is a build inventory only. The canonical toolchain is [Lean 4.37.1](lean-toolchain) with Mathlib commit `58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf`; the [last verified baseline](https://github.com/JA20261201/MATH/actions/runs/51923481770) passed all five jobs at commit `6bff7c105cb2fafe3fbedb6262acfbb17d58a135`. New changes require new verification; see [coverage and commands](LEAN-VERIFICATION.md).
 
 [Early three-paper proof archive](MATH-Lean-proofs.zip) · [Full research history](RESEARCH-HISTORY.md). Historical receipts preserve the original versions.
 

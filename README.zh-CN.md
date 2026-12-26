@@ -20,6 +20,8 @@
 
 **精确单切面分类（书面证明）：** [单位能量降秩与最小赋值桥接](supplements/oa-cut-rigidity/Unit-Energy-Cut-Classification.md)用维数和 d 模 |Q| 的余数完整刻画矩阵能量 j 能否降 j 阶，并给出匹配构造；必要条件可用于普通/边界张量秩，矩阵充分性不能直接推广到张量。同时简化了配对空间的证明。逆矩阵子块及安全坐标提升已通过[Lean 内核复验](lean/README.md#simultaneous-cut-rigidity)，仍非原张量主定理的完整形式化。
 
+**第三次降秩上界（书面证明、独立核查）：** [六项 Fourier 构造与四单位单切面分类](supplements/oa-cut-rigidity/Matched-Third-Loss-Upper-and-Four-Unit-Cuts.md)证明匹配精度下普通及边界复 CP 最小代价均满足 4 ≤ F₃(d,d) ≤ d²+2；d=2 时只剩 4、5、6。新的饱和子式秩界给出单切面四单位误差的精确分类，不代表整个张量可达能量 4。
+
 [完整谱、高距离及中间精度结果](RESEARCH-HISTORY.zh-CN.md#高距离编码张量的多切面精度保护)区分端到端普通 CP 结论与书面推广。
 
 ## 算术矩阵逼近中的高阶降秩
@@ -68,7 +70,7 @@
 
 ## 版本与历史材料
 
-[根目录复验程序](verify_lean.py)当前配置 179 个模块、至少 672 个具名公理报告（图论 116 个，其余 63 个），仅是构建清单。统一使用 [Lean 4.37.1](lean-toolchain) 及 Mathlib 提交 `58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf`。[最近已验收基线](https://github.com/JA20261201/MATH/actions/runs/51923481770)为提交 `6bff7c105cb2fafe3fbedb6262acfbb17d58a135`，五个任务通过；新改动需要复验，见[覆盖与命令](LEAN-VERIFICATION.md)。
+[根目录复验程序](verify_lean.py)当前配置 180 个模块、至少 674 个具名公理报告（图论 116 个，其余 64 个），仅是构建清单。统一使用 [Lean 4.37.1](lean-toolchain) 及 Mathlib 提交 `58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf`。[最近已验收基线](https://github.com/JA20261201/MATH/actions/runs/51923481770)为提交 `6bff7c105cb2fafe3fbedb6262acfbb17d58a135`，五个任务通过；新改动需要复验，见[覆盖与命令](LEAN-VERIFICATION.md)。
 
 [早期三篇论文证明源码包](MATH-Lean-proofs.zip) · [完整历史研究索引](RESEARCH-HISTORY.zh-CN.md)。历史报告保留其原有版本。
 

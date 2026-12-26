@@ -12,6 +12,7 @@ wanted.update({'LongWalkSpectrum.exact_spectrum_medium','LongWalkSpectrum.optima
 wanted.update({'FourierMatchedWitness.exists_one', 'FourierMatchedWitness.exists_two'})
 wanted.update({'GeneralEnergyLower.rank_add_energy', 'MatchedEnergyExact.matched_one_exact', 'MatchedEnergyExact.matched_two_exact'})
 wanted.update({'IntermediateFixedWitness.exists_intermediate_d16', 'IntermediateFixedFourierWitness.exists_intermediate_seven', 'IntermediateFixedFourierWitness.actual_rank16_exact'})
+wanted.update({'OASignedCover.signed_diagonal_full', 'OASignedCover.rank_add_cover', 'OASignedCover.tight_cover_matching', 'OASignedCover.ternary_saturated_cut'})
 standard = {'propext', 'Classical.choice', 'Quot.sound'}
 logdir = Path(sys.argv[1])
 total = 0

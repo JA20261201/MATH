@@ -2,11 +2,13 @@
 
 **Canonical toolchain:** Lean 4.37.1 (`leanprover/lean4:v4.37.1`), Mathlib commit `58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf` (v4.37.1). The checked-in lock is [lean-toolchain](lean-toolchain). All current replay routes target that exact pair. Use fresh proof output directories; do not reuse old project `.olean` files. A historical receipt is evidence for its original snapshot and is not automatically evidence of a new replay.
 
-**Last verified baseline:** [Verify run 51923481770](https://github.com/JA20261201/MATH/actions/runs/51923481770) passed all five jobs on commit `6bff7c105cb2fafe3fbedb6262acfbb17d58a135`. This is a baseline, not evidence of any newer source revision. [Claim-to-evidence ledger](RESEARCH-ROADMAP.md) distinguishes end-to-end theorem coverage from finite certificates and written proofs.
+**Last verified baseline:** [Verify run 51963200428](https://github.com/JA20261201/MATH/actions/runs/51963200428) passed all five jobs on commit `9290e028f6ceec1101b59e74e5dd293e9fc384fa`. This is a baseline, not evidence of any newer source revision.
 
 **Acceptance:** all five jobs passed in [Verify run 51915590894](https://github.com/JA20261201/MATH/actions/runs/51915590894) on proof-source commit `a99ba80cf8d9c29bfb47ee8760207f90eb455112` (2026-12-26). The CH job finished at 08:36 UTC. The documentation-only receipt update does not change those proof sources or their replay scripts.
 
 **New targeted proof replay:** [OA third-loss inverse-block and safe-projection bridges](supplements/oa-cut-rigidity/new-evidence/oa-third-loss-bridges-replay.log) independently compiled and kernel-replayed at the same exact pins, with the nine named axiom reports limited to standard axioms. They are added to the root manifest; the current full-repository CI must still pass on the new head. See the [claim ledger](RESEARCH-ROADMAP.md) for the unproved mathematical interfaces.
+
+**New targeted replay (27 December):** the [fiber algebra](lean/OA9ThirdLossFiber.lean) and [signed-support/vertex-cover bridge](supplements/oa-cut-rigidity/lean437/current/SignedCover.lean) compiled strictly and passed targeted kernel replays, with named standard-axiom reports. See [receipt](supplements/oa-cut-rigidity/new-evidence/oa-third-loss-fiber-replay.log). They do not establish the full original theorem; newer full CI still pending.
 
 ## Coverage and reproducibility
 

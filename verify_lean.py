@@ -71,6 +71,7 @@ MIN_REPORTS = {
     "OLS3Upper": 4, "OLS3ComplexUpper": 2, "OLSPfaffian": 2,
     "OLSPfaffianRat": 2, "OLSTerminal": 48, "OA9ThirdLossFinite": 3,
     "OA9ThirdLossKernel": 3, "OA9ThirdLossSafeProjection": 6,
+    "OA9ThirdLossFiber": 2,
 }
 FORBIDDEN = re.compile(r"\b(?:sorry|admit|axiom|native_decide)\b")
 PRINT = re.compile(r"#print\s+axioms\s+([^\s]+)")
