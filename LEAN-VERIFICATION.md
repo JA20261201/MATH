@@ -2,6 +2,8 @@
 
 **Canonical toolchain:** Lean 4.37.1 (`leanprover/lean4:v4.37.1`), Mathlib commit `58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf` (v4.37.1). The checked-in lock is [lean-toolchain](lean-toolchain). All current replay routes target that exact pair. Use fresh proof output directories; do not reuse old project `.olean` files. A historical receipt is evidence for its original snapshot and is not automatically evidence of a new replay.
 
+**Last verified baseline:** [Verify run 51923481770](https://github.com/JA20261201/MATH/actions/runs/51923481770) passed all five jobs on commit `6bff7c105cb2fafe3fbedb6262acfbb17d58a135`. This is a baseline, not evidence of any newer source revision. [Claim-to-evidence ledger](RESEARCH-ROADMAP.md) distinguishes end-to-end theorem coverage from finite certificates and written proofs.
+
 **Acceptance:** all five jobs passed in [Verify run 51915590894](https://github.com/JA20261201/MATH/actions/runs/51915590894) on proof-source commit `a99ba80cf8d9c29bfb47ee8760207f90eb455112` (2026-12-26). The CH job finished at 08:36 UTC. The documentation-only receipt update does not change those proof sources or their replay scripts.
 
 ## Coverage and reproducibility

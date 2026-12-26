@@ -3,6 +3,9 @@
 from itertools import combinations, product
 from collections import Counter
 
+if not __debug__:
+    raise SystemExit("Verification requires Python without -O/-OO; assertions are disabled.")
+
 axes = tuple(range(4))
 words = list(product(range(3), repeat=4))
 code = [(s,t,(s+t)%3,(2*s+t)%3) for s,t in product(range(3), repeat=2)]

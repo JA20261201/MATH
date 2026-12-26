@@ -4,6 +4,9 @@ from fractions import Fraction as F
 from itertools import product, combinations
 from math import prod
 
+if not __debug__:
+    raise SystemExit("Verification requires Python without -O/-OO; assertions are disabled.")
+
 def rank(M):
     M=[list(map(F,row)) for row in M]
     e=0

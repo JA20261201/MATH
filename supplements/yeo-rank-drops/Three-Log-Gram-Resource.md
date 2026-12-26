@@ -26,6 +26,10 @@ The exact coefficient for d4 is 15−2.617 ln2 >13.186, by ln2<.693148 and integ
 
 ## 3. Scope and diagnostic
 
-The source uses the already audited interval atanh logarithm series (tail <1e−9 at mantissa [1,2]), rational derivative intervals, and convexity. Independent V8 and native Node replays agree; [native receipt](evidence/three-log-gram-certificate.log). Source SHA-256 `07d5ec79601ddd81e4a4614b17815f0e6825c425599d55850befc307b5cfabc7`. Exact output (all checks pass):
+The source uses the already audited interval atanh logarithm series (tail <1e−9 at mantissa [1,2]), rational derivative intervals, and convexity. The same JavaScript source produced the same result on hosted V8 and native Node. This is a reproducibility check, not an independent arithmetic implementation; [native receipt](evidence/three-log-gram-certificate.log). Source SHA-256 `07d5ec79601ddd81e4a4614b17815f0e6825c425599d55850befc307b5cfabc7`. Exact output (all checks pass):
 [{"l":329,"m":330,"h":331,"lo":"-5503712","hi":"9942443","margin":"3749046"},{"l":710,"m":711,"h":712,"lo":"-1750732","hi":"4955479","margin":"3654372"},{"l":1092,"m":1093,"h":1094,"lo":"-3749896","hi":"5916319","margin":"118474415"}]
 All values except bracket integers are scaled by 10^9. A bounded numerical search with extra nonmonic factors 3x−1,3x−2 and x²−3x+1 did not improve enough to justify a second certificate. The search is not an optimality result. No q34 saturation or claim that w≥14a has been proved. The q34 rank resource can be tightened where algebraic multiplicity is appreciable, but the known η-small/g=0 normalized relaxation still needs additional structure.
+
+## Independent scalar replay
+
+Run `python3 -I check_three_log_gram.py` from the repository root ([source](../../check_three_log_gram.py)). Its exact rational composite-Simpson bounds integrate 1/t using the fourth-derivative error bound, not the JavaScript atanh expansion. It checks the three *published* tangent lower bounds, the signs bracketing the minima and the d=4 logarithmic coefficient. This is independent numerical evidence for these scalar bounds, not a formal proof of the matrix reduction or of other branch-and-bound certificates.

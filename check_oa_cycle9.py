@@ -7,6 +7,9 @@ import json
 import subprocess
 import sys
 
+if not __debug__:
+    raise SystemExit("Verification requires Python without -O/-OO; assertions are disabled.")
+
 evidence = Path(__file__).resolve().parent / "supplements/oa-cut-rigidity/new-evidence"
 subprocess.run([sys.executable, "-I", "check_ternary_third_loss.py"],
                cwd=evidence, check=True)
