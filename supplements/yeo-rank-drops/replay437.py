@@ -4,7 +4,7 @@ Usage: python3 -I replay437.py /path/to/mathlib4 [--upstream source.zip] [--fetc
 Downloading the immutable DOI archive is unnecessary if --upstream is supplied.
 Historical replay scripts/logs are not used, nor are any prebuilt project .oleans.
 """
-import argparse, hashlib, importlib.util, io, os, re, subprocess, sys, tempfile, urllib.request, zipfile
+import argparse, hashlib, importlib.util, io, json, os, re, subprocess, sys, tempfile, urllib.request, zipfile
 from graphlib import TopologicalSorter
 from pathlib import Path
 
@@ -42,6 +42,18 @@ def main():
     base=local('src'); hp=local('high-precision-lean')
     if set(base)!=LOCAL_BASE or set(hp)!=LOCAL_HP:
         fail('Yeo source inventory changed; classify the new or missing proof modules before replay')
+    # Compatibility edits are exact replacements against the verified original
+    # upstream bytes.  They are limited to proofs; keep original declarations.
+    overlay=Path(__file__).with_name('yeo437-upstream-edits.json')
+    if overlay.exists():
+        for mod,fix in json.loads(overlay.read_text()).items():
+            bucket=refs if mod in refs else base if mod in base else hp
+            text=bucket[mod]
+            if hashlib.sha256(text.encode()).hexdigest()!=fix['sha256']:fail('wrong upstream source: '+mod)
+            for before,after in fix['edits']:
+                if text.count(before)!=1:fail(f'{mod}: non-unique proof compatibility edit')
+                text=text.replace(before,after)
+            bucket[mod]=text
     own=base|hp|{'PrereqAudit':(here/'evidence/PrereqAudit.lean').read_text()}; src=refs|own
     cache=set(); graph=TopologicalSorter(); seen=set(); edges_by_module={}
     def visit(m):
