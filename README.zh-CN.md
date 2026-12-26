@@ -8,7 +8,7 @@
 
 **JA20261201 与 GPT** · 独立研究 · 未经同行评审 · 不主张首创
 
-**冻结版 OA 论文证明：** [独立 Lean 4.37.1 项目](publications/oa-rigidity-v1/README.md)包含提交 `7604fd720bf265953c0a07f8f341712a62c25eeb` 的全部 23 个原始模块。本地 Lake 构建和全模块内核复验通过；certXiv 复验配置仅选择该固定快照，尚未声称获得托管验证等级。这不是新增数学定理。
+**冻结版 OA 论文证明：** [独立 Lean 4.37.1 项目](publications/oa-rigidity-v1/README.md)包含提交 `7604fd720bf265953c0a07f8f341712a62c25eeb` 的全部 23 个原始模块。本地 Lake 构建和全模块内核复验通过；该固定快照已获 [certXiv TCB-0](https://certxiv.org/abs/certxiv:2612.00184v1)（托管复验提交 `271e1a8a7f8d931190f5b4abcc141006fc53227e`）；论文也已在 [Hexagon](https://hexagonmath.org/2612.07876v1) 公开。平台逐项列出的 15 个声明是辅助引理，不是正文五项主结论。正式 AI 评审仍排队；两平台发表均不等同于人类同行评审。这不是新增数学定理。
 
 ## 算术矩阵逼近中的高阶降秩
 

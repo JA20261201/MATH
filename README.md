@@ -8,7 +8,7 @@ English · [简体中文](README.zh-CN.md)
 
 **JA20261201 and GPT** · Independent research · Unreviewed preprints · No claim of priority
 
-**Frozen OA manuscript proof:** [standalone Lean 4.37.1 project](publications/oa-rigidity-v1/README.md) contains the 23 original modules from commit `7604fd720bf265953c0a07f8f341712a62c25eeb`. Local Lake build and all-module kernel replay passed; the certXiv replay configuration selects this snapshot alone, and no hosted tier is yet claimed. This is not a new mathematical result.
+**Frozen OA manuscript proof:** [standalone Lean 4.37.1 project](publications/oa-rigidity-v1/README.md) contains the 23 original modules from commit `7604fd720bf265953c0a07f8f341712a62c25eeb`. Local Lake build and all-module kernel replay passed; the frozen snapshot has now received [certXiv TCB-0](https://certxiv.org/abs/certxiv:2612.00184v1) (sandboxed replay of commit `271e1a8a7f8d931190f5b4abcc141006fc53227e`), and the paper is also publicly archived on [Hexagon](https://hexagonmath.org/2612.07876v1). The separate claim-level list displays 15 helper declarations, not the five main manuscript-level statements. The primary AI review remains queued; neither publication implies human peer review. This is not a new mathematical result.
 
 ## Beyond two rank drops in arithmetic matrix approximation
 
