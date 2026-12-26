@@ -20,7 +20,7 @@
 
 **精确单切面分类（书面证明）：** [单位能量降秩与最小赋值桥接](supplements/oa-cut-rigidity/Unit-Energy-Cut-Classification.md)用维数和 d 模 |Q| 的余数完整刻画矩阵能量 j 能否降 j 阶，并给出匹配构造；必要条件可用于普通/边界张量秩，矩阵充分性不能直接推广到张量。同时简化了配对空间的证明。逆矩阵子块及安全坐标提升已通过[Lean 内核复验](lean/README.md#simultaneous-cut-rigidity)，仍非原张量主定理的完整形式化。
 
-**第三次降秩上界（书面证明、独立核查）：** [六项 Fourier 构造与四单位单切面分类](supplements/oa-cut-rigidity/Matched-Third-Loss-Upper-and-Four-Unit-Cuts.md)证明匹配精度下普通及边界复 CP 最小代价均满足 4 ≤ F₃(d,d) ≤ d²+2；d=2 时只剩 4、5、6。新的饱和子式秩界给出单切面四单位误差的精确分类，不代表整个张量可达能量 4。
+**第三次降秩上界（普通 CP 构造通过 Lean，边界秩为书面证明）：** [六项 Fourier 构造与四单位单切面分类](supplements/oa-cut-rigidity/Matched-Third-Loss-Upper-and-Four-Unit-Cuts.md)证明匹配精度下普通及边界复 CP 最小代价均满足 4 ≤ F₃(d,d) ≤ d²+2；d=2 时只剩 4、5、6。新的饱和子式秩界给出单切面四单位误差的精确分类，不代表整个张量可达能量 4。[Lean 存在定理](supplements/oa-cut-rigidity/lean437/current/FourierThirdWitness.lean)验证实际六项分解、整数格点和误差能量。
 
 [完整谱、高距离及中间精度结果](RESEARCH-HISTORY.zh-CN.md#高距离编码张量的多切面精度保护)区分端到端普通 CP 结论与书面推广。
 
