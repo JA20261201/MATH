@@ -15,6 +15,20 @@ wanted.update({'IntermediateFixedWitness.exists_intermediate_d16', 'Intermediate
 wanted.update({'OASignedCover.signed_diagonal_full', 'OASignedCover.rank_add_cover', 'OASignedCover.tight_cover_matching', 'OASignedCover.ternary_saturated_cut'})
 wanted.update({'OACanonicalCover.actual_allSix', 'OACanonicalCover.exists_certificate', 'OACanonicalCover.grid_certificate'})
 wanted.update({'FourierThirdWitness.actual_cp_three', 'FourierThirdWitness.energy_three', 'FourierThirdWitness.exists_three'})
+wanted.update({'OA9Third.ReverseCut.reverse_cut_full', 'OA9Third.ReverseCut.reverse_cut_divisibility',
+    'OAActualReverse.actual_reverse_cut', 'OAActualReverse.matched_grid_reverse_coprime',
+    'OAActualReverse.matched_grid_certificate_with_reverse', 'OA9Third.TensorCleanGraph.actual_graph',
+    'OA9Third.GraphCoefficient.norm_bounds', 'OA9Third.TensorCleanGraph.actual_fiber_complex',
+    'OAPairDimension.from_three_units', 'OAPairDimension.dimension_rational',
+    'OA9Third.CertificateGraph.certificate_rules_out_prolongation',
+    'OA9Third.GraphContradiction.no_large_reverse', 'OA9Third.GraphContradiction.reverse_norm_large'})
+wanted.update({'OACanonicalThirdObstruction.no_six_from_grid',
+    'OACanonicalThirdObstruction.matched_third_cost', 'OACanonicalThirdObstruction.valuation_third_cost',
+    'OA9PairGraphStack.concrete_dimension', 'OA9PairGraphStack.graph_equation',
+    'OAActualReverse.certificate_reverse_norm_gap', 'OACanonicalGraphReverse.actual_graph_reverse',
+    'OACanonicalPairGraphIndex.forbidden_iff_not_good', 'OACanonicalActualCoefficients.graph_pairCoeff',
+    'OACanonicalActualCoefficients.pairCoeff_at'})
+wanted.update({'OAThirdRelabel.cp_relabel','OAThirdRelabel.ols3_matched_cost','OAThirdRelabel.ols3_valuation_cost'})
 standard = {'propext', 'Classical.choice', 'Quot.sound'}
 logdir = Path(sys.argv[1])
 total = 0

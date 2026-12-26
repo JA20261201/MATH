@@ -16,7 +16,7 @@
 
 [四项普通复 CP 最小值题面及解答](supplements/oa-cut-rigidity/lean437/README.md)：完整数组和部分码在指定整除条件、严格能量门槛下的结论已端到端 Lean 证明。
 
-[匹配精度](supplements/oa-cut-rigidity/Fourier-Completion-Exact-Matched.md)：三元 OA 第一、第二次降秩精确代价为 1、2，完整结论为书面证明，明确 CP 构造已通过 Lean。[第三次降秩障碍](supplements/oa-cut-rigidity/Ternary-Third-Loss-Modular-Obstruction.md)：满足指定素数赋值条件时书面下界 F₃≥4，[有限见证证书](lean/OA9ThirdLossFinite.lean) 已通过 Lean。已在 [Lean](supplements/oa-cut-rigidity/lean437/current/CanonicalCover.lean) 从普通 CP 秩的原始假设推导规范数组的有序误差位置与有限见证；最后模矛盾衔接及边界秩尚未完整形式化。能量 4 是否可达仍开放。这是当前首要方向。
+[匹配精度](supplements/oa-cut-rigidity/Fourier-Completion-Exact-Matched.md)：三元 OA 第一、第二次降秩精确代价为 1、2，完整结论为书面证明，明确 CP 构造已通过 Lean。[第三次降秩障碍](supplements/oa-cut-rigidity/Ternary-Third-Loss-Modular-Obstruction.md)：满足指定素数赋值条件时书面下界 F₃≥4，[有限见证证书](lean/OA9ThirdLossFinite.lean) 已通过 Lean。已在 [Lean](supplements/oa-cut-rigidity/lean437/current/CanonicalCover.lean) 从普通 CP 秩的原始假设推导规范数组的有序误差位置与有限见证；**规范数组的普通 CP 下界现已端到端通过 Lean：** [原始格点模型定理](supplements/oa-cut-rigidity/lean437/current/CanonicalThirdObstruction.lean)、[匹配精度及一般素数赋值版本](supplements/oa-cut-rigidity/lean437/current/CanonicalMatchedThird.lean)。当 Q=d≥2 或 0<vₚ(d)<2vₚ(Q) 时，六项普通复 CP 分解的误差能量必至少为 4；无需额外假设逆矩阵、纤维图方程、子空间维数或有限证书。[两种常见 OLS3 表示及给定符号置换的转移](supplements/oa-cut-rigidity/lean437/current/CanonicalRelabelThird.lean)也已验证；任意完整三元 OA 的等价分类及边界秩闭包仍是书面证明。能量 4 是否可达仍开放。这是当前首要方向。
 
 **精确单切面分类（书面证明）：** [单位能量降秩与最小赋值桥接](supplements/oa-cut-rigidity/Unit-Energy-Cut-Classification.md)用维数和 d 模 |Q| 的余数完整刻画矩阵能量 j 能否降 j 阶，并给出匹配构造；必要条件可用于普通/边界张量秩，矩阵充分性不能直接推广到张量。同时简化了配对空间的证明。逆矩阵子块及安全坐标提升已通过[Lean 内核复验](lean/README.md#simultaneous-cut-rigidity)，仍非原张量主定理的完整形式化。
 
