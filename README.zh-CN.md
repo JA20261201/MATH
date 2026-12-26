@@ -150,7 +150,7 @@
 
 ## 高距离编码张量的多切面精度保护
 
-**三元正交阵列的全局第三次降秩下界。** [精确模提升障碍](supplements/oa-cut-rigidity/Ternary-Third-Loss-Modular-Obstruction.md)证明：任意存在素数 p 满足 0<v_p(d)<2v_p(Q) 的整数精度（含所有匹配 d=Q≥2），普通复 CP 秩和边界秩的第三次降秩最低能量 F₃≥4。85,320 种无符号三位置支撑中 168 种通过多切面匹配条件，随后联合双坐标空间的格同余全部排除，覆盖任意误差符号和无界整数修正 B。独立精确复演一致；能量 4 是否可达仍开放，属于计算辅助书面证明，不是完整 Lean 形式化。
+**三元正交阵列的全局第三次降秩下界。** [精确模提升障碍](supplements/oa-cut-rigidity/Ternary-Third-Loss-Modular-Obstruction.md)证明：任意存在素数 p 满足 0<v_p(d)<2v_p(Q) 的整数精度（含所有匹配 d=Q≥2），普通复 CP 秩和边界秩的第三次降秩最低能量 F₃≥4。85,320 种无符号三位置支撑中 168 种通过多切面匹配条件，随后联合双坐标空间的格同余全部排除，覆盖任意误差符号和无界整数修正 B。独立 Python 与 JavaScript 精确复演一致，[新增 CI 复演入口](check_oa_cycle9.py)亦验证加权折叠图；能量 4 是否可达仍开放，属于计算辅助书面证明，不是完整 Lean 形式化。
 
 **通用秩—能量障碍与加权三元折叠边界秩分类。** [加权折叠定理](supplements/oa-cut-rigidity/Weighted-Ternary-Fold-Border-Rank.md)证明任意非零权重、第三层方向独立于公共方向时，D/B 三权重的乘积相同则普通复 CP 秩和边界秩均为 6，否则均为 7，排除整个加权公共方向结构中的能量 3 三次降秩。[通用秩—能量与分数投影核心判据](supplements/oa-cut-rigidity/Rank-Energy-and-Fractional-Projector-Core.md)证明任意精度（d≥2，|Q|≥2）下 E≥max(j,3j−n)，单位能量等号的所有切面有向匹配条件，以及高精度投影等号情况下非删除型最优扰动的递推加权 trade 障碍。书面证明独立复核，精确图计算复演；不声称新增 Lean 形式化、完整全局 F₃ 或首创。
 
