@@ -26,3 +26,5 @@ See VERIFICATION.md for commands, exact versions and limitations.
 
 - [Weighted ternary fold: exact ordinary and border ranks](Weighted-Ternary-Fold-Border-Rank.md).
 - [General rank-energy and fractional projector core](Rank-Energy-and-Fractional-Projector-Core.md).
+
+- [Global ternary third-loss modular obstruction](Ternary-Third-Loss-Modular-Obstruction.md).
