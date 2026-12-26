@@ -23,3 +23,6 @@ See VERIFICATION.md for commands, exact versions and limitations.
 - [Higher-order common-layer folding barrier](Higher-Order-Fold-Barrier.md).
 
 - [Fourier completion: exact matched complex CP and border energy F₁=1, F₂=2, and packed exact spectrum](Fourier-Completion-Exact-Matched.md).
+
+- [Weighted ternary fold: exact ordinary and border ranks](Weighted-Ternary-Fold-Border-Rank.md).
+- [General rank-energy and fractional projector core](Rank-Energy-and-Fractional-Projector-Core.md).

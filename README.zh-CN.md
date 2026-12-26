@@ -150,6 +150,9 @@
 
 ## 高距离编码张量的多切面精度保护
 
+**通用秩—能量障碍与加权三元折叠边界秩分类。** [加权折叠定理](supplements/oa-cut-rigidity/Weighted-Ternary-Fold-Border-Rank.md)证明任意非零权重、第三层方向独立于公共方向时，D/B 三权重的乘积相同则普通复 CP 秩和边界秩均为 6，否则均为 7，排除整个加权公共方向结构中的能量 3 三次降秩。[通用秩—能量与分数投影核心判据](supplements/oa-cut-rigidity/Rank-Energy-and-Fractional-Projector-Core.md)证明任意精度（d≥2，|Q|≥2）下 E≥max(j,3j−n)，单位能量等号的所有切面有向匹配条件，以及高精度投影等号情况下非删除型最优扰动的递推加权 trade 障碍。书面证明独立复核，精确图计算复演；不声称新增 Lean 形式化、完整全局 F₃ 或首创。
+
+
 **匹配精度三元阵列的精确谱：首降秩与二次降秩已闭合。** [傅里叶补全](supplements/oa-cut-rigidity/Fourier-Completion-Exact-Matched.md)证明对任意三元四阶完整阵列和整数 Q=d≥2，普通复数 CP 秩与边界秩的精确最小能量为 **F₁=1、F₂=2**。对 h=3^u（u≥1）的加法完整阵列，分块构造给出 0≤j≤2h²/9 的精确谱 F_j=j。是真实的复数 CP 分解，而非仅切面秩或有理数分解。在 Q=2d 时同一五词反例也提升为精确复数秩 7，例如 d=16、E=236。匹配精度全三词折叠的普通秩仍为 7，尽管三种平衡切面秩都为 6；一般第三次降秩问题仍开放。独立审查通过；[标准三元阵列匹配精度的实际 CP 上界见证](supplements/oa-cut-rigidity/lean437/current/FourierMatchedWitness.lean) 已对任意整数 d≥2 编译及内核复验。[通用整数误差下界](supplements/oa-cut-rigidity/lean437/current/GeneralEnergyLower.lean)与[标准阵列精确能量最小值](supplements/oa-cut-rigidity/lean437/current/MatchedEnergyExact.lean)也已通过编译及内核复验，形式化真正的 F₁、F₂ 普通复 CP 最小值。任意阵列的重标号、分块推广及边界秩仍为书面证明。
 
 **高精度与中间精度的结构性分界。** [任意模数的统一定理](supplements/oa-cut-rigidity/One-Cut-Uniform-Modulus.md)：任意阶张量仅需一个可分离切面，无需最小距离或素数幂限制；当 ln|dQ|≥d² ln d+3d+2(ln d)² 时，所有降秩数 j 的精确最小整数误差能量均为 jd²。广义单切面类的渐近首项最优，并非高距离阵列的最优门槛。[单次降秩等号分类](supplements/oa-cut-rigidity/One-Loss-Equality-Classification.md)证明非删除型最优解必为等幅误差的完整子阵列，且 h^k 整除 d；无平方因子分母只能纯删除，也给出分块推广。另一方面，[严格中间精度折叠反例族](supplements/oa-cut-rigidity/Intermediate-Precision-Fold.md)在 Q=2d 时对任意三元四阶完整阵列构造真实普通 CP≤8、E<d²，覆盖所有 d≥71 及二进制 d=2^b,b≥4；该局部构造的渐近最优归一化成本约 .831142，并给出有理精度比的相变边界。[高阶折叠障碍](supplements/oa-cut-rigidity/Higher-Order-Fold-Barrier.md)证明在阶数≥6、E<d² 且 |Q|≥2d 时，任意权重的两层共同因子折叠不能在局部节省秩；不排除一般 CP 构造。书面证明均独立审查；标准阵列的 [d=16、Q=32 反例](supplements/oa-cut-rigidity/lean437/current/IntermediateFixedFourierWitness.lean)已通过 Lean 编译与内核重放，整数能量236，且该具体张量的普通复 CP 秩恰为7。不是所有近似张量的最小能量；参数族及其他一般结论仍为书面证明。
