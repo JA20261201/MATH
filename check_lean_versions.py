@@ -46,5 +46,7 @@ with zipfile.ZipFile(archive) as z:
     require(len(sources)==5, 'OLS3 inventory changed')
     for n in sources:
         require(z.read(n)==(ROOT/'lean'/Path(n).name).read_bytes(), f'current OLS3 source differs: {n}')
+upstream = ROOT / 'supplements/yeo-rank-drops/upstream/first-rank-drop-Supplement.zip'
+require(hashlib.sha256(upstream.read_bytes()).hexdigest() == '09f4f03832a5a23815c35a592a20976318c2eab8b7230c37b9251b6d47bb20d0', 'Yeo original DOI ZIP changed')
 subprocess.run([sys.executable, '-I', str(ROOT/'replay_paper_archive.py'), str(ROOT/'MATH-Lean-proofs.zip'), '--audit-only'], check=True)
 print('Canonical Lean/Mathlib locks, frozen OA source hashes and all five OLS3 mappings checked.')

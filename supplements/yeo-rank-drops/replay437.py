@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
 """Replay the Yeo proof sources against the repository's canonical mathlib checkout.
 Usage: python3 -I replay437.py /path/to/mathlib4 [--upstream source.zip] [--fetch-cache]
-Downloading the immutable DOI archive is unnecessary if --upstream is supplied.
+Uses the immutable, licensed upstream DOI archive mirrored alongside this script;
+--upstream accepts another byte-identical copy.
 Historical replay scripts/logs are not used, nor are any prebuilt project .oleans.
 """
-import argparse, hashlib, importlib.util, io, json, os, re, subprocess, sys, tempfile, urllib.request, zipfile
+import argparse, hashlib, importlib.util, io, json, os, re, subprocess, sys, tempfile, zipfile
 from graphlib import TopologicalSorter
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 PIN = '58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf'
 TC = 'leanprover/lean4:v4.37.1'
-DOI_FILE = 'https://zenodo.org/api/records/25507291/files/first-rank-drop-Supplement.zip/content'
 DIGEST = '09f4f03832a5a23815c35a592a20976318c2eab8b7230c37b9251b6d47bb20d0'
 LOCAL_BASE = set("""IncidentEnergy PrincipalDeletion RegularHarmonic RegularNonzero SchurGap SignConnectivity YeoInductionCore ActiveConnected ComponentAccounting IncidentSigns PathEnergy RegularCofactor RegularMinor YeoBoundaryInduction YeoInduction BoundaryMatrix RegularBlock UnsignedRegular YeoMatrixBridge RegularExponent YeoIncidentBridge YeoAssembly YeoFinal YeoRealClosure YeoMain""".split())
 LOCAL_HP = set("""HighPrecisionStrict HighPrecisionScalar HighPrecisionConstants HighPrecisionFiniteFilter TorsionScalar TerminalScalar Q31Arithmetic TorsionKernel ProjectionRemoval TransposeTorsion StackedVolume BernoulliKL""".split())
@@ -29,7 +29,8 @@ def main():
     sys.dont_write_bytecode=True
     spec=importlib.util.spec_from_file_location('proof_checks',here.parents[1]/'verify_lean.py')
     audit=importlib.util.module_from_spec(spec); spec.loader.exec_module(audit)
-    parts=args.upstream.read_bytes() if args.upstream else urllib.request.urlopen(DOI_FILE,timeout=120).read()
+    archive=args.upstream or here/'upstream/first-rank-drop-Supplement.zip'
+    parts=archive.read_bytes()
     if hashlib.sha256(parts).hexdigest()!=DIGEST: fail('upstream ZIP hash mismatch')
     with zipfile.ZipFile(io.BytesIO(parts)) as z:
         for line in z.read('SHA256SUMS').decode().splitlines():
@@ -96,7 +97,9 @@ def main():
             if res.returncode:
                 print(f'FAIL {m}: '+res.stdout,flush=True);failures.add(m);continue
             if m in own:audit.audit(m,res.stdout,expected);reports+=len(expected)
-            subprocess.run([checker,'-v',m],env=env,check=True)
+            # leanchecker treats a dotted target as a prefix and may replay multiple
+            # submodules at once. Serialize those tasks without skipping any kernel check.
+            subprocess.run([checker,'-v',m],env={**env,'LEAN_NUM_THREADS':'1'},check=True)
         if failures or skipped:fail(f'Compilation failed: {sorted(failures)}; blocked dependents: {sorted(skipped)}')
         if reports < 111:fail(f'Yeo axiom-report coverage fell from 111 to {reports}')
         print(f'PASS: Yeo 4.37.1, {len(base)+len(hp)} proof modules + PrereqAudit; {len(seen-set(own))} upstream modules rebuilt and kernel checked; {reports} axiom reports')
