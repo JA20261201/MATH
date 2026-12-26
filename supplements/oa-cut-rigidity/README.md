@@ -10,7 +10,7 @@ This research package contains an unreviewed preprint and reproducible Lean proo
 - [Main clean replay log](LEAN-REPLAY.log) and [supplement replay log](SUPPLEMENT-REPLAY.log).
 - Exact finite illustrations: verify_examples.py and EXAMPLES.log. These are not a general proof.
 
-See VERIFICATION.md for commands, exact versions and limitations.
+For current verification, use the [Lean 4.37.1 migration and replay](lean437/README.md). VERIFICATION.md describes the original historical commands, exact versions and limitations.
 
 - [Matched and intermediate precision: theorem scope, actual counterexamples and structural obstructions](Matched-Precision-Summary.md).
 

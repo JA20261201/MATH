@@ -59,3 +59,47 @@ jobs:
         run: |
           set -euo pipefail
           FETCH_CACHE=1 EXTRA_CHECKS=1 bash "$GITHUB_WORKSPACE/supplements/oa-cut-rigidity/lean437/replay437.sh" "$RUNNER_TEMP/mathlib4"
+
+  packages:
+    name: Lean 4.37.1 / ${{ matrix.package }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        package: [paper-archive, yeo, ch96a]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Prepare exact same Mathlib and Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          git clone --depth 1 --branch v4.37.1 https://github.com/leanprover-community/mathlib4.git "$RUNNER_TEMP/mathlib4"
+          test "$(git -C "$RUNNER_TEMP/mathlib4" rev-parse HEAD)" = 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+          cmp "$RUNNER_TEMP/mathlib4/lean-toolchain" "$GITHUB_WORKSPACE/lean-toolchain"
+          curl --proto '=https' --tlsv1.2 -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fresh source replay on the canonical toolchain
+        shell: bash
+        env:
+          PACKAGE: ${{ matrix.package }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/mathlib4"
+          case "$PACKAGE" in
+            paper-archive)
+              mapfile -t imports < <(python3 -I "$GITHUB_WORKSPACE/replay_paper_archive.py" "$GITHUB_WORKSPACE/MATH-Lean-proofs.zip" --imports)
+              test "${#imports[@]}" -gt 0
+              lake exe cache get "${imports[@]}"
+              python3 -I "$GITHUB_WORKSPACE/replay_paper_archive.py" "$GITHUB_WORKSPACE/MATH-Lean-proofs.zip" --mathlib "$PWD" --jobs 2
+              ;;
+            yeo)
+              python3 -I "$GITHUB_WORKSPACE/supplements/yeo-rank-drops/replay437.py" "$PWD" --fetch-cache
+              ;;
+            ch96a)
+              bash "$GITHUB_WORKSPACE/supplements/ch96a/check.sh" --mathlib "$PWD" --fetch-cache
+              ;;
+            *) exit 1 ;;
+          esac

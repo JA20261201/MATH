@@ -296,11 +296,13 @@ Each result below uses the assumptions in its paper. The last column links to th
 
 The topic links on this page point to the current drafts. Earlier files keep their original paths so existing references still work. Each archive preserves its own reproduction environment. Automated checks use the source files at the repository root and in the [Lean directory](lean/README.md).
 
-- **Current Lean sources.** The project uses [Lean 4.37.1](lean-toolchain). The [verification script](verify_lean.py) currently configures 176 modules and a minimum of 660 named axiom reports (116 graph modules; 60 other modules including conditional arithmetic and local certificates). These counts are a build inventory, not a count of end-to-end mathematical results. See the [reproduction instructions](FORMAL-VERIFICATION.md#rank-saving-law).
+- **Current Lean sources.** The project uses [Lean 4.37.1](lean-toolchain). The [verification script](verify_lean.py) currently configures 177 modules and a minimum of 663 named axiom reports (116 graph modules; 61 other modules including conditional arithmetic and local certificates). These counts are a build inventory, not a count of end-to-end mathematical results. See the [reproduction instructions](FORMAL-VERIFICATION.md#rank-saving-law).
 - **Latin squares, equal-precision XOR and conics.** These papers share a [Lean 4.37.1 proof archive](MATH-Lean-proofs.zip) and [source verification guide](FORMAL-VERIFICATION.md). The [active OLS3 sources](lean/README.md) have been rechecked with 4.37.1. The original certificate archive retains the 4.37.0 record.
 - **XOR tensors.** The archive includes the [equal-precision paper](XOR-Tensor-Rank-at-Equal-Precision.pdf), its [construction checker](verify_xor_rank.py), [sources and scripts for the correction-height paper](Height-Rigidity-source.zip) and [sources and scripts for the precision trade-off paper](XOR-Height-Tradeoff-source.zip).
 - **Conics.** The [v1.1 LaTeX source](Conics-and-Two-Error-Rank-v1.1.tex) accompanies the current paper. The [v1.0 paper](Conics-and-Two-Error-Rank.pdf) and [original numerical checks](check_conics.py) remain available.
 - **S₃.** The [model and asymptotic proof](S3-Matched-Two-Error-Rank.md) have separate reproduction packages for the [asymptotic lower bound](S3-Rank-Reproduction.zip) and the [sufficient 16-bit threshold](S3-Precision-Threshold-16-Reproduction.zip). The [earlier threshold derivation](S3-Effective-Precision-Threshold.md) is included for comparison.
+
+**Canonical verification:** [single-version replay and coverage table](LEAN-VERIFICATION.md). All current certificates target Lean 4.37.1 and the exact Mathlib commit; see the table for completed and pending runs.
 
 ## Open questions
 
