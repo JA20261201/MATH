@@ -5,6 +5,8 @@ of a new bound, priority, or peer review. Upstream snapshot:
 [`JA20261201/MATH@afd7801`](https://github.com/JA20261201/MATH/tree/afd780120b072f83116dd69bbaf90d02aa3282bb/supplements/oa-cut-rigidity).
 The authors' original materials and receipts are preserved in the [parent supplement](../README.md). The [repository licence](../../../LICENSE) and [scope](../../../LICENSE-SCOPE.md) are unchanged; no external submission or relicensing is implied. See `STATUS.md` for exactly what was run.
 
+**Current third-loss formal bridge (27 December 2026).** [SignedCover](current/SignedCover.lean), [CanonicalCover](current/CanonicalCover.lean) and [CanonicalGrid](current/CanonicalGrid.lean) derive the genuine ordered support and finite witness from one original admissible complex tensor, assuming ordinary CP at most six and scaled squared error <4 (common divisor m≥2). This uses the root finite certificate source, rebuilt in the replay, and does not assume the support. The remaining original tensor-to-localized pair-space contradiction and border-rank step are not formalized. See the [claim ledger](../../../RESEARCH-ROADMAP.md).
+
 **Problem.** Index a complex tensor by words of length 2k (k≥2) over any finite
 alphabet. Start with the 0/1 indicator of a partial code: knowing *any* k
 coordinates identifies a codeword. A full array also realizes every k-tuple
