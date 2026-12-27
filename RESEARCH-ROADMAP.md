@@ -4,6 +4,8 @@ Effective 26 December 2026. Applies to future work in this repository. Preserve 
 
 **Current status, 27 December:** the canonical ordinary CP lower bound ≥4 is end-to-end checked. Exact proof-source [CI 5/5](https://github.com/JA20261201/MATH/actions/runs/51999739401). [Shared-lift and pair-space progress](supplements/oa-cut-rigidity/Shared-Lift-Dual-and-Pair-Space.md) gives a written mixed-valuation lower bound ≥5, a common mod-8 necessary gate, and a true CP obstruction for 54 explicit fold perturbations. All exact balanced cuts can pass, so cut-only escalation is no longer the research strategy. These new conclusions are not Lean-formalized. Matched F₃(2,2) remains in {4,5,6}; general border closure remains a distinct formalization target.
 
+**Further progress:** [Fixed tensor-rank obstruction](supplements/oa-cut-rigidity/Tensor-Lift-Obstruction-Energy-Four.md) rules out twelve of eighteen shared-lift surviving support orbits for every integer correction; only six unsigned exact questions remain at d=Q=2. This is a written and exactly reproduced result, not Lean. Further tests should target the actual rank-six decomposition or a stronger obstruction, rather than repeating the same balanced cuts.
+
 ## Decision rule
 
 Choose a meaningful mathematical statement before choosing the computation or Lean lemma. Prefer a reusable theorem that removes a substantive hypothesis, settles a clearly stated open case, supplies a counterexample to a plausible conjecture, or gives a genuinely new method. A faster search, another finite parameter exclusion, a larger module count, or a second run of the same code is supporting work, not by itself a research breakthrough.

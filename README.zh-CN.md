@@ -20,6 +20,8 @@
 
 **新共同修正与 CP 特异检验（书面证明／精确计算）：** [共同算术修正与配对空间](supplements/oa-cut-rigidity/Shared-Lift-Dual-and-Pair-Space.md)证明有素数满足 0<vₚ(d)<vₚ(Q) 时第三次降秩能量下界 ≥5；构造共同修正的对偶判据；对 d=2 的 54 个字面能量四折叠扰动，以精确子空间维数排除普通及边界 CP 秩≤6。共同模 8 检验仅为必要条件；匹配精度的一般最优值仍开放。新增结论尚未 Lean 形式化。
 
+**任意共同修正的张量秩障碍（书面证明／精确计算）：** [固定张量秩判据](supplements/oa-cut-rigidity/Tensor-Lift-Obstruction-Energy-Four.md)和[独立重放脚本](supplements/oa-cut-rigidity/new-evidence/check_tensor_lift_obstruction.js)将 42 类支撑经共同修正检验缩到 18 类，再用 CP 特异秩判据缩至 6 类。匹配 d=Q=2 时，符号变换严格把 96 个带符号代表归并为 6 个精确可行性问题；12 类排除同样适用于 v₂(d)=v₂(Q)=1。任意整数修正均受约束，但不代表剩余候选可达或已解决一般最优值；尚未 Lean 形式化。
+
 **精确单切面分类（书面证明）：** [单位能量降秩与最小赋值桥接](supplements/oa-cut-rigidity/Unit-Energy-Cut-Classification.md)用维数和 d 模 |Q| 的余数完整刻画矩阵能量 j 能否降 j 阶，并给出匹配构造；必要条件可用于普通/边界张量秩，矩阵充分性不能直接推广到张量。同时简化了配对空间的证明。逆矩阵子块及安全坐标提升已通过[Lean 内核复验](lean/README.md#simultaneous-cut-rigidity)，仍非原张量主定理的完整形式化。
 
 **第三次降秩上界（普通 CP 构造通过 Lean，边界秩为书面证明）：** [六项 Fourier 构造与四单位单切面分类](supplements/oa-cut-rigidity/Matched-Third-Loss-Upper-and-Four-Unit-Cuts.md)证明匹配精度下普通及边界复 CP 最小代价均满足 4 ≤ F₃(d,d) ≤ d²+2；d=2 时只剩 4、5、6。新的饱和子式秩界给出单切面四单位误差的精确分类，不代表整个张量可达能量 4。[Lean 存在定理](supplements/oa-cut-rigidity/lean437/current/FourierThirdWitness.lean)验证实际六项分解、整数格点和误差能量。
