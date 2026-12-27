@@ -6,6 +6,8 @@ Effective 26 December 2026. Applies to future work in this repository. Preserve 
 
 **Further progress:** [Fixed tensor-rank obstruction](supplements/oa-cut-rigidity/Tensor-Lift-Obstruction-Energy-Four.md) rules out twelve of eighteen shared-lift surviving support orbits for every integer correction; only six unsigned exact questions remain at d=Q=2. This is a written and exactly reproduced result, not Lean. Further tests should target the actual rank-six decomposition or a stronger obstruction, rather than repeating the same balanced cuts.
 
+**Exact restricted endpoint:** [2-integral rank at energy ≤4](supplements/oa-cut-rigidity/Integral-Energy-Four-Exact-Rank.md) is seven at matched precision two. A concrete rank-six rational collision shows saturated cuts alone do not imply integral factors. Next investigate valuation cancellation and complex/border-specific obstructions, or actual six-product constructions. The unrestricted original endpoint is unresolved.
+
 ## Decision rule
 
 Choose a meaningful mathematical statement before choosing the computation or Lean lemma. Prefer a reusable theorem that removes a substantive hypothesis, settles a clearly stated open case, supplies a counterexample to a plausible conjecture, or gives a genuinely new method. A faster search, another finite parameter exclusion, a larger module count, or a second run of the same code is supporting work, not by itself a research breakthrough.

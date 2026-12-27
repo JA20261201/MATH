@@ -25,3 +25,5 @@ The correction stays integral and the operation is invertible. For each survivin
 ## Reproduction
 
 From the root, run `node supplements/oa-cut-rigidity/new-evidence/check_tensor_lift_obstruction.js`. The earlier common-lift checker supplies the full orbit enumeration, and the new calculation verifies every sign-specific obstruction over all arbitrary integer corrections via finite algebraic certificates. The separate sign test checks the six residual support classes. These computations do not assert existence in the remaining cases or formalization in Lean.
+
+**Follow-up:** [Exact 2-integral product count](Integral-Energy-Four-Exact-Rank.md) closes all six remaining cases under the restriction that every summand is a product of factors integral at 2, and supplies a seven-product integer lift. This restriction cannot be removed using cut saturation alone. The unrestricted ordinary and border CP problems remain open.
