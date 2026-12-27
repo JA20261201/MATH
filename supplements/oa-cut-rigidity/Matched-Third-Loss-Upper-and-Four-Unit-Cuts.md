@@ -1,5 +1,7 @@
 # A uniform third-loss upper bound and exact four-unit single-cut criterion
 
+> **Update (28 December 2026):** the [matched energy-four endpoint](Matched-Third-Loss-Exact-Four.md) is now settled for every integer d=Q≥2, ordinary and border CP. Any statements below describing the matched optimum as open record this earlier research stage. Restricted-family and lower-bound statements remain unchanged.
+
 JA20261201 and GPT · 27 December 2026 · Independent written mathematics, independently audited; not peer reviewed. No priority claim.
 
 For the ternary strength-two index-one OA and matched precision Q=d≥2, the [previous lower bound](Ternary-Third-Loss-Modular-Obstruction.md) and the construction below give

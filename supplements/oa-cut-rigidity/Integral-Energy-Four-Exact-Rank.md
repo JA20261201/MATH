@@ -1,5 +1,7 @@
 # Exact minimum 2-integral product count at energy at most four
 
+> **Update (28 December 2026):** the [matched energy-four endpoint](Matched-Third-Loss-Exact-Four.md) is now settled for every integer d=Q≥2, ordinary and border CP. Any statements below describing the matched optimum as open record this earlier research stage. Restricted-family and lower-bound statements remain unchanged.
+
 ## Exact scope
 Let X=dT+R+dQB, with integer B and v₂(d)=v₂(Q)=1. At energy four, the six four-unit support orbits left by the previous necessary complex CP/border-rank conditions do not permit a sum of six decomposable tensors over Z_(2) (even over Z₂). This proves the restricted lower bound 5 for decompositions of **the scaled tensor X** with 2-integral summands/factors when combined with the earlier exclusions at energies ≤4, including the ±2 single-cell case. It does not exclude six complex terms, normalized denominators divisible by 2, or border rank. No publication or Lean proof claimed. At d=Q=2 the original minimum is still 4, 5 or 6 over C. At equal 2-adic valuation 1 throughout, X mod 4 = 2T+R. All-positive R suffices because local diagonal ±1 operators realize all 16 sign patterns on each of the six sites quadruples; they preserve 2T mod4. The verifier exhausts all 4096 local sign masks to confirm.
 

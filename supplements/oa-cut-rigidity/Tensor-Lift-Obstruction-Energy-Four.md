@@ -1,5 +1,7 @@
 # A simultaneous rank obstruction for energy four
 
+> **Update (28 December 2026):** the [matched energy-four endpoint](Matched-Third-Loss-Exact-Four.md) is now settled for every integer d=Q≥2, ordinary and border CP. Any statements below describing the matched optimum as open record this earlier research stage. Restricted-family and lower-bound statements remain unchanged.
+
 **Summary.** In the canonical OLS3 tensor at matched precision two, twelve of the eighteen previously surviving four-unit residual support orbits cannot give complex border rank at most six (and therefore cannot give ordinary CP rank at most six), for *any* shared integer correction. Six orbits remain unresolved. The proof is written and supported by exact computation, not Lean formalization.
 
 **中文摘要。** 当精度匹配且均为 2 时，在此前通过切面检验的 18 类四单位误差中，有 12 类对任意整数修正都不可能把边界秩降到 6 或以下。剩余 6 类不是已知构造。这是书面证明与精确计算，不是 Lean 证明。

@@ -1,5 +1,7 @@
 # Third rank loss cannot cost three units for a ternary orthogonal array
 
+> **Update (28 December 2026):** the [matched energy-four endpoint](Matched-Third-Loss-Exact-Four.md) is now settled for every integer d=Q≥2, ordinary and border CP. Any statements below describing the matched optimum as open record this earlier research stage. Restricted-family and lower-bound statements remain unchanged.
+
 JA20261201 and GPT · Independent research · 26 December 2026 (UTC+8) · Unreviewed research note · No priority claim.
 
 **Result.** Let T be the indicator tensor of any ternary strength-two index-one orthogonal array on four columns (nine words). Take positive integer d≥2, integer |Q|≥2, and the admissible two-error model

@@ -60,3 +60,8 @@ print(f"Single-cut witnesses: {blocks} exact 2-by-2 boundary regression cases pa
 
 subprocess.run([sys.executable, "-I", "check_matched_third_upper.py"],
                cwd=evidence, check=True)
+
+# Exact, independent replays for the final matched third-loss and arithmetic threshold.
+for script in ('check_tensor_lift_obstruction.js', 'check_integral_six_product.js', 'check_matched_third_exact_four.js'):
+    subprocess.run(['node', script], cwd=evidence, check=True)
+subprocess.run([sys.executable, '-I', 'check_energy5_integral.py'], cwd=evidence, check=True)
