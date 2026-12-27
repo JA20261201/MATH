@@ -41,3 +41,21 @@ for(const [g,q] of [[2,2],[3,3],[4,4],[7,7]]) run(g,q);
 run(2,2,6);
 
 }
+
+// Check the SAME explicit finite specialization s=g³N symbolically, not just examples.
+const ss=mul(k,N);
+function specializedEntry(a,b,c,j) {
+  const idx=[a,b,c],weight=j===0?g:j===1?o:z,last=j===2?o:z;
+  const rem=sum(P.map((u,i)=>{
+    const x=u.map((r,k)=>r[idx[k]]),dx=D[i].map((r,k)=>r[idx[k]]);
+    const p1=sum([0,1,2].map(k=>product(x.map((t,l)=>k===l?dx[l]:t))));
+    const p2=sum([0,1,2].map(k=>product(x.map((t,l)=>k===l?t:dx[l]))));
+    const p3=product(dx);
+    return sum([product([weight,L[i],plus(p2,mul(ss,p3))]),
+      product([g,last,H[i],sum([p1,mul(ss,p2),product([ss,ss,p3])])])]);
+  }));
+  return plus(T(a,b,c,j),mul(h,rem));
+}
+let actualMinor=det([0,1,2,3,4,7].map(i=>[1,2,4,5,7,8].map(j=>specializedEntry(i/3|0,i%3,j/3|0,j%3))));
+if(!eq(actualMinor,p))throw Error("specialized exact-rank minor");
+console.log("The actual specialized tensor has AB|CD minor g^4, polynomially verified.");
