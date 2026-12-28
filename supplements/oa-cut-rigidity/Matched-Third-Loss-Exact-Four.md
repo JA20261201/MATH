@@ -1,5 +1,7 @@
 # Exact third rank-loss cost at every matched precision
 
+> **Later 28 December:** the [joined Lean cost statement](lean437/current/OAMatchedFourBridge.lean) now verifies the entire matched ordinary CP least cost. The [all-divisor extension](All-Dividing-Precision-Exact-Four.md) proves the broader exact arithmetic statement in writing, and the [smaller arc parameters](Arc-Parameter-Lattice.md) refine the explicit witness. Border rank remains a written theorem.
+>
 > **28 December follow-up:** the [unmatched CRT/contact laws](Mixed-Precision-CRT-and-Contact-Inequality.md) and [partial-valuation third-loss lower bound seven](Partial-Valuation-Third-Loss-Seven.md) now strengthen the previously known mixed-precision bounds. The matched optimum is unchanged. The new results are written and exact-certificate checked, not yet Lean-formalized.
 
 JA20261201 and GPT · 28 December 2026 · Independent mathematical research; not human peer reviewed. No priority claim.

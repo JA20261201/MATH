@@ -2,7 +2,9 @@
 
 **Canonical toolchain:** Lean 4.37.1 (`leanprover/lean4:v4.37.1`), Mathlib commit `58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf` (v4.37.1). The checked-in lock is [lean-toolchain](lean-toolchain). All current replay routes target that exact pair. Use fresh proof output directories; do not reuse old project `.olean` files. A historical receipt is evidence for its original snapshot and is not automatically evidence of a new replay.
 
-**Last verified baseline:** [Verify run 51978977743](https://github.com/JA20261201/MATH/actions/runs/51978977743) passed all five jobs on commit `8978f5cc4bc3d2080d400bc0a046075426ceb5d1`. This is a baseline, not evidence of any newer source revision.
+**28 December targeted verification:** [joined matched ordinary exact cost and dividing-modulus bridge](supplements/oa-cut-rigidity/new-evidence/oa-cycle12-complex-bridge-replay.log), fresh strict Lean 4.37.1 compilation and independent kernel replay, four named standard-only axiom reports. [Last whole-tree baseline 5/5](https://github.com/JA20261201/MATH/actions/runs/52146191863) on `21bdb6742c91345c4604bc65d35c5d2c27b91f44`; whole-tree verification of the new proof-source revision is separate.
+
+**Earlier verified baseline:** [Verify run 51978977743](https://github.com/JA20261201/MATH/actions/runs/51978977743) passed all five jobs on commit `8978f5cc4bc3d2080d400bc0a046075426ceb5d1`. This is a baseline, not evidence of any newer source revision.
 
 **Acceptance:** all five jobs passed in [Verify run 51915590894](https://github.com/JA20261201/MATH/actions/runs/51915590894) on proof-source commit `a99ba80cf8d9c29bfb47ee8760207f90eb455112` (2026-12-26). The CH job finished at 08:36 UTC. The documentation-only receipt update does not change those proof sources or their replay scripts.
 

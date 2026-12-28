@@ -36,3 +36,7 @@ For current verification, use the [Lean 4.37.1 migration and replay](lean437/REA
 
 - [Partial prime valuation: global third-loss lower bound seven](Partial-Valuation-Third-Loss-Seven.md), including reusable complex border-rank pencil and simultaneous-cut relaxation sharpness. Written proof and two independent exact signed support replays.
 - [Exact code-supported residual spectrum](Support-Only-CRT-Spectrum.md), arbitrary precision and rank threshold with fixed support condition; nothing is claimed for off-support errors.
+
+- [All dividing precision exact four and full low-energy classification](All-Dividing-Precision-Exact-Four.md), written with integer pencil certificate.
+- [Exact arc parameter lattice](Arc-Parameter-Lattice.md) (written, symbolically checked).
+- [Joined matched ordinary cost theorem](lean437/current/OAMatchedFourBridge.lean) and [dividing-precision bridge](lean437/current/OAMixedFourBridge.lean), strictly compiled and kernel-replayed on pinned Lean 4.37.1.

@@ -72,3 +72,8 @@ subprocess.run(['node', 'check_mixed_precision_crt.js'], cwd=evidence, check=Tru
 # Independent path census, signed linear pencil and restricted-support CRT regression.
 for script in ('check_partial_valuation_energy_six.js', 'check_energy_six_dense_pencil.js', 'check_support_only_crt.js'):
     subprocess.run(['node', script], cwd=evidence, check=True)
+
+for script in ('check_energy_three_integral_pencil.js','check_arc_parameter_lattice.js'):
+    subprocess.run(['node', script], cwd=evidence, check=True)
+
+subprocess.run(['node', 'check_energy_three_independent_quotient.js'], cwd=evidence, check=True)

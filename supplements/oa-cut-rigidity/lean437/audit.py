@@ -30,6 +30,7 @@ wanted.update({'OACanonicalThirdObstruction.no_six_from_grid',
     'OACanonicalActualCoefficients.pairCoeff_at'})
 wanted.update({'OAThirdRelabel.cp_relabel','OAThirdRelabel.ols3_matched_cost','OAThirdRelabel.ols3_valuation_cost'})
 wanted.update({'OA11Universal.matched_cost_four_upper', 'OA11Universal.specialized_grid', 'OA11Energy5.grid', 'OA11Energy5.normalized_six_products'})
+wanted.update({'OAMatchedFourBridge.exact_matched_cost','OAMatchedFourBridge.transfer_cost_of_dvd','OAMatchedFourBridge.dividing_cost_four_attained','OAMatchedFourBridge.dividing_precision_exact_four'})
 standard = {'propext', 'Classical.choice', 'Quot.sound'}
 logdir = Path(sys.argv[1])
 total = 0
