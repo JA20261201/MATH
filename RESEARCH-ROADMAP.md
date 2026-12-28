@@ -75,6 +75,10 @@ The ledger is not an exhaustive inventory. See [current version and replay cover
 
 以后每个重要结论以原题陈述、证明范围、独立核查、可复现证据和未解决问题为准。完整 Lean 定理须明确写出全部真实条件，经内核重验；书面证明、条件引理、计算证书与未解决猜想分开标注。优先使用已有 Lean 4.37.1 统一环境，不牺牲验证质量换速度。不改变许可，不把 AI 评审说成人类同行评审，不主张未经核实的首创。
 
+## Cycle 14: algebraic bridges
+
+[Cycle 14 formalization ledger](Cycle14-Formalization.md) records fresh Lean 4.37.1 kernel replay of permutation-orbit commutation and diagonal transfer/nilpotence, plus the sharp scalar QR certificate and the [two-exponent improvement](supplements/yeo-rank-drops/Two-Exponent-QR-Transfer.md) (written matrix theorem, kernel-checked scalar optimization). The next missing interfaces are the arithmetic normal form/full-support derivation and the QR/Smith matrix link; do not report either whole theorem as formalized yet.
+
 ## Publication and proof-quality gate
 
 For every manuscript version, record each claim, its exact formal statement (or written proof), known counterexamples and closest source comparisons before submission. Distinguish research contribution, actual human understanding/checking, machine verification, and peer review; do not infer one from another. A disclosure must reflect the contributor’s actual review of that version, and a new release must not silently change earlier immutable records. Keep licenses and upstream notices unchanged unless the owner explicitly authorizes a specific change.

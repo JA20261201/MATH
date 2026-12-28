@@ -121,3 +121,7 @@ The written proof was independently checked, including the orbit-slot extension,
 
 This concerns coupled growing integral correction and critical height/error budgets for a fixed diagonal target. It is not a claim that the target's Waring and CP ranks differ, not a classification of unrestricted CP approximants, and not a proof that satisfying the rational cubic or Hessian condition is sufficient. Do not conflate permutation symmetry of a correction with symmetry of an individual CP decomposition. The displayed explicit comparison uses every dyadic modulus with exponent at least two; the negative theorems work for any positive real moduli tending to infinity and therefore also for all integer moduli. When there is no rank or singular-value loss, or when the correction is invariant under a single transposition only, the impossibility proof does not apply.
 
+
+## 28 December formalization follow-up
+
+The [Cycle 14 algebraic bridges](../../Cycle14-Formalization.md) now prove the orbit representation/commutation step and the exact diagonal-coordinate and nilpotence obstruction under the stated inputs, independently of the critical-height estimates. The full asymptotic theorem is still a written proof.

@@ -29,6 +29,8 @@ Four independently checked **written** results, not new Lean-certified theorems 
 - [Adaptive-star factorial criterion](supplements/unscaled-rank-saving/Adaptive-Star-Factorial-Criterion.md): for dyadic-unit leaves, precisely the centers whose coefficient divided by (r−1)! is dyadic permit the critical grid in the common-star class. This is not a general CP impossibility claim.
 - [Characteristic onset in affine orthogonal arrays](supplements/oa-cut-rigidity/Characteristic-Onset.md): at d=2 and the stated large modulus, optimal residuals below h losses are coordinate deletions (h=p or p²). Noncoordinate equality first occurs at h for slopes of field degree at most two; the higher-degree gap remains open.
 
+**Formalization update:** [Cycle 14 algebraic bridges](Cycle14-Formalization.md) verify permutation-orbit commutation, the exact diagonal-coordinate rigidity and nonzero nilpotent obstruction, and the sharp continuous scalar QR certificate. These are verified subarguments, not end-to-end versions of the structural theorems. The independently audited [two-exponent QR extension](supplements/yeo-rank-drops/Two-Exponent-QR-Transfer.md) strengthens the adjacent criterion with a sharp asymptotic gain within a structured modulus family; its scalar optimization is kernel-checked.
+
 ## Explore the three research tracks
 
 | Track | Entry points | Remaining research |
@@ -43,4 +45,4 @@ Four independently checked **written** results, not new Lean-certified theorems 
 - [Historical research index, including the complete 28 December update](RESEARCH-HISTORY.md) · [Earlier paper proof archive](MATH-Lean-proofs.zip).
 - [Current research PR](https://github.com/JA20261201/MATH/pull/1) · [GitHub Actions](https://github.com/JA20261201/MATH/actions/workflows/verify.yml). Verification is commit-specific, not a claim that the current head necessarily passed.
 
-The [root checker](verify_lean.py) currently configures 181 modules and a minimum of 676 named axiom reports (116 graph modules; 65 other modules). These are inventory counts, not proof coverage or a measure of mathematical significance. All replay tracks target [Lean 4.37.1](lean-toolchain) and pinned Mathlib `58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf`. Separate written, conditional, exact-computation and end-to-end Lean claims throughout.
+The [root checker](verify_lean.py) currently configures 188 modules and a minimum of 723 named axiom reports (116 graph modules; 72 other modules). These are inventory counts, not proof coverage or a measure of mathematical significance. All replay tracks target [Lean 4.37.1](lean-toolchain) and pinned Mathlib `58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf`. Separate written, conditional, exact-computation and end-to-end Lean claims throughout.

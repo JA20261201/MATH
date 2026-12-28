@@ -43,3 +43,9 @@ Keep the nonnegative term in the completed-square calculation instead of discard
 
 In fact a nonnegative squared Frobenius distance H0||W−Z/(2H0)||² may be included on the left for the test matrix Z constructed above. For 0<t<1, γ>0. This distinguishes a rank drop between two powers from the uniform saturation cutoff. The same transfer works for the complete finite Smith torsion group as in the companion note: replace (h−s)L_p by the sum of ln(t_i/gcd(t_i,d^p)) over finite invariant factors. These are written consequences, not end-to-end Lean results. The numerical threshold comparisons above are only against the previous convenient closed formula, not the best thresholds in the repository (some use sharper finite or asymptotic arguments).
 
+
+## 28 December formalization follow-up
+
+The [Cycle 14 algebraic bridges](../../Cycle14-Formalization.md) now prove the sharp continuous adjacent-power scalar certificate, including its iff threshold and a quantitative baseline, in Lean 4.37.1. The Smith transfer and QR inequalities remain written.
+
+The [nonadjacent two-power extension](Two-Exponent-QR-Transfer.md) proves a stronger sufficient criterion and sharp continuous gain for a specified modulus family; its scalar gate is kernel-checked.

@@ -31,6 +31,8 @@ def verify_toolchain():
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 # Fail if a module or any of the currently audited reports disappears.
 MIN_REPORTS = {
+    "Cycle14BilinearBoundary": 4, "Cycle14ContextTransfer": 3, "Cycle14DiagonalCentroid": 5,
+    "Cycle14OrbitTransfer": 7, "Cycle14QRCore": 12, "Cycle14QRChord": 7, "Cycle14SlotTransfer": 9,
     "KernelLayerCurvature": 5, "NilSmithLossAlgebra": 2, "SmithProfileThreshold": 6,
     "PrimaryGroupProfile": 6, "PrimaryConnecting": 3, "SingleSkewEdge": 2, "UnitPivot": 7, "WeightedMatching": 5, "StarSupportCounts": 9, "JointSupportCounts": 18, "NormOrbitTransferCounts": 3, "Cycle71Counts": 8, "Cycle72Deficit": 5, "Cycle72Continuous": 8, "Cycle73Core": 6, "Cycle73Twelve": 12, "Cycle74Reduction": 7, "Cycle74Transfer16": 12, "Cycle74Transfer20": 12, "Cycle74Combined": 6, "Cycle75Support": 2, "Cycle75LowSurplus": 4, "Cycle75Finite22": 6, "Cycle75SmithPackets": 6, "Cycle76Glue": 3, "Cycle76Perimeter": 2, "Cycle76LowSurplus8": 4, "Cycle76NilHorizon": 16, "Cycle76FiniteH": 6, "Cycle77DoubleNull": 6, "Cycle77FiniteH": 5, "Cycle78Borders": 10, "Cycle79Ideal": 8, "Cycle80Final": 6, "Cycle81Final": 4, "Cycle82Local": 5, "Cycle83Final": 7, "Cycle84Bounds": 10,
     "CHBase": 3, "CHAtom": 1, "CHBound": 3, "CHCut": 2, "CHParts": 8,
