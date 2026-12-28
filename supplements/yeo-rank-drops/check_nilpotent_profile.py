@@ -28,7 +28,7 @@ def zero_multiplicity(a):
     return 2 if a[0]+a[4]+a[8] else 3
 
 for d in (2, 3):
-    cases = equal = 0
+    cases = equal = coordinate_cases = coordinate_equal = 0
     for a in product((-d, -1, 0, 1), repeat=9):
         c = tuple(v + (d if i % 4 == 0 else 0) for i,v in enumerate(a))
         rank, torsion = rank_torsion(c)
@@ -37,7 +37,15 @@ for d in (2, 3):
         bound = (d+1)**residual * d**zero_multiplicity(a)
         expected = all(v in (-d, 0, 1) if i % 4 == 0 else v == 0 for i,v in enumerate(a))
         assert torsion <= bound and (torsion == bound) == expected, (d,a,torsion,bound)
+        # Coordinate kernel iff the nullity is exactly the number of zero columns.
+        if sum(all(c[3*i+j] == 0 for i in range(3)) for j in range(3)) == 3-rank:
+            rank_a, _ = rank_torsion(a)
+            bound_coordinate = (d+1)**residual * d**(3-rank_a)
+            assert torsion <= bound_coordinate and (torsion == bound_coordinate) == expected, (d,a,torsion,bound_coordinate)
+            coordinate_cases += 1
+            coordinate_equal += torsion == bound_coordinate
         equal += torsion == bound
         cases += 1
     assert (cases, equal) == (262144, 27)
-    print(f'd={d}: {cases} matrices, {equal} exact equality cases; passed')
+    assert coordinate_equal == 27
+    print(f'd={d}: {cases} matrices, {equal} exact equality cases; coordinate-kernel checks {coordinate_cases}, equalities {coordinate_equal}; passed')

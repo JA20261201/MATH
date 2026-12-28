@@ -22,6 +22,8 @@ NOTES = (
     'supplements/yeo-rank-drops/Aligned-Cokernel-Lattice-Defect.md',
     'supplements/yeo-rank-drops/Two-Exponent-QR-Transfer.md',
     'supplements/yeo-rank-drops/Nilpotent-Profile-Torsion.md',
+    'supplements/yeo-rank-drops/Direct-Schur-Torsion.md',
+    'supplements/unscaled-rank-saving/Critical-Cofactor-Certificate.md',
 )
 
 if __name__ == '__main__':

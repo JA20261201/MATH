@@ -83,6 +83,10 @@ The ledger is not an exhaustive inventory. See [current version and replay cover
 
 [Cycle 15 ledger](Cycle15-Formalization.md) adds the full-torsion rigidity theorem (written), verified Smith representative transfer, actual integer modulus convexity, weighted QR assembly and cyclic-support endpoint. Remaining: derive the per-exponent determinant/Smith cardinality bounds inside Lean, and derive the rational cyclic normal form from critical height; do not label the full main results formalized.
 
+## Cycle 16: actual integer and analytic interfaces
+
+[Cycle 16 ledger](Cycle16-Formalization.md) adds the written direct Schur-column envelope and coordinate-kernel bound, actual Smith residue cardinalities, determinant laws, real-log inequalities, Gram–Schmidt stages and unscaled critical cofactor estimates. Finish the Smith existence and orthogonal-coordinate stage assembly before calling either main theorem end-to-end.
+
 ## Publication and proof-quality gate
 
 For every manuscript version, record each claim, its exact formal statement (or written proof), known counterexamples and closest source comparisons before submission. Distinguish research contribution, actual human understanding/checking, machine verification, and peer review; do not infer one from another. A disclosure must reflect the contributor’s actual review of that version, and a new release must not silently change earlier immutable records. Keep licenses and upstream notices unchanged unless the owner explicitly authorizes a specific change.
