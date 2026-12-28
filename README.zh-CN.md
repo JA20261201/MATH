@@ -12,13 +12,22 @@
 
 | 成果 | 数学范围与验证情况 |
 | --- | --- |
-| [高距离编码张量的多切面精度保护](supplements/oa-cut-rigidity/lean437/README.md) | 在指定严格能量门槛与整除条件下，精确证明最小秩等于支撑大小。四项普通复 CP 题面端到端 Lean 验证。[certXiv v1](https://certxiv.org/abs/certxiv:2612.00184v1) 获 TCB-0、AI 评审 69/100（大修）；[Hexagon v1](https://hexagonmath.org/2612.07876v1)。两者均不等于人类同行评审。 |
+| [高距离编码张量的多切面精度保护](supplements/oa-cut-rigidity/lean437/README.md) | 在指定严格能量门槛与整除条件下，精确证明最小秩等于支撑大小。四项普通复 CP 题面端到端 Lean 验证。[certXiv v2](https://certxiv.org/abs/certxiv:2612.00184v2) 获 TCB-0，Lean 4.37.1 独立重验 20/20 声明，AI 评审 84/100（小修）；[Hexagon v2](https://hexagonmath.org/2612.07876v2) 正式公开。两者均不等于人类同行评审。 |
 | [规范三元 OLS3 第三次降秩的精确代价](supplements/oa-cut-rigidity/All-Dividing-Precision-Exact-Four.md) | 整数 d,Q≥2，普通及边界 CP 第三次降秩代价为 3 当且仅当 d≡±1 (mod Q)，为 4 当且仅当 Q 整除 d，其他至少 5（书面证明和精确证书）。[统一 Lean 定理](supplements/oa-cut-rigidity/lean437/current/OAMatchedFourBridge.lean) 端到端验证匹配普通秩最优值为四；[混合精度桥接](supplements/oa-cut-rigidity/lean437/current/OAMixedFourBridge.lean) 验证全整除可达四及指定赋值条件下的最优性；通用混合下界和边界秩尚未 Lean 形式化。 |
 | [无缩放双重误差降秩律](Unscaled-Rank-Saving.md) | 指定对角构造族的尖锐降秩与最优尺度，[主定理端到端 Lean](lean/Unscaled.lean)；自适应星形障碍为书面证明，不排除一般 CP。 |
 | [通用 Mirsky 解析饱和定理](supplements/yeo-rank-drops/Universal-Mirsky-Saturation.md) | 在任意维数、任意降秩数及二幂 d≥4 下，q≥bd²+4d 是精确饱和充分条件；无区间搜索的书面证明，完整 Lean 尚未实现。 |
 | [Seymour 第二邻域定理](lean/CHSeymour.lean) 与[有向三角形特例](CH-Three-Parts.zh-CN.md) | 具体定理端到端 Lean，非一般 Caccetta–Häggkvist 猜想的证明。[形式化范围](lean/README.md#directed-triangles)。 |
 
-[OA v1 冻结证明包](publications/oa-rigidity-v1/README.md)包含 23 个原始模块。TCB-0 对应冻结版本内核重放；平台列出的 15 项是辅助引理，不是五项正文主结论。[详细验证边界](FORMAL-VERIFICATION.md)。[v2 修订源码、评审答复及中文导读（尚未重新投稿）](publications/oa-rigidity-v2-draft/README.md)。
+[OA v1 冻结证明包](publications/oa-rigidity-v1/README.md)包含 23 个原始模块。v2 独立重验冻结提交 `271e1a8a7f8d931190f5b4abcc141006fc53227e`，20 项声明包含新对应的五项正文核心结论；v1 凭证独立保留。[详细验证边界](FORMAL-VERIFICATION.md)。[v2 仓库准备归档、评审答复及中文导读（非平台正式版本）](publications/oa-rigidity-v2-draft/README.md)。
+
+## 12 月 28 日新结构定理
+
+以下四项均为独立复核的**书面证明**，尚非新 Lean 定理，不主张首创。
+
+- [临界降秩的循环对称性障碍](supplements/unscaled-rank-saving/Critical-Symmetry-Breaking.md)：任意四阶及以上对角张量，修正若保持长度至少三的轴置换循环，则无法在临界高度、误差预算下令该循环中的展开降秩。三阶有理三次方程及二次型障碍；同一例子仅要求前两轴对称时，在全部 q≥2 的二进精度都能达到预算。
+- [Smith 扭群的尖锐能量预算](supplements/yeo-rank-drops/Sharp-Prime-to-d-Torsion.md)：任意整数 d≥2 和任意维数，统一控制所有 Smith 因子并完整刻画等号；[无谱传递证明](supplements/yeo-rank-drops/Spectral-Free-Transfer.md)与[对齐谱精确格缺陷](supplements/yeo-rank-drops/Aligned-Cokernel-Lattice-Defect.md)。
+- [自适应公共星形的阶乘充要条件](supplements/unscaled-rank-saving/Adaptive-Star-Factorial-Criterion.md)：叶权为二幂时，中心权除以 (r−1)! 为二进有理数当且仅当此类构造可达临界网格。不是一般 CP 排除定理。
+- [有限域特征与最优降秩的跃迁](supplements/oa-cut-rigidity/Characteristic-Onset.md)：d=2 且模数充分大，少于 h 次降秩只能删除支撑坐标（h=p 或 p²）；斜率的域扩张次数至多二时，首次非坐标最优解恰在 h 次出现；更高次数仍开放。
 
 ## 三条独立研究主线
 

@@ -1,0 +1,36 @@
+"""Replay supporting exact examples and check links of the structural research notes.
+These checks do not certify their universal mathematical arguments.
+"""
+from pathlib import Path
+import subprocess
+import sys
+
+ROOT = Path(__file__).resolve().parent
+SCRIPTS = (
+    'supplements/unscaled-rank-saving/check_cyclic_symmetry_example.py',
+    'supplements/oa-cut-rigidity/new-evidence/check_characteristic_onset.py',
+    'supplements/yeo-rank-drops/check_prime_to_d_torsion.py',
+)
+NOTES = (
+    'supplements/unscaled-rank-saving/Critical-Symmetry-Breaking.md',
+    'supplements/unscaled-rank-saving/Adaptive-Star-Factorial-Criterion.md',
+    'supplements/oa-cut-rigidity/Characteristic-Onset.md',
+    'supplements/yeo-rank-drops/Sharp-Prime-to-d-Torsion.md',
+    'supplements/yeo-rank-drops/Spectral-Free-Transfer.md',
+    'supplements/yeo-rank-drops/Aligned-Cokernel-Lattice-Defect.md',
+)
+
+if __name__ == '__main__':
+    for path in SCRIPTS:
+        subprocess.run([sys.executable, '-I', str(ROOT/path)], check=True)
+    # -I excludes the script directory from sys.path, so load our known checker explicitly.
+    import importlib.util
+    spec = importlib.util.spec_from_file_location('check_docs', ROOT/'check_docs.py')
+    checker = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(checker)
+    links = []
+    formulas = sum(checker.scan(ROOT/path, links)[1] for path in NOTES)
+    for where, target, anchor in links:
+        if not target.is_relative_to(ROOT) or not target.exists():
+            raise ValueError(f'{where}: missing or invalid link {target}')
+    print(f'Checked {len(NOTES)} research notes, {len(links)} local links and {formulas} math blocks.')
