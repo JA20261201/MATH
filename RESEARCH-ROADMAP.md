@@ -83,6 +83,10 @@ The ledger is not an exhaustive inventory. See [current version and replay cover
 
 [Cycle 15 ledger](Cycle15-Formalization.md) adds the full-torsion rigidity theorem (written), verified Smith representative transfer, actual integer modulus convexity, weighted QR assembly and cyclic-support endpoint. Remaining: derive the per-exponent determinant/Smith cardinality bounds inside Lean, and derive the rational cyclic normal form from critical height; do not label the full main results formalized.
 
+## Cycle 17: unrestricted shift-two bound and exact lattice transfer
+
+[Cycle 17 results](Cycle17-Results.md) close the first-nullity improvement at shift two without coordinate assumptions, identify the exact gluing loss, and establish critical cyclicity and proper-support consequences. Next: the higher-shift height compensation, the source-side Smith change of basis and complete geometric/formal assembly; no global tensor conjecture claim.
+
 ## Cycle 16: actual integer and analytic interfaces
 
 [Cycle 16 ledger](Cycle16-Formalization.md) adds the written direct Schur-column envelope and coordinate-kernel bound, actual Smith residue cardinalities, determinant laws, real-log inequalities, Gram–Schmidt stages and unscaled critical cofactor estimates. Finish the Smith existence and orthogonal-coordinate stage assembly before calling either main theorem end-to-end.

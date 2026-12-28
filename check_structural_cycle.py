@@ -12,6 +12,8 @@ SCRIPTS = (
     'supplements/yeo-rank-drops/check_prime_to_d_torsion.py',
     'supplements/yeo-rank-drops/check_qr_chord.py',
     'supplements/yeo-rank-drops/check_nilpotent_profile.py',
+    'supplements/yeo-rank-drops/check_two_sided_height.py',
+    'supplements/unscaled-rank-saving/check_inverse_orbit.py',
 )
 NOTES = (
     'supplements/unscaled-rank-saving/Critical-Symmetry-Breaking.md',
@@ -24,11 +26,15 @@ NOTES = (
     'supplements/yeo-rank-drops/Nilpotent-Profile-Torsion.md',
     'supplements/yeo-rank-drops/Direct-Schur-Torsion.md',
     'supplements/unscaled-rank-saving/Critical-Cofactor-Certificate.md',
+    'supplements/yeo-rank-drops/Two-Sided-Height-Transfer.md',
+    'supplements/yeo-rank-drops/Exact-Gluing-Transfer.md',
+    'supplements/unscaled-rank-saving/Inverse-Orbit-Cyclic-Certificate.md',
 )
 
 if __name__ == '__main__':
     for path in SCRIPTS:
         subprocess.run([sys.executable, '-I', str(ROOT/path)], check=True)
+    subprocess.run(['node', str(ROOT/'supplements/yeo-rank-drops/check_glue.js')], check=True)
     # -I excludes the script directory from sys.path, so load our known checker explicitly.
     import importlib.util
     spec = importlib.util.spec_from_file_location('check_docs', ROOT/'check_docs.py')

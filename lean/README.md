@@ -2,6 +2,8 @@
 
 [Verification guide](../FORMAL-VERIFICATION.md) · [Repository](../README.md)
 
+[Cycle 17 results and evidence boundary](../Cycle17-Results.md) includes actual image Smith-coordinate existence, gluing quotient/saturation and real scalar transfer.
+
 [Cycle 16 proof interface ledger](../Cycle16-Formalization.md) records actual integer and real-analytic bridges, including the pinned Mathlib modules.
 
 [Cycle 15 proof interface ledger](../Cycle15-Formalization.md) records the new matrix, integer modulus and cyclic tensor modules with their exact boundaries.
