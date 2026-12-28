@@ -2,6 +2,8 @@
 
 [Verification guide](../FORMAL-VERIFICATION.md) · [Repository](../README.md)
 
+[Cycle 15 proof interface ledger](../Cycle15-Formalization.md) records the new matrix, integer modulus and cyclic tensor modules with their exact boundaries.
+
 ## Arithmetic matrix rank drops
 
 The [historical Lean 4.34.1 supplement](../supplements/yeo-rank-drops/VERIFICATION.md) (with [current 4.37.1 replay route](../supplements/yeo-rank-drops/replay437.py), [fresh acceptance](../LEAN-VERIFICATION.md)) verifies the original integer and real error models, the all-k lower bound, the path equality test, and one-bit exactness in the stated ranges. [YeoMain.lean](../supplements/yeo-rank-drops/src/YeoMain.lean) exposes the final theorems. The unified CI adds a separate Yeo job, pinned to the upstream source and canonical Mathlib. The [high-precision addendum](../supplements/yeo-rank-drops/VERIFICATION.md#high-precision-addendum) adds a concrete strict bound plus conditional scalar and integer filter lemmas, with separate kernel replay; [the next two conditional modules](../supplements/yeo-rank-drops/VERIFICATION.md#three-drop-refinement) bring the combined replay to 30 modules; [terminal scalar checks](../supplements/yeo-rank-drops/VERIFICATION.md#terminal-chain-obstruction) add one more module with the stated conditional scope.

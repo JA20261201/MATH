@@ -11,6 +11,7 @@ SCRIPTS = (
     'supplements/oa-cut-rigidity/new-evidence/check_characteristic_onset.py',
     'supplements/yeo-rank-drops/check_prime_to_d_torsion.py',
     'supplements/yeo-rank-drops/check_qr_chord.py',
+    'supplements/yeo-rank-drops/check_nilpotent_profile.py',
 )
 NOTES = (
     'supplements/unscaled-rank-saving/Critical-Symmetry-Breaking.md',
@@ -20,6 +21,7 @@ NOTES = (
     'supplements/yeo-rank-drops/Spectral-Free-Transfer.md',
     'supplements/yeo-rank-drops/Aligned-Cokernel-Lattice-Defect.md',
     'supplements/yeo-rank-drops/Two-Exponent-QR-Transfer.md',
+    'supplements/yeo-rank-drops/Nilpotent-Profile-Torsion.md',
 )
 
 if __name__ == '__main__':

@@ -79,6 +79,10 @@ The ledger is not an exhaustive inventory. See [current version and replay cover
 
 [Cycle 14 formalization ledger](Cycle14-Formalization.md) records fresh Lean 4.37.1 kernel replay of permutation-orbit commutation and diagonal transfer/nilpotence, plus the sharp scalar QR certificate and the [two-exponent improvement](supplements/yeo-rank-drops/Two-Exponent-QR-Transfer.md) (written matrix theorem, kernel-checked scalar optimization). The next missing interfaces are the arithmetic normal form/full-support derivation and the QR/Smith matrix link; do not report either whole theorem as formalized yet.
 
+## Cycle 15: genuine matrix and arithmetic interfaces
+
+[Cycle 15 ledger](Cycle15-Formalization.md) adds the full-torsion rigidity theorem (written), verified Smith representative transfer, actual integer modulus convexity, weighted QR assembly and cyclic-support endpoint. Remaining: derive the per-exponent determinant/Smith cardinality bounds inside Lean, and derive the rational cyclic normal form from critical height; do not label the full main results formalized.
+
 ## Publication and proof-quality gate
 
 For every manuscript version, record each claim, its exact formal statement (or written proof), known counterexamples and closest source comparisons before submission. Distinguish research contribution, actual human understanding/checking, machine verification, and peer review; do not infer one from another. A disclosure must reflect the contributor’s actual review of that version, and a new release must not silently change earlier immutable records. Keep licenses and upstream notices unchanged unless the owner explicitly authorizes a specific change.
