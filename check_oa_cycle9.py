@@ -65,3 +65,6 @@ subprocess.run([sys.executable, "-I", "check_matched_third_upper.py"],
 for script in ('check_tensor_lift_obstruction.js', 'check_integral_six_product.js', 'check_matched_third_exact_four.js'):
     subprocess.run(['node', script], cwd=evidence, check=True)
 subprocess.run([sys.executable, '-I', 'check_energy5_integral.py'], cwd=evidence, check=True)
+
+# Explicit mixed-precision CRT constructions and finite field regression.
+subprocess.run(['node', 'check_mixed_precision_crt.js'], cwd=evidence, check=True)

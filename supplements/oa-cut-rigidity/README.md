@@ -31,3 +31,5 @@ For current verification, use the [Lean 4.37.1 migration and replay](lean437/REA
 - [Uniform matched third-loss upper bound and four-unit single-cut criterion](Matched-Third-Loss-Upper-and-Four-Unit-Cuts.md): explicit six-product tensor with [Lean-verified ordinary CP witness](lean437/current/FourierThirdWitness.lean), cost d²+2; exact single-cut criterion and border-rank proof remain written.
 - [Loop-discounted vertex-cover bound](Signed-Cover-Proof.md): direct signed-support proof.
 - [Global ternary third-loss modular obstruction](Ternary-Third-Loss-Modular-Obstruction.md); [direct exact replay wrapper](../../check_oa_cycle9.py) runs both support checkers and the weighted-fold graph; [Lean finite support proof](../../lean/OA9ThirdLossFinite.lean) verifies the exhaustive criterion (not the full rank proof).
+
+- [Exact unmatched precision via CRT and universal contact bounds](Mixed-Precision-CRT-and-Contact-Inequality.md): written ordinary/border results in two coprime classes and genuinely mixed gcd lower bounds, with [exact constructive replay](new-evidence/check_mixed_precision_crt.js). No Lean claim.

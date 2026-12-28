@@ -20,6 +20,8 @@
 
 **匹配第三次降秩精确求解（12 月 28 日，普通及边界复 CP）：** [任意整数匹配精度的精确代价四](supplements/oa-cut-rigidity/Matched-Third-Loss-Exact-Four.md)把有理退化弧在非零参数处特化到同一整数格点，对所有 d=Q≥2 给出真正六个有理乘积项，误差能量恰为 4；结合先前下界，普通及边界 CP 最小代价均为 4。[Lean 4.37.1 上界存在定理](supplements/oa-cut-rigidity/lean437/current/OA11Universal.lean)验证全参数归一化六项有理分解、同一个整数修正和精确能量，[符号重放](supplements/oa-cut-rigidity/new-evidence/check_matched_third_exact_four.js)检验多项式恒等式及实例。规范普通 CP 下界已端到端 Lean 验收，域嵌入及边界闭包为书面证明。另一个[能量五整数见证](supplements/oa-cut-rigidity/Energy-Five-Six-Integral-Products.md)使 d=2 的 2-整六项受限代价恰为 5，与一般复数代价不同。
 
+**不匹配精度新结论（12 月 28 日，书面证明）：** [中国剩余定理及通用误差下界](supplements/oa-cut-rigidity/Mixed-Precision-CRT-and-Contact-Inequality.md)证明互素且 d≡±1 (mod Q)、n≥2j 时，普通及边界 CP 的第 j 次降秩精确代价为 j；若 Q 有两个不同奇素数见证相反符号的 CRT 分块且 n≥3j，则精确代价为 2j。对于 1<gcd(d,Q)<Q，绝对误差和至少 2j；若某个素数的 d 赋值严格介于 0 与 Q 的赋值之间且 Q 不整除 d²，则平方误差能量至少 2j+1。[精确重放](supplements/oa-cut-rigidity/new-evidence/check_mixed_precision_crt.js)验证实际整数 CP 构造；全参数书面证明尚未 Lean 形式化，不主张外部首创。单切面达界不意味着 CP 达界。
+
 **新共同修正与 CP 特异检验（书面证明／精确计算）：** [共同算术修正与配对空间](supplements/oa-cut-rigidity/Shared-Lift-Dual-and-Pair-Space.md)证明有素数满足 0<vₚ(d)<vₚ(Q) 时第三次降秩能量下界 ≥5；构造共同修正的对偶判据；对 d=2 的 54 个字面能量四折叠扰动，以精确子空间维数排除普通及边界 CP 秩≤6。共同模 8 检验仅为必要条件；匹配精度最优值已确定；此段仅排除所述具体构造族。新增结论尚未 Lean 形式化。
 
 **任意共同修正的张量秩障碍（书面证明／精确计算）：** [固定张量秩判据](supplements/oa-cut-rigidity/Tensor-Lift-Obstruction-Energy-Four.md)和[独立重放脚本](supplements/oa-cut-rigidity/new-evidence/check_tensor_lift_obstruction.js)将 42 类支撑经共同修正检验缩到 18 类，再用 CP 特异秩判据缩至 6 类。匹配 d=Q=2 时，符号变换严格把 96 个带符号代表归并为 6 个精确可行性问题；12 类排除同样适用于 v₂(d)=v₂(Q)=1。任意整数修正均受约束，此段为旧的必要判据，不单独证明剩余候选可达；尚未 Lean 形式化。
