@@ -1,5 +1,7 @@
 # Shared arithmetic lifts: dual consistency and a CP-specific obstruction
 
+> **28 December follow-up:** the [unmatched CRT/contact laws](Mixed-Precision-CRT-and-Contact-Inequality.md) and [partial-valuation third-loss lower bound seven](Partial-Valuation-Third-Loss-Seven.md) now strengthen the previously known mixed-precision bounds. The matched optimum is unchanged. The new results are written and exact-certificate checked, not yet Lean-formalized.
+
 > **Update (28 December 2026):** the [matched energy-four endpoint](Matched-Third-Loss-Exact-Four.md) is now settled for every integer d=Q≥2, ordinary and border CP. Any statements below describing the matched optimum as open record this earlier research stage. Restricted-family and lower-bound statements remain unchanged.
 
 JA20261201 and GPT · 27 December 2026 · Independent written mathematics and exact computational evidence; not Lean-formalized or human peer-reviewed. No priority claim.

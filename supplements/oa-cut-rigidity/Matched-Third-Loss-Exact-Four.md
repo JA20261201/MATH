@@ -1,5 +1,7 @@
 # Exact third rank-loss cost at every matched precision
 
+> **28 December follow-up:** the [unmatched CRT/contact laws](Mixed-Precision-CRT-and-Contact-Inequality.md) and [partial-valuation third-loss lower bound seven](Partial-Valuation-Third-Loss-Seven.md) now strengthen the previously known mixed-precision bounds. The matched optimum is unchanged. The new results are written and exact-certificate checked, not yet Lean-formalized.
+
 JA20261201 and GPT · 28 December 2026 · Independent mathematical research; not human peer reviewed. No priority claim.
 
 ## Theorem

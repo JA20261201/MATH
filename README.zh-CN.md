@@ -20,6 +20,8 @@
 
 **匹配第三次降秩精确求解（12 月 28 日，普通及边界复 CP）：** [任意整数匹配精度的精确代价四](supplements/oa-cut-rigidity/Matched-Third-Loss-Exact-Four.md)把有理退化弧在非零参数处特化到同一整数格点，对所有 d=Q≥2 给出真正六个有理乘积项，误差能量恰为 4；结合先前下界，普通及边界 CP 最小代价均为 4。[Lean 4.37.1 上界存在定理](supplements/oa-cut-rigidity/lean437/current/OA11Universal.lean)验证全参数归一化六项有理分解、同一个整数修正和精确能量，[符号重放](supplements/oa-cut-rigidity/new-evidence/check_matched_third_exact_four.js)检验多项式恒等式及实例。规范普通 CP 下界已端到端 Lean 验收，域嵌入及边界闭包为书面证明。另一个[能量五整数见证](supplements/oa-cut-rigidity/Energy-Five-Six-Integral-Products.md)使 d=2 的 2-整六项受限代价恰为 5，与一般复数代价不同。
 
+**部分素数赋值：张量独有的障碍（12 月 28 日）。** [全局下界七](supplements/oa-cut-rigidity/Partial-Valuation-Third-Loss-Seven.md)：只要存在 0<vₚ(d)<vₚ(Q)，针对任意共同整数修正，普通及边界 CP 秩降到六的误差能量必须至少为 7；而 Q 整除 d² 时三个平衡切面可共同达到能量 6。新线性秩判据和两套独立精确证书验证了书面证明，尚未 Lean 形式化。[仅支撑上误差的精确谱](supplements/oa-cut-rigidity/Support-Only-CRT-Spectrum.md)还给出任意降秩阈值的精确算术公式，注意这不是不受限的全局最优。
+
 **不匹配精度新结论（12 月 28 日，书面证明）：** [中国剩余定理及通用误差下界](supplements/oa-cut-rigidity/Mixed-Precision-CRT-and-Contact-Inequality.md)证明互素且 d≡±1 (mod Q)、n≥2j 时，普通及边界 CP 的第 j 次降秩精确代价为 j；若 Q 有两个不同奇素数见证相反符号的 CRT 分块且 n≥3j，则精确代价为 2j。对于 1<gcd(d,Q)<Q，绝对误差和至少 2j；若某个素数的 d 赋值严格介于 0 与 Q 的赋值之间且 Q 不整除 d²，则平方误差能量至少 2j+1。[精确重放](supplements/oa-cut-rigidity/new-evidence/check_mixed_precision_crt.js)验证实际整数 CP 构造；全参数书面证明尚未 Lean 形式化，不主张外部首创。单切面达界不意味着 CP 达界。
 
 **新共同修正与 CP 特异检验（书面证明／精确计算）：** [共同算术修正与配对空间](supplements/oa-cut-rigidity/Shared-Lift-Dual-and-Pair-Space.md)证明有素数满足 0<vₚ(d)<vₚ(Q) 时第三次降秩能量下界 ≥5；构造共同修正的对偶判据；对 d=2 的 54 个字面能量四折叠扰动，以精确子空间维数排除普通及边界 CP 秩≤6。共同模 8 检验仅为必要条件；匹配精度最优值已确定；此段仅排除所述具体构造族。新增结论尚未 Lean 形式化。

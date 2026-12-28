@@ -33,3 +33,6 @@ For current verification, use the [Lean 4.37.1 migration and replay](lean437/REA
 - [Global ternary third-loss modular obstruction](Ternary-Third-Loss-Modular-Obstruction.md); [direct exact replay wrapper](../../check_oa_cycle9.py) runs both support checkers and the weighted-fold graph; [Lean finite support proof](../../lean/OA9ThirdLossFinite.lean) verifies the exhaustive criterion (not the full rank proof).
 
 - [Exact unmatched precision via CRT and universal contact bounds](Mixed-Precision-CRT-and-Contact-Inequality.md): written ordinary/border results in two coprime classes and genuinely mixed gcd lower bounds, with [exact constructive replay](new-evidence/check_mixed_precision_crt.js). No Lean claim.
+
+- [Partial prime valuation: global third-loss lower bound seven](Partial-Valuation-Third-Loss-Seven.md), including reusable complex border-rank pencil and simultaneous-cut relaxation sharpness. Written proof and two independent exact signed support replays.
+- [Exact code-supported residual spectrum](Support-Only-CRT-Spectrum.md), arbitrary precision and rank threshold with fixed support condition; nothing is claimed for off-support errors.

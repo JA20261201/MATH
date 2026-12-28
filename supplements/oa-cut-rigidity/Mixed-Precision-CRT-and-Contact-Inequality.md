@@ -34,7 +34,7 @@ If \(p\mid d,Q\), reduction modulo \(p\) shows \(h\le t-j\). If also some \(q\mi
 
 If \(E=2j\) in the partial-valuation case, all nonzero entries are unit contacts in the chosen minor, \(t=2j\), and \(\operatorname{rank}K=\operatorname{rank}C=j\). Put \(L=-H^{-1}C\). Both \(L\) and \(I-L=H^{-1}K\) have rank j; their images span and are complementary in dimension \(2j\). Therefore \(L^2=L\), giving \(C(dH^{-1})C=-dC\). As \(dH^{-1}\equiv I\bmod p^{b-a}\), this implies \(C^2\equiv-dC\bmod p^{b-a}\). For a contact whose column label is u and a contact whose row label is v, the corresponding entries of \(C^2\) and C, after cancelling the column sign, are respectively \(R'_{u,v}\) and \(\delta_{u,v}\). Thus on the j-element overlap label set O, \(R'_{u,v}\equiv-d\delta_{u,v}\bmod p^{b-a}\). Since entries are unit or zero, reduction mod p forces \(R'|_{O\times O}=0\).
 
-Every overlap label requires an incoming and an outgoing contact; since no contact joins two overlap labels and there are precisely 2j contacts, each contact must join O to a vertex outside O, with exactly one incoming and one outgoing per overlap. All arcs thus go from source-only labels to O to sink-only labels. Source and sink label sets are disjoint by definition of O. In particular \(R'^3=0\). If \(Q\nmid d^2\), choose a prime q with \(v_q(Q)>2v_q(d)\). Then
+Every overlap label requires an incoming and an outgoing contact; since no contact joins two overlap labels and there are precisely 2j contacts, each contact must join O to a vertex outside O, with exactly one incoming and one outgoing per overlap. All arcs thus go from source-only labels to O to sink-only labels. Source and sink label sets are disjoint by definition of O. In particular \(R'^3=0\). Moreover \(M=(dI+R')[I+QB'-(Q/d)R'B'+(Q/d^2)(R')^2B']\). At the partially dividing prime, the first three terms of the bracket form an invertible p-local matrix congruent to identity modulo p. The rank loss j therefore requires \(\operatorname{rank}(R')^2\ge j\). As there are j paths, with sources and sinks each of cardinality at most j, both cardinalities must equal j. The paths are vertex-disjoint, so \(n\ge3j\). If \(Q\nmid d^2\), choose a prime q with \(v_q(Q)>2v_q(d)\). Then
 \[
 (dI+R')^{-1}dQ=Q\big(I-R'/d+(R')^2/d^2\big)
 \]
@@ -46,10 +46,25 @@ is divisible by q in the q-local ring, so \(M=(dI+R')[I+(dI+R')^{-1}dQB']\) is i
     [ 0   d   1 ]
     [-d³  0   d ]
 
-has rank \(n-j\) after adding unaffected diagonal entries. The 2j unit off-diagonal errors have energy \(2j\); each closing coefficient \(-d^3\) is a multiple of \(dQ\). This is sharp for the single-cut model under the partial valuation hypothesis. It does not assert a common tensor lift or a CP rank witness.
+has rank \(n-j\) after adding unaffected diagonal entries. The 2j unit off-diagonal errors have energy \(2j\); each closing coefficient \(-d^3\) is a multiple of \(dQ\). This is sharp for the single-cut model under the partial valuation hypothesis: equality at energy 2j is possible exactly when Q divides d² and n≥3j. It does not assert a common tensor lift or a CP rank witness.
 
 All proofs above apply to border CP through the closed matrix rank inequalities, not through an assumed closedness of ordinary CP rank.
 
 ## Reproducibility and verification scope
 
 The companion [exact regression](new-evidence/check_mixed_precision_crt.js) uses integer arithmetic to instantiate the CRT tensor construction, verify the entire 81-entry grid and energy, and check actual rank exactly \(9-j\) via a surviving cut modulo a prime. Independent replay: 268 single-sign cases, 15 split-sign cases, 39,366 small matrix/field pairs and two negative controls. These tests check explicit formulas, not a formal proof of the universal inequalities. The written proofs use rational algebra, local congruences, graph components and CRT. The existing matched Lean proof and frozen published manuscript are unchanged.
+
+
+## Integer arithmetic decision for energy at most four in the canonical OLS3
+
+For canonical ternary OLS3 (\(n=9,j=3\)), the existence of an ordinary or border complex CP rank-at-most-six grid point with \(E\le4\) is equivalent to
+
+\[
+ Q\mid d\quad\text{or}\quad d\equiv1\text{ or }-1\bmod Q.
+\]
+
+If \(Q\nmid d\), the second alternative is the only one and the minimum is exactly three. The first alternative uses the prior [matched exact-four witness](Matched-Third-Loss-Exact-Four.md): replace its B by \((d/Q)B\). It guarantees at most four, not necessarily the same lower bound outside matched precision.
+
+Necessity follows from the contact bound for \(1<\gcd(d,Q)<Q\). When \(\gcd(d,Q)=1\), a budget of at most four and loss three means three or four signed unit cells. Restrict to one permutation cut, now \(dI+R'+dQB'\). For each prime power \(p^b\Vert Q\) the diagonal d is a p-unit. If only three contacts, remove two; the remaining perturbation must still permit one rank loss. It must be a diagonal loop of sign \(\sigma\) with \(d+\sigma\equiv0\bmod p^b\) (a good loop); a lone off-diagonal entry leaves a triangular invertible matrix. Thus the common residual sign yields \(d\equiv\pm1\bmod Q\).
+
+If there are four contacts, remove any two, leaving a necessary one-loss condition on the other two. A two-contact matrix \(dI+\text{two signed cells}\) has a Smith factor divisible by \(p^b\) only if the pair contains a good loop or is a pair of reciprocal nonloop edges. Indeed two distinct loops give separate scalar pivots; one loop plus a nonloop gives the same loop scalar after eliminating using the other d-unit pivot; two nonloop nonreciprocal edges are acyclic, with unit determinant. The necessary Smith criterion is elementary: an integral rank-deficient congruent lift modulo \(p^b\) cannot exist if every Smith valuation is below b, since multiplication by the inverse of the old matrix makes the lift an invertible unit perturbation. Therefore no three bad contacts can occur, as three distinct edges cannot be pairwise reciprocal. Each prime power requires at least two good diagonal loops. At any prime power greater than two the good sign is unique, and its two distinct loops cannot both be bad at any other prime power (they cannot be reciprocal). The same sign consequently works at all prime powers, including modulus two where signs coincide, and CRT gives the claimed congruence. This necessity proof applies already to one cut; the integer CRT construction above proves simultaneous tensor sufficiency.
