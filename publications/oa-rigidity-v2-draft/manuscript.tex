@@ -1,0 +1,635 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=23mm,bottom=23mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,xcolor,hyperref}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\small,breaklines=true,columns=fullflexible,keepspaces=true,showstringspaces=false,literate=
+ {ℕ}{{$\mathbb N$}}1 {ℂ}{{$\mathbb C$}}1 {ℤ}{{$\mathbb Z$}}1 {ℝ}{{$\mathbb R$}}1
+ {α}{{$\alpha$}}1 {→}{{$\to$}}1 {∀}{{$\forall$}}1 {∃}{{$\exists$}}1
+ {≤}{{$\le$}}1 {≠}{{$\ne$}}1 {∣}{{$\mid$}}1 {∈}{{$\in$}}1 {∧}{{$\land$}}1
+ {∑}{{$\sum$}}1 {∏}{{$\prod$}}1 {⦃}{{$\{\!\{$}}2 {⦄}{{$\}\!\}$}}2}
+
+\definecolor{ink}{HTML}{283F52}
+\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,pdftitle={Simultaneous-cut rigidity of high-distance code tensors under sparse arithmetic error},pdfauthor={JA20261201 (project initiator); GPT-based research assistance}}
+\providecommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.15em}
+\linespread{1.045}
+\widowpenalty=7000 \clubpenalty=7000
+\makeatletter\renewcommand{\section}{\@startsection{section}{1}{\z@}{-2.4ex plus -0.4ex}{1ex}{\normalfont\large\bfseries}}\makeatother
+\begin{document}
+\vspace*{-7mm}
+\noindent{\small\sffamily REVISED PREPRINT v2\hfill 26 DECEMBER 2026}\par\smallskip\hrule\vspace{12pt}
+\noindent{\Large\bfseries Simultaneous-cut rigidity of high-distance code tensors under sparse arithmetic error\par}\vspace{9pt}
+\noindent JA20261201\quad{\small\itshape with GPT-based research assistance}\par\vspace{11pt}
+\begin{abstract}\noindent Let a tensor be the indicator of a finite code in $2k$ coordinates such that any $k$ coordinates identify a codeword, with $k\ge2$. We allow an unrestricted integer correction divisible by $Q$ and an ordinary error $E$ on a grid of positive denominator $d$. If some integer $a\ge2$ divides $d$ and $ad$ divides $Q$, the least attainable ordinary complex CP rank is the number of codewords whenever $d^2\lVert E\rVert_F^2<3$. Under the stronger condition $ad^2\mid Q$, the same conclusion holds for $d^2\lVert E\rVert_F^2<4$. A rank drop in one cut would force the integer residual into a short directed path. The code's projection property prevents the same cells from forming such paths in every balanced cut. The proof applies to partial and nonlinear codes, and both minimum-rank statements have been formalized in Lean.\end{abstract}
+\vspace{3pt}\noindent{\small\textbf{Keywords:} tensor rank; balanced flattening; orthogonal array; arithmetic perturbation; formal verification.}\par
+\section{The rigidity question}\label{the-rigidity-question}
+
+One balanced matrix flattening can lose rank at very low error: a few
+signed entries arranged in a path suffice. A tensor, however, has to use
+the \emph{same} entries and the \emph{same} divisible correction across
+every cut. We ask whether that compatibility can forbid the rank drop
+altogether. In our setting the answer is yes, and the surviving rank is
+the full size of the support.
+
+Let \(n\ge1\) and \(k\ge2\). Let \(C\subseteq[n]^{2k}\) be nonempty and
+assume projection onto every set of \(k\) coordinates is injective on
+\(C\). Equivalently, distinct words have Hamming distance at least
+\(k+1\). Put \(m=|C|\). Index-one orthogonal arrays of strength \(k\)
+are the special case where these projections are bijective and
+\(m=n^k\) \cite{hed}. Define \(T_x=\mathbf1_{\{x\in C\}}\). Fix positive
+integers \(d,Q\), with the divisibility conditions specified below.
+Consider tensors
+
+\[
+A=T+QB+d^{-1}R,\qquad B,R\in\mathbb Z^{[n]^{2k}}.
+\]
+
+The correction \(B\) has no height bound. Equivalently, this is the
+two-error representation \(A=T+QB+E\) with integral correction \(B\),
+grid constraint that \(dA\) is entrywise integral, and ordinary error
+\(E=R/d\). The ordinary complex CP rank is the least number of summands
+in a representation \(A(x)=\sum_{j=1}^r\prod_{i=1}^{2k} f_{j,i}(x_i)\),
+with complex-valued one-coordinate functions \cite{kolda}. In particular
+this is not border rank.
+
+\textbf{Theorem 1 (two-unit regime).} Assume that there is an integer
+\(a\ge2\) such that \(a\mid d\) and \(ad\mid Q\). If
+\(\sum_x R_x^2<3\), every such \(A\) has a nonsingular
+\(m\times m\) submatrix of a balanced flattening. In particular,
+\[
+\min_A \operatorname{rank}_{\mathbb C}^{\mathrm{CP}}(A)=m.
+\]
+
+\textbf{Theorem 2 (three-unit regime).} Assume \(a\ge2\),
+\(a\mid d\), and \(ad^2\mid Q\). If \(\sum_x R_x^2<4\),
+the same conclusion holds: the minimum ordinary complex CP rank is
+\(m\).
+
+Both statements specialize to integer-base grids \(d=a^b,Q=a^q\) for
+\(b\ge1\), with \(q>b\) and \(q>2b\) respectively, including composite
+bases. For a general common divisor \(a\), choose a prime \(p\mid a\).
+The assumptions give \(p\mid d\) and integer \(Q/d\) divisible by \(p\)
+in Theorem 1; in Theorem 2, \(Q/d^2\) is an integer divisible by \(p\).
+These are precisely the divisibility conditions used in the matrix
+lemmas below. They require no prime-power form for \(d\) or \(Q\).
+
+These are finite, simultaneous-cut statements. They establish the
+minimum and a lower bound for all approximants, not equality for every
+approximant. We do not claim a spectral or communication-complexity
+bound.
+
+\section{Sparse matrix obstruction}\label{sparse-matrix-obstruction}
+
+Let \(S=dI+R_0\) for an integral \(N\times N\) matrix \(R_0\). If \(S\)
+is invertible over \(\mathbb Q\) and
+\(dQS^{-1}\in pM_N(\mathbb Z_{(p)})\), where
+\(\mathbb Z_{(p)}=\{a/c\in\mathbb Q:p\nmid c\}\), then
+
+\[
+d(I+QK+d^{-1}R_0)=S(I+dQS^{-1}K)
+\]
+
+is nonsingular for every integral \(K\): the second factor has
+determinant congruent to 1 modulo \(p\).
+
+\textbf{Lemma 1.} Let \(\|R_0\|_F^2<3\), \(p\mid d\), and
+\(Q/d\in p\mathbb Z\), with \(d,Q\) positive integers and \(p\) prime. If
+\(I+QK+d^{-1}R_0\) is singular, \(R_0\) consists of exactly two signed
+unit entries whose positions form a directed simple path of two edges.
+
+\emph{Proof.} Each nonzero entry of \(R_0\) is \(+1\) or \(-1\) and
+there are at most two. If the residual is diagonal, the entries of \(S\)
+are \(d,d+1,d-1\), all nonzero. Multiplication of their reciprocals by
+\(dQ\) gives \(Q\) or \(dQ/(d\pm1)\), in \(p\mathbb Z_{(p)}\).
+
+If there is exactly one off-diagonal entry \(\epsilon E_{ij}\), write
+\(S=D+\epsilon E_{ij}\), incorporating any diagonal entry in \(D\). Then
+
+\[
+S^{-1}=D^{-1}-\epsilon D^{-1}E_{ij}D^{-1}.
+\]
+
+The off-diagonal denominator is either \(d^2\) or \(d(d\pm1)\). On
+multiplying by \(dQ\) the coefficient is, up to sign, \(Q/d\) or
+\(Q/(d\pm1)\); both are in \(p\mathbb Z_{(p)}\).
+
+Two off-diagonal entries either have \(R_0^2=0\) (no composable edges),
+are reverses of each other (a two-cycle), or form a simple directed path
+of length two. In the first case \(dQS^{-1}=QI-(Q/d)R_0\). In the
+second, the affected two-by-two block has determinant
+\(d^2-\epsilon\eta\), a unit modulo \(p\), and all untouched diagonal
+inverse blocks give \(Q\) after multiplication. Both satisfy the
+criterion above. Only the simple path remains. $\square$
+
+\textbf{Lemma 2.} Let \(\|R_0\|_F^2<4\), \(p\mid d\), and
+\(Q/d^2\in p\mathbb Z\), with \(d,Q\) positive integers and \(p\) prime. If
+\(I+QK+d^{-1}R_0\) is singular, \(R_0\) consists of exactly three signed
+unit entries forming a simple directed path of three edges.
+
+\emph{Proof.} Now there are at most three signed unit entries. Separate
+the diagonal \(D\) of \(S\) and its off-diagonal matrix \(N_0\). If the
+off-diagonal graph is acyclic and contains no simple path of length
+three, then \((D^{-1}N_0)^3=0\). Therefore
+
+\[
+S^{-1}=\sum_{r=0}^2(-D^{-1}N_0)^rD^{-1}.
+\]
+
+Each term has at most three factors \(d^{-1}\) or \((d\pm1)^{-1}\) in
+any nonzero summand. Multiplication by \(dQ\) puts it in
+\(p\mathbb Z_{(p)}\) since \(Q/d^2\in p\mathbb Z\). A simple path of length three
+consumes all three entries, as required.
+
+If there is a cycle of length three, it consumes all entries and the
+affected determinant is \(d^3\pm1\), a unit. If there is a two-cycle,
+its two-by-two diagonal block has determinant \(d^2\pm1\), or
+\(d(d\pm1)\pm1\) if the remaining entry is a diagonal in that block.
+Both are units. A third entry outside the block is either a scalar
+diagonal perturbation, an isolated off-diagonal edge, or a single edge
+into or out of the two-cycle. The first two have the inverse estimates
+in Lemma 1. In the third case block triangular inversion gives an
+off-diagonal inverse term with factors from the unit-determinant block
+and one \(d^{-1}\); multiplying by \(dQ\) suffices. The criterion
+excludes every cycle case. $\square$
+
+The path obstruction is sharp for an individual matrix in the
+corresponding parameter interval. For a simple path of length \(\ell\)
+with signs \(\epsilon_1,\dots,\epsilon_\ell\), close it with a
+correction entry from its last vertex to its first, of value
+\((-1)^{\ell+1}(\prod\epsilon_i)d^\ell/Q\). If \(Q\mid d^\ell\), this
+entry is integral; expansion of the cyclic block determinant gives zero,
+and an \(\ell\)-by-\(\ell\) triangular principal minor is nonsingular.
+It loses exactly one rank at squared grid energy \(\ell\). Thus the
+exceptional matrix paths can occur on the base-power grid \(d=a^b,Q=a^q\) for \(\ell=2,\ b<q\le2b\) and for
+\(\ell=3,\ 2b<q\le3b\). The point of the tensor theorem is that these
+residuals cannot be realized simultaneously in every balanced cut.
+
+\section{The same residual across all balanced
+cuts}\label{the-same-residual-across-all-balanced-cuts}
+
+Let \(L=\frac12\binom{2k}{k}\) be the number of unordered balanced cuts.
+For a cut \(I|I^c\), select only the rows and columns in the respective
+projections of \(C\) and label them by their unique codewords. This
+\(m\times m\) submatrix of the target is \(I_m\). The full flattening
+equals this square matrix in the index-one orthogonal-array case. Every
+correction and residual restricts to the same submatrix; dropping
+entries can only decrease the squared residual energy.
+
+A residual cell \(x\) contributes to this selected submatrix only when
+each half is the projection of a codeword. It then becomes a directed
+edge from the unique codeword matching \(x\) on \(I\) to that matching
+\(x\) on \(I^c\). It is a loop exactly when \(x\in C\). If two different
+cells \(x,y\) form a simple two-edge path, both are outside \(C\) and
+the middle codeword \(w\) is a mixed word using one cell on one half and
+the other cell on the complement. In particular, \(w\ne x,y\).
+
+\textbf{Lemma 3 (sharp pair-incidence bound).} For fixed distinct cells
+\(x,y\), the number \(N_{xy}\) of unordered balanced cuts in which they
+form a simple directed two-edge path satisfies
+
+\[
+N_{xy}\le \binom{2k-2}{k-1}=\frac{k}{2k-1}L.
+\]
+
+\emph{Proof.} If either cell is a codeword there is a loop and the bound
+is immediate. Let \(t\) be the number of differing coordinates. If
+\(t<2\) there is no mixed word other than the two cells. If
+\(2\le t\le k\), at most one mixed codeword is possible, since distinct
+codewords agree in at most \(k-1\) coordinates and hence have Hamming
+distance at least \(k+1\). For any such \(w\), the \(t\) differing sites
+uniquely prescribe whether the half selecting \(x\) includes them. If
+\(j\) of those sites select \(x\), the number of oriented halves
+producing \(w\) is
+
+\[
+\binom{2k-t}{k-j}\le\binom{2k-2}{k-1}.
+\]
+
+This inequality follows by fixing two of the prescribed distinct
+coordinates with opposite choices and embedding the remaining valid
+halves into all choices of the other \(k-1\) sites among \(2k-2\).
+Counting oriented halves is an upper bound for unordered cuts even if
+there is double counting.
+
+If \(t>k\), mixed codewords form a binary code on \(t\) coordinates with
+minimum distance \(k+1\). For its size \(M\), apply the classical
+binary Plotkin pair-distance estimate \cite{plotkin}: count distances
+over unordered pairs.
+
+\[
+(k+1)\frac{M(M-1)}2\le t\left\lfloor\frac{M^2}4\right\rfloor,
+\qquad
+M\le\frac{2(k+1)}{2(k+1)-t}\le k+1
+\]
+
+when \(M>0\). Each codeword accounts for at most
+\(\binom{2k-t}{\lfloor(2k-t)/2\rfloor}\le\binom{k-1}{\lfloor(k-1)/2\rfloor}\)
+oriented halves. For \(k=3,4,5\) compare integer bounds: at \(k=3\) the
+cases \(t=4,5,6\) give \(N_{xy}\le4,2,4\) respectively, all at most 6;
+at \(k=4\) the bound is 15 (at most 20), and at \(k=5\) it is 36 (at
+most 70). For \(k\ge6\),
+
+\[
+(k+1)2^{k-1}<\frac14\binom{2k}{k}=\frac L2<\binom{2k-2}{k-1}.
+\]
+
+The first inequality holds at \(k=6\) (224\textless231) and persists
+because the ratio for the right side on incrementing \(k\) is
+\(2(2k+1)/(k+1)\), greater than \(2(k+2)/(k+1)\) on the left. Finally if
+\(k=2, t=3\), \(M\le2\); for \(t=4\), \(M\le3\) but 3 is impossible,
+since the three pair distances would sum to at least 9 and at most
+\(4\lfloor9/4\rfloor=8\). In both cases a mixed word accounts for at
+most one oriented half, yielding \(N_{xy}\le2\). $\square$
+
+The bound is attained for full index-one orthogonal arrays when
+\(n\ge2\): start with a codeword \(w\), alter one coordinate to form
+\(x\) and a different one to form \(y\). Both are off support; the other
+mixed word differs from \(w\) in two coordinates and hence is not a
+codeword. Since all projections are surjective, every cell appears in
+every selected submatrix. Exactly the balanced cuts separating the two
+edited coordinates give a simple path. Its middle vertex is \(w\); if
+its two outer vertices coincided, their common codeword would be the
+double-edited word, which is excluded. This counts \(\binom{2k-2}{k-1}\)
+cuts.
+
+There is also a shorter all-\(k\) proof that no pair forms a path in
+every balanced cut, without the sharp counting estimate. If the two
+cells differ on at most \(k\) sites, put all those sites into one half:
+the two possible mixed words are the original off-support cells.
+Otherwise choose three differing sites \(a,b,c\) and a common set \(D\)
+of \(k-1\) other sites, possible because \(2k-3\ge k-1\). Consider the
+three cuts with halves \(D\cup\{a\}\), \(D\cup\{b\}\) and
+\(D\cup\{c\}\). They are distinct even as unordered cuts, since the
+common set is nonempty. If all have path joins, two of these joins
+select the same orientation by the pigeonhole principle. The resulting
+codewords disagree on the two swapped sites (where \(x\ne y\)), but
+agree on the other \(2k-2\ge k\) sites. This contradicts injective
+projection.
+
+For four sites, the two-path obstruction has another short direct proof:
+choose an oriented two-coordinate half for each of the three cuts. Any
+two chosen halves intersect in one coordinate, and their complements
+intersect in a different coordinate. The corresponding mixed codewords
+agree on two coordinates and coincide. Three pairwise intersecting edges
+on four coordinates are either a star or triangle, so the union of the
+chosen halves or of the complements is all four sites. The common word
+would be \(x\) or \(y\), impossible.
+
+\section{Proof of Theorem 1}\label{proof-of-theorem-1}
+
+If the residual contains zero or one entry, every selected balanced
+minor is nonsingular by Lemma 1. Otherwise singularity of every selected
+minor would require both residual entries to survive selection and the
+same two cells to form simple paths in all \(L\) cuts. Lemma 3 excludes
+this because \(k/(2k-1)<1\).
+
+Any CP decomposition of \(A\) into \(r\) elementary tensors gives a sum
+of \(r\) rank-at-most-one matrices at the selected cut, and the
+restriction to the selected square submatrix also has rank at most
+\(r\). Thus \(r\ge m\). The unperturbed tensor is admissible and is a
+sum of exactly \(m\) coordinate elementary tensors. This establishes the
+minimum. $\square$
+
+\section{Proof of Theorem 2}\label{proof-of-theorem-2}
+
+Suppose every selected balanced minor is singular. Lemma 2 forces all
+three residual entries to survive selection in every cut and the same
+three residual positions to form a directed simple three-edge path in
+each cut. Each path has exactly two consecutive unordered pairs and the
+other pair is not consecutive. Thus the three pairs of positions give
+\(2L\) adjacency incidences counted over all cuts. For \(k\ge3\), Lemma
+3 bounds the count above by
+
+\[
+\frac{3k}{2k-1}L<2L,
+\]
+
+a contradiction.
+
+For \(k=2\), there are three cuts. The bound of two incidences per cell
+pair forces each pair to be consecutive in two cuts, and the omitted
+pair of cells differs from cut to cut.
+
+Fix a cell pair. In the two distinct cuts, the two mixed middle
+codewords agree on the intersection of their selected halves and the
+intersection of their complementary halves. These are distinct
+coordinates, so the words coincide. The chosen halves have symmetric
+difference of size two, and the two cells must agree on these switched
+coordinates to produce the same word. They must differ on the remaining
+chosen/common coordinate and the remaining complementary/common
+coordinate: otherwise the middle word equals one cell, contradicting a
+simple path. Therefore the pair differs in exactly two coordinates, and
+the cut missing this pair is the one putting those two coordinates
+together. The three differing-coordinate pairs must be distinct, since
+the omitted cell pairs in the three cuts are distinct.
+
+Three words pairwise at distance two with distinct differing-coordinate
+pairs are one-coordinate edits of a common coordinatewise majority word
+\(w_0\), at three different coordinates. To check this, take the two
+pairs involving a fixed first word; their differing-coordinate sets
+share exactly one coordinate (disjoint sets would give distance four,
+equal sets are excluded). The values of the two other words agree at the
+shared coordinate, because they differ at the two remaining coordinates
+and their distance is exactly two.
+
+For any pair the middle codeword is either \(w_0\) or the word obtained
+from \(w_0\) by making both edits. The three double-edit words are
+pairwise at distance two, so at most one belongs to \(C\). Every pair
+needs a middle codeword; hence \(w_0\in C\), and none of the
+double-edits belongs to \(C\). Thus all consecutive pairs use \(w_0\) as
+their middle word. But a simple three-edge path has two distinct middle
+vertices. Contradiction. A nonsingular selected minor exists, and the
+rank argument of Theorem 1 applies. $\square$
+
+\section{The binary one-bit precision
+transition}\label{the-binary-one-bit-precision-transition}
+
+Take \(C=\{(i,j,i+j,i+2j):i,j\in\mathbb F_3\}\). Keep the same absolute
+error budget \(\|E\|_F\le3/2^q\) and correction step \(Q=2^q\). For
+\(1\le b<q\),
+
+\[
+2^{2b}\|E\|_F^2\le 9/4<3.
+\]
+
+Theorem 1 gives a minimum of 9. For \(b=0\), \(q\ge2\) the error is
+integral of norm less than 1, hence zero, and every balanced flattening is a
+permutation plus an even integral matrix, so is nonsingular. Thus the
+minimum is 9 for \(0\le b<q,\ q\ge2\). The named Lean corollary
+OLS3Application.minimum\_nine checks the one-bit case \(b=q-1\ge1\); the
+other grid cases in this paragraph are consequences of the mathematical
+argument.
+
+The existing
+\href{https://github.com/JA20261201/MATH/blob/7604fd720bf265953c0a07f8f341712a62c25eeb/OLS3-Exact-Rank.md}{OLS3
+result} reports a minimum of 6 at \(b=q\ge3\) with a computer-assisted
+lower bound and partial Lean verification. Moving from \(q-1\) to \(q\)
+fractional bits changes the minimum from 9 to 6 in its stated range,
+conditional only on that existing theorem for the 6; the new stability
+proof does not independently verify the older result.
+
+\section{Relationship to earlier
+work}\label{relationship-to-earlier-work}
+
+The norm-error/divisible-error model comes from \emph{Arithmetic tensor
+geometry} \cite{openai2026}. Yeo \cite[Section 1, Theorems A and C;
+Section 7]{yeo2026} minimizes absolute Frobenius error at a prescribed
+rank loss of a single dyadic identity matrix. Under nonsingularity of
+the corrected matrix, the equality characterization uses disjoint signed
+paths. The end of his Section 1 explicitly limits this transfer to one
+fixed flattening. Nilsson \cite{nilssonrank2026} and Gao \cite{gao2026}
+also study matrix-level divisible corrections. Here the distinguishing
+requirement is compatibility of a \emph{single} residual across all
+balanced cuts. Nilsson's simultaneous-cut estimates
+\cite{nilssoncut2026} concern repeated copies and asymptotic scores, not
+our finite, exact ordinary CP minimum. The relation between index-one
+orthogonal arrays and multiunitary balanced flattenings is established
+background \cite{hed,goyeneche2015}.
+
+Pullagurla \cite{pullagurla25135691,pullagurla25181257} studies exact
+flattening-rank windows and simultaneous attainment, including diagonal
+tensors and shared labels, and ordinary tensor rank in the stated
+special cases. These are neighboring finite arithmetic problems; we
+consider arbitrary projection-injective partial code supports.
+
+Wu and Peng \cite[Section 5, Theorem 3]{wu2026} explicitly use the
+support \(C_q=\{(a,b,a+b,a+2b):a,b\in\mathbb F_q\}\) for odd prime
+powers \(q\), which at \(q=3\) is exactly the support of our OLS3
+example. Their theorem concerns fidelity of a many-copy conversion;
+the stated exponential decay conclusion applies for \(q\ge7\), not
+\(q=3\). It does not determine our one-copy ordinary complex CP minimum
+under a common grid residual and an unrestricted integer lift. For
+half-rate linear MDS codes Wang \cite[Section 1, Theorem 1]{wang2026}
+studies the asymptotic edge cost of preparing tensor powers at fixed
+positive fidelity using coherent sums of pairwise resources. That cost
+is distinct from the one-copy CP minimum here.
+
+Our new ingredient is not the code family or the classical binary
+Plotkin estimate. It is the sharp count of balanced cuts admitting a
+two-edge join (Lemma 3), and its use, with the four-site compatibility
+argument, to obtain exact CP-rank minima for finite partial or nonlinear
+codes. We make no claim of priority or exhaustive literature coverage.
+
+\section{Boundaries and
+reproducibility}\label{boundaries-and-reproducibility}
+
+The squared budget is absolute, not a relative error. The strict
+threshold in Theorem 2 is \emph{uniformly sharp}. For any nonempty code
+as in the theorem, take \(a=d=2\), \(Q=8\), \(B=0\), and put
+\(R=-2\) on one codeword and zero elsewhere. Then the scaled squared
+energy is exactly four, the divisibility conditions hold, and \(A\) is
+the indicator of the remaining \(m-1\) codewords. Its coordinate
+decomposition has length \(m-1\); each selected balanced minor on those
+remaining words is an identity after reindexing, so the rank is exactly
+\(m-1\) (also for \(m=1\), when the tensor is zero). Thus replacing
+the uniform strict budget by a non-strict one at four would be false.
+This does not settle the four distinct signed-unit case at energy four,
+nor classify attainment for each fixed denominator. A singular minor of
+a single cut would not suffice as a tensor counterexample. The theorem
+does not cover matched precision \(b=q\), arbitrary tensors, or
+\(b=0\): on the integer grid a residual of energy one can delete a
+codeword. The individual-matrix examples do not themselves establish
+simultaneous tensor sharpness.
+
+The accompanying source archive carries both the original Lean 4.19.0
+work and its migration to Lean \textbf{4.37.1}. The latter comprises 21
+proof modules plus a statement file and a solution file. The four
+independently stated challenge propositions cover partial and full
+arrays at both strict thresholds. Their conclusion is a least-element
+assertion: both feasibility and the universal lower bound are proved.
+The nonsingular-minor argument is internal to the proofs, not a fifth
+interface theorem. The OLS3 one-bit corollary is checked separately. All
+23 modules were rebuilt and kernel-replayed; 49 printed axiom reports
+used only standard Lean axioms. The finite four-site argument uses a
+kernel-checked certificate on 625 equality patterns and a symbolic
+transfer. Independently computed small examples illustrate the result
+but are not its proof.
+
+The frozen publication project at
+\href{https://github.com/JA20261201/MATH/tree/271e1a8a7f8d931190f5b4abcc141006fc53227e/publications/oa-rigidity-v1}{commit
+\texttt{271e1a8a7f8d931190f5b4abcc141006fc53227e}}
+contains the same 23 mathematical source files as the earlier
+\href{https://github.com/JA20261201/MATH/tree/7604fd720bf265953c0a07f8f341712a62c25eeb/supplements/oa-cut-rigidity/lean437}{archived
+repository proof}. certXiv awarded TCB-0 to its separate replay of the
+frozen project. This is not human peer review. Start with
+\texttt{current/Challenge.lean} (definitions and four propositions),
+then inspect \texttt{current/Solution.lean}. The following table maps
+the ordinary CP minima in the manuscript to the precise checked
+declarations; Section~\ref{exact-frozen-lean-interfaces} reproduces the
+definitions and signatures.
+\smallskip
+
+\noindent\begin{tabular}{@{}p{.50\linewidth}p{.46\linewidth}@{}}
+\textbf{Manuscript claim} & \textbf{Frozen Lean declaration}\\
+Theorem 1, arbitrary partial code & \texttt{OACutChallenge.partial\_two}\\
+Theorem 1, full OA, base-power grid & \texttt{OACutChallenge.full\_two}\\
+Theorem 2, arbitrary partial code & \texttt{OACutChallenge.partial\_three}\\
+Theorem 2, full OA, base-power grid & \texttt{OACutChallenge.full\_three}\\
+Section 6, one-bit grid \(b=q-1\ge1\) & \texttt{OLS3Application.minimum\_nine}
+\end{tabular}\par\smallskip
+The four challenge declarations state least-element claims for ordinary
+complex CP rank, not a separate quantified nonsingular-minor interface.
+The last declaration is only the one-bit grid, not all statements about
+OLS3. The new endpoint observation in this revision is a direct
+mathematical argument; it is not a newly claimed Lean declaration.
+ The pinned Mathlib dependency cache is
+reused; the proof modules themselves are rebuilt. Kernel checking
+establishes those formal propositions relative to the imported library.
+It does not establish peer review, priority, a human proof audit, or
+equivalence of every informal remark to a Lean declaration.
+
+\textbf{Research provenance.} The initiating researcher uses the public
+alias JA20261201. The original repository credits ``JA20261201 and
+GPT.'' The researcher set the research direction and requested
+independent verification. GPT-based agents developed the mathematical
+argument, wrote the Lean formalizations, performed cross-checks and
+prepared this exposition. Cross-checks by distinct agents were not an
+independent human review. No claim of human verification of the proof is
+made. No institutional affiliation is asserted.
+
+\appendix
+\section{Exact frozen Lean interfaces}\label{exact-frozen-lean-interfaces}
+These excerpts are from the frozen publication sources. In the namespace
+\texttt{OACutChallenge}, the divisibility variable \texttt{m} is the base
+or divisor \(a\) in the prose, not the support size \(m=|C|\). The predicate \texttt{Budget} requires one shared
+integer lift and one shared residual for all coordinates; the least-element
+conclusion in \texttt{Feasible} includes both an attaining decomposition
+and a universal lower bound on its length.
+\begin{lstlisting}
+namespace OACutChallenge
+universe u
+abbrev Word (k : ℕ) (α : Type u) := Fin (2*k) → α
+abbrev Tensor (k : ℕ) (α : Type u) := Word k α → ℂ
+variable {α : Type u} {k : ℕ}
+abbrev Code (T : Word k α → Prop) := {w // T w}
+abbrev Cut (k : ℕ) := {S : Finset (Fin (2*k)) // S.card = k}
+
+def IsFullOA (T : Word k α → Prop) : Prop :=
+  ∀ c : Cut k, Function.Bijective
+    (fun w : Code T => fun i : c.val => w.val i.val)
+
+def ProjectionInjective (T : Word k α → Prop) : Prop :=
+  ∀ ⦃x y : Word k α⦄, T x → T y → ∀ S : Finset (Fin (2*k)),
+    S.card = k → (∀ i ∈ S, x i = y i) → x = y
+
+def indicator (T : Word k α → Prop) : Tensor k α := by
+  classical
+  exact fun w => if T w then 1 else 0
+
+def CPAtMost (A : Tensor k α) (r : ℕ) : Prop :=
+  ∃ f : Fin r → Fin (2*k) → α → ℂ, ∀ w : Word k α,
+    A w = ∑ t : Fin r, ∏ i : Fin (2*k), f t i (w i)
+
+variable [Fintype α]
+
+/-- Z encodes the exact d-grid; B is the unrestricted integer lift; E is a
+single complex perturbation under a strict squared Frobenius budget. -/
+def Budget (T : Word k α → Prop) (d Q : ℤ) (cap : ℝ) (A : Tensor k α) : Prop :=
+  ∃ (Z B : Word k α → ℤ) (E : Word k α → ℂ),
+    (∀ w, (Z w : ℂ) = (d : ℂ) * A w) ∧
+    (∀ w, A w = indicator T w + (Q : ℂ) * (B w : ℂ) + E w) ∧
+    (d : ℝ)^2 * (∑ w, Complex.normSq (E w)) < cap
+
+/-- Feasibility of a length-r sum of separable complex tensors. -/
+def Feasible (T : Word k α → Prop) (d Q : ℤ) (cap : ℝ) : Set ℕ :=
+  {r | ∃ A : Tensor k α, Budget T d Q cap A ∧ CPAtMost A r}
+
+/-- The strict two-error threshold for arbitrary finite high-distance
+partial arrays. A common admissible tensor attains the number of codewords. -/
+def PartialTwo : Prop :=
+  ∀ {α : Type u} [Fintype α] {k : ℕ} {T : Word k α → Prop} [Fintype (Code T)],
+    2 ≤ k → ProjectionInjective T → ∀ {m d Q : ℤ},
+    2 ≤ m → d ≠ 0 → m ∣ d → m*d ∣ Q →
+    IsLeast (Feasible T d Q 3) (Fintype.card (Code T))
+
+/-- If the grid loses at least one base-m digit, two errors cannot lower
+the minimum CP rank of a full orthogonal array. -/
+def FullTwo : Prop :=
+  ∀ {α : Type u} [Fintype α] {k : ℕ} {T : Word k α → Prop},
+    2 ≤ k → IsFullOA T → ∀ {m : ℤ}, 2 ≤ m → ∀ {b q : ℕ}, 1 ≤ b → b < q →
+    IsLeast (Feasible T (m^b) (m^q) 3) (Fintype.card α ^ k)
+
+/-- For up to three errors and a partial array, strengthen the divisibility
+condition. Existence of a minimizer is part of the conclusion. -/
+def PartialThree : Prop :=
+  ∀ {α : Type u} [Fintype α] {k : ℕ} {T : Word k α → Prop} [Fintype (Code T)],
+    2 ≤ k → ProjectionInjective T → ∀ {m d Q : ℤ},
+    2 ≤ m → d ≠ 0 → m ∣ d → m*d^2 ∣ Q →
+    IsLeast (Feasible T d Q 4) (Fintype.card (Code T))
+
+/-- In the full-array case the minimum is exactly |α|^k. The base can be composite. -/
+def FullThree : Prop :=
+  ∀ {α : Type u} [Fintype α] {k : ℕ} {T : Word k α → Prop},
+    2 ≤ k → IsFullOA T → ∀ {m : ℤ}, 2 ≤ m → ∀ {b q : ℕ}, 1 ≤ b → 2*b < q →
+    IsLeast (Feasible T (m^b) (m^q) 4) (Fintype.card α ^ k)
+
+end OACutChallenge
+\end{lstlisting}
+The four public signatures from \texttt{Solution.lean} (proof bodies
+omitted) are:
+\begin{lstlisting}
+theorem partial_two : PartialTwo.{u}
+theorem full_two : FullTwo.{u}
+theorem partial_three : PartialThree.{u}
+theorem full_three : FullThree.{u}
+\end{lstlisting}
+The additional application in \texttt{OLS3Application.lean}
+uses the original absolute tolerance \(3/Q\). The word type is
+\texttt{Word 2 (Fin 3)} (\texttt{W}) and the support is
+\texttt{OLS}. Here are its exact budget definition and theorem signature:
+\begin{lstlisting}
+def OriginalBudget (d Q : ℤ) (A : Tensor 2 (Fin 3)) : Prop :=
+  ∃ (Z B : W → ℤ) (E : W → ℂ),
+    (∀ w, (Z w : ℂ) = (d:ℂ) * A w) ∧
+    (∀ w, A w = indicator OLS w + (Q:ℂ) * (B w:ℂ) + E w) ∧
+    (Q:ℝ)^2 * (∑ w, Complex.normSq (E w)) ≤ 9
+
+theorem minimum_nine (b : ℕ) (hb : 1 ≤ b) :
+    (∃ A : Tensor 2 (Fin 3), OriginalBudget ((2:ℤ)^b) ((2:ℤ)^(b+1)) A ∧ CPAtMost A 9) ∧
+    ∀ A, OriginalBudget ((2:ℤ)^b) ((2:ℤ)^(b+1)) A → ∀ r, CPAtMost A r → 9 ≤ r
+\end{lstlisting}
+The complete executable source, including imports and proofs, is available
+at the frozen repository commit linked above.
+
+
+\renewcommand{\refname}{References and primary materials}
+\begin{thebibliography}{99}\raggedright
+\bibitem{openai2026} OpenAI. \emph{Arithmetic tensor geometry}.
+\href{https://github.com/openai/math/tree/main/preprints/Arithmetic-tensor-geometry-December-11-2026}{OpenAI Math repository, 11 December 2026}.
+\bibitem{yeo2026} Junho Yeo. \emph{The First Two Rank Drops under a Norm Error and a Divisible Error}. v1.1, 22 December 2026. \href{https://doi.org/10.5281/zenodo.25507291}{Zenodo 25507291}.
+\bibitem{nilssonrank2026} Willy Nilsson. \emph{Rank with unrestricted divisible errors}. \href{https://certxiv.org/abs/certxiv:2612.00081v2}{certXiv 2612.00081v2}.
+\bibitem{gao2026} Shuhong Gao. \emph{Arithmetic Matrix Approximation and Rank-Constrained Lifts}. \href{https://arxiv.org/abs/2612.36054}{arXiv:2612.36054}.
+\bibitem{nilssoncut2026} Willy Nilsson. \emph{Simultaneous tensor cuts through logarithmic order}. \href{https://certxiv.org/abs/certxiv:2612.00078v2}{certXiv 2612.00078v2}.
+\bibitem{goyeneche2015} D. Goyeneche et al. \emph{Absolutely Maximally Entangled states, combinatorial designs and multi-unitary matrices}. \href{https://arxiv.org/abs/1506.08857}{arXiv:1506.08857}.
+\bibitem{pullagurla25135691} Aditya Reddy Pullagurla. \emph{The minimum flattening rank under a small error and a 2-adically divisible error: exact values in an error window, the limiting law, and simultaneous attainment across cuts}. \href{https://doi.org/10.5281/zenodo.25135691}{Zenodo 25135691}.
+\bibitem{pullagurla25181257} Aditya Reddy Pullagurla. \emph{Two-Error Ordinary Tensor Rank of \(D_h(n)\) and \(\langle2,2,2\rangle\), Composite-Denominator Simultaneous Cuts, Dedekind \(\mathcal O_k\) Steinitz Obstructions, and Ring-MPC / Modulo-ADC Thresholds (computer-assisted)}. \href{https://doi.org/10.5281/zenodo.25181257}{Zenodo 25181257}.
+\bibitem{wu2026} Peiwei Wu and Qian Peng. \emph{Two-Error Stability for Abelian Code Tensors, Multipartite SLOCC Strong Converses and Rate Separations, and a Sharp Walsh--Hadamard Rank Phase Transition}. \href{https://doi.org/10.5281/zenodo.25145386}{Zenodo 25145386}.
+\bibitem{wang2026} Zhonghan Wang. \emph{Coherent sums of pairwise resources for half-rate linear MDS tensors}. \href{https://hexagonmath.org/2612.04691v1}{Hexagon Math 2612.04691v1}.
+\bibitem{plotkin} M. Plotkin. \emph{Binary codes with specified minimum distance}. IRE Transactions on Information Theory 6(4), 445--450 (1960). \href{https://doi.org/10.1109/TIT.1960.1057584}{DOI 10.1109/TIT.1960.1057584}.
+\bibitem{hed} A. S. Hedayat, N. J. A. Sloane, J. Stufken. \emph{Orthogonal Arrays: Theory and Applications}. Springer (1999). \href{https://doi.org/10.1007/978-1-4612-1478-6}{DOI 10.1007/978-1-4612-1478-6}.
+\bibitem{kolda} T. G. Kolda and B. W. Bader. \emph{Tensor Decompositions and Applications}. SIAM Review 51(3), 455--500 (2009). \href{https://doi.org/10.1137/07070111X}{DOI 10.1137/07070111X}.
+\end{thebibliography}
+
+
+\bigskip\section*{Rights notice}
+\addcontentsline{toc}{section}{Rights notice}
+\footnotesize
+\noindent Repository-original materials are source-available under the following notice, to the extent of the licensor's rights. Third-party material retains its own license. The license does not assert ownership of mathematical facts. The companion archive includes the original scope notice and license verbatim.\par\medskip
+\noindent MIT + No Capture License (MITNC-1.1) SPDX-License-Identifier: LicenseRef-MITNC-1.1 Source-Available License (Not OSI Open Source)\par\smallskip
+\noindent Copyright (c) 2026 JA20261201\par\smallskip
+\noindent Subject to the exclusions and conditions below (including Section 2(e)), permission is hereby granted, free of charge, to any person or entity other than an Excluded Party obtaining a copy of this software, source code, research, prose, documentation, benchmarks, datasets, weights, configurations, and associated files (the "Work"), to use, copy, modify, merge, publish, distribute, sublicense, and/or sell the Work.\par\smallskip
+\noindent 1. NOTICE, CMI, AND FLOW-DOWN. Every copy or substantial portion of the Work must keep the above copyright notice, this entire license (including Sections 1 and 2), the SPDX identifier, and any attribution or rights-management identifier the author links to this license. Where protected as copyright management information (17 U.S.C. \S{} 1202(c)) or electronic rights-management information, none of it may be removed or altered in copying, scraping, ingestion, or distribution. "Covered Artifact" means the Work, any substantial portion or direct modification of it, and any dataset, synthetic training corpus, benchmark, or fine-tuned weights incorporating or derived from it (not independent third-party material or unrelated end-user apps in ordinary commerce). Redistributed or sublicensed Covered Artifacts remain subject to this license. Grants under this license to Excluded Parties are void.\par\smallskip
+\noindent 2. NO CAPTURE EXCLUSION AND RESERVATION OF RIGHTS. This Section limits the grant. All text and data mining rights are expressly reserved (including EU Directive 2019/790 Art. 4(3) and equivalent laws worldwide) and licensed only to non-Excluded parties, except as non-waivable law requires. No copyright, patent, database, or other right is granted to an Excluded Party, absent written terms with the copyright holder.\par\smallskip
+\noindent (a) Excluded Party. Any public or private entity whose Controlled Group trains, post-trains, or commissions a general-purpose or foundation AI model on publicly available third-party works (directly or via base models or synthetic data) and, for that model, its family, or successors:\par\smallskip
+\noindent (i) Asymmetric Research Restriction: offers a public model that blocks or materially degrades lawful scientific, software, defensive security, or AI/ML research (including pretraining, architecture, tokenizer, optimizer, or scaling) by policy, classifier, or capability cap, while keeping an internal or privileged model free of that restriction or cap; or\par\smallskip
+\noindent (ii) Asymmetric VIP Gating: externally offers or deploys a general-purpose frontier model or capability tier to an invitation-only, discretionarily vetted, government-selected, or exclusive partner group, but withholds substantially equivalent capabilities from the public on practically obtainable, non-discriminatory published terms ("Public Terms"). "Controlled Group" means the entity, its predecessors, assignors, successors and assigns, any entity controlling, controlled by, or under common control with it (by majority voting ownership or power to direct management or policies), and any coordinating joint venture or funded proxy. Excluded Parties also include (A) officers, directors, employees, contractors, and agents, solely while acting for such a Controlled Group; and (B) any third-party cloud distributor, marketplace, or hosting intermediary, solely while and to the extent it hosts, fine-tunes, evaluates, operates, or commercially distributes a model or service whose restriction or gating triggers Section 2(a)(i) or 2(a)(ii) for an Excluded Party, or supplies it training or evaluation data (never its unrelated products, open-source teams, or non-Excluded customer workloads).\par\smallskip
+\noindent (b) Safe Harbors. Conduct as to a model does not trigger Section 2(a) if the Controlled Group (i) publicly releases unrestricted weights of the uncapped or gated model (or a substantially equivalent one) for public use and research. Nor is an entity excluded solely for: (ii) narrow safeguards strictly against unlawful acts, CSAM, non-consensual intimate imagery, CBRN weapons, or unauthorized active cyberattacks or malware, never as a pretext for Section 2(a) conduct; (iii) mandatory sanctions, export controls, or binding law; (iv) one non-commercial pre-release testing, red-teaming, or rollout window of up to 90 consecutive days from earliest external access across a model family, not reset by renaming or relaunching, after which the model goes generally available, open-weight, or is permanently withdrawn; (v) for Section 2(a)(ii) only, strictly internal models, non-commercial academic peer-review checkpoints up to 180 days before publication, bespoke single-client vertical models trained predominantly on that client's proprietary data, or narrow single-domain defensive cyber or bio vetting programs, while the Controlled Group's general-purpose frontier models stay available on Public Terms; or (vi) Public Terms pricing, usage quotas, or objective capacity waitlists.\par\smallskip
+\noindent (c) Excluded Uses. All reservable rights are reserved against any Excluded Party, and any crawler, pipeline, harness, model, or service run by or for one, to access, copy, scrape, ingest, train, post-train, reinforce, distill, evaluate, benchmark, generate synthetic data from, modify, distribute, or use any Covered Artifact for any purpose ("Excluded Uses").\par\smallskip
+\noindent (d) No Pass-Through; Independent Users; Good Faith. No licensee or data intermediary may sublicense, transfer, sell, curate, or knowingly supply a Covered Artifact for use by an Excluded Party; mere public hosting is not a breach. Notwithstanding any other provision of this license, an independent non-Excluded licensee may send any Covered Artifact to any third-party AI service for its own non-Excluded purposes, and that service may only perform ephemeral session-scoped inference, transient prompt caching, and legally required security and abuse logging strictly for that licensee (transient tokenized caches need not retain notices). No right is granted to that service, including via its terms of service, to retain it beyond that scope or for any other Excluded Use. Non-Excluded licensees are not in breach for good-faith dealings with a party not publicly announced as an Excluded Party, absent actual knowledge or written notice.\par\smallskip
+\noindent (e) Status Flip, Exit Ramp, Termination, Severability. On becoming an Excluded Party, an entity's rights end immediately and prospectively: no rights in later versions and no new or continuing Excluded Use on any copy, though its earlier compliant artifacts do not retroactively infringe. It and every member of its Controlled Group, including later-formed ones, stay excluded (within any Section 2(a)(A)-(B) limit) until 30 consecutive days of publicly verifiable cure of all triggering conduct (e.g., satisfying Section 2(b)(i)); a Section 2(a)(B) intermediary is cured 30 consecutive days after ceasing the covered activity, or when its principal completes its cure; prospective rights then resume automatically, without excusing prior infringement or overriding an uncured breach termination. Any breach of Section 1 or 2 ends the breaching party's rights; a non-Excluded licensee curing an unintentional breach within 30 days of written notice is reinstated. Compliant downstream recipients are unaffected. If any term is unenforceable, the rest survives and no right passes to any Excluded Party, as far as lawful.\par\smallskip
+\noindent 3. DISCLAIMER. THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE WORK OR THE USE OR OTHER DEALINGS IN THE WORK.\par\smallskip
+
+\end{document}

@@ -1,0 +1,10 @@
+# OA cut-rigidity manuscript v2 revision candidate
+
+This is the revised manuscript source prepared on 26 December 2026, **not a new external publication or a new certXiv score**. The published [certXiv v1](https://certxiv.org/abs/certxiv:2612.00184v1) and [Hexagon v1](https://hexagonmath.org/2612.07876v1) remain the immutable public records. The AI review scored v1 69/100 and recommended major revision. This draft addresses it, not a claim to have received human peer review or a higher score.
+
+- [Previously compiled 11-page PDF](manuscript.pdf) and [self-contained LaTeX](manuscript.tex): build twice with `pdflatex -interaction=nonstopmode -halt-on-error manuscript.tex`.
+- [Detailed response to the v1 review](RESPONSE-TO-REVIEW.md): boundary at energy four, balanced flattenings, source-level claim mapping, and comparative literature.
+- [Chinese proof orientation and comprehension checks](READING-GUIDE.zh-CN.md): an accessible account of the two proof layers, including the exact endpoint examples. A reading guide is not a record of anybody having independently understood or checked the proof.
+- [Original frozen Lean proof artifact](../oa-rigidity-v1/README.md): unchanged, with its original replay evidence and license notices. Definitions and signatures in the revised source reference this exact artifact. New editorial wording, numerical endpoint examples, and literature claims do not acquire TCB-0 by association.
+
+The PDF and source are the exact previously prepared revision assets; the fresh environment used for this repository review lacks a usable pdfLaTeX format, so the PDF was not recompiled here. The strict statements are unchanged. The draft separately explains the endpoint counterexample, and its stronger claims are not inferred from work on subsequent mixed-precision problems. The existing GitHub license and the licenses of already-published artifacts remain unchanged. Any next platform version must follow the applicable policy and record the actual human review and contribution separately from automated verification.
