@@ -29,6 +29,8 @@
 - [自适应公共星形的阶乘充要条件](supplements/unscaled-rank-saving/Adaptive-Star-Factorial-Criterion.md)：叶权为二幂时，中心权除以 (r−1)! 为二进有理数当且仅当此类构造可达临界网格。不是一般 CP 排除定理。
 - [有限域特征与最优降秩的跃迁](supplements/oa-cut-rigidity/Characteristic-Onset.md)：d=2 且模数充分大，少于 h 次降秩只能删除支撑坐标（h=p 或 p²）；斜率的域扩张次数至多二时，首次非坐标最优解恰在 h 次出现；更高次数仍开放。
 
+**第 21A 轮：**[混合素幂六／七秩精确分类](Cycle21A-Results.md)。不同素数处可为不同手性或平衡情况，统一构造单个整数提升；任何局部判据失败均排除所有复普通／边界六秩提升。独立书证、相关先例比较与 13 项分层 Lean 检查。
+
 **第 20 轮：**[低精度的精确跃迁与高阶兼容性](Cycle20-Results.md)。指定三元负号交换的全部精度已分类：Q=1 时最小真秩为4，Q≥2 时恰为7；连续权重与单位模数均得到精确乘积判据。另有四槽兼容性反例，对任意非平凡整数模数都能排除七项，而全部三槽维数检验均无法排除。一般定理为独立复核书面证明，另附分层 Lean 证据。
 
 **第 19 轮：**[六种重组秩与真实张量秩的严格差距、二进制乘法障碍和四维挠群定理](Cycle19-Results.md)。三元负号交换在零提升下真秩恰为7而六种三阶重组均为6；Q≥3 时任意整数提升仍至少为7。辅助秩预算在四维有反例，但原挠群上界在四维及以下对所有位移成立。
@@ -57,4 +59,4 @@
 - [完整历史及 12 月 28 日详细更新](RESEARCH-HISTORY.zh-CN.md) · [早期三篇论文证明归档](MATH-Lean-proofs.zip)。
 - [当前研究 PR](https://github.com/JA20261201/MATH/pull/1) · [GitHub Actions](https://github.com/JA20261201/MATH/actions/workflows/verify.yml)。验证仅对对应提交负责，不代表最新提交必然通过。
 
-[根目录复验程序](verify_lean.py)当前配置 231 个模块、至少 960 个具名公理报告（图论 116 个，其余 115 个），仅是构建清单，不是证明覆盖率或数学贡献。统一使用 [Lean 4.37.1](lean-toolchain) 及 Mathlib 提交 `58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf`。书面证明、条件引理、精确证书与端到端 Lean 分别标注。
+[根目录复验程序](verify_lean.py)当前配置 232 个模块、至少 973 个具名公理报告（图论 116 个，其余 116 个），仅是构建清单，不是证明覆盖率或数学贡献。统一使用 [Lean 4.37.1](lean-toolchain) 及 Mathlib 提交 `58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf`。书面证明、条件引理、精确证书与端到端 Lean 分别标注。
