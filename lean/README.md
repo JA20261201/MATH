@@ -2,6 +2,8 @@
 
 [Verification guide](../FORMAL-VERIFICATION.md) · [Repository](../README.md)
 
+[Cycle 18 results and evidence boundary](../Cycle18-Results.md) covers exact F4 witness data, partition counts and the scalar Schur-surplus transfer.
+
 [Cycle 17 results and evidence boundary](../Cycle17-Results.md) includes actual image Smith-coordinate existence, gluing quotient/saturation and real scalar transfer.
 
 [Cycle 16 proof interface ledger](../Cycle16-Formalization.md) records actual integer and real-analytic bridges, including the pinned Mathlib modules.

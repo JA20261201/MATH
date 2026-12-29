@@ -31,6 +31,10 @@ def verify_toolchain():
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 # Fail if a module or any of the currently audited reports disappears.
 MIN_REPORTS = {
+    "Cycle18EvenOA": 8,
+    "Cycle18GluingBoxes": 3,
+    "Cycle18GluingGrade": 4,
+    "Cycle18SchurPenalty": 6,
     "Cycle17RangeSmith": 1,
     "Cycle17Gluing": 3,
     "Cycle17GluingIndex": 5,

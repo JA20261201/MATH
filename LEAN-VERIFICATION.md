@@ -2,6 +2,8 @@
 
 **Canonical toolchain:** Lean 4.37.1 (`leanprover/lean4:v4.37.1`), Mathlib commit `58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf` (v4.37.1). The checked-in lock is [lean-toolchain](lean-toolchain). All current replay routes target that exact pair. Use fresh proof output directories; do not reuse old project `.olean` files. A historical receipt is evidence for its original snapshot and is not automatically evidence of a new replay.
 
+**29 December targeted replay:** [Cycle 18](Cycle18-Results.md), four new modules with 21 named reports, strict compilation and individual kernel replays at the canonical pins. [Cycle 17 whole-tree baseline](https://github.com/JA20261201/MATH/actions/runs/52389291132) passed all five jobs at commit `8d1c888d97b09892490dd331e4ceaf82ce533655`. New whole-tree verification is separate. The general characteristic onset, global CP tail, sharp Smith factor bounds and unrestricted higher-shift theorem are not end-to-end Lean claims.
+
 **28 December targeted verification:** [joined matched ordinary exact cost and dividing-modulus bridge](supplements/oa-cut-rigidity/new-evidence/oa-cycle12-complex-bridge-replay.log), fresh strict Lean 4.37.1 compilation and independent kernel replay, four named standard-only axiom reports. [Last whole-tree baseline 5/5](https://github.com/JA20261201/MATH/actions/runs/52146191863) on `21bdb6742c91345c4604bc65d35c5d2c27b91f44`; whole-tree verification of the new proof-source revision is separate.
 
 **Earlier verified baseline:** [Verify run 51978977743](https://github.com/JA20261201/MATH/actions/runs/51978977743) passed all five jobs on commit `8978f5cc4bc3d2080d400bc0a046075426ceb5d1`. This is a baseline, not evidence of any newer source revision.
