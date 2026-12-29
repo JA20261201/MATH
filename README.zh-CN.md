@@ -29,6 +29,8 @@
 - [自适应公共星形的阶乘充要条件](supplements/unscaled-rank-saving/Adaptive-Star-Factorial-Criterion.md)：叶权为二幂时，中心权除以 (r−1)! 为二进有理数当且仅当此类构造可达临界网格。不是一般 CP 排除定理。
 - [有限域特征与最优降秩的跃迁](supplements/oa-cut-rigidity/Characteristic-Onset.md)：d=2 且模数充分大，少于 h 次降秩只能删除支撑坐标（h=p 或 p²）；斜率的域扩张次数至多二时，首次非坐标最优解恰在 h 次出现；更高次数仍开放。
 
+**第 19 轮：**[六种重组秩与真实张量秩的严格差距、二进制乘法障碍和四维挠群定理](Cycle19-Results.md)。三元负号交换在零提升下真秩恰为7而六种三阶重组均为6；Q≥3 时任意整数提升仍至少为7。辅助秩预算在四维有反例，但原挠群上界在四维及以下对所有位移成立。
+
 **第 18 轮：**[特征起点、全局 CP 高损失端刚性与尖锐矩阵格上界](Cycle18-Results.md)。三切面起点推广至任意有限域；真 CP 与边界秩的高损失端新排除；格因子的尖锐界和高位移矩阵证书。明确区分书面证明和形式化范围。
 
 **第 17 轮：**[无坐标核限制的位移二挠群定理、精确粘合与临界逆轨道](Cycle17-Results.md)在位移二去掉坐标核假设，用精确格指数强化转移界，并得到临界部分支撑的输出判据；区分书面定理和已验收 Lean 接口。
@@ -53,4 +55,4 @@
 - [完整历史及 12 月 28 日详细更新](RESEARCH-HISTORY.zh-CN.md) · [早期三篇论文证明归档](MATH-Lean-proofs.zip)。
 - [当前研究 PR](https://github.com/JA20261201/MATH/pull/1) · [GitHub Actions](https://github.com/JA20261201/MATH/actions/workflows/verify.yml)。验证仅对对应提交负责，不代表最新提交必然通过。
 
-[根目录复验程序](verify_lean.py)当前配置 221 个模块、至少 906 个具名公理报告（图论 116 个，其余 105 个），仅是构建清单，不是证明覆盖率或数学贡献。统一使用 [Lean 4.37.1](lean-toolchain) 及 Mathlib 提交 `58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf`。书面证明、条件引理、精确证书与端到端 Lean 分别标注。
+[根目录复验程序](verify_lean.py)当前配置 226 个模块、至少 932 个具名公理报告（图论 116 个，其余 110 个），仅是构建清单，不是证明覆盖率或数学贡献。统一使用 [Lean 4.37.1](lean-toolchain) 及 Mathlib 提交 `58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf`。书面证明、条件引理、精确证书与端到端 Lean 分别标注。

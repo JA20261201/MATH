@@ -98,3 +98,6 @@ For every manuscript version, record each claim, its exact formal statement (or 
 Maintain a short bilingual landing page, thematic navigation and dated history. Build and kernel-replay all proof tracks using the same pinned environment; separate independent tracks in CI without dropping coverage. Do not optimize by weakening the release verification gate.
 
 [Cycle 18](Cycle18-Results.md) resolves the three-cut onset for every affine characteristic and proves CP-specific rigidity at the high-loss endpoint, adds the sharp gluing Smith envelope, and gives a higher-shift certificate on a broad locus. Remaining: true CP onset for high-degree slopes, unrestricted higher-shift rank gaps, and end-to-end geometric formalization.
+
+
+[Cycle 19](Cycle19-Results.md) separates all six regrouped ranks from four-way ordinary rank, proves eventual lift elimination for border feasibility, obtains stronger binary and odd-tail bounds, and resolves the torsion bound in dimensions at most four despite failure of the auxiliary rank budget. Future work: global four-way border onset outside the explicitly solved cases, new multifactor constraints beyond the ordinary Koszul ceiling, and unbounded-dimensional torsion.

@@ -16,6 +16,11 @@ SCRIPTS = (
     'supplements/unscaled-rank-saving/check_inverse_orbit.py',
     'supplements/yeo-rank-drops/check_gluing_smith.py',
     'supplements/yeo-rank-drops/check_schur_surplus.py',
+    'supplements/yeo-rank-drops/check_rank_budget.py',
+    'supplements/oa-cut-rigidity/check-signed-regroupings.py',
+    'supplements/oa-cut-rigidity/check-fusion.py',
+    'supplements/oa-cut-rigidity/check-spectator-tail.py',
+    'supplements/oa-cut-rigidity/check_signed_f3.py',
 )
 NOTES = (
     'supplements/unscaled-rank-saving/Critical-Symmetry-Breaking.md',
@@ -37,13 +42,21 @@ NOTES = (
     'supplements/oa-cut-rigidity/Odd-Characteristic-Prime-Tail.md',
     'supplements/yeo-rank-drops/Schur-Surplus.md',
     'supplements/yeo-rank-drops/Gluing-Smith-Envelope.md',
+    'supplements/yeo-rank-drops/Rank-Budget-Counterexample.md',
+    'supplements/oa-cut-rigidity/Polynomial-Lift-Stabilization.md',
+    'supplements/oa-cut-rigidity/Signed-Swap-Regrouping.md',
+    'supplements/oa-cut-rigidity/Subfield-Completion-Barrier.md',
+    'supplements/oa-cut-rigidity/Two-Regular-Koszul-Ceiling.md',
+    'supplements/oa-cut-rigidity/Binary-Matrix-Multiplication-Tail.md',
+    'supplements/oa-cut-rigidity/Same-Symbol-Spectators.md',
+    'supplements/oa-cut-rigidity/Ternary-Prolongation-Obstruction.md',
 )
 
 if __name__ == '__main__':
     for path in SCRIPTS:
         subprocess.run([sys.executable, '-I', str(ROOT/path)], check=True)
     subprocess.run(['node', str(ROOT/'supplements/yeo-rank-drops/check_glue.js')], check=True)
-    for path in ('check-even-onset.js', 'check-odd-onset.js', 'check-odd-tail.js', 'check-prime-tail.js'):
+    for path in ('check-even-onset.js', 'check-odd-onset.js', 'check-odd-tail.js', 'check-prime-tail.js', 'check-binary-tail.js'):
         subprocess.run(['node', str(ROOT/'supplements/oa-cut-rigidity'/path)], check=True)
     # -I excludes the script directory from sys.path, so load our known checker explicitly.
     import importlib.util
