@@ -29,6 +29,8 @@
 - [自适应公共星形的阶乘充要条件](supplements/unscaled-rank-saving/Adaptive-Star-Factorial-Criterion.md)：叶权为二幂时，中心权除以 (r−1)! 为二进有理数当且仅当此类构造可达临界网格。不是一般 CP 排除定理。
 - [有限域特征与最优降秩的跃迁](supplements/oa-cut-rigidity/Characteristic-Onset.md)：d=2 且模数充分大，少于 h 次降秩只能删除支撑坐标（h=p 或 p²）；斜率的域扩张次数至多二时，首次非坐标最优解恰在 h 次出现；更高次数仍开放。
 
+**第 23 轮（已恢复 OLS3 及混合精度成果）：**[低模数尖锐能量、全整数模数删格阈值及最优残差分类](Cycle23-Results.md)。统一四实点代数构造、整数证书、已回读原版 Lean 源码及精确验证范围均随文。混合精度真六秩能量≥13，三割可在精确相位达到12。
+
 **第 22 轮：**[匹配与混合精度 OLS3、Klein 最优残差分类、模数笔局部整体定理、临界实复秩跃迁与挠群反例](Cycle22-Results.md)。独立复核书面定理及精确计算；明确列出的代数子证书经 Lean 核验，非全部端到端验证，不主张首创或同行评审。
 
 **第 21B 轮：**[有理群核、交替输出障碍与非单位支点](Cycle21B-Results.md)。Q8 高精度精确最低秩8；克莱因四元群展开最优能量64与49,152个标号极值残差；任意维数交替展开定理及新原始支点六／七判据。独立书面证明、精确计算和28项分层 Lean 检查。
@@ -63,4 +65,4 @@
 - [完整历史及 12 月 28 日详细更新](RESEARCH-HISTORY.zh-CN.md) · [早期三篇论文证明归档](MATH-Lean-proofs.zip)。
 - [当前研究 PR](https://github.com/JA20261201/MATH/pull/1) · [GitHub Actions](https://github.com/JA20261201/MATH/actions/workflows/verify.yml)。验证仅对对应提交负责，不代表最新提交必然通过。
 
-[根目录复验程序](verify_lean.py)当前配置 250 个模块、至少 1143 个具名公理报告（图论 116 个，其余 134 个），仅是构建清单，不是证明覆盖率或数学贡献。统一使用 [Lean 4.37.1](lean-toolchain) 及 Mathlib 提交 `58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf`。书面证明、条件引理、精确证书与端到端 Lean 分别标注。
+[根目录复验程序](verify_lean.py)当前配置 256 个模块、至少 1171 个具名公理报告（图论 116 个，其余 140 个），仅是构建清单，不是证明覆盖率或数学贡献。统一使用 [Lean 4.37.1](lean-toolchain) 及 Mathlib 提交 `58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf`。书面证明、条件引理、精确证书与端到端 Lean 分别标注。

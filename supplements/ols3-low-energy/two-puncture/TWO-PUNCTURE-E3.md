@@ -1,0 +1,27 @@
+# A uniform lower bound for two deleted OLS3 codewords
+
+**Independent mathematical report; not peer-reviewed.** For S=T−e_p−e_q obtained by deleting any two distinct codewords from the OLS3 indicator tensor, every integer Q≥2, and every integer X=R+QS+Q²B with ∥R∥²≤3, the complex border CP rank of X is at least FIVE. In particular the two-puncture rank-four budget-four witness at Q=2 is energy-optimal, not just an example at that budget. The lower bound itself need not give attainment; the subsequent [uniform quartic construction](../uniform-quartic/Uniform-Quartic.md) supplies a budget-four witness for every Q≥2.
+
+## Reduction, using only three unit residual entries
+
+Translations and invertible affine transformations of the parameter plane over F3 act through slot permutations and independent level relabelings. They preserve T, CP rank, complex border CP rank, and the integer energy. They are transitive on ordered pairs of distinct codewords. It suffices to delete flat coordinates p=31=(1,0,1,1), q=62=(2,0,2,2), with flat order 27a+9b+3c+d.
+
+Reorder each balanced cut by its nine codewords, so Y=M+QP+Q²C, where diagonal P has exactly seven ones, with zeros at codeword labels 3,6 (labels 3a+b). Suppose rank(Y)≤4. For any prime dividing Q, P+QC has rank≥7 modulo the prime, hence rational rank≥7. Rank subadditivity applied to Y−M implies rank M≥3. With energy≤3, R has at most three entries, all nonzero entries ±1; it must have exactly three, and M has rank exactly three. The three nonzero cells therefore occupy distinct row labels and distinct column labels: otherwise there are only two nonempty rows or columns.
+
+Denote by I,J the three used row and column labels. By independently permuting rows and columns and multiplying rows by −1 when necessary, put M into diag(I_3,0). In the trailing block the corresponding part of P is a partial signed permutation matrix. It has one nonzero entry for each surviving codeword label outside I∪J. If it had at least two, choose two of them, append their rows/columns to the three constant pivots, and divide these last two rows of the resulting 5×5 integer matrix by Q. Its determinant modulo Q is ±1: the upper left block is identity, the upper right is zero, and the lower right is the chosen 2×2 signed permutation. Thus it cannot vanish at any integer Q≥2, contradicting rank(Y)≤4. Consequently I∪J must cover at least six of the seven surviving labels. Since I and J each have size three, their six labels are distinct, and none is deleted. This is the simple sharp first-order d+h bound in energy three; no hypothetical cancellation at a special integer Q is used.
+
+Apply this to all three cuts. Each residual coordinate matches either of the two deleted codewords in at most one slot (otherwise a pair of its coordinates would force a deleted row or column label). Exactly 27 coordinates meet this restriction. Across the three cuts, the six row/column labels of a three-subset of these 27 coordinates must be distinct. The three successive exact tests leave precisely the two support triples {16,38,66} and {23,51,73}. The attached stand-alone checker uses the 2,925 triples of the restricted set, not an assumed list. All 16 sign profiles are tested.
+
+## Integer unit certificate on the secant variety
+
+For any fixed omitted tensor slot, let the three maps F_i have images in the same tensor product H of the other three slots: tensor the balanced cut into the other two slots with the identity on the free one. Define the 54×81 linear pencil
+K(U)(v_0,v_1,v_2)=(F_0v_0−F_1v_1,F_1v_1−F_2v_2).
+For a nonzero simple tensor, each image has dimension 3 and all three contain the same simple product in H; the difference map on their direct sum has rank at most 8. Thus K has rank≤32 on tensors of CP rank≤4, and the bound also holds for *complex border CP rank≤4* because minors are polynomial.
+
+Choose omitted slot 1, meaning the second slot (zero-based). Write A=K(R), L=K(S). For each of the 16 signed residuals, exact integer row and column operations, using only swaps, sign changes, and integral multiples added to another row or column, carry A to diag(I_24,0). Apply the **same** operations to L and the arbitrary integer K(B). In the 30×57 trailing block of the transformed L, a new unit-pivot elimination finds ten unit pivots, reducing the corresponding selected rows and columns to I_10. The transformations operate only on trailing rows/columns, so preserve the constant I_24.
+
+Now choose the minor on the first 24 and those ten further rows and columns of K(X)=A+QL+Q²K(B), after these unimodular operations. Divide its last ten rows by Q. The resulting integer matrix is block lower triangular modulo Q, with I_24 and I_10 on the diagonal. Its determinant is 1 modulo Q, so the rank of K(X) is at least 34>32 for **every** Q≥2, regardless of B. The output supplies all unit-pivot locations and signs for each support/sign pattern. No numerical rank calculation or unknown lift is being approximated.
+
+The two complementary verifiers here are the direct support reduction and the recorded exact integer chart; the scripts are not formal Lean proofs. See audit_e3.py and audit_e3.log. The earlier full-target pencil method supplies the general linear rank argument; the two-puncture energy-three exclusion is a new application.
+
+**中文。** OLS3 删除任意两个码字后，任意整数模数 Q≥2 下，只要残差平方和至多3，复边界秩至少5。每个平衡展开迫使残差恰好三格，且对应的六个行列标签既各不相同又避开删除点。只剩27个可能格，三个展开筛后恰好两种支撑；16种符号赋值全部由同一个形状的铅笔单位主元证书排除（常数块24，首阶块10，真实秩至少34，而四项的上限是32）。这是全模数下界，不是把 Q=2 的枚举外推。Q=2 的四格构造恰好实现该能量下界；其他 Q 的四格上界尚未解决。
