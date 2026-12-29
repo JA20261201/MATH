@@ -2,6 +2,8 @@
 
 **当前结论与证据等级：** [研究路线及结论证据表](RESEARCH-ROADMAP.md)。[统一复验覆盖表](LEAN-VERIFICATION.md)记录 Lean 4.37.1 的现行复验。本文保留各阶段详细证据，旧版工具链、模块计数等是历史记录。相同源代码在 Node 与托管 V8 的一致结果属于复现，不是算法独立性或独立数学证明。独立实现的核查范围须单独说明。例如[三对数标量核查](check_three_log_gram.py)以不同算法（有理数积分及严格余项）独立复验了三条对数不等式及其系数，并不验证整个矩阵推导或 q34 区间森林。
 
+**第22轮：**[精确秩、模数与挠群反例](Cycle22-Results.md)新增 15 个 Lean 4.37.1 模块、142 项具名子证书报告，均经严格编译和独立内核复验。匹配 OLS3 完整下界、模数笔、实边界秩、挠群全域反例等主定理仍为书面／计算辅助证明，非全部端到端 Lean。
+
 **第21B轮：**[群代数、交替张量与非单位支点](Cycle21B-Results.md)为独立书面定理及离线精确证书。3 个 Lean 4.37.1 新模块、28 项具名检查：GroupLiftCertificates 17、AlternatingOutputEscapeV2 2、SingleCorner 9，均实际严格编译与独立内核复验，仅标准公理或无公理。主定理未端到端形式化。
 
 **第21A轮：**[混合素幂六／七秩精确分类](Cycle21A-Results.md)为独立复核书面定理；13 项代数引理以 Lean 4.37.1 严格编译和独立内核重放，[日志](supplements/oa-cut-rigidity/Cycle21-Weighted-CRT-replay.log)。一般边界秩、CRT 拼接和任意整数提升的分类尚非端到端 Lean。

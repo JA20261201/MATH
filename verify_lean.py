@@ -31,6 +31,21 @@ def verify_toolchain():
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 # Fail if a module or any of the currently audited reports disappears.
 MIN_REPORTS = {
+    "OLS3TernaryCubic": 8,
+    "CriticalSupport": 8,
+    "CriticalArrow": 7,
+    "OARepeatedSlot": 10,
+    "OA27": 6,
+    "SixPairUnit": 13,
+    "OLS3MatchedFive": 7,
+    "KleinRankClassCertificates": 7,
+    "ZeroDiagonalSplit": 4,
+    "CriticalHankel": 7,
+    "DeepPartialContact": 4,
+    "ChainBase": 34,
+    "ChainHeight": 8,
+    "ChainFamily": 11,
+    "NineChainCertificate": 8,
     "GroupLiftCertificates": 17,
     "AlternatingOutputEscapeV2": 2,
     "SingleCorner": 9,
