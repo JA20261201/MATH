@@ -1,0 +1,1629 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=26mm]{geometry}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{remark}{Remark}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\C}{\mathbf C}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Frob}{\operatorname{Frob}}
+\title{Finite companion data and a single trace marker\\
+for Frobenius splitting fields}
+\author{}
+\date{1 January 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a conditional Weyl-group law for general connected
+pure geometric rational compatible systems. The common marked
+root datum is a conclusion of finite genuine companion data,
+not an initial assumption. Starting with the actual weight
+lattice of one reference mother of rank \(r\), a greedy highest
+weight gives one regular separating irreducible in the positive
+tensor power of degree \(r(r+1)/2\). An actual irreducible
+companion with its matching traces at each coefficient comparison
+automatically factors through the local mother and identifies
+the full root datum. If the mother vertices are a single Weyl
+orbit, two positive words of linear degree suffice, by matching
+separators in both directions and recovering root lengths from
+the degree-one irreducibles. One finite marker field gives the
+relative full Weyl law; the actual cofinite matching of the one
+positive word gives the absolute based action and semidirect
+product law. Alternatively genuine coefficient-conjugate
+companions of just the regular marker at a single reference
+prime suffice for absolute descent. The common generic marked
+torus determines all tensor rows at each fixed finite set of
+comparisons. Its intrinsic coefficient field is recovered by
+intersecting two generic splitting fields. We distinguish this
+finite companion transfer from full all-depth cofinite
+compatibility, the classical splitting-field sieve, and the
+existence of a common represented rational form.
+\end{abstract}
+
+\section{The geometric and marked interfaces}
+
+Let \(K\) be a number field and \(V_\ell\) a pure, rational,
+semisimple compatible family of rank \(n\), for a density-one
+set of rational coefficient primes (in particular, all of them
+may be available). Write \(G_\ell\) for its algebraic monodromy
+over \(\Q_\ell\). Assume it is connected at each comparison.
+One may have already passed to a fixed connectedness field;
+we retain this \(K\), not a further independence extension,
+in our density statements.
+
+Here are the arithmetic hypotheses used below.
+\begin{itemize}
+\item The systems have a fixed finite ramification set, with
+the usual exclusion of the coefficient prime, and rational
+common good Frobenius polynomials \(P_v\).
+At a good place \(v\) all the roots have the same
+complex absolute value \(q_v^{w/2}\) at every embedding, are
+units away from the residue characteristic \(p\), and
+have uniformly bounded \(p\)-adic valuations normalized
+by \(q_v\). Here \(q_v\) is the residue cardinality.
+\item The system meets the geometric compatible hypotheses
+of \cite[\S1.1, Thm.~1.7]{PSW}: in particular crystalline
+at places of coefficient characteristic outside the fixed
+bad set, with fixed Hodge--Tate multisets.
+It comes from a fixed whole geometric family so that the
+almost independence theorem of \cite[Thm.~1 and
+\S3.2]{SerreInd} applies.
+\end{itemize}
+The basic case is \(V_\ell=H^w_{\rm et}(X_{\bar K},\Q_\ell)^{\rm ss}\)
+for a smooth projective \(X/K\), or a Tate twist thereof.
+Purity, the stated valuation bounds, crystalline comparison
+and the fixed Hodge--Tate multisets are the usual properties
+of geometric cohomology \cite{DeligneWeil,Tsuji}.
+Semisimplification preserves its good polynomials and
+these arithmetic conditions. No conjecture about
+semisimplicity of the original cohomology is needed.
+One can also take a genuine rational compatible subquotient
+of a fixed pure geometric family subject to the same
+conditions. We do not apply \cite{PSW} to arbitrary
+sparse, irregular or coefficient-enlarged systems in place
+of this rational ambient family.
+
+Fix one reference comparison \(\ell_0\); the other
+comparisons use specified embeddings of algebraic numbers
+in their local algebraic closures. Let \(H,V\) be the
+\emph{actual} reference group and its faithful mother,
+viewed over an algebraically closed field of characteristic
+zero. We do not suppose that the other actual groups or
+their row labels have yet been identified with \(H,V\).
+For the arithmetic density conclusions the specified
+actual companion comparisons themselves are available
+at a density-one set of rational primes, with one
+chosen comparison embedding at each. Algebraic group
+reconstruction alone can use any such collection.
+In the arithmetic setup all actual groups have connected
+Zariski closures. The finite-group reconstruction argument
+in Section~\ref{sec:marker} itself only requires common
+mother polynomials, semisimplicity, connected closures
+and genuine finite trace comparisons; purity enters the
+subsequent Frobenius density and Weyl law.
+
+A companion for a specified reference irreducible
+means here an \emph{actual} absolutely irreducible
+continuous local coefficient-adic representation of the
+same \(G_K\) whose traces cofinally match the embedded
+reference algebraic traces, with the usual omitted
+coefficient characteristics. We do not initially require
+it to be an algebraic row of the other mother. It is not
+merely a cuspidal automorphic representation with
+the right cofinite data. Reference row values are
+algebraic because each row is a constituent of a
+rational tensor word. Exception sets may depend
+on the row and on the comparison. We will need
+one of two finite companion interfaces, described
+below, and only a finite list at any stage.
+
+Fix a maximal torus and Borel in \(H\), and put
+\[
+  X=X^*(T),\qquad W=W(H,T),\qquad
+  \Gamma=\Aut(X,\Omega),
+\]
+where \(\Omega\) is the full \(T\)-weight multiset of \(V\),
+including multiplicities. The weights generate \(X\) integrally
+by faithfulness of \(V\). Thus \(\Gamma\) is finite,
+as it acts faithfully by permutations of the weights.
+It contains \(W\).
+Let \(\Aut_{\rm based}(H,V)\) denote the automorphisms of the
+based root datum preserving the ambient highest-weight multiset.
+These embed into \(\Gamma\), normalize \(W\), and
+meet \(W\) only in the identity.
+
+Put \(r=\operatorname{rank}X\), let \(S\) be the vertices
+of the mother weight polytope, and put \(d=r(r+1)/2\).
+We use either of the following interfaces.
+
+\begin{itemize}
+\item \textbf{Regular single-row interface.}
+A choice of ordering of the reference mother lattice gives
+one particular regular separating reference row \(U\)
+in \(V^{\otimes d}\), by the greedy construction in
+Section~\ref{sec:marker}. Require a genuine companion
+of \(U\) at each other specified comparison.
+For the finite-word absolute descent interface require
+genuine companions for every distinct true reference
+irreducible in this one positive word. No higher words
+are required for that absolute descent.
+\item \textbf{Single-vertex-orbit interface.}
+If \(S\) is a single reference \(W\)-orbit, set
+\(s=\dim\operatorname{span}_{\mathbb R}(S-S)\) and
+\(d=\max(0,2s-2)\). Require genuine companions
+of all distinct irreducibles of the two reference
+words \(V\) and \(V^{\otimes d}\). This is already
+the finite-word absolute descent interface.
+For this case choose any one of the separating
+irreducibles of degree \(d\) supplied by the depth
+theorem \cite{Depth}. It need not be regular.
+\end{itemize}
+
+The unit is permitted at degree zero. We refer to
+the assumptions on the whole positive word in
+these two cases as the \emph{finite-word input}.
+A different extra assumption for absolute descent,
+using just the regular marker and its actual
+conjugate companions at one reference prime,
+is stated in Section~\ref{sec:sigma}.
+
+\begin{theorem}\label{main}
+Under either finite companion interface, with
+the arithmetic hypotheses above, fix its reference
+marker \(U\) before choosing any Frobenius places.
+
+\begin{enumerate}
+\item The actual connected groups, based root data and faithful
+mother representations identify at all specified comparisons
+over algebraic closures, uniquely on the lattices modulo the
+common \(W\) whenever the marker is matched. In
+particular the supplied marker companions are actual
+algebraic rows of the local mothers. At a natural-density-one
+set of good places the multiplicative group \(\Phi_v\)
+generated by the roots of \(P_v\) is free and isomorphic
+to \(X\) by evaluation at a point \(t_v\in T(\overline\Q)\).
+The ambient polynomial and the one trace of \(U\) determine
+this point up to \(W\) among points with that ambient
+spectrum.
+\item For the absolute descent suppose additionally
+the finite-word input, and that the marker's cofinite
+reference traces lie in a finite number field.
+Write \(F\) for the least such field after a finite
+deletion. Then \(F/\Q\) is Galois, and there is a
+faithful action
+\[
+       d:\Gal(F/\Q)\longrightarrow\Aut_{\rm based}(H,V).
+\]
+Write \(\Delta\) for its image. It suffices to compare
+one specified embedding per coefficient prime for this
+step, with the finite-word input. No finite trace
+field for all other tensor rows is assumed. The
+stronger actual conjugate-companion condition of
+Section~\ref{sec:sigma}, for the regular single-row
+interface, is an alternative to this extra finite-word
+and finite-field assumption.
+
+\item For the relative law alone, take any fixed finite
+normal field \(F_*\) containing the marker's cofinite
+reference traces; the extra finite-word assumption is
+not needed in the regular single-row interface.
+For every \emph{fixed} finite extension \(M/F_*\),
+the Galois group of the ambient splitting field over
+\(M\) is \(W\) on the actual lattice \(\Phi_v\) at a
+set of natural density one. Under (2) take \(F_*=F\).
+Writing \(L_v=\Q(P_v^{\rm roots})\), at a fixed
+density-one set \(D\) in the absolute case one has
+\(F\subset L_v\) and
+\[
+                 \Gal(L_v/\Q)=W\rtimes\Delta ,
+\]
+with quotient restriction to \(F\) under lattice
+identification. A single marker trace at each \(v\in D\)
+generates \(F/\Q\).
+
+\item For each fixed finite collection of coefficient
+comparisons, outside a density-zero set and its finite
+marker comparison exceptions, the actual local torus
+points all agree up to the common \(W\). Thus every
+tensor row at these comparisons agrees simultaneously
+with its reference value on this set. Over any \(M\)
+as in (3), the polynomial of a row on this generic
+torus factors according to the \(W\)-orbits on its
+distinct weights with their weight multiplicities.
+Its splitting-field group over \(M\) is the faithful
+permutation quotient of \(W\) on those weights.
+\end{enumerate}
+\end{theorem}
+
+The finite-field assumption is not inferred from the
+bounded degrees of individual trace values. It can
+be supplied by reciprocity at every comparison
+embedding at the reference prime for the single
+positive word containing \(U\);
+Section~\ref{sec:reciprocity} explains this finite
+version of the coefficient descent. Once common
+marked groups are identified, if \(\Gamma=W\) no
+extra marker is needed to remove the generic spectral
+ambiguity. This does not eliminate the companion
+hypotheses for constructing the group identification
+in the first place.
+
+\begin{corollary}\label{cor:field}
+Under Theorem~\ref{main}(2), for every fixed \(v_0\in D\), the fields \(L_v/F\)
+and \(L_{v_0}/F\) are linearly disjoint for a density-one
+set of \(v\)'s. In particular \(L_{v_0}\cap L_v=F\)
+there. Any set of primes of positive upper natural
+density contains a sequence of such splitting fields
+linearly disjoint sequentially over \(F\); the intersection
+of its generic splitting fields is \(F\).
+Moreover \(F\) is the field of the generic simultaneous
+full-depth formal trace packet.
+\end{corollary}
+
+Neither conclusion asserts uniformity over all finite
+extensions \(M/F\) at once, or over every coefficient
+comparison simultaneously. The all-depth assertion
+in Theorem~\ref{main}(4) is for each fixed finite set of
+coefficient primes; generic formal evaluation at the
+reference torus itself needs no restriction on tensor depth.
+Under exact retained-good comparison for all rows
+one obtains their actual common values there as well.
+With only the finite marker interfaces,
+nothing is asserted about finite cofinite fields of arbitrary
+rows at the additional density-zero places.
+
+\paragraph{Relation to existing work.}
+Larsen--Pink \cite[\S8.1, Prop.~8.2]{LP} already define
+an intrinsic splitting field by intersection of
+regular Frobenius-torus fields and prove field-disjointness
+choices with prescribed local tori. Jouve--Kowalski--Zywina
+\cite{JKZ} develop the Weyl-class counts for random
+arithmetic-group elements. Zywina's theorems
+\cite[Thms.~1.2, 1.5, \S6, Thm.~8.2]{ZywinaSplit}
+and \cite[Thm.~6.1, Cor.~6.2, Lem.~8.3]{ZywinaMon}
+give the abelian-variety analogues, including relative
+and absolute Weyl laws and a field-intersection method
+under the specified monodromy hypotheses.
+Kaveh \cite[Thm.~3.2, Cor.~3.5]{Kaveh}
+and the generalized PRV theorem
+\cite[Thm.~6.1]{Haines} already supply the
+underlying extremal-weight occurrence; the
+accompanying depth theorem \cite{Depth} makes
+the separator choice quantitatively bounded.
+Connected reconstruction from an entire based
+semiring is classical \cite[Thm.~1.2]{KLV}.
+Our finite transfer uses actual companion traces
+instead of requiring all these labels.
+We do not claim a new two-field-intersection principle,
+a new sieve, or a first conditional proof of the
+Murty--Patankar conjecture; Chen \cite[Thm.~1.1]{ChenMP}
+already proves the latter under a common Dedekind-zeta
+zero-free strip, a different conditional input.
+Long \cite[Thm.~1]{LongNoModel} constructs actual connected
+rational compatible systems of higher weight with no common
+represented rational model, despite a common abstract group form.
+Our theorem does not assert such a represented form.
+Other recent work on abelian
+Frobenius fields includes \cite{BHL}, and rational
+Frobenius classes in Mumford--Tate groups are studied in
+\cite{KZ}, at odd good places after fixed finite base extension;
+that conjugacy-class theorem does not itself identify the
+algebraic monodromy groups with the Mumford--Tate group.
+Our conditional higher-weight application is independent of the
+recent public proof claim for the abelian Mumford--Tate theorem
+(OpenAI, 11 December 2026), whose correctness is not an input
+or asserted here. Amadio Guidi \cite[Prop.~4.1,
+Cor.~4.4 and Rem.~4.3]{AG} proves common split
+represented-group results and anticipates a
+Langlands route. Our emphasis is the genuine finite companion hypotheses
+that already force the full represented root datum, the
+one-irreducible \emph{trace} marker, recovery of the absolute based action
+from its one finite cofinite field, identification of that
+field with the intrinsic regular splitting field under the
+full comparison assumption, and the resulting density-one
+law for general pure geometric systems, including
+higher-weight nonminuscule rows. No hypothetical equality
+with a Betti motivic group or number-field rational
+form of the local represented groups is required.
+
+\section{Finite actual companions reconstruct the marking}
+\label{sec:marker}
+
+\subsection{A regular row from the mother lattice}
+
+Identify the reference lattice \(X\) with one specified
+lattice realization and choose a real linear form \(f\)
+taking distinct values on all distinct mother weights.
+For any candidate connected reductive group with a
+faithful module with these weights, every root is a
+difference of two mother weights: the corresponding
+root vector acts nontrivially in the faithful
+differential representation and carries a
+weight space to a space of shifted weight. Hence
+\(f\) is regular on the roots of every such candidate
+and determines a positive chamber for it.
+
+Order the vertices \(S\) by decreasing \(f\); retain
+\(b_i\) when the linear span of previously retained
+vertices increases, ending at a real basis
+\(b_1,\ldots,b_r\).
+The prefix \(B_j=\{b_1,\ldots,b_j\}\) uniquely
+maximizes the sum of \(f\) among independent
+\(j\)-element vertex sets. Indeed the \(i\)-th
+retained index is the first at which rank reaches
+\(i\); in a competing independent subset its
+\(i\)-th index is no earlier, and strict for
+some index if the sets differ.
+The sums \(\Lambda_j=\sum_{i\le j}b_i\) are dominant
+for the \(f\)-chamber, since a Weyl reflection at a
+negative simple label would increase the score of
+a feasible prefix. Each vertex is extremal in an
+actual mother constituent. The dominant extremal
+step or the PRV theorem \cite[Thm.~6.1]{Haines}
+shows that \(L(\Lambda_j)\) occurs in \(V^{\otimes j}\).
+Repeated Cartan components then give the true
+irreducible of highest weight
+\begin{equation}\tag{1}
+      x=\sum_{j=1}^r\Lambda_j
+        =\sum_{i=1}^r(r+1-i)b_i .
+\end{equation}
+in \(V^{\otimes d}\), \(d=r(r+1)/2\).
+
+If \(\gamma\in\Gamma\) fixes \(x\), comparison
+of the individual prefix \(f\)-scores forces
+equality on each prefix, hence preservation of
+all the \(B_j\) and pointwise fixation of the
+basis. Thus \(\Gamma_x=1\). In particular
+\(W_x=1\), so the highest weight is regular on
+the root span. If \(\gamma\) fixes the character
+\(\chi=\chi_U\) of \(U=L(x)\), it preserves its
+weight polytope with vertices \(Wx\); thus
+\(\gamma x=wx\) for some \(w\in W\) and
+\(\gamma=w\). It follows that
+\begin{equation}\tag{2}\label{eq:sep}
+                   {\rm Stab}_{\Gamma}(\chi)=W .
+\end{equation}
+This works even for a torus and includes the
+rank-zero unit. The construction is relative
+to a choice of ordering of the mother lattice,
+not a canonical \(\Gamma\)-invariant choice.
+In fact its trivial point stabilizer normally
+precludes such invariance. It does not claim
+to identify actual arithmetic rows from a
+weight multiset without the companion data.
+
+\subsection{An automatic true-row lemma}
+
+Let \(R\) be any genuine reference algebraic row,
+occurring in a mixed tensor word of the faithful
+mother. Write \(f_R(z_1,\ldots,z_n)\) for an integral
+Laurent-polynomial expression for its formal
+character in the ordered mother weight coordinates.
+Such an expression exists since the weights
+generate \(X\) integrally. Form
+\[
+ Q_R(Z,z)=
+ \prod_{\pi\in{\mathfrak S}_n}
+ \bigl(Z-f_R(z_{\pi(1)},\ldots,z_{\pi(n)})\bigr).
+\]
+The coefficients are symmetric Laurent polynomials
+over \(\mathbb Z\), hence are polynomials in the
+elementary symmetric functions and the inverse of
+the last one. Consequently the identity
+\(Q_R(\tr R(\Frob_v),P_v)=0\) holds on the actual
+reference Frobenius data, where the second
+argument denotes the mother-polynomial coefficients.
+
+Suppose at another comparison \(R'\) is an actual
+semisimple representation with the prescribed cofinite
+embedded reference traces. Let \(J\) be the algebraic
+closure of the joint image on \(V'\oplus R'\), and
+\(N\) the kernel of the projection onto the actual
+mother group \(H'\).
+The group \(J^\circ\) is reductive: its unipotent
+radical is normal in \(J\); nonzero fixed vectors
+in each irreducible summand of the faithful
+semisimple representation are \(J\)-stable.
+The transferred Laurent identity holds on cofinite
+joint Frobenius classes and extends to all of \(J\)
+by Chebotarev and Zariski density, also if the joint
+group initially has components.
+On \(N\) the mother eigenvalues are all one, so
+\[
+          (\tr R'(h)-f_R(1,\ldots,1))^{n!}=0
+                               \qquad(h\in N).
+\]
+At identity this identifies the dimensions.
+For any \(h\in N\) the same holds on every positive
+power \(h^k\), so Newton identities make all the
+eigenvalues of \(R'(h)\) equal to one.
+Every element of \(N\) is therefore unipotent
+in the faithful joint representation. Its identity
+component is normal in reductive \(J^\circ\), hence
+trivial, and a finite unipotent element is trivial
+in characteristic zero. Thus \(N=1\) and the
+surjective projection \(J\to H'\) is an isomorphism.
+
+In particular an actual absolutely irreducible
+companion is a genuine irreducible row of \(H'\).
+This proof has not assumed it occurs in the
+anticipated tensor word.
+If one transfers all the distinct reference rows
+of some word, their companions are distinct:
+equality would equate the corresponding reference
+cofinite traces, contrary to character uniqueness.
+The sum with the reference multiplicities of
+all the companion traces is exactly the trace of
+the local word at cofinite Frobenius places, since
+\(P_v\) is common. Character uniqueness for
+semisimple representations then identifies the
+complete local decomposition with multiplicities.
+This yields a bijection of the actual simple
+classes in every such transferred word, without
+initial tensor-product functoriality.
+
+\subsection{Matching tori and characters for one finite list}
+
+For a finite matched list \(B\) of actual irreducibles
+in a reference and a target group, use the split
+torus embedding
+\[
+ t\longmapsto
+ \bigl((x_j(t))_{1\le j\le n},(\chi_i(t))_{i\in B}\bigr)
+                  \quad\text{in }\mathbb G_m^n\times\mathbb A^B.
+\]
+Here the ordered mother weights \(x_j\) include
+repetitions. It is a closed immersion since they
+generate the lattice. Split models of these maps
+are over \(\Q\), since all characters are integral
+Laurent polynomials. Take the finite quotient of
+the first coordinates by \(\mathfrak S_n\), keeping
+the trace coordinates. The closed image in the
+quotient is the Zariski closure of the retained
+algebraic tuples \((P_v,(a_i(v)))\). In the actual
+local realization Frobenius classes are Zariski
+dense, and their images in the semisimple class
+quotient have precisely this closure. The same
+algebraic tuples are dense in the split image over
+\(\overline\Q\), by base changing the image to the
+specified local algebraic closure. Cofinite
+matching of a finite list suffices; no simultaneous
+exception set over all coefficient comparisons
+is needed.
+
+The two quotient images therefore coincide.
+The inverse image of a quotient image is the
+union of the finitely many coordinate-permuted
+ordered images, because quotient fibers are
+symmetric-group orbits. The ordered images are
+irreducible and have equal dimensions (finite
+quotient preserves dimension). Inclusion of one in
+a coordinate-permuted other is thus equality.
+Projecting to the first coordinates identifies
+the actual tori as algebraic groups. This identifies
+the lattice, mother multiset and every character
+of the finite list at once. It does not infer a root
+datum merely from the weighted mother spectrum.
+
+\subsection{The regular singleton}
+
+Apply these lemmas to the one prescribed regular
+marker and its genuine irreducible companion.
+After matching the lattices and marker character,
+both actual Weyl groups are subgroups of the full
+\(\Gamma\). The target \(W'\) fixes \(\chi\);
+by \eqref{eq:sep} it lies in \(W\).
+The weight polytope has \(|W|\) vertices because
+the reference mark is regular. Since the target
+row is irreducible, its vertices form a single
+\(W'\)-orbit, of size at most \(|W'|\). Hence
+\(W'=W\), with a regular target highest weight
+as well. Align the chambers of this common
+reflection arrangement.
+
+At the common regular highest vertex \(x\),
+the closest other supported weight on the ray
+towards \(s_i x\), for each simple reflection
+\(s_i\), is \(x-\alpha_i\).
+Regularity supplies this first simple-root
+string step. All weight differences from \(x\)
+lie in the nonnegative integral simple-root
+monoid, so the first step recovers the actual
+root, even when it is not primitive in \(X\).
+The coroot is then the functional defined by
+\[
+             y-s_i y=\langle y,\alpha_i^\vee\rangle\alpha_i
+                                                \quad(y\in X).
+\]
+This recovers the full based root datum, including
+the actual central quotient. The represented
+groups over algebraic closures and their mother
+modules identify, as does the genuine marker
+row. In particular its companion occurs in the
+corresponding positive word. Two lattice
+identifications matching this character and mother
+differ by \(W\), by \eqref{eq:sep}; this is the
+usual inner normalizer ambiguity, not a choice
+of unique matrix isomorphism or global pinning.
+
+\subsection{Two positive words in the one-orbit case}
+
+Use the union of the two matched true row lists
+in the second interface. Their local decomposition
+exhaustion was proved in the true-row lemma.
+Some degree-one reference constituent contains
+a mother vertex, so its Weyl-invariant polytope
+contains their entire single orbit \(S\). Since
+it is contained in the mother polytope, the two
+polytopes are equal. Its matched character in the
+target is genuinely irreducible, hence \(S\) is
+also one \(W'\)-orbit. The span of \(S-S\)
+is the real root span in each group: Weyl
+differences lie in it, and each root reflection
+moves some mother vertex because they span.
+The actual semisimple ranks are thus both the
+specified \(s\).
+
+The one-vertex-orbit depth theorem \cite{Depth}
+now supplies a separator in \emph{each} actual
+group at degree \(d=\max(0,2s-2)\), exactly
+that degree. Both separators belong to the
+exhaustively matched local lists. The reference
+separator proves \(W'\subseteq W\), and the
+other separator proves \(W\subseteq W'\).
+No regularity of these two particular markers
+is needed.
+
+Once \(W\) is identified, the individual
+degree-one characters determine the root
+lengths without a regular probe. For each
+reflection choose a vertex \(u\) of a true
+degree-one irreducible's polytope moved by that
+reflection; such a vertex exists by faithfulness.
+Orient its actual root \(\alpha\) so that
+\(\langle u,\alpha^\vee\rangle>0\).
+The root string contains \(u-\alpha\).
+All weights of this \emph{one} irreducible
+differ in its root lattice, and a root is
+primitive in that lattice because it is a
+Weyl conjugate, up to sign, of a simple root.
+Thus the nearest supported weight to \(u\)
+on the ray towards its reflected vertex is
+\(u-\alpha\). The same matched character and
+reflection in the target recover the identical
+root, and the reflection formula recovers
+the coroot. The use of one true irreducible
+here matters; different irreducibles can occupy
+different root-lattice cosets in the unmarked sum.
+Align a chamber to identify the full based
+datum, and use the reference separator for
+uniqueness modulo the common \(W\).
+
+This gives the second interface, even for
+\(s=0,1\) when the separating word is the unit
+and \(\Gamma=W=W'\). It does not pretend
+that the linear-depth marker can always be
+chosen regular. In the standard
+\(\mathrm{SL}_{s+1}\) mother a regular weight
+in a positive power requires \(s+1\) distinct
+nonnegative coordinate counts, costing at least
+\(0+1+\cdots+s\). The two-word construction
+bypasses this obstruction to a uniformly
+linear regular-marker method.
+
+\subsection{The generic role of the one trace}
+
+In either interface we have now genuinely
+constructed the common marked connected groups,
+with a marker satisfying \eqref{eq:sep}.
+Write \(D_\chi\) for the union of equalizer loci
+\[
+                \chi(\gamma t)=\chi(t),
+                     \quad\gamma\in\Gamma\setminus W
+\]
+in \(T\). Each is proper, and their union
+is proper and \(W\)-stable; right-composing
+by \(W\) preserves being outside \(W\).
+Its image in \(T/W\) is proper closed.
+On the complement the one trace removes
+every possible spectral symmetry outside \(W\).
+If \(\Gamma=W\) this extra exclusion is
+unnecessary. If \(\Gamma\ne W\), bare ambient
+weighted spectrum does not generically separate
+\(T/W\): a generic point has trivial stabilizer
+in \(\Gamma\), and its image by a
+\(\gamma\notin W\) has the same ambient spectrum
+but a different \(W\)-orbit. This is the
+abstract zero-versus-one generic separation
+criterion, not a necessity theorem for
+every arithmetic family with extra information.
+
+\section{Density-one lattice evaluation and common torus points}
+
+At a good \(v\), use the semisimple part of reference
+Frobenius and represent it in \(T\) by a point \(t_v\).
+Fix the embedding of algebraic numbers used in that
+comparison. The evaluations of the ambient weights are
+the roots of \(P_v\). Since these weights generate \(X\),
+all \(X\)-values are algebraic numbers in \(\Phi_v\).
+Thus we may view \(t_v\) as a point of \(T(\overline\Q)\);
+evaluation
+\[
+              e_v:X\longrightarrow\Phi_v,\quad
+                         \alpha\longmapsto\alpha(t_v)
+\]
+is surjective. We recall an elementary form of the classical
+Frobenius-torus density argument for the stated geometric
+purity conditions.
+
+The splitting field of \(P_v\) has degree at most \(n!\).
+The normalized \(p\)-adic valuations of all roots have
+bounded denominators (the ramification indices in
+that field and the residue degree of \(v/K\) are bounded)
+and lie in a bounded interval by hypothesis.
+Thus there are only finitely many possible valuation rows
+on the complete weight list and only finitely many possible
+common rational kernels in \(X_\Q\).
+All \(p\)-adic valuations zero of a monomial in
+the roots is equivalent to it being a root of unity.
+Indeed it is already a unit at all other finite primes;
+if all its \(p\)-adic valuations vanish it is an algebraic unit.
+Its complex conjugates have a common absolute value
+(a power of \(q_v^{w/2}\)); its norm being a unit forces
+that value to be one. Kronecker's theorem applies.
+The converse is immediate. This argument applies also
+to inverse monomials. Root-of-unity orders in number fields
+of bounded degree are bounded by one fixed common multiple.
+
+If the rank of \(\Phi_v\) is smaller than the rank of \(X\),
+one of the finitely many valuation kernels in \(X_\Q\)
+is nonzero. Choose a nonzero integral character from
+each of these nonzero kernels, and multiply it by the
+uniform root-of-unity bound. Rank failure implies that
+one of the finitely many chosen nonzero characters
+evaluates to 1. The finite union of their character-kernel
+loci, made \(W\)-stable by Weyl translates, has proper closed
+image in \(T/W\). By algebraic Chebotarev it meets a
+density-zero set of the connected monodromy Frobenii.
+For this use of algebraic Chebotarev, one can approximate
+the zero set in the compact reference image by clopen sets
+and apply finite Chebotarev: a proper algebraic locus has
+Haar measure zero, since every open subgroup of a
+Zariski-dense compact subgroup of connected \(H\) is dense
+in \(H\), and a nonzero analytic polynomial on such a
+local analytic group has measure-zero vanishing locus.
+The same argument removes the locus \(D_\chi\).
+
+On the remaining density-one set, surjective \(e_v\) has
+full rank and hence is injective (its kernel is a rank-zero
+subgroup of the free lattice \(X\)). In particular
+\(\Phi_v\) is torsion-free. A nontrivial Weyl element cannot
+fix \(t_v\). This also shows that if the Frobenius in
+\(H\) is not presumed semisimple, its semisimple part
+has torus centralizer and its commuting unipotent part
+must be trivial. The classical Frobenius-torus constructions
+and density results are discussed in \cite{Pink,LP}.
+
+For another specified coefficient comparison, transport its
+Frobenius semisimple part to the common marked \(H\).
+Its \(T\)-representative \(t_{v,\ell}\) has precisely the
+same ambient weighted spectrum. Its evaluation map also
+surjects onto the same \(\Phi_v\), and hence is an
+isomorphism. Composing the two evaluations gives an
+element of \(\Gamma\), since they carry exactly the
+same weight multiset to the same multiset of values.
+Choose the torus action or its inverse so that
+\(t_{v,\ell}=\gamma(t_v)\).
+At the retained places, the actual trace of \(U\) agrees
+at this comparison. Off \(D_\chi\), we conclude
+\(\gamma\in W\).
+This is a coherent marked comparison of the \emph{true}
+torus points. In particular at each collection of finitely
+many fixed comparisons all true tensor-row characters and
+characteristic polynomials now agree, simultaneously, by evaluating
+at these Weyl-conjugate points. We need only delete the finite
+marker exceptions for those comparisons, not countably
+many row exceptions. This is stronger than matching each
+of the tensor rows separately at unspecified good sets.
+
+Take any finite normal coefficient field \(F_*\) containing
+the cofinite reference marker traces (when available).
+If \(\sigma\in\Gal(\overline\Q/F_*)\) fixes the retained
+marker values, the same argument applies to \(\sigma(t_v)\):
+it has the same rational ambient polynomial, and the same
+marker trace. Define a homomorphism on the actual lattice by
+\[
+     \psi_v(\sigma)=e_v^{-1}\sigma e_v .
+\]
+It is an action of \(\Gal_\Q\) on \(X\); its kernel fixes
+precisely \(L_v=\Q(P_v^{\rm roots})\).
+The conclusion is
+\[
+                    \psi_v(\Gal_{F_*})\subseteq W.                  \tag{3}
+\]
+When no intrinsic action on all labels is yet known, (3)
+needs only a coefficient field containing the marker's retained
+values. Comparison with a split local torus is now coherent
+up to \(W\)-conjugacy at every retained comparison. This
+is the bridge needed for the Weyl-class counting proof.
+
+\section{Absolute descent from one matched positive word}
+\label{sec:descent}
+
+For this section assume the finite-word input of the
+appropriate interface. Only cofinite reference comparison
+of the actual classes of the one word containing the
+marker is used below. Do not replace it by the generic
+all-depth comparison just obtained, which alone is a
+density-one assertion and need not control the least
+\emph{cofinite} trace field. Suppose \(U\)'s cofinite reference trace field is contained
+in a number field. There is a least cofinite field \(F\)
+after excluding a fixed finite set: all these fields
+are intermediate subfields of a single finite extension,
+of which there are finitely many. Thus the minimal field
+is attained and any further finite deletion generates the
+same field. Let \(E\) be its normal closure.
+
+We prove \(E=F\) and recover the based action without
+assuming Galois conjugates of all comparison embeddings
+are already available. For each conjugacy class of
+\(\Gal(E/\Q)\), choose a distinct available rational prime
+\(\ell_j\), unramified in \(E\), with that class.
+Chebotarev and density-one availability allow this. Under
+the \emph{specified} comparison embedding at \(\ell_j\)
+the local Frobenius acts on \(E\) by a representative
+\(\sigma_j\) of the class. We do not need to prescribe
+the representative, or change the comparison embedding.
+Choose a local coefficient Galois automorphism \(\tau_j\)
+lifting \(\sigma_j\). These representatives generate
+\(\Gal(E/\Q)\): a proper subgroup cannot meet every
+conjugacy class, as its coset action is transitive of
+degree greater than one and the average number of fixed
+cosets is one, forcing an element with no fixed coset.
+
+Since the ambient representation at \(\ell_j\) is defined
+over \(\Q_{\ell_j}\), coefficient conjugation by
+\(\tau_j\) on its true algebraic group gives a based-root-datum
+automorphism preserving \(V\) and transporting actual
+irreducible tensor-row labels. Use the common marked
+comparison to denote this action by \(d_j\) on \(H\).
+For every actual row \(R\) of this matched positive word
+whose cofinite reference traces \(a_R(v)\) lie in \(E\), we have cofinally
+\[
+                  a_{d_j R}(v)=\sigma_j(a_R(v)).                \tag{4}
+\]
+At \(\ell_j\) the actual row has the same retained traces
+by the finite-word cofinite comparison. Its local coefficient conjugate
+is another actual constituent of its rational tensor
+source, and local conjugation applies \(\tau_j\) to the
+embedded \(E\)-values. Transfer its label back to the
+reference gives (4). This uses neither a global conjugacy
+theorem for cusps nor a field of coefficients of other
+rows outside the stated \(E\)-valued collection.
+The same argument applies to inverses.
+
+All these local actions preserve the same finite
+list of classes because they preserve the rational
+word containing \(U\).
+Starting with \(U\), apply (4) successively in any word
+in the chosen \(\sigma_j\)'s and inverses. At each step
+the row's cofinite traces remain in \(E\). If the product
+of that word is \(\sigma\), the corresponding word
+in the \(d_j\)'s carries \(U\) to an actual label with
+cofinite trace profile \(\sigma(a_U(v))\).
+If \(\sigma=1\), these cofinite traces agree with those
+of \(U\). Chebotarev and semisimple character uniqueness
+for the actual reference representations show that the
+two labels are the same.
+The corresponding word in the \(d_j\)'s is a based
+automorphism preserving \(V\) and fixing \(U\).
+By (2) and the trivial intersection of \(W\) with
+based automorphisms, it is the identity on the full datum.
+Thus all relations of the finite Galois group hold; we get
+\[
+              d:\Gal(E/\Q)\longrightarrow\Aut_{\rm based}(H,V).
+\]
+It is a genuine action on the entire based datum, not
+merely a collection of conjugations of marker values.
+Its kernel consists exactly of automorphisms fixing
+the cofinite profile of \(U\), by the same marker-stabilizer
+argument, and hence equals \(\Gal(E/F)\) by the
+minimality of \(F\) under finite deletions.
+This subgroup is normal. It follows that \(F/\Q\) is
+Galois, and \(E=F\) because \(E\) was its normal closure.
+We have proved the faithful action asserted in
+Theorem~\ref{main}(2).
+
+For uniformity of exceptions at the reference place, choose
+one finite word for each element of this finite Galois
+group. Enlarge the exceptional set by the finitely many
+exceptions encountered in these words and the finite marker
+orbit. Thus for every \(\sigma\in\Gal(F/\Q)\)
+simultaneously, off one finite reference set,
+\[
+                       \sigma(a_U(v))=a_{d(\sigma)U}(v).        \tag{5}
+\]
+For arbitrary \(\sigma\in\Gal_\Q\) use its restriction to
+\(F\). We did not take the union of a possibly infinite
+family of exceptional sets or require all auxiliary
+comparison embeddings to be available.
+
+Here and below the action of a based lattice automorphism
+on characters is chosen so that the weights of
+\(d(\sigma)U\) are the images of the weights of \(U\).
+Equation (5) says that \(\sigma(t_v)\) and the corresponding
+transformed \(t_v\) have equal ambient and marker traces.
+When using marker separation, enlarge \(D_\chi\) further by
+its finitely many translates under \(\Delta=d(\Gal(F/\Q))\);
+it remains proper closed, so its locus still has density zero.
+At all remaining places (using precomposition of
+evaluations if one uses the inverse torus action) equation
+(5) then implies
+\[
+       \psi_v(\sigma)\in Wd(\sigma|_F),
+       \qquad
+       \psi_v(\sigma)\bmod W=d(\sigma|_F).                     \tag{6}
+\]
+In particular the kernel of \(\psi_v\) fixes \(F\), so
+\(F\subset L_v\).
+If \(\sigma|_F\ne1\), its based action does not belong to
+\(W\), and the marker trace is changed by separation.
+Thus on this set \(a_U(v)\) is a primitive element of \(F/\Q\).
+This proves the intrinsic field assertion and the
+absolute upper inclusion, including the precise subfield
+of the ambient splitting field.
+
+\section{Alternative: genuine conjugate companions of one row}
+\label{sec:sigma}
+
+There is another sufficient input for the regular
+single-row interface, different from the complete
+word comparison. Retain that interface and suppose
+at \emph{one} reference prime, for every
+\(\sigma\in\Gal_\Q\), an actual absolutely
+irreducible companion with cofinite trace profile
+\(\sigma(a_U(v))\) is available on the same \(G_K\).
+These are actual local coefficient-adic
+representations, not simply conjugated automorphic
+cusps and not an assumption that arbitrary
+\(\sigma\) acts continuously on the local coefficient
+field. Under this hypothesis the finite cofinite
+marker field is itself a consequence, as follows.
+
+Since \(P_v\) is rational, applying \(\sigma\) to
+the symmetric Laurent relation of the true-row
+lemma proves that the conjugate-profile companion
+factors through the reference \(H\).
+The ordered quotient image of \((P_v,a_U(v))\)
+is defined over \(\Q\); hence that of
+\((P_v,\sigma(a_U(v)))\) is identical.
+The ordered-image comparison gives
+\(\gamma_\sigma\in\Gamma\) carrying \(\chi\)
+to the character of the actual new row.
+Its stabilizer is
+\(\gamma_\sigma W\gamma_\sigma^{-1}\) and
+contains \(W\); by equality of orders
+\(\gamma_\sigma\) normalizes \(W\).
+Take its chamber-preserving representative
+\(d_\sigma\) modulo \(W\).
+The new highest weight is \(d_\sigma x\),
+also regular; the first root-string steps
+at these corresponding vertices recover
+the roots and coroots as in the regular
+singleton proof. Thus \(d_\sigma\) is an
+actual based automorphism of \(H,V\).
+It is unique since a based automorphism fixing
+the separating row is trivial. We have
+\[
+              \sigma(a_U(v))=a_{d_\sigma U}(v)
+                                      \quad\text{cofinally}.
+\]
+
+At generic full-lattice Frobenius evaluations
+\(\psi_v\) in (3) is a genuine homomorphism on
+coefficient automorphisms, independently of
+any finite-field assertion, by rationality of
+\(P_v\). Exclude the finitely many proper
+marker equalizers and their translates by
+the finite group of based automorphisms.
+For a fixed \(\sigma\) its trace transport gives
+\(\psi_v(\sigma)\in Wd_\sigma\) off that generic
+exclusion and its finite companion exceptions.
+For any pair \(\sigma,\tau\), choose one
+generic \(v\) avoiding the finite exceptions of
+\(\sigma,\tau,\sigma\tau\).
+The homomorphism \(\psi_v\) gives the law on
+these three cosets in \(N_\Gamma(W)/W\).
+Based representatives have trivial intersection
+with \(W\), so \(d_{\sigma\tau}=d_\sigma d_\tau\).
+We have proved a genuine finite-image based action,
+without a union over infinitely many exceptions.
+The algebraic descent argument itself does not need
+purity or full-rank multiplicative evaluations.
+Indeed one may instead remove from \(T\) the inverse
+images of its proper intersections with coordinate
+permutations of the ordered mother torus that do not
+preserve it, and the fixed loci of nonidentity
+elements of \(\Gamma\). This leaves, after finite
+saturation, a nonempty open where every point of the
+same spectrum is in a unique \(\Gamma\)-orbit
+position. These exclusions are proper because the
+ordered weight embedding is closed and faithful.
+For every \(\sigma\), the unique symmetry determined
+by \(\sigma(t)(x')=t(g_\sigma x')\) on that open
+satisfies \(g_{\sigma\tau}=g_\sigma g_\tau\):
+the lattice maps are defined over \(\Q\), so the
+composition rule follows by evaluation and uniqueness.
+The same marker equalizer and three-automorphism
+argument proves the based group law by connected
+density on this open. Purity and the actual
+lattice-isomorphism property remain required in
+our arithmetic Weyl law below.
+Its kernel \(J\) is exactly the subgroup
+fixing the \emph{cofinite} marker profile:
+the forward direction uses the actual cofinite
+conjugate companion above; the reverse uses
+character uniqueness and the separator property.
+
+For each possible based automorphism \(b\) and finite
+exceptional set \(S_0\), let
+\[
+ C_{b,S_0}=
+ \{\sigma:\sigma(a_U(v))=a_{bU}(v)
+                              \text{ for all good }v\notin S_0\}.
+\]
+These sets are closed by algebraic-number equality,
+and their countable union covers the profinite
+Galois group. By Baire one has nonempty interior.
+Translating it by the inverse of one interior element
+gives a subset of \(J\) containing a neighborhood of
+identity: two members have identical cofinite
+profiles. Thus \(J\) is open, and normal by the
+group law. Next cover the compact open group
+\(J\) by its closed subgroups fixing every marker
+value outside a specified finite set. Baire again
+gives one open subgroup; choose finitely many
+coset representatives in \(J\) and enlarge the
+exception set for their equalities.
+On the resulting cofinite tail every member of
+\(J\) fixes the values, so they are in
+\(F=\overline\Q^J\), a finite Galois field.
+Conversely an automorphism fixing any cofinite
+tail belongs to \(J\). The least cofinite field
+is therefore exactly \(F\), and the descended
+based action is faithful. Finally choose
+finitely many representatives of \(\Gal(F/\Q)\),
+enlarge the reference exceptional set for their
+transport, and the resulting identity (5)
+holds for \emph{all} global automorphisms
+simultaneously on this tail.
+This gives exactly the generic absolute
+upper law (6) and primitive marker values,
+as in the finite-word descent.
+
+If a finite cofinite marker field \(F_0\) is
+already known, it is enough to have companions
+for its finitely many algebraic embeddings
+at the reference comparison. For instance
+one may choose one available coefficient
+prime split completely in the normal closure
+of \(F_0\) and require the actual conjugate
+companions at every such embedding there.
+One can use that comparison as reference,
+since its original marker already matches
+the old reference cofinally. Each global
+automorphism acts on the retained marker values
+via one of these embeddings, so this is
+precisely the finite version of the above
+hypothesis, and the same proof gives the
+least \emph{cofinite} marker field.
+No comparison of all deeper rows at exceptional
+places is implied. In particular we have not
+confused equality of cofinite and density-one
+fields without actual cofinite conjugate
+companions.
+
+\section{The Weyl law on the original connected base}
+
+Fix a finite extension \(M/F_*\), where \(F_*\)
+is any chosen finite normal field containing the
+cofinite marker values (in the absolute case take
+\(F_*=F\)). Choose infinitely many
+rational primes \(\ell\) splitting completely in its normal
+closure. Among these we use the density-one set supplied
+by Patrikis--Snowden--Wiles \cite[Thm.~1.7]{PSW}.
+That theorem gives a reductive \(\Z_\ell\)-model
+\(\mathcal G_\ell\) of the actual \(G_\ell\), with the
+Galois image in its integral points of uniformly bounded
+index. It is an abstract reductive model: no assertion
+is made about the closure in an arbitrarily specified
+original lattice. The theorem applies to our
+\(\Q\)-coefficient semisimple geometric ambient system
+with its fixed Hodge--Tate and ramification conditions.
+
+These groups at the selected primes are split.
+One proof, using only the single marker field, is the
+following. The local coefficient Galois action fixes
+\(V\), and since \(F_*\) splits at \(\ell\), all the
+retained \(U\)-trace values lie in \(\Q_\ell\).
+Thus local coefficient conjugation fixes \(U\) by
+Chebotarev character uniqueness for the actual local
+representations. The based action fixing \(V,U\) is
+trivial by (2), so \(G_\ell\) is inner to the split form.
+A reductive group over \(\Z_\ell\) is quasi-split in
+the generic fiber, by a rational Borel of its finite
+special fiber and smooth lifting. A quasi-split inner
+form of a split group is split. We may use a split
+maximal torus in this reductive model.
+With the actual marked identification, its absolute
+character lattice and Weyl group are those of \(H\).
+There is no use of a common rational represented form.
+
+Almost independence over a finite extension follows
+from Serre \cite[Thm.~1, \S3.2]{SerreInd} for the ambient
+geometric cohomology, and passes to its semisimplification:
+the latter image is an actual quotient of the original
+compact image by passing to the actions on an invariant
+composition series. Finite subquotient families of a
+fixed cohomology family inherit the same property.
+Choose an auxiliary independence extension \(K'/K\).
+We can take it Galois after discarding finitely many
+coefficient primes. Indeed the Galois closure of such
+an extension gives an open subgroup of the original
+independent product, whose projection to all but
+finitely many factors is still the entire tail product.
+In what follows only this tail is used.
+We do \emph{not} replace the connected base \(K\) by
+\(K'\) in the assertion on density.
+
+\subsection{Uniform positive tests on every coset}
+
+Let \(q=\ell\) and consider the reduction
+\(\mathcal G_\ell(\mathbf F_\ell)\).
+Surjectivity of smooth reduction and the uniform integral
+index bound show that the image of \(G_{K'}\) in this
+finite group has index at most a fixed \(C\), also accounting
+for \([K':K]\). For \(\ell>C\) every element of order \(\ell\)
+acts trivially on the subgroup cosets, since a symmetric
+group on \(C\) letters has no such nontrivial element.
+All split root unipotent groups therefore lie in the
+restricted image, as does the image of the simply
+connected derived finite group. For sufficiently large
+\(\ell\) this is the commutator subgroup of the finite
+reductive group (the usual finite split reductive-group fact
+used in \cite{ZywinaSplit}). Every coset of the restricted
+image is thus a union of commutator cosets.
+
+For a specified nonempty conjugacy class \(\mathcal C\)
+in \(W\), the proportion of regular semisimple elements
+of that torus type in a commutator coset of the split
+finite reductive group is
+\[
+                         \frac{|\mathcal C|}{|W|}+O(1/q).
+                                                                  \tag{7}
+\]
+This is the uniform estimate of
+\cite[Lem.~3.2]{ZywinaSplit} (from
+\cite[Prop.~4.6]{JKZ}), used in exactly this coset form
+in \cite[Lem.~5.1]{ZywinaSplit}.
+It is uniform since the root datum is fixed.
+
+For clarity, we exclude the additional points with
+nontrivial Weyl stabilizer, to obtain strongly regular
+reduction regardless of conventions about disconnected
+centralizers of semisimple elements. This costs only
+\(O(1/q)\) on every commutator coset.
+Here is a uniform elementary argument. Project to the
+adjoint split group of dimension \(D\) and rank \(r\).
+A nontrivial Weyl element fixing an original torus
+point also fixes its adjoint image. If \(r=0\) there is
+no such Weyl element. Otherwise a rational maximal torus
+of the adjoint group has character lattice \(X_{\rm ad}\)
+with \(\mathbf F_q\)-point dual
+\(X_{\rm ad}/(q w_0-1)X_{\rm ad}\),
+where \(w_0\) has one of finitely many Weyl types
+(the inverse convention simply replaces \(w_0\)).
+For each \(w\ne1\) choose a fixed nonzero
+\(u=w(\lambda)-\lambda\) in \(X_{\rm ad}\).
+Then \(w(t)=t\) implies \(u(t)=1\).
+In a \(W\)-invariant Euclidean norm,
+\[
+         m u=(q w_0-1)x \quad\Longrightarrow\quad
+                   m\|u\|\ge(q-1)\|x\| .
+\]
+For nonzero \(m\), \(x\ne0\). The lattice has a
+positive lower norm on nonzero elements; hence the
+order of \(u\) in the finite quotient is \(\gg q\),
+uniformly in this finite collection. The quotient has
+order prime to the characteristic. Its dual has
+\(O(q^r)\) points, of which \(O(q^{r-1})\) lie in the
+kernel of \(u\). Summing over \(w\ne1\) gives the same
+bound. There are finitely many torus types and
+\(O(q^{D-r})\) rational maximal tori per type by the
+normalizer count. Hence at most \(O(q^{D-1})\)
+bad adjoint elements are in question.
+The image of an original commutator coset is a coset
+of the simply connected finite points in the adjoint
+finite group, of bounded index and size \(\gg q^D\).
+Its projection fibers are uniform (they are fibers of
+a homomorphism restricted to a coset).
+It follows that the additional bad proportion is
+\(O(1/q)\) in each original coset. This proves the
+strongly regular variant of (7), without identifying
+ordinary regular and strongly regular in groups with
+disconnected semisimple centralizers.
+
+For strongly regular reduction the actual maximal
+centralizer torus in the generic fiber is unramified and
+its Frobenius Weyl class is the one read from the residue
+torus. This is the smooth centralizer/transporter lifting
+argument of \cite[Lem.~5.1]{ZywinaSplit}; it applies to the
+chosen abstract reductive model. At good \(v\) retained
+for this comparison, the identified action on the actual
+root lattice is \(\psi_v\) up to \(W\)-conjugacy by
+Section~\ref{sec:marker} and the marked torus argument.
+Because \(\ell\) splits in \(M\), its coefficient
+decomposition group belongs to \(\Gal_M\) under the
+comparison embedding. Thus the event that the reduced
+Frobenius has the specified torus type guarantees
+\(\psi_v(\Gal_M)\cap\mathcal C\ne\varnothing\).
+
+\subsection{Averaging the independent finite tests}
+
+For all sufficiently large chosen \(\ell\), equation (7)
+with the above correction gives a lower bound
+\(\epsilon_{\mathcal C}>0\), independent of \(\ell\),
+on the probability of this event in \emph{every} coset of
+the restricted image. Choose \(N\) distinct such primes
+in the independent tail. On each coset of \(G_{K'}\)
+inside \(G_K\), the joint reduced image is a translate
+of the product of the independent restricted images.
+The probability that all \(N\) tests fail is at most
+\((1-\epsilon_{\mathcal C})^N\) on that coset.
+Averaging over the finite quotient \(\Gal(K'/K)\)
+gives the same bound on the original \(G_K\).
+Equivalently apply finite Chebotarev to the global
+conjugation-invariant failure event and average its
+finite-quotient parts. This is the coset-wise argument
+of \cite[Prop.~6.6]{ZywinaSplit}, with the present marked
+comparison in place of the rational-torus comparison.
+It is essential: a density-one result merely upstairs
+in \(K'\) would not cover every Frobenius coset in \(K\).
+
+For this fixed finite set of tests, remove their finite
+comparison exceptions and the fixed density-zero
+generic exceptional set. This does not alter the upper
+density bound. Now let \(N\) tend to infinity.
+The places where \(\psi_v(\Gal_M)\) misses
+\(\mathcal C\) have upper natural density zero.
+As \(W\) has finitely many conjugacy classes,
+outside a density-zero set it meets every class.
+By (3) it is a subgroup of \(W\), and by the transitive
+coset-action argument used above, it equals \(W\).
+This is the full relative Galois-group law for each fixed
+finite \(M/F_*\), with no absolute coefficient-action
+assumption in the relative-only interface. Under either of the two absolute based-action
+arguments, (6) provides the
+absolute upper bound and surjection onto \(\Delta\).
+Taking \(M=F\) for the lower bound proves that the full
+absolute image is \(W\rtimes\Delta\) at density one.
+All density arguments used finite sets of trials before
+passing to upper-density bounds. There is no union
+over infinitely many comparison exceptions.
+
+\section{Intrinsic fields, factorization and all-depth recovery}
+
+In the absolute interface, for \(v\) in its fixed
+density-one set \(D\) of the absolute
+and relative laws, \(F\subset L_v\) and \([L_v:F]=|W|\).
+Fix \(v_0\in D\) and take the \emph{one} extension
+\(M=L_{v_0}\) in the relative theorem.
+At a density-one set of \(v\)'s,
+\[
+              [M L_v:M]=|W|=[L_v:F].
+\]
+Thus \(L_v/F\) and \(M/F\) are linearly disjoint and
+\(L_v\cap L_{v_0}=F\).
+This recovers the intrinsic marker field by two unmarked
+ambient polynomials at generic places. It does not recover
+an artificially enlarged coefficient field.
+For any positive upper-natural-density set of places,
+subtract the density-zero exceptional set for a fixed
+preceding compositum and select another place.
+Induction provides a sequence of fields linearly disjoint
+over \(F\); their intersection, and hence the intersection
+of all generic fields in that set of places, is exactly \(F\).
+This proves the field-recovery portion of
+Corollary~\ref{cor:field}. The statement is fiberwise:
+we have not shown a uniform two-variable counting
+rate or the relative assertion for every \(M\) simultaneously.
+
+For both relative and absolute interfaces, on any
+fixed generic torus point \(t_v\), evaluation
+injects the weight lattice \(X\) into \(\Phi_v\).
+For any algebraic \(H\)-row \(R\), its distinct weights
+give distinct actual root values, with the prescribed
+weight multiplicities. Over \(M\) the action on them
+is the Weyl action just proved. Thus each orbit gives
+one irreducible polynomial factor of degree equal to
+the orbit size, and its exponent is the corresponding
+weight multiplicity. The splitting field of that row
+is an intermediate splitting field with group the image
+of \(W\) acting on this weight set. No transitivity is
+assumed for nonminuscule weights. This applies to
+all formal rows at the same generic \(t_v\);
+for each finite collection of actual coefficient
+comparisons their torus points agree there after
+deleting only the finite marker exceptions for those
+comparisons. Hence the actual all-depth law holds
+simultaneously at these comparisons.
+For the basic elliptic example the symmetric-square
+row has two extremal weights in one Weyl orbit and a
+middle weight in another, explaining the familiar
+quadratic and linear factors without implying
+irreducibility for general higher tensors.
+
+In the absolute interface every such formal row trace or
+polynomial coefficient lies in \(F\) on this generic set, as \(\Gal_F\) acts
+by the Weyl group. Conversely the single \(U\)-trace
+generates \(F\) there. This proves the remaining
+generic all-depth field assertion of Corollary~\ref{cor:field}.
+It is a density-one statement; without further
+information, infinitely many exceptional places are
+not ruled out and their traces need not be included
+in this field. We did not infer the existence of
+cofinite coefficient fields for all tensor rows merely
+from the marker's finite field.
+
+\section{The reciprocity bridge and the full intrinsic regular field}
+\label{sec:reciprocity}
+
+Here is precisely how the finite-word input follows
+from a strong reciprocity premise. Only the one
+specified positive word, or the two specified words
+in the single-vertex-orbit case, need be considered
+for this part. At each designated coefficient
+comparison assume that each \emph{actual} absolutely
+irreducible constituent of each of these words is
+matched by a cuspidal \(\mathrm{GL}\) automorphic
+representation with its actual raw pure Frobenius
+polynomials after a fixed weight normalization,
+cofinally. The constituents already exist at
+these local coefficient comparisons, as true
+geometric subquotients. There is no assumed
+tensor-product lifting of automorphic representations,
+or regularity assumption. The eigenvalues are
+algebraic, being roots of the rational whole-word
+polynomials.
+
+Within one pure word all constituents have the
+same pure weight. The normalized Satake polynomials
+use the same fixed positive real weight shift for
+all of them. The isobaric sum of cuspidal labels
+with their actual occurrence multiplicities
+therefore has the common normalized whole-word
+polynomial; isobaric strong multiplicity one
+\cite[Thm.~4.4]{JS} matches these multisets.
+At this fixed pure weight distinct actual
+irreducibles cannot share a normalized cusp,
+by Chebotarev and character uniqueness.
+This matches the true rows of every required
+word across comparisons, with multiplicities and
+cofinite raw traces. If two words have different
+pure weights compare them independently:
+the correct label is the pair of normalized cusp
+and pure weight (trivial and Tate rows can have
+the same normalized cusp). With the finite
+reconstruction proved above this suffices for the
+actual common marked group and the finite-word
+coefficient transport, not just for a conjectural
+semiring of formal labels.
+
+This use of strong reciprocity is conditional.
+An automorphic representation of the reference
+marker alone does not manufacture its actual local
+companions, much less the alternative genuine
+conjugates of Section~\ref{sec:sigma}.
+
+\paragraph{Obtaining the marker's finite field.}
+Suppose additionally that the reciprocity input is provided
+at \emph{every} comparison embedding at one reference prime
+(or that the corresponding finite conjugation and arithmeticity
+statements are independently available).
+Apply it to one rational word containing the marker.
+Changing the comparison by any algebraic Galois
+automorphism fixes the rational whole-word polynomials
+and their fixed weight normalizations. Isobaric strong
+multiplicity one therefore permutes the finite list
+of actual irreducible cusp labels in that word and
+gives equality of their conjugated cofinite algebraic
+trace profiles. This action is compatible with
+composition by character uniqueness.
+
+Here is the cofinite finite-field detail, already in
+\cite{AllDepth}'s fixed-reference argument.
+For each finite exceptional set of places, consider
+the subset of \(\Gal_\Q\) acting by some simultaneous
+permutation of these finite row profiles on every
+remaining reference good place. It is a closed subgroup:
+the permutation alternatives are finite,
+and each alternative is an intersection of closed
+algebraic-number equality conditions. Composition
+and inversion preserve the condition.
+The countable union over finite exceptional sets
+is the whole profinite group under the premise.
+By the Baire theorem one such closed subgroup has
+interior and hence is open. Choose finitely many
+coset representatives, and enlarge the exceptional
+set to include the finitely many places needed for their
+equalities. The resulting closed subgroup is now
+the whole group. Taking the kernel of the finite
+permutation action on this uniform tail gives
+an open subgroup fixing every retained value;
+hence these values are in a single finite number field.
+In particular this supplies the marker's finite
+cofinite trace field for Theorem~\ref{main}.
+Under the stronger input providing reciprocity
+for all tensor words, the same argument for finitely
+many character-ring generators supplies a common
+finite field for their traces and conjugates, and
+then all characters as polynomials in those
+generators. The finite-generation
+statement concerns the character \emph{ring}, not a
+claim that the irreducible semiring has finite
+positive generators.
+This is exactly the stronger all-depth coefficient
+bridge of \cite{AllDepth}; our single-marker theorem
+can use only the weaker input of one finite marker field
+instead. The use of all comparison embeddings is
+limited to the reference coefficient descent; the
+other primes require just their one true marked
+comparison. Ordinary cofinite matching of a nonregular
+row, without such an input, does not automatically give
+a finite coefficient field.
+
+\paragraph{Full intrinsic field and the regular intersection.}
+The following stronger conclusion is not obtained
+from the finite companion interfaces alone.
+Suppose the full reciprocity and comparison premise
+of \cite{AllDepth} is available for all words in
+\(V,V^\vee\), with every comparison embedding at
+the reference prime. Match the actual irreducible
+labels for each word by the same isobaric argument:
+one always keeps cusp and pure weight as a pair,
+with tensor weights adding and dual weights negating.
+The common polynomials of products and duals give
+the corresponding tensor multiplicities by isobaric
+uniqueness when these containing words also have
+reciprocity. Thus the full based semiring and its
+Galois label action are obtained in this stronger
+interface, with the connected reconstruction
+\cite{KLV} if desired.
+Under this stronger all-comparison premise, all row
+cofinite trace fields are finite and their actual
+Galois actions on labels are coherent.
+Indeed apply the finite-permutation argument to each
+rational containing word; uniqueness and tensor
+compatibility identify the action across words.
+Since it preserves \(V\), it acts through the finite
+group of based automorphisms of \(H,V\).
+Its kernel is exactly the subgroup fixing all the cofinite
+row fields. The generic marker in \eqref{eq:sep}
+has trivial stabilizer on the based automorphism group.
+Thus its field is already the compositum of the
+cofinite trace fields of every true row.
+With actual cofinite comparison for those other
+rows and their known finite cofinite fields, the
+same finite-marker descent in Section~\ref{sec:descent}
+also identifies the coefficient action on their
+generator fields and forces their field to be the
+marker's. We make neither claim for arbitrary
+uncompared deeper rows in the finite-word setting.
+Here the stronger cofinite field statement is justified,
+unlike the weaker density-one field recovery alone.
+
+In the language of Larsen--Pink \cite[\S8.1]{LP},
+let \(E_{\rm LP}\) be the intersection of the splitting
+fields of their \(\Gamma\)-regular Frobenius tori.
+We now show the exact identification \(E_{\rm LP}=F\)
+for the retained regular compatible set under the
+stronger full marking. Choose finitely many actual
+irreducible row characters generating
+\(\Q[X]^W\) as an algebra, allowing rational polynomial
+combinations; include their finite orbits under the
+actual Galois label action. By the finite-field
+argument just given, take one finite normal extension
+containing their cofinite coefficients and the
+fixed-kernel field of the based action. Enforce
+all their trace transport identities for finitely
+many representatives of this finite Galois group,
+deleting their finite reference exceptions.
+This ensures those identities for \emph{every}
+\(\sigma\) at the single reference comparison on one
+retained good set. It does not align exception sets
+at every coefficient prime.
+
+The \(\Gamma\)-regular condition of \cite[\S\S4.4--4.7]{LP}
+implies trivial \(\Gamma\)-stabilizer; full lattice
+evaluation is a sufficient generic condition for this
+regularity. Suppose \(\sigma\) fixes the ambient
+splitting field at any retained \(\Gamma\)-regular
+Frobenius point, so fixes \(t_v\) itself (the faithful
+weights generate \(X\)), even if the lattice evaluation
+is not of full rank. It then fixes all the retained
+generator trace values. By their Galois transport this
+says that \(t_v\) and its transform by the based
+action of \(\sigma\) have equal values of every invariant
+generator, hence belong to one \(W\)-orbit.
+Trivial \(\Gamma\)-stabilizer at this point forces the
+based action of \(\sigma\) to belong to \(W\), hence to be
+trivial. Consequently \(\sigma\in\Gal_F\).
+Thus every such regular splitting field contains \(F\).
+The generic density-one subset of these retained
+places has intersection \(F\) by Corollary~\ref{cor:field},
+which gives \(E_{\rm LP}=F\) on the retained regular set.
+With exact full retained-good comparisons this is
+the entire regular good-place set. With merely cofinite
+comparison, use the regular system after the specified
+finite reference exclusions. We do not add unverified
+exceptional places; Larsen--Pink explicitly warns
+that adding bad Frobenii can shrink the intersection.
+
+\section{Limits}
+
+Our conclusion concerns actual marked geometric
+compatible systems and their Frobenius eigenvalues.
+It does not classify abstract root data from weight
+multisets or from Weyl groups alone, prove an
+unconditional common group over \(\Q\), or settle
+semisimplicity, a general motivic projector theorem,
+or the Tate conjecture.
+The arithmetic marker criterion is generic and
+needs no exact separation of every semisimple
+point at a bad local place. The auxiliary formal
+depth theorem gives quantitative marker bounds
+but no bound on arithmetic companion existence,
+the count of rows, or quantitative Chebotarev
+rate here; we make no disconnected-group claim.
+The finite character comparison does not
+provide a global rational represented model, or
+all-depth cofinite or ramified-local compatibility.
+The underlying local torus counting, Frobenius-torus
+density and splitting-field disjointness principles are
+classical. The new structural step isolated here is
+the reduction to genuine finite positive-word companion
+data: a regular true irreducible already reconstructs
+the actual root datum, or a pair of small words supplies
+a linearly bounded identification in the single-orbit
+case. The finite field of one separator then yields the
+global based action through the actual finite-word
+coefficient transport, or through actual conjugate
+companions of only the regular mark, and thus the intrinsic
+Weyl-field law even without a represented rational form
+for the connected group.
+
+\begin{thebibliography}{99}
+\bibitem{LP}
+M.~Larsen and R.~Pink, On \(\ell\)-independence of algebraic
+monodromy groups in compatible systems of representations,
+\emph{Invent. Math.} 107 (1992), 603--636,
+especially \S\S4, 8--9.
+\href{https://people.math.ethz.ch/~pink/ftp/LP2.pdf}{Author scan}.
+
+\bibitem{JKZ}
+F.~Jouve, E.~Kowalski and D.~Zywina, Splitting fields
+of characteristic polynomials of random elements in
+arithmetic groups, \emph{Israel J. Math.} 193 (2013),
+263--307. \href{https://arxiv.org/abs/1008.3662}{arXiv:1008.3662}.
+
+\bibitem{ZywinaSplit}
+D.~Zywina, The splitting of reductions of an abelian variety,
+\emph{Int. Math. Res. Not.} (2014), 5042--5083,
+\href{https://pi.math.cornell.edu/~zywina/papers/Splitting.pdf}{Author version},
+Thms.~1.2, 1.5, Lemmas 3.2, 5.1, Prop.~6.6, Thm.~8.2.
+
+\bibitem{ZywinaMon}
+D.~Zywina, Determining monodromy groups of abelian varieties,
+\href{https://arxiv.org/abs/2009.07441}{arXiv:2009.07441},
+Thm.~6.1, Cor.~6.2, Lemma 8.3.
+
+\bibitem{BHL}
+A.~A.~Burungale, H.~Hida and S.~Lai,
+On the Frobenius fields of abelian varieties over number fields,
+\emph{Algebra Number Theory} 20 (2026), 577--601,
+Thm.~1.1.
+\href{https://arxiv.org/abs/2402.07935}{arXiv:2402.07935}.
+
+\bibitem{KZ}
+M.~Kisin and R.~Zhou, Independence of \(\ell\) for Frobenius
+conjugacy classes attached to abelian varieties,
+\emph{Ann. of Math.} 202 (2025), 1077--1156.
+
+\bibitem{Pink}
+R.~Pink, \(\ell\)-adic algebraic monodromy groups,
+cocharacters, and the Mumford--Tate conjecture,
+\emph{J. reine angew. Math.} 495 (1998), 187--237.
+
+\bibitem{PSW}
+S.~Patrikis, A.~Snowden and A.~Wiles, Residual
+irreducibility of compatible systems, \emph{Int. Math. Res.
+Not.} 2018 (2), 571--587,
+\href{https://arxiv.org/pdf/1605.03936v2}{arXiv:1605.03936v2},
+\S1.1 and Thm.~1.7.
+
+\bibitem{SerreInd}
+J.-P.~Serre, Un crit\`ere d'ind\'ependance pour une famille de
+repr\'esentations \(\ell\)-adiques,
+\href{https://arxiv.org/abs/1006.2442}{arXiv:1006.2442},
+Thm.~1 and \S3.2.
+
+\bibitem{AG}
+F.~Amadio Guidi, Independence of algebraic monodromy
+groups in compatible systems, \emph{Selecta Math.}
+27 (2021), 66,
+\href{https://arxiv.org/abs/1905.05028}{arXiv:1905.05028},
+Prop.~4.1, Cor.~4.4, Rem.~4.3.
+ 
+\bibitem{KLV}
+D.~Kazhdan, M.~Larsen and Y.~Varshavsky,
+The Tannakian formalism and the Langlands conjectures,
+\href{https://arxiv.org/abs/1006.3864}{arXiv:1006.3864},
+Thm.~1.2.
+
+\bibitem{JS}
+H.~Jacquet and J.~A.~Shalika, On Euler products and the
+classification of automorphic forms II, \emph{Amer. J. Math.}
+103 (1981), 777--815, Thm.~4.4.
+\href{https://www.math.columbia.edu/~hj/On%20Euler%20products%20II.pdf}{Scan}.
+
+\bibitem{AllDepth}
+\emph{One coefficient field for every tensor depth},
+accompanying working manuscript (conditional reciprocity
+and the fixed-reference cofinite fallback), 2026.
+
+\bibitem{DeligneWeil}
+P.~Deligne, La conjecture de Weil. I,
+\emph{Publ. Math. IHES} 43 (1974), 273--307;
+N.~Katz and W.~Messing,
+Some consequences of the Riemann hypothesis for varieties
+over finite fields, \emph{Invent. Math.} 23 (1974), 73--77.
+
+\bibitem{Tsuji}
+T.~Tsuji, \(p\)-adic \'etale cohomology and crystalline
+cohomology in the semi-stable reduction case,
+\emph{Invent. Math.} 137 (1999), 233--411.
+
+\bibitem{ChenMP}
+S.~Chen, Frobenius factorization and the Murty--Patankar
+conjecture, Hexagon preprint 2612.00059v1 (1 December 2026),
+Thm.~1.1.
+\href{https://hexagonmath.org/2612.00059v1}{Record}.
+
+\bibitem{LongNoModel}
+C.~D.~Long, Connected monodromy without a common rational
+representation, Hexagon preprint 2612.13014v1 (31 December
+2026), Thm.~1.
+\href{https://hexagonmath.org/2612.13014v1}{Record}.
+\bibitem{Depth}
+\emph{Sharp tensor depths for one separating irreducible
+character}, accompanying working manuscript, 2027.
+\bibitem{Kaveh}
+K.~Kaveh, A remark on asymptotic enumeration of highest
+weights in tensor powers of a representation,
+\emph{Bull. Iranian Math. Soc.} 41 (2015), 639--646,
+\href{https://arxiv.org/pdf/1002.1984}{arXiv:1002.1984v2}.
+\bibitem{Haines}
+T.~J. Haines, Structure constants for Hecke and
+representation rings,
+\emph{Int. Math. Res. Not.} 2003 (39), 2103--2119,
+\href{https://arxiv.org/pdf/math/0304176}{arXiv:math/0304176v1}.
+\end{thebibliography}
+\end{document}
+

@@ -22,12 +22,13 @@ These are working manuscripts, not journal publications. Read the hypotheses in 
 | --- | --- | ---: | --- |
 | [权重一的共同模型](monodromy/affine-packets.pdf) | Multiplicity-one descent · [TeX](monodromy/affine-packets.tex) | 15 | 完整群上的重数一；线性规模针对单包和可复用的共同来源。 |
 | [局部表示恢复](monodromy/marked-probes.pdf) | Marked probes · [TeX](monodromy/marked-probes.tex) | 15 | 局部参数的逐表示恢复有额外前提，不能自动推出整体同时共轭。 |
-| [单标记与分裂域](monodromy/single-marker-weyl.pdf) | One trace marker · [TeX](monodromy/single-marker-weyl.tex) | 12 | 共同标记和有限迹域是明确假设；密度一不等于所有素位。 |
+| [有限伴随数据与单标记](monodromy/finite-companions.pdf) | Finite companions · [TeX](monodromy/finite-companions.tex) | 17 | **推荐版本**。用实际对应表示的有限匹配条件恢复共同根数据，密度定理另有假设。 |
+| [单标记与分裂域（前版）](monodromy/single-marker-weyl.pdf) | One trace marker · [TeX](monodromy/single-marker-weyl.tex) | 12 | 共同标记和有限迹域是明确假设；密度一不等于所有素位。 |
 | [张量标记的最优次数](monodromy/separating-tensor-depth.pdf) | Separating tensor depth · [TeX](monodromy/separating-tensor-depth.tex) | 10 | 秩 r 的最坏界为 r(r+1)/2；选到标记不等于得到有理模型。 |
 
 ## 复核范围 · Verification
 
-- 九篇正文均提供 PDF 与独立 LaTeX 源码。使用含 Latin Modern 的 TeX Live，在对应目录运行三遍 `pdflatex -halt-on-error <name>.tex`。不同 TeX 环境可能产生不同 PDF 字节。
+- 各版正文均提供 PDF 与独立 LaTeX 源码。使用含 Latin Modern 的 TeX Live，在对应目录运行三遍 `pdflatex -halt-on-error <name>.tex`。不同 TeX 环境可能产生不同 PDF 字节。
 - [SHA256SUMS](SHA256SUMS) 记录此目录的文件版本。在本目录运行 `sha256sum -c SHA256SUMS` 可核对完整性。校验值不能证明数学结论正确。
 - Proofs and text were produced primarily with AI assistance. Separate AI checks and document builds are not human peer review or end-to-end formal proof. No priority claim is made.
 - 证明与写作主要由 AI 完成，经过独立 AI 复核。未经过人类同行评议，不声称全部经过形式化验证或全球首创。
