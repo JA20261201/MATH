@@ -1,0 +1,461 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SO}{\operatorname{SO}}
+\newcommand{\Gm}{\mathbf G_m}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\End}{\operatorname{End}}
+\title{Factor marks and connected subdirect monodromy\\
+\large A technical supplement to reconstruction from finite companions}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Suppose the actual connected algebraic monodromy groups of several
+Galois representations have already been identified individually,
+with their representations and specified factor labels.
+We show that finite factor-only observations can suffice to identify
+the connected group of their direct sum, with no mixed-word companion.
+The needed generic symmetry reduction is either to the Weyl groups
+(for factor-inner conjugacy) or to the represented-root-datum
+normalizers (for block linear conjugacy).
+The embedded joint maximal torus controls both diagonal gluing
+and the central subgroup by a Lie--Goursat argument.
+The resulting interface also works with density-one agreement, and
+with simultaneous positive upper-density agreement in the connected
+case. It is a geometric conjugacy criterion, not a coefficient-field
+descent or existence theorem for companions.
+\end{abstract}
+
+\section{The factor observation theorem}
+
+Fix an algebraically closed field \(k\) of characteristic zero and
+connected reductive groups
+\[
+ H_i\subset \GL(V_i),\qquad P=\prod_{i=1}^s H_i,
+\]
+with faithful indicated representations. Fix maximal tori \(T_i\)
+and put \(T=\prod_i T_i\).
+Write \(X_i=X^*(T_i)\), let \(\Omega_i\) be the ambient weight
+multiset, and use the finite groups
+\[
+ \Gamma_i=\Aut(X_i,\Omega_i),\qquad
+ W_i=W(H_i,T_i),\qquad
+ N_i=\{\gamma\in\Gamma_i:\gamma\text{ preserves the root datum}\}.
+\]
+Here preserving the root datum means preserving the roots,
+the dual coroots and their pairing, not necessarily a chosen
+positive system. In particular \(W_i\subset N_i\).
+Faithfulness means the weights generate \(X_i\) integrally.
+Choose subgroups \(W_i\subset L_i\subset N_i\), and finite lists
+of actual algebraic characters \(\chi_{i,j}\) of \(H_i\) satisfying
+\begin{equation}\label{stab}
+ \operatorname{Stab}_{\Gamma_i}(\{\chi_{i,j}\}_j\text{ pointwise})
+ \ \subset L_i .
+\end{equation}
+An empty list is allowed. The selected rows need not be irreducible,
+nor need they be invariant under every member of \(L_i\).
+
+\begin{theorem}[Factor-only transfer]\label{main}
+Let \(K\) be a number field. At each of two specified coefficient
+comparisons \(a=0,1\), we have finitely many actual continuous
+semisimple \(\ell_a\)-adic representations
+\(\rho_{a,i}\) of \(G_K=\Gal(\overline K/K)\), defined over finite local
+coefficient extensions, unramified outside finite sets.
+Make the chosen comparison of algebraic closures into \(k\).
+Assume the following.
+\begin{enumerate}
+\item The actual algebraic monodromy group of each \(\rho_{a,i}\)
+has already been identified by a factor change of basis with the
+same represented \(H_i\). Each selected row at that comparison
+is an actual algebraic representation of that factor with
+character \(\chi_{i,j}\) in the chosen identification.
+\item The actual monodromy group \(J_a\) of the direct sum
+\(\bigoplus_i\rho_{a,i}\) is connected.
+\item For each \(i\) the ambient Frobenius polynomials agree between
+the comparisons on a set of arithmetic places of density one,
+as do the specified selected character values. The lists and
+comparisons are finite and the equalities use the same coefficient
+embeddings. Alternatively, all these equalities may hold on
+\emph{one simultaneous} set of positive upper density.
+\end{enumerate}
+Then \(J_0,J_1\subset P\) are conjugate in
+\(\prod_i\GL(V_i)\) by matrices normalizing the fixed factor
+groups. If all \(L_i=W_i\), the conjugator can be taken in \(P\).
+\end{theorem}
+
+One uses either natural or Dirichlet density consistently.
+The hypothesis on factor identification is substantive: known abstract
+Lie types, or Frobenius data on unrelated auxiliary sheaves, do not give it.
+A finite actual companion reconstruction on each factor is one way
+to provide the input. The theorem does not construct such companions.
+Its point is that the next step, combining the factors, needs no
+additional \emph{mixed} probe.
+
+\section{The embedded torus determines the subdirect group}
+
+\begin{lemma}\label{torus}
+Let \(J,J'\subset P\) be connected reductive groups projecting onto
+each \(H_i\). If their maximal tori are \(P\)-conjugate, so are the
+groups. If their maximal tori are the same torus \(S\subset T\)
+which projects onto each \(T_i\), conjugation by an element of \(T\)
+suffices.
+\end{lemma}
+
+\begin{proof}
+After conjugating, assume the tori agree. The image of a maximal
+torus under a surjection of connected reductive groups is a
+maximal torus, so we can place the common torus in \(T\) as stated.
+
+Use Lie algebras, writing the ambient one as
+\[
+ \Lie P=\mathfrak z_P\oplus\bigoplus_{\nu}\mathfrak g_\nu ,
+\]
+where the \(\mathfrak g_\nu\) are its simple derived ideals.
+The index \(\nu\) runs over the simple slots of all factors.
+Put \(\mathfrak t=\Lie S\); let \(\mathfrak t_\nu\) be the Cartan
+of the simple slot induced by the corresponding factor torus.
+For \(\mathfrak j=\Lie J\), surjectivity to every factor gives
+\[
+ \mathfrak z(\mathfrak j)=\mathfrak j\cap\mathfrak z_P
+              =\mathfrak t\cap\mathfrak z_P.
+\]
+Its derived Cartan \(\mathfrak t_D\) is the projection of
+\(\mathfrak t\) onto \(\bigoplus_\nu\mathfrak t_\nu\).
+Both spaces are therefore the same for \(J'\).
+
+Every simple ideal of \(\mathfrak j^{\rm der}\) maps to a given
+\(\mathfrak g_\nu\) either by zero or by an isomorphism: its image is
+an ideal of the target, since the full map to the target is surjective.
+Two simple ideals cannot both map surjectively to one nonabelian
+simple target, since they commute. Each target is hit and no source
+ideal vanishes on all targets. Thus \(\mathfrak j^{\rm der}\) is a
+product of diagonal simple ideals, described by a partition of the
+slots into clusters and Lie algebra isomorphisms within each cluster.
+This is the usual Lie--Goursat argument.
+
+In this description
+\(p_\nu:\mathfrak t_D\to\mathfrak t_\nu\) is onto, and its kernel is
+the sum of the Cartans of the other clusters. Different clusters have
+nonzero Cartans, so two slots belong to the same cluster precisely
+when these kernels coincide. The embedded \(\mathfrak t_D\) therefore
+determines the partition. Choosing a representative \(\nu_0\) in
+each cluster, it likewise determines each gluing map on the Cartans:
+\[
+ \mathfrak t_{\nu_0}\xleftarrow[\sim]{p_{\nu_0}}
+ \mathfrak t_D/\ker p_{\nu_0}
+ \xrightarrow[\sim]{p_\nu}\mathfrak t_\nu .
+\]
+The two gluing Lie algebra isomorphisms for \(J,J'\) restrict to
+this same Cartan map. Their quotient fixes the target Cartan
+pointwise. Such an automorphism of a simple Lie algebra is
+conjugation by an element of the adjoint Cartan torus: the
+one-dimensional root spaces are scaled, and the root brackets
+give the root-lattice character relations. Lift these adjusting
+elements, independently for the simple slots other than their chosen
+cluster representatives, to the product derived maximal torus via
+its central isogeny onto the product adjoint maximal torus.
+This gives an element of \(T\) whose conjugation identifies the
+derived Lie ideals and fixes the common centre.
+
+The conjugated Lie algebras now agree. In characteristic zero the
+scheme-theoretic intersection of the connected subgroups is smooth,
+with Lie algebra the intersection of their Lie algebras. It has the
+full dimension; connectedness gives equality of the groups.
+\end{proof}
+
+In particular the diagonal outer gluing relative to fixed factor
+root labels is retained by the Cartan maps. The connected centre is
+\[
+ Z(J)^0=(S\cap Z(P))^0.
+\]
+Its saturated lattice is read from the actual embedded torus.
+Finite central identifications need not be added to the argument:
+the lemma compares the actual connected algebraic subgroups, not
+merely their abstract Lie algebras.
+
+\section{Separation in the factor tori}
+
+The group \(N_i\) is the action on \(X_i\) of the matrix normalizer
+of the represented pair \((H_i,T_i)\). Indeed, a normalizing
+matrix preserves the root datum and ambient weights.
+Conversely, a root datum automorphism is realized by a group
+automorphism preserving the torus; preservation of the weight multiset
+means that the ambient representation and its transform have the
+same formal character. Semisimple algebraic representations of a
+connected reductive group are determined by their characters.
+An intertwiner thus realizes the automorphism by a matrix normalizing
+the represented pair.
+
+\begin{lemma}\label{generic}
+Under \eqref{stab}, outside a proper \(W_i\)-invariant
+closed subset of \(T_i\), a point \(t\) has the following property.
+Any \(t'\in T_i\) with the same ambient characteristic polynomial
+and all the same selected character values lies in \(L_i t\).
+\end{lemma}
+
+\begin{proof}
+The torus map listing the ordered ambient weights embeds \(T_i\)
+as a closed subtorus of \(\Gm^{\dim V_i}\).
+Equal characteristic polynomials give a coordinate permutation of
+the two evaluated tuples. Remove all intersections of this subtorus
+with its coordinate-permuted translates for permutations that do
+not preserve the subtorus. There are only finitely many, each
+proper. Then the permutation induces some \(\gamma\in\Gamma_i\);
+repeated weights cause no problem.
+
+For any \(\gamma\notin L_i\), at least one of
+\(\chi_{i,j}(t)-\chi_{i,j}(\gamma t)\) is not identically zero by
+\eqref{stab}. Remove their simultaneous-zero locus for each such
+\(\gamma\). The finite union removed is proper, as is its
+\(W_i\)-saturation. The desired assertion now follows.
+\end{proof}
+
+The two ends of the symmetry reduction are useful to distinguish.
+For \(L_i=W_i\) one recovers factor Weyl orbits, for example by
+a separating regular irreducible marker.
+For \(L_i=N_i\) one need only exclude the ambient weight symmetries
+that do not preserve the represented root datum. In particular
+if \(\Gamma_i=N_i\), an empty marker list suffices.
+This assertion is not a method for recognizing the root datum
+from the unmarked spectrum alone: the root datum is a premise.
+
+\section{Proof and comparison quantifiers}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+The actual group \(J_a\) projects onto every \(H_i\), is connected
+by hypothesis and is reductive by semisimplicity.
+Conjugate the maximal joint torus into \(T\) by factor-inner
+conjugations, and write it \(S_a\).
+The factor bad loci from Lemma~\ref{generic} yield proper closed
+conjugacy-invariant subsets of the corresponding factor groups:
+use the semisimple conjugacy class morphism to \(T_i/W_i\).
+Their inverse images in \(J_a\) are proper by surjectivity.
+
+We use the classical algebraic Chebotarev density-zero assertion:
+a proper invariant algebraically closed subset of connected
+\(\ell\)-adic monodromy is hit at a density-zero set of primes
+\cite[\S\S 3--4 and Proposition 15]{Serre}.
+In this assertion the compact image is taken before the
+comparison of coefficient closures. Indeed, no coset of an open
+subgroup can lie in such a proper closed set, since the image
+of every open subgroup is Zariski dense in a connected
+algebraic envelope; on the compact \(\ell\)-adic analytic group
+the corresponding zero set has Haar measure zero.
+Approximating by finite-quotient conjugacy sets gives the density
+statement. Closed conditions after comparison use only finitely
+many coefficients and can be transported back to a finite local
+coefficient extension.
+
+For this fixed pair, intersect the finitely many matching sets
+in the density-one case, or use the simultaneous positive
+upper-density set in the alternative case. Discard the finitely
+many density-zero bad sets. At every remaining prime the
+semisimple parts admit representatives in \(S_0,S_1\) whose projections
+in the factors have matching observations. By Lemma~\ref{generic}
+these representatives have the same image under the finite quotient
+\[
+ q:T\longrightarrow T/\prod_i L_i .
+\]
+The quotient images \(q(S_a)\) are closed irreducible varieties.
+The common prime images are Zariski dense in each: the joint
+semisimple class morphism to
+\(\prod_i(T_i/W_i)\), followed by the indicated quotient, is
+regular and has image \(q(S_a)\). If these prime images lay
+in a proper closed subset of that image, its inverse image
+would be a proper invariant closed subset of the actual
+connected monodromy. This contradicts positive upper density
+by the same algebraic Chebotarev assertion.
+
+Consequently \(q(S_0)=q(S_1)\). On geometric points its
+inverse image is the union of the finitely many translates
+of \(S_0\) under \(\prod_i L_i\).
+Irreducibility puts \(S_1\) inside one translate; finiteness
+of the quotient map gives equal dimension and hence equality
+with that translate. The translating actions belong to \(N_i\)
+and are induced by normalizing matrices. For \(L_i=W_i\) they
+can be induced by elements of the \(H_i\) themselves.
+After these conjugations the joint tori are identical, and
+Lemma~\ref{torus} gives the result.
+\end{proof}
+
+The statement compares any fixed pair of supplied coefficient
+realizations. Density-one agreement for each of finitely many
+factor rows suffices; separate positive-density agreements
+without a simultaneous positive-density subset do not supply
+the stated input. In a family we can compare each supplied
+realization to one reference. There is no assertion of a single
+density-one arithmetic set working for infinitely many comparisons.
+Nor is there a claim of a common number-field represented form
+or an all-depth compatible system of mixed rows.
+
+\begin{corollary}[Neutral groups]\label{neutral}
+Assume the factor groups in Theorem~\ref{main} are connected
+and all the specified factor observations agree on density-one
+sets as in that theorem, but allow disconnected joint groups.
+The same conjugacy conclusion holds for their neutral components.
+\end{corollary}
+
+\begin{proof}
+For the fixed pair pass to a finite common extension \(K'/K\)
+killing both joint component actions. The factor groups are
+unchanged because they are connected. The good density-one
+matching sets lift to density-one sets of places above them of
+relative residue degree one: relative degree at least two
+contributes at most \(O(X^{1/2})\) underlying bounded-norm prime
+ideals up to constants depending on the extension, and the
+number of lifts of each exceptional prime is bounded.
+For Dirichlet density the relative degree at least two
+contributions are bounded as the parameter tends to \(1\);
+the lifted density-zero exceptions remain density zero.
+At the remaining unramified relative-degree-one places the
+restricted Frobenius observations equal the original ones.
+Apply the theorem over \(K'\).
+\end{proof}
+
+No uniform extension for infinitely many comparisons is claimed.
+The positive-density alternative in Theorem~\ref{main}
+cannot be used by this argument without a new assumption on the
+lifted set, which could miss the splitting places entirely.
+
+\section{Relation to prior results and scope}
+
+For genuine \(E\)-rational compatible systems in the setting of
+Hui--Lee \cite[Theorem 3.12]{HL}, the common joint torus and
+derived-torus chain up to product-linear conjugacy are already
+available. Their Corollary 3.13 transports a projection-isomorphism
+condition from one coefficient place to the others. Proposition 3.14,
+citing an earlier root-invariance criterion, compares root systems
+on a common derived torus; Proposition 3.15 uses a compatible
+adjoint auxiliary to implement that criterion. In our setting
+if every \(\Gamma_i=N_i\), the unmarked geometric conclusion
+for such compatible families is already obtained from the
+common-torus theorem and Lemma~\ref{torus}: a block linear
+conjugator of joint tori normalizes their projected tori, inducing
+weight permutations in \(\Gamma_i=N_i\). These can be replaced
+by actual factor normalizers. The finite observation argument
+allows weaker density hypotheses and the intermediate
+symmetry reductions when \(\Gamma_i\) is larger.
+Hui--Yu \cite[Proposition 6.7 and Corollary 6.11]{HY}
+use actual potentially automorphic adjoint \(A_1\) rows and
+such comparisons in a specific regular type-\(A\) setting.
+The adjoint method and joint formal character method are thus
+close antecedents, not new mechanisms here.
+
+Amadio Guidi \cite[Proposition 4.1, Corollary 4.4]{AG}
+obtains a split represented neutral group over a finite coefficient
+extension in his Lie-irreducible setting, at the specified primes
+where the neutral groups are unramified. Remark 4.3 explicitly
+identifies extension of the Lie-irreducible pieces of a single
+local representation to compatible systems as the nontrivial
+input, and describes potential automorphy and function-field
+Langlands as sources under suitable hypotheses.
+We start instead with actual represented factors at both
+comparisons and make no number-field descent assertion.
+The structural argument here is classical Lie--Goursat,
+familiar in arithmetic independence problems.
+The density argument uses Serre's algebraic Chebotarev method,
+not an independence hypothesis on distinct coefficient images.
+
+For example, the known non-CM elliptic factors with their
+standard \(\GL_2\) representations have \(\Gamma_i=N_i=W_i\).
+Their common determinant and any diagonal identifications
+are captured by the joint torus. Some of the factors can instead
+be actual symmetric powers \(\operatorname{Sym}^d H^1(E_i)\),
+\(d\geq 1\), with integral Tate twists. Their weight multisets
+are equally spaced affine lines, so their symmetries on the
+actual image lattice are at most reversal; the Weyl reflection
+realizes reversal. These examples require no mixed companion
+and permit finite central identifications or repeated underlying
+elliptic factors. The groups for independent elliptic curves
+are already classical, see Lombardo \cite{Lom}. The point
+is the reduction of input relative to a reconstruction that
+presupposes a new regular separating row of the entire joint
+mother, not a claim that classical methods fail for these curves.
+
+Even product-linear conjugacy of joint maximal tori alone
+is insufficient if a factor weight symmetry need not preserve its
+root datum. For \(r\geq3\), put
+\(B=\operatorname{Sp}_{2r}\), \(A=\SO_{2r}\), in their natural
+representations, with the same diagonal maximal torus.
+Take both factors \(H_i=B\times A\) represented by the block
+sum. Inside \(H_1\times H_2\) let \(J_0\) identify the two \(B\)
+slots diagonally and leave the \(A\) slots independent; let \(J_1\)
+identify the \(A\) slots and leave the \(B\) slots independent.
+Simultaneously swapping the two blocks in both factors sends
+the first joint maximal torus to the second. But
+\[
+ \dim J_1-\dim J_0=\dim B-\dim A=2r,
+\]
+so the groups are not conjugate even abstractly.
+The swap respects ambient weights but not roots.
+One can also use the irreducible tensor of the two natural
+representations, taking the faithful image
+\((B\times A)/\{(1,1),(-1,-1)\}\)
+in each factor; tensor flips give the same torus comparison
+and the same dimension discrepancy, since the added kernels
+are finite. These are abstract subgroup examples, not
+arithmetic compatible-system counterexamples.
+
+A distinction between the two conjugacy conclusions is
+necessary. In the abstract product
+\(\SO_{2n}\times\SO_{2n}\), \(n\geq3\), with natural
+represented factors, the graph of the identity and the graph
+of conjugation by a reflection in
+\(\operatorname O_{2n}\setminus\SO_{2n}\) have the same
+unmarked factor spectra under the graph parametrizations.
+They are conjugate by block linear matrices but not by
+the product of the two special orthogonal groups, since that
+would make the reflection automorphism inner.
+A factor highest-weight character changing under reflection
+distinguishes the marked orientations.
+This is an abstract algebraic warning, not a counterexample
+consisting of arithmetic compatible systems.
+The sufficient stabilizer condition need not be necessary
+for a particular realized arithmetic subgroup.
+
+In summary, the factor-only interface is useful when actual
+individual identifications and separating rows can be found
+without solving a mixed-tensor reciprocity problem. No new
+classification of arbitrary reductive groups, no all-place
+local compatibility, and no disconnected group reconstruction
+is asserted.
+
+\begin{thebibliography}{9}\small
+\bibitem{AG} F. Amadio Guidi,
+\emph{Independence of algebraic monodromy groups in compatible systems},
+Selecta Math. (N.S.) 27 (2021), article 66.
+\href{https://doi.org/10.1007/s00029-021-00657-y}{doi:10.1007/s00029-021-00657-y}.
+
+\bibitem{HL} C.-Y. Hui and W. Lee,
+\emph{Rectangular representations and \(\lambda\)-independence of
+algebraic monodromy groups},
+\href{https://arxiv.org/abs/2506.21941}{arXiv:2506.21941}.
+
+\bibitem{HY} C.-Y. Hui and J. Yu,
+\emph{Determining representations from type \(A\) irreducible formal characters},
+\href{https://arxiv.org/abs/2612.07125}{arXiv:2612.07125}.
+
+\bibitem{Lom} D. Lombardo,
+\emph{An explicit open image theorem for products of elliptic curves},
+\href{https://arxiv.org/abs/1501.04600}{arXiv:1501.04600}.
+
+\bibitem{Serre} J.-P. Serre,
+\emph{Quelques applications du th\'eor\`eme de densit\'e de
+Chebotarev}, Publ. Math. IHES 54 (1981), 123--201.
+\href{https://doi.org/10.1007/BF02698692}{doi:10.1007/BF02698692}.
+\end{thebibliography}
+\end{document}

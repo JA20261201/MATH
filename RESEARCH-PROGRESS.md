@@ -10,6 +10,8 @@
 
 ### 已复核 · Checked
 
+- [因子标记与联合单值群 / Factor marks](publications/2027-01-01/monodromy/factor-gluing.pdf)：已识别各个因子并满足标记条件时，不必另给混合张量伴随系统。联合群连通时可用同一正上密度集合上的比较；中性分量的推广保留密度一前提。这是有限伴随数据论文的技术补充。
+
 - [有限覆盖的选择性相容构型 / Selective configurations](publications/2027-01-01/geometry/SelectiveCoherentMonodromy.pdf)：同一连通覆盖上，对任意奇素数 p 和 d ≥ 2，两种选择都包含大小不超过 p−1 的全部非空子集，最大子集大小也同为 (p−1)^d，相容性结论仍可不同。图的团相容描述采用 [Koberda–Suciu，推论 6.3](https://arxiv.org/abs/2612.21043)。与下中心级数商的严格区分只在有限 CW 复形上主张。
 
 - [非正则系统的正则标记组 / Regular Hodge markers](publications/2027-01-01/monodromy/regular-marker-packets.pdf)：在给定的 s 因子椭圆曲线例族中，s ≥ 3 时，单个 Hodge–Tate 正则的不可约标记无法分离全部所需对称性；保留顺序的 s−1 个三维标记可以做到。
@@ -39,7 +41,6 @@
 
 - 伴随表示：秩二混合实嵌入情形的条件构造通过初审。二次扭曲分离已有 [Berger–Harcos](https://arxiv.org/abs/0707.1338) 和 [Mok](https://arxiv.org/abs/1109.5392) 的先例；不据此断言一般的几何来源或新系数处的 de Rham 性质。
 - 流形上的选择性构型：维数至少为 2 的连通光滑流形上的不动点比较通过了独立 AI 数学检查。这是 [Miller 定理](https://math.mit.edu/~hrm/papers/miller-sullivan-conjecture.pdf) 的应用，不是高维任意覆盖的分类。正检查同一有限维仿射覆盖能否处理任意多个标签。相关的 K 理论方法已有[循环群表示球面研究](https://ir.library.osaka-u.ac.jp/repo/ouka/all/67005/ojm54_04_647.pdf)作为先例。
-- 联合单值群：已识别各因子时，只用因子内部标记的充分条件通过数学初审。正在对照 [Hui–Lee 定理 3.12](https://arxiv.org/abs/2506.21941) 等先例。只讨论连通群或中性分量，不恢复非连通扩张。
 - 跨系数比较：已检查一个有限商上的误差判据。它未证明密度一的相等能自动推广到除有限个素位外处处相等。
 - 迹匹配密度：对照 Rajan 的强重数一定理，分别检查原基域和扩域后同构的条件。
 - 局部表示：已检查两类几何实现。指定地点的逐元素共轭不等于整体共轭，也不构成同一相容系在不同素数处失配的证明。
