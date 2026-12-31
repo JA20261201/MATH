@@ -8,6 +8,8 @@
 
 ## 2027-01-01
 
+**预印本公开记录 · Hexagon preprints**（2026-12-31，v1）：[图判据](https://hexagonmath.org/2612.13376v1)、[粗扩张判据](https://hexagonmath.org/2612.13377v1)、[秩二障碍](https://hexagonmath.org/2612.13379v1)、[四阶张量稳定性](https://hexagonmath.org/2612.13382v1)、[乘法张量与有序词](https://hexagonmath.org/2612.13386v1)。五篇均已公开，更新了[当日存档](publications/2026-12-31/README.md)中较早的收件状态。预印本公开不等于同行评审。All five versioned records are live; the December archive describes the earlier submission stage.
+
 ### 已复核 · Checked
 
 - [非中心核与交换子障碍 / Fusion and transporters](publications/2027-01-01/geometry/TransporterInflationCriteria.pdf)：对文中指定的有限群扩张族，给出二维、行列式平凡的连续分离判据。四元数群例子说明，核上的表示即使能分离标签且与共轭相容，交换子仍可阻止其在高维实现。图子群的商及严格等变丛的构造归于 [Lashof（1984）](https://doi.org/10.1215/ijm/1256046151)。
