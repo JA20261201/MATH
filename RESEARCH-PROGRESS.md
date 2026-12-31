@@ -10,7 +10,7 @@
 
 ### 已复核 · Checked
 
-- [有限覆盖的选择性相容构型 / Selective configurations](publications/2027-01-01/geometry/SelectiveCoherentMonodromy.pdf)：同一连通覆盖上，两种选择的最大子集大小相同，较小的子集也全部一致，相容性结论仍可不同。图的团相容描述采用 [Koberda–Suciu，推论 6.3](https://arxiv.org/abs/2612.21043)。与下中心级数商的严格区分只在有限 CW 复形上主张。
+- [有限覆盖的选择性相容构型 / Selective configurations](publications/2027-01-01/geometry/SelectiveCoherentMonodromy.pdf)：同一连通覆盖上，对任意奇素数 p 和 d ≥ 2，两种选择都包含大小不超过 p−1 的全部非空子集，最大子集大小也同为 (p−1)^d，相容性结论仍可不同。图的团相容描述采用 [Koberda–Suciu，推论 6.3](https://arxiv.org/abs/2612.21043)。与下中心级数商的严格区分只在有限 CW 复形上主张。
 
 - [非正则系统的正则标记组 / Regular Hodge markers](publications/2027-01-01/monodromy/regular-marker-packets.pdf)：在给定的 s 因子椭圆曲线例族中，s ≥ 3 时，单个 Hodge–Tate 正则的不可约标记无法分离全部所需对称性；保留顺序的 s−1 个三维标记可以做到。
 
