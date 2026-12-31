@@ -10,7 +10,9 @@
 
 ### 已复核 · Checked
 
-- [半单性有限证书何时存在 / Isotropic weights](publications/2027-01-01/monodromy/isotropic-weight-certificates.pdf)：在文中连通参考单值群、共同好位及晶体比较等假设下，加入单位条件的行列式检验出现二分：密度一的好位各自就够，或有同一组候选通过所有检验，任何有限组合都无效。后一种结果不说明表示不是半单的。区别于 [Böckle–Hui 的弱整除理论](https://link.springer.com/article/10.1007/s00208-025-03252-0)，这里还限制极化配对允许同时选取的权及其重数。跨系数推论单列假设。
+- [分离秩比较的非统一维数门槛 / Large-prime model thresholds](publications/2027-01-01/geometry/LargePrimeModelThresholds.pdf)：在一族连通覆盖上，底空间复维数为 2d−1，连续最小复秩固定为 2，代数与全纯最小秩均为 d，要求行列式平凡则为 d+1。这里群随 d 改变。仅让维数趋于无穷，不能代替[配套有界性定理](publications/2027-01-01/geometry/UniformOrbitTypeWidths.pdf)中每个群各自的充分高维条件。
+
+- [半单性有限证书何时存在 / Isotropic weights](publications/2027-01-01/monodromy/isotropic-weight-certificates.pdf)：在文中连通参考单值群、共同好位及晶体比较等假设下，加入单位条件的行列式检验出现二分：密度一的好位各自就够，或有同一组候选通过所有检验，任何有限组合都无效。后一种结果不说明表示不是半单的。区别于 [Böckle–Hui 的弱整除理论](https://link.springer.com/article/10.1007/s00208-025-03252-0)，这里还限制极化配对允许同时选取的权及其重数。跨系数推论单列假设。修订稿附录 B 补入可约极化表示的分类和三次上同调中的几何例子。
 
 - [有界分离秩与轨道类型 / Uniform widths and orbit types](publications/2027-01-01/geometry/UniformOrbitTypeWidths.pdf)：对每个群分别取充分高维的模型。在连续最小秩有统一上界的前提下，代数最小秩有统一上界，当且仅当不同的轨道同构类型数有统一上界。连通覆盖总满足这个类型数条件。非连通时，即使群为循环群，也可使连续最小秩固定为 2、代数最小秩任意大。限制行列式平凡时相应例子的连续最小秩为 3。
 
@@ -87,7 +89,7 @@
 
 ### 复核中 · In review
 
-- 分离秩的维数门槛：不同有限群分别取充分高维模型，和只要求模型维数沿一列例子趋向无穷，是两种不同的假设。正在核查能否用连通覆盖区分它们。
+
 
 
 
