@@ -33,6 +33,7 @@ These are working manuscripts, not journal publications. Read the hypotheses in 
 | [有限群扩张与统一配置提升](geometry/FrattiniInflationSeparators.pdf) | Finite Frattini inflation · [TeX](geometry/FrattiniInflationSeparators.tex) | 9 | 有限维数范围内可选同一扩张，适用于所有单连通目标。须区分实际分裂群与有效置换群。 |
 | [固定素数下的忠实覆盖分离](geometry/FaithfulMixedExponentSeparators.pdf) | Faithful finite monodromy · [TeX](geometry/FaithfulMixedExponentSeparators.tex) | 8 | 两生成 p 群忠实正则作用，连续分离秩至多 4 而代数秩无界；固定秩的平凡丛不能替代可变向量丛。 |
 | [有限层与离散扩张的截面判据](geometry/DiscreteInflationCriteria.pdf) | Discrete section criteria V2 · [TeX](geometry/DiscreteInflationCriteria.tex) | 9 | 在指定有限 p 群核及低阶同伦条件下，任意高骨架上的截面存在性等价于离散扩张上的整体截面存在性。 |
+| [非中心核与交换子障碍](geometry/TransporterInflationCriteria.pdf) | Fusion and transporters · [TeX](geometry/TransporterInflationCriteria.tex) | 8 | 核上可分离且共轭相容仍可能不够；二维行列式平凡的情形有精确判据。 |
 
 补充证明 · [二幂阶核的变形塔分类 / Two-primary towers](geometry/TwoPrimaryTowers.md). This is a supplement to the punctured-curve paper, not a separate submission.
 
