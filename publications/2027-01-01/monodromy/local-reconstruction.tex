@@ -1,0 +1,996 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=26mm,top=26mm,bottom=26mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr}
+\definecolor{ink}{RGB}{25,62,80}
+\definecolor{linkblue}{RGB}{13,83,111}
+\usepackage[colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue,
+ pdftitle={Local parameters from exact Frobenius traces},pdfauthor={}]{hyperref}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\parskip}{1.5pt}
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Local parameters from good traces}}
+\fancyhead[R]{\small\color{ink}Working paper \enspace / \enspace \thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Fr}{\mathrm{Fr}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Gal}{\mathrm{Gal}}
+\newcommand{\End}{\mathrm{End}}
+\newcommand{\Nm}{\mathrm N}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\SZ}{\mathsf Z}
+\newcommand{\SSS}{\mathsf S}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\orb}{\mathcal P}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Sw}{\operatorname{Sw}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\LQ}{L_Q}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\small\color{ink}\textsc{Arithmetic geometry}\hfill Working manuscript}
+\par\smallskip\noindent{\color{ink}\rule{\linewidth}{0.6pt}}
+\begin{center}
+{\LARGE\bfseries\color{ink} Local parameters from exact Frobenius traces\par}
+\vspace{5pt}
+{\large Conditional reconstruction of monodromy and labelled Hodge weights\par}
+\end{center}
+
+\begin{abstract}
+Suppose actual irreducible rows of a pure compatible system have
+cuspidal counterparts with full finite and infinite local
+compatibility in every coefficient comparison. Given sufficiently
+many exact good first traces, we compute the Frobenius-semisimplified
+Weil--Deligne parameters of the true rows at any finite set of
+places, including bad places. A finite global congruence quotient
+captures the finite Weil inertia action. Compatible local lifts
+give additional character targets for the global finite-ring
+search; algebraic degree, Newton-slope and purity bounds give
+finite candidate lists. Purity then determines monodromy from
+the underlying Weil representation. For labelled Hodge--Tate
+multisets we choose a different coefficient prime split in the
+base field and recover the tame digits of a residual inertia
+character in the Fontaine--Laffaille range. The local algorithms
+need no additional arithmetic observations. Their internal
+coefficient primes, congruence depths and running times are not
+bounded by the initial observation cutoff. All conclusions are
+conditional on the specified actual reciprocity inputs, not a
+proof of general reciprocity.
+\end{abstract}
+
+\section{The local conclusion and its hypotheses}
+
+Fix a number field $K$ and a supplied finite set $B$ of finite
+places, and put $R_B=\prod_{v\in B}\Nm v$. We use the full rational
+geometric words of \cite{Fields,Noisy}: tensor products, duals,
+integer Tate twists and direct sums within a weight of smooth
+projective cohomology, with bounded ranks, cohomological indices,
+numbers of operations and Tate twists. The source varieties have
+good smooth proper models outside $B$. Our input is a true
+semisimple subquotient, or a sum of pure such subquotients of
+known allowable weights, at an arbitrary original coefficient
+prime $\ell$. The mother words need not be given to the algorithm.
+We also allow a fixed finite diagram of ordinary tensor operations
+on its true irreducible types by enlarging the bounded format.
+All coefficient comparisons use one fixed algebraic closure of
+$\Q$; the embedding into a local algebraic closure can be
+chosen anew at a reference prime. Good Frobenius data are
+in the geometric convention.
+
+Here are the precise additional classical hypotheses. They are
+imposed on the true ambient words and the finite rows used, not
+on arbitrary false candidates in a congruence search.
+\begin{enumerate}
+\item[\textup{(R)}] At every coefficient comparison used, each
+actual absolute irreducible constituent of a pure ambient word
+has an actual unitary cuspidal counterpart over $K$. It matches
+at every retained good place after division of the raw spectrum
+by the same positive real $q_v^{w/2}$, where $w$ is the weight
+and $q_v=\Nm v$. Exact matching is required, not merely
+almost-everywhere matching. For full row fields at all depths,
+impose this for every comparison and every pure word in the
+given original tuple, as in \cite{Fields}.
+\item[\textup{(L)}] For each such correspondence impose actual
+classical local-global compatibility for the raw
+Frobenius-semisimplified Weil--Deligne pair $(r,N)$ at every
+finite place, including the potentially semistable Fontaine
+parameter above the coefficient characteristic. This includes
+the monodromy operator $N$, not just the underlying semisimple
+Weil character. The normalization is the raw parameter obtained
+from the unitary cusp by the designated weight shift (and
+any Tate twist already present in the word). Require the
+normalized parameters tempered in every coefficient comparison,
+so the raw WD pairs are pure of the corresponding weight.
+\item[\textup{(H)}] The labelled Hodge--Tate multiset at every
+embedding of $K$ into a local algebraic closure agrees with the
+infinite cusp parameter under the designated complex comparison,
+with the weight shift and conventions accounted for. Known
+integer bounds $L_0\le h_i\le U_0$ are available for every such
+embedding and each row under consideration.
+\end{enumerate}
+
+In particular, for geometric rational ambient words the
+algebraic conjugate bounds follow uniformly across all comparisons.
+One can instead work with more general pure compatible systems if
+one imposes the same bounds under every conjugate of the coefficient
+field. The effective theorem needs this uniform conjugate statement,
+not just purity in one complex embedding. We use absolute
+coefficients; a common field of good polynomials does not by
+itself give matrix models over its completions.
+
+These are classical hypotheses about actual automorphic and local
+objects. The public formal reciprocity statement in the MIT
+mirror of \cite{Challenge} distinguishes the cofinite matching,
+the finite Weil--Deligne and Fontaine clauses, and the labelled
+weight clause. We do not deduce that its definitions, or a report
+of a formal proof, imply all the classical assumptions above.
+In particular all ramified local statements here are conditional
+on \textup{(L)} and the Hodge statements on \textup{(H)}. For
+arbitrary nonregular geometric words no general automorphy result
+is assumed proved.
+
+\begin{theorem}[Finite local outputs]\label{main}
+Fix $K$ and the above geometric format and assume \textup{(R)},
+\textup{(L)}, \textup{(H)}. One exact raw first trace
+at each good absolute-degree-one place of norm at most
+$C(2R_B)^a$, omitting the original coefficient characteristic,
+suffices to compute:
+\begin{enumerate}
+\item for any finite list of finite target places, the
+Frobenius-semisimplified raw Weil--Deligne isomorphism classes of
+the true row representations, and in particular their monodromy
+Jordan types and graded monodromy multiplicities;
+\item the labelled Hodge--Tate multiset of each such row at
+every global embedding of $K$.
+\end{enumerate}
+For individual labels use the supplied actual composition length
+or the corresponding commutant integer, as in \cite{Profiles}.
+Alternatively that integer can be computed with the additional
+true-source analytic inputs of \cite{Fields,Common}. For a total
+representation no commutant integer is needed: in (1) compute its
+single-pure-weight pieces first, and in (2) one may compute the
+mixed-weight total directly. The finite outputs are coherent under
+one simultaneous labelling of the rows and their tensor relations.
+
+The constants in the original observation bound depend only on
+$K$ and the format, not the original coefficient prime or the
+finite target list. The internal local and global computations
+are terminating but have no asserted polynomial running time
+or polynomial internal norm bound. No matrix model over the
+global coefficient field, no filtered period module, and no
+integral-lattice identification is asserted.
+\end{theorem}
+
+Here and below we consider actual semisimplifications. A
+Frobenius-semisimplified local parameter means the usual WD pair;
+it keeps the nilpotent operator, unlike forgetting monodromy.
+If a target lies over the original $\ell$, its local output is
+obtained using the other realizations and actual compatibility,
+not by interpreting the original $\ell$-adic representation as
+unramified there.
+
+\subsection{Prior work and the exact increment}
+
+Classical local-global compatibility attaches the relevant local
+Weil--Deligne parameters in important regular algebraic cases,
+notably Taylor--Yoshida \cite{TY}, Caraiani \cite{Cara} and
+Barnet-Lamb--Gee--Geraghty--Taylor \cite{BLGGT}; the
+potential-automorphy decompositions of Patrikis--Taylor \cite{PT}
+have strong regularity and polarization hypotheses. Böckle--Hui
+\cite[Theorem 1.3]{BH} give common local realization fields for
+semisimple compatible systems, not arbitrary coherent all-prime
+row labels with finite local data. Our common row labels and
+coefficient fields are the conditional input and conclusion of
+\cite{Fields}. The global finite-ring comparison and coherent
+profile outputs are from \cite{Profiles}, based on the
+Faltings--Serre method.
+
+The implication of purity for determination of $N$ is classical
+\cite[Lemma 1.4(4)]{TY}. The local recovery of a Hodge multiset
+from tame inertia in a short crystalline range is the
+Fontaine--Laffaille theorem \cite[Section 5.1, Theorem 5.3(iii), p.~570]{FL}, recalled in \cite{CS,Caruso} and
+\cite{Fontaine}. We do not claim either as a new local theorem.
+A related gap principle of Ozeki--Taguchi
+\cite[Lemmas 3.1--3.2 and Theorems 1.1--1.3]{OT} uses congruence
+at a large coefficient prime and bounded Weil and Hodge data.
+The present construction has a different task: it infers actual
+finite target character data, using fixed initial global good
+observations and additional internal local targets chosen in
+a coherent finite quotient tower. We use no new analytic
+zero-free region, rationality of arbitrary automorphic cusps,
+or claimed historical priority.
+
+\section{Common local data and their arithmetic fields}
+
+Write $F$ for the finite common global field of all requested
+row polynomials (or of all depths under the stronger hypotheses
+of \cite{Fields}). We recall why local rationality requires more
+than choosing a common local Schur field.
+
+Actual constituentwise reciprocity and isobaric strong
+multiplicity one \cite{JS} identify the normalized cusp
+multiset of a full word in every coefficient comparison,
+since the aggregate matching is the same. Individual row
+labels coincide by character rigidity and strong multiplicity
+one, with multiplicities. Different pure weights are kept
+apart. The resulting action of algebraic coefficient conjugacy
+on all raw good row polynomials gives exactly the common finite
+Galois field. This is the transport step of \cite{Fields}.
+
+\begin{proposition}[Local transport and field of rationality]
+\label{localfield}
+Under the assumptions of Section 1, a fixed row has the same
+complexified raw WD$^{\rm F\text{-}ss}$ class at every finite
+place in every comparison respecting its global label.
+The coefficients of $\det(X-r_v(g))$ for every $g$ of the
+local Weil group belong to $F$, including ramified places.
+Its labelled Hodge multiset is independent of coefficient
+prime under the fixed global embeddings. Automorphisms fixing
+$F$ preserve it as a function of the base embeddings.
+\end{proposition}
+\begin{proof}
+The same normalized cusp is obtained in each comparison.
+Hypothesis \textup{(L)} identifies the raw finite parameter
+with the corresponding local cusp parameter with the fixed
+weight shift. Hypothesis \textup{(H)} identifies the labelled
+HT multiset with the corresponding infinite parameter.
+These identifications are made at the same local Weil group
+using fixed arithmetic/geometric conventions.
+For $\sigma\in\operatorname{Aut}(\C/F)$ compose the comparison
+with $\sigma$. The new row polynomials at every retained
+good place are the conjugates of the old, hence identical.
+Thus the normalized cusp is the same. The raw weight power
+used for normalizing good or bad parameters is again the
+same positive real power, not its abstract field conjugate.
+Comparison of the two actual raw WD pairs shows that
+$\sigma(r,N)$ is isomorphic after Frobenius-semisimplification
+to $(r,N)$. In particular each stated polynomial coefficient
+is fixed by every $\sigma$. The fixed field in $\C$ of
+$\operatorname{Aut}(\C/F)$ is $F$. This proves the arithmetic
+claim, including algebraicity of the coefficients.
+
+At an embedding $\tau:K\hookrightarrow\C$, change of comparison
+conjugates the label to $\sigma\circ\tau$, and the same argument
+identifies the relevant infinite parameter. For an automorphism
+not fixing $F$ but fixing the original rational data, the row
+is permuted as in \cite{Fields}; raw local parameters are
+conjugated and the Hodge multiset is transported along
+$\tau\mapsto\sigma\tau$. For automorphisms fixing $F$ the row
+permutation is trivial.
+\end{proof}
+
+This strengthens the common field of good polynomials to a
+field of rationality for the local WD equivalence classes.
+It does not prove existence of WD matrices over $F$. Nor
+does it provide common filtered $\phi,N$ modules: comparison
+of WD$^{\rm F\text{-}ss}$ omits filtrations and may omit
+nonsemisimple Frobenius data. The Hodge statements are labelled
+character data, not basis-level filtration data.
+
+\section{Finite target lists at a ramified place}
+
+Fix a pure row of rank at most $n$, weight $w$, and finite target
+place $v$ with residue characteristic $p$ and $q_v=p^{f_v}$.
+Choose auxiliary coefficient prime $\lambda=2$ if $p\ne2$ and
+$\lambda=3$ otherwise. By the bounded-degree good data and
+the field/trace comparison lemma in \cite{Profiles}, all
+actual rows admit models over a common effective finite
+local extension $E/\Q_\lambda$ of bounded degree at the chosen
+auxiliary prime. This is a local-model bound for a fixed
+finite list of ranks, not a claim of one model field
+simultaneously for every depth. Choose invariant lattices
+in the actual representations. Let $h$ be a known nonnegative
+upper bound for the absolute Hodge weights and $d$ a bound for
+$[F:\Q]$.
+
+\begin{lemma}[Raw local characteristic polynomials]\label{raw}
+Write $W_v$ for the local Weil group, $I_v$ for inertia and
+$\Phi$ for a geometric Frobenius lift. At any $g\in W_v$ the
+characteristic polynomial of the actual $\lambda$-adic
+$\rho(g)$ equals that of its underlying F-semisimple Weil
+part $r(g)$ in characteristic zero.
+\end{lemma}
+\begin{proof}
+By Grothendieck monodromy the conversion from $\rho$ to $(r,N)$
+on Weil elements amounts to multiplication by
+$\exp(t(g)N)$ in a fixed tame coordinate. Write $\nu(g)$ for
+the scalar in $r(g)Nr(g)^{-1}=\nu(g)N$.
+If $\nu(g)\ne1$, conjugation by $r(g)$ multiplies
+$\tr(r(g)N^j)$ by $\nu(g)^j\ne1$ for $j>0$, so the trace
+vanishes. If $\nu(g)=1$, $r(g)$ commutes with $N$ and
+$r(g)N^j$ is nilpotent. Hence again the trace vanishes.
+Therefore $\tr\rho(g)=\tr r(g)$. The same equality for
+each power of $g$ proves equality of characteristic
+polynomials by Newton identities. Frobenius-semisimplification
+of the Weil part leaves its character unchanged.
+\end{proof}
+
+For $g=u\Phi^j$ with $u\in I_v$ and $j\ge0$, we give finite
+candidate lists for the eigenvalues in Lemma~\ref{raw}.
+
+\begin{lemma}[Finite algebraic local candidates]\label{candidates}
+Every such eigenvalue $\alpha$ has absolute degree at most
+$nd$, $q_v^{jh}\alpha$ is an algebraic integer, and all its
+complex conjugates have modulus at most
+$q_v^{j(|w|+n-1)/2}$. For fixed $v,j$ this gives an effectively
+enumerable finite list containing every genuine eigenvalue.
+\end{lemma}
+\begin{proof}
+By Proposition~\ref{localfield} the characteristic polynomial
+belongs to $F[X]$, which gives the degree bound. At every
+rational prime different from $p$, use the corresponding
+actual comparison representation and Lemma~\ref{raw}. A
+continuous representation of a compact group preserves a
+lattice; its actual group-element eigenvalues are units.
+All coefficient comparisons are available, so this holds at
+every place of the eigenvalue field away from $p$.
+
+At coefficient characteristic $p$, the potentially semistable
+row becomes semistable over a finite Galois local extension
+$K'/K_v$. Its filtered $(\phi,N)$-module is weakly admissible.
+One does not need $K'$ to be effectively known. We recall the
+following elementary slope argument with the absolute HT
+bound $h$. The least Newton-slope subspace of the isocrystal
+is $\phi$-stable and $N$-stable: $N\phi=p\phi N$ means $N$
+lowers slopes by one, so on this subspace $N=0$.
+The induced filtration has weights between $-h$ and $h$;
+weak admissibility on this subobject gives least Newton
+slope at least $-h$. Apply the same argument to the dual to
+bound the greatest slope by $h$. These inequalities can
+equally be applied to the underlying $\Q_p$-representation
+of a local coefficient model, with all its Hodge weights.
+They do not impose weak admissibility after forgetting
+$N$; the subobject used is genuinely $N$-stable.
+See \cite[Sections 8.2--8.3]{BC} for the weak-admissibility
+and slope conventions.
+
+Take a positive power $g^M\in W_{K'}$. Over this semistable
+extension the raw Weil inertia is trivial and $r(g^M)$ is
+given by the appropriate power of the linear Frobenius
+of the semistable module, up to the fixed inverse convention.
+Its unramified exponent over $K_v$ is $jM$; the corresponding
+power has absolute $p$-adic eigenvalue valuations at most
+$f_v jMh$ (the residue degree of $K'$ cancels on using the
+normalized Newton slope). Dividing by $M$ gives
+$|v_p(\alpha)|\le f_v jh$ with $v_p(p)=1$. This holds for
+all $p$-adic embeddings in the premise. Together with the
+preceding prime-to-$p$ unit statement it proves integrality
+of $q_v^{jh}\alpha$.
+
+Finally, normalized tempered parameters have bounded Weil
+parts and algebraic $\mathrm{SL}_2$ strings under local
+Langlands. Raw Frobenius eigenvalue moduli are
+$q_v^{(w+s)/2}$ for integers $|s|\le n-1$. This is the
+purity convention of \cite[Lemma 1.4(3)]{TY}, with the
+raw factor of weight $w$. To handle $u\Phi^j$, take a
+positive power for which $\Phi^{jM}$ centralizes the finite
+Weil inertia image. Then $r(g)^M=r(u')r(\Phi)^{jM}$ with
+a commuting finite-order factor $r(u')$. Its eigenvalue
+moduli equal those of $r(\Phi)^{jM}$, yielding the claimed
+bound. For $j=0$ the eigenvalues are roots of unity. The
+same argument in all comparisons bounds all complex
+conjugates, by the hypothesis of Section 1.
+
+For the explicit list enumerate monic integral polynomials
+of degrees $a\le nd$ whose coefficient of $X^{a-i}$
+has absolute value at most
+$\binom ai q_v^{ij(h+(|w|+n-1)/2)}$. Take their algebraic
+roots divided by $q_v^{jh}$. The integral minimal polynomial
+of $q_v^{jh}\alpha$ occurs in this finite enumeration.
+\end{proof}
+
+The assertion uses neither purity alone at one complex embedding
+nor a bound on tame conductor. The integrality step uses
+compatibility at all coefficient primes, including $p$,
+and the Hodge-slope bound. Without such arithmetic candidate
+lists, exact character equality alone does not give the
+finite output algorithm below.
+
+\section{Actual local targets in the global finite-ring search}
+
+We now replace unknown local matrices by a finite list of
+actual group-element targets. All arithmetic in this section
+uses fixed auxiliary $\lambda,E$.
+
+\subsection{A finite quotient for Weil inertia}
+
+\begin{lemma}\label{inertia}
+Let $S=B\cup\{v:v\mid\lambda\}$. There is a computable finite
+Galois extension $L_*/K$ unramified outside $S$ such that the
+finite Weil inertia part of every actual row of bounded rank
+under consideration at auxiliary $\lambda$ factors through
+the corresponding inertia group of $L_*/K$.
+\end{lemma}
+\begin{proof}
+Take $c=2$ when $\lambda=2$ and $c=1$ when $\lambda=3$;
+thus $c>1/(\lambda-1)$. If $u\in I_v$ acts trivially modulo
+$\lambda^c\OO_E$ on an actual stable lattice, every eigenvalue
+of $\rho(u)$ differs from one by an element of valuation
+at least $c$ with $v_\lambda(\lambda)=1$, by integrality of
+$(\rho(u)-1)/\lambda^c$. By Lemma~\ref{raw} these are the
+eigenvalues of $r(u)$, roots of unity since Weil inertia
+is finite. No nontrivial root of unity differs from one by
+valuation $>1/(\lambda-1)$: prime-to-$\lambda$ nontrivial
+roots have valuation zero, and a primitive $\lambda^a$th
+root has valuation of its difference
+$1/(\lambda^{a-1}(\lambda-1))$. Thus every eigenvalue is one.
+Finite-order semisimplicity implies $r(u)=1$.
+
+The actual global reduction modulo $\lambda^c\OO_E$ cuts
+out a field of degree at most
+$M=|\GL_n(\OO_E/\lambda^c\OO_E)|$, unramified outside $S$.
+Smaller ranks embed in the displayed group. Take the
+compositum $L_*$ of all finite Galois extensions of $K$
+of degree at most $M$ unramified outside $S$. This is a
+finite effective enumeration by the local different bound
+and Hermite--Minkowski as in \cite{Profiles}. It contains
+every actual reduction field, so the finite Weil inertia
+of each row factors through its inertia group.
+\end{proof}
+
+It is important that the ideal is generated by the rational
+power $\lambda^c$, not a small power of a possibly highly
+ramified uniformizer of $E$. This avoids an extra hypothesis
+bounding finite local conductor or tame inertia order.
+
+\subsection{Compatible local lifts}
+
+Let $G_{K,S}$ be the maximal quotient of the global Galois group
+unramified outside $S$ at finite places. To describe targets
+in $G_{K,S}$, enumerate an increasing cofinal tower
+$L_i/K$ of finite Galois fields unramified outside $S$, starting
+with $L_*$. For example at each degree cutoff composite the
+finite enumerated list; this is effective by the same
+discriminant bound. Choose a compatible prime above $v$ at
+each stage by factorization and prolongation of the previous
+prime. Each decomposition group and inertia group of these
+chosen primes is finite and computable. Inertia restricts
+surjectively from a higher stage to a lower. The same holds
+for the coset consisting of elements acting by geometric
+Frobenius on the finite residue field: lift any element
+in the lower group, then adjust by the kernel, which
+surjects onto the relative residue Galois group. Choose
+a deterministic prolongation at every finite step.
+
+In $L_*$ choose one lift $u_i$ for every element of its
+inertia group at the chosen prime, and a geometric Frobenius
+coset element $\Phi$. Prolong all these choices. They
+define elements of the actual inverse limit $G_{K,S}$.
+Moreover they have preimages in genuine absolute local
+inertia and in the geometric Frobenius coset of the local
+Weil group, respectively. To see the latter point, at every
+finite stage an element of the finite Frobenius coset
+admits a lift with exact unramified exponent $-1$ in
+$\widehat{\Z}$ (for the geometric convention): adjust any
+lift by the kernel, whose residue image is the multiple of
+the local residue degree. The preimages satisfying that
+exact unramified exponent are compact nonempty nested
+sets, hence intersect. The inertia assertion is identical
+with exponent zero. Throughout the construction consistent
+choices of primes amount to one local decomposition map;
+any preimages inducing the same global elements have
+identical images under every representation in the search.
+This treats the ramified-lift ambiguity, rather than
+mistaking any arbitrary absolute lift for a Weil
+Frobenius element.
+
+For an arbitrary finite Galois quotient encountered by
+the finite-ring comparison, find a sufficiently large tower
+stage containing its field, and compute the restriction
+of the chosen compatible elements. Hence all the target
+elements $u_i\Phi^j$ are effectively evaluable in each
+finite quotient used in the comparison.
+
+\subsection{Adding these targets to profile completion}
+
+For each genuine row use the finite target set
+\[
+               u_i\Phi^j,\qquad 0\le j\le 2n-1 ,
+\]
+where $n$ bounds its rank and $u_i$ includes the identity.
+By Lemma~\ref{candidates} every target characteristic
+polynomial has a finite exact candidate list (enumerate
+bounded-size root multisets). In the coherent profile search
+of \cite{Profiles}, append these target assignments and
+impose their characteristic-polynomial congruences on the
+actual homomorphisms in every finite residue ring. The
+coefficients of candidate polynomials may require a larger
+comparison field; use it only for coefficient congruences,
+not for the representation matrix search. The genuine
+candidate still exists. Every assignment persisting at
+all depths gives actual integral lifts by the finite
+branching tree argument. The existing comparison of good
+traces identifies their semisimplifications; for individual
+rows the supplied absolute length or commutant integer
+forces precisely the true irreducible labels as in that
+theorem. For a total polynomial one column suffices.
+Characteristic polynomials on any actual group element agree
+under absolute semisimplification. Thus every false local
+assignment fails at a finite depth, and the correct one
+is eventually the only output up to the common label
+permutation. We have not assumed that a false candidate
+lift is geometric, pure or automorphic. The hypotheses
+are used to supply finite lists containing the true data,
+not to test automorphy of competing lifts.
+
+\section{What the local table determines}
+
+Write $I_*$ for the finite inertia group used in
+Lemma~\ref{inertia}. Every true underlying F-semisimple
+Weil representation is an ordinary semisimple representation
+of the resulting quotient of $I_*\rtimes\langle\Phi\rangle$.
+Indeed a power of the semisimple $r(\Phi)$ commutes with
+finite inertia; on each eigenspace of that central power
+one can scale $r(\Phi)$ by a scalar so that it has finite
+order. Complete reducibility follows from finite-group
+complete reducibility in characteristic zero.
+
+The computed traces on $u_i\Phi^j$ with $0\le j\le2n-1$
+determine the underlying Weil representation. For a fixed
+inertia element, the trace sequence as a function of $j$
+satisfies the recurrence given by the characteristic
+polynomial of $r(\Phi)$, with nonzero constant term.
+The difference of two candidate sequences therefore
+satisfies a recurrence of degree at most $2n$ with
+nonzero constant term. Equality on the stated initial
+interval implies equality for all positive and negative
+integers $j$. Hence the characters agree on all elements
+of the Weil quotient and semisimple character rigidity
+gives isomorphism.
+
+Now use purity: Taylor--Yoshida \cite[Lemma 1.4(4)]{TY}
+prove that for fixed semisimple Weil representation $r$,
+there is at most one choice of $N$ up to equivalence
+making $(r,N)$ pure. Our actual parameters are pure by
+\textup{(L)}. The finite table thus determines the full
+WD$^{\rm F\text{-}ss}$ pair, including the monodromy
+operator up to isomorphism. This is not a use of
+Artin holomorphy or weight-monodromy for arbitrary
+geometric representations without the tempered local
+premise.
+
+\begin{corollary}[Jordan and filtration data]\label{jordan}
+From just the characteristic polynomial at $\Phi$
+one computes the dimensions of the graded monodromy
+filtration and all ranks of powers of $N$.
+\end{corollary}
+\begin{proof}
+Let $m_s$ be the number of eigenvalues at $\Phi$ of
+modulus $q_v^{(w+s)/2}$, with $m_s=0$ outside
+$|s|\le n-1$. Purity identifies the weight filtration with
+the monodromy filtration centered at $w$. Each Jordan
+block of length $a$ contributes the sequence of
+displacements $-a+1,-a+3,\ldots,a-1$, once each.
+Consequently the number of blocks of length $a$ is
+$m_{a-1}-m_{a+1}$, and
+\[
+       \operatorname{rank} N^j
+          =\sum_a \max(a-j,0)(m_{a-1}-m_{a+1}).
+\]
+The root-modulus tests are exact algebraic comparisons
+($|\alpha|^2=q_v^{w+s}$). We obtain the filtration ranks,
+not particular basis subspaces.
+\end{proof}
+
+\begin{corollary}[Algebraic representative]\label{matrices}
+The local output can, if desired, include actual representative
+matrices over an algebraic closure of $\Q$ for the
+WD$^{\rm F\text{-}ss}$ pair on the chosen finite quotient
+and Frobenius lift.
+\end{corollary}
+\begin{proof}
+The multiplication table of $I_*$ and conjugation by
+$\Phi$ are known in the chosen finite field $L_*$. Impose
+polynomial equations on matrices representing its finite
+group relations and the Frobenius conjugation relations.
+Require invertibility with extra inverse variables and
+require the Frobenius matrix to admit a diagonalization
+with the known eigenvalue list. Impose the specified
+finite trace table. Add $N$ with $N^n=0$, commuting
+with inertia and satisfying $\Phi N\Phi^{-1}=q_v^{-1}N$
+in the geometric convention used throughout.
+
+Using the diagonalization, divide the eigenvalue
+coordinates into their known weights. Require the maps
+$N^i$ between the weight $w+i$ and $w-i$ subspaces to
+be isomorphisms for all $i>0$, by determinant or rank
+conditions, and the required vanishing on absent grades.
+These are finite polynomial conditions and inequations
+over algebraic numbers; they enforce the pure monodromy
+condition. The actual parameter is a solution over $\C$.
+By the Nullstellensatz (encode inequations with inverses)
+the system has a solution over an algebraic closure of
+$\Q$. Enumerate algebraic candidate matrix tuples until
+a solution is found, using exact arithmetic. The trace
+table and purity uniqueness identify it with the true
+F-semisimple WD class. No computational bound follows,
+and the representative need not be defined over $F$.
+\end{proof}
+
+For a mixed-weight input first recover its true good
+polynomials and separate pure blocks by their distinct
+root moduli; then apply this procedure to each pure total
+or to its individual pure rows. Purity uniqueness is
+not asserted for an arbitrary mixture. The direct sum
+of the true pure WD pieces gives the actual total.
+
+\section{Labelled Hodge weights from residual inertia}
+
+Local WD data do not by themselves determine the HT
+multiset. For example, over $\Q_p$ let a two-dimensional
+filtered module have $\phi=\operatorname{diag}(p,-p)$
+and $N=0$. Both the filtration of weights $(1,1)$ and
+a filtration of weights $(0,2)$ whose high line is neither
+eigenline are weakly admissible. Total Hodge and Newton
+degrees equal two, and the induced Hodge degree on an
+eigenline is respectively one or zero, at most its Newton
+degree one. By the weak-admissibility theorem of
+Colmez--Fontaine (see \cite{BC}) both come from crystalline
+representations. They have the same pure WD pair but
+different HT multisets. This is a local example, not
+a counterexample to global compatibility.
+
+We use actual auxiliary crystalline realizations and residual
+tame inertia to reconstruct labelled HT weights, using a
+classical local theorem and the same global finite output
+procedure.
+
+\subsection{A split auxiliary prime}
+
+Choose a rational prime $p$ split completely in $K$,
+avoiding rational primes below $B$, distinct from $2,3$
+and the original coefficient characteristic, and large enough
+that $U_0-L_0\le p-2$. One can find it by prime enumeration
+and testing splitting; existence follows from Chebotarev.
+All $K_v$ for $v\mid p$ are $\Q_p$.
+The actual row at coefficient prime $p$ is supplied by
+transport. At any such $v$, another coefficient prime gives
+an unramified row because its ambient has good reduction.
+Actual local compatibility identifies its unramified
+WD pair with the potentially semistable $p$-adic local row,
+including $N=0$. The latter is crystalline: the criterion is
+that its potentially semistable WD parameter is unramified
+with zero monodromy, see \cite[Example 1, Proposition (i)]{Fontaine}.
+Frobenius-semisimplification retains precisely this inertia and
+monodromy condition. Bare cofinite good matching without
+above-$p$ compatibility would not prove it.
+
+Use the convention that the cyclotomic character has
+Hodge--Tate weight $+1$ (invert signs for the opposite convention).
+Twist the row by its $-L_0$ power to put all weights in
+$[0,p-2]$, remaining crystalline. This is a known
+transformation of good trace data and residual inertial
+characters, not a new unknown. Fontaine--Laffaille equality
+in the unramified crystalline short range \cite{FL,CS,Caruso} says that for
+a stable $\Z_p$-lattice the multiset of HT weights is
+the multiset of tame inertia digits of its mod-$p$
+semisimplified residual inertia. This standard local
+result is recalled in \cite[introduction]{CS}, \cite[p.~80]{Caruso} and
+\cite[Example 1, Remark (ii)]{Fontaine}. Our range and
+crystalline hypothesis are essential; no such equality
+is assumed for general semistable noncrystalline rows.
+
+\subsection{Local coefficients and the labelled embedding}
+
+Use the effective local coefficient enlargement $E/\Q_p$
+from \cite{Profiles} for this finite family and its true
+rows. Let $T$ be a stable $\OO_E$-lattice, $e_E,f_E$
+the ramification index and residue degree of $E$. Here
+$K_v=\Q_p$, so the de Rham filtration of an $E$-linear
+row is an $E$-linear filtration over the local base $\Q_p$.
+After scalar extension of coefficients its graded
+dimensions are unchanged. Thus the underlying
+$\Q_p$-representation has the same HT multiset repeated
+$[E:\Q_p]=e_Ef_E$ times, not arbitrary different
+Hodge multisets for different coefficient embeddings.
+
+The underlying $\Z_p$-lattice $T$ modulo $p$ has the
+filtration by its uniformizer powers with $e_E$ successive
+copies of $T/\varpi_E T$ viewed over $\F_p$. Extending
+residue coefficients to $\overline{\F}_p$ gives $f_E$
+Frobenius conjugate copies, which cyclically rotate
+tame digit strings and hence preserve their multiset.
+The Fontaine--Laffaille equality on the underlying
+$\Q_p$-representation therefore recovers the original
+row multiset by dividing digit multiplicities by
+$e_Ef_E$. Equivalently work directly with the absolute
+residual eigenspectrum of the $E$-linear row as below.
+
+Choose an effective algebraic embedding
+$j:\overline\Q\hookrightarrow\overline\Q_p$ on the finite
+fields needed (including the coefficient label field
+and a normal closure of $K$), and a comparison
+extending its algebraic inverse. A global embedding
+$\tau:K\hookrightarrow\overline\Q$ determines the place
+$v\mid p$ via $j\circ\tau$. Since $p$ splits completely,
+these embeddings correspond bijectively to the split
+places and the local base there is $\Q_p$. Choose the
+row with coefficient embedding $j|_F$, by the common
+good-polynomial labels of Section 2. The recovered
+local multiset at the indicated $v$ is the one indexed
+by $\tau$ under the chosen comparison. Only finite
+algebraic embeddings must be computed; no effective map
+on a transcendence basis of $\C$ is required. Comparison
+equivariance and Proposition~\ref{localfield} identify
+this label at every other coefficient prime.
+
+\subsection{A fundamental-character target}
+
+Let $n$ bound the requested absolute row ranks, put
+\[
+             d_* = \lcm(1,\ldots,n),\qquad M=p^{d_*}-1.
+\]
+Residual semisimplified inertia is trivial on wild inertia:
+a normal $p$-group acts trivially on each simple module
+in characteristic $p$. Tame inertia characters in the
+residual spectrum are permuted by raising to the $p$th
+power, since at $K_v=\Q_p$ Frobenius has this action on
+tame inertia (inverse with geometric convention).
+Characteristic polynomials are unchanged by inertia
+semisimplification. Thus every orbit length $d$ is at
+most $n$, and its tame eigenvalue orders divide
+$p^d-1$, hence $M$. This is true even if $E$ has larger
+residue degree.
+
+Fix the fundamental tame character of level $d_*$,
+\[
+       \theta_{d_*}(a)=\overline{a(p^{1/M})/p^{1/M}} .
+\]
+It takes values in the multiplicative group of the
+finite residue field of size $p^{d_*}$. Choose an inertia
+element $a$ for which that value $\zeta$ is primitive
+of order $M$. This choice is made EFFECTIVELY as a
+target in every global quotient: use the auxiliary
+global normal field $K(\mu_M,p^{1/M})/K$, choose a prime
+over the split place $v$, and a finite inertia element
+acting on the root by a primitive root of unity.
+The corresponding local extension is tame of inertia
+order $M$ over the unramified extension containing
+$\mu_M$. Its inertia maps onto the fundamental
+character image. Start the compatible tower construction
+of Section 4.2 with this auxiliary field and composite
+it with all finite fields of the candidate quotient
+enumeration. It need not be unramified outside the
+candidate support: this field is used ONLY to specify
+one target element, not allowed as extra ramification
+in the candidate representations. Choose compatible
+primes and inertial lifts by finite surjectivity.
+Evaluating the chosen target in any candidate quotient
+is then an actual restriction, not an abstract finite
+group identification of inertia. The compactness
+argument from Section 4.2 supplies an absolute local
+inertia lift with the designated fundamental character.
+
+\subsection{Computing residual polynomials at the target}
+
+At the auxiliary $p$, invoke the coherent comparison
+with its fixed effective local coefficient field $E$ and
+finite good comparison set as in \cite{Profiles}. Those
+good data are computed as targets of the previous
+fixed-prime $2,3$ exact observation algorithm
+\cite{Fields}, not observed anew. Use common exact
+distinguishing targets to align rows, deleting the
+other auxiliary characteristic if needed by the
+one-extra-prime comparison lemma. The observations about
+the original coefficient characteristic are not changed:
+compatible polynomials there, when needed as internal
+targets at another prime, are outputs of the earlier
+algorithm. For total weights a one-column comparison needs
+no decomposition integer; for labelled rows use actual
+commutant dimensions or composition length as before.
+
+Add the residual characteristic polynomial of the
+chosen element $a$ to each finite output assignment.
+There are finitely many polynomials over the residue
+field of $E$ of the prescribed degree. At every congruence
+depth impose its reduction modulo $\varpi_E$ at $a$
+by evaluating the actual finite quotient and target
+image. The coefficient embedding identifies the residue
+field within $\overline{\F}_p$. A true stable lattice
+survives at every depth. If an assignment persists for
+all depths the finite-branch argument yields actual
+$p$-adic representations satisfying the good comparison.
+Their characteristic-zero semisimplifications are the
+true total or the true coherently labelled rows.
+Characteristic polynomials of a group element are
+independent of characteristic-zero semisimplification
+and stable lattice. Their integral coefficients therefore
+have a uniquely determined reduction modulo $\varpi_E$.
+This also determines the residual inertia semisimplified
+spectrum. Thus every false target polynomial assignment
+eventually fails, and the finite search terminates.
+We do not require false candidate lifts to be crystalline
+or to satisfy Fontaine--Laffaille; the actual true
+representation is known to do so by hypothesis.
+
+\subsection{Reading the Hodge digits}
+
+All residual eigenvalues at the chosen $a$ lie in $\mu_M$.
+Compute the discrete logarithm $b$ of each eigenvalue
+relative to the SAME $\zeta=\theta_{d_*}(a)$, with
+$0\le b<M$. This is a finite calculation. Write $b$ in
+exactly $d_*$ base-$p$ digits, using leading zeros. For an
+orbit of tame characters of length $d\mid d_*$, its
+level-$d$ exponent has $d$ digits; at level $d_*$ the
+exponent is multiplied by
+\[
+                  \frac{p^{d_*}-1}{p^d-1},
+\]
+which simply repeats the digit block $d_*/d$ times.
+The $d$ conjugate eigenvalues rotate these digits.
+Consequently the multiset of digits aggregated over
+the entire orbit repeats the original $d$ digits
+exactly $d_*$ times. The same holds with multiplicity
+and after summing all orbits. The trivial character
+is represented by the zero exponent, not by all
+digits equal to $p-1$ (the latter would violate the
+short range). The total digit multiplicities divided
+by $d_*$ give the rank-sized multiset of tame inertia
+weights of the absolute residual row. If using the
+underlying $\Q_p$ residual spectrum instead, also divide
+by $e_Ef_E$ as above. Changes of residue embedding give
+digit rotations and no change of multiset.
+
+With the convention that mod-$p$ cyclotomic corresponds
+to the level-one fundamental tame character, these
+are the HT weights of the twisted row by
+Fontaine--Laffaille; in the dual sign convention invert
+the character consistently. Undo the known twist by
+adding $L_0$. Repeat at each split place for the desired
+global embeddings. This finishes the Hodge output
+in Theorem~\ref{main}. It uses actual residual inertia,
+not archimedean parameters somehow estimated from the
+WD root moduli.
+
+\section{The initial observation bound and limitations}
+
+It remains to check how the exact good data used above are
+obtained. Under \textup{(R)} and exact compatible full
+ambient words, the selected actual rows at the original
+$\ell$ occur as actual matching rows at all chosen
+auxiliaries, with the same algebraic good polynomials by
+the common isobaric-sum argument of \cite{Fields}. Rank,
+degree, integrality up to a fixed Tate denominator,
+and complex root bounds are inherited from their bounded
+geometric containing words. For the exact original
+observations use the single-column first-trace theorem
+of \cite{Profiles} at reference $2$, omitting in addition
+the original residue characteristic. It gives the exact
+total good polynomials at every finite requested list
+of targets; use reference $3$ as needed for targets
+over $2$, omitting the original coefficient characteristic
+there as well. The maximum of the fixed auxiliary cutoffs
+is polynomial in $2R_B$ and independent of the original
+$\ell$. With actual composition length or the commutant
+integer, the same procedure gives the coherent profiles,
+aligning on common exact inferred distinguishing places.
+If the integer is to be computed analytically, the separate
+true-source conductor and self-pair assumptions of
+\cite{Fields,Common} suffice after these exact total
+polynomials are inferred. None of the subsequent local
+targets changes the original observation bound.
+
+Now at reference $2$ or $3$ according to the local
+residue characteristic, apply Sections 3--5 with the
+computed true good comparison data and finite local target
+candidate lists. The comparison field, degree and Hodge
+bounds are fixed by the format; local target choices and
+finite extension towers can depend on the requested place.
+For HT outputs at the split coefficient $p$ of Section 6,
+all exact good polynomial data through its own finite
+comparison cutoff are obtained as outputs of the existing
+$2,3$ reconstruction. That cutoff may be enormous; it
+is not a request for further observations. The split
+prime itself and the local target enumeration are
+internal computations. At each stage finite-ring
+profile completion terminates under the genuine
+representation promise and exact candidate lists.
+This proves Theorem~\ref{main}.
+
+If the labelled character-generating data of
+\cite{Fields} and the algebraic group with its faithful
+representation are supplied or recovered by separate
+hypotheses, the HT polynomials also determine the
+labelled Hodge cocharacters up to geometric conjugacy.
+Indeed in a maximal torus the cocharacter lattice points
+with faithful ambient weights in the bounded range
+form a finite set, since those weights span the character
+lattice. Evaluate the finite character generators on
+each such cocharacter and compare their computed Laurent
+weight polynomials. Equality implies equality on the
+whole rational representation ring and hence conjugacy
+of semisimple torus values; a finite Weyl-group comparison
+then identifies the cocharacter. For disconnected groups
+this determines the class up to conjugacy in the full
+group; recovering finer connected-group classes uses
+the connected group's row data, for example after
+restriction to the actual connectedness field.
+This observation is conditional on those structural
+labels and does not produce a canonical basis-level
+filtration or period functor.
+
+The output is a finite list of actual coherent local and
+Hodge invariants, not an unbounded computation of a
+global tensor category. The result distinguishes raw
+complexified WD$^{\rm F\text{-}ss}$, labelled HT
+multisets, and actual filtered potentially semistable
+modules; it does not identify the third from the first
+two. We have not assumed a general effective algorithm
+computing cusps, nor inferred actual reciprocity from
+the observed first traces. Only the true rows need the
+stated stronger classical assumptions. No approximate
+numerical trace recovery or error tolerance is asserted
+in this manuscript.
+
+\begin{thebibliography}{99}
+\footnotesize\raggedright\setlength{\itemsep}{2pt}
+\bibitem{BLGGT} T.~Barnet-Lamb, T.~Gee, D.~Geraghty and R.~Taylor,
+\href{https://arxiv.org/abs/1010.2561}{Potential automorphy and change of weight},
+\emph{Ann. of Math.} \textbf{179} (2014), 501--609.
+\bibitem{BH} G.~B\"ockle and C.-Y.~Hui,
+\href{https://arxiv.org/abs/2602.16452}{On coefficients, potentially abelian
+quotients, and residual irreducibility of compatible systems},
+arXiv:2602.16452, Theorem 1.3.
+\bibitem{BC} O.~Brinon and B.~Conrad,
+\href{https://math.stanford.edu/~conrad/papers/notes.pdf}
+{CMI summer school notes on $p$-adic Hodge theory}, Sections 8.2--8.3.
+\bibitem{Cara} A.~Caraiani,
+\href{https://arxiv.org/abs/1202.4683}{Monodromy and local-global
+compatibility for $l=p$}, arXiv:1202.4683.
+\bibitem{CS} X.~Caruso and D.~Savitt,
+\href{https://arxiv.org/abs/0801.3166}{Polygones de Hodge, de Newton et de
+l'inertie mod\'er\'ee des repr\'esentations semi-stables},
+arXiv:0801.3166v2, introduction, p.~2.
+\bibitem{Caruso} X.~Caruso and D.~Savitt,
+\href{https://www.numdam.org/item/10.5802/jtnb.705.pdf}{Poids de l’inertie modérée de certaines représentations cristallines},
+\emph{J. Th\'eor. Nombres Bordeaux} \textbf{22} (2010), 79--96, p.~80.
+\bibitem{FL} J.-M.~Fontaine and G.~Laffaille,
+\href{https://www.numdam.org/item/10.24033/asens.1437.pdf}{Construction de représentations p-adiques},
+\emph{Ann. Sci. Éc. Norm. Supér.} (4) \textbf{15} (1982), 547--608, Section 5.1, Theorem 5.3(iii), p.~570.
+\bibitem{Challenge} Public \href{https://math.mit.edu/~drew/gln/challenge/Challenge.lean}
+{Challenge.lean} mirror, reciprocity, exact-local and weight statements.
+\bibitem{Fontaine} J.-M.~Fontaine,
+\href{https://doi.org/10.1073/pnas.94.21.11138}{Deforming semistable Galois
+representations}, \emph{Proc. Natl. Acad. Sci. USA} \textbf{94} (1997),
+11138--11141, Example 1, Proposition (i) and Remark (ii).
+\bibitem{JS} H.~Jacquet and J.~A.~Shalika,
+On Euler products and the classification of automorphic forms, I, II,
+\emph{Amer. J. Math.} \textbf{103} (1981), 499--558, 777--815.
+\bibitem{OT} Y.~Ozeki and Y.~Taguchi,
+\href{https://arxiv.org/abs/1306.0321}{On congruences of Galois representations of number fields},
+arXiv:1306.0321, Lemmas 3.1--3.2 and Theorems 1.1--1.3.
+\bibitem{PT} S.~Patrikis and R.~Taylor,
+\href{https://arxiv.org/abs/1307.1640}{Automorphy and irreducibility
+of some $l$-adic representations}, arXiv:1307.1640.
+\bibitem{TY} R.~Taylor and T.~Yoshida,
+\href{https://virtualmath1.stanford.edu/~rltaylor/monod2.pdf}
+{Compatibility of local and global Langlands correspondences},
+\emph{J. Amer. Math. Soc.} \textbf{20} (2007), 467--493,
+Lemma 1.4.
+\bibitem{Common} Companion manuscript, \emph{A common denominator
+for anonymous Frobenius data}.
+\bibitem{Profiles} Companion manuscript, \emph{Coherent Frobenius
+profiles from commutants and trace data}.
+\bibitem{Noisy} Companion manuscript, \emph{Noisy first traces of
+mixed-weight systems}.
+\bibitem{Fields} Companion manuscript, \emph{One coefficient field
+for every tensor depth}.
+\end{thebibliography}
+\end{document}

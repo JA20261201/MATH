@@ -30,6 +30,18 @@ These are working manuscripts, not journal publications. Read the hypotheses in 
 | [Weil 限制的分裂域](monodromy/weil-cycle-fields.pdf) | Permuted elliptic factors · [TeX](monodromy/weil-cycle-fields.tex) | 5 | 特定构造族、按分量及固定扩域的相对密度一结论，不是一般非连通群定理。 |
 | [相异群的等张量不变量计数](monodromy/equal-tensor-moments.pdf) | Equal tensor moments · [TeX](monodromy/equal-tensor-moments.tex) | 7 | 只比较各阶不变量维数，不等于保留置换作用的完整维数数据。 |
 
+### 补录的早期手稿 · Earlier companion manuscripts
+
+这些是前批次的配套稿，并非今天新增的三个独立发现。/ These are earlier manuscripts, not three new results.
+
+| 中文主题 | Paper | 页数 | 阅读提示 |
+| --- | --- | ---: | --- |
+| [Hecke 融合张量的算术秩](monodromy/Hecke-Fusion-v3.pdf) | Hecke fusion · [TeX](monodromy/Hecke-Fusion-v3.tex) | 20 | 与[局部次数分拆](../2026-12-31/langlands/15.tex)互补。Hecke 输入要求指定的有限 Artin 迹匹配。 |
+| [由精确迹恢复局部参数](monodromy/local-reconstruction.pdf) | Local reconstruction · [TeX](monodromy/local-reconstruction.tex) | 12 | 条件稿，依赖实际互反和局部相容等假设；初始观测界不限制算法内部运行时间。 |
+| [一、二阶上同调的仿射约束](monodromy/affine-packets-early.pdf) | Affine descent · [TeX](monodromy/affine-packets-early.tex) | 17 | 一阶优先读[后续重数一稿](monodromy/affine-packets.pdf)；本稿保留二阶构造与固定投影判据。 |
+
+局部参数一稿的配套依赖 / Companion texts for *Local reconstruction*, references [14]–[17]: [Common denominator](../2026-12-31/langlands/31.tex), [Coherent profiles](../2026-12-31/langlands/32.tex) (cited under an alternate title; see §§2–3 for the comparison and finite-ring search), [Noisy first traces](../2026-12-31/langlands/33.tex), [One coefficient field](../2026-12-31/langlands/35.tex).
+
 ## 复核范围 · Verification
 
 - 各版正文均提供 PDF 与独立 LaTeX 源码。使用含 Latin Modern 的 TeX Live，在对应目录运行三遍 `pdflatex -halt-on-error <name>.tex`。不同 TeX 环境可能产生不同 PDF 字节。

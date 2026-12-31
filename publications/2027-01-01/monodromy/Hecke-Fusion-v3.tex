@@ -1,0 +1,587 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\Irr}{Irr}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Frob}{Frob}
+\DeclareMathOperator{\disc}{disc}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Ocal}{\mathcal O}
+\newcommand{\cp}{\operatorname{rank}_{\mathrm{CP}}}
+\title{Arithmetic rank of Hecke fusion tensors and local--global split orders\\
+\large Character fields, Sylow primes, and residual trace spectra}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study actual integral congruence representatives of finite-group multiplication tensors obtained from same-prime Hecke fusion moments, conditional only on specified finite Artin trace matches. If \(r\) is the number of conjugacy classes, their minimum ordinary real rank and geometric border rank equal \(r\) at every modulus, with a factorization-free polynomial-bit-time real witness. At ordinary rank \(r\), a unit-preserving normalization makes arbitrary tensor corrections into split associative integral orders and yields a local--global lifting criterion. At good primes, and at sufficiently high precision at arbitrary primes, rational saturation is equivalent to splitting of the full character-value field; over number fields the corresponding relative criterion holds. We classify all prime-power depths for abelian groups and at every prime with cyclic Sylow subgroup: in the latter case depth one detects the field of \(p\)-regular character values, whereas every higher depth detects the full character field. The mechanism uses integral local section orders, divided-power valuation obstructions and a unique minimal-valuation coefficient in a monogenic invariant block. A nonabelian Frobenius family is classified at all moduli. Finally, exact same-prime moment data of a single finite-image or residual Hecke system recover an integral power-basis tensor whose rational saturation criterion at every modulus is precisely complete modular splitting of its trace-spectrum polynomial. All positive cases admit coherent higher-correlation lifts.
+\end{abstract}
+
+\section{A correlated tensor and its arithmetic rank}
+Let \(G\) be a finite group, \(\chi_0=1,\chi_1,\ldots,\chi_{r-1}\) its irreducible complex characters, and \(\mathcal C\) its set of conjugacy classes. Thus \(r=|\mathcal C|\). Define the integral tensor
+\begin{equation}\label{eq:moment}
+ T_{kji}=\langle \chi_i\chi_j,\chi_k\rangle
+ =\frac1{|G|}\sum_{g\in G}\chi_i(g)\chi_j(g)\overline{\chi_k(g)}.
+\end{equation}
+By classical character orthogonality, \(T_{kji}\) is the nonnegative integer multiplicity of the irreducible \(V_k\) in \(V_i\otimes V_j\). The physical slots are fixed, in order, as the output \(k\), input \(j\), and multiplier \(i\). Write \(e_0,\ldots,e_{r-1}\) for the basis vectors and \(M_i=(T_{kji})_{k,j}\). In this column convention \(M_i\) is multiplication by \(\chi_i\) in the representation ring, and
+\begin{equation}\label{eq:unit}
+ M_0=I_r,\qquad M_i e_0=e_i.
+\end{equation}
+
+The conditional automorphic interpretation needs the following explicit hypothesis, and no stronger assertion in the proof. Let \(L/K\) be a finite Galois extension of number fields with group \(G\). For every \(\chi_i\), suppose a specified automorphic system of degree \(\dim V_i\) has normalized standard unramified Hecke coefficient \(a_i(\mathfrak p)\) satisfying
+\[
+ a_i(\mathfrak p)=\chi_i(\Frob_{\mathfrak p})
+\]
+outside finitely many prime ideals of \(K\). Denote this finite trace-match hypothesis by \(H\). By the natural-density form of Chebotarev,
+\begin{equation}\label{eq:hecke}
+ T_{kji}
+ =\lim_{X\to\infty}
+ \frac{1}{\pi_K(X)}
+ \sum_{\substack{{\rm N}\mathfrak p\le X\\
+                  \mathfrak p\ {\rm good}}}
+ a_i(\mathfrak p)a_j(\mathfrak p)\overline{a_k(\mathfrak p)}.
+\end{equation}
+Here \(\pi_K(X)\) counts all prime ideals of norm at most \(X\). Omitting the finite bad set does not change the limit. All coefficients in each summand are evaluated at the \emph{same} prime: no independence of Hecke coefficients is assumed. Equation \eqref{eq:moment}, and all algebraic results below, hold unconditionally for every finite \(G\). Only the equality with the automorphic data in \eqref{eq:hecke} is conditional on \(H\).
+
+For a field \(F\) containing \(\Q\) and \(N\ge2\) define
+\[
+ \mu_F(T,N)=\min\{\operatorname{rank}_{\mathrm{CP},F}(X):X\in\Z^{r\times r\times r},
+                       \ X\equiv T\pmod N\}.
+\]
+Ordinary tensor rank is rank as a sum of product tensors over the stated field. We also use \(\underline\mu_\C(T,N)\), the same minimum with complex geometric border rank, i.e.\ rank in the Zariski closure of the ordinary rank strata over \(\C\). We impose no bound on the size of the integral correction.
+
+\begin{theorem}[Integer-modulus fusion threshold]\label{thm:main}
+Let \(F_G=\Q(\chi_i(C):i,C)\), the full character-value field.
+\begin{enumerate}
+\item For every \(N\ge2\), \(\mu_\R(T,N)=\underline\mu_\C(T,N)=r\).
+An actual integral real-rank-\(r\) representative can be constructed in deterministic polynomial bit time from the fully explicit tensor and \(N\), without factoring \(N\).
+\item If \(\gcd(N,|G|)=1\), then
+\[
+ \mu_\Q(T,N)=r
+ \quad\Longleftrightarrow\quad
+ \text{every prime }\ell\mid N\text{ splits completely in }F_G.
+\]
+Equivalently, the power permutation \(C\mapsto C^\ell\) of conjugacy classes is the identity for every \(\ell\mid N\).
+\item In either positive ordinary-rank case there is a representative which is the multiplication tensor of a commutative associative integral algebra, with identity exactly \(e_0\), split into \(r\) copies of the coefficient field after scalar extension.
+\end{enumerate}
+\end{theorem}
+The last statement is stronger than preserving the three matrix slices independently: the same algebra simultaneously lifts the entire tensor tower of higher correlations (Section~\ref{sec:tower}). Section~\ref{sec:fields} extends the good-prime criterion to coefficient number fields and arbitrary nonzero proper ideals. Section~\ref{sec:cyclic} supplies the cyclic congruence test. We then develop the local--global split-order criterion, high-depth and wild-prime results, cyclic Sylow classification, and a single-system moment construction.
+
+\section{Actual real lifts at all moduli}
+Write \(E=(\chi_i(C))_{C,i}\), the character table with classes as rows. For \(D_{\mathcal C}=\diag_C |C|\), orthogonality gives
+\begin{equation}\label{eq:orthogonality}
+ E^*D_{\mathcal C}E=|G|I_r,\qquad
+ E M_i=\diag_C(\chi_i(C))E.
+\end{equation}
+In particular \(E\) is invertible over \(\C\). For each class the output factor \(E^{-1}e_C\), input factor given by row \(C\) of \(E\), and multiplier factor \((\chi_i(C))_i\) give one product term. The sum of these \(r\) terms is \(T\) in its actual three slots. Conversely any congruence representative \(X\) has \(X_0\equiv I_r\pmod N\), where \(X_0\) denotes its slice \(i=0\). Taking the reduction of its determinant at a prime dividing \(N\) shows this slice is invertible in characteristic zero. A slice rank is a lower bound both for tensor rank and for geometric border rank, since the rank conditions on a slice are closed determinantal conditions. This proves the geometric border assertion and the lower bound for every ordinary-rank assertion.
+
+We next construct an integral real-rank witness with no condition at the modulus primes. For \(r=1\) the original tensor already works. Otherwise choose integers \(h_i\) such that
+\(\lambda_C=\sum_i h_i\chi_i(C)\) are pairwise distinct. Such a choice can be found without calculating the character table. Set \(h_i=B^i\), with \(0^0=1\). For two distinct classes the difference of their rows of \(E\) is nonzero, so their difference polynomial in \(B\) has degree at most \(r-1\) and at most that many roots. Testing integers
+\[
+ 0\le B\le (r-1)\binom{r}{2}
+\]
+therefore finds one for which the characteristic polynomial of \(H=\sum_i h_i M_i\) is squarefree. The test is exact over \(\Q\).
+
+Let \(f\in\Z[z]\) be that monic characteristic polynomial of degree \(r\). Because \(E e_0\) is the all-ones vector, the Krylov matrix
+\[
+ K=[\,e_0,\ H e_0,\ \ldots,\ H^{r-1}e_0\,]
+\]
+is invertible, by the Vandermonde determinant in the distinct \(\lambda_C\). Let \(C_f\) denote the column companion in the power basis \(1,z,\ldots,z^{r-1}\). Then \(H=K C_fK^{-1}\). Define \(g_i\in\Q[z]\) of degree less than \(r\) by its coefficient vector \(K^{-1}M_i e_0\). Commutation of the multiplication matrices and cyclicity of \(e_0\) yield
+\begin{equation}\label{eq:companion}
+ M_i=K g_i(C_f)K^{-1},\qquad g_0=1.
+\end{equation}
+Indeed the two operators agree on \(e_0\), commute with \(H\), and hence agree on its cyclic basis.
+
+For integer parameter \(t\), replace \(f\) by
+\[
+ f_t(z)=\prod_{j=1}^r(z-tj)+f(z)-z^r,
+ \qquad M_i(t)=K g_i(C_{f_t})K^{-1}.
+\]
+In particular \(f_0=f\), and the entries of \(M_i(t)\) are literal rational polynomials in \(t\) with constant terms the integral entries of \(M_i\). The slice \(M_0(t)\) stays exactly \(I_r\). Let \(R\ge1\) bound the absolute coefficients of \(f(z)-z^r\). At the endpoints \(z=t(j\pm 1/4)\), \(t\ge1\), the product term has absolute value at least \((t/4)^r\), while the correction is bounded by \(rR[t(r+1)]^{r-1}\). Thus for
+\begin{equation}\label{eq:tbound}
+ t>4^r rR(r+1)^{r-1}
+\end{equation}
+the sign changes of the product across the \(r\) disjoint intervals survive the correction. The polynomial \(f_t\) has \(r\) distinct real roots.
+
+Choose \(t\) satisfying \eqref{eq:tbound} and divisible by \(N\) times a common positive integer denominator of all nonconstant coefficients of the entries of all \(M_i(t)\). Each nonconstant term is then an integer multiple of \(N\). This gives one actual integer tensor of slices \(M_i(t)\) congruent to \(T\). The matrices are simultaneously diagonalizable over \(\R\), since they are all polynomials in \(C_{f_t}\) in the common basis \(K\). Diagonal expansion as in \eqref{eq:orthogonality} gives \(r\) product tensors in the three original slots. In particular the construction uses no continuity principle for ordinary rank.
+
+It also preserves the entire algebra structure. Since the first \(r\) powers of a column companion applied to its first basis vector yield that power basis, \(\deg g_i<r\) and \(K e_0=e_0\) imply
+\begin{equation}\label{eq:eval}
+ M_i(t)e_0=K\,{\rm coeff}(g_i)=e_i.
+\end{equation}
+Evaluation at \(e_0\) is an isomorphism of vector spaces from the \(r\)-dimensional commutative algebra \(K\Q[C_{f_t}]K^{-1}\) onto \(\Q^r\): its \(r\) elements \(M_i(t)\) are a basis by \eqref{eq:eval}. Hence
+\[
+ M_i(t)M_j(t)=\sum_k (M_i(t)e_j)_k M_k(t)
+\]
+by injectivity of evaluation. This supplies associative commutative multiplication on the literal basis, with identity \(e_0\). Since its constants are integers it restricts to an integral algebra. Over \(\R\) it is split.
+
+For the asserted complexity, the scan of \(B\) has polynomial length, and the integers \(B^i\) have polynomial bit size. Exact characteristic polynomials, squarefree tests and rational linear systems can be computed with polynomial bit bounds (e.g.\ fraction-free elimination, with determinant bounds). The degree of each entry of \(M_i(t)\) is at most \(r(r-1)\); forming these polynomials uses polynomially many matrix polynomial products of bounded degree, and their coefficients have polynomial bit length by the same determinant bounds and the product bounds on coefficients. One can take the product of the finitely many denominators, whose total bit length is polynomial. The least positive multiple of \(N\) times this denominator above \eqref{eq:tbound} has polynomial bit length. Evaluating all \(r^3\) entries is therefore polynomial in the fully explicit input size, including \(\log N\). No factorization of \(N\) or computation of the real roots is needed to materialize the representative.
+
+\section{The rational threshold at good primes}
+Put \(m=\exp(G)\), which divides \(|G|\). Character values are algebraic integers in \(J=\Q(\zeta_m)\). Consequently \(F_G\) is an abelian Galois subextension of \(J/\Q\). If \(\ell\nmid |G|\), both extensions are unramified at \(\ell\). At every prime of \(J\) above \(\ell\), the character table has invertible reduction: by \eqref{eq:orthogonality},
+\begin{equation}\label{eq:inv}
+ E^{-1}=|G|^{-1}E^*D_{\mathcal C}.
+\end{equation}
+The numerator entries are algebraic integers (complex conjugation here replaces a character by its dual). The denominator is a unit. Cyclotomic Frobenius \(\sigma_\ell\) sends \(\zeta_m\) to \(\zeta_m^\ell\), and satisfies
+\begin{equation}\label{eq:frob}
+ \sigma_\ell(\chi_i(C))=\chi_i(C^\ell).
+\end{equation}
+After reduction at any such prime the left side is the \(\ell\)-th power of the reduced character value. The power permutation of classes is well-defined and bijective because \(\gcd(\ell,m)=1\).
+
+Suppose \(X\equiv T\pmod N\) has ordinary rational rank \(r\), and \(P=X_0\). Its actual rank-\(r\) product expansion gives matrix slices
+\[
+ X_i=A\,\diag(c_{i,*})\,B
+\]
+over \(\Q\), where invertibility of \(P\) forces \(A,B,\diag(c_{0,*})\) invertible. Hence
+\[
+ P^{-1}X_i=B^{-1}\diag(c_{i,*}/c_{0,*})B.
+\]
+For \(\ell\mid N\), the matrix on the left has entries in \(\Z_{(\ell)}\) and reduces to \(M_i\). All its rational eigenvalues belong to \(\Z_{(\ell)}\): they satisfy its monic integral-local characteristic polynomial. Thus the characteristic polynomial of \(M_i\) modulo \(\ell\) splits completely over \(\F_\ell\).
+
+For a good \(\ell\), extend the residue field to that of any prime of \(J\) above \(\ell\). By \eqref{eq:orthogonality} the roots of this reduced characteristic polynomial are precisely the reductions of \(\chi_i(C)\), with multiplicities. Because the polynomial splits over \(\F_\ell\), every one of these roots belongs to \(\F_\ell\). Using \eqref{eq:frob}, reduced rows \(C\) and \(C^\ell\) of \(E\) coincide for every class. Formula \eqref{eq:inv} makes the reduced table invertible, so no two distinct rows can coincide. Necessarily \(C^\ell=C\) for every class. This argument avoids any assumption that distinct character values individually cannot collide modulo a prime.
+
+Conversely, \eqref{eq:frob} and the separation of classes by the full characteristic-zero table show that \(C^\ell=C\) for every class if and only if \(\sigma_\ell|_{F_G}\) is the identity. Since the extension is unramified, this is equivalent to complete splitting of \(\ell\) in \(F_G\).
+
+Assume now that all prime divisors of \(N\) are good and split completely. For \(\ell^\nu\parallel N\) choose a prime of \(F_G\) above \(\ell\). Its completed integer ring is \(\Z_\ell\), and reduction to precision \(\nu\) gives a table over \(\Z/\ell^\nu\) satisfying \eqref{eq:orthogonality} in its diagonalization form, with inverse integral by \eqref{eq:inv}. Keeping the same class and irreducible order at each prime, the Chinese remainder theorem gives a table \(E_N\in\mathrm{GL}_r(\Z/N)\) with the identity first column (all ones) and
+\[
+ E_NM_i=\diag(E_Ne_i)E_N.
+\]
+Choose an integral entrywise lift \(\widetilde E\) of \(E_N\) whose first column is exactly the all-ones vector. Its determinant \(D\) is coprime to \(N\). The split \(\Q\)-algebra with evaluation map \(\widetilde E\) has multiplication matrices
+\[
+ \widetilde E^{-1}\diag(\widetilde E e_i)\widetilde E,
+\]
+with constants in \(D^{-1}\Z\), correct reduction modulo \(N\), and identity \(e_0\). It need not yet preserve the integral lattice.
+
+Choose a positive integer \(c\) divisible by \(|D|\) and congruent to \(1\) modulo \(N\). Rescale its nonidentity basis vectors by \(c\), keeping the identity unchanged, and transport this new basis to the original coordinate labels. In a product of two nonidentity basis elements, the coefficient of the identity scales by \(c^2\), whereas every other coefficient scales by \(c\). Thus all coefficients become integral and their reduction modulo \(N\) remains unchanged. Products involving the identity stay exact. This gives a single integral split associative algebra, in the three specified slots, with ordinary rational rank \(r\). In particular no lift to a globally unimodular character table or a unit cyclic vector at a small good prime is required. Theorem~\ref{thm:main} follows.
+
+\section{Higher correlations and relative coefficient fields}
+\label{sec:tower}
+For \(s\ge2\) define the integral \((s+1)\)-way tensor on the same literal basis in each slot by
+\[
+ T^{(s)}_{k,i_1,\ldots,i_s}
+  =\dim\Hom_G(V_k,V_{i_1}\otimes\cdots\otimes V_{i_s}).
+\]
+Under \(H\) these are also the same-prime moments of the product of the \(s\) specified Hecke coefficients with the conjugate output coefficient, by the same Chebotarev calculation. In the original representation ring they are the coordinates of iterated products. In each positive ordinary-rank case of Theorem~\ref{thm:main}, the one integral algebra constructed above supplies \emph{all} these tensors simultaneously, by iterated multiplication with its congruent structure constants. Because iterated multiplication is polynomial in the constants, every entry has the required congruence at the original modulus. Unit identities hold exactly.
+
+Over a field over which the constructed algebra is split, evaluation into the direct product gives the \(r\)-term product expansion in all \(s+1\) literal slots: the output factor at each evaluation character is the inverse-evaluation column, and the input factors all equal that character's evaluation row. Conversely contracting the last \(s-2\) multiplier slots against the coordinate of the trivial representation leaves \(T\), or for an arbitrary congruence representative leaves a congruence representative of \(T\). Such contractions cannot increase ordinary or geometric border rank.
+
+\begin{corollary}[Coherent tower]
+For each \(s\ge2\) the minimum complex geometric border and ordinary real ranks of the integral congruence representatives of \(T^{(s)}\) are \(r\) at every integer modulus \(N\ge2\). At good moduli the ordinary rational rank threshold \(r\) holds exactly under the splitting criterion of Theorem~\ref{thm:main}, even when a separate arbitrary correction is allowed for every \(s\). In success cases one integral associative algebra witnesses the whole tower.
+\end{corollary}
+
+\subsection{Coefficient fields and nonprincipal ideals}\label{sec:fields}
+Let \(K_0\) be any number field, not necessarily the base \(K\) of \(L/K\). Let \(\mathfrak a\subset\Ocal_{K_0}\) be a nonzero proper integral ideal. Define \(\mu_{K_0}(T,\mathfrak a)\) as the minimum ordinary rank over \(K_0\) of actual tensors over \(\Ocal_{K_0}\) congruent to \(T\) modulo \(\mathfrak a\). Call \(\mathfrak a\) good if its residue characteristics do not divide \(|G|\).
+
+\begin{theorem}[Relative splitting]\label{thm:relative}
+For good \(\mathfrak a\) the following are equivalent:
+\begin{enumerate}
+\item \(\mu_{K_0}(T,\mathfrak a)=r\).
+\item For every prime ideal \(\mathfrak p\mid\mathfrak a\), with residue-field size \(q={\rm N}\mathfrak p\), each class satisfies \(C^q=C\).
+\item Every such \(\mathfrak p\) splits completely in \(K_0F_G/K_0\).
+\end{enumerate}
+In the positive case one split \(K_0\)-algebra on a free rank-\(r\) integral lattice, with unit \(e_0\), supplies all the higher tensor lifts at the ideal \(\mathfrak a\).
+\end{theorem}
+\begin{proof}
+Let \(J=\Q(\zeta_m)\) as before, and consider \(K_0J/K_0\). At a good prime \(\mathfrak p\) this is unramified, by base change of the finite unramified local extension at its residue characteristic; no assumption of unramified \(K_0/\Q\) is made. At any prime of \(K_0J\) above \(\mathfrak p\), the character table has invertible reduction by \eqref{eq:inv}. The relative Frobenius with residue size \(q\) acts on \(\zeta_m\) by \(\zeta_m\mapsto \zeta_m^q\): this follows from its action on residue values and the injective reduction of roots of unity of order prime to the residue characteristic. Thus the analogue of \eqref{eq:frob} sends \(C\) to \(C^q\).
+
+The unit slice again gives the lower bound \(r\). For an actual rank-\(r\) representative, normalize all slices by \(P^{-1}\), where \(P=X_0\). The same proof as over \(\Q\) yields simultaneous diagonalization over \(K_0\). The normalized matrices have entries in the DVR \(\Ocal_{K_0,\mathfrak p}\), hence their eigenvalues in \(K_0\) are integral there. Their reduced characteristic polynomials split over the residue field \(\F_q\). Every reduced character value lies in \(\F_q\) as a root of the corresponding polynomial. Equality of rows \(C\) and \(C^q\) after reduction forces equality of the classes. In characteristic zero the power action fixes every class if and only if relative Frobenius restricts trivially to \(F_G\), equivalently to \(K_0F_G\), since it already fixes \(K_0\). The latter extension is unramified and Galois (indeed abelian by restriction to \(F_G\)), so this is exactly complete splitting.
+
+For sufficiency, if \(\mathfrak p^\nu\parallel\mathfrak a\) splits completely, choose a prime of \(K_0F_G\) above it. The completed integer rings identify, and the quotient at depth \(\nu\) identifies with \(\Ocal_{K_0}/\mathfrak p^\nu\). Reduce the whole table and its inverse at this precision and use ideal CRT with fixed class ordering. Lift the resulting table over \(\Ocal_{K_0}/\mathfrak a\) to a matrix \(\widetilde E\) over \(\Ocal_{K_0}\), again first column exactly ones. Its determinant \(D\) generates an ideal comaximal with \(\mathfrak a\). The induced split algebra has constants in \(D^{-1}\Ocal_{K_0}\), reducing correctly. By ideal CRT choose \(c\in(D)\) with \(c\equiv1\pmod{\mathfrak a}\); in particular \(c\ne0\). Rescale the nonidentity basis by \(c\), exactly as before. The factors \(c\) and \(c^2\) make all constants integral, preserve residues and preserve the unit. This construction does not require \(\mathfrak a\) principal. Its evaluation over \(K_0\) yields rank \(r\) and higher product expansions.
+\end{proof}
+
+The unit-slice lower bound and the original complex rank-\(r\) expansion give geometric border minimum \(r\) at \emph{every} nonzero proper integral ideal, even bad ones. If \(K_0\) has real embeddings, choose an integer \(N\ge2\) in \(\mathfrak a\cap\Z\). The single integral real construction of Section 2 modulo \(N\) is a representative at \(\mathfrak a\) of real rank \(r\) under every real embedding of \(K_0\). It need not split over \(K_0\) itself.
+
+\begin{corollary}[Density and field recovery]
+The natural density among prime ideals of \(K_0\) of the good primes attaining \(\mu_{K_0}(T,\mathfrak p)=r\) is
+\[
+ [K_0F_G:K_0]^{-1}.
+\]
+In particular the rank-\(r\) threshold holds at every nonzero proper good ideal if and only if \(F_G\subseteq K_0\). Moreover, if two finite groups give the same good-prime threshold indicator outside finitely many primes of \(K_0\) (using each group's own number of classes), their compositum character fields over \(K_0\) coincide.
+\end{corollary}
+\begin{proof}
+Apply Chebotarev in the relative abelian Galois extension. The first assertion omits only finitely many residue characteristics. If all good primes attain the threshold, density one forces relative degree one; the converse follows from Theorem~\ref{thm:relative}. For field recovery work in the joint abelian compositum of the two fields over \(K_0\). A prime splits in one of the subfields exactly when its Frobenius belongs to the kernel of restriction to that subfield. Chebotarev realizes every element of this abelian Galois group infinitely often, so equality of the indicator sets outside a finite set forces equality of the two kernels, and hence of their fixed fields.
+\end{proof}
+This is recovery from a binary arithmetic-rank threshold indicator, not a claim that character fields or full groups are newly recoverable from their character rings by other means.
+
+\section{All moduli for cyclic groups}\label{sec:cyclic}
+If \(G=C_m\), its \(m\) irreducible characters multiply by addition of their indices modulo \(m\). Thus \(T_{kji}=1\) exactly when \(k=i+j\pmod m\). The shift \(H=M_1\) satisfies \(M_i=H^i\), and the column power basis \(e_0,H e_0,\ldots,H^{m-1}e_0\) is exactly the original standard basis. For \(m=1\) the tensor is trivial.
+
+\begin{theorem}[Cyclic bad-prime criterion]\label{thm:cyclic}
+For every \(m\ge1,N\ge2\),
+\[
+ \mu_\Q(T,N)=m
+ \quad\Longleftrightarrow\quad
+ z^m-1\text{ is a product of monic linear factors over }\Z/N.
+\]
+For each \(\ell^\nu\parallel N\), write \(m=\ell^a d\) with \(\gcd(d,\ell)=1\). The equivalent local condition is
+\[
+ d\mid(\ell-1)
+ \quad\text{and}\quad
+ \bigl(\nu=1\ \text{or }a=0\ \text{or }(\ell,m)=(2,2)\bigr).
+\]
+In success cases the integral split-algebra and coherent-tower conclusions still hold.
+\end{theorem}
+\begin{proof}
+Suppose \(m>1\). An actual rank-\(m\) representative has \(P^{-1}X_1\) with rational eigenvalues integral at every prime dividing \(N\), as in the proof of Theorem~\ref{thm:main}. Its characteristic polynomial reduces modulo \(N\) to \(z^m-1\). Reducing its actual rational eigenvalues, whose denominators are coprime to \(N\), yields the required complete factorization. This argument applies even at a bad prime.
+
+Conversely, given the complete list of modular roots, choose pairwise distinct integer representatives \(d_1,\ldots,d_m\) of those roots by adding multiples of \(N\). Let \(F(z)=\prod_j(z-d_j)\). Its column companion \(C_F\) reduces to \(H\) in the original power basis. The integral slices \(C_F^i\) therefore give a congruent tensor with unit slice fixed and simultaneously diagonalizable over \(\Q\). These are exactly the multiplication matrices of the split-after-scalar-extension integral order \(\Z[z]/(F)\) on the power basis. They give rank \(m\). CRT permits arbitrary pairing of the factor lists across prime powers, so complete splitting modulo \(N\) is equivalent to splitting at every \(\ell^\nu\parallel N\).
+
+Put \(q=\ell^a\). Modulo \(\ell\),
+\[
+ z^m-1=(z^d-1)^q,
+\]
+which splits completely if and only if \(d\mid(\ell-1)\). For \(a=0\) the roots are simple and lift to every precision. For \(a>0\), it suffices to test impossibility at depth two except in the stated exceptional case.
+
+Assume \(d\mid(\ell-1)\). Over \(\Z/\ell^2\), the roots \(\alpha\) of \(z^d-1\) lift uniquely, and
+\[
+ z^m-1=\prod_{\alpha^d=1}(z^q-\alpha).
+\]
+These monic factors are pairwise coprime modulo \(\ell\), since raising to \(q\) is the identity on \(\F_\ell\). If the original polynomial splits completely into monic linear factors, group those factors by their residues modulo \(\ell\). Uniqueness of coprime Hensel factorization at depth two forces each group to equal the corresponding \(z^q-\alpha\). Since \(q\) is invertible modulo \(d\), choose a \(d\)-th root \(\beta\) with \(\beta^q=\alpha\); scaling \(z=\beta w\) reduces the required splitting to \(w^q-1\) with all roots congruent to \(1\) modulo \(\ell\). If these roots are \(1+\ell b_j\), their product polynomial modulo \(\ell^2\) has form
+\[
+ (w-1)^q-\ell\Bigl(\sum_j b_j\Bigr)(w-1)^{q-1}.
+\]
+But the coefficient at degree \(v=\ell^{a-1}\) in the expansion of \(w^q-1\) in \(w-1\) is
+\[
+ \binom{q}{v}=\ell \binom{q-1}{v-1},
+\]
+of valuation exactly one: in \(\F_\ell[x]\),
+\((1+x)^{q-1}= \sum_{j=0}^{q-1}(-x)^j\), by multiplying by \(1+x\). If \(v\ne q-1\) this contradicts the proposed factorization modulo \(\ell^2\). The only exception is \(q=2\), hence \(\ell=2,a=1\), and \(d\mid\ell-1\) forces \(d=1\), \(m=2\). Then \(z^2-1\) already splits over \(\Z\). This proves the local condition at every depth. The case \(m=1\) is immediate.
+\end{proof}
+Notice the distinction between a splitting field and modular linear-factorization at a ramified prime. For \(C_3\), the rational threshold holds modulo \(3\) but not modulo \(9\); for \(C_4\) it holds modulo \(2\) but not modulo \(4\).
+
+
+\section{Local--global split-order saturation}
+The preceding constructive arguments used the special fusion algebra. We record a general normalization and gluing fact which also governs bad-prime corrections. Let \(K_0\) be a number field, \(\mathfrak a\subset\Ocal_{K_0}\) a nonzero proper integral ideal, and \(T\) any integral \(r\times r\times r\) array whose designated matrices satisfy \(M_0=I_r,\ M_i e_0=e_i\). No associativity assumption is necessary for the normalization.
+
+\begin{theorem}[Actual local--global saturation]\label{thm:localglobal}
+An integral congruence representative of ordinary \(K_0\)-rank \(r\) exists if and only if at every \(\mathfrak p^\nu\parallel\mathfrak a\) there is a rank-\(r\) representative over the completed DVR \(\Ocal_{K_{0,\mathfrak p}}\), of ordinary rank over its fraction field, congruent to \(T\) modulo the full power of its uniformizer. Each local condition is equivalent to the existence of a unital associative commutative integral order of rank \(r\) on the same literal basis and with the correct residue, generically split over the local field. In success cases one actual global order, generically split over \(K_0\), realizes the whole congruence.
+\end{theorem}
+\begin{proof}
+The implication from global to local is immediate from the invertible unit slice. In a local rank-\(r\) expansion, inversion of \(P=X_0\) gives \(A_i=P^{-1}X_i\), simultaneously diagonalizable over the local fraction field, integral and congruent to \(M_i\). Put
+\[
+ U=[\,A_0e_0,\ldots,A_{r-1}e_0\,].
+\]
+It is congruent to identity at the full local depth and \(Ue_0=e_0\). Consequently \(B_i=U^{-1}A_iU\) are integral jointly diagonalizable matrices with \(B_0=I,\ B_i e_0=e_i\), and the original residues. Their span equals the conjugate split diagonal algebra (dimension \(r\), with independence detected by evaluation at \(e_0\)). Evaluation is an isomorphism to the \(r\)-dimensional coefficient space, hence \(B_iB_j=\sum_k(B_i e_j)_kB_k\). The local order is associative, commutative and unital with identity \(e_0\).
+
+Conversely choose the local order's evaluation table \(E_{\mathfrak p}\) into the \(r\)-fold product of the local field. Its entries are integral: an element of the integral order satisfies the monic characteristic polynomial of its multiplication. Its first column is ones, but its determinant need not be a unit. Put \(\delta_{\mathfrak p}=v_{\mathfrak p}(\det E_{\mathfrak p})\). Approximate the table by one \(\widetilde E\) over \(\Ocal_{K_0}\), with exact first column ones, simultaneously modulo \(\mathfrak p^{\nu+\delta_{\mathfrak p}}\), by ideal CRT. The determinant retains valuation \(\delta_{\mathfrak p}\) at each prime. Write \(W_{\mathfrak p,i}\) for the exact local order matrices. Define
+\[
+ W_i=\widetilde E^{-1}\diag(\widetilde E e_i)\widetilde E.
+\]
+The identity \(E_{\mathfrak p}W_{\mathfrak p,i}
+=\diag(E_{\mathfrak p}e_i)E_{\mathfrak p}\) gives
+\(\widetilde E(W_i-W_{\mathfrak p,i})\equiv0\) at depth \(\nu+\delta_{\mathfrak p}\). The inverse table loses at most \(\delta_{\mathfrak p}\) by the adjugate formula. Thus \(W_i\) is integral locally at every prime of \(\mathfrak a\), and the full-depth residue agrees with \(T\).
+
+The common denominator ideal of the structure constants is comaximal with \(\mathfrak a\). Choose a nonzero element \(c\) of it satisfying \(c\equiv1\bmod\mathfrak a\); as in Section 3, scale only nonidentity basis vectors by \(c\). All coefficients become integral and congruent, and the unit remains exact. This supplies one actual split order.
+\end{proof}
+This proof also explains why we may analyze the original residue algebra even though the arbitrary tensor correction in the rank problem need not initially preserve associativity.
+
+\begin{lemma}[Actual product blocks]\label{lem:blocks}
+Suppose the completed original order decomposes as \(R=R_1\times\cdots\times R_s\), each factor finite free over a complete DVR. The local split-order lift at precision \(\nu\) exists if and only if each factor has a split-order lift of its own rank at that precision.
+\end{lemma}
+\begin{proof}
+In a split-order lift of \(R\), each original residue idempotent lifts uniquely. Indeed the derivative \(2e-1\) of \(e^2-e\) is a unit modulo the maximal ideal for an idempotent residue; Newton iteration converges, and two congruent idempotents agree because their difference times \(1-e-f\), a unit, is zero. Orthogonality and sum one follow by uniqueness. The lifted idempotents are coordinate idempotents (zero or one) in the generic split algebra, and their live integral direct summands are free with ranks determined by reduction. Choose a basis lifting the original factor basis at full precision, keeping its unit, by Nakayama. Conversely multiply the split factor orders as a direct product. The residue isomorphism to the original basis can be lifted to actual basis vectors with unit \(e_0\), since the residue matrix is invertible. This yields the required tensor in the literal slots.
+\end{proof}
+
+\section{High-depth splitting at every prime}
+\label{sec:highdepth}
+For the fusion tensor choose the separating \(H=\sum_i h_iM_i\) and its monic squarefree characteristic polynomial \(f\) constructed in Section 2. The splitting field of \(f\) is exactly \(F_G\): its distinct roots \(\lambda_C=\sum_i h_i\chi_i(C)\) are permuted by cyclotomic power automorphisms. If such an automorphism fixes every \(\lambda_C\), distinctness forces it to fix each class and hence all character values. This proves equality of splitting fields.
+
+\begin{lemma}[Stable local splitting]\label{lem:hensel}
+Over a complete DVR let \(f\) be monic separable, with \(d=v(\disc f)\). If \(g\) is monic and completely split with integral roots, \(g\equiv f\bmod\pi^\nu\), and \(\nu>d\), then \(f\) splits completely over the DVR.
+\end{lemma}
+\begin{proof}
+Discriminants are polynomial in the coefficients, hence \(v(\disc g)=d\). Write its distinct roots as \(\lambda_j\), and let \(e_j=v(g'(\lambda_j))\). Since the integral-root differences have nonnegative valuations,
+\[
+ e_j=\sum_{k\ne j}v(\lambda_j-\lambda_k)\le d/2.
+\]
+Now \(v(f(\lambda_j))\ge\nu\) and \(v(f'(\lambda_j))=e_j\). The valuation form of Hensel's lemma, \(\nu>2e_j\), produces an integral root \(\alpha_j\) of \(f\) with \(v(\alpha_j-\lambda_j)\ge\nu-e_j> e_j\). This exceeds the valuation of every difference \(\lambda_j-\lambda_k\). Therefore the resulting roots are distinct, by the ultrametric inequality.
+\end{proof}
+
+\begin{theorem}[All-prime high-depth criterion]\label{thm:highdepth}
+Let \(\mathfrak a\) be any nonzero proper integral ideal of \(K_0\), with \(\mathfrak p^\nu\parallel\mathfrak a\) and \(d_{\mathfrak p}=v_{\mathfrak p}(\disc f)\). If all primes of \(\mathfrak a\) split completely in \(K_0F_G/K_0\), saturation \(r\) is attainable at every depth, without a good-prime restriction. Necessarily, in any saturation witness every prime for which \(\nu>d_{\mathfrak p}\) splits completely. In particular when all depths exceed these bounds the splitting criterion is exact.
+\end{theorem}
+\begin{proof}
+An actual rank-\(r\) witness normalized by its unit slice gives jointly split matrices \(A_i\) integral at \(\mathfrak p\), congruent to \(M_i\). The characteristic polynomial of \(\sum h_i A_i\) is completely split with integral roots locally, and congruent to \(f\) at depth \(\nu\). If this exceeds \(d_{\mathfrak p}\), Lemma~\ref{lem:hensel} gives all the roots of \(f\) in the completion. Its relative splitting field is \(K_0F_G\), so an embedding fixing \(K_0\) into that completion shows one local degree one, hence every degree one by Galois symmetry. Thus the prime completely splits, with no preliminary unramifiedness assumption.
+
+For sufficiency at a completely split prime, the local original table \(E\) lies in the DVR (not necessarily with unit determinant) and the original multiplication algebra is generically split there. It is already the desired local order. Theorem~\ref{thm:localglobal} gives one actual global integral congruence witness at all supplied depths.
+\end{proof}
+The bound depends on the chosen separating polynomial. It is a finite cutoff after which there are no further exceptional bad-prime successes, not a claim that every smaller depth has been classified.
+
+\section{Wild obstructions and the abelian classification}
+\label{sec:wild}
+At a wild prime normalize arbitrary corrections by Theorem~\ref{thm:localglobal}. A local integral split order \(L\) is a full lattice in \(\Z_p^r\) under evaluation: every order element satisfies a monic integral polynomial, so its evaluation coordinates are integral. Some \(b\) has \(p^b\Z_p^r\subseteq L\). A sequence in \(L\) whose evaluation-coordinate valuations tend uniformly to infinity must eventually lie in \(pL\).
+
+\begin{lemma}[Divided-power cosets]\label{lem:divide}
+Suppose an original integral order contains \(x,u\) with \(x\not\equiv0\bmod p\), \(u\) a unit modulo \(p\), and
+\[
+ x^k\equiv p x u\bmod p^2,\qquad k\ge3.
+\]
+There is no local split-order lift at depth two.
+\end{lemma}
+\begin{proof}
+In a purported congruence lift \(L\) choose the corresponding \(x,u\), and choose \(v\in L\) with \(vu\equiv1\bmod pL\). The class of \(x\) is nilpotent and every split evaluation coordinate of \(x\) is divisible by \(p\). Start with \(y_0=x\) and define \(y_{n+1}=v y_n^k/p\). Inductively maintain \(\bar y_n\in\bar x+(\bar x^2)\) in \(L/pL\). Writing \(y_n=x+x^2z+pw\), binomial expansion gives \(y_n^k/p\in L\) and
+\[
+ y_n^k/p\equiv(x^k/p)(1+xz)^k+
+          k[x(1+xz)]^{k-1}w\bmod pL.
+\]
+The first term is \(xu\) modulo \((p,x^2)\), and the second is in \((x^2)\), since \(k\ge3\). Thus multiplication by \(v\) maintains the coset. The coset is nonzero: \(x=x^2z\) modulo \(p\) would force \(\bar x=0\) because \(1-\bar x\bar z\) is a unit. But coordinate valuations grow at least by \(e\mapsto ke-1\), starting at \(e=1\), and so eventually \(y_n\in pL\), a contradiction.
+\end{proof}
+
+For instance, if a linear character \(\chi\) has odd prime order \(p\), the element \(x=\chi-1\) obeys
+\[
+ x^p=-p x\sum_{j=1}^{p-1}\frac{\binom pj}{p}x^{j-1}.
+\]
+Its reduction is nonzero (distinct literal basis vectors), and the negative polynomial factor is a unit since \(x\) is nilpotent modulo \(p\) with coefficient \(-1\) at degree zero. Lemma~\ref{lem:divide} excludes depth two. For a linear character of order four at \(p=2\), the separate argument is \(x^4\equiv2x^2\bmod4\), with \(x^2\bmod2\ne0\). In a split lift all coordinates of \(x\) are divisible by two. Start \(y_0=x^2\), and iterate \(y_{n+1}=y_n^2/2\). Congruence \(y_n=x^2\bmod2\) implies \(y_n^2=x^4\bmod4\), hence the residue stays fixed and nonzero. But coordinate valuations starting at \(2\) grow under \(e\mapsto2e-1\), again impossible.
+
+This mechanism need not require linear characters. For \(A_5\), the difference of its two three-dimensional characters is zero away from the two classes of order five, and equals \(\pm\sqrt5\) there \cite[Section 4.8]{etingof}. Thus \(x^3=5x\), nonzero mod five in the original basis, and Lemma~\ref{lem:divide} excludes a rank-five representative modulo 25.
+
+\begin{theorem}[Every abelian group]\label{thm:abelian}
+If \(G\) is finite abelian of exponent \(m\) and order \(r\), then \(\mu_\Q(T,N)=r\) for every given \(N\ge2\) exactly under the local exponent criterion of Theorem~\ref{thm:cyclic}: for each \(p^\nu\parallel N\), write \(m=p^a d\), \((p,d)=1\); require \(d\mid(p-1)\) and \(\nu=1\) or \(a=0\) or \((p,m)=(2,2)\). Every positive case gives one coherent integral split order.
+\end{theorem}
+\begin{proof}
+The character group is finite abelian of exponent \(m\) and contains a character of order \(m\). Its multiplication permutation has characteristic polynomial \((z^m-1)^{r/m}\). Attainment modulo \(p\) forces this polynomial completely split over \(\F_p\) by normalized actual slices, hence \(d\mid p-1\). This is a statement only about distinct residue roots, not a deeper-precision inference from a power polynomial. For \(\nu\ge2\), odd \(p\mid m\) gives a linear character of order \(p\) and the above obstruction; for \(p=2\), order four similarly obstructs. The only remaining \(p=2\) case with \(a>0\) has \(d=1,m=2\). These are the necessary conditions.
+
+For sufficiency decompose the dual group into cyclic factors of orders \(m_j\mid m\). Each satisfies Theorem~\ref{thm:cyclic} at the full modulus \(N\). Take the tensor product over \(\Z\) of its actual split-order witnesses. Its literal tuple basis is the original group of characters (up to an ordering), unit unchanged, multiplication constants products of factor constants, correctly congruent entry by entry. It is split as \(\Q^r\), with rank \(r\), and its higher products are coherent.
+\end{proof}
+In particular the wild obstruction for a noncyclic elementary abelian odd-\(p\) group is not just a cyclic characteristic-polynomial argument: taking powers of a polynomial can erase its depth-two coefficient obstruction.
+
+\section{Prime-to-\texorpdfstring{\(p\)}{p} sections and necessary bad-prime splitting}
+\label{sec:pregular}
+Write \(F_{G,p'}\) for the field generated by ordinary character values on classes of elements of order prime to \(p\). It is an abelian field unramified at \(p\), being contained in the prime-to-\(p\) cyclotomic field.
+
+\begin{lemma}[Bad-prime row separation and necessity]\label{lem:pregular}
+If ordinary rational rank \(r\) is attainable modulo \(p\), then \(p\) splits completely in \(F_{G,p'}\). Equivalently every \(p\)-regular element is conjugate to its \(p\)-th power. Over a coefficient number field at a prime of residue size \(q\) and characteristic \(p\), the analogous relative splitting criterion is necessary, with \(q\)-power action. No sufficiency for arbitrary nonabelian groups is asserted here.
+\end{lemma}
+\begin{proof}
+Fix \(p\)-regular \(s\) of order \(n\), and choose a Sylow \(p\)-subgroup \(P_s\) of \(C_G(s)\). The subgroup \(J=\langle s\rangle P_s\) is their direct product. On \(J\), the class function equal to \(1\) when the cyclic component is \(s\), zero otherwise, ignoring the \(P_s\)-component, is a cyclic Fourier combination of ordinary linear characters inflated to \(J\), with coefficients integral at \(p\) (only denominator \(n\)). Induce to \(G\). A \(p\)-regular element in \(J\) has trivial \(P_s\)-component. Thus the induced function on \(p\)-regular classes is zero except at the class of \(s\), where it equals \(|C_G(s)|/|J|\), a \(p\)-unit. Since induction decomposes in ordinary irreducibles, this proves distinct \(p\)-regular character-table rows remain distinct after reduction at any cyclotomic prime above \(p\). The complete table need not be invertible there.
+
+An actual normalized saturation witness gives split reduced characteristic polynomials for every multiplier, so every reduced character value belongs to the residue field \(\F_q\), as in Section 3. On the \(p\)-regular rows its \(q\)-power action is precisely the class-power action on prime-to-\(p\) roots. Row separation forces every such class fixed. The characteristic-zero equivalence with the relative Frobenius acting trivially on the field of those values follows from ordinary class separation, and that field is unramified at the supplied prime after base change. This proves necessity.
+\end{proof}
+
+\section{Cyclic Sylow primes: every precision}
+\label{sec:cycsylow}
+We refine the local criterion using the actual completed integral order at an abelian Sylow prime. The integral \(p'\)-section theory of character rings is classical; see Bonnafé \cite[Section 2, Theorems 3.4 and 3.5, Corollary 3.7 and Example 3.8]{bonnafe} and Fritzsche \cite[Lemma 2.7, Remark 2.8 and Section 4]{fritzsche}. We include a trace-discriminant argument over an unramified coefficient extension, then prove the exact arithmetic saturation threshold.
+
+\begin{lemma}[Unramified integral invariant blocks]\label{lem:invariant}
+Suppose the Sylow \(p\)-subgroups of \(G\) are abelian. Choose a finite unramified extension \(U/\Q_p\) containing all prime-to-\(p\) roots of unity of orders dividing \(\exp G\), with integer ring \(\Ocal_U\). For each \(p\)-regular conjugacy class representative \(s\), let \(P_s\) be a Sylow \(p\)-subgroup of \(C_G(s)\) and \(W_s=N_{C_G(s)}(P_s)/C_{C_G(s)}(P_s)\) its faithful automorphism group. Then, identifying the basis of the group ring of \(\widehat P_s\) with linear characters of \(P_s\), there is an actual integral isomorphism
+\[
+ R(G)\otimes\Ocal_U\ \simeq\
+ \prod_s\Ocal_U[\widehat P_s]^{W_s},\qquad
+ \chi\ \longmapsto\ (u\mapsto\chi(su))_s .
+\]
+Here \(R(G)\) denotes the ordinary complex representation ring as an integral ring.
+\end{lemma}
+\begin{proof}
+Each conjugacy class of \(G\) has a unique \(p\)-regular part up to conjugacy. Inside its section represented by \(s\), classes correspond to conjugacy classes of \(p\)-elements of \(C_G(s)\). Each meets \(P_s\), and fusion in \(P_s\) is controlled by its normalizer. Indeed if \(h\) maps \(u\) to \(v\) in \(P_s\), then \(hP_sh^{-1}\) and \(P_s\) are Sylow \(p\)-subgroups of \(C_{C_G(s)}(v)\), since both abelian groups centralize \(v\). Adjusting \(h\) in that centralizer makes it normalize \(P_s\) while preserving \(v\). Thus the classes in the section correspond to \(W_s\)-orbits on \(P_s\). Denote their number by \(r_s\), and write \(|P_s|=p^{b_s}\). Since \(P_s\) is abelian and centralizes \(su\), while \(C_G(su)\subseteq C_G(s)\), the centralizers of every class in this section have \(p\)-valuation \(b_s\).
+
+Restrict an ordinary character to the abelian subgroup \(\langle s\rangle\times P_s\). Evaluating the first component at \(s\) expresses \(u\mapsto\chi(su)\) as an \(\Ocal_U\)-linear combination of linear characters of \(P_s\); it is normalizer-invariant and hence its coefficients are constant on the dual orbits. This gives the displayed homomorphism, injective because all classes are represented. The number of dual orbits equals \(r_s\): for each automorphism \(w\), the fixed dual count is \(|P_s/(w-1)P_s|=|\ker(w-1)|\), so orbit averaging gives equality. Thus the map is between full lattices of equal rank.
+
+We compare their discriminants for the trace pairing of the same generic semisimple algebra. The original character table \(E\) satisfies \eqref{eq:orthogonality}, and complex conjugation permutes its dual-character columns. Therefore
+\[
+ \disc(R(G))=\det(E^tE)=(\det E)^2
+   =\pm\prod_C |C_G(g_C)|,
+\]
+and its valuation is \(\sum_s b_s r_s\). In an invariant factor choose basis of sums of linear characters over dual orbits. Evaluate on representatives of element orbits, forming a matrix \(A\). Fourier orthogonality gives
+\[
+ A^*\diag_{j}(|{\rm Orb}(u_j)|)A
+   = |P_s|\diag_i(|{\rm Orb}(\chi_i)|).
+\]
+Every orbit size is a \(p\)-unit because \(W_s\) has prime-to-\(p\) order. (Indeed \(P_s\) centralizes itself and is Sylow in its normalizer.) Again conjugating permutes dual orbit columns. Hence the trace discriminant of this order has valuation \(b_s r_s\). Summing proves equality of valuations for the two lattices, and their finite index must be a unit by the discriminant index formula. This proves the integral isomorphism.
+\end{proof}
+
+Assume now the necessary \(p\)-regular splitting condition in Lemma~\ref{lem:pregular}. The section factors of Lemma~\ref{lem:invariant} are local modulo \(p\): the augmentation ideal of a group algebra of a finite abelian \(p\)-group in characteristic \(p\) is nilpotent, its residue field the scalar field, and the same holds for invariants (averaging commutes with reduction). Such a local factor has one primitive idempotent. The corresponding residue augmentation is the reduction of \(\chi(s)\). The unramified Frobenius permutes these augmentations by the \(p\)-power of \(s\). Under the split condition all are fixed and distinct by Lemma~\ref{lem:pregular}, so the individual section idempotents are fixed after reduction and integrally by uniqueness of idempotent lifts. They descend to \(R(G)\otimes\Z_p\), since invariants under the unramified Galois group of the scalar extension are the original coefficient lattice (check on its free basis). Let \(B_s\) be the actual descended section block; its extension to \(\Ocal_U\) is the factor in Lemma~\ref{lem:invariant}. We need not identify the descent with an untwisted invariant ring.
+
+For a cyclic \(P_s=C_{p^b}\), \(b\ge1\), \(W_s\) has order \(d\mid p-1\), since the kernel of reduction from automorphisms of the cyclic \(p\)-group to \(\F_p^\times\) is a \(p\)-group. Let \(g\) generate \(\widehat P_s\), \(x=g-1\), \(w(g)=g^{a_w}\), and \(\widetilde\lambda(w)\) be the multiplicative Teichm\"uller lift of \(a_w\bmod p\) (a faithful character on \(W_s\)). Set
+\[
+ y=\frac1d\sum_{w\in W_s}\widetilde\lambda(w)^{-1}w(x),
+ \qquad z=y^d.
+\]
+This is integral, its linear coefficient in \(x\) is a unit (equals \(1\) modulo \(p\)), and \(w(y)=\widetilde\lambda(w)y\) exactly. Modulo \(p\) the cyclic group algebra is \(k_U[x]/x^{p^b}\), where \(k_U\) is the residue field of \(U\). Its new \(y\)-powers are triangular with unit leading coefficients. Invariants are exactly the span of powers with index divisible by \(d\) and hence form \(k_U[z]/z^L\), \(L=1+(p^b-1)/d\). The powers \(1,z,\ldots,z^{L-1}\) are an actual \(\Ocal_U\)-basis of the invariant order, by averaging and Nakayama.
+
+The descended block \(B_s\bmod p\) has augmentation residue \(\F_p\) and nilpotent kernel (as holds after finite-field extension). The tangent space of that kernel has dimension one, also by scalar extension to \(k_U[z]/z^L\); if \(L=1\) the block is trivial. Thus for \(L>1\) choose a generator of the maximal ideal modulo its square. Nakayama and nilpotence show it generates the whole residue algebra, which is \(\F_p[w]/w^L\). Lifting it to \(z_s\in B_s\), the powers \(1,z_s,\ldots,z_s^{L-1}\) give an actual \(\Z_p\)-basis, so \(B_s\) is monogenic with defining characteristic polynomial \(f_s(w)\) satisfying \(f_s\bmod p=w^L\). This covers the possibly twisted descent. For \(P_s\) trivial the block already has rank one.
+
+\begin{theorem}[Every cyclic Sylow prime]\label{thm:cycsylow}
+If the Sylow \(p\)-subgroups of \(G\) are cyclic, then
+\[
+ \mu_\Q(T,p^\nu)=r
+ \quad\Longleftrightarrow\quad
+ \begin{cases}
+ p\text{ splits completely in }F_{G,p'},&\nu=1,\\
+ p\text{ splits completely in }F_G,&\nu\ge2.
+ \end{cases}
+\]
+In particular if the Sylow \(p\)-subgroup has order at least \(p^2\), depth two and all higher depths fail. Success admits a coherent integral split order. This includes all primes satisfying \(v_p(|G|)=1\), and agrees with the good-prime case.
+\end{theorem}
+\begin{proof}
+After the necessary \(p\)-regular splitting condition, every nontrivial descended block above is monogenic with \(f_s\bmod p=w^L\). It admits an actual split-order lift modulo \(p\) in its power basis by replacing \(f_s\) by a product of \(L\) distinct integer linear roots all congruent to zero. Use Lemma~\ref{lem:blocks} and Theorem~\ref{thm:localglobal} to restore the original integral congruence and global rank. Thus depth one is exact.
+
+For depth two, in the actual invariant order over \(\Ocal_U\) express the descended block generator as \(z_s=a_0+a_1z+\cdots+a_{L-1}z^{L-1}\), with \(a_0\in p\Ocal_U\), \(a_1\) a unit (its residue is a generator of the maximal ideal modulo its square). The roots of \(f_s\) are its evaluations on the element orbits of \(P_s\). At an element of order \(p^j\) (\(1\le j\le b\)), the value of \(x\) is a primitive \(p^j\)-th root minus one, of valuation \(1/\varphi(p^j)\) normalized by \(v_p(p)=1\). The unit-linear polynomial \(y\) has the same valuation; hence \(z=y^d\) has valuation \(1/t_j\), where \(t_j=\varphi(p^j)/d\). The action is free on each nonidentity layer (a nontrivial \(a_w-1\) is a \(p\)-unit), so there are exactly \(t_j\) such orbits. If \(t_j>1\), the constant and higher terms in the expression for \(z_s\) have larger valuation, so its value still has valuation \(1/t_j\). If \(t_j=1\), the value has valuation at least \(1\); so does its identity value.
+
+If \(t_b\ge2\), precisely \(t_b\) roots have the unique smallest valuation \(1/t_b\), from the highest-order layer. All other roots have strictly larger valuations. The elementary symmetric coefficient of index \(t_b\) has a unique summand of smallest valuation, the product of the highest-layer roots, of valuation exactly \(1\). Thus this coefficient of \(f_s\) has valuation exactly \(1\). If an actual split-order lift of the block existed modulo \(p^2\), lift \(z_s\) in its matched basis. Its multiplication characteristic polynomial would be congruent to \(f_s\bmod p^2\) and completely split into integral roots. Because \(f_s\bmod p=w^L\), all those roots reduce to zero. Their elementary symmetric coefficient of index \(t_b\ge2\) must be divisible by \(p^2\), a contradiction. Lemma~\ref{lem:blocks} makes this an obstruction to the full literal tensor, not just separately chosen block corrections.
+
+If every section has trivial \(P_s\) or \(t_b=1\), then each nontrivial \(P_s\) has \(b=1,d=p-1\) and just one nonidentity orbit. The \(p\)-regular splitting condition fixes each section, and the full local cyclotomic Galois group must fix every individual class (there is only one class at each available \(p\)-part order). Conversely if \(t_b\ge2\) in some section, inertia on the \(p^b\)-roots is the full unit group and permutes its highest-order layer transitively, so not every class is fixed. Thus having only the above singleton layers is equivalent to complete splitting in the full character-value field. In that case the original local order is generically split and works at all depths, by Theorem~\ref{thm:localglobal}. The case of a trivial Sylow subgroup follows from the same argument or Theorem~\ref{thm:main}. If the Sylow subgroup has order at least \(p^2\), the identity section has \(t_b\ge p\), proving the stated obstruction.
+\end{proof}
+
+\begin{remark}[Squarefree-Sylow lattice]
+For \(v_p(|G|)=1\), the active section with \(t_s=(p-1)/|W_s|\) has a particularly explicit descended order, once \(p\)-regular splitting holds:
+\[
+ \{(a,b)\in\Z_p\times\Ocal_{E_s}:a\bmod p=b\bmod\mathfrak m_{E_s}\},
+\]
+where \(E_s/\Q_p\) is totally ramified tame of degree \(t_s\). The generic decomposition follows because local inertia fixes the \(p\)-regular class and is transitive on the remaining \(t_s\) classes, so these are its single orbit and the class of \(s\) is fixed. No claim \(E_s\) is the untwisted cyclotomic subfield is needed. Evaluation is integral and the two residues agree because the eigenvalues of the \(p\)-part reduce to one. This embeds the actual completed order into the product of these fiber products and the rank-one singleton sections. The tame integer ring has discriminant valuation \(t_s-1\): a uniformizer gives an Eisenstein integral power basis, with derivative of valuation \((t_s-1)/t_s\). The fiber product has index \(p\) in the maximal product, hence discriminant valuation \(t_s+1\). Summed over active sections this is the original character trace discriminant, one per class with centralizer divisible by \(p\); therefore the integral inclusion is equality. This is also a direct proof of the section description in the squarefree case.
+\end{remark}
+
+\section{A nonabelian family classified at all moduli}
+\label{sec:frobenius}
+The preceding Sylow result addresses the distinguished prime in a larger nonabelian family for which all other primes can also be treated. Let \(P\) be an odd prime, \(d\mid P-1\), \(G=C_P\rtimes C_d\) with faithful complement action, and \(t=(P-1)/d\). Its class number is \(r=d+t\). Let \(F\) be the degree-\(t\) subfield of \(\Q(\zeta_P)\) fixed by the complement's subgroup \(D\subset\F_P^\times\), of order \(d\).
+
+\begin{theorem}[Frobenius groups]\label{thm:frobenius}
+For every \(N\ge2\) the ordinary rational threshold \(\mu_\Q(T,N)=r\) is equivalent to the following conditions at every \(\ell^\nu\parallel N\):
+\begin{itemize}
+\item If \(\ell=P\), require \(\nu=1\) or \(t=1\).
+\item If \(\ell\ne P\), require complete splitting of \(\ell\) in \(F\), and write \(d=\ell^a b\) with \((b,\ell)=1\); require \(b\mid(\ell-1)\) and \(\nu=1\) or \(a=0\) or \((\ell,d)=(2,2)\).
+\end{itemize}
+Every success has one coherent integral split-order witness.
+\end{theorem}
+\begin{proof}
+The irreducibles are \(d\) quotient linears \(\lambda_i\) and \(t\) degree-\(d\) characters \(\chi_j\) induced from orbit representatives of nontrivial characters of \(C_P\). This follows from the induced-character inner product (their restrictions to \(C_P\) are sums of distinct conjugate characters), and the sum \(d+t d^2=dP\) of squared degrees proves completeness. The classes are the identity, \(t\) nonidentity normal classes, and \(d-1\) outside classes indexed by complement elements (each such coset is transitive under conjugation by \(C_P\)). The \(\chi_j\) have value \(d\) on identity, zero outside \(C_P\), and Gaussian period values \(\eta_{jk}\) on its nonidentity classes, where \(\eta_j=\sum_{h\in D}\zeta_P^{jh}\), one period for each coset of \(D\).
+
+The periods are integers in \(F\), and their trace Gram matrix with conjugation is \(P I_t-d J_t\), determinant \(P^{t-1}\), as follows by expanding \(\operatorname{Tr}(\eta_i\bar\eta_j)\): in the full cyclotomic field there are \(d\) terms with exponent zero if the two cosets coincide, none otherwise, and the other terms have trace \(-1\); divide by \(d\) to take the trace in \(F\). Conjugation permutes periods. Thus they are a rational basis whose discriminant is \(\pm P^{t-1}\), and the period lattice is the integer ring locally at every \(\ell\ne P\). At \(P\) we may also identify this basis: \(F\) is totally ramified tame degree \(t\), so its integer ring has discriminant valuation \(t-1\) by the Eisenstein-derivative calculation in the squarefree-Sylow remark. Hence the period lattice's index at \(P\) is also one. This verifies the exact local lattice, not merely rational span.
+
+At \(\ell\ne P\), put \(S=\sum_j\chi_j\). Its values are \(P-1\) at identity, \(-1\) on the nonidentity normal classes, and \(0\) elsewhere. The actual idempotent
+\[
+ e_N=S(S-(P-1))/P,\qquad e_C=1-e_N
+\]
+is integral locally and supported respectively on the nonidentity normal classes and their complement. The \(e_C\)-factor has independent basis \(e_C\lambda_i\) multiplying as \(C_d\), because \(e_C\chi_j=\sum_i e_C\lambda_i\). The \(e_N\)-factor evaluates onto the integral period lattice, with linear characters giving \(1\) and induced characters the periods. Thus the actual completed representation ring decomposes as
+\[
+ \Z_\ell[C_d]\times(\Ocal_F\otimes\Z_\ell).
+\]
+The first factor has the all-modulus cyclic criterion over the local field by the same companion proof of Theorem~\ref{thm:cyclic}. The second is unramified \'etale. A split-order lift of it modulo \(\ell\) implies complete splitting: in any actual split lattice \(L\subset\Z_\ell^t\), the map \(L/\ell L\to\F_\ell^t\) has nilpotent kernel, since a product of sufficiently many elements with evaluation coordinates divisible by \(\ell\) lies in \(\ell L\) (use \(\ell^b\Z_\ell^t\subset L\)). If its residue is the reduced \'etale algebra of the integer ring, the kernel is zero; equality of dimensions then gives exactly \(\F_\ell^t\), hence all residue degrees one. Conversely when completely split, the integer ring is already split locally. Lemma~\ref{lem:blocks} proves the stated conjunction for \(\ell\ne P\).
+
+At \(P\) all quotient linears take values in \(\Z_P\) on the complement, since \(d\mid P-1\). Fourier idempotents split the \(d-1\) nonidentity complement classes into separate rank-one blocks. The identity quotient idempotent \(e=d^{-1}\sum_i\lambda_i\) has remaining factor spanned by \(e,\chi_j\), whose evaluations at identity and a chosen nonidentity normal generator are \(e=(1,1)\) and \(\chi_j=(d,\eta_j)\). Since \(\eta_j\equiv d\) modulo the maximal ideal of \(F_P\), the factor lies in the residue fiber product \(\{(a,b)\in\Z_P\times\Ocal_{F_P}:a\bmod P=b\bmod\mathfrak m\}\). Equality follows by the period basis: use \(\chi_j\) to generate the second coordinate, then \(S+e=(P,0)\) to adjust the first. A uniformizer \(\beta\) of \(F_P\) gives a monogenic factor with generator \(x=(0,\beta)\), identity \(e\), and defining polynomial \(z h(z)\) for \(h\) Eisenstein of degree \(t\) (as in the squarefree-Sylow remark). Its reduction has a split integral lift at depth one. If \(t\ge2\), the unit \(u=(a,\beta^t/P)\) with \(a\) matching the nonzero residue satisfies \(x^{t+1}=P x u\), and \(x\not\equiv0\bmod P\); Lemma~\ref{lem:divide} excludes all higher depths. If \(t=1\) the factor itself is generically split. This also follows from the preceding cyclic-Sylow result, but gives the exact actual local order directly.
+Finally combine all local successes by Theorem~\ref{thm:localglobal}. This proves the criterion at the original modulus, with the original character labels.
+\end{proof}
+
+\section{A single Hecke system and residual data}
+\label{sec:single}
+The full fusion table requires a finite collection of matching Hecke systems. A separate construction applies to one finite-valued system, including a residual finite image even when the characteristic-zero image is infinite.
+
+Consider either of the following specified compatibility hypotheses over a number field \(K\):
+\begin{enumerate}
+\item a finite-image representation into \(\mathrm{GL}_n(\C)\), with its trace matching an unramified Hecke coefficient outside finitely many primes;
+\item a finite-field representation \(\bar\rho:G_K\to\mathrm{GL}_n(\F_{q_0})\) of residue characteristic \(\ell_0\), with the \emph{full reduced Hecke characteristic polynomial} matching that of \(\bar\rho(\Frob_{\mathfrak p})\) outside finitely many primes.
+\end{enumerate}
+The second hypothesis is available from specified residual compatibility, without assuming the existence of a characteristic-zero finite Artin lift. In both cases \(G'\) denotes the finite image. In the first set \(a(g)=\operatorname{tr}\rho(g)\), \(m=\exp(G')\). In the second write \(\exp(G')=\ell_0^c m\), with \(m\) prime to \(\ell_0\). Every eigenvalue of \(\bar\rho(g)\) over an algebraic closure belongs to \(\mu_m\); choose one root identification with the complex \(\mu_m\). Define \(a(g)\) as the sum of its lifted eigenvalues with multiplicity, also when \(g\) is \(\ell_0\)-singular. This is the Brauer trace of the semisimple part, not an assumed ordinary character. It is obtained from the supplied whole reduced characteristic polynomial, not just its reduced trace.
+
+For \(\sigma\in {\rm Gal}(\Q(\zeta_m)/\Q)\), choose an exponent representing its action on roots, coprime to all of \(\exp(G')\) (adjust by multiples of \(m\) in the residual case). The corresponding power map bijects \(G'\), and transforms \(a(g)\) exactly to \(\sigma(a(g))\), by raising the eigenvalues with their multiplicities. Thus the value set \(\mathcal A=\{a(g):g\in G'\}\) and its positive rational weights \(w_\alpha=|\{g:a(g)=\alpha\}|/|G'|\) are Galois invariant. In the residual case a different root identification changes by such an automorphism, so leaves this distribution unchanged. Put \(r' = |\mathcal A|\) and
+\(
+ f(z)=\prod_{\alpha\in\mathcal A}(z-\alpha)\in\Z[z].
+\)
+It is monic and squarefree, with splitting field \(F_{\mathcal A}=\Q(\mathcal A)\subseteq\Q(\zeta_m)\).
+
+For exact same-prime moment data Chebotarev gives
+\[
+ B_{ji}=\lim_{X\to\infty}\frac{\sum_{{\rm N}\mathfrak p\le X,\ {\rm good}}
+               a(\mathfrak p)^i\overline{a(\mathfrak p)}^{\,j}}
+                             {\pi_K(X)}
+       =\sum_{\alpha\in\mathcal A}w_\alpha\alpha^i\bar\alpha^j .
+\]
+In the second case \(a(\mathfrak p)\) is the lifted eigenvalue sum just specified. These moments are rational by Galois invariance of the weights and commutation with complex conjugation in the cyclotomic field. The leading Gram block indexed \(0,\ldots,h\) has rank \(\min(r',h+1)\): its nullspace consists of polynomials vanishing on all \(\alpha\), by positivity of the weights, and Vandermonde interpolation. Thus the first singular block identifies \(r'\), and the unique monic degree-\(r'\) vanishing relation is recovered by solving the invertible leading system
+\[
+ (B_{ji})_{0\le i,j<r'} (f_0,\ldots,f_{r'-1})^t
+       =-(B_{j,r'})_{j<r'}.
+\]
+This is classical finite-support moment inversion (Prony-type reconstruction); see \cite{prony}. It uses exact limiting moments, not finite noisy samples.
+
+Let \(B_{<r'}\) be that invertible block. Define an actual normalized multiplication tensor on the observed powers, with output coefficients
+\[
+ T'_{*,j,i}=B_{<r'}^{-1}(B_{k,i+j})_{k<r'},\qquad i,j<r'.
+\]
+The unique degree-\(<r'\) polynomial agreeing with \(z^{i+j}\) on \(\mathcal A\) is its remainder modulo the monic integral \(f\), with integral coefficients. Thus \(T'\) is exactly the literal multiplication tensor of \(\Z[z]/(f)\), with slices \(C_f^i\) on the original power coordinates. This normalization is necessary: the raw triple moment array need not itself have integral entries.
+
+\begin{theorem}[Single-system spectrum threshold]\label{thm:single}
+For every \(N\ge2\), integral congruence representatives of \(T'\) have minimum ordinary real and complex geometric border ranks \(r'\). The ordinary rational minimum equals \(r'\) if and only if \(f\) completely splits coefficientwise into monic linear factors over \(\Z/N\), including at ramified primes. The analogue over any number field and proper nonzero ideal is complete linear-factorization over its residue quotient. In every success one integral split-order lift gives coherent higher multiplication tensors of the observed powers.
+\end{theorem}
+\begin{proof}
+Identity slice lower bound and original squarefree polynomial give the geometric statement. Replace \(f\) by \(\prod_{j=1}^{r'}(z-tj)+f(z)-z^{r'}\), for a sufficiently large integer \(t\) divisible by \(N\), to obtain distinct real roots as in \eqref{eq:tbound}; the companion powers give the actual integral real-split witness. For rational necessity when \(r'>1\), an actual saturation witness has normalized multiplier slice \(P^{-1}X_1\) with eigenvalues rational and integral at all primes of \(N\); its characteristic polynomial reduces to that of \(C_f\), giving the full modular linear-factor list. Conversely lift the modular roots to distinct integers and take their product polynomial; the corresponding companion powers are congruent, integral, and split. The one-dimensional case is immediate. Over a number field use integral eigenvalues at primes dividing the ideal, and lift modular roots to distinct algebraic integers by adding different multiples of a nonzero ideal element. This argument needs no principal ideal assumption. The companion orders yield all higher products by iteration, with unit contraction giving the lower bound.
+\end{proof}
+
+At primes not dividing \(\disc f\) the roots are simple on reduction; the local splitting field is unramified by simple-root lifting in an unramified extension. Thus complete modular splitting at any positive depth is exactly complete splitting of the prime in \(F_{\mathcal A}\) (or the relative compositum). As in the earlier theorem its density over \(\Q\) is \([F_{\mathcal A}:\Q]^{-1}\), and the threshold indicator determines the field. It need not determine the full finite image or its full irreducible character-value field. The residual construction uses classical Brauer traces (see \cite[Chapter 10]{webb}), and its new arithmetic assertion is about the normalized multiplication tensor recovered from finite spectra, not new spectral inversion. We make no claim that exact limiting moments can be learned efficiently from finite samples or that arbitrary-degree modular splitting is an easy decision problem. The finite residual representation can arise from an infinite-image characteristic-zero system; the argument still concerns only the supplied residual polynomial compatibility and its finite image.
+\section{Examples and relation to prior work}
+For \(S_3\) the three irreducible characters are rational-valued. The original tensor already has rational rank \(3\), by its character table; all integer moduli attain that threshold. For \(C_3\) the character field is \(\Q(\zeta_3)\); at every power of the good prime \(2\) the rational threshold fails, while real and geometric border minima are \(3\). The cyclic theorem also gives its exact threshold at each bad precision.
+
+A nonabelian example with a nontrivial character field is the dihedral group of order \(10\). Its four classes consist of the identity, two rotation pairs, and the reflections. Besides two integer-valued linear characters, the degree-two characters have rotation traces \(\zeta_5^{jk}+\zeta_5^{-jk}\) for \(j=1,2\), and vanish on reflections. Hence \(F_G=\Q(\sqrt5)\). A good prime fixes every conjugacy class precisely when it is congruent to \(1\) or \(-1\) modulo \(5\). In particular the rational threshold fails at \(3^\nu\) and holds at \(11^\nu\), while the real and geometric border minima equal \(4\) at every modulus. In a failure case we assert only that the ordinary rational minimum is greater than the number of classes, not its next exact value.
+
+Ordinary character theory, the representation ring, and its diagonalization by class evaluation are classical; see, e.g., Webb \cite{webb}. In particular Weidman \cite[Theorem 2]{weidman} proved the much stronger classical reconstruction of the \emph{full character table from the character ring itself}. We make no new claim about that reconstruction. The new comparison made here is between an arithmetic rank-threshold indicator, obtained by allowing arbitrary integral corrections at specified moduli, and relative Frobenius splitting. The number-field extension is based on classical unramified base change and ideal CRT, and the density conclusions use classical Chebotarev, as presented for example in \cite{sutherland}. The \(p'\)-section decomposition, centralizer principal blocks and saturated restriction at prime-to-\(p\) index are classical, particularly Bonnaf\'e \cite[Theorems 3.4 and 3.5, Corollary 3.7 and Example 3.8]{bonnafe}; Fritzsche \cite[Lemma 2.7, Remark 2.8, Sections 4.1--4.2]{fritzsche} studies the closely related local orders and their representation type. We have given explicit integral decompositions adequate for our arithmetic arguments, not new character-ring section theory. The arithmetic question here is different from representation type: it asks for an actual split order with prescribed finite congruence, obtained necessarily from any saturation-rank correction, and establishes depth-two obstructions. The local--global construction allows separate local evaluation lattices, without assuming their determinants are units. The rational necessity is about the actual normalized slices of each congruence representative; neither complex border rank nor rational ordinary rank of the fixed original tensor suffices to derive it.
+
+The arithmetic tensor geometry framework of \cite{atg} compares tensor complexity under simultaneous archimedean and nonarchimedean approximations. The recent work of Gao \cite[Theorem 8 and Corollary 19.6]{gao} studies spectral detection and recovery of Hecke data, including common prime perturbations and costs attached to prime correlation sums. This is a distinct question from the exact integral congruence rank and associative lifting of the finite fusion moments here. We use the simple finite trace matches \(H\), not any further result about arbitrary cuspidal or infinite-image automorphic systems. No GRH, Sato--Tate, or primewise independence assumption enters the proof. The monogenic companion and the CRT lifts use standard algebraic tools; it is their application to the literal multiplication tensor, the exact good-prime threshold, and the coherent higher-correlation lifts that are at issue.
+
+The finite-support Gram recovery in the single-system construction is classical Prony-type moment inversion \cite{prony}. Huang \cite[Section 3.2]{huang} studies Hankel observation pairings and simultaneous Smith minima for linear realizations; the object here is the actual integral multiplication tensor recovered by normalizing the joint moments, with an ordinary tensor-rank threshold and split-order interpretation. Brauer trace lifting is standard. In particular the residual construction needs the full reduced characteristic-polynomial matches, not any claimed generalized reciprocity for infinite-image traces.
+
+All arithmetic statements are finite, single-copy congruence assertions, with unbounded permitted correction size. The exact wild classifications are for abelian groups, cyclic Sylow primes, and the stated Frobenius family, not arbitrary groups at noncyclic Sylow primes. The all-prime eventual high-depth criterion leaves possible low-depth exceptions in general. No arbitrary infinite-image reciprocity result, next exact rational minimum above threshold, global priority, or human peer review is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{webb}
+P. Webb, \emph{A Course in Finite Group Representation Theory},
+Cambridge University Press, 2016, Chapter 3, pp.\ 24--55.
+\href{https://doi.org/10.1017/CBO9781316677216.004}{doi:10.1017/CBO9781316677216.004}.
+
+\bibitem{weidman}
+D. R. Weidman, The character ring of a finite group,
+\emph{Illinois Journal of Mathematics} 9 (1965), 462--468.
+\href{https://projecteuclid.org/journals/illinois-journal-of-mathematics/volume-9/issue-3/The-character-ring-of-a-finite-group/10.1215/ijm/1256068149.pdf}{doi:10.1215/ijm/1256068149}.
+
+\bibitem{sutherland}
+A. V. Sutherland, MIT 18.785 Number Theory I, Lecture 28, Global class field theory and the Chebotarev density theorem,
+2021 lecture notes.
+\href{https://math.mit.edu/classes/18.785/2021fa/LectureNotes28.pdf}{Direct lecture notes}.
+
+\bibitem{atg}
+OpenAI, \emph{Arithmetic tensor geometry}, December 9, 2026 text, December 11 revised archive.
+\href{https://mathcommunity.github.io/oai-math-revised/papers/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{Direct manuscript}.
+
+\bibitem{gao}
+Z. Gao, \emph{Arithmetic Tensor Geometry and Arithmetic Intersections: Spectral Detection and Arithmetic Recovery of Hecke Data},
+Hexagon 2612.06656v8, December 23, 2026.
+\href{https://hexagonmath.org/2612.06656v8}{Direct record}.
+
+\bibitem{bonnafe}
+C. Bonnaf\'e, On the character ring of a finite group,
+\emph{Publ. Math. Besan\c{c}on, Alg\`ebre et Th\'eorie des Nombres} (2006), 5--23.
+\href{https://www.numdam.org/item/PMB_2006____5_0.pdf}{Direct paper}.
+
+\bibitem{fritzsche}
+T. Fritzsche, The representation type of the character ring,
+\emph{International Electronic Journal of Algebra} 23 (2018), 47--114.
+\href{https://ieja.net/files/papers/volume-23/4-V23-2018.pdf}{doi:10.24330/ieja.373645}.
+
+\bibitem{etingof}
+P. Etingof et al., \emph{Introduction to Representation Theory},
+Section 4.8, pp.\ 73--74.
+\href{https://math.mit.edu/~etingof/representationtheorybook.pdf}{Author's PDF}.
+
+\bibitem{prony}
+S. Kunis, T. Peter, T. R\"omer and U. von der Ohe,
+A multivariate generalization of Prony's method,
+\emph{Linear Algebra and its Applications} 490 (2016), 31--47.
+\href{https://doi.org/10.1016/j.laa.2015.10.023}{doi:10.1016/j.laa.2015.10.023}.
+
+\bibitem{huang}
+W. Huang, \emph{Arithmetic Tensor Fields}, December 16, 2026, Section 3.2.
+\href{https://huang-wanhong.com/2026/12/16/arithmetic-tensor-fields/}{Author's record}.
+\end{thebibliography}
+\end{document}

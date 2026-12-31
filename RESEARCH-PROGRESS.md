@@ -10,6 +10,8 @@
 
 ### 已复核 · Checked
 
+- [补录三份早期配套稿 / Earlier manuscripts](publications/2027-01-01/README.md)：Hecke 融合张量、由精确迹恢复局部参数、二阶上同调的仿射约束。三份 PDF 已从源码重编并逐字节核对。索引列出配套依赖和前后版本关系。
+
 - [辫群下中心级数商 / Lower central quotients](publications/2027-01-01/geometry/FiniteSubgroupsLowerCentral.pdf)：在第 k 层，指定置换子群 G 能提升当且仅当其阶与 k! 互素。所有提升在纯辫群作用下共轭。正文区分了低阶先例及充分高层无扭的已知结果。
 
 - [辫群删除商与相容构型 / Braid deletion quotients](publications/2027-01-01/geometry/DeletionQuotientsAndCoherentObstructions.pdf)：保留至多 k 股的删除信息，给出有限置换群可提升的判据和共轭分类。已在正文补明 Zaremsky 的 k-loose 命名及二阶先例。

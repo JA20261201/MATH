@@ -1,0 +1,523 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=26mm]{geometry}
+\usepackage{longtable,booktabs,array,calc}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\setlength{\LTpre}{6pt}
+\setlength{\LTpost}{6pt}
+\providecommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}}
+\newtheorem{theorem}{Theorem}
+\title{Affine descent constraints in ordinary\\
+cohomological degrees one and two}
+\author{}
+\date{1 January 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+We realize every finite family of affine binary constraints as an exact
+unmarked rationality criterion for represented algebraic monodromy
+groups of genuine pure geometric compatible systems. The systems are
+direct summands of ordinary \(H^1\), or alternatively of ordinary
+\(H^2\), of abelian varieties, with algebraic projectors at every
+finite coefficient prime. For each nonempty sum of the packets a
+common faithful represented model over a number field \(E\) exists
+if and only if \([E:\mathbf Q]\) is even or the constraints in the
+packets of odd multiplicity are simultaneously consistent.
+The degree-one construction uses quaternionic norm-one groups over
+a totally real cyclic quartic field and a polarizable Hodge-type
+datum whose tensor support at each orbit has only one active split
+real slot. Specialization and a rank-plus-commutant argument give
+one common geometric realization at every prime, with everywhere
+good reduction after finite extension. The number of support
+orbits is linear in the explicit input length. For a fixed global
+algebraic cohomological projector, in contrast, the exact
+criterion is that the coefficient field be totally imaginary or
+all packet multiplicities even. This separates abstract represented
+descent from cohomological descent and attains the minimum ordinary
+effective weight for nontrivial connected monodromy obstructions.
+\end{abstract}
+
+\section{Statement and meaning of the descent test}\label{statement-and-meaning-of-the-descent-test}
+
+Let \(R\) be a finite nonempty set of packet labels. Each label \(r\) carries a finite explicit list of affine binary equations \[
+   \sum_{i\in S_e} X_i=b_e,\qquad S_e\subset I,\quad b_e\in\mathbf F_2 .
+\] Here each equation occurrence \(e\) belongs to one packet. Supports may be empty, equations may repeat, even in different packets, and a packet can carry no equations. Ignore unused original variables. For \(m\in\mathbf Z_{\ge0}^{R}\setminus\{0\}\) put \(J(m)=\{r:m_r\text{ is odd}\}\); the active equations are all equations of the packets in \(J(m)\). If there are no packet labels there is no nonempty sum to be tested.
+
+A \emph{represented model} over \(E\) here means one connected reductive \(E\)-group with a faithful representation, matching the actual group-representation pairs at every finite coefficient place; it is not an \(E\)-linear global Galois representation, nor the image of a fixed algebraic projector. We prove precise and different conditions for these two descent problems. Our main result uses only ordinary effective cohomology of degrees one and two, with genuinely algebraic local projectors.
+
+\begin{theorem}\label{thm:affine} For each such finite family of packets there exist a number field \(K\) and, for each \(w=1,2\), packets \(\mathcal P^{(w)}_r=(P^{(w)}_{r,\ell})_\ell\) of semisimple rational strictly compatible representations of \(\operatorname{Gal}(\bar K/K)\) with the following properties.
+
+\begin{itemize}
+\tightlist
+\item
+  The packets are pure of weight \(w\). Each term is a direct summand of ordinary \(H^w_{\mathrm{et}}\) of abelian varieties over \(K\), using algebraic correspondences with \(\mathbf Q_\ell\) coefficients. All the abelian varieties can be taken to have good reduction at every finite place. At residue characteristic \(\ell\) we mean crystalline compatibility. We give the characteristic-polynomial and Hodge-number checks in §5.
+\item
+  For fixed \(w\), all packets, any nonempty sum \(P_{m,\ell}=\bigoplus_r (P^{(w)}_{r,\ell})^{\oplus m_r}\), and their joint system have the \textbf{same connected algebraic monodromy quotient} \(G_w\otimes\mathbf Q_\ell\). Even the maps from a common ambient monodromy group to \(G_w\) are independent of the packet and \(m\). Each resulting representation of \(G_w\otimes\mathbf Q_\ell\) is faithful. The two weights have their own explicit quotients, both of one ambient group.
+\item
+  For \textbf{every} number field \(E\), the following are equivalent.
+
+  \begin{enumerate}
+  \def\labelenumi{\arabic{enumi}.}
+  \tightlist
+  \item
+    There is a connected reductive \(E\)-group \(H\) with a faithful representation \(V/E\) such that at every finite place \(v\mid\ell\) its represented pair over \(E_v\) is isomorphic to the monodromy group and tautological representation of \(P_{m,\ell}\) extended to \(E_v\).
+  \item
+    \([E:\mathbf Q]\) is even, or all equations of the packets indexed by \(J(m)\) have a common solution over \(\mathbf F_2\).
+  \end{enumerate}
+\item
+  These assertions, with the identical test for all \(m,E\), persist after every finite extension of \(K\).
+\end{itemize}
+
+\end{theorem}
+
+Pair isomorphisms may use \textbf{any} group isomorphism and intertwining linear isomorphism. There are no marked factors, fixed labellings, or compatible choices at different places in condition 1. This is descent of represented groups. It does not require a single \(E\)-linear Galois representation or a prescribed model at infinity. In fact \(G_w\) as an abstract group already has a rational form throughout. It is the representation that forces the test, even when the global group may be changed.
+
+For odd degree, the proof extracts a solution on the original variables from \textbf{any} model, and conversely any solution gives real-place choices for a model. The construction uses linearly many columns and cyclic tensor-support orbits in the explicit input length, not necessarily linear representation dimension: the multiplicity markers below have quadratic total padding per packet, so the full sizes remain polynomial. It does not enumerate inconsistent sublists. Weight one is minimal for a nontrivial obstruction among ordinary effective cohomological summands, as made precise in §9. No minimality in dimension or priority claim is intended.
+
+\paragraph{Relation to earlier constructions.}
+
+Long and Singh exhibit rationality and multiplicity obstructions for connected monodromy representations using quaternionic factors \cite{Long,Singh}; Singh already treats an ordinary weight-one obstruction. Our claim is not a first such obstruction, but an arbitrary affine family at this weight and its separate projector criterion. The related graph construction \cite{Graph} gives pairwise parity constraints (connectivity of odd edges). It can in fact realize any monotone bad-set pattern with many edges per packet by taking a private terminal-to-terminal path for every minimal bad set and labelling its edges by that set: precisely the entirely activated paths connect the terminals. A minimal bad singleton can be a subdivided two-edge path with the same label on both edges. This is the classical series-parallel relay/DNF encoding \cite{Shannon,ChanPotechin}; it may use exponentially many edges and does not distinguish individual linear constraints intrinsically. Another direct construction \cite{Affine} realizes affine constraints by actual higher tensor cohomology at effective weight four, independently of such paths. The present argument uses a totally real cyclic quartic field and four slots so that each support can carry four independent simple factors but has only one split real factor active in its Hodge structure. This permits genuine ordinary degree one. The encoding uses linear support count without enumerating bad sets, and distinguishes fixed algebraic projector descent from abstract represented models. The abstract target-in-span predicate itself is classical \cite{KW}: the assertion here is its explicit geometric arithmetic realization, not a novel span program or switching-network model.
+
+\section{Four embeddings, supports and padding}\label{four-embeddings-supports-and-padding}
+
+Write \(C=\mathbf Z/4\). A \emph{column} \(i\) will give four absolute simple factors \((i,s)\), \(s\in C\). A tuple \(f=(f(0),f(1),f(2),f(3))\) specifies the four distinct vertices \[
+             \{(f(s),s):s\in C\}.
+\] Always take its entire cyclic orbit. A column can occur several times in a tuple. Its different slots are different simple factors. The extra vertex \(t\) in degree two belongs to every support. It is omitted when writing tuples.
+
+\subsection{Encoding equations without collisions}\label{encoding-equations-without-collisions}
+
+First preprocess the input. An equation of empty support and right side zero may be replaced by a private equation \(u=0\); for right side one put the two equations \(u=0,u=1\) in the same packet. A packet with no equations receives a private equation \(u=0\). The new variables are independent of all original variables and of all other packets. Satisfiability of any active collection is unchanged after existentially eliminating these new variables. Keeping a private dummy equation for an empty or tautological packet ensures that every odd packet has an odd actual support orbit; this is needed for the stronger projector obstruction. From now on each processed support is nonempty. There is at least one processed equation per packet.
+
+Use a reference column \(0\), all original variable columns, two distinct new columns \(a,b\) reserved for marking, and the following private columns for each \emph{processed equation occurrence} \(e\). Order \(S_e=(i_1,\ldots,i_k)\) in any way. Introduce a pivot \(p=p_e\) and \(k\) partial sums \(y_1,\ldots,y_k\) private to this occurrence. Define its set of orbits by the following representatives.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Purpose
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Tuple
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Set the pivot & \((p,0,0,0)\) \\
+Make a bit constant on the four slots & \((i,i,p,0)\) for each \(i\in S_e\cup\{y_1,\ldots,y_k\}\) \\
+Start the partial sums & \((y_1,i_1,p,0)\) \\
+Add one bit, for \(2\le j\le k\) & \((y_j,y_{j-1},i_j,p)\) \\
+Finish when \(b_e=0\) & \((y_k,p,0,0)\) \\
+Finish when \(b_e=1\) & \((y_k,0,0,0)\) \\
+\end{longtable}
+
+Only one finish is used. Each orbit has size four because a symbol occurs exactly once. These \(3k+2\) orbits are distinct. The constant-bit tuples have a repeated nonzero variable, the start and addition tuples are distinguished by their private partial sums and original input, and the other tuples have the displayed different multisets. Every tuple contains a symbol private to its occurrence. Hence distinct occurrences have disjoint orbit sets, even for identical equations. The start and finish remain different for \(k=1\). For packet \(r\), let \(L_r\) be the union of the orbit sets of its processed equation occurrences. These sets are pairwise disjoint, nonempty for every packet, and can be used with the parity of their owner packet.
+
+\subsection{Multiplicities that survive forgetting the labels}\label{multiplicities-that-survive-forgetting-the-labels}
+
+Include the star \(A_i=(i,0,0,0)\) for \textbf{every} column \(i\ne0\), and the directed marker \(D_*=(a,b,0,0)\). Let \(\mathcal O\) be the union of these orbits and all \(L_r\), taking each orbit once. Give the stars and the directed marker distinct positive integer numbers \(h_f=1,\ldots,N\) in any order, and put \(h_f=0\) for all other orbits. For a packet \(r\) use the following multiplicity on \textbf{each} of the four constituents of orbit \(f\). \[
+        n_{r,f}=2(1+h_f)+{\bf1}_{f\in L_r}.
+\] With \(M=\sum m_r>0\), the sum has multiplicity \[
+        n_f=2M(1+h_f)+\sum_{r:f\in L_r}m_r.
+\] The last term is between \(0\) and \(M\). Thus the intervals for distinct \(h_f\) do not meet, regardless of the size of the multiplicities. Every orbit occurs, and precisely the orbits of the active packets have odd multiplicity. The stars that also occur in a row receive both contributions.
+
+\subsection{Unmarked recovery over an algebraic closure}\label{unmarked-recovery-over-an-algebraic-closure}
+
+In §3 the vertices are all type \(A_1\) and the weights restricted to the simply connected derived group are tensors of the standards on the support, trivial elsewhere. These are distinct irreducibles for distinct supports. A represented-pair isomorphism induces a permutation of the simple ideals preserving supports with multiplicity, since \(A_1\) has no diagram automorphism. This uses only restriction to the simply connected derived cover, so changing a central torus cannot invalidate it.
+
+Each marked orbit is preserved separately by §2.2. Within the four supports of a single star the four zero-column vertices each occur three times, its own four vertices once, and in degree two \(t\) occurs four times. Other vertices occur zero times. Thus the zero column, \(t\) when present, and each named column are intrinsic. A vertex of column \(i\) is paired with the unique zero vertex absent from its star support. Consequently the same permutation of the four slots acts on every column. The marker pairs \(a_s\) with \(b_{s+1}\) for every \(s\). Its stabilizer among simultaneous permutations is the centralizer of a 4-cycle, namely the four translations of \(C\). Every translation does preserve the supports with their multiplicities. In particular the permitted factor permutations form an abelian group. No local isomorphism can exchange columns.
+
+\section{The quaternion groups and the exact kernels}\label{the-quaternion-groups-and-the-exact-kernels}
+
+\subsection{Arithmetic input}\label{arithmetic-input}
+
+Take \[
+ F=\mathbf Q(\zeta_{15})^+,\quad
+ \operatorname{Gal}(F/\mathbf Q)=C=\langle\tau\rangle,\quad
+ \mathcal S=\{2,7,13\}.
+\] Indeed \((\mathbf Z/15)^\times/\{\pm1\}\) has order four, and each indicated prime squares to \(4\) modulo \(15\), which is not \(\pm1\), and has fourth power \(1\). Thus all three are inert in \(F\).
+
+Use a quaternion algebra \(D/F\) split at just one real place and ramified at the other three and the three places over \(\mathcal S\), with no other ramification. Use also \(B/\mathbf Q\) ramified exactly at \(2,7\), so split at infinity. These exist by quaternion reciprocity. Throughout, an invariant bit means \(0\) for the split class and \(1\) for invariant \(1/2\) in \(\mathbf Q/\mathbf Z\). Over a local extension bits multiply by the local degree modulo two. We use the number-field Brauer invariant theorem, including index equal to exponent, componentwise for products of fields \cite{B}. In particular \(B_F\) is split.
+
+For every column take an \textbf{independent} copy \(D_i\) of \(D\). Write \[
+  S=\prod_i\operatorname{Res}_{F/\mathbf Q}\mathrm{SL}_1(D_i),
+   \qquad T=\mathrm{SL}_1(B),\qquad
+  \widetilde G=\mathbf G_m\times S\times T .
+\] Here \(\mathrm{SL}_1\) denotes reduced norm one. Over \(F\) the \(i\)th restriction of scalars has four factors with algebras \(D_i^{(s)}={}^{\tau^s}D_i\). Choose the slot convention so Galois acts by simultaneous translations. Denote the absolute two-dimensional standards by \(U_{i,s}\) and \(U_t\).
+
+\subsection{Multiplicity two is geometric}\label{multiplicity-two-is-geometric}
+
+For an orbit representative \(f\), over \(F\) take \[
+ C_f=\bigotimes_{s\in C}D_{f(s)}^{(s)},\qquad
+ W_f^{\rm abs}=\bigotimes_{s\in C} U_{f(s),s}.
+\] The tensor algebra has degree \(16\). At every finite place all four bits coincide, hence their sum vanishes. At any real embedding exactly one slot is split and three are compact, regardless of column choices. Thus \[
+       C_f\simeq M_8(\Delta)
+\] where \(\Delta/F\) is the quaternion algebra ramified at all four real places and nowhere finite. This also explains why keeping the slots separate matters. We take a tensor over the orbit field \(F\), since no tuple is fixed by a nonidentity translation.
+
+The four selected groups act by left multiplication on a simple \(C_f\)-module of \(F\)-dimension \(32\). Restrict scalars to \(\mathbf Q\) and let the scalar \(z\) of \(\widetilde G\) act with exponent one. Call the result \(V_f\) of dimension \(128\). Over an algebraic closure it contains the four translates of \(zW_f^{\rm abs}\), \textbf{twice each}. Its commuting algebra is \(\Delta^{\rm op}\) over \(F\) by the simple-module description and the distinctness of the translates. Similarly \(V_t=B\) with left action and scalar \(z\) contains \(zU_t\) twice and has commutant \(B^{\rm op}\). Set \[
+             V_*=\bigoplus_{f\in\mathcal O} V_f\ \oplus V_t,
+             \qquad G_*=\operatorname{im}(\widetilde G\to\mathrm{GL}(V_*)).
+\] The notation \(f\in\mathcal O\) uses one representative per orbit. This construction is over \(\mathbf Q\). The existence of a simultaneous abelian realization is proved in §4.
+
+\subsection{The represented quotients}\label{the-represented-quotients}
+
+For the output use a scalar coordinate \(\lambda\) acting with exponent one in \textbf{both} weights. Put \(\delta=w-1\). The output covering group is \(\widehat G_w=\mathbf G_m\times S\) with \(T\) appended exactly when \(\delta=1\). Its absolute constituents and their translates are \[
+                 \lambda\, W_f^{\rm abs}\otimes U_t^{\otimes\delta}.
+\] For \(\delta=0\) the last factor is trivial. Denote the central signs on column vertices by \(u_{i,s}\) and the terminal sign by \(\epsilon\), setting \(\epsilon=1\) when absent. Write \(u_s=u_{0,s}\) and \(U=\prod_s u_s\). The output group over \(\mathbf Q\) is \[
+ \boxed{\quad G_w=\widehat G_w/N_w,\quad
+ N_w=\{\,u_{i,s}=u_s\text{ for all }i,s,\quad \lambda=U\epsilon\,\}.\quad}
+\] The free signs are the four \(u_s\) and, in degree two, \(\epsilon\). The product \(U\) is the norm of the four signs. The subgroup descends since the description is invariant under simultaneous translations.
+
+\textbf{Proof of exactness.} Each simple factor occurs and has injective differential on a nontrivial constituent. The Lie kernel on the semisimple part is an ideal and contains no simple factor. Its image is traceless, while the scalar differential is nonzero scalar. The kernel is therefore finite and central in characteristic zero. The four star equations for each \(i\) imply \[
+         u_{i,s}=c u_s,\qquad c=(\lambda\epsilon U)^{-1}.
+\] The directed marker gives \(1=\lambda\epsilon U c^2=c\). Conversely these signs kill every tuple. This proves the full kernel, including the scalar intersection. The argument is independent of all positive multiplicities.
+
+For the ambient \(G_*\) the same star and marker calculation on \(V_f\), followed by the condition on \(V_t\), gives \(u_{i,s}=u_s\) and \(z=\epsilon=U\). The map to \(G_1\) forgets \(T\) and uses \(\lambda=z\). It has kernel the image of \(T\). The map to \(G_2\) uses \(\lambda=z^2\) and retains \(S,T\). It is onto as an algebraic group and its kernel in \(G_*\) is \(\mu_4\). Indeed an element in this kernel acts on all \(V_f\) by \(a=zU\) and on \(V_t\) by \(a^{-1}=z\epsilon\), with \(a^4=1\). Conversely take \(u_s=1\), \(z=a\), \(\epsilon=a^2\). These formulas describe group schemes in characteristic zero. In particular replacing the monodromy group by the product of its simply connected factors would give a wrong faithful-pair statement.
+
+\section{Simultaneous abelian realization over a number field}\label{simultaneous-abelian-realization-over-a-number-field}
+
+We give the argument because existence over \(\mathbf C\) alone, existence one tuple at a time, or equality of absolute ranks alone would each leave a gap. The general background for the use of tensor supports in Siegel embeddings is \cite[Definition 3.2.1 and Proposition 3.2.4]{Paugam}. The classical Mumford-type construction with one split real quaternion factor, circle rotation and doubled corestriction representation is recalled by Sheng--Zuo \cite[Section 2, Lemma 2.1]{SZ}, following Viehweg--Zuo. We use this Hodge-type mechanism for synchronized four-slot supports across several independent columns, and check the precise rational modules and simultaneous specialization here.
+
+\subsection{A polarizable Hodge-type datum}\label{a-polarizable-hodge-type-datum}
+
+Use the homology convention first. Over \(\mathbf R\) there is one split \(\mathrm{SL}_2\) per column, in the \emph{same} slot for every column. The other three factors per column are compact. The terminal is split. Map the circle \(U(1)\) by standard planar rotations in every split factor and trivially in all compact factors. Use the other factor of \(\mathbf G_{m,\mathbf R}\times U(1)\) for scalars. On every absolute constituent of \(V_*\) exactly one split factor acts by its standard representation. Consequently \((-1,-1)\) acts trivially. The map descends through the product isogeny to the real Deligne torus \(\mathbb S=\operatorname{Res}_{\mathbf C/\mathbf R}\mathbf G_m\). The resulting \(h\) has rational scalar weight and precisely the homology types \((-1,0),(0,-1)\).
+
+On each real summand the representation is a real split standard tensored with a real multiplicity space on which the remaining action is compact. This follows by taking the homomorphism space from the split standard, which is absolutely irreducible over \(\mathbf R\). The oriented area form on the standard tensored with an invariant positive definite form on the multiplicity space gives a derived-invariant alternating polarization, with sign chosen for \(h(i)\). Take the orthogonal sum. The space of derived-invariant alternating forms is a rational linear space whose formation commutes with extension to \(\mathbf R\). Positivity for \(h(i)\) is open in that space. Rational approximation therefore supplies a rational polarization. The scalar acts by similitudes.
+
+On the adjoint Lie algebra the types are \((1,-1),(0,0),(-1,1)\), conjugation by \(h(i)\) is Cartan, and every rational simple adjoint factor has an active split real factor. This verifies the Shimura axioms for \(G_*\) and the conjugacy class of \(h\), with a faithful embedding into a Siegel datum. The connected center is the split scalar torus. Passing to cohomology dualizes the standard realizations. Via the polarization this inverts the scalar parameter and leaves the derived representation identified with itself. We use the scalar on cohomology as \(z\) from here on. No Tate twist is applied to the cohomology.
+
+By the canonical model and functoriality theorems for Shimura varieties of Hodge type \cite{D}, take a sufficiently small neat level mapping to a fine Siegel level and a geometrically connected component \(Y\) over a number field. Pull back the universal abelian scheme. A rational symplectic basis and a compatible lattice can be used for the level. Over \(\mathbf C\) the rational local system has fiber \(V_*\) and its monodromy is the action of the arithmetic subgroup of this component. Each fiber's Mumford--Tate group is contained in \(G_*\) in the corresponding Betti identification. The framework for this local system is also described in \cite[Sections 3--5]{CM}.
+
+\subsection{Geometric density, including the compact factors}\label{geometric-density-including-the-compact-factors}
+
+The preimage of the level in \(S\times T\) contains independent congruence subgroups for the individual factors. They act on the component through the connected real derived action. For a column, an arithmetic subgroup of \(\mathrm{SL}_1(D)(F)\) projects to a lattice in the split real \(\mathrm{SL}_2\) since the other real factors are compact \cite{BH}. Borel density gives Zariski density of that projection. The Lie algebra of its real algebraic closure in \(\mathfrak{sl}_2(\mathbf R)\oplus\mathfrak{su}_2^3\) contains the whole split ideal. Indeed a Levi factor maps onto the split simple algebra and a simple summand mapping onto it is isomorphic to it. Such a summand has zero map to a compact Lie algebra. The closure of the rational points under consideration is defined over \(\mathbf Q\) (linear equations on polynomial coefficients commute with extension of scalars). Galois conjugation now gives all four absolute ideals. For \(T\) the split real projection by itself suffices. Thus the Zariski closure of geometric monodromy contains \(G_*^{\rm der}\). The same holds in étale cohomology by comparison.
+
+\subsection{Specialize once, then prove equality at every prime}\label{specialize-once-then-prove-equality-at-every-prime}
+
+Choose one prime \(\ell_0\). For the total arithmetic fundamental-group image \(\Gamma\) on the \(\ell_0\)-adic local system, a finite quotient detects equality of closed subgroups with \(\Gamma\). Indeed a compact linear \(\ell_0\)-adic group has an open normal finitely generated pro-\(\ell_0\) subgroup \(P\). One can intersect with a deep principal congruence subgroup. Finite generation here follows also by filtering that intersection by successive congruence levels. For levels \(n\ge2\), \(\ell_0\)th powers induce inclusions of the graded subspaces of the fixed matrix space over \(\mathbf F_{\ell_0}\) into the next such subspaces, via \(1+\ell_0^n A\mapsto A\bmod\ell_0\). They eventually stabilize, so lifts of finitely many bases generate by completeness. Its Frattini subgroup \(\Phi(P)\) is open and characteristic. A closed subgroup surjecting on \(\Gamma/\Phi(P)\) meets \(P\) in a subgroup surjecting on \(P/\Phi(P)\), hence contains \(P\) and equals \(\Gamma\).
+
+Hilbert irreducibility gives a \textbf{closed point} of \(Y\) with this full finite image. More explicitly, take the connected Galois cover for the quotient, shrink to an open with a finite étale map onto an open of affine space by Noether normalization, and apply Hilbert irreducibility to the composite connected cover. A connected specialized fiber forces a single point downstairs on \(Y\) with connected fiber in the Galois cover. This uses a finite extension of the original field, with no assumption of rational points on \(Y\). The specialized image therefore equals \(\Gamma\) up to the choice of fiber identifications.
+
+Let \(A\) be this fiber and \(H_\ell\) the connected algebraic monodromy on \(H^1(A)\). Under comparison, Deligne's absolute Hodge theorem for abelian varieties \cite{D} gives \[
+          H_\ell\ \subseteq\ \mathrm{MT}(A)_{\mathbf Q_\ell}
+                    \ \subseteq\ (G_*)_{\mathbf Q_\ell}.
+\] At \(\ell_0\) the group contains \(G_*^{\rm der}\) by §4.2, and its similitude has infinite image by the cyclotomic character over a number field. Since the scalar quotient has dimension one, equality holds throughout at \(\ell_0\).
+
+Here is a direct all-prime argument. Serre's rank theorem for the compatible \(H^1\) system gives the same absolute rank for every \(H_\ell\) \cite{S}. Faltings gives reductivity and \[
+       \dim_{\mathbf Q_\ell}\operatorname{End}_{H_\ell}(H^1_\ell(A))
+        =\dim_{\mathbf Q}\operatorname{End}^0_{\bar K}(A)
+\] by passing to a finite extension defining the endomorphisms and killing components \cite{F}. By equality at \(\ell_0\) this is the commutant dimension for \(G_*\). Over an algebraic closure conjugate a maximal torus of \(H_\ell\) to one of \(G_*\). Relative to this full torus the root spaces of \(H_\ell\) form a subset of those of \(G_*\), in opposite pairs by reductivity. The ambient root system is a product of \(A_1\)'s. Missing a pair would make the corresponding coroot torus centralize \(H_\ell\), although it does not centralize \(G_*\) in the faithful representation. This would strictly enlarge the linear commutant. Thus no pair is missing and \(H_\ell=(G_*)_{\mathbf Q_\ell}\) for all \(\ell\). This proves the needed Mumford--Tate equality for the chosen fiber.
+
+The connectedness field for abelian varieties is independent of \(\ell\) \cite{S}. After one finite extension all the full algebraic monodromy groups are connected. The rational projections onto the \(V_f,V_t\) and their commuting algebras act by algebraic endomorphisms up to isogeny. Indeed they are rational Hodge endomorphisms of degree-one cohomology and these come from abelian endomorphisms up to isogeny (with the opposite convention for pullback). Enlarge the field to define them. We obtain a simultaneous isogeny decomposition with factors \(A_f\) of dimension \(64\) and a surface \(A_t\), with the indicated \(H^1\)'s. Replacing \(A\) by this product respects the common rational and all \(\ell\)-adic identifications.
+
+\subsection{Everywhere good reduction is available}\label{everywhere-good-reduction-is-available}
+
+The potentially good reduction argument using an inert auxiliary prime is classical in Mumford-type families, as in Noot (recalled by Sheng--Zuo \cite[Lemma 4.1]{SZ}). After a further finite extension arrange semistable reduction everywhere \cite{ST}. At any finite place of residue characteristic \(p\), choose \(\ell\in\{2,7\}\) with \(\ell\ne p\). At this \(\ell\) \textbf{every} adjoint factor is anisotropic. For a column there is just one place of \(F\) above \(\ell\) and the quaternion there is division. The terminal algebra is division too. The product of their projective groups has no nonidentity rational unipotent. The kernel of projection to the adjoint group is of multiplicative type and has none either. Semistable inertia acts unipotently on \(H^1_\ell\), hence trivially. Néron--Ogg--Shafarevich proves good reduction, including above \(2\) and \(7\) by using the other prime. Call the final number field \(K\).
+
+Restriction to a finite extension does not change a connected Zariski closure. A connected algebraic group cannot be a finite union of translates of a proper closed subgroup. Thus none of these extensions loses the prescribed monodromy.
+
+\section{The local summands are geometric and compatible}\label{the-local-summands-are-geometric-and-compatible}
+
+Use geometric Frobenius and the convention that ordinary \(H^w\) has weight \(w\). Write \(F_\ell=F\otimes_{\mathbf Q}\mathbf Q_\ell\), a product of fields in general. Rank one in a matrix algebra over \(F_\ell\) means rank one on \textbf{every} component.
+
+\textbf{Weight one.} On \(H^1_\ell(A_f)\) use a rank-one idempotent in \[
+          \Delta^{\rm op}\otimes_{\mathbf Q}\mathbf Q_\ell
+              \simeq M_2(F_\ell).
+\] Call its image \(Q^{(1)}_{f,\ell}\). It has dimension \(64\) over \(\mathbf Q_\ell\) and contains each translate once. This works even at \(2,7,13\) since \(\Delta\) splits at every finite place.
+
+\textbf{Weight two.} Take the Künneth summand \[
+   H^1_\ell(A_f)\otimes H^1_\ell(A_t)
+        \ \subset\ H^2_\ell(A_f\times A_t).
+\] The rational commuting algebra provided by endomorphisms is \(\Delta^{\rm op}\otimes_{\mathbf Q} B^{\rm op}\simeq M_2(\Delta^{\rm op})\) because \(B_F\) splits. At every finite prime it becomes \(M_4(F_\ell)\). The image \(Q^{(2)}_{f,\ell}\) of a rank-one idempotent has dimension \(128\) over \(\mathbf Q_\ell\) and contains each translate of the tensor with \(U_t\) once. There is no step requiring a two-dimensional \(\mathbf Q_\ell\) terminal representation at a division prime. The projection is on the \textbf{combined} tensor.
+
+The endomorphisms and their exterior products give algebraic correspondences with the indicated coefficients. The degree-one Künneth projectors can, on cohomology, be obtained by polynomial interpolation in pullback by multiplication by \(2\), whose values on \(H^j\) are \(2^j\). These are cohomological idempotents. No assertion about arbitrary Chow idempotents is needed.
+
+Define \(P^{(w)}_{r,\ell}\) as the sum of \(n_{r,f}\) copies of \(Q^{(w)}_{f,\ell}\) over all \(f\). Finite direct sums can be placed in \(H^w\) of a product by using the individual factor summands and \(H^0\) on the other factors. By §4 the ambient image is Zariski dense in \((G_*)_{\mathbf Q_\ell}\). By §3.3 projection gives exactly the asserted represented quotient, for individual packets, sums and the joint system. Semisimplicity follows from reductivity.
+
+\subsection{Compatibility without guessing a square root of a trace}\label{compatibility-without-guessing-a-square-root-of-a-trace}
+
+Let \(v\) be a finite place of \(K\) with residue cardinality \(q_v\). At \(\ell\) away from its residue characteristic, use the normalized polynomial \(\det(1-X\operatorname{Frob}_v)\). On the full \(H^1(A_f)\) and the full tensor \(H^1(A_f)\otimes H^1(A_t)\) these polynomials are integral and independent of \(\ell\) by the abelian Weil polynomials and pairwise multiplication of roots. The displayed matrix algebras commute with Frobenius. Their matrix units give respectively two and four isomorphic copies of the projected module over \(\mathbf Q_\ell\). Thus the polynomials on the projections are the unique constant-term-one square and fourth roots of the full polynomials. Formal power series recursion gives rational coefficients independent of \(\ell\). They are polynomials since they already are polynomials in one realization, and their coefficients are integral by algebraic integrality of the eigenvalues. All eigenvalues retain the required absolute values \(q_v^{w/2}\).
+
+At a place over \(\ell\) use good-reduction crystalline comparison \cite{C}. All the endomorphisms and Künneth actions commute with the linearized residue-field Frobenius (the appropriate power of crystalline Frobenius). The full polynomials agree with the étale ones by Katz--Messing and Künneth. The same matrix-unit argument gives the identical normalized roots. The summands are crystalline because the ambient representations are. This verifies compatibility at every finite place, with zero monodromy operator in the local Weil--Deligne descriptions. The Hodge numbers in order of increasing first index are \((32,32)\) in degree one and \((32,64,32)\) in degree two per orbit. Indeed the full numbers are \((64,64)\) and \((128,256,128)\) and the matrix units preserve the filtrations. This also verifies effectivity directly.
+
+The Frobenius actions here are already semisimple. On the reduction of an abelian variety the finite-field Frobenius is central in its rational endomorphism algebra over that finite field, a semisimple algebra by Poincaré reducibility. Its center is a product of number fields, so Frobenius satisfies a separable polynomial over \(\mathbf Q\). This relation acts on both étale and crystalline cohomology in degree one, where the action of endomorphisms is additive. Semisimplicity persists on tensor products and the indicated direct summands.
+
+\subsection{One fixed system of algebraic correspondences after coefficient extension}\label{one-fixed-system-of-algebraic-correspondences-after-coefficient-extension}
+
+Let \(L_0=\mathbf Q(\sqrt{-1})\). The field \(FL_0\) has no real embeddings and the finite invariants of \(\Delta\) were already zero. Hence both commuting algebras in §5 split over their center after extension by \(L_0\). Choose rank-one idempotents there \textbf{once}. At every finite place of \(L_0\) the resulting images are isomorphic to the scalar extensions of the \(\mathbf Q_\ell\) images, by conjugacy of rank-one idempotents over each center field. Thus the local constructions have a common algebraic realization with a fixed quadratic coefficient field. A single rational Betti projector for an odd packet would be a strictly stronger requirement, addressed in §9.
+
+\section{Necessity over a coefficient field of odd degree}\label{necessity-over-a-coefficient-field-of-odd-degree}
+
+Suppose an unmarked represented model exists over \(E\). Identify its absolute pair with the displayed one, using any finite-place isomorphism over an algebraic closure and transport to \(\bar E\). Equivalently the isomorphism equations for the split groups and representations have a point over an algebraically closed overfield and hence over \(\bar E\). Only the absolute simple factors and weights are needed.
+
+\subsection{Recover the fields before using reciprocity}\label{recover-the-fields-before-using-reciprocity}
+
+The Galois permutation on simple factors preserves the weighted supports. By §2.3 it is a character \(\rho:\operatorname{Gal}(\bar E/E)\to C\) acting by simultaneous translations, fixing \(t\) if present. The reference permutation \(\rho_0\) is the action on \(F\) restricted to \(E\). At any finite place, the two actions are conjugate by an allowed permutation because there is a represented-pair isomorphism. The allowed permutations are translations and commute with one another. Hence the local characters are equal. Chebotarev applied to the finite characters gives \(\rho=\rho_0\) globally.
+
+Write \(L=F\otimes_{\mathbf Q}E\). The simply connected derived cover is therefore a product, indexed by columns, of restrictions from \(L\) to \(E\) of norm-one groups of quaternions \(D'_i/L\), and possibly a norm-one group of \(B'/E\). This follows by descending each orbit of simple factors. For a single factor \(\operatorname{Aut}(\mathrm{SL}_2)=\mathrm{PGL}_2\), so its forms are exactly the groups for central simple algebras of degree two. With a fixed permutation action this is ordinary descent on each stabilizer, equivalently restriction of scalars from each component field of \(L\). Neither the conclusion nor the following obstruction assumes that the putative full group has a chosen scalar cover.
+
+At finite places the bits for \(D'_i\) equal those for the base change of \(D_i\). Indeed the only possible ambiguity is a simultaneous translation, and \textbf{the finite ramification data are translation invariant}. This remains true after all local base changes. For \(B'\) they equal the finite bits of \(B_E\). Local algebra isomorphisms of the simple groups detect the quaternion class, since passage to the opposite algebra makes no difference here.
+
+\subsection{Read real obstructions on the simply connected cover}\label{read-real-obstructions-on-the-simply-connected-cover}
+
+Suppose \(d=[E:\mathbf Q]\) is odd. Then \(L=FE\) is a field and \([L:F]=d\). All real places of \(E\) split into four real slots in \(L\). At each real place \(v\) choose a compatible labelling of the slots, and let \(x_{i,s,v}\) be the bit of \(D'_i\) there. Let \(\eta_v\) be the bit of \(B'\) when present, zero otherwise. Define \[
+      x_{i,s}=\sum_{v\ {\rm real}}x_{i,s,v},
+      \qquad \eta=\sum_{v\ {\rm real}}\eta_v
+          \quad\text{in }\mathbf F_2.
+\] For each of the three finite ramified places of \(F\) the sum of extension degrees over it is \(d\). For \(B\) there are two finite ramified places of \(\mathbf Q\). Reciprocity for each quaternion therefore yields \[
+                   \sum_{s\in C}x_{i,s}=1\quad(\text{every }i),
+                  \qquad \eta=0.                 \tag{1}
+\] The slot labels at different real places need not be canonically aligned. Every cyclic translate of every active tuple occurs.
+
+At each real place each absolute simple factor is individually fixed because \(F\) is totally real. A standard on a split \(\mathrm{SL}_2\) has real structure with square \(+1\), and on compact \(\mathrm{SU}_2\) has quaternionic structure with square \(-1\). Tensor the antilinear structures. If the total bit of a support is one, its irreducible tensor is quaternionic and can occur in a real representation only with even multiplicity. For instance, a real structure on its isotypic space would require an antilinear operator on the multiplicity space with square \(-1\), which has even complex dimension by determinants. This proves the needed local obstruction independently of the central torus.
+
+Thus for odd \(n_f\), each translate satisfies \(\sum_s x_{f(s),s,v}+\eta_v=0\) at every real \(v\). Sum over \(v\) and put \(d_{i,s}=x_{i,s}+x_{0,s}\). By (1) we obtain \[
+            d_{0,s}=0,\qquad
+            \boxed{\ \sum_{s\in C}d_{f(s),s}=1\ }
+              \qquad\text{for every active tuple and translate}.     \tag{2}
+\] The right side comes from the \textbf{odd total finite ramification of each column}. It is independent of the terminal.
+
+\subsection{Recover the actual equations}\label{recover-the-actual-equations}
+
+For each processed equation occurrence in an active packet the pivot star gives \(d_{p,s}=1\) in all four slots. The four translates of \((i,i,p,0)\) give \(d_{i,s}=d_{i,s+1}\). Denote their common value by \(d_i\). The start tuple gives \(d_{y_1}=d_{i_1}\) and the addition tuples give \(d_{y_j}=d_{y_{j-1}}+d_{i_j}\). The finish gives \(d_{y_k}=b_e\) in either case. A shared original column has the same bit wherever used. Assign arbitrary values to unused variables. This solves all processed active equations, hence the original active equations after eliminating the private variables, proving necessity. No condition is imposed by inactive packets.
+
+\section{Sufficiency, including even-degree fields with real places}\label{sufficiency-including-even-degree-fields-with-real-places}
+
+Let \(d=[E:\mathbf Q]\), \(m_0=[F\cap E:\mathbf Q]\) in a common algebraic closure and \(e=d/m_0\). Since \(F/\mathbf Q\) is cyclic Galois, \[
+      L=F\otimes_{\mathbf Q}E=\prod_{\nu=1}^{m_0}L_\nu,\qquad
+      [L_\nu:F]=e,\qquad [L_\nu:E]=4/m_0 .
+\] The displayed \(F\)-structures can differ by conjugation. The slots over each real place of \(E\) partition into \(m_0\) blocks belonging to the \(L_\nu\). Each block has \(4/m_0\) slots.
+
+Prescribe the base-changed finite bits of every \(D_i\) unchanged, and keep \(B_E\) itself in degree two. In each field component the sum of finite bits of a column is \(3e=e\bmod2\). Thus the required real total is \(e\bmod2\) \textbf{in each component}. We choose the real bits next.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Odd degree, consistent active packets.} Here \(m_0=1\). Extend a solution of the active original equations to the preprocessing variables, give each active pivot value \(1\), and use the running sums for its partial-sum columns. Set \(d_0=0\) and give any remaining columns arbitrary bits. For each active \(f\), \(\sum_s d_{f(s)}=1\) by the table. At one real place of \(E\), choose \(c_s\) with \(\sum_s c_s=1\) and set \(x_{i,s,v}=c_s+d_i\) for every column. At every other real place set all bits to zero. Each column has real total \(1+4d_i=1\) modulo two. Each active tensor has zero real bit, for all translates.
+\item
+  \textbf{Even degree, \(e\) even.} Set all real bits to zero. This includes totally imaginary \(E\). All tensor bits at infinity vanish.
+\item
+  \textbf{Even degree, \(e\) odd.} Then \(m_0\) is even. The extension \(E/(F\cap E)\) has odd degree over a totally real field, hence \(E\) has a real place. At one such place choose one slot in each component block. In every column set exactly those slots to one. All other bits are zero. Every column has one bit in each component, and every tuple sees exactly \(m_0\) ones, an even number, since it uses each slot once. This includes \(E\supset F\) with \([E:F]\) odd.
+\end{itemize}
+
+In each case the prescribed bits are realized by quaternions \(D'_i/L\) by \cite{B}. At finite places a tuple has total bit zero over its orbit algebra \(L\), since the four finite column bits agree after the corresponding translations and \(B_L\) is split. At real places every \textbf{odd} tuple has zero bit by construction. The terminal has zero bit there.
+
+\subsection{Build an actual faithful representation}\label{build-an-actual-faithful-representation}
+
+Put \(S'=\prod_i\operatorname{Res}_{L/E}\mathrm{SL}_1(D'_i)\). Form the quotient of \(\mathbf G_m\times S'\) with \(T_E\) appended when \(\delta=1\), using exactly \(N_w\) of §3.3. The description by columnwise equality of signs and their norm makes sense over \(E\). The cyclic translations act on the étale algebra \(L\) through \(F\) even when \(L\) is a product. For each \(f\) take the \(L\)-algebra \[
+       C'_f=\left(\bigotimes_{s\in C}{}^{\tau^s}D'_{f(s)}\right)
+                    \otimes_L (B_L)^{\otimes\delta}.
+\] The tensor products of the translated quaternions are over \(L\). This is the algebra for the selected factors because after base change to \(L\) a restriction from \(L/E\) decomposes into its four translates (\(L\otimes_E L\simeq\prod_{s\in C}L\)). Each component has index \(j_\nu\in\{1,2\}\), and \(j_\nu=1\) when \(n_f\) is odd, by the invariant calculation above.
+
+In component \(\nu\) take \(n_f/j_\nu\) copies of a simple left module, with the selected norm-one actions and scalar exponent one. Its absolute multiplicity is \(n_f\), since a simple module for a degree-\(n\) algebra of index \(j\) becomes \(j\) copies of the standard \(n\)-dimensional module over a splitting field. Restrict scalars from all components to \(E\) and sum over \(f\). The four embeddings of \(L\) over \(E\) give exactly the four distinct translates. There is no stabilizer multiplicity. By §3.3 the kernel is exactly \(N_w\), giving a faithful representation of the quotient.
+
+At each finite \(v\) the kept local quaternion classes give isomorphisms of all labelled covering groups and their quotients. The representations have equal geometric constituents with identical multiplicities, so are isomorphic over \(E_v\). For clarity, the intertwiner space is defined over \(E_v\) and commutes with scalar extension. An invertible intertwiner exists geometrically, so the determinant is not identically zero on that space. The field is infinite, which supplies an invertible \(E_v\)-point. This proves the required unmarked matches and finishes the theorem.
+
+\section{A simultaneous version and a small example}\label{a-simultaneous-version-and-a-small-example}
+
+For fixed \(w\) take any finite nonempty collection of nonzero multiplicity vectors \(m^{(1)},\ldots,m^{(q)}\). Ask for one \(E\)-group with these \(q\) representations and, at each finite place, \textbf{one} unmarked group identification intertwining the indicated representations separately. The exact criterion is even \([E:\mathbf Q]\) or consistency of every equation in the packets belonging to \[
+                         \bigcup_{j=1}^q J(m^{(j)}).
+\] Indeed the first representation already recovers all columns and the translations. The simultaneous local isomorphisms put the remaining supports in the same absolute labelling. The real obstruction applies to each orbit odd in at least one member. Conversely §7 chooses one set of quaternions on which all these orbits split and constructs each representation separately. This conclusion concerns simultaneous identification, distinct from testing only the direct sum where two odd multiplicities may add to an even one.
+
+For example take two rows \(X=0\) and \(X=1\). A single copy of either packet has a represented rational model. Their direct sum with multiplicities \((1,1)\) has no represented model over any odd-degree field, and has one over every even-degree field, including totally real quadratic fields. Multiplicities \((1,2)\) restore a rational model. The two separate one-copy models cannot be made simultaneous over \(\mathbf Q\) in the preceding sense.
+
+\subsection{Binary matroid ports and monotone span programs}\label{binary-matroid-ports-and-monotone-span-programs}
+
+Write \(e_*=(0,\ldots,0,1)\) and assign to the equation \(\sum_{i\in S}X_i=b\) its augmented vector \((1_S,b)\) in \(\mathbf F_2^{|I|+1}\). A collection is inconsistent exactly when its augmented vectors span \(e_*\): an inconsistent linear system has a combination \(0=1\), and in the absence of such a combination a linear functional on the span extends to a functional with value one on \(e_*\) and annihilating all row vectors, giving an assignment. In particular every binary matroid port with distinguished nonloop element is realized as such an inconsistency pattern over odd-degree coefficient fields. A zero column gives a tautology and a column parallel to \(e_*\) gives a false constant. Repeated columns remain different packet labels, by the private-row construction, and copies of the \emph{same} packet contribute modulo two.
+
+More generally, given a binary monotone span program with nonzero target vector and input subspaces, choose coordinates with target \(e_*\), and choose a basis of each input subspace. Associate all its basis rows to one packet. A zero subspace receives the private tautology described above. The criterion for nonexistence of an odd-degree represented model is exactly that the target lies in the sum of the subspaces of odd-multiplicity labels. As in \cite{KW}, the abstract linear algebraic predicate is a monotone span program; we give its actual effective arithmetic realization.
+
+For instance the rank-three Fano matroid port obtained by choosing \(e_*=(0,0,1)\) has the six other equations \[
+ X=0,\quad X=1,\quad Y=0,\quad Y=1,\quad
+ X+Y=0,\quad X+Y=1.
+\] Every individual packet has a rational represented model, the three disjoint pairs of opposing equations are minimal bad sets, and further minimal triples select one member of each pair with incompatible right sides. In addition, simultaneous models obey the union criterion above rather than the sum criterion.
+
+For quantitative scope, let the explicit input length be the number of packet labels plus equation occurrences plus total support size. Preprocessing, pivots, partial sums, columns and distinct cyclic support orbits are all bounded by a constant times that length. The marks \(h_f\) are at most the number of marked orbits, also linear. Thus \(\sum_f 2(1+h_f)\) is at most quadratic in this length for one packet; the row additions are linear. Each absolute tensor support has the same degree and there are four translates. Accordingly the represented dimensions per packet are at most quadratic and the total size of all packets polynomial. This is a linear-support construction, not an assertion of linear dimension or lower bounds for all competing graph encodings.
+
+\section{Effectivity, minimality and limitations}\label{effectivity-minimality-and-limitations}
+
+\textbf{Ordinary cohomological minimality.} A direct summand of \(H^0\) of a smooth projective variety has finite image on geometric components, so connected monodromy is trivial. More generally, for a semisimple rational compatible system of fixed rank with connected monodromy, integral Frobenius eigenvalues and pure weight zero, Kronecker gives roots of unity of bounded degree, hence a finite set. By Chebotarev and connectedness the characteristic polynomial is constant on the group and equals that of the identity. A faithful reductive group consisting of unipotents is trivial. These hypotheses exclude a nontrivial descent obstruction. Thus degree one is the minimum in the ordinary effective sense whenever the packet family can produce an inconsistent active subsystem. No nontrivial weight-zero connected represented-group descent obstruction of this kind can arise. This argument makes no claim about all possible non-integral weight-zero twists.
+
+\textbf{Exact polarization obstruction for the constructed sums.} On the simply connected derived cover an absolute tensor of four standards is orthogonal, and one of five standards is symplectic, by tensoring the alternating standard forms. Each is self-dual and inequivalent to every other support. A bilinear form with any similitude character restricts to an invariant form on the derived group. Schur's lemma forces it to pair each isotypic component with itself. To have the cohomological sign \((-1)^w\) the multiplicity-space form must therefore be alternating in both degrees. Nondegeneracy forces \textbf{every} \(n_f\) even. By the private-row construction this is equivalent to every \(m_r\) being even. In particular an odd packet excludes a full cohomological polarization of the appropriate sign even at a single finite prime, and excludes self-adjoint summands for such polarizations. This is consistent with being the image of an idempotent that need not be self-adjoint.
+
+\begin{itemize}
+\tightlist
+\item
+  In degree one, the sum is whole \(H^1\) of an abelian variety exactly when every \(m_r\) is even. For sufficiency take \(\prod_f A_f^{n_f/2}\). For necessity use the alternating polarization of \(H^1\). This also excludes whole \(H^1\) of smooth projective varieties with any active packet, by hard Lefschetz and the cup product pairing.
+\item
+  In degree two \textbf{no nonzero constructed sum} is whole \(H^2\) of a smooth projective variety over the number field, even after finite extension. A positive-dimensional smooth projective variety has a nonzero ample class giving a Tate line in \(H^2\), as is seen by its nonzero top self-intersection. In dimension zero \(H^2=0\). Our derived representations have no trivial constituent. A Galois-stable line would yield a line for the Zariski closure and be trivial on its derived group. This also handles a disconnected variety with a positive-dimensional component.
+\end{itemize}
+
+\subsection{Exact criterion for a fixed algebraic projector on any smooth projective variety}\label{exact-criterion-for-a-fixed-algebraic-projector-on-any-smooth-projective-variety}
+
+\begin{theorem}\label{thm:projector} Let \(E\) be a number field. For either degree \(w\) and a given \(m\), the systems \(P_{m,\ell}\otimes_{\mathbf Q_\ell}E_v\) at all finite \(v\mid\ell\) are realized by the image of one algebraic correspondence with \(E\) coefficients acting idempotently on ordinary \(H^w\) of some smooth projective variety if and only if \[
+                  E\text{ has no real embedding}
+                  \quad\text{or}\quad
+                  m_r\text{ is even for every }r.
+\] The correspondence and the variety are defined over \(K\), or one may allow a finite extension and restrict the systems. The criterion is the same. This is a statement about these packets as \textbf{Galois representations}. It is stronger than asking only for an abstract represented pair.
+
+\end{theorem}
+
+\textbf{Necessity.} Suppose \(E\) has a real embedding. Fix a complex embedding of the field of definition. On the whole Betti group there is a rational polarization of sign \((-1)^w\) whose comparison in étale cohomology is Galois equivariant into \(\mathbf Q_\ell(-w)\). Here is the precise construction in the two degrees. For a smooth projective component of dimension \(n\), use the class \(h\) of an ample line bundle defined over the ground field, enlarging that field if needed. In degree one use the trace of \(xyh^{n-1}\). In degree two with \(n\ge2\) start with the trace of \(xyh^{n-2}\). Decompose into the line spanned by \(h\) and its primitive orthogonal complement. The projection onto the line sends \[
+              x\longmapsto
+               \frac{\operatorname{Tr}(x h^{n-1})}
+                    {\operatorname{Tr}(h^n)}\,h .
+\] Reverse the sign on one of the two summands and choose the overall sign for a polarization by the Hodge--Riemann bilinear relations. These operations use only cup product, the ample class and trace, so the corresponding étale forms have the stated equivariance, with the twists for the ample class understood. On a curve \(H^2\) is a Tate line. Zero groups require no choice. For several geometric components take the direct sum after a finite extension separating them.
+
+The image of the correspondence on Betti cohomology over \(E\), extended along the chosen real embedding, is a \textbf{real Hodge substructure} because algebraic correspondences preserve the Hodge decomposition. The polarization restricts nondegenerately to any such substructure by positivity of the form with the Weil operator. No self-adjointness of the correspondence is needed. In a basis of the image over \(E\) the determinant of the restricted pairing is consequently nonzero in \(E\). Comparison with étale cohomology transports the image and the pairing, so the restriction is nondegenerate at every finite coefficient place. The resulting Galois-equivariant pairing gives a similitude on the Zariski closure, since preserving its line is a closed condition. The derived group preserves the pairing itself. The sign obstruction of §9 rules out even one odd \(m_r\). This argument would already give a contradiction from an identification of the image with the packet at one finite place.
+
+\textbf{Sufficiency.} If \(E\) is totally imaginary, every field component of \(F\otimes E\) has no real place. All finite bits of \(\Delta\) are zero. Both commuting algebras of §5 therefore split over their centers after extension by \(E\). Choose rank-one idempotents on all components and apply §5.2. If every \(m_r\) is even, use rational projectors. In degree one take the whole product already given. In degree two a primitive idempotent of \(M_2(\Delta^{\rm op})\) over \(F\), viewed as the rational commuting algebra from §5, becomes rank two in \(M_4\) at every finite place. It gives two copies of the desired block. Repeat as required using products. These are algebraic cohomological projectors over \(K\), which proves the assertion.
+
+In particular a totally real quadratic field always passes the finite represented-pair test and fails this fixed-projector test for every nonempty active set. Even a consistent single odd packet over \(\mathbf Q\) exhibits the difference. There is no contradiction with the existence of the local idempotents, which need not preserve any real Hodge substructure.
+
+More generally, whenever an ambient system has a common rational represented group with full connected monodromy at every prime and a single rational equivariant projector in a tensor representation, the image already has a rational represented model by dividing by the representation kernel. This applies, for example, to whole cohomology in a fixed degree of an abelian variety with the Mumford--Tate conjecture proved and connected monodromy. It does not settle the analogous statement for arbitrary smooth projective varieties. The theorem exploits the exact difference between local and rational projectors. It neither assumes a general motivic conjecture nor produces a counterexample to one.
+
+\section{Independent finite checks and reproducibility}\label{independent-finite-checks-and-reproducibility}
+
+The arguments in §§2--7 prove the universal statements. The following small finite check was run separately to catch indexing or cancellation errors.
+
+Use the ordered list \[
+   X=0,\ X=1,\ X=0,\ X+Y=1,\ Y=0,\ X+Y+Z=0,\ Z=1 .
+\] With the two reserved marker columns the construction gave 23 columns including \(0\), 57 distinct cyclic orbits, 23 marked orbits and row counts \((5,5,5,8,5,11,5)\). The total baseline \(\sum_f 2(1+h_f)\) was 666. No two row orbits collided and no orbit had size less than four. Among all 24 simultaneous slot permutations only the four translations preserved the directed marker.
+
+For each of the 128 subsets of row positions, compare the following two tests.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Enumerate the eight assignments of \(X,Y,Z\) and check whether any satisfies the selected rows.
+\item
+  Use four bit variables for each column except \(0\), set \(d_{0,s}=0\), and impose \(\sum_s d_{i,s}=0\) for each nonzero column as implied by (1). Append the four equations (2) for each selected tuple, rotating its four entries in turn. Check consistency by row elimination over \(\mathbf F_2\).
+\end{enumerate}
+
+The two truth values agreed on \textbf{128 of 128} subsets, with 65 consistent and 63 inconsistent. The empty subset corresponds to having only even multiplicities. The separate inertness check gave the residues \((p^2,p^4)=(4,1)\bmod15\) for all three primes. An independent check of the preprocessing and four-slot encoding took all \(16^3\) ordered triples of equations on three variables (including the empty support with either right side), each of their eight active subsets, and \(512\) deterministic lists of four packets with several or no equations per packet, each of the sixteen active subsets. It compared direct consistency with the translated four-slot equations and the column parity constraints, and checked freedom and distinctness of the occurring orbits. All \(40\,960\) checks agreed. These tests are auxiliary combinatorial checks; the universal proof is the construction and its inverse above. No number-field point, abelian variety equation or numerical Frobenius sample is claimed to have been computed. The arithmetic realization is an existence proof via a finite cover and Hilbert irreducibility.
+
+\begin{thebibliography}{99}
+\bibitem{Graph}
+A.~Ju, \emph{A graph criterion for simultaneous rational
+models of geometric monodromy representations},
+working manuscript, submitted to Hexagon (identifier 2612.13376),
+2026.
+
+\bibitem{Affine}
+\emph{Affine binary constraints for simultaneous rational models
+of geometric monodromy representations},
+accompanying working manuscript (effective weight-four construction),
+2026.
+
+\bibitem{Long}
+C.~D.~Long, Connected monodromy without a common rational
+representation, Hexagon preprint 2612.13014v1 (2026).
+Theorem 1, Lemmas 2--3, Proposition 4 and Lemma 5. Record.
+
+\bibitem{Singh}
+I.~Singh, Rational models of connected monodromy groups and
+the parity of multiplicity, Hexagon preprint 2612.12946v1
+(2026). Record.
+
+\bibitem{Shannon}
+C.~E.~Shannon, A symbolic analysis of relay and switching
+circuits, \emph{Trans. Amer. Inst. Electr. Engineers} 57
+(1938), 713--723.
+\href{https://www.cs.virginia.edu/~evans/greatworks/shannon38.pdf}{Scan}.
+
+\bibitem{ChanPotechin}
+S.~M.~Chan, A.~Potechin, Tight bounds for monotone switching
+networks via Fourier analysis,
+\emph{Theory Comput.} 10 (2014), 389--419,
+Definition 2.1.
+\href{https://theoryofcomputing.org/articles/v010a015/v010a015.pdf}{Article}.
+
+\bibitem{KW}
+M.~Karchmer, A.~Wigderson, On span programs,
+\emph{Proceedings of the Eighth Annual Structure
+in Complexity Theory Conference} (1993), 102--111.
+\href{https://www.math.ias.edu/~avi/PUBLICATIONS/MYPAPERS/KW93/proc.pdf}{Article}.
+
+\bibitem{B}
+R.~Brauer, H.~Hasse, E.~Noether,
+Beweis eines Hauptsatzes in der Theorie der Algebren,
+\emph{J. reine angew. Math.} 167 (1932), 399--404;
+H.~Hasse, Die Struktur der R.~Brauerschen
+Algebrenklassengruppe \"uber einem algebraischen Zahlk\"orper,
+\emph{Math. Ann.} 107 (1933), 731--760.
+For the representation-theoretic context:
+J.~Tits, Repr\'esentations lin\'eaires irr\'eductibles d'un
+groupe r\'eductif sur un corps quelconque,
+\emph{J. reine angew. Math.} 247 (1971), 196--220.
+
+\bibitem{D}
+P.~Deligne, Vari\'et\'es de Shimura---interpr\'etation
+modulaire, et techniques de construction de mod\`eles
+canoniques, \emph{Proc. Sympos. Pure Math.} 33,
+part 2 (1979), 247--289; and Hodge cycles on abelian
+varieties, in \emph{Hodge Cycles, Motives, and Shimura
+Varieties}, LNM 900 (1982), Theorem 2.11.
+
+\bibitem{Paugam}
+F.~Paugam, Galois representations, Mumford--Tate groups
+and good reduction of abelian varieties,
+\href{https://arxiv.org/abs/math/0302117}{arXiv:math/0302117},
+Section 3.2.
+
+\bibitem{SZ}
+M.~Sheng, K.~Zuo, On the Newton polygons of abelian
+varieties of Mumford's type, \href{https://arxiv.org/pdf/1106.3505}{arXiv:1106.3505},
+Section 2 and Lemma 4.1, citing E.~Viehweg, K.~Zuo,
+A characterization of certain Shimura curves in the moduli
+stack of abelian varieties, \emph{J. Differential Geom.}
+66 (2004), 233--287, and R.~Noot, Abelian varieties
+with \(\ell\)-adic Galois representation of Mumford's type,
+\emph{J. reine angew. Math.} 519 (2000), 155--169,
+Proposition 2.1.
+
+\bibitem{CM}
+A.~Cadoret, B.~Moonen,
+Integral and adelic aspects of the Mumford--Tate conjecture,
+\href{https://arxiv.org/abs/1508.06426}{arXiv:1508.06426},
+Sections 3--5.
+
+\bibitem{BH}
+A.~Borel, Harish-Chandra, Arithmetic subgroups of
+algebraic groups, \emph{Ann. of Math.} 75 (1962),
+485--535; A.~Borel, Density properties for certain
+subgroups of semi-simple groups without compact components,
+\emph{Ann. of Math.} 72 (1960), 179--188.
+
+\bibitem{F}
+G.~Faltings, Endlichkeitss\"atze f\"ur abelsche
+Variet\"aten \"uber Zahlk\"orpern,
+\emph{Invent. Math.} 73 (1983), 349--366,
+with correction 75 (1984), 381.
+
+\bibitem{S}
+J.-P.~Serre's independence theorems as stated in
+C.-Y.~Hui, Monodromy of Galois representations and
+equal-rank subalgebra equivalence,
+\href{https://arxiv.org/abs/1204.5271}{arXiv:1204.5271},
+Theorems 1.3--1.4. See also
+The abelian part of a compatible system and
+\(\ell\)-independence of the Tate conjecture,
+\href{https://arxiv.org/abs/1603.01283}{arXiv:1603.01283},
+Section 2, Corollaries 2.2--2.3 and Proposition 2.4.
+
+\bibitem{ST}
+A.~Grothendieck, SGA 7 I, Expos\'e IX,
+on semistable reduction and inertia of abelian varieties;
+J.-P.~Serre, J.~Tate, Good reduction of abelian varieties,
+\emph{Ann. of Math.} 88 (1968), 492--517.
+
+\bibitem{C}
+P.~Deligne, La conjecture de Weil. I,
+\emph{Publ. Math. IH\'ES} 43 (1974), 273--307;
+N.~Katz, W.~Messing, Some consequences of the Riemann
+hypothesis for varieties over finite fields,
+\emph{Invent. Math.} 23 (1974), 73--77;
+T.~Tsuji, \(p\)-adic \'etale cohomology and crystalline
+cohomology in the semi-stable reduction case,
+\emph{Invent. Math.} 137 (1999), 233--411.
+\end{thebibliography}
+\end{document}
+
