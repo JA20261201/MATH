@@ -16,7 +16,7 @@
 
 - [有限 p 群覆盖的最小分离秩 / Finite p-group covers](publications/2027-01-01/geometry/FiniteGroupSeparators.pdf)：在充分高维的 Godeaux–Serre 模型上，自由选择连续复向量丛仍不能优于群表示给出的代数构造。对固定的有限 p 群，一个维数门槛适用于所有有限标签集。非交换 Heisenberg 群的连通正则覆盖需要 pᵃ 维，而分别拉回到任意初等阿贝尔子群时至多需要 a+1 维（奇素数 p，不限行列式）。没有给出一般门槛的数值，亦不推广到所有底空间。
 
-- [分次 Lie 模的双支撑与陪集归约 / Graded Lie modules](publications/2027-01-01/monodromy/two-support-modules.pdf)：全局作用有统一幂零界，当且仅当支撑内指定的完整子群陪集块上的对应限制作用都有统一界。只给定单位次作用界时，普遍成立的充要条件是模支撑不含任一允许非单位次数的完整循环轨道。单一中心特征情形的半单性论证有直接先例 [Nekovář 定理 2.4、2.6](https://webusers.imj-prg.fr/~jan.nekovar/pu/semi.pdf#page=10)，不计作新的半单性原理。文中与 [Moens 同支撑结果](https://arxiv.org/pdf/1605.05090#page=16) 区分，算术推论需要实际 Frobenius 的信息，不能仅从半单化数据推出。
+- [分次 Lie 模的双支撑与陪集归约 / Graded Lie modules](publications/2027-01-01/monodromy/two-support-modules.pdf)：全局作用有统一幂零界，当且仅当支撑内指定的完整子群陪集块上的对应限制作用都有统一界。只给定单位次作用界时，普遍成立的充要条件是模支撑不含任一允许非单位次数的完整循环轨道。修订稿第 6 节明确注明：单一中心特征情形的半单性论证有直接先例 [Nekovář 定理 2.4、2.6](https://webusers.imj-prg.fr/~jan.nekovar/pu/semi.pdf#page=10)，不计作新的半单性原理。文中与 [Moens 同支撑结果](https://arxiv.org/pdf/1605.05090#page=16) 区分，算术推论需要实际 Frobenius 的信息，不能仅从半单化数据推出。
 
 - [变动向量丛与行列式约束 / Varying vector targets](publications/2027-01-01/geometry/VaryingVectorTargets.pdf)：给定目标丛的变形时，一般纤维可分离与特殊纤维可分离是不同条件，文中给出两个方向的反例。若可自由选择行列式平凡的秩二目标丛，则连通固有复基底上的连通非平凡有限 étale 覆盖可分离，当且仅当它是 Galois 覆盖且覆盖变换群可嵌入 SL₂(C)。
 
@@ -76,6 +76,8 @@
 - [四次环复验证书](publications/2026-12-31/quartic-parity-certificates/README.md)：补齐两篇张量稿的五个 Python 文件和三项入口的复验记录。前一批稿件见 [2026-12-31](publications/2026-12-31/README.md)。
 
 ### 复核中 · In review
+
+- 几何表示的半单性：检验对偶配对、代数对应与实际不变量能否补足仅比较特征多项式的不足。区分单个局部表示和整体表示。
 
 - 超出幂零群：检验 Sylow 子群上的表示在共轭及交集上需要哪些相容性，以及这些条件在何种情形下足以拼接。
 
