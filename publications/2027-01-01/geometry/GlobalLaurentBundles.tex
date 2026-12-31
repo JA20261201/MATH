@@ -1,0 +1,236 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\A}{\mathbb A}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\V}{\mathcal V}
+\newcommand{\Alg}{\mathcal A}
+\newcommand{\Tot}{\operatorname{Tot}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Nm}{\operatorname{Nm}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\title{Global Laurent separation in vector bundles:\\proper rigidity and Stein descent}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let a finite \'{e}tale cover of a separated finite-type complex scheme and a vector bundle on the base be fixed. We compare geometric generic separation in an arbitrary moving family, actual moving closed embeddings, and formal Laurent labels whose coefficients are global sections of the pulled-back bundle. They are equivalent, and coherent saturation produces a finite moving projection with the exact marked special fiber and a closed immersion on the whole punctured line. No global affineness, smoothness or reducedness of the fixed base is needed. For a proper base the three conditions are further equivalent to static separation in the same prescribed bundle. For a proper map to an affine Stein base with geometrically connected fibers and trivial structural pushforward, ordinary scalar separation exists precisely for covers descending from the affine base, and all corresponding widths agree with those downstairs, without flatness of the proper map. For a prescribed line bundle, Laurent separation is equivalent to a tower of finite \'{e}tale covers individually admitting twisted monogenerators in the pullback of that same line. A locally constant valuation and a normalized trace prove this last assertion even over nonreduced schemes. The results extend the affine moving-generation comparison, rather than asserting novelty for classical proper descent, static twisted monogenicity or Stein factorization.
+\end{abstract}
+\noindent\textbf{2020 Mathematics Subject Classification.} 14D15, 14F35, 13B22, 14C20.\\
+\noindent\textbf{Keywords.} Finite \'{e}tale covers; moving separation; Laurent generation; vector bundles; Stein factorization; twisted monogenerators.
+
+\section{Fixed bundles and moving realizations}
+Work over \(\C\). Let \(Y\) be a separated finite-type scheme, let
+\(\pi:X\to Y\) be a finite \'{e}tale surjection, and let \(\V\) be a vector bundle on \(Y\). Ranks and covering degrees may vary between connected components. Put
+\[
+ \Alg=\pi_*\OO_X,\qquad P=(X\times_Y X)\setminus\Delta_X,
+ \qquad V_X=\pi^*\V.
+\]
+The off-diagonal ordered-pair scheme \(P\) is finite \'{e}tale over \(Y\), possibly empty. Write \(V_P\) for the pullback of \(\V\) to \(P\). We use \(\Tot(\V)=\Spec_Y\operatorname{Sym}(\V^\vee)\) as our convention for the total space.
+
+A \emph{moving realization in \(\V\)} consists of a separated finite-type scheme \(\mathcal X\) over \(\A^1\), with marked special fiber \(X\), a projection \(F:\mathcal X\to Y\times\A^1\) over the parameter \(t\) restricting to \(\pi\) at zero, and a section \(h\) of the pullback of \(\V\) along \(F\)'s \(Y\)-map. Require \(h_0=0\), multiplication by \(t\) injective on the local rings at all special points, and the displayed map to \(\Tot(\V)\times\A^1\) injective on geometric points of the geometric generic fiber. A \emph{closed realization} requires a geometric generic closed immersion instead. Neither the total source nor the fixed base need be affine. No finiteness of the original projection away from zero is imposed.
+
+A \emph{formal label} is an element
+\[
+                s(t)\in\Gamma(X,V_X)[[t]][t^{-1}].
+\]
+It has one finite uniform pole bound, and its coefficients are actual global sections. It is \emph{formally separating} if on a finite affine open cover \(Y=\bigcup U_i\) trivializing \(\V\), its coordinate functions generate the finite algebra
+\[
+ A_i[[t]][t^{-1}]\quad\text{over}\quad R_i[[t]][t^{-1}],
+ \qquad R_i=\Gamma(U_i,\OO_Y),\quad A_i=\Gamma(\pi^{-1}U_i,\OO_X).
+\]
+These are coefficient-ring Laurent completions, not tensor products with \(\C((t))\). Since \(A_i\) is finite projective, its formal Laurent completion is its base extension to \(R_i[[t]][t^{-1}]\). The existence condition does not depend on the chosen cover, as shown below. A \emph{static label} is a section of \(V_X\) separating the geometric fibers of \(\pi\).
+
+For any tuple of elements of a finite \'{e}tale algebra, generation is equivalent to separation on every geometric fiber: distinct tuples in a product of copies of an algebraically closed field generate the product by interpolation; the resulting finite quotient module vanishes by Nakayama. Equivalently the coordinate differences generate the unit ideal on \(P\). This also proves that a static label is a relative closed embedding \(X\hookrightarrow\Tot(\V)\). These criteria work over nonreduced bases. They apply on each trivializing chart for a vector bundle.
+
+\begin{theorem}[Global finite-jet comparison]\label{thm:global}
+The existence of a formal separating label, a moving realization and a closed moving realization in a fixed \(\V\) are equivalent. Moreover one can choose a genuine polynomial global section with zero constant term, and construct:
+\begin{enumerate}
+\item a restriction of the constant cover to an open of \(Y\times\A^1\) retaining its entire special fiber, with separation throughout the punctured parameter;
+\item a source finite over all of \(Y\times\A^1\), flat over the parameter line, with the exact marked special fiber and a displayed closed immersion into \(\Tot(\V)\times\A^1\) throughout the punctured parameter.
+\end{enumerate}
+\end{theorem}
+
+For ordinary scalar outputs take \(\V=\OO_Y^c\). Define the four widths \(b_{\rm st},b_{\rm form},b_{\rm mov},b_{\rm clo}\) to be the smallest such \(c\ge0\) for a static, formal, moving, or moving closed realization, respectively, with value \(\infty\) if there is none. In particular Theorem~\ref{thm:global} gives
+\[
+                 b_{\rm form}=b_{\rm mov}=b_{\rm clo}\le b_{\rm st}.
+\]
+The affine comparison for trivial bundles in \cite{laurent} is the starting point. Here local norm denominators will have to glue through the actual bad-pair locus, and the saturation is a coherent algebra, not a global finitely generated coordinate algebra of \(Y\). This is essential for the nonaffine, potentially nonflat base comparison later in the paper. We do not assume that the given line or vector bundle changes with \(t\).
+
+\section{Polynomial certificates and a coherent moving source}
+\subsection{Extraction from an arbitrary source}
+The projection \(F\) is \'{e}tale along the special fiber. Indeed the local criterion for flatness at a special point, for the ideal \((t)\), uses the absence of \(t\)-torsion and flatness of the special projection \(\pi\) (see \cite[Tag 00ML]{stacks}). The relative differentials vanish there by Nakayama, using the \'{e}taleness modulo \(t\). Finite presentation then yields an \'{e}tale open neighborhood \(U\) of the whole special fiber.
+
+On
+\[
+            Q=(U\times_{Y\times\A^1}U)\setminus\Delta_U
+\]
+the two evaluations of \(h\) give a difference section of the pulled-back bundle. Its coordinate ideal is intrinsic. The zero locus has empty geometric generic fiber by hypothesis. Its image in the parameter line is constructible by Chevalley and omits the generic point, hence is finite. Delete those finitely many nonzero parameter values. On the resulting quasi-compact \(Q\) its zero locus is supported over zero. Using the radical criterion on a finite affine cover gives one integer \(N\) with \(t^N\) belonging locally to the ideal of differences.
+
+Put \(T_N=\Spec\C[t]/(t^{N+1})\). The marked map on the special fiber has an actual lift
+\[
+                 X\times T_N\longrightarrow U
+\]
+over \(Y\times\A^1\), by the infinitesimal lifting property of \'{e}tale morphisms \cite[Tag 02HF]{stacks}. It induces a map \(P\times T_N\to Q\), since its underlying marked pairs consist of distinct sheets. Pull back the local ideal membership and the section \(h\). The resulting section on \(X\times T_N\) belongs to
+\[
+                 \Gamma(X,V_X)\otimes_\C\C[t]/(t^{N+1}),
+\]
+as is seen by taking global sections of a finite direct sum of copies of \(V_X\). Thus it lifts to a polynomial section \(a(t)\in t\Gamma(X,V_X)[t]\). This global lifting step is valid even though \(X\) is not affine.
+
+Fix a finite affine trivializing cover \(U_i\) as in Section~1 and let \(B_i\) be the finite \'{e}tale \(R_i\)-algebra of its off-diagonal pair scheme. The pulled-back local ideal membership holds in its affine pair ring modulo \(t^{N+1}\), and polynomial lifting of the Bezout coefficients gives
+\[
+       \sum_j q_{ij}(t)d(a_j(t))=t^N(1+t b_i(t))\quad\text{in }B_i[t],
+\]
+where \(d\) denotes the difference of the two evaluations, and the \(a_j\) here are local coordinates of the same global section \(a(t)\). The determinant norm
+\(S_i=\Nm_{B_i[t]/R_i[t]}(1+t b_i(t))\) satisfies \(S_i(0)=1\). The characteristic polynomial of multiplication gives a factor of \(1+t b_i(t)\) equal to \(S_i\) after multiplication, so
+\begin{equation}\label{eq:cert}
+               t^N S_i=\sum_j \widetilde q_{ij}(t)d(a_j(t)).
+\end{equation}
+For an empty pair scheme take \(S_i=1\); the condition is vacuous. Since \(S_i\) is a unit after coefficient-ring completion, this proves formal separation.
+
+\subsection{An intrinsic finite-jet condition}
+The same certificate follows from a formal label directly. Multiply by a suitable positive power of \(t\) to obtain a section with only positive exponents. On the finite affine trivializing cover, clear the finitely many Laurent denominators in the Bezout identities of its coordinate differences; take a common exponent \(N\). Truncate the global section at degree \(N\) and the local identity coefficients sufficiently far. The preceding norm argument gives~\eqref{eq:cert}, with an actual polynomial global section.
+
+\begin{lemma}[Closure criterion]\label{lem:closure}
+For a polynomial global section \(a(t)\), let \(B(a)\subset P\times\A^1\) be the zero locus of its difference section. It is formally separating if and only if
+\begin{equation}\label{eq:closure}
+     \overline{B(a)\cap\{t\ne0\}}\ \cap(P\times\{0\})=\varnothing.
+\end{equation}
+Closures are taken in the actual pair scheme times \(\A^1\).
+\end{lemma}
+\begin{proof}
+The identity~\eqref{eq:cert} shows on each base chart that no punctured bad pair lies over the neighborhood \(S_i\ne0\) containing the special fiber. When starting with a polynomial, the truncation argument also gives the identity for the polynomial itself: retain its higher coefficients and absorb the terms of order \(N+1\) into \(t^N(1+t b_i)\) before taking the norm. This proves one direction.
+
+Conversely the finite projection of the closed set in~\eqref{eq:closure} to \(U_i\times\A^1\) has closed image disjoint from \(t=0\). Its defining radical ideal is comaximal with \((t)\), so contains a polynomial \(S_i\) with \(S_i(0)=1\). On the open \(t S_i\ne0\) the pair differences generate the unit ideal; the ring-theoretic separation criterion, or clearing denominators, gives formal separation in the localized completion. This argument works on every affine trivializing cover and needs no flatness of any map between bases.
+\end{proof}
+
+\subsection{Sheaf saturation}
+Use a polynomial section with its certificates as above. The union of the base-chart opens \(S_i\ne0\) contains all of \(Y\times\{0\}\); the restricted constant cover there with \(a(t)\) is a moving realization. The open need not be principal globally.
+
+On \(T=Y\times\A^1\) let \(\mathfrak A=\Alg[t]\) be the finite locally free pushforward algebra of the constant cover. Let \(\mathfrak C\) be the image of the symmetric algebra of the dual of the pulled-back bundle evaluated at \(a(t)\). It is a quasi-coherent subalgebra of \(\mathfrak A\), coherent as a submodule of a finite module over a noetherian base. Define
+\begin{equation}\label{eq:saturation}
+              \mathfrak E=\mathfrak A\cap\mathfrak C[t^{-1}]
+                     \quad\text{inside }\mathfrak A[t^{-1}].
+\end{equation}
+This is a coherent finite algebra: it is the inverse image of the \(t\)-power torsion of \(\mathfrak A/\mathfrak C\), a local operation compatible with restrictions. On each affine chart it is the usual stabilized saturation; compare the affine-modification construction of \cite{KZ} and its use in \cite{laurent}.
+
+The map \(\mathfrak E/t\mathfrak E\to\Alg\) is injective: if \(ta'\in\mathfrak E\) with \(a'\in\mathfrak A\), then \(a'\in\mathfrak C[t^{-1}]\) and belongs to \(\mathfrak E\). On chart \(U_i\), identity~\eqref{eq:cert} implies
+\[
+   \mathfrak C[t^{-1},S_i^{-1}]
+       =\mathfrak A[t^{-1},S_i^{-1}].
+\]
+For any affine algebra element \(a_0\) of the marked special cover a sufficiently large \(S_i^m a_0\) belongs to \(\mathfrak E\), and reduces to \(a_0\). Thus the map is surjective as well. The exact special fiber is the marked cover, and the output is zero there.
+
+Now \(\Spec_T\mathfrak E\) is finite over \(T\), and flat over the parameter line, since locally \(\mathfrak E\) is a submodule of a polynomial module torsion-free over the PID \(\C[t]\). Its localized algebra is exactly \(\mathfrak C[t^{-1}]\); the symmetric-algebra evaluation therefore gives a closed immersion over all \(t\ne0\). Theorem~\ref{thm:global} follows. We make no claim of smoothness, normality, or flatness over the full \(T\) for this saturation.
+
+\section{Proper rigidity for a fixed bundle}
+\begin{theorem}\label{thm:proper}
+If \(Y\) is proper over \(\C\), the conditions of Theorem~\ref{thm:global} are further equivalent to a static separating section of \(V_X\). This holds for each prescribed vector bundle, and consequently there is no moving-versus-static discrepancy in the minimum rank over all such bundles fixed over the parameter.
+\end{theorem}
+\begin{proof}
+Take the polynomial section extracted by Theorem~\ref{thm:global}. The closure in~\eqref{eq:closure} is closed in \(P\times\A^1\), with \(P\) proper over \(\C\) because it is finite over \(Y\). Its image in the parameter line is therefore closed, missing zero, and finite. Choose a constant \(t_0\ne0\) outside that image. No pair has equal values of \(a(t_0)\), which is an actual global section of the same bundle. Conversely multiply a static label by \(t\) on the constant cover to obtain a moving closed realization.
+\end{proof}
+For a connected nontrivial finite \'{e}tale cover with connected proper source, ordinary global functions cannot separate any two distinct geometric sheets of a closed fiber. Thus the ordinary scalar widths are infinite in this case. Static nonmonogenicity for proper connected curves of degree greater than one is classical; see \cite[Lemma 5.4]{ABHS2}. The theorem adds the moving comparison for every fixed vector target, including nontrivial bundles. It is not a claim about a bundle whose isomorphism class varies over the parameter.
+
+\section{Proper maps to affine Stein bases}
+Let \(f:Y\to S\) be proper and surjective with geometrically connected fibers, with \(f_*\OO_Y=\OO_S\), where \(S\) is affine finite type over \(\C\). No flatness or smoothness of \(f\) is assumed.
+\begin{theorem}[Descent and width comparison]\label{thm:stein}
+The following are equivalent:
+\begin{enumerate}
+\item the ordinary scalar widths of \(\pi\) are finite;
+\item \(\pi\) is trivial as a finite \'{e}tale cover on every geometric fiber of \(f\);
+\item \(\pi\) descends to a finite \'{e}tale cover \(X_S\to S\).
+\end{enumerate}
+If these hold, the four respective scalar widths upstairs equal those of the descended cover. More generally, after such descent, the static, formal and moving existence conditions are preserved and reflected by pullback of any fixed vector bundle on \(S\).
+If \(f\) is proper smooth with geometrically connected fibers and \(S\) is connected, triviality on a single geometric fiber suffices.
+\end{theorem}
+\begin{proof}
+On any separated finite-type base, existence of finitely many ordinary global functions separating geometric sheets is equivalent to finiteness of the formal (hence moving) width. Indeed the coefficients of a separating formal tuple must distinguish each pair, or use the extracted polynomial certificate; the nonvanishing opens of differences of all coefficients cover the quasi-compact pair scheme, so finitely many actual functions suffice. Conversely a static tuple is a formal separating tuple.
+
+Each connected component of \(X_{\bar s}\) is proper over the algebraically closed geometric residue field and has constant geometric-point values for any regular function restricted from \(X\), since the image of a proper connected scheme in the affine line is a point. Each component covers the connected \(Y_{\bar s}\) with constant positive degree. If all pairs are separated by ordinary functions, this degree must be one, proving (2).
+
+For actual descent from (2), take a strict henselian local base \(S_s^{\rm sh}\) at any point of \(S\). On \(Y_{S_s^{\rm sh}}\) the cover is trivial on the closed fiber. The equivalence between finite \'{e}tale covers of a scheme proper over a henselian local ring and covers of its closed fiber \cite[Section 58.9, Lemma 58.9.1]{stacks} shows that the whole pulled-back cover is trivial there. Finite presentation descends this trivialization to an \'{e}tale neighborhood in \(S\). Thus we have local trivializations on inverse images of an \'{e}tale cover of \(S\).
+
+On each overlap the transition permutation is locally constant on its pullback to \(Y\), and descends uniquely to the overlap: its clopen partition has closed images under the proper surjective map; these images are disjoint because the geometric fibers are connected, so give a clopen partition realizing the same function. The cocycle condition descends by surjectivity. Effective \'{e}tale descent gives an actual finite \'{e}tale cover \(X_S\to S\); the converse to (2) is immediate. The affine cover \(X_S\) has a finite generating tuple of ordinary functions, proving (1). For the final smooth, connected assertion use the exact homotopy sequence \cite[Tag 0C0J]{stacks}: triviality of the permutation representation on the geometric fiber fundamental group makes the representation factor through the base group.
+
+It remains to compare the separate widths. The morphism \(X\to X_S\) has structural pushforward \(\OO_{X_S}\) by flat base change along the finite \'{e}tale \(X_S\to S\) and the hypothesis \(f_*\OO_Y=\OO_S\); no flatness of \(f\) itself is needed. Thus ordinary global functions upstairs and downstairs coincide; for any bundle on \(S\) the corresponding global section modules coincide by projection formula. The static comparison follows by surjectivity on geometric fibers.
+
+For the formal comparison it suffices to consider the same polynomial label in these identified global section modules by the finite-jet theorem. The upstairs pair scheme is the base change of the downstairs pair scheme. Its projection, also after product with the parameter line, is proper surjective and the actual bad locus is the inverse image of the downstairs bad locus. For a proper surjective map \(g\) and any subset \(Z\), one has
+\[
+                  g\bigl(\overline{g^{-1}(Z)}\bigr)=\overline Z:
+\]
+one inclusion is continuity and the other follows from closedness and surjectivity. Apply this to the punctured bad locus. Condition~\eqref{eq:closure} upstairs implies it downstairs since the map preserves the parameter; conversely the downstairs certificate pulls back, or use continuity of the inverse image of its closure. This proves formal equivalence and thence the moving and closed equivalence at each prescribed rank. In particular it neither presupposes nor requires faithful flatness of coefficient-ring Laurent completion maps for the nonflat \(f\).
+\end{proof}
+
+\begin{corollary}\label{cor:stein}
+If \(Y\) is proper over some affine finite-type complex scheme, its ordinary widths are finite precisely for covers descending to
+\(S=\Spec\Gamma(Y,\OO_Y)\). When finite they equal the corresponding widths of the descended cover on \(S\).
+\end{corollary}
+\begin{proof}
+Stein factorization \cite[Tag 03H2]{stacks} gives this \(S\), finite over the initial affine base, with \(Y\to S\) proper surjective and geometrically connected fibers and structural pushforward \(\OO_S\). Apply Theorem~\ref{thm:stein}.
+\end{proof}
+In particular properness over an affine scheme is not being used to deduce Theorem~\ref{thm:proper}: the proper-over-affine theorem reduces the ordinary problem to the affine Stein base, where discrepancies can persist, such as the affine torus examples in \cite{laurent}. It gives a comparison with a fixed descended vector bundle, not an arbitrary vector bundle on \(Y\).
+
+\section{Prescribed-line towers, including nonreduced bases}
+Fix a line bundle \(L\) on \(Y\). Twisted monogenicity is the condition of a relative closed embedding into a line's total space; it is the \(\mathbb G_m\)-twisted form of monogenicity studied in \cite[Definition 4.1, Theorem 4.15, and Definition 4.24]{ABHS2}. Here the twist is prescribed once on the initial base.
+
+\begin{theorem}\label{thm:line}
+Global formal separation (equivalently either moving condition) in \(L\) holds if and only if there exists a tower
+\[
+                Y=X_0\longleftarrow X_1
+                  \longleftarrow\cdots\longleftarrow X_s=X
+\]
+of finite \'{e}tale surjections over \(Y\), each of which admits a closed embedding over \(X_{i-1}\) into the pullback of the \emph{same} line \(L\) to \(X_{i-1}\). No reducedness or smoothness of \(Y\) is needed. The degree-one case is vacuous.
+\end{theorem}
+\begin{proof}
+We first record an elementary Laurent-unit fact valid over an arbitrary ring \(R\). If \(F,G\in R[[t]][t^{-1}]\) satisfy \(FG=1\), then at each residue field the images have finite orders satisfying \(v_x(F)+v_x(G)=0\). Each order has a fixed lower bound, hence also an upper bound. The locus \(v_x(F)\ge j\) is closed, defined by finitely many coefficients of \(F\) of exponent less than \(j\). The locus \(v_x(F)\le j\) is also closed, by the same argument for \(v_x(G)\ge-j\). Consequently the order function on residue fields is locally constant. This does not imply that its lower coefficients vanish as elements of a nonreduced ring.
+
+Scale the global formal label into positive powers \(s(t)=\sum_{j\ge1} t^j s_j\), with \(s_j\in\Gamma(X,\pi^*L)\). Its scalar difference in each local line trivialization on the ordered-pair scheme is a Laurent unit by the single-output generation criterion. The order function \(v\) on geometric sheet pairs is locally constant by the preceding fact and independent of the line trivialization, since transition functions are units independent of \(t\). It takes finitely many values by quasi-compactness.
+
+For each \(m\ge0\) take the diagonal together with the clopen off-diagonal locus \(v>m\). This is exactly the relation, on geometric fibers, of equality of the values of \(s_1,\dots,s_m\). It gives an actual finite \'{e}tale quotient \(X_m\to Y\): on a splitting \'{e}tale cover the relation is locally constant on a finite set of labels and satisfies the equivalence axioms, so the quotient glues by descent. The diagonal is clopen for a finite \'{e}tale map. We obtain the desired tower of surjective finite \'{e}tale maps with \(X_0=Y\) and \(X_N=X\) once \(N\) exceeds all the occurring orders.
+
+To descend the labels, it is important not to mistake equality of geometric values for literal equality on a nonreduced scheme. Let \(q_m:X\to X_m\), and \(L_m\) be the pullback of \(L\) to \(X_m\). Use the algebra trace and projection formula to define
+\[
+     s'_m=\frac{\Tr_{q_m}(s_m)}
+                 {\operatorname{rk}(q_{m*}\OO_X)}
+                     \in\Gamma(X_m,L_m).
+\]
+The rank is a locally constant positive integer and hence a unit over \(\C\), even when it varies between components. On any geometric fiber of \(q_m\) the values of \(s_m\) are all equal, and the normalized trace is that common value. Therefore distinct sheets of \(X_m\to X_{m-1}\) have distinct values of \(s'_m\): representatives in \(X\) agree through index \(m-1\), but differ at index \(m\). The relative single-output generation criterion by interpolation and Nakayama gives the required actual closed embedding. Neither reducedness of the base nor literal descent of the original coefficient as a section has been assumed.
+
+Conversely choose such separating sections at all stages and pull them back to \(X\), forming their finite sum with successive positive powers of \(t\). On the clopen piece of the pair scheme where \(i\) is the first stage at which the two sheets differ, the earlier pair differences vanish as sections, not just on geometric points: the two maps into each earlier finite \'{e}tale quotient agree on that clopen piece. The \(i\)-th difference is nowhere zero on geometric points, hence trivializes the line on that piece, even over a nonreduced scheme. The Laurent difference is a unit in each local trivialization, by its unit leading coefficient. This proves formal separation.
+\end{proof}
+
+Theorem~\ref{thm:line} is not an assertion that arbitrary different twists at the individual stages can be combined into one fixed line. The common twist is part of the input and of the actual output data.
+
+\begin{corollary}[Proper connected line case]\label{cor:kummer}
+Let \(Y,X\) be connected smooth proper complex schemes and \(\pi\) a cover of degree \(n>1\). A prescribed line \(L\) permits a static or moving realization exactly when \(L\) has exact order \(n\) in \(\operatorname{Pic}(Y)\) and \(X\) is the connected cyclic Kummer torsor in \(\Tot(L)\) given by a trivialization of \(L^{\otimes n}\) and a nonzero constant value for the \(n\)-th power of the tautological section.
+\end{corollary}
+\begin{proof}
+By Theorem~\ref{thm:proper} it suffices to classify the static condition. Let \(h\) be a separating section. Its difference on any nonempty connected pair component trivializes the pullback of \(L\); the component maps finite \'{e}tale surjectively to the connected \(Y\). Taking the determinant of finite pushforward and using projection formula shows that \(L\) is torsion. Let \(m\) denote its exact torsion order. Under a chosen trivialization of \(L^{\otimes m}\), the nonzero section \(h^{\otimes m}\) equals a nonzero constant \(c\) on the proper integral \(X\), so \(h\) is nowhere zero. Its image lies in the finite \'{e}tale Kummer torsor \(\{v\in\Tot(L):v^{\otimes m}=c\}\) (compare the standard Kummer sequence \cite[Tag 040Q]{stacks}). This torsor is connected: its structural pushforward is the direct sum of \(L^{-i}\), \(0\le i<m\), and only the summand \(i=0\) has global sections. A nonzero global section of a proper nontrivial torsion line would trivialize it by taking a power. The separating map from \(X\) embeds it as an open-and-closed subcover of this connected torsor, so it is the entire torsor and \(m=n\). Conversely the tautological section of that torsor is separating.
+\end{proof}
+This last classification is a static Kummer argument. Its use here is the transfer of the classification to arbitrary moving sources in the prescribed line, not a new classification of torsors.
+
+\section{Scope}
+The affine generator and finite-saturation arguments, classical \'{e}tale descent, and static monogenicity or twisted monogenicity have substantial established antecedents \cite{laurent,SW,ABHS1,ABHS2,KZ}. The global distinction treated here is the use of actual coefficient sections and locally obtained finite certificates in a fixed bundle, yielding proper rigidity and the exact nonflat Stein-base comparison. The prescribed-line theorem additionally uses a geometric order function and an actual normalized-trace correction; arbitrary nilpotents need not be discarded. This does not produce a width bound for arbitrary nonaffine vector bundles, a sufficiency criterion for general varying targets, or a smooth moving source in the finite-saturation construction.
+
+\begin{thebibliography}{99}
+\bibitem{laurent} \emph{Formal Laurent generation and moving separation of finite \'{e}tale covers}, companion research manuscript, \href{https://github.com/JA20261201/MATH/blob/00739cce3d349388556b594647cf3ae51a59231e/publications/2027-01-01/geometry/FormalLaurentMovingWidths.pdf}{fixed version}.
+\bibitem{ABHS1} S. Arpin, S. Bozlee, L. Herr and H. Smith, \emph{The scheme of monogenic generators I: representability}, arXiv:2108.07185.
+\bibitem{ABHS2} S. Arpin, S. Bozlee, L. Herr and H. Smith, \emph{The scheme of monogenic generators II: local monogenicity and twists}, arXiv:2205.04620v2.
+\bibitem{SW} A. Shukla and B. Williams, \emph{Classifying spaces for \'{e}tale algebras with generators}, arXiv:1902.07745v3; Canad. J. Math. 73 (2021), 854--874.
+\bibitem{KZ} S. Kaliman and M. Zaidenberg, \emph{Affine modifications and affine hypersurfaces with a very transitive automorphism group}, Transform. Groups 4 (1999), 53--95.
+\bibitem{stacks} The Stacks Project Authors, \emph{The Stacks Project}: Tags \href{https://stacks.math.columbia.edu/tag/00ML}{00ML}, \href{https://stacks.math.columbia.edu/tag/02HF}{02HF}, \href{https://stacks.math.columbia.edu/tag/0BQC}{0BQC}, \href{https://stacks.math.columbia.edu/tag/0C0J}{0C0J}, \href{https://stacks.math.columbia.edu/tag/03H2}{03H2}, \href{https://stacks.math.columbia.edu/tag/040Q}{040Q}.
+\end{thebibliography}
+\end{document}

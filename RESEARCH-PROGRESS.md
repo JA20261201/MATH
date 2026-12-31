@@ -10,6 +10,8 @@
 
 ### 已复核 · Checked
 
+- [向量丛中的全局分离与 Stein 下降 / Global Laurent separation](publications/2027-01-01/geometry/GlobalLaurentBundles.pdf)：对复数域上分离有限型概形的有限 étale 覆盖，若基底固有且目标向量丛固定，允许移动源并不会增加分离能力。稿件还给出了不要求平坦性的 Stein 下降论证，以及在非约化基底上使用同一线丛的逐层判据。经典固有下降与静态扭曲单生成的先例见文中引文。
+
 - [从逐素数到全同源类的高度有限性 / Primary to global](publications/2027-01-01/monodromy/global-isogeny-northcott.pdf)：对数域上的阿贝尔簇 A，整个几何同源类具有 Northcott 性质，当且仅当每个素数 p 的 p 幂次同源类分别具有该性质。若整体失败，必有一个固定的 p，在高度不超过 A 自身时已经有无穷多个几何同构类。论证依赖[固定素数配套稿](publications/2027-01-01/monodromy/fixed-prime-heights.pdf)和 [Kisin–Mocz 的局部高度理论](https://people.math.harvard.edu/~kisin/dvifiles/northcott.pdf)。这是等价关系，并不证明所有 A 都满足有限性。第 6 节从一个素数传递的推论另有假设。
 
 - [有限群作用与拟阵跳变除子 / Divisorial constraints](publications/2027-01-01/geometry/DivisorialMatroidConstraints.pdf)：对正规仿射簇上随有限群作用变化的标号点，考察哪些线性依赖关系会在除子上改变。对复环面的逐坐标 p 次幂覆盖（p 为素数），分离坐标数加一，再加上覆盖变换在这些除子上的置换群秩，至少是环面维数。这不是对坐标数单独的普遍下界。
@@ -65,7 +67,6 @@
 
 ### 复核中 · In review
 
-- 固定向量丛与分离：在复数域上的固有基底上，使用同一个向量丛时，有限 étale 覆盖的移动分离与静态分离等价。相关的局部到整体构造和 Stein 分解下的下降已通过两路数学初审，扭曲线丛的非约化情形正在另行复核。
 
 - 互反命题的假设核对：按经典对象解释时，[固定版本的双向匹配条款](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L23721-L23727)和[逐位相容性与独立性](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L31992-L32026)，连同局部对应数据的存在性，可提供单处判据所需的标号与局部比较。只在几乎处处匹配不够。本项只分析条件，未核验该仓库的证明或形式定义与经典理论的完整对应。
 
