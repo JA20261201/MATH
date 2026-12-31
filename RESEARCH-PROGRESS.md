@@ -12,6 +12,8 @@
 
 ### 已复核 · Checked
 
+- [自乘积上的四项非负分解 / Complete finite pole defects](publications/2027-01-01/monodromy/complete-tate-pole-defects.pdf)：在文中好位互反假设下，完整有限位极点阶与基域上数值圈秩的差由四项组成，分别衡量整体非半单性、缺失的圈类、同调与数值等价的差异，以及坏处轨道余维。让四项全部消失需要额外上界，不能只用删去坏处的 Tate 表述。局部公式有 [Dat 等命题 6.10](https://arxiv.org/pdf/2406.09283#page=26) 等直接先例。
+
 - [离散与有限模型的秩二分离差异 / Rank-two descent gap](publications/2027-01-01/geometry/DiscreteFiniteRankTwoGap.pdf)：对每个大于 2 的素数幂构造一个双轨道例子。离散扩张上有行列式平凡的秩二分离，但有限层两个稳定子上必须消失的第二陈类引出矛盾，在任意高有限模型上需要秩三。这不是连通覆盖的反例。相关上同调计算见 [Adem–Carlson](https://personal.math.ubc.ca/~adem/discrete-groups-large-exp.pdf) 和 [Leary](https://arxiv.org/abs/0711.5007)。
 
 - [三生成元商的第二重分离障碍 / Second transporter obstruction](publications/2027-01-01/geometry/SecondTransporterObstruction.pdf)：使用与分量交换子例子相同的有限群，改取另一个正规核和覆盖族。此时第一重条件自动满足，但对每个素数幂 n≥2，所有最小维候选都遇到阶恰为 n 的三维上同调障碍。对于任意高有限模型，文中判据在秩至少 3 时为充要条件，在秩 2 时只证明必要性。
@@ -113,7 +115,7 @@
 
 ### 复核中 · In review
 
-- 坏处的单值算子：在文中好位互反假设下，已写出自乘积完整有限位极点阶与数值圈秩之差的四项非负分解，英文稿待终审。局部极点与轨道余维关系已有 [Dat 等命题 6.10](https://arxiv.org/pdf/2406.09283#page=26) 等先例。要使所有缺陷消失，需要额外的完整极点上界，不能只用删去坏位的 Tate 表述；匹配坏位半单 Weil 参数也须另作假设。
+- 连通覆盖与秩二分离：正在核查当标签只有一个轨道时，离散扩张上的分离能否降到任意高的有限模型。仅限文中的三生成元商与核自由作用假设。
 
 - 符号轨道的交叠：内部研究笔记通过两路 AI 数学复核。对两个满足条件的轨道，是否存在非空符号选择使总权为零，可以归约为共同支撑上的有限傅里叶检验。已核实支撑交叠本身不够。该判据不处理任意多个轨道，也不单独成篇。
 
