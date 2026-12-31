@@ -10,6 +10,8 @@
 
 ### 已复核 · Checked
 
+- [统一的有限维检验 / Uniform finite witnesses](publications/2027-01-01/geometry/UniformFiniteWitnesses.pdf)：固定有限群与目标维数上界后，一个光滑、单连通的仿射源可同时检验任意有限标签集。检验的是连续相容构型，不是代数变形的充分条件。采用经典[表示球面障碍](https://ir.library.osaka-u.ac.jp/repo/ouka/all/67005/ojm54_04_647.pdf)，不动点比较应用 [Miller 定理](https://math.mit.edu/~hrm/papers/miller-sullivan-conjecture.pdf)。
+
 - [因子标记与联合单值群 / Factor marks](publications/2027-01-01/monodromy/factor-gluing.pdf)：已识别各个因子并满足标记条件时，不必另给混合张量伴随系统。联合群连通时可用同一正上密度集合上的比较；中性分量的推广保留密度一前提。这是有限伴随数据论文的技术补充。
 
 - [有限覆盖的选择性相容构型 / Selective configurations](publications/2027-01-01/geometry/SelectiveCoherentMonodromy.pdf)：同一连通覆盖上，对任意奇素数 p 和 d ≥ 2，两种选择都包含大小不超过 p−1 的全部非空子集，最大子集大小也同为 (p−1)^d，相容性结论仍可不同。图的团相容描述采用 [Koberda–Suciu，推论 6.3](https://arxiv.org/abs/2612.21043)。与下中心级数商的严格区分只在有限 CW 复形上主张。
@@ -39,8 +41,7 @@
 
 ### 复核中 · In review
 
-- 伴随表示：[Boxer–Calegari–Gee–Pilloni 定理 2.7.3](https://www.ma.imperial.ac.uk/~gboxer/abeliansurfacesmodular.pdf#page=35) 已覆盖平行权二、平凡中心特征的二次扩域情形，不计为新结果。仍在核对更一般的权与中心特征。二次扭曲分离已有 [Berger–Harcos](https://arxiv.org/abs/0707.1338) 和 [Mok](https://arxiv.org/abs/1109.5392) 的先例。
-- 流形上的选择性构型：维数至少为 2 的连通光滑流形上的不动点比较通过了独立 AI 数学检查。这是 [Miller 定理](https://math.mit.edu/~hrm/papers/miller-sullivan-conjecture.pdf) 的应用，不是高维任意覆盖的分类。固定有限群和目标维数上界后，同一光滑仿射覆盖可用于任意有限标签集。这一构造已通过两路独立 AI 数学检查，正在整合手稿。相关的 K 理论方法已有[循环群表示球面研究](https://ir.library.osaka-u.ac.jp/repo/ouka/all/67005/ojm54_04_647.pdf)作为先例。
+- 伴随表示：[Boxer–Calegari–Gee–Pilloni 定理 2.7.3](https://www.ma.imperial.ac.uk/~gboxer/abeliansurfacesmodular.pdf#page=35) 已覆盖平行权二、平凡中心特征的二次扩域情形，不计为新结果。已写出更一般权与中心特征下不预设来源表示的候选推导，正在核查附着定理的适用条件。二次扭曲分离已有 [Berger–Harcos](https://arxiv.org/abs/0707.1338) 和 [Mok](https://arxiv.org/abs/1109.5392) 的先例。
 - 跨系数比较：已检查一个有限商上的误差判据。它未证明密度一的相等能自动推广到除有限个素位外处处相等。
 - 迹匹配密度：对照 Rajan 的强重数一定理，分别检查原基域和扩域后同构的条件。
 - 局部表示：已检查两类几何实现。指定地点的逐元素共轭不等于整体共轭，也不构成同一相容系在不同素数处失配的证明。

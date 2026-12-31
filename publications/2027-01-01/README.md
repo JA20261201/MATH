@@ -16,6 +16,7 @@ These are working manuscripts, not journal publications. Read the hypotheses in 
 | [辫群删除商与相容构型障碍](geometry/DeletionQuotientsAndCoherentObstructions.pdf) | Braid deletion quotients · [TeX](geometry/DeletionQuotientsAndCoherentObstructions.tex) | 12 | 有限子群提升与共轭分类；区分删除商与下中心级数商。 |
 | [辫群下中心级数商](geometry/FiniteSubgroupsLowerCentral.pdf) | Lower central quotients · [TeX](geometry/FiniteSubgroupsLowerCentral.tex) | 8 | 指定置换子群在各层的提升与共轭分类；中心化子使用诱导滤过。 |
 | [有限覆盖的选择性相容构型](geometry/SelectiveCoherentMonodromy.pdf) | Selective configurations · [TeX](geometry/SelectiveCoherentMonodromy.tex) | 9 | 给定向下封闭的子集族，分类连续相容提升。不是代数变形的充分条件。 |
+| [一个覆盖检验任意有限标签集（补充）](geometry/UniformFiniteWitnesses.pdf) | Uniform finite witnesses · [TeX](geometry/UniformFiniteWitnesses.tex) | 8 | 同一有限群和目标维数上界下，使用同一光滑仿射源检验连续相容性。不要求稳定子忠实作用。 |
 
 补充证明 · [二幂阶核的变形塔分类 / Two-primary towers](geometry/TwoPrimaryTowers.md). This is a supplement to the punctured-curve paper, not a separate submission.
 
