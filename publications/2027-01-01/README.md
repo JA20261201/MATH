@@ -15,6 +15,7 @@ These are working manuscripts, not journal publications. Read the hypotheses in 
 | [构型空间障碍](geometry/RegularConfigurationObstructions.pdf) | Regular configurations · [TeX](geometry/RegularConfigurationObstructions.tex) | 10 | 同最高次项、同目标 Fitting 理想仍不足以决定能否变形。 |
 | [辫群删除商与相容构型障碍](geometry/DeletionQuotientsAndCoherentObstructions.pdf) | Braid deletion quotients · [TeX](geometry/DeletionQuotientsAndCoherentObstructions.tex) | 12 | 有限子群提升与共轭分类；区分删除商与下中心级数商。 |
 | [辫群下中心级数商](geometry/FiniteSubgroupsLowerCentral.pdf) | Lower central quotients · [TeX](geometry/FiniteSubgroupsLowerCentral.tex) | 8 | 指定置换子群在各层的提升与共轭分类；中心化子使用诱导滤过。 |
+| [有限覆盖的选择性相容构型](geometry/SelectiveCoherentMonodromy.pdf) | Selective configurations · [TeX](geometry/SelectiveCoherentMonodromy.tex) | 9 | 给定向下封闭的子集族，分类连续相容提升。不是代数变形的充分条件。 |
 
 补充证明 · [二幂阶核的变形塔分类 / Two-primary towers](geometry/TwoPrimaryTowers.md). This is a supplement to the punctured-curve paper, not a separate submission.
 
