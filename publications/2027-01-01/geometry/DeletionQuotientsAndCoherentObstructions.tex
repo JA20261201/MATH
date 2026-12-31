@@ -1,0 +1,333 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Brun}{\operatorname{Brun}}
+\newcommand{\Conf}{\operatorname{Conf}}
+\newcommand{\Inj}{\operatorname{Inj}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\title{Finite subgroups of deletion quotients of braid groups\\
+and coherent affine configuration obstructions}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the Artin braid group \(B_n\), let \(K_{n,k}\) consist of pure braids whose restrictions to every set of at most \(k\) strands are trivial. We classify the finite subgroups of \(B_n/K_{n,k}\): a prescribed permutation subgroup \(G\le S_n\) lifts if and only if \(\gcd(|G|,k!)=1\), and all lifts over the same \(G\) are conjugate by the pure kernel. The abelianized case \(k=2\) is classical; the proof for the deletion tower uses actual disk-supported Brunnian restrictions and inter-base path classes. In particular \(B_n/\Brun_n\) has nontrivial torsion exactly for prime \(n\). We apply the lifting theorem to equivariant configuration diagrams on the regular equal-fiber subsets of a finite map. An actual moving-source affine embedding deformation supplies compatible simplices for all the forgetting operations. For any nontrivial finite group \(G\) and any fixed number of complex extra outputs, we construct a finite \'etale affine \(G\)-torsor whose entire truncated coherent forgetting test passes below the least prime divisor of \(|G|\), but fails at that arity. Target-locally a single extra output suffices. For one extra output and cyclic groups of any order, the first failed arity is unbounded even on a fixed smooth affine threefold, with exactly two outputs necessary globally.
+\end{abstract}
+\noindent\textbf{2020 Mathematics Subject Classification.} 20F36, 20B35, 55R80, 14D15, 14E25.\\
+\noindent\textbf{Keywords.} Artin braid group; Brunnian braids; finite subgroups; configuration diagrams; affine embedding deformation; finite \'etale covers.
+
+\section{Introduction}
+Let \(B_n\) denote the Artin braid group on \(n\) strands of the complex plane, and \(P_n\) its pure subgroup. The usual Brunnian subgroup \(\Brun_n\) consists of the pure braids that become trivial on deleting any one strand. We will use the whole nested family
+\[
+\begin{aligned}
+ K_{n,k}&=\{b\in P_n:b|_S=1\text{ for every }S\subseteq\{1,\ldots,n\},\
+                                  |S|\le k\},\\
+ Q_{n,k}&=B_n/K_{n,k},\quad 1\le k\le n.
+\end{aligned}
+\]
+Equivalently, restrictions to size exactly \(k\) suffice. These are the groups of \(k\)-loose pure braids \(\Lambda_n(k)\) introduced in Zaremsky \cite[Section 4, p.~88]{Zar}, where their cloning compatibility is established. They are normal in \(B_n\), as is also verified below. There are canonical maps \(Q_{n,k}\to S_n\). In particular \(Q_{n,1}=S_n\), \(Q_{n,n}=B_n\), and for \(n\ge2\) the penultimate quotient \(Q_{n,n-1}\) is \(B_n/\Brun_n\).
+
+\begin{theorem}[Finite subgroups of every deletion quotient]\label{thm:main}
+Let \(n\ge2\), \(1\le k\le n\), and \(G\le S_n\) be a specified subgroup. The inverse image of \(G\) under \(Q_{n,k}\to S_n\) admits a section over \(G\) if and only if
+\[
+ \gcd(|G|,k!)=1.
+\]
+When this holds, any two sections over the same \(G\) are conjugate by the pure kernel \(P_n/K_{n,k}\). Consequently the projection induces a bijection between conjugacy classes of finite subgroups of \(Q_{n,k}\) and conjugacy classes of subgroups \(G\le S_n\) with the stated relative-primality condition; each finite subgroup projects isomorphically onto its image.
+\end{theorem}
+
+In particular there is a finite-order lift of a permutation precisely when the order of that permutation is prime to \(k!\), and lifts of finite order of the same permutation are pure-conjugate.
+
+\begin{corollary}[The Brunnian endpoint]\label{cor:brun}
+For \(n\ge2\) the group \(B_n/\Brun_n\) contains a nonidentity finite-order element if and only if \(n\) is prime. In the prime case every nontrivial finite subgroup is cyclic of order \(n\), every nonidentity finite-order element projects to an \(n\)-cycle, and all nonidentity finite-order elements are conjugate.
+\end{corollary}
+
+Li--Wu \cite[Section 3.2, Proposition 3.9]{LW} pose the torsion-freeness question for \(B_n/\Brun_n\) and exhibit its failure for \(n=3\); the pure quotient's torsion-freeness via deletion maps is noted in their introduction. The case \(k=2\) of Theorem \ref{thm:main} is the known quasi-abelianized braid-group result, since \(K_{n,2}=[P_n,P_n]\) by the pair winding numbers. Gon\c{c}alves--Guaschi--Ocampo \cite{GGO} study odd-order torsion and finite subgroups there; Beck--Marin \cite[Theorem 2, Corollary 13 and Proposition 17]{BM} give the full lifting and conjugacy criterion. There is also closely related work \cite{GGO2} on the \emph{lower central series} quotients \(B_n/\Gamma_k(P_n)\), giving the same arithmetic condition for the stated \(k=2,3\) embedding results. Our kernels for the higher stages are instead deletion kernels; we make no identification of these two towers. We prove the classification through the actual nonabelian layers of the deletion tower, without invoking an abelian cohomology calculation for those layers.
+
+Our application concerns coherent configuration obstructions to a marked affine deformation. In Section \ref{sec:coh} we define exactly the test used: on every flag of nonempty regular subsets of one fiber, with largest cardinality at most \(k\), assign a simplex of configurations of the terminal subset whose faces obey the actual forgetting operations. This is stronger than separate configuration maps at each arity. An actual embedding deformation gives these coherent data by a common flow with barycentric time interpolation.
+
+\begin{theorem}[First failed coherent arity]\label{thm:geom}
+Let \(G\) be any nontrivial finite group, \(p\) the least prime dividing \(|G|\), and \(c\ge1\). There is a genuine connected finite \'etale \(G\)-torsor \(f:X\to Y\) of smooth complex affine varieties with stably trivial source tangent bundle such that:
+\begin{enumerate}
+\item the fixed map \((f,0)\) admits one-extra-output embedding deformations on a finite principal-open cover of \(Y\);
+\item the size-\((p-1)\) coherent forgetting test passes with even one complex coordinate, hence with \(c\) coordinates;
+\item the independent regular \(p\)-configuration test fails with \(c\) coordinates, so also the coherent size-\(p\) test fails, and no genuine global deformation with \(c\) extra outputs exists, even if the entire source and original first map are allowed to vary.
+\end{enumerate}
+\end{theorem}
+
+For a cyclic group there is a simpler quadric construction. In particular, when \(c=1\), the same three-dimensional affine variety \(X=\mathrm{SL}_2(\C)\) is the source for every cyclic degree \(N\ge2\), with the first failed coherent arity being its least prime divisor. Precisely two extra coordinates are then necessary and sufficient globally for the prescribed map.
+
+The geometric statements concern the marked finite map and an actual affine family, as opposed to a static embedding of the source. Configuration-space obstruction mechanisms for projected embeddings and generators of finite algebras have a long history, including Hansen \cite{Hansen}, Duvall--Husch \cite{DH}, Akhmetiev--Melikhov \cite{AM}, Melikhov \cite{Mel} and Shukla--Williams \cite{SW}. In \cite[Example 1.1]{Mel} a threefold circle covering already passes the pair obstruction but fails to be a real one-dimensional projected embedding; \cite[Theorem 5]{Mel} treats compatible triple information. The preceding companion work \cite{companion} gives actual affine examples for arbitrarily high first failed arity among \emph{independent} configuration tests. Here the finite-group section theorem supplies the whole truncated coherent forgetting system. The diagram is precisely specified below; we do not identify it with the larger configuration categories or full embedding-calculus Taylor towers in \cite{BdBW,KK}.
+
+\section{Actual restricted braids and the layer groups}\label{sec:layers}
+Let \(A\) be a finite label set, \(|A|=n\), and choose a base injection \(q:A\to\C\). Write \(\Conf(S)=\Inj(S,\C)\) for the ordered configuration space labeled by \(S\subseteq A\), with basepoint \(q_S=q|_S\). Permutations act by relabeling \((g v)(a)=v(g^{-1}a)\). Use homotopy classes of paths relative to their endpoints, with \(*\) denoting concatenation in the order of traversal. Thus a braid is \((g,[\beta])\), where \(\beta:q\to gq\) is a path in \(\Conf(A)\), and the product is
+\begin{equation}\label{eq:mult}
+ (g,[\beta])(h,[\eta])=(gh,[\beta*(g\eta)]).
+\end{equation}
+Its restriction to \(S\) is the inter-base path
+\begin{equation}\label{eq:paths}
+ \beta|_S:q_S\longrightarrow g q_{g^{-1}S},
+ \qquad
+ (\beta*(g\eta))|_S=\beta|_S*g(\eta|_{g^{-1}S}).
+\end{equation}
+It is not in general an ordinary braid on a fixed subset, unless \(gS=S\). In the latter case restriction to \(S\) is a homomorphism on the subgroup preserving \(S\). For pure braids these are based-loop restrictions and are homomorphisms.
+
+Equations \eqref{eq:mult}--\eqref{eq:paths} show that conjugation preserves the defining kernel \(K_{n,k}\). They also show that a class of \(Q_{n,k}\) is completely determined by its permutation and the paths on all subsets of size at most \(k\): if permutations agree, the product with the inverse of the second braid is pure and its restrictions are trivial precisely when the path classes agree. Moreover the pure kernel \(P_n/K_{n,k}\) injects into the product of the pure braid groups on all \(k\)-subsets. It is therefore torsion-free.
+
+Recall the Fadell--Neuwirth fibration \cite[Theorem 1 and Corollary 2.2]{FN} forgetting one point. As its fiber for a planar configuration is a punctured plane, induction over the number of points gives asphericity of the ordered configurations; the unordered spaces are aspherical too. In particular the fundamental groups \(B_n,P_n\) are torsion-free. Indeed the unordered configuration is a finite-dimensional manifold and an aspherical CW space; a finite-dimensional classifying space cannot have a cyclic subgroup of prime order in its fundamental group, by the nonvanishing cohomology of such a cyclic group in arbitrarily high degrees. This also gives the pure torsion-free fact used above.
+
+\begin{lemma}[Independent Brunnian restrictions]\label{lem:layer}
+For every \(2\le r\le n\) the restriction map gives an isomorphism of groups
+\begin{equation}\label{eq:layer}
+ K_{n,r-1}/K_{n,r}\ \simeq\
+ \prod_{\substack{S\subseteq A\\|S|=r}}\Brun(S),
+\end{equation}
+where \(\Brun(S)\) is the Brunnian subgroup of the pure braid group on \(S\).
+\end{lemma}
+\begin{proof}
+The map into the product and its kernel are immediate from the definition. For surjectivity we show actual independent support on one subset. Choose a smooth open disk \(D\) containing exactly \(q(S)\) among the base points \(q(A)\), for example the interior of a thickened tree joining just these points and avoiding the other base points. For every \(T\subseteq S\) the inclusion \(\Conf(T,D)\to\Conf(T,\C)\) induces an isomorphism on fundamental groups. The one-point assertion is clear, and the Fadell--Neuwirth fibration inductively reduces the comparison to inclusions of a punctured disk into the plane with the same punctures. These induce isomorphisms on fundamental groups, by taking the same meridians; all the spaces in question are aspherical. In particular every Brunnian pure braid on \(S\) can be represented in \(D\), and its proper deletion braids are null-homotopic there.
+
+Extend this braid to the full label set by holding the other points fixed outside \(D\). Its restriction to \(S\) is the original braid, and its restriction to any subset that does not contain \(S\) is trivial: a proper deletion inside \(D\) is null-homotopic within \(D\), keeping all retained outside points fixed during this homotopy. In particular all other restrictions of size at most \(r\) are trivial. Multiplying such extensions for the different \(r\)-subsets realizes any tuple on the right of \eqref{eq:layer}. There is no assertion that these full braids commute before taking their images in the quotient.
+\end{proof}
+
+\section{Lifting and conjugating finite subgroups}
+\subsection{Necessity}
+Suppose a finite subgroup of \(Q_{n,k}\) projects to \(G\le S_n\). The pure kernel is torsion-free, so projection is injective on the finite subgroup. If a prime \(p\le k\) divides \(|G|\), choose by Cauchy's theorem a nonidentity permutation \(g\) of order \(p\) in \(G\), and choose a \(p\)-cycle of \(g\) on a subset \(S\) of size \(p\). Its lift has order \(p\). For an actual braid representative \(b\) of the lift, \(b^p\in K_{n,k}\). Since \(gS=S\), the restriction \(b_S\) is an ordinary braid on \(S\), with nontrivial permutation, and
+\[
+ (b_S)^p=(b^p)|_S=1
+\]
+because \(|S|\le k\). This contradicts torsion-freeness of the actual braid group on these labels. Therefore \(\gcd(|G|,k!)=1\).
+
+\subsection{Sufficiency: lifts of arbitrary finite groups}
+Assume the relative-primality condition. The section to \(Q_{n,1}=S_n\) is just inclusion. Inductively let a section \(s_{r-1}:G\to Q_{n,r-1}\) be given, where \(2\le r\le k\).
+
+The stabilizer \(G_S\) of an \(r\)-subset fixes its labels pointwise: its image in the symmetric group on \(S\) has order dividing \(|G|\) and \(r!\), hence is trivial. For each orbit of \(r\)-subsets choose a representative \(S_0\) and a transport \(t_S\in G\) with \(t_S S_0=S\), \(t_{S_0}=1\). Choose an actual braid representing \(s_{r-1}(t_S)\), and denote its restriction to \(S\) by
+\[
+ \gamma_S:q_S\longrightarrow t_S q_{S_0}.
+\]
+For \(w\in G_{S_0}\), restricting the lower section to the labels of \(S_0\), then modulo all its proper deletions, is a well-defined homomorphism
+\[
+ G_{S_0}\longrightarrow P_{S_0}/K_{S_0,r-1}.
+\]
+This follows from pointwise fixation and the quotient description by restrictions. The target is torsion-free because it is a subgroup of a product of pure braid groups, so this homomorphism is trivial. Thus at this stage every restricted stabilizer path can be lifted to the identity in the actual pure braid group on \(S_0\).
+
+For \(g\in G\) and an \(r\)-subset \(S\), put \(T=g^{-1}S\) and designate the path class
+\begin{equation}\label{eq:L}
+ L(g,S)=\gamma_S*(g\gamma_T)^{-1}:
+ \quad q_S\longrightarrow g q_T .
+\end{equation}
+The two paths have the same terminal point: \(t_S^{-1}gt_T=w\in G_{S_0}\), which fixes \(S_0\) pointwise. These assignments satisfy
+\begin{equation}\label{eq:functor}
+ L(g,S)*g L(h,g^{-1}S)\simeq L(gh,S),\qquad L(1,S)\simeq1
+\end{equation}
+by cancellation of the common intermediate transport. All homotopies of paths here are relative to endpoints.
+
+Moreover their lower restrictions agree with the prescribed lower-stage data. The identity \(g t_T=t_S w\) gives a relation under \(s_{r-1}\); restricting it to any proper subset of \(S\) shows that the path of a representative for \(g\) followed by \(g\gamma_T\) agrees with \(\gamma_S\) followed by the relabeled stabilizer path. The latter is trivial in the lower quotient just proved. Hence on all proper subsets \eqref{eq:L} agrees with the corresponding restriction of \(s_{r-1}(g)\).
+
+For each \(g\in G\) choose an actual braid \(b_g=(g,[\beta_g])\) representing \(s_{r-1}(g)\). The based loop
+\[
+ u(g,S)=L(g,S)*(\beta_g|_S)^{-1}
+\]
+on every \(r\)-subset is Brunnian: on every proper subset the indicated paths agree. By Lemma \ref{lem:layer}, choose \(u_g\in K_{n,r-1}\) with those restrictions on all the \(r\)-subsets. Define \(s_r(g)\) as the class of \(u_g b_g\) in \(Q_{n,r}\). Its lower image is \(s_{r-1}(g)\), its permutation is \(g\), and each \(r\)-subset restriction is precisely \(L(g,S)\). The product law \eqref{eq:paths} together with \eqref{eq:functor} proves \(s_r(g)s_r(h)=s_r(gh)\) by equality of permutations and all the required restrictions. Thus \(s_r\) is a section. Induction shows the sufficient part of Theorem \ref{thm:main} for all \(k\).
+
+\subsection{Conjugacy of the lifted subgroups}
+Inductively suppose sections in the preceding quotient are pure-conjugate. Given \(s_r,s'_r\) over the same \(G\), lift such a pure conjugator to \(P_n/K_{n,r}\) and conjugate one section so their lower reductions agree exactly. This is possible by the natural surjection of pure kernels.
+
+With the same choices of \(S_0,t_S\), let \(\gamma_S,\gamma'_S\) be the restrictions to \(S\) of the two section values on \(t_S\). The restriction of either section to \(G_{S_0}\) at this full \(r\)-subset is a homomorphism into the \emph{actual} pure braid group on \(S_0\), well-defined since \(|S_0|=r\) and the section lives in \(Q_{n,r}\). It is again trivial because \(G_{S_0}\) is finite and its labels are fixed. Therefore, as in \eqref{eq:L}, the path for either section on \((g,S)\) is exactly its two-transport composition, with trivial representative stabilizer path.
+
+The based loops \(C_S=\gamma'_S*\gamma_S^{-1}\) on the \(r\)-subsets are Brunnian by equality of the lower reductions. By Lemma \ref{lem:layer} they lift simultaneously to \(u\in K_{n,r-1}\). Conjugation by the class of \(u\) sends the restriction of \(s_r(g)\) on \(S\) to
+\[
+ C_S*L(g,S)*(gC_{g^{-1}S})^{-1}
+ \simeq \gamma'_S*(g\gamma'_{g^{-1}S})^{-1},
+\]
+the restriction of \(s'_r(g)\). The permutations agree, so the two sections agree after conjugation. At \(r=1\) the statement was tautological, and induction completes the proof for a given \(G\).
+
+For two conjugate permutation subgroups first lift an ordinary permutation conjugator to \(B_n\), then apply the pure conjugacy over the same \(G\). Every finite subgroup maps isomorphically onto its image, hence gives a section of that image. This proves exactly the asserted classification of finite subgroups. Applying this to a cyclic subgroup with its specified generator gives the statement about finite-order elements and their conjugacies. This completes Theorem \ref{thm:main}.
+
+To prove Corollary \ref{cor:brun}, note that for \(k=n-1\) the order of a nontrivial allowed \(G\) must divide \(n!\) and have no prime factor at most \(n-1\). Such a group exists only for prime \(n\), when it has order \(n\) and is generated by an \(n\)-cycle. All \(n\)-cycle subgroups are conjugate in \(S_n\), and all \(n\)-cycles also form one conjugacy class of elements. Theorem \ref{thm:main} proves the assertions about their lifts.
+
+\section{A coherent forgetting condition for genuine affine families}\label{sec:coh}
+Work now over \(\C\). Let \(f:X\to Y\) be a prescribed finite morphism of smooth affine varieties of equal dimension \(n\), \(X\) integral. For \(c\ge1\), an actual affine embedding deformation of \((f,0):X\to Y\times\A^c\) consists of a finite-type affine source \(\mathcal X\) over \(\C[t]\), multiplication by \(t\) injective on its ring, with a specified special identification with \(X\), and a morphism
+\[
+ (U,G_0,t):\mathcal X\longrightarrow Y\times\A^c\times\A^1
+\]
+specializing to \((f,0)\) and a relative closed immersion after inverting \(t\). The notation \(G_0\) here denotes the extra coordinate vector, not a group. The entire source and \(Y\)-valued map \(U\) may vary. No properness or global punctured smoothness is assumed.
+
+A regular subset is a finite nonempty set of distinct points in one \(f\)-fiber each having invertible \(df\). An ordered version of these subsets of size \(r\) is \(D_r^{\rm reg}(f)\) as in \cite{companion}. We give the space of unordered regular subsets the quotient topology by position permutations. A configuration on such an actual subset \(S\) is an injection \(S\to\C^c\), with the labels supplied by the points of \(S\).
+
+\smallskip
+\noindent\textbf{Definition.} The \emph{size-\(k\) coherent forgetting test} passes if for every strict inclusion chain of nonempty regular subsets of one fiber,
+\[
+ S_0\supsetneq S_1\supsetneq\cdots\supsetneq S_\ell,\qquad |S_0|\le k,
+\]
+there is a simplex of configurations
+\begin{equation}\label{eq:coh}
+ H_{S_0,\ldots,S_\ell}:\Delta^\ell\longrightarrow
+ \Inj(S_\ell,\C^c).
+\end{equation}
+The data depend continuously on the actual moving points and the simplex variable. More explicitly this means continuity on ordered tuples labeling \(S_0\) with the finite discrete flags of index subsets, equivariant under simultaneous relabelings. For the face \(\lambda_i=0\) (\(i<\ell\)) use the simplex of the chain omitting \(S_i\). For \(\lambda_\ell=0\), use the simplex for \(S_0\supsetneq\cdots\supsetneq S_{\ell-1}\) and forget the labels outside \(S_\ell\). Chains with repeated entries may be included by adding the barycentric coordinates belonging to a repeated subset. Thus identities and relabelings require the usual strict correspondences. At length zero we recover the independent configuration tests. This defines the coherence on the specified flag diagram; it does not involve insertion, doubling, collision limits, or other additional operations.
+
+\begin{lemma}[Actual moving families give all coherent data]\label{lem:flow}
+If an actual embedding deformation exists with \(c\) extra outputs, every size-\(k\) coherent forgetting test with \(c\) outputs passes simultaneously.
+\end{lemma}
+\begin{proof}
+We recall the regular local inverse argument of \cite{companion}, including its nonproper feature. Near the special fiber the source is smooth over the parameter, since \(t\)-regularity gives flatness over the local parameter DVR, and the special fiber is smooth. In a smooth analytic neighborhood \(M\) of the regular special points the map \((U,t)\) has invertible differential. Pull back the smooth real vector field \((0,\partial/\partial\operatorname{Re}t)\) by this differential. Its flow \(\Phi_a\) transports a regular point \(x\) to parameter \(a\) while preserving the exact first-map value \(f(x)\). At a fixed time it is injective on its domain by uniqueness and the reverse flow. The flow has an open domain containing time zero on the entire regular special locus. A locally finite cover with uniform local time bounds, followed by a partition of unity and taking half their weighted average, gives a continuous positive time bound \(\rho(x)\) valid at each such point. No properness or uniform time on a noncompact set is needed.
+
+For a finite actual regular subset \(S\) put \(\tau(S)=\min_{x\in S}\rho(x)\). On the flag in the definition and at barycentric coordinates \(\lambda_i\) set
+\[
+ a=\sum_{i=0}^{\ell}\lambda_i\,\tau(S_i).
+\]
+This is positive and at most \(\tau(S_\ell)\), since the subsets are nested. Assign to each \(x\in S_\ell\) the extra coordinate \(G_0(\Phi_a(x))\). All these transported points are distinct, at the same positive parameter, and have equal current \(U\)-values. The actual punctured embedding forces distinct extra coordinates, giving a configuration on \(S_\ell\). This is continuous and invariant with the correct label permutation. Every face law is literal: setting one weight to zero omits that entry, and in the last face the same time followed by restricting labels gives precisely the required forgetting map. For a repeated subset the time is unchanged by adding the two corresponding weights. This proves all the specified coherent data, not only unrelated homotopies for the edges.
+\end{proof}
+
+\section{One-output coherent configurations from finite subgroup lifts}
+\begin{lemma}\label{lem:coh}
+Let \(G\le S_A\) satisfy \(\gcd(|G|,k!)=1\). For the diagram of all nonempty subsets \(S\subseteq A\), \(|S|\le k\), with spaces \(\Conf(S,\C)\) and their actual forgetting maps, there is a \(G\)-equivariant system of configurations and higher simplices obeying all the flag face laws \eqref{eq:coh}.
+\end{lemma}
+\begin{proof}
+By Theorem \ref{thm:main} choose a section \(s:G\to Q_{A,k}\). Choose actual full-braid paths \(\beta_g:q\to gq\) representing it. The classes \(\beta_g*(g\beta_h)\) and \(\beta_{gh}\) agree after every restriction of size at most \(k\). We use this identity only in the deletion quotient, not as a section into the torsion-free full braid group.
+
+For each orbit of subsets of the allowed sizes choose a representative \(S_0\) and \(t_S\in G\) with \(t_S S_0=S\), as before. Define
+\[
+ v_S=t_Sq_{S_0},\qquad P_S=\beta_{t_S}|_S:q_S\to v_S.
+\]
+The stabilizer of \(S_0\) fixes its labels pointwise because \(|S_0|\le k\). Its restriction of the section to the actual pure braid group on \(S_0\) is a homomorphism and trivial since that group is torsion-free. The same transport comparison as in \eqref{eq:L} yields
+\begin{equation}\label{eq:P}
+ v_{gS}=g v_S,\qquad
+ P_{gS}\simeq \beta_g|_{gS}*(gP_S).
+\end{equation}
+Indeed \(t_{gS}^{-1}g t_S\) fixes \(S_0\) pointwise. Its full restriction is the trivial loop; restricting the section identity to \(gS\) gives exactly the endpoint homotopy \eqref{eq:P}.
+
+For each strict inclusion \(S\supsetneq T\) prescribe the relative-endpoint path class
+\begin{equation}\label{eq:edges}
+ E_{S,T}=(P_S|_T)^{-1}*P_T:
+ \quad v_S|_T\longrightarrow v_T.
+\end{equation}
+By \eqref{eq:P} the common restricted path for \(g\) cancels, so \(E_{gS,gT}\simeq g E_{S,T}\). For a triple of nested subsets the classes telescope:
+\[
+ (E_{S,T}|_U)*E_{T,U}\simeq E_{S,U}.
+\]
+Choose actual paths representing \eqref{eq:edges} once per \(G\)-orbit of strict two-term flags, and translate. This is unambiguous: a stabilizer of a flag preserves the largest subset, hence fixes its labels pointwise, hence acts trivially on the terminal configuration space. The chosen edges have the prescribed endpoints and the indicated homotopy classes. For each three-term flag its actual boundary loop in the terminal configuration space is null-homotopic by the telescoping identity. Choose a triangular filling once per orbit and translate, again using the trivial action of any stabilizer on the terminal configuration space.
+
+Proceed inductively. The already chosen faces of a simplex agree on their intersections: deleting two nonterminal vertices commutes, and deletion of terminal vertices uses composition of the actual forgetting maps. This gives an actual boundary map to the terminal configuration space. In dimensions \(\ell\ge3\) it extends over the entire simplex because \(\Conf(S_\ell,\C)\) is aspherical by Fadell--Neuwirth, so \(\pi_{\ell-1}\) vanishes. Singletons give a contractible space and cause no exception. Choose every extension once per flag orbit and translate; their stabilizers act trivially. These choices give all the specified equivariant face laws. Defining repeats by barycentric weight addition supplies the identity degeneracies as well. There is no bound tying the arity to the number of complex outputs: the whole coherent construction has used just one complex coordinate.
+\end{proof}
+
+For a finite \'etale cover with labeling torsor of monodromy \(G\) on the label set \(A\), the lemma gives actual continuous coherent forgetting data on its equal-fiber regular subsets, by descent from this label torsor. In particular if \(X\to Y=X/G\) is a regular deck torsor with left action, identify the labels \(a\in G\) of a fiber via \(a\mapsto a^{-1}x\) for any chosen point \(x\) in it. Changing the reference to \(g x\) changes its labels to \(ga\), so equivariance is just the precise descent condition. The label torsor is a covering space and locally has constant discrete labeling, so these constant-in-the-reference-coordinate data vary continuously in the actual base and give all the required flag laws jointly. Inclusion \(\C\subset\C^c\) gives these data for every \(c\ge1\).
+
+This lemma concerns truncated diagrams of forgetting points in regular fibers. It makes no claim about equivalence with the full configuration-category models in \cite{BdBW} or the embedding calculus whose layers involve configuration diagrams such as the punctured forgetting cube in \cite{KK}. In particular there are additional operations and tangent data in such theories that have not been imposed here.
+
+\section{Realizing any finite monodromy group}
+We now prove Theorem \ref{thm:geom}. Let \(p\) be the least prime dividing \(|G|\), choose \(H=C_p\le G\) by Cauchy's theorem, and let \(\chi:H\to\mu_p\) be a faithful complex character. Fix \(d\) with \(d-1\ge c(p-1)\).
+
+\subsection{An actual smooth affine torsor with a marked subgroup sphere}
+Take
+\[
+ V=(\operatorname{Ind}_H^G\chi)^{\oplus d}.
+\]
+Let \(W\subset V\) be the \(d\)-dimensional subspace supported on the identity coset in every copy. It is \(H\)-stable with common scalar character \(\chi\). Each nonzero point of \(W\) has trivial stabilizer in the whole group \(G\): an element outside \(H\) sends it to a different support coset, and a nonidentity element of \(H\) multiplies it by a scalar unequal to 1. In particular this representation is faithful.
+
+Let \(Z=\bigcup_{g\ne1} V^g\), the nonfree locus, and \(V^\circ=V\setminus Z\). This is a nonempty irreducible smooth open subset on which the action is free. Choose a finite-dimensional \(G\)-stable subspace \(E\) of the ideal of \(Z\) in \(\C[V]\), containing a set of ideal generators, by taking the span of a generating set and its finitely many \(G\)-translates. With the natural dual action, evaluation gives an equivariant polynomial map
+\[
+ F:V\longrightarrow E^*,\qquad F(v)(e)=e(v).
+\]
+Its zero locus is exactly \(Z\). Form the actual affine hypersurface
+\begin{equation}\label{eq:jou}
+ X=\{(v,y)\in V\times E:\ F(v)(y)=1\}.
+\end{equation}
+It is \(G\)-stable under the simultaneous actions, and every point lies over the free locus \(V^\circ\). The equation is smooth because its differential in the \(y\)-direction is the nonzero functional \(F(v)\). Its projection to \(V^\circ\) is a locally trivial affine hyperplane bundle: on an open where one evaluation coordinate is nonzero, solve linearly for its corresponding \(y\)-coordinate. These opens cover an irreducible base and their nonempty intersections lift to nonempty intersections, so \(X\) is integral. The tangent-plus-trivial-line is trivial by the hypersurface tangent sequence, split by the vector \((0,y)\), on which the differential of the defining equation has value 1. This is the elementary free-representation and affine bundle construction of the type used for approximating classifying spaces, compare Totaro \cite{Totaro} and the classical Jouanolou technique \cite{Jou}.
+
+Let \(Y=\Spec\C[X]^G\). A free finite group action on the affine variety in characteristic zero has a finite \'etale geometric quotient torsor \(f:X\to Y\). Thus \(Y\) is smooth and integral and the cover is an actual degree-\(|G|\) cover. Its relative normal virtual class \(f^*T_Y+\mathcal O^c-T_X\) is the trivial extra-coordinate class since \(f\) is \'etale.
+
+Choose invariant positive Hermitian metrics on \(V\) and \(E\). At \(v\in W\setminus0\), let \(y(v)\in E\) be the Hermitian dual of \(F(v)\) divided by \(\|F(v)\|^2\). In an orthonormal basis this is the conjugate of the covector's coordinate vector divided by the squared norm. Hence \(F(v)(y(v))=1\); the invariant metrics give equivariance. On the unit sphere this defines the actual continuous \(H\)-equivariant map
+\[
+ S(W)\cong S^{2d-1}\longrightarrow X(\C),\qquad
+ v\longmapsto(v,y(v)).
+\]
+Here \(H\) acts on the sphere by its faithful scalar action. This map need not be algebraic; it provides a specified compact family of regular sheets of the actual algebraic cover.
+
+\subsection{Exact first failed arity}
+For \(k=p-1\), the regular labeling action of \(G\) on itself is prime to \(k!\) in order. Lemma \ref{lem:coh} and its descent to the actual torsor give a size-\(k\) coherent system with one complex extra output. This passes all smaller stages simultaneously, and inclusion into \(\C^c\) gives the conclusion for \(c\).
+
+For the \(p\)-point test, order each \(H\)-orbit of a point of the compact sphere above. The sphere then maps \(H\)-equivariantly into \(D_p^{\rm reg}(f)\), the generator acting by cyclic permutation (or its inverse by convention). All the selected sheets are regular; the other \(|G|-p\) sheets need not be included in this test. If the independent regular \(p\)-point configuration map existed, it would give an equivariant map \(S^{2d-1}\to\Conf_p(\C^c)\). Subtract the mean of the configuration entries, obtaining a nowhere-zero equivariant map into \(c\) copies of the complex reduced regular representation of \(H\). It would define a nowhere-zero section of the associated bundle
+\[
+ \mathcal E=\bigoplus_{i=1}^{p-1}(L^{\otimes i})^{\oplus c}
+\]
+over the lens space \(L_p=S^{2d-1}/H\), with \(L\) the complex character line.
+
+The Hopf projection of the lens space to \(\mathbb{CP}^{d-1}\) is the unit circle bundle of the \(p\)-th tensor power of the tautological line (on unit vectors, take \(v^{\otimes p}\)). If \(h=c_1(\mathcal O(1))\), its Euler class is \(\pm p h\). The circle-bundle Gysin sequence gives \(H^{2j}(L_p;\Z)=\Z/p\) generated by the pullback of \(h^j\), for \(1\le j\le d-1\). The character line is the pullback of the tautological line or its dual depending on the associated-bundle convention, so \(u=c_1(L)=\pm\pi^*h\) has nonzero powers in precisely this required range. Consequently
+\begin{equation}\label{eq:euler}
+ c_{c(p-1)}(\mathcal E)=((p-1)!)^c u^{c(p-1)}\ne0
+\end{equation}
+by the choice of \(d\). The factorial is a unit modulo \(p\); inverse cyclic orientation only permutes the nontrivial characters. This contradiction proves failure of the independent \(p\)-point test and therefore failure of the size-\(p\) coherent test. Lemma \ref{lem:flow} then rules out the claimed embedding deformation. The argument also applies to \(p=2\).
+
+The cyclic reduced-regular-representation obstruction itself is classical; indeed stronger exact configuration-space indices are known, as in \cite[Theorem 6.1]{BLZ}. Our application uses this simpler Euler calculation only for the designated regular subgroup sheets of the actual affine torsor. No bound optimization or new index theorem is claimed.
+
+\subsection{Actual target-local and global upper deformations}
+At each closed point of \(Y\) the fiber algebra is a product of \(|G|\) copies of \(\C\). Lift a vector of distinct values to an actual element \(v\) of the finite affine algebra. The powers \(1,v,\ldots,v^{|G|-1}\) form a basis of this fiber, by Vandermonde. A finite étale algebra is finite locally free; the map from the free module given by those powers is consequently an isomorphism on a principal neighborhood of the point. There \(v\) generates the localized algebra. These neighborhoods give a cover of \(Y\), from which a finite principal-open subcover can be chosen. The constant-source local family \((f,tv)\) recovers the generator after inverting \(t\); it is an actual relative closed embedding away from the special parameter with the specified special map.
+
+A global upper construction is always available by taking all affine coordinate functions \(z_1,\ldots,z_M\) of \eqref{eq:jou} and using the constant-source family \((f,tz_1,\ldots,tz_M)\). It recovers that algebra after inverting \(t\); the minimum number of extra outputs for this general \(G\)-model is not asserted. These arguments complete Theorem \ref{thm:geom}.
+
+\section{The cyclic models and a fixed three-dimensional example}
+For cyclic degree \(N\ge2\) we may use the simpler quadric
+\[
+ X_d=\{(x,y)\in\A^{2d}:\ \sum_{i=1}^d x_i y_i=1\},
+ \qquad (x,y)\mapsto(\zeta x,\zeta^{-1}y),
+\]
+with \(\zeta\) a primitive \(N\)-th root. This free finite action gives \(Y=X_d/C_N\) and a finite \'etale torsor \(f\). The source is smooth and integral, since its projection over \(x\ne0\) is locally an affine-space bundle; the tangent sequence is split by \((x,0)\). As above there are one-output target-local deformations. Globally the coordinates of \(x\) generate the algebra over the invariant ring: for each \(j\),
+\[
+ y_j=y_j\Big(\sum_i x_i y_i\Big)^{N-1}
+   =\sum_{|\alpha|=N-1}\binom{N-1}{\alpha}(y_jy^\alpha)x^\alpha,
+\]
+where each coefficient \(y_jy^\alpha\) is invariant. Thus \((f,tx_1,\ldots,tx_d)\) gives a genuine global upper bound \(d\). The least prime \(p\) dividing \(N\) controls the coherent passing stages \(k<p\) by Theorem \ref{thm:main} and Lemma \ref{lem:coh}; the \(p\)-point condition fails when \(d-1\ge c(p-1)\), by the same calculation \eqref{eq:euler} on the equivariant sphere \(s\mapsto(s,\bar s)\) for the subgroup \(C_p\).
+
+For one additional complex coordinate we can do better: take \(d=2\) for every \(N\). The source is the \emph{same} affine threefold \(\mathrm{SL}_2(\C)\) under the matrix isomorphism
+\[
+ (x_1,x_2,y_1,y_2)
+ \longmapsto
+ \begin{pmatrix} x_1&x_2\\-y_2&y_1\end{pmatrix}
+\]
+with the cyclic action given by left multiplication by \(\operatorname{diag}(\zeta,\zeta^{-1})\). The coherent proper-arity construction is independent of \(d\) and again passes for \(k<p\). If an equivariant \(p\)-configuration existed in \(\C\), restrict it to the actual \(H=C_p\)-equivariant sphere \(S^3\) of the subgroup orbits. It descends to a map
+\[
+ S^3/C_p\longrightarrow \Conf_p(\C)/S_p.
+\]
+The pullback of the labeling cover is the cover associated with the regular \(p\)-cycle action: indeed the ordered equivariant map on the unit sphere identifies the relabeled associated \(S_p\)-torsor with the labeling torsor of its image. Equivalently a path in \(S^3\) from \(s\) to a generator's translate maps to a path of labeled configurations with that cyclic reindexing. On fundamental groups the descended map therefore induces a homomorphism \(C_p=\pi_1(S^3/C_p)\to B_p\) whose composite with \(B_p\to S_p\) is the nontrivial cyclic permutation action. This is impossible because \(B_p\) is torsion-free. No bound involving \(d\ge p\) is needed for this one-complex-output argument. The \(p\)-stage fails and there is no one-output global deformation by Lemma \ref{lem:flow}. The actual upper family with \(d=2\) just exhibited proves that two additional outputs are necessary and sufficient. Hence the first failed coherent arity for one extra coordinate is unbounded even with this fixed source of dimension three, taking \(N\) through the primes.
+
+\section{Scope and antecedents}
+Our group theorem is about the kernels of actual geometric forgetting maps, and its proof uses the independent support of Brunnian loops in disks. It gives a nonabelian deletion-level extension of the known quasi-abelianized finite-group lifting and conjugacy theorems, and a classification at the Brunnian endpoint where \cite{LW} explicitly gave the \(n=3\) torsion example. The nilpotent lower-central-series quotients studied for finite group embeddings in \cite{GGO2} are a related but different family. No classification of torsion in unrelated quotients of braid groups or historical-priority claim is made.
+
+The geometric application uses a precise flag-simplex version of a homotopy-coherent forgetting diagram restricted to the regular equal-fiber subsets of the marked map. It is satisfied by any of the actual moving affine families considered here, not just by a static configuration lifting, and the chosen torsors have a compatible system at every size below the first failure. Configuration-space methods in the cited embedding calculus and finite-cover literature are antecedents; no general sufficiency theorem for such diagrams, and no assertion of equivalence with a larger configuration-category calculus, is made. The constructions with étale covers use general smooth affine targets, not the ordinary affine-space target of the distinct polynomial-pair example in \cite{companion}. Neither the static reduced-regular-representation obstruction, the affine hyperplane bundle construction, nor the classical torsion-freeness of Artin braid groups is new. The combination is the explicit nonabelian finite subgroup and conjugacy classification, its coherent proper-diagram realization, and the resulting first failed arity for specified moving affine deformations.
+
+\begin{thebibliography}{99}\raggedright
+\bibitem{AM} P. M. Akhmetiev and S. A. Melikhov, Projected and near-projected embeddings, arXiv:1711.03520v5.
+\bibitem{BM} V. Beck and I. Marin, Torsion subgroups of quasi-abelianized braid groups, \emph{J. Algebra} 558 (2020), 3--23, arXiv:1709.01853.
+\bibitem{BLZ} P. V. M. Blagojevi\'c, W. L\"uck and G. M. Ziegler, Equivariant topology of configuration spaces, \emph{J. Topol.} 8 (2015), 414--456, arXiv:1207.2852v3.
+\bibitem{BdBW} P. Boavida de Brito and M. Weiss, Spaces of smooth embeddings and configuration categories, \emph{J. Topol.} 11 (2018), 65--143, arXiv:1502.01640.
+\bibitem{DH} P. F. Duvall and L. S. Husch, Embedding finite covering spaces into bundles, \emph{Topology Proc.} 4 (1979), 361--370.
+\bibitem{FN} E. Fadell and L. Neuwirth, Configuration spaces, \emph{Math. Scand.} 10 (1962), 111--118.
+\bibitem{GGO} D. L. Gon\c{c}alves, J. Guaschi and O. Ocampo, A quotient of the Artin braid groups related to crystallographic groups, \emph{J. Algebra} 474 (2017), 393--423, arXiv:1503.04527.
+\bibitem{GGO2} D. L. Gon\c{c}alves, J. Guaschi and O. Ocampo, Embeddings of finite groups in \(B_n/\Gamma_k(P_n)\) for \(k=2,3\), \emph{Ann. Inst. Fourier} 70 (2020), 2005--2025, DOI 10.5802/aif.3380.
+\bibitem{Hansen} V. L. Hansen, Embedding finite covering spaces into trivial bundles, \emph{Math. Ann.} 236 (1978), 239--243.
+\bibitem{Jou} J.-P. Jouanolou, Une suite exacte de Mayer--Vietoris en \(K\)-th\'eorie alg\'ebrique, in \emph{Algebraic K-Theory I}, Lecture Notes in Math. 341, Springer, 1973, 293--316.
+\bibitem{KK} M. Krannich and A. Kupers, Infinity-operadic foundations for embedding calculus, \emph{J. Topol.} 19 (2026), e70071, arXiv:2409.10991.
+\bibitem{LW} J. Li and J. Wu, Artin braid groups and homotopy groups, \emph{Proc. London Math. Soc.} 99 (2009), 521--556, DOI 10.1112/plms/pdp005.
+\bibitem{Mel} S. A. Melikhov, Lifting generic maps to embeddings. The double point obstruction, arXiv:1711.03518v9.
+\bibitem{SW} A. Shukla and B. Williams, Classifying spaces for \'etale algebras with generators, \emph{Canad. J. Math.} 73 (2021), 854--874, arXiv:1902.07745v3.
+\bibitem{Totaro} B. Totaro, The Chow ring of a classifying space, in \emph{Algebraic K-Theory}, Proc. Sympos. Pure Math. 67, Amer. Math. Soc., 1999, 249--281, arXiv:math/9802097.
+\bibitem{Zar} M. C. B. Zaremsky, On normal subgroups of the braided Thompson groups, \emph{Groups Geom. Dyn.} 12 (2018), 65--92, DOI 10.4171/GGD/438.
+\bibitem{companion} \emph{Regular configuration obstructions in affine embedding deformations}, companion manuscript.
+\end{thebibliography}
+\end{document}
+

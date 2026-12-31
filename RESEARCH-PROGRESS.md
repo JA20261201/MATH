@@ -10,19 +10,21 @@
 
 ### 已复核 · Checked
 
+- [辫群删除商与相容构型 / Braid deletion quotients](publications/2027-01-01/geometry/DeletionQuotientsAndCoherentObstructions.pdf)：保留至多 k 股的删除信息，给出有限置换群可提升的判据和共轭分类。已在正文补明 Zaremsky 的 k-loose 命名及二阶先例。
+
 - [等张量矩 / Equal tensor moments](publications/2027-01-01/monodromy/equal-tensor-moments.pdf)：构造不同根系的例族，所有混合张量次数下的不变量维数相等，但对称与交替分量可以不同。
 
 - [Weil 限制的分裂域 / Permuted elliptic factors](publications/2027-01-01/monodromy/weil-cycle-fields.pdf)：在构造的椭圆曲线族中按分量确定分裂域的群作用，特别处理高阶循环与分圆作用。二次交换情形已有先例。
 
 - [有限伴随数据与单标记 / Finite companions](publications/2027-01-01/monodromy/finite-companions.pdf)：17 页加强版，从指定实际对应表示的迹匹配恢复共同根数据。密度结论要求这些比较本身覆盖密度一的系数素数集。保留下方原版供对照，不重复计为独立成果。
 
-- [仿射几何](publications/2027-01-01/README.md)：从单生成塔判据到局部与整体的差距，再到依赖具体映射的构型空间障碍。五篇正文和一份补充证明。
+- [仿射几何](publications/2027-01-01/README.md)：从单生成塔判据到局部与整体的差距，再到依赖具体映射的构型空间障碍。首批五篇正文和一份补充证明。
 - [表示与单值群](publications/2027-01-01/README.md)：共同模型、局部恢复、单个迹标记和所需张量次数。初版四篇正文，含有条件的算术应用。
 - [四次环复验证书](publications/2026-12-31/quartic-parity-certificates/README.md)：补齐两篇张量稿的五个 Python 文件和三项入口的复验记录。前一批稿件见 [2026-12-31](publications/2026-12-31/README.md)。
 
 ### 复核中 · In review
 
-- 构型空间的后续：按删除股数定义的辫群商及任意有限群覆盖的证明已通过独立 AI 初审。合稿数学复核通过，正在补充删除核的既有命名和先例引用。校正前不发布正文。
 - 迹匹配密度：对照 Rajan 的强重数一定理，分别检查原基域和扩域后同构的条件。
 - 局部表示：已检查两类几何实现。指定地点的逐元素共轭不等于整体共轭，也不构成同一相容系在不同素数处失配的证明。
 - 极点与不变量：对照 Li–Zhang 和 Artin 的先例后，仅保留为辅助论证。检测到不变向量不代表已构造相应的代数循环。
+- 下中心级数商：核查每一层的有限子群判据及首次无扭的层数。此处的商与删除商不同。
