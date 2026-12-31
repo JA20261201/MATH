@@ -10,7 +10,7 @@
 
 ### 已复核 · Checked
 
-- [形式 Laurent 生成与移动分离 / Moving separation](publications/2027-01-01/geometry/FormalLaurentMovingWidths.pdf)：固定光滑仿射复基底，有限 étale 覆盖的移动分离宽度等于系数环完成再反演参数后的代数生成数，可用有限阶截断实现。非平凡覆盖的宽度为一，当且仅当它可分解为逐层单生成的有限 étale 塔；此时闭嵌入也只需一个额外坐标。三角变形构造已有 [Catanese–Lee](https://arxiv.org/pdf/1708.07745#page=5) 等先例。
+- [形式 Laurent 生成与移动分离 / Moving separation](publications/2027-01-01/geometry/FormalLaurentMovingWidths.pdf)：固定光滑仿射复基底，有限 étale 覆盖的移动分离宽度等于系数环完成再反演参数后的代数生成数，可用有限阶截断实现。修订稿通过改变族的源，在所有宽度下用相同数目的坐标实现整个去零参数线上的闭嵌入；新源不保证光滑。非平凡覆盖的宽度为一，当且仅当它可分解为逐层单生成的有限 étale 塔。仿射修改参见 [Kaliman–Zaidenberg](https://arxiv.org/pdf/math/9801076v2#page=5)，三角变形构造已有 [Catanese–Lee](https://arxiv.org/pdf/1708.07745#page=5) 等先例。
 
 - [稳定伴随子空间与相对四阶矩 / Relative fourth moments](publications/2027-01-01/monodromy/stable-adjoint.pdf)：在特征零、同一表示空间内，给出比较连通约化群的两类充分条件。特别地，若已知群包含关系，第四矩相等就能确定导出群；去掉包含假设则不成立。经典 [Larsen 判据及相关结果](https://arxiv.org/abs/math/0502080) 已覆盖一批自然表示。文中的 Mumford–Tate 应用只归约到比较两个维数，并未证明它们相等。
 
@@ -57,7 +57,6 @@
 
 ### 复核中 · In review
 
-- 移动分离：采用新的中间环构造，尝试在全部宽度下省去闭嵌入所需的额外坐标。允许改变族的源，不能据此断言一般纤维光滑。构造已过初审，整稿待核。
 
 - 正则标记的推广：联合几何例子已通过首轮数学复核。单个辛群因子的大像结论已有 [Weiss 等相关工作](https://arxiv.org/abs/1802.08537)，不另计为发现。当前保留不同几何来源的标记如何联合区分各因子这一问题。
 - 跨系数比较：附加条件下排除稀疏例外的论证已通过初审。所构造的歧义只出现在逐个素位选择数据时，不是两个真实全局表示的反例。潜在阿贝尔情形已有 [Johansson 的结果](https://arxiv.org/abs/1307.6478)。
