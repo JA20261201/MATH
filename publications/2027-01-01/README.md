@@ -30,6 +30,7 @@ These are working manuscripts, not journal publications. Read the hypotheses in 
 | [逐素数配置与整体分离](geometry/CoherentPrimarySections.pdf) | Coherent primary sections · [TeX](geometry/CoherentPrimarySections.tex) | 10 | 任意有限群的全局截面条件和低阶匹配。七点覆盖：连续至多五维，代数恰为六维。 |
 | [有界分离秩与轨道类型](geometry/UniformOrbitTypeWidths.pdf) | Uniform widths and orbit types · [TeX](geometry/UniformOrbitTypeWidths.tex) | 8 | 连续秩一致有界时，代数秩一致有界当且仅当不同轨道类型数一致有界。 |
 | [分离秩比较的非统一维数门槛](geometry/LargePrimeModelThresholds.pdf) | Large-prime model thresholds · [TeX](geometry/LargePrimeModelThresholds.tex) | 8 | 群与模型一起变化时，即使覆盖连通、维数趋于无穷，连续最小秩也可以固定为 2 而代数最小秩无界。 |
+| [有限群扩张与统一配置提升](geometry/FrattiniInflationSeparators.pdf) | Finite Frattini inflation · [TeX](geometry/FrattiniInflationSeparators.tex) | 9 | 有限维数范围内可选同一扩张，适用于所有单连通目标。须区分实际分裂群与有效置换群。 |
 
 补充证明 · [二幂阶核的变形塔分类 / Two-primary towers](geometry/TwoPrimaryTowers.md). This is a supplement to the punctured-curve paper, not a separate submission.
 
@@ -60,6 +61,7 @@ These are working manuscripts, not journal publications. Read the hypotheses in 
 | [分次 Lie 模的双支撑与陪集归约](monodromy/two-support-modules.pdf) | Graded Lie modules V4 · [TeX](monodromy/two-support-modules.tex) | 8 | 任意分次群上的完整陪集判据；单一中心特征的半单性应用参见 [Nekovář 定理 2.6](https://webusers.imj-prg.fr/~jan.nekovar/pu/semi.pdf#page=11)。 |
 | [极化几何表示半单性的有限判据](monodromy/polarized-determinants.pdf) | Polarized determinants · [TeX](monodromy/polarized-determinants.tex) | 8 | 多处好位须共用同一组带标记的权。晶体比较条件满足时，判据可覆盖所有系数素数。 |
 | [半单性有限证书何时存在](monodromy/isotropic-weight-certificates.pdf) | Isotropic weights V3 · [TeX](monodromy/isotropic-weight-certificates.tex) | 13 | 参考半单化单值群连通等条件下的证书二分、跨系数推论及不可约与可约极化表示分类。 |
+| [非连通分量与必须联合的好位](monodromy/component-isotropic-certificates.pdf) | Componentwise certificates · [TeX](monodromy/component-isotropic-certificates.tex) | 11 | 在六维几何例子里，每个单独好位都不够，而 7、19 两处联用即可。 |
 
 ### 补录的早期手稿 · Earlier companion manuscripts
 

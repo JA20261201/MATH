@@ -1,0 +1,224 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Conf}{\operatorname{Conf}}
+\newcommand{\bc}{b_{\mathrm c}}
+\newcommand{\ba}{b_{\mathrm{alg}}}
+\title{Finite Frattini inflation and uniform configuration lifts\\through a prescribed dimension}
+\author{}\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For any finite group $G$ and dimension bound $N$ we construct one finite Frattini epimorphism $\Gamma\to G$ such that every simply connected $G$-space of CW homotopy type admits a full equivariant map from every free $\Gamma$-CW complex of dimension at most $N$, using the action through $G$. The finite extension preserves prime support and minimal generator number, and is independent of the target. We use the finite-quotient cohomology effacement of Opolka, D\'ecoppet and DeLazzer Meunier, making the inflation uniform in the coefficient module before applying relative Postnikov obstruction theory. For finite monodromy sets the result gives actual separators into the trivial real three-dimensional target on every numerable torsor for the constructed group in the specified range. On smooth projective models we obtain connected finite \'{e}tale covers of fixed effective monodromy and degree with continuous complex rank two but algebraic ranks three or four in arbitrarily high dimension. A second family, with a single fixed odd prime and two-generated acting and effective groups, has continuous rank two, unbounded algebraic rank and unbounded weak Jordan index. The ineffective kernel in the label action is essential to these finite-model constructions.
+\end{abstract}
+\noindent\textbf{2020 Mathematics Subject Classification.} 55S35, 55R40, 20J06, 20D15, 14F35.\\
+\textbf{Keywords.} finite covers; Frattini extensions; obstruction theory; separation.
+
+\section{A target-independent finite extension}
+Let $G$ be a finite group, and let $d(G)$ be its minimal generator number, with $d(1)=0$. A finite surjection $\Gamma\to G$ is Frattini if its kernel is contained in the Frattini subgroup $\Phi(\Gamma)$, the intersection of all maximal subgroups. Let $T$ be a nonempty simply connected $G$-space whose underlying space has CW homotopy type. For a surjection $\pi:\Gamma\to G$ we give $T$ the $\Gamma$-action through $\pi$.
+
+\begin{theorem}[Uniform finite inflation]\label{thm:inflation}
+For every finite group $G$ and integer $N\ge0$ there exists a finite Frattini epimorphism $\pi:\Gamma(G,N)\to G$ with nilpotent kernel, such that
+\begin{enumerate}
+\item $\Gamma(G,N)$ has exactly the same prime divisors of its order as $G$, and $d(\Gamma(G,N))=d(G)$;
+\item for \emph{every} nonempty simply connected $G$-space $T$ of CW homotopy type, every free $\Gamma(G,N)$-CW complex of dimension at most $N$ admits an actual equivariant map into $T$.
+\end{enumerate}
+Equivalently in (2), the associated $T$-bundle of every specified numerable principal $\Gamma(G,N)$-torsor over a base of CW homotopy dimension at most $N$ admits a section.
+\end{theorem}
+
+No triviality or nilpotence of the action on higher homotopy groups is required. The group depends only on $G$ and $N$, not on a chosen target, its homotopy groups, or an individual obstruction. This is a bounded-dimension statement and does not assert a section on the entire classifying space of the constructed finite group.
+
+For a finite nonempty left $G$-set $\Lambda$ use $T=\Conf_\Lambda(\R^3)$, the space of injective maps $\Lambda\to\R^3$, with the action by relabeling. It is nonempty and simply connected by general position (the pairwise diagonals have real codimension three), and has CW homotopy type. For a right principal $\Gamma$-torsor $Z\to Y$ the associated finite cover has label set $\Lambda$ viewed as a $\Gamma$-set and is $X_\Lambda=Z\times_\Gamma\Lambda$. A separator into a trivial rank-$a$ real bundle is a continuous function $X_\Lambda\to\R^a$ injective on each fiber of $X_\Lambda\to Y$. It is equivalently a genuine full configuration varying over the base with precisely the prescribed relabeling, as in classical covering embedding theory \cite{Ha,DH}.
+
+\begin{corollary}[All label actions at once]\label{cor:labels}
+One finite epimorphism $\Gamma(G,N)\to G$ as in Theorem~\ref{thm:inflation} supplies separation in the trivial $\R^3$ bundle for every finite $G$-set $\Lambda$ and every specified numerable principal $\Gamma(G,N)$-torsor over a base of CW homotopy dimension at most $N$. In particular it supplies a trivial complex rank-two separator, by inclusion $\R^3\subset\C^2$.
+\end{corollary}
+
+The role of the added kernel is important. We are not asserting that a given arbitrary $G$-torsor lifts to a $\Gamma$-torsor. The construction supplies an extension for which the conclusion holds on every torsor already having that extension group as its structure group. We will use actual free projective models of the constructed group, and monodromy labels acting through the given quotient.
+
+\section{Simultaneous cohomological inflation}
+Effacement of finite-group cohomology by finite extensions has substantial antecedents. D\'ecoppet \cite[Lemma 4.2.3]{De}, following Opolka \cite{Op}, uses an extension of a free group quotient and the Lyndon--Hochschild--Serre spectral sequence to efface classes with torsion coefficients. DeLazzer Meunier \cite[\S3, Theorem 1, Corollary 3 and Theorem 4]{DM} proves that classes in degrees at least three with arbitrary coefficients can be killed by finite inflation, and treats finite abelian kernels for torsion coefficients in degrees at least two, with further classical antecedents discussed there. We recall a uniform bounded-exponent version of the free-presentation argument, then uniformize the passage to arbitrary coefficients via multiplication exact sequences. The point needed here is one fixed finite extension working simultaneously for all modules and all positive obstruction degrees at least three.
+
+Let $H$ be finite, and choose a finitely generated free group $F$ mapping onto $H$ with kernel $K$. For a positive integer $m$ put
+\[
+               H_m=F/[K,K]K^m ,
+\]
+where $K^m$ denotes the subgroup generated by $m$th powers in $K$. The subgroup $K$ is free of finite rank by Schreier's theorem. Thus $H_m\to H$ is a finite extension with abelian kernel $K/[K,K]K^m$. The prime divisors of the order of this kernel divide $m$.
+
+\begin{lemma}[Uniform bounded-exponent effacement]\label{lem:bounded}
+For every $H$-module $A$ with $mA=0$, inflation along $H_m\to H$ is zero on $H^i(H;A)$ for every $i\ge2$. No finite generation of $A$ is needed.
+\end{lemma}
+\begin{proof}
+Use the Lyndon--Hochschild--Serre spectral sequence for $1\to K\to F\to H\to1$ with the action on $A$ through $H$:
+\[
+                   E_2^{u,v}=H^u(H;H^v(K;A)).
+\]
+Because $K$ is free, the only possibly nonzero rows are $v=0,1$, and $H^1(K;A)=\operatorname{Hom}(K,A)$. Because $F$ is free, cohomology in degree $i\ge2$ vanishes. Thus $E_\infty^{i,0}=0$ for $i\ge2$. The only possible incoming differential at that bottom term is
+\[
+          d_2:H^{i-2}(H;\operatorname{Hom}(K,A))
+                               \longrightarrow H^i(H;A);
+\]
+there is no outgoing positive differential. Hence $d_2$ is surjective.
+
+Compare with the spectral sequence of $1\to K/[K,K]K^m\to H_m\to H\to1$. Naturality for the quotient map $F\to H_m$ gives the comparison from its spectral sequence to the preceding one. It is identity on the row zero and isomorphism on row one of the $E_2$ page: every homomorphism $K\to A$ factors through $K/[K,K]K^m$, since $mA=0$, and this identification is an $H$-module isomorphism. Consequently the $d_2$ in the finite-extension sequence onto $H^i(H;A)$ is also surjective. Its row-zero $E_\infty^{i,0}$ is therefore zero. The edge homomorphism from row zero is inflation to the cohomology of $H_m$, so inflation is zero as asserted. This argument works simultaneously for all the stated coefficient modules and degrees.
+\end{proof}
+
+For each finite $H$ take $m=|H|$ and choose a second free presentation of $H_m$. We use the composite
+\[
+                \mathcal E(H):=(H_m)_m\longrightarrow H_m
+                                         \longrightarrow H ,
+\]
+where the same integer $m$ is used at both steps. It depends only on $H$ and the chosen free presentations. Its two finite abelian kernels have no prime divisors outside the prime support of $H$.
+
+\begin{lemma}[Uniform arbitrary-coefficient effacement]\label{lem:any}
+For \emph{every} $H$-module $M$ and every $i\ge3$, inflation
+\[
+                H^i(H;M)\longrightarrow H^i(\mathcal E(H);M)
+\]
+is zero. The assertion is simultaneous for these degrees and coefficient modules, using the same finite extension.
+\end{lemma}
+\begin{proof}
+All positive-degree cohomology of $H$ is killed by $m=|H|$, by restriction and transfer from the trivial subgroup. For $\alpha\in H^i(H;M)$, factor multiplication on the module into the surjection $M\to mM$ given by multiplication by $m$ and the inclusion $mM\to M$. The image $\alpha'$ in $H^i(H;mM)$ maps back to $m\alpha=0$. Its position in the long exact sequence of
+\[
+             0\longrightarrow mM\longrightarrow M
+                        \longrightarrow M/mM\longrightarrow 0
+\]
+therefore shows that it is a boundary from $H^{i-1}(H;M/mM)$. Because $i-1\ge2$ and $M/mM$ is killed by $m$, Lemma~\ref{lem:bounded} kills that class under the first inflation to $H_m$, and hence also kills the inflated $\alpha'$.
+
+Now the inflated $\alpha$ over $H_m$ maps to zero in $H^i(H_m;mM)$. By the sequence
+\[
+       0\longrightarrow M[m]\longrightarrow M
+                       \xrightarrow{\ m\ } mM\longrightarrow 0
+\]
+it is the image of a class of $H^i(H_m;M[m])$. The module $M[m]$ is killed by $m$, and the second finite extension kills this class by Lemma~\ref{lem:bounded}. Thus the original class inflates to zero in $H^i(\mathcal E(H);M)$. All connecting maps are natural under these pullbacks. We have made no assumption on $M$ beyond being a module, and the two finite groups were fixed before choosing $M$, $i$ or $\alpha$. The assertion for the trivial $H$ is immediate from vanishing in positive degree.
+\end{proof}
+
+This construction is a finite uniform form of the cited effacement mechanisms, and it does not give a corresponding degree-two annihilator for arbitrary integral modules. The restriction $i\ge3$ is what allows the first multiplication argument to use the bounded-exponent lemma. It will suffice because our target is simply connected.
+
+\section{Finite Postnikov lifting and Frattini reduction}
+\begin{proof}[Proof of Theorem~\ref{thm:inflation}]
+Use the relative Postnikov stages of the Borel fibration $EG\times_G T\to BG$, with their relative fibrant models. Simple connectivity of the fiber implies that the first stage is $BG$ itself, and its subsequent obstruction coefficients are the actual $G$-modules $\pi_j(T)$, for $j\ge2$, pulled back from the base. The obstruction to lifting a section from stage $j-1$ to stage $j$ is in $H^{j+1}(G;\pi_j(T))$, with that local coefficient system. The usual relative Postnikov obstruction construction is natural under homomorphisms of groups. Related finite-quotient descent of Postnikov obstructions for profinite homotopy fixed points is treated by Harpaz and Schlank \cite[Proposition 4.6]{HS}; here the tower is an ordinary finite-group Borel tower over varying \emph{finite} groups.
+
+For $N\le2$ take $\Gamma=G$ and extend on free cells through dimension $N$ using nonemptiness and simple connectivity. For $N\ge3$ choose in advance the tower
+\[
+               G_1=G,\qquad G_j=\mathcal E(G_{j-1})
+                            \quad(2\le j\le N-1).
+\]
+It is completely independent of $T$. Starting with the canonical first-stage section, suppose that the preceding relative stage has a section over $BG_{j-1}$, using the action on $T$ through $G$. Its next obstruction lies in
+\[
+                     H^{j+1}(G_{j-1};\pi_j(T)).
+\]
+Since $j+1\ge3$, Lemma~\ref{lem:any} kills that class after pullback to $BG_j$, for any actual coefficient system and any preceding choices. Pull back the lower section and lift it to the next relative stage over $BG_j$. We thereby obtain an actual section of the $(N-1)$st relative stage over $BG_{N-1}$. For any other target satisfying the assumptions, the same groups and the same sequence of surjections work, with possibly different choices of sections.
+
+Let $\Gamma$ initially denote the last group. The fiberwise truncation to the $(N-1)$st Postnikov stage is $N$-connected on the fibers. Thus on a CW base of dimension at most $N$, the pullback of the chosen stage section along any classifying map to $B\Gamma$ lifts to an actual section of the associated bundle with fiber $T$: replace the truncation by a mapping-path fibration, lift through the nonempty $(N-1)$-connected homotopy fibers cell by cell, and project to the original bundle. This is ordinary relative obstruction theory on that finite-dimensional base, and does not require a global lift on $B\Gamma$. A free $\Gamma$-CW complex gives a principal torsor over its quotient, and an actual section is equivalent to an actual equivariant map from its total space to $T$. For a base of the stated CW homotopy type the same conclusion follows by pullback to a homotopy equivalent CW complex, then pullback along a homotopy inverse and the homotopy classification of the original numerable torsor.
+
+It remains to control the extension. Its order has exactly the same prime support as $G$, because every step in $\mathcal E$ had abelian kernels supported on the existing primes. Choose an inclusion-minimal subgroup $\Gamma'\le\Gamma$ mapping onto $G$. All the conclusions about sections persist, either by restriction of the relative stage section along $B\Gamma'\to B\Gamma$ and the same finite-dimensional lift, or by extension of structure group on principal torsors. Write $L=\ker(\Gamma'\to G)$. If a maximal subgroup of $\Gamma'$ did not contain $L$, it would generate $\Gamma'$ together with $L$ and hence map onto $G$, contradicting minimality. Thus $L\subseteq\Phi(\Gamma')$. The same minimality shows that lifts of any generating list for $G$ generate $\Gamma'$, and the reverse generator inequality follows by projection, giving $d(\Gamma')=d(G)$. Its prime support is unchanged because it is a subgroup of the constructed group and maps onto $G$.
+
+Finally $L$ is nilpotent: for a Sylow subgroup $S$ of the normal subgroup $L$, Frattini's argument gives $\Gamma'=L N_{\Gamma'}(S)$. Since $L\subseteq\Phi(\Gamma')$, the normalizer must be the entire group, so all the Sylow subgroups of $L$ are normal. We rename $\Gamma'$ as $\Gamma(G,N)$. This proves the theorem.
+\end{proof}
+
+The Frattini and cohomological construction is related to the projectivity and cohomological-dimension-one behavior of universal profinite Frattini covers. For example, Corob Cook, Kionke and Vannacci \cite[\S2.4, Corollary 8.2 and proof of Theorem 8.3]{CKV} recall their projectivity, cohomological dimension one and pronilpotent kernel. We are using a finite, bounded-stage argument and elementary finite Frattini reduction, not reproving or asserting those infinite profinite results.
+
+\begin{proof}[Proof of Corollary~\ref{cor:labels}]
+Apply Theorem~\ref{thm:inflation} to the actual $G$-space of injective configurations of the specified labels in $\R^3$. It yields an equivariant map $\varphi:Z\to\Conf_\Lambda(\R^3)$ with the right-torsor convention $\varphi(z\gamma)=\pi(\gamma)^{-1}\varphi(z)$. Then the function $[z,\lambda]\mapsto\varphi(z)(\lambda)$ is well-defined on the associated cover and injective on each finite fiber. The chosen extension was independent of this configuration space, so it gives the conclusion for \emph{every} finite label action, without any separate bound on degree or orbit multiplicity.
+\end{proof}
+
+For the trivial Euclidean target, real dimension three is the smallest universal guarantee after finite inflation at dimension bounds $N\ge2$ for any nontrivial effective label action. Indeed on the two-skeleton of the classifying space of any finite group surjecting onto $G$, the fundamental group is that finite group and the prescribed permutation monodromy is nontrivial. If there were a separator in $\R^2$, its unordered configurations would give a homomorphism from this finite fundamental group to the ordinary braid group with the indicated permutation projection. Artin braid groups are torsion-free \cite[Theorem 8]{FN}; the permutation would therefore be trivial. The obstruction is the classical planar covering obstruction, rather than a new lower-bound method.
+
+We cannot replace the free complexes of dimension at most $N$ by the entire $E\Gamma$ in the configuration assertion for a nontrivial label action. Indeed some prime-power subgroup of $\Gamma$ acts nontrivially on the labels (lift a subgroup of prime order of the effective permutation group to a Sylow subgroup of its preimage). Its action by pure relabeling on the configuration space has no fixed point. That space is finite dimensional and paracompact, so Jackowski's theorem \cite[Theorem A]{Ja} precludes an equivariant map from the entire contractible free space for this prime-power subgroup. A full $E\Gamma$ map would restrict to one. Compare its use for finite $p$-group separation in \cite{Pgrp}. Our construction depends on $N$ and handles only bounded-dimensional lifts. There is no claim here of a universal finite group working for all dimension bounds at once.
+
+\section{Actual projective models with controlled splitting groups}
+We now apply this finite-dimensional result in the geometric comparison setting. Let $\Lambda$ be the regular $G$-set and put $N=2D$ for a complex dimension $D\ge2$. For $\Gamma=\Gamma(G,2D)$ and $L=\ker(\Gamma\to G)$ choose a smooth connected projective complete intersection $Z$ of dimension $D$ with a free linearized $\Gamma$-action, in the usual Godeaux--Serre construction. Put
+\[
+                         Y=Z/\Gamma,\qquad X=Z/L .
+\]
+The finite cover $X\to Y$ is connected and \'{e}tale, of degree $|G|$, with effective group $G$. The splitting space $Z$ for the full $\Gamma$-action is simply connected by homotopy Lefschetz. The smooth compact projective base has CW dimension $2D$, so Corollary~\ref{cor:labels} gives a separator in its \emph{trivial} complex rank-two bundle, in fact using only $\R^3$.
+
+Let $\bc$ and $\ba$ denote the least complex ranks of a continuous and an algebraic separator on this particular finite cover, the target bundle being chosen freely. Superscript $\det$ requires a trivial determinant line. If $G$ is noncyclic the actual simply connected splitting-space criterion of \cite[Proposition 4]{Fusion} excludes line separators on this cover. Indeed a line separator would give a character of the full group $\Gamma$ separating the actual regular $G$-labels; all label vectors are fixed by $L$ and at least one is nonzero, so the character factors through $G$. The regular faithful action of a noncyclic group cannot be embedded into a character. Hence in this case
+\begin{equation}\label{eq:ranktwo}
+                           \bc=\bc^{\det}=2 .
+\end{equation}
+This argument is on the actual simply connected splitting space, not an application of an eventual dimension threshold.
+
+The prior geometric subbundle theorem \cite[Theorem 5 and Corollary 6]{Rigidity} applies to this full $\Gamma$-model: for a candidate rank $s$ with $D>2(s-1)$, an algebraic separator of the prescribed labels exists if and only if those labels inject into a complex representation of dimension $s$ (with the same determinant convention). The representation width of the actual $\Gamma$-labels equals that of the prescribed $G$-labels. To see this, any representation $V$ of $\Gamma$ separating them has all the label vectors in $V^L$, which is a $G$-representation. This space contains the full injection. Pad by trivial lines if necessary for an ordinary rank comparison; with determinant one, if $\dim V^L<\dim V$ adjoin its inverse determinant line then trivial lines, and if $\dim V^L=\dim V$ the original determinant already descends as trivial. Conversely inflate any representation of $G$ to $\Gamma$. Thus one can apply the effective representation lower bound to all candidate ranks in the dimension range. Any upper obtained from a representation gives an actual associated algebraic bundle, irrespective of the dimension gate at that rank. The holomorphic comparison is the same by GAGA, on the proper base and for the actual pulled-back sections on the proper cover.
+
+\begin{theorem}[Fixed degree and fixed effective group]\label{thm:degree}
+For every $D\ge5$ there is a connected degree-eight finite \'{e}tale cover of a smooth connected complex projective variety of dimension $D$, with effective group $(C_2)^3$ and with a three-generated finite $2$-group acting freely on a projective complete-intersection splitting space, for which
+\[
+                         \bc=\bc^{\det}=2,\qquad
+                         \ba=3,\quad\ba^{\det}=4 .
+\]
+The continuous upper is attained in a trivial bundle; the holomorphic minima are the algebraic ones.
+\end{theorem}
+\begin{proof}
+Use the above construction with $G=(C_2)^3$. The extension $\Gamma(G,2D)$ is a $2$-group and has exactly three generators by Theorem~\ref{thm:inflation}. Equation~\eqref{eq:ranktwo} gives the exact continuous ranks.
+
+A representation separating regular labels must be faithful, and conversely a faithful representation of a finite group has a free vector orbit (avoid the finitely many proper fixed linear subspaces). For $G=(C_2)^3$ the characters of a faithful representation must span the rank-three $\mathbb F_2$-dual. The minimum ordinary dimension is three. With determinant one the sum of the characters must be zero, which is impossible for a basis of three independent characters, while adjoining their sum gives a faithful four-dimensional determinant-one representation. Since $D\ge5>2(3-1)$, the effective algebraic lower-bound comparison applies to every lower candidate rank for both versions. The associated representations give the upper bounds. This proves the stated equalities.
+\end{proof}
+
+More generally for $G=(C_p)^\ell$ at any fixed prime $p$, $\ell\ge2$, one can take any $D\ge2\ell-1$, and obtain ordinary and determinant-one algebraic minima $\ell$ and $\ell+1$, respectively, while both continuous minima are two. The independent-character argument is identical. The group $\Gamma$ is an $\ell$-generated $p$-group. These elementary examples already yield an unbounded algebraic rank discrepancy for a fixed prime, but the generator number grows. We next keep that number fixed as well.
+
+\begin{theorem}[Unbounded rank and Jordan index at a fixed prime and generator number]\label{thm:heis}
+Fix an odd prime $p$. For every $t\ge1$ let $n=p^t$. In every chosen dimension $D\ge2n-1$ there is a connected finite \'{e}tale cover of a smooth connected complex projective variety of dimension $D$, with both its effective group and its full projective complete-intersection splitting group two-generated $p$-groups, such that
+\[
+                         \bc=\bc^{\det}=2,\qquad
+                         \ba=\ba^{\det}=n .
+\]
+Again the continuous upper uses the trivial target and the holomorphic minima are the algebraic ones. Every abelian subgroup of either group has index at least $n$.
+\end{theorem}
+\begin{proof}
+Let $R=\Z/n\Z$, and take for $G$ the Heisenberg group of triples over $R$ with multiplication
+\[
+       (x,y,z)(x',y',z')=
+                   (x+x',\,y+y',\,z+z'+yx').
+\]
+It has order $n^3$, cyclic center of order $n$, and two generators given by the elementary $x$ and $y$ elements (their commutator generates the center). It cannot be generated by one element. Use the above projective construction for this $G$; $\Gamma(G,2D)$ is consequently a two-generated $p$-group. The derived finite cover has the exact continuous ranks \eqref{eq:ranktwo}.
+
+For a faithful complex representation of $G$ some central weight must be faithful on its cyclic $p$-power center: otherwise every central weight kills the unique order-$p$ subgroup. In the corresponding nonzero weight space, choose an eigenvector of the elementary $x$-generator. The elementary $y$-generator conjugates it by the central generator in the given action, so its powers yield $n$ distinct $x$-weights, because the chosen central weight is a primitive $n$th root. Thus the representation has dimension at least $n$.
+
+The usual shift-and-phase representation supplies the upper directly. Let $\zeta$ be a primitive $n$th root of unity and use a basis $e_a$ indexed by $a\in R$. Define
+\[
+             U_x e_a=e_{a+x},\qquad V_y e_a=\zeta^{ya}e_a .
+\]
+The relation $V_yU_{x'}=\zeta^{yx'}U_{x'}V_y$ shows that
+$\rho(x,y,z)=\zeta^zU_x V_y$ is a representation of the specified group. It is faithful: an identity operator has $x=0$ from the basis permutation, $z=0$ from evaluation at $e_0$ and $y=0$ from evaluation at $e_1$. Since $n$ is odd the cyclic shift has determinant $+1$, and the phase generator has determinant $\zeta^{n(n-1)/2}=1$. The two elements generate the group, so the representation has trivial determinant. It contains a free vector orbit, giving both linear minima equal to $n$. As $D\ge2n-1$, the effective geometric comparison applies at every lower rank and yields exactly the algebraic and holomorphic minima asserted.
+
+For the abelian-index claim the quotient of $G$ by its center is $R^2$ with the perfect alternating commutator pairing into $R$, identified with a pairing of characters using $\zeta$. If $B\le G$ is abelian, its image $W$ in $R^2$ is isotropic. Its annihilator under the pairing has order $n^2/|W|$ (the pairing identifies $R^2$ with its character dual, and characters extend from finite abelian subgroups). The inclusion $W\subseteq W^\perp$ implies $|W|\le n$. Hence $|B|\le n^2$ and $[G:B]\ge n$. Equality is attained by the subgroup $y=0$. Finally any abelian subgroup of $\Gamma$ maps to an abelian subgroup of $G$; its index in $\Gamma$ is at least the index of its image in $G$, thus at least $n$. This proves the theorem.
+\end{proof}
+
+\section{Scope and consequences}
+The fixed-degree example and the unbounded-rank example make different assertions. The former holds the effective group, degree, prime support, generator number and algebraic ranks fixed, while the geometric dimension tends to infinity and the finite splitting groups vary. It rules out an eventual representation-comparison threshold depending only on that effective group and degree in the class of covers considered here; the algebraic rank itself remains bounded in this example. The effective splitting torsor has total space $Z/L$, not the simply connected projective complete intersection $Z$, and $\pi_1(Z/L)=L$ may be nontrivial. For sufficiently high dimensions it must be nontrivial in that example by the old eventual comparison with full group fixed. Thus there is no contradiction to the detection theorem \cite{Coherent} whose threshold pertains to the group acting on the complete intersection itself.
+
+The second family varies the effective groups, at a single fixed odd prime and generator number two, and obtains unbounded algebraic ranks and even unbounded weak Jordan index, while the actual continuous rank stays two in a trivial bundle. It strengthens the earlier large-prime examples \cite{LargePrime}, but with an ineffective kernel in the full splitting group's action on the labels. It does not establish the same phenomenon for faithful full-monodromy labels at a fixed prime. It also does not contradict the uniform connected-cover rank theorem \cite{Uniform} on universal or eventual models, since the universal rank test and the actual finite-dimensional rank test need not agree when the full group varies.
+
+The cohomological effacement and free-presentation constructions, finite Frattini reduction, the configuration interpretation of covering embeddings, and the Heisenberg shift-and-phase representation are classical ingredients. We make no global priority assertion. The finite target-independent inflation through a prescribed dimension and its geometric consequences are the combination developed here. No conclusion about a fixed extension working over all dimensions or about lifting an arbitrary independently specified $G$-torsor to that extension is intended.
+
+\begin{thebibliography}{99}
+\bibitem{CKV} G.~Corob Cook, S.~Kionke and M.~Vannacci, Counting irreducible modules for profinite groups, \emph{Rev. Mat. Iberoam.} \textbf{39} (2023), 1519--1566, \href{https://doi.org/10.4171/RMI/1382}{DOI 10.4171/RMI/1382}, \S2.4 and \S8.
+\bibitem{De} T.~D. D\'ecoppet, Drinfeld centers and Morita equivalence classes of fusion 2-categories, \href{https://arxiv.org/abs/2211.04917}{arXiv:2211.04917v4}, Lemma 4.2.3.
+\bibitem{DM} A.~DeLazzer Meunier, Arbitrary classes in $\ge3$-degree cohomology of a finite group with arbitrary coefficients may be trivialized in a finite extension, \href{https://arxiv.org/abs/2601.04374}{arXiv:2601.04374v1} (2026), Theorem 1, Corollary 3 and Theorem 4.
+\bibitem{DH} P.~F. Duvall and L.~S. Husch, Embedding finite covering spaces into bundles, \emph{Topology Proc.} \textbf{4} (1979), 361--370.
+\bibitem{FN} E.~Fadell and L.~Neuwirth, Configuration spaces, \emph{Math. Scand.} \textbf{10} (1962), 111--118, Theorem 8.
+\bibitem{Ha} V.~L. Hansen, Embedding finite covering spaces into trivial bundles, \emph{Math. Ann.} \textbf{236} (1978), 239--243.
+\bibitem{HS} Y.~Harpaz and T.~M. Schlank, Homotopy obstructions to rational points, \href{https://arxiv.org/abs/1110.0164}{arXiv:1110.0164}, Proposition 4.6.
+\bibitem{Ja} S.~Jackowski, A fixed-point theorem for $p$-group actions, \emph{Proc. Amer. Math. Soc.} \textbf{102} (1988), 205--208, Theorem A.
+\bibitem{Op} H.~Opolka, Group extensions and cohomology groups. II, \emph{J. Algebra} \textbf{169} (1994), 328--331, \href{https://doi.org/10.1006/jabr.1994.1287}{DOI 10.1006/jabr.1994.1287}.
+\bibitem{Rigidity} \href{https://github.com/JA20261201/MATH/blob/7109cd066ef2473f1afe8f570b50669c8372a881/publications/2027-01-01/geometry/AlgebraicContinuousSeparators.pdf}{Separating finite covers: algebraic rigidity and Sylow assembly of continuous configurations}, companion research manuscript, fixed version.
+\bibitem{Pgrp} \href{https://github.com/JA20261201/MATH/blob/0c1c3ef4d8abaf8781b71927c41684ef52a2f5a7/publications/2027-01-01/geometry/FiniteGroupSeparators.pdf}{When variable vector bundles cannot save rank: finite $p$-groups and separation of covers}, companion research manuscript, fixed version.
+\bibitem{Fusion} \href{https://github.com/JA20261201/MATH/blob/a82545343c9c54a80331cc6fd048945d1d69d2f7/publications/2027-01-01/geometry/FusionCompatibleSeparators.pdf}{Fusion obstructions and continuous separation of finite coverings}, companion research manuscript, fixed version.
+\bibitem{Coherent} \href{https://github.com/JA20261201/MATH/blob/01361d6eda3043c0df3b55371ff50fac1a4b6626/publications/2027-01-01/geometry/CoherentPrimarySections.pdf}{Coherent primary sections and finite-cover separation beyond trivial-intersection Sylow subgroups}, companion research manuscript, fixed version.
+\bibitem{Uniform} \href{https://github.com/JA20261201/MATH/blob/678f6864238bba170974c8664e639c07f0acb155/publications/2027-01-01/geometry/UniformOrbitTypeWidths.pdf}{Uniform separation of finite coverings: orbit types, fusion and the Jordan property}, companion research manuscript, fixed version.
+\bibitem{LargePrime} \href{https://github.com/JA20261201/MATH/blob/71d912e03f99d9f37c698e54f86ef98ccca8b4e3/publications/2027-01-01/geometry/LargePrimeModelThresholds.pdf}{Large-prime configuration sections and the nonuniformity of projective representation detection}, companion research manuscript, fixed version.
+\end{thebibliography}
+\end{document}

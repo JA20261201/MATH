@@ -10,6 +10,10 @@
 
 ### 已复核 · Checked
 
+- [非连通分量与有限证书 / Componentwise certificates](publications/2027-01-01/monodromy/component-isotropic-certificates.pdf)：判别相同候选是否能在每个分量上保留。构造的六维几何例子中，每个单独好位都留有候选，但 19 只留下维数 1，7 只留下维数 2，两处联合即可排除。这里需要多处的是这套判据，不是所有半单性证明。
+
+- [有限群扩张与统一配置提升 / Finite Frattini inflation](publications/2027-01-01/geometry/FrattiniInflationSeparators.pdf)：对固定有限群和维数上限，可以预选同一个有限扩张来处理所有单连通目标。在任意高维的八层连通覆盖例子中，有效置换群不变但分裂群随维数变化，连续最小复秩为 2，代数最小秩为 3。另一个族只固定奇素数和生成元数而让有效群变化，代数秩可任意大。
+
 - [分离秩比较的非统一维数门槛 / Large-prime model thresholds](publications/2027-01-01/geometry/LargePrimeModelThresholds.pdf)：在一族连通覆盖上，底空间复维数为 2d−1，连续最小复秩固定为 2，代数与全纯最小秩均为 d，要求行列式平凡则为 d+1。这里群随 d 改变。仅让维数趋于无穷，不能代替[配套有界性定理](publications/2027-01-01/geometry/UniformOrbitTypeWidths.pdf)中每个群各自的充分高维条件。
 
 - [半单性有限证书何时存在 / Isotropic weights](publications/2027-01-01/monodromy/isotropic-weight-certificates.pdf)：在文中连通参考单值群、共同好位及晶体比较等假设下，加入单位条件的行列式检验出现二分：密度一的好位各自就够，或有同一组候选通过所有检验，任何有限组合都无效。后一种结果不说明表示不是半单的。区别于 [Böckle–Hui 的弱整除理论](https://link.springer.com/article/10.1007/s00208-025-03252-0)，这里还限制极化配对允许同时选取的权及其重数。跨系数推论单列假设。修订稿附录 B 补入可约极化表示的分类和三次上同调中的几何例子。
@@ -88,10 +92,6 @@
 - [四次环复验证书](publications/2026-12-31/quartic-parity-certificates/README.md)：补齐两篇张量稿的五个 Python 文件和三项入口的复验记录。前一批稿件见 [2026-12-31](publications/2026-12-31/README.md)。
 
 ### 复核中 · In review
-
-- 非连通情形的有限证书：六维几何例子的证明稿已通过两路内部复核。该例中，每个单独好位都保留候选，而把 19 和 7 合用可以全部排除。正在核对统一稿中共同好位的适用范围。
-
-- 有限维覆盖的分离：有限群扩张的统一构造及两类几何例子已通过内部证明稿复核。固定有效置换群时改变分裂群，与固定素数但允许有效群变化是不同的条件。整稿仍待验收。
 
 - 重根与半单性判据：重根可能让行列式检验始终保留某些候选。正在核对实际外幂配对和代数对应是否能排除这些候选。用外幂构造回缩见 [Moonen 备注（iv），归功于 Scholze](https://arxiv.org/pdf/1709.04489v2#page=3)，不作为新方法。
 
