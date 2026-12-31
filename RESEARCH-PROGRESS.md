@@ -10,6 +10,8 @@
 
 ### 已复核 · Checked
 
+- [分次 Lie 模的双支撑与陪集归约 / Graded Lie modules](publications/2027-01-01/monodromy/two-support-modules.pdf)：全局作用有统一幂零界，当且仅当支撑内指定的完整子群陪集块上的对应限制作用都有统一界。只给定单位次作用界时，普遍成立的充要条件是模支撑不含任一允许非单位次数的完整循环轨道。文中与 [Moens 同支撑结果](https://arxiv.org/pdf/1605.05090#page=16) 区分，算术推论需要实际 Frobenius 的信息，不能仅从半单化数据推出。
+
 - [变动向量丛与行列式约束 / Varying vector targets](publications/2027-01-01/geometry/VaryingVectorTargets.pdf)：给定目标丛的变形时，一般纤维可分离与特殊纤维可分离是不同条件，文中给出两个方向的反例。若可自由选择行列式平凡的秩二目标丛，则连通固有复基底上的连通非平凡有限 étale 覆盖可分离，当且仅当它是 Galois 覆盖且覆盖变换群可嵌入 SL₂(C)。
 
 - [向量丛中的全局分离与 Stein 下降 / Global Laurent separation](publications/2027-01-01/geometry/GlobalLaurentBundles.pdf)：对复数域上分离有限型概形的有限 étale 覆盖，若基底固有且目标向量丛固定，允许移动源并不会增加分离能力。稿件还给出了不要求平坦性的 Stein 下降论证，以及在非约化基底上使用同一线丛的逐层判据。经典固有下降与静态扭曲单生成的先例见文中引文。
@@ -69,11 +71,10 @@
 
 ### 复核中 · In review
 
+- 有限 p 群：正在测试不要求交换性的分离秩公式，并检验逐个限制到初等阿贝尔子群是否会低估整体所需的秩。
+
 - 向量丛分离秩：正在核对高维光滑射影模型上，任意初等阿贝尔群有限集的分离问题能否完全归结为线性表示问题。这里只讨论特定模型，不推断所有底空间都满足同一公式。
 
-- 分次 Lie 模：作用代数与模各有一组允许的次数。两组支撑间的轨道判据已通过两路内部复核，正在检验单位次作用不为零但有幂零界时的推广。与 [Moens 的同支撑判据](https://arxiv.org/pdf/1605.05090#page=16) 区分。
-
-- Frobenius 半单性：连通单值群下的密度二分已通过内部复核。关于几何来源表示，仍须区分实际的局部作用和半单化数据。
 
 - 半单化与扩张：对照 [Zou 命题 2.2](https://www.math.uni-bielefeld.de/~hzou/papers/semisimplicity/) 和[固定版本的重数定义](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L21822-L21825)，区分合成因子的重数和原表示的不变向量维数。不能仅凭前者断定原扩张分裂。结合同权纯性和 [Newton–Thorne 定义 1.1 附近的局部判据](https://arxiv.org/pdf/1912.11265#page=5)，可以检查局部 Selmer 条件；全局消失性仍需独立论证。
 

@@ -50,6 +50,7 @@ These are working manuscripts, not journal publications. Read the hypotheses in 
 | [单个辅助素位与 Hodge 余特征生成](monodromy/hodge-generation.pdf) | Hodge cocharacters · [TeX](monodromy/hodge-generation.tex) | 6 | 条件判据：在 End(V) 的自守匹配及零权传递之外，还需要辅助位的满秩环面和精确晶体比较。 |
 | [固定素数的高度有限性与平方判据](monodromy/fixed-prime-heights.pdf) | Fixed-prime heights · [TeX](monodromy/fixed-prime-heights.tex) | 10 | 固定素数时可检验平方；对固定阿贝尔簇及每个充分大的素数，检验原簇即可。不主张所有簇都满足判据。 |
 | [从逐素数到全同源类的高度有限性](monodromy/global-isogeny-northcott.pdf) | Primary to global · [TeX](monodromy/global-isogeny-northcott.tex) | 9 | 判据：若整体有限性失败，某一个固定素数的同源类在原簇高度以下（含等号）已出现无穷多个几何同构类。 |
+| [分次 Lie 模的双支撑与陪集归约](monodromy/two-support-modules.pdf) | Graded Lie modules · [TeX](monodromy/two-support-modules.tex) | 8 | 任意分次群上的完整陪集判据；对实际 Frobenius 的应用有额外假设。 |
 
 ### 补录的早期手稿 · Earlier companion manuscripts
 
