@@ -77,12 +77,12 @@
 
 - 混合素数：检验分离覆盖时，代数与连续目标的最小秩能否分离。尚不能把有限 p 群的结论直接用于一般有限群。
 
-- 非连通单值群：正在核查各分量的实际 Frobenius 半单密度，以及只比较半单化数据时遗漏的信息。
+- 非连通单值群：逐分量的实际 Frobenius 半单密度公式与两组算术对照例已通过内部数学复核。总密度相同、原表示特征多项式相同，不保证每个标记分量上的密度相同。例子不满足处处 Hodge–Tate 条件，不是纯几何情形的反例。
 
 
 
 
-- 半单化与扩张：对照 [Zou 命题 2.2](https://www.math.uni-bielefeld.de/~hzou/papers/semisimplicity/) 和[固定版本的重数定义](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L21822-L21825)，区分合成因子的重数和原表示的不变向量维数。不能仅凭前者断定原扩张分裂。结合同权纯性和 [Newton–Thorne 定义 1.1 附近的局部判据](https://arxiv.org/pdf/1912.11265#page=5)，可以检查局部 Selmer 条件；全局消失性仍需独立论证。
+- 半单化与扩张：对照 [Ito–Zou 命题 2.2](https://www.math.uni-bielefeld.de/~hzou/papers/semisimplicity/) 和[固定版本的重数定义](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L21822-L21825)，区分合成因子的重数和原表示的不变向量维数。不能仅凭前者断定原扩张分裂。结合同权纯性和 [Newton–Thorne 定义 1.1 附近的局部判据](https://arxiv.org/pdf/1912.11265#page=5)，可以检查局部 Selmer 条件；全局消失性仍需独立论证。
 
 
 - 互反命题的假设核对：按经典对象解释时，[固定版本的双向匹配条款](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L23721-L23727)和[逐位相容性与独立性](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L31992-L32026)，连同局部对应数据的存在性，可提供单处判据所需的标号与局部比较。只在几乎处处匹配不够。本项只分析条件，未核验该仓库的证明或形式定义与经典理论的完整对应。
