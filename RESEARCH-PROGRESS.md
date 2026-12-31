@@ -59,6 +59,9 @@
 
 ### 复核中 · In review
 
+- 首一多项式开集上的限制：利用射影直线的标准开覆盖，可把固定目标的同伦类相等性传回基底。已复核该辅助论证；欧拉类消失不自动给出实际处处非零截面。
+- 高度有限性：正在核查外幂分量的带标号权重比较能否用于 [Kisin–Mocz](https://people.math.harvard.edu/~kisin/dvifiles/northcott.pdf) 的固定素数论证。尚未得到新的高度定理。
+
 
 - 环面覆盖的附加条件：从[现有手稿第五节](publications/2027-01-01/geometry/FormalLaurentMovingWidths.tex)的三角方程消去基底坐标，可见该例的源对参数线光滑，投影对整个目标有限自由。这些条件仍不足以让移动宽度等于静态生成数。若整个投影在含零的参数开集上有限 étale，经典基本群论证则恢复静态生成数。一般覆盖的最小宽度能否用有限平坦投影实现，仍在核查。
 - 二重覆盖：在整个目标上要求投影有限平坦时，所需坐标数等于迹零线丛的静态生成数。用 [Beauville–Laszlo 粘合](https://stacks.math.columbia.edu/tag/0BNI) 和 Bass–Quillen 排除了形式 Laurent 生成数至多二时的下降，已通过独立初审。[Schäppi 命题 2.5](https://arxiv.org/pdf/2204.06303#page=8) 说明不能任意延拓高秩补丛，但并不提供生成数下降的反例。与首一多项式局部化后幺模元存在性问题的归约已通过初审。结合 [Bhatwadekar–Keshari 定理 5.3](https://www.math.iitb.ac.in/~keshari/Nori.pdf#page=20) 和 [Asok–Bachmann–Hopkins 定理 7.1.1](https://arxiv.org/pdf/2306.04631v3#page=68) 等已知结果，二重覆盖在光滑复仿射基底维数不超过四时没有这一差距。更高维剩余范围未在此解决。
