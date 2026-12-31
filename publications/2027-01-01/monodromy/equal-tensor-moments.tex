@@ -1,0 +1,264 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\SO}{\operatorname{SO}}
+\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\E}{\mathbf E}
+\title{Equal tensor-invariant counts for different connected semisimple groups}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give an explicit family of faithful reducible representations of connected semisimple groups of different root types whose mixed tensor powers have equal invariant dimensions in every bidegree. The equality follows from a cancellation of endpoint parameters in classical characteristic-polynomial integrals; even the formal characters agree, but the symmetric and alternating invariant dimensions differ. We determine all relations among the moment sequences in the displayed family. A parity refinement gives actual pure weight-zero geometric representations over a number field, with different connected semisimple monodromy groups, equal unlabelled tensor-invariant counts in every bidegree, and unequal degree-two symmetric counts. Over a finite field the original small example is realized by pure weight-zero lisse sheaves with connected arithmetic and geometric monodromy equal, and hence with equal pole orders for all mixed tensor words. This concerns only scalar trace moments, not the full ambient dimension datum.
+\end{abstract}
+\section{The observable and the distinction from dimension data}
+
+For a faithful representation \(V\) of a connected reductive group \(H\) in characteristic zero set
+\[
+ M_{ab}(H,V)=\dim(V^{\otimes a}\otimes(V^\vee)^{\otimes b})^H.
+\]
+Over a complex compact form \(K\), Haar projection gives \(M_{ab}=\int_K\chi_V^a\bar\chi_V^b\,dg\). Polynomials in \(z,\bar z\) are dense in continuous functions on any compact disc, so the array is exactly the law of the scalar trace \(\chi_V\). In particular, for a self-dual representation it is determined by the ordinary real moments.
+
+This is the Sato--Tate measure in Larsen's terminology \cite[Introduction, Cor.~3.4]{Larsen}; its isolation for irreducible representations of connected semisimple groups is his theorem. His introduction already notes nonuniqueness for reducible semisimple representations, citing Larsen--Pink, and also states irreducible uniqueness. The cited Larsen--Pink results concern the stronger full dimension datum, retaining the symmetric-group types of the invariant spaces \cite[Thms.~1--3]{LP}. We use neither an irreducible uniqueness assertion nor a classification of all scalar trace laws. In particular, their theorem identifies the semisimple Lie algebra from the full datum; examples with distinct semisimple root systems below necessarily differ in that datum. Yu's root-density methods \cite{Yu} also address the full datum. In our example the difference is already visible in the trace of the flip on degree-two invariants.
+
+The classical characteristic-polynomial moments used below belong to the Selberg integral framework, including Keating--Snaith \cite[\S\S2.1, 3.1]{KS}
+and Bump--Gamburd \cite[\S\S5--6]{BG}. The specific endpoint cancellation, its exact relations within this family, and its geometric realization are the subject of this note, not a new integration formula or a claim of priority for the general nonuniqueness phenomenon.
+
+\section{An exact identity and its relations}
+
+Use the compact forms of the displayed complex groups; exterior powers are of the natural module \(S\):
+\[
+\begin{array}{c|c|c|c|c}
+ &H&P&\alpha&\beta\\\hline
+ B_r&\SO_{2r+1}&\bigoplus_{j=0}^r\Lambda^j S&1/2&3/2\\
+ C_r&\Sp_{2r}&\bigoplus_{j=0}^{2r}\Lambda^j S&3/2&3/2\\
+ D_r&\SO_{2r}&\bigoplus_{j=0}^{2r}\Lambda^j S&1/2&1/2
+\end{array}
+\]
+Here \(r\ge1\) for \(B,C\) and \(r\ge2\) for \(D\), with \(C_0\) the tensor unit. All these modules are self-dual and contain the unit and the natural module. For reciprocal eigenvalue pairs \(e^{\pm i\theta_j}\), put \(x_j=(1+\cos\theta_j)/2\). Their characters are
+\[
+ X=\chi_P=\prod_{j=1}^r(2+e^{i\theta_j}+e^{-i\theta_j})=4^r\prod_jx_j.
+\]
+For \(B\), the extra eigenvalue 1 contributes a factor two in the full exterior sum; exterior duality gives the displayed half-sum, an actual module. For \(C,D\) also write \(Y=4^r\prod_j(1-x_j)=\chi_P(-g)\).
+
+Weyl integration yields a density proportional to
+\[
+ \prod_{i<j}(x_i-x_j)^2\prod_j x_j^{\alpha-1}(1-x_j)^{\beta-1}\,dx.
+\]
+The roots \(e_i\pm e_j\) supply the squared differences, the cosine change of variables gives the inverse square-root endpoints, and the additional roots \(e_i\) and \(2e_i\) supply respectively \(1-x_i\) and \(x_i(1-x_i)\). The even sign-change condition in \(D\) only affects normalization for these invariant functions. For nonnegative integers \(p,q\), the normalized Selberg integral is
+\begin{equation}\label{mom}
+ \E X^pY^q
+ =4^{r(p+q)}\prod_{j=0}^{r-1}
+ \frac{(\alpha+j)_p(\beta+j)_q}{(\alpha+\beta+r-1+j)_{p+q}}.
+\end{equation}
+Here \((a)_n\) is the rising factorial. For \(B\) only \(q=0\) is used. For completeness the unnormalized density integrates to
+\[
+ r!\prod_{j=0}^{r-1}\frac{j!\Gamma(\alpha+j)\Gamma(\beta+j)}
+ {\Gamma(\alpha+\beta+r-1+j)}.
+\]
+Indeed expand the two Vandermonde determinants and integrate to obtain \(r!\det[\mathrm B(\alpha+i+j,\beta)]_{0\le i,j<r}\). Remove the row factor \(\mathrm B(\alpha+i,\beta)/(\alpha+i+\beta)_{r-1}\). The residual columns are polynomials \((z)_j(z+\beta+j)_{r-1-j}\) of degree at most \(r-1\) evaluated at \(z=\alpha+i\). The determinant is a constant times the Vandermonde; evaluating at \(z=-i\) makes it lower triangular with diagonal \((-1)^ii!(\beta)_{r-1-i}\) and identifies the constant as \(\prod_{i=0}^{r-1}(\beta)_i\). This gives the integral and its shifted quotient \eqref{mom}.
+
+\begin{theorem}\label{eqth}
+For every \(m\ge1\) the external tensor products
+\[
+ L=P_{B_m}\boxtimes P_{C_{2m-1}},
+ \qquad R=P_{D_{2m}}\boxtimes P_{C_{m-1}}
+\]
+are faithful, have the same formal character and dimension \(4^{3m-1}\), and satisfy \(M_{ab}(L)=M_{ab}(R)\) for every \(a,b\ge0\). For \(m\ge2\) their semisimple root systems are different. Even for \(m=1\) their faithful root data differ. Their full dimension data are unequal for all \(m\).
+\end{theorem}
+\begin{proof}
+Faithfulness follows because the individual natural modules occur separately. Under the evident identification of coordinate lattices the formal characters coincide. In \eqref{mom} with \(q=0\), record numerator starts as \(i+1/2\) and denominator starts as \(d\):
+\[
+\begin{array}{c|c|c}
+ &i&d\\\hline
+ B_r &[0,r-1]&[r+1,2r]\\
+ C_r &[1,r]&[r+2,2r+1]\\
+ D_r &[0,r-1]&[r,2r-1]
+\end{array}
+\]
+Intervals are inclusive multisets. Both products have numerator multiset \([0,2m-1]\sqcup[1,m-1]\) and denominator multiset \([m+1,4m-1]\). Independence multiplies the moments, and the common power of 4 is determined by the total rank \(3m-1\). This proves equality of every moment, hence of every bidegree. The largest simple ranks differ for \(m\ge2\). For \(m=1\), the kernels from \(\SL_2^2\) defining \(\SO_3\times\SL_2\) and \(\SO_4\) are respectively the center of one factor and the diagonal order-two group, inequivalent under factor permutations.
+
+To see the difference in full data, for a self-dual sum write
+\[
+ \nu(P)=\int_K\chi_P(g^2)\,dg
+   =\dim(\operatorname{Sym}^2P)^H-\dim(\Lambda^2P)^H.
+\]
+This indicator adds on direct sums and multiplies on external products. The displayed \(m+1\) exterior powers for \(B_m\) are distinct orthogonal simples. In \(C_r\) the primitive exterior powers of degrees \(0\le j\le r\) have multiplicities \(r+1-j\) and indicators \((-1)^j\), by the contraction decomposition and determinant pairing. Hence \(\nu(P_{C_r})=\lceil(r+1)/2\rceil\). For \(D_{2m}\) the degrees below the middle give distinct orthogonal simples repeated by exterior duality, and the middle splits into two orthogonal simples (the middle degree is even). Therefore \(\nu(P_{D_{2m}})=4m+2\). It follows that
+\[
+ \nu(L)=m(m+1),\qquad \nu(R)=(4m+2)\lceil m/2\rceil>\nu(L).
+\]
+Equal total degree-two counts thus have unequal symmetric and alternating parts.
+\end{proof}
+
+\begin{theorem}
+Within finite external products of the displayed three families, equality of all count arrays holds exactly when the signed difference of factor lists is an integral linear combination of
+\[
+ B_m+C_{2m-1}-D_{2m}-C_{m-1},\qquad m\ge1.
+\]
+The unit \(C_0\) is omitted. Among lists of total rank at most \(s\), total depth \(2s+1\) determines equality of all counts; if ranks are known equal, depth \(2s\) suffices.
+\end{theorem}
+\begin{proof}
+The successive ratios \(M_{k+1,0}/M_{k,0}\) are values at \(k\) of the rational function \(4^{r_{\mathrm{tot}}}\prod_i(t+i+1/2)/\prod_d(t+d)\). Numerator and denominator have disjoint roots. Cross-multiplication gives degree at most \(2s\), and at most \(2s-1\) for equal ranks due to the common leading coefficient. Interpolation proves the finite assertion, and equality of rational functions identifies the numerator and denominator multisets. Eliminate all signed \(B_m\) counts using the relations of Theorem~\ref{eqth}. For the remaining signed counts \(c_i,d_i\) of \(C_i,D_i\), differencing successive numerator multiplicities at \(i\ge1\) gives \(c_i+d_{i+1}=0\). The denominator interval of \(D_{i+1}\) exceeds the interval of \(C_i\) by exactly the entry \(i+1\). Equality of denominators forces every \(d_{i+1}\), and hence every \(c_i\), to vanish. Conversely the listed relations preserve the moment functions. This is a statement in the free abelian group of factor lists, not a positivity assertion about intermediate lists.
+\end{proof}
+
+\section{Parity refinement and faithful images}
+
+Specialize to \(m=2\) and append \(D_2\) on both sides:
+\[
+ U_L=P_{B_2}\boxtimes P_{C_3}\boxtimes P_{D_2},\qquad
+ U_R=P_{D_4}\boxtimes P_{C_1}\boxtimes P_{D_2}.
+\]
+Let \(\epsilon_L=(1,-I,-I)\), \(\epsilon_R=(-I,-I,1)\), and \(U^-\) be the actual negative eigenspace. Set \(A(g)=\chi_U(g)\), \(B(g)=\chi_U(\epsilon g)\). The two pairs \((A,B)\) have equal joint moments: on the two blocks with \(-I\) use \eqref{mom} with \(p,q\), on the remaining block with \(p+q,0\). The first blocks have \(\alpha=\beta\), and their combined half-integer indices on the left and right are \([1,3]\sqcup[0,1]=[0,3]\sqcup[1,1]\). The remaining numerator indices are \([0,1]\) on each side, and the denominators agree by Theorem~\ref{eqth} and the common added block. Thus the character \((A-B)/2\) of \(U^-\) has the same moments on the two sides.
+
+Tensor \(U^-\) with the standard module \(F\) of an independent \(\SL_2\). Put \(W=U^-\boxtimes F\). Both dimensions are \(4^7=16384\): \(B(1)=0\), so exactly half of \(U\) is retained. The faithful image is
+\[
+ (K_0\times\SL_2)/\langle(\epsilon,-I)\rangle,
+\]
+where \(K_0\) is the corresponding three-factor complex group. Indeed if the tensor action is the identity, each tensor factor acts by a scalar. In \(U^-\) the two natural modules of the odd blocks occur separately, forcing the same scalar sign on both; tensoring them with the remaining natural module also occurs, forcing that remaining factor to be the identity. This proves the kernel assertion. The types are \(B_2+C_3+3A_1\) and \(D_4+4A_1\).
+
+For clarity, write subscripts \(e,o\) for even and odd exterior pieces of a block. The contraction and middle-degree decompositions used above give
+\[
+\begin{array}{c|rrrr}
+ &\langle\chi_e,\chi_e\rangle&\langle\chi_o,\chi_o\rangle&\nu_e&\nu_o\\\hline
+ C_3&20&10&6&-4\\
+ D_2&6&4&4&2\\
+ D_4&10&8&6&4\\
+ C_1&4&1&2&-1
+\end{array}
+\]
+The opposite-parity terms have distinct central characters, so their squared norms add. On the left these sum to \(3(20\cdot4+10\cdot6)=420\), on the right to \(10(10\cdot1+8\cdot4)=420\). Their indicators before the last standard \(\SL_2\) factor are respectively \(3(6\cdot2-4\cdot4)=-12\) and \(6(-6+4\cdot2)=12\). The last factor has indicator \(-1\) and squared norm one. Both modules thus have 420 invariant bilinear tensors; the symmetric counts are 216 and 204, respectively.
+
+\section{Actual weight-zero representations over number fields}
+
+\begin{theorem}
+For each fixed odd \(\ell\) there are, over one number field, pure weight-zero geometric \(\overline{\Q}_\ell\)-representations with the faithful connected semisimple images and modules \(W_L,W_R\) above. They have equal \(M_{ab}\) for all \(a,b\) and distinct symmetric invariant dimensions. They are direct summands of Tate-twisted cohomology of products of abelian varieties and projective lines.
+\end{theorem}
+\begin{proof}
+Write \(T=\overline{\Q}_\ell(-1)\) for the weight-two Tate line. For \(H^1\) of an abelian variety the polarization pairing has multiplier \(T\), the same character for every variety. Choose abelian varieties of dimensions 2 and 3 with full symplectic similitude monodromy using \cite[Thms.~1.2--1.3]{LSTX}. For \(g=4,8\), take a Jacobian of dimension \(g\) furnished by Cantoral-Farf\'an--Lombardo--Voight \cite[Thm.~1.2.4]{CLV}. It has geometric endomorphism algebra the Hamilton quaternion algebra \((-1,-1\mid\Q)\), and satisfies Mumford--Tate with group a form of \(\operatorname{GSO}_g\). After base extension defining the endomorphisms and connected group, extract a simple multiplicity summand \(Q_g\) from \(H^1=\overline{\Q}_\ell^2\otimes Q_g\) by a rank-one idempotent of the split quaternion algebra. The quaternion automorphism group's standard two-dimensional factor is symplectic; the polarization therefore induces a symmetric pairing on \(Q_g\) with multiplier \(T\). Its connected image is the full \(\operatorname{GSO}_g\) by the dimension in the cited theorem and faithfulness on the multiplicity decomposition. In particular this is the natural orthogonal representation, not merely an identified Lie type.
+
+Use independent non-CM elliptic curves as necessary. To ensure independence choose distinct odd primes \(p_i\ne\ell\) of good reduction of the already fixed abelian varieties. Take Legendre curves with parameters \(t_i\equiv p_i\bmod p_i^2\), \(t_i\equiv2\bmod p_j\) for \(j\ne i\). At \(p_i\) the curve has multiplicative reduction, and the other factors are unramified. The Tate curve gives a nonzero isolated unipotent inertia parameter on just this elliptic factor, even after finite base extension. Nonintegral \(j\) and Serre's theorem \cite{Serre} give full individual derived group \(\SL_2\); the normal closure of isolated inertia supplies it in the product. Thus these factors are independent even of existing simple \(A_1\) factors.
+
+Place the blocks as follows:
+\[
+\begin{array}{c|c|c|c}
+ &\text{block}&\text{natural module realization}&\text{weight}\\\hline
+ L&B_2&(\Lambda^2_{\rm prim} H^1\text{ of the surface})\otimes T^{-1}&0\\
+ L&C_3&H^1\text{ of the threefold}&1\\
+ L&D_2&Q_4&1\\
+ R&D_4&Q_8&1\\
+ R&C_1&H^1(E_1)&1\\
+ R&D_2&H^1(E_2)\otimes H^1(E_3)\otimes T^{-1}&0\\
+ \text{both}&F&H^1(E_4)&1
+\end{array}
+\]
+The primitive exterior-square module is the five-dimensional orthogonal module of the image of \(\Sp_4\), namely \(\SO_5\). The tensor of two elliptic standards has symmetric pairing and image \(\SO_4\) over the derived factors, with diagonal sign kernel.
+
+Pass to a common finite number field making all joint closures connected. Their derived algebras surject onto the individual derived algebras. A semisimple subdirect Lie algebra of a product of simple Lie algebras can couple only isomorphic simple factors, because each projected simple ideal is zero or the whole target. On the left the whole \(D_2\) projection is already full and its two simple ideals cannot couple to \(B_2,C_3\); the isolated elliptic inertia prevents any extra coupling with \(F\). On the right only the isolated elliptic factors have possibly matching simple ideals. Thus the derived images are the required full products. The connected center acts by scalars on the initial natural modules and their squares all equal \(T\). These scalar characters coincide on the connected center since a character of a connected torus with square one is trivial. The weight-zero blocks in the table are therefore unchanged by this center.
+
+For each allowed exterior-degree triple \((j_1,j_2,j_3)\), keep it if the sum \(d\) of the degrees of weight-one blocks is odd. Tensor its exterior powers with \(H^1(E_4)\otimes T^{-(d+1)/2}\) and take the direct sum. The twist is integral, not a half Tate twist, and each resulting summand has weight zero. The twists cancel the entire connected center. On the derived group the representation is precisely \(W\), so its image is the central quotient computed above. Exterior projectors, contraction, quaternion endomorphisms and K\"unneth summands give actual cohomological subspaces. Inserting powers of \(H^2(\mathbb P^1)=T\) and compensating Tate twists puts all summands in one common even degree if desired.
+\end{proof}
+
+\section{A finite-field realization and pole orders}
+
+\begin{theorem}
+There are two pure weight-zero lisse sheaves over a common smooth geometrically connected curve over a finite field realizing the original \(m=2\) modules of Theorem~\ref{eqth}. For each their arithmetic and geometric monodromy coincide and are connected. For every mixed tensor word their \(L\)-functions have equal pole orders at \(s=1\).
+\end{theorem}
+\begin{proof}
+First work in characteristic zero. Choose the varying hyperelliptic families furnishing the full symplectic surface and threefold and the quaternionic eightfold above, and the Legendre family. Restrict each higher-dimensional parameter family to a line through a full-image point and a point with different polarized moduli, then parametrize all lines so the chosen full-image points have parameter zero. Such choices exist by \cite[Thms.~1.2--1.3]{LSTX} and \cite[Thm.~1.2.4]{CLV}, the latter giving infinitely many geometric isogeny classes. Work on a common nonempty open curve over a field defining all endomorphisms. The arithmetic monodromy contains the full-image specialization and is bounded by the polarization and endomorphisms. The connected geometric group is normal in this arithmetic identity component and contained in the isometry group. It is positive-dimensional: finite geometric monodromy on \(H^1\), via complex comparison and injectivity of integral matrices into the \(\ell\)-adic matrices, would give finite integral topological monodromy. After a finite cover trivializing it a marked period map takes values in Siegel space. Its bounded realization extends across the punctures of a smooth compactification, hence is constant, contradicting the nonconstant polarized moduli. For the quaternionic eightfold the constant multiplicity space makes the same argument applicable to \(Q_8\).
+
+The four derived Lie types \(C_2,C_3,D_4,A_1\) are simple and mutually different. Normality and positive dimension imply full connected geometric group in each factor, and the subdirect-product argument gives their product. Pass, if necessary, to the kernel of the orthogonal determinant sign in the rank-eight summand, a finite \'etale cover, and take a geometrically connected component. On the geometric group constant Tate lines are trivial. Extract the primitive exterior square for \(B_2\); then the original pair \(B_2+C_3\) and \(D_4+C_1\) is realized.
+
+To spread this full geometric image to a finite field, fix an odd \(\ell\) and stable lattices on the four initial natural modules (the quaternion algebra splits at odd \(\ell\)). A deep principal congruence subgroup of the geometric image is Zariski dense in the connected product \(G\). The span of logarithms of its elements is invariant under conjugation by the dense group, hence an ideal in \(\operatorname{Lie}G\), nonzero on each simple factor. It is the entire Lie algebra. Choose a finite spanning list of logarithms; the spanning property is forced by residues modulo \(\ell^h\) for some \(h\), since sufficiently close perturbations preserve it.
+
+Spread out the curve, families, pairings, endomorphisms, and finite frame torsor modulo \(\ell^h\). More explicitly, a geometric connected component of this finite torsor is defined over a finite extension of the number field and is a torsor for its geometric-image stabilizer. Its geometric irreducibility persists after shrinking the ring of definition
+\cite[Tag~0559]{Stacks}; smoothness and the finite torsor identities persist as well, so its smooth fibers are geometrically integral. The specialized geometric image therefore contains lifts of the required residues, with bases identified by specializing a geometric point (and, after extension if needed, a section through that point). Smooth proper base change identifies the finite local systems \cite[Tags~095T, 0EYU]{Stacks}. The logarithms of these lifts still span and belong to the Lie algebra of the specialized Zariski closure: the powers of a near-identity element \(g\) are dense in its one-parameter \(\ell\)-adic group \(\exp(t\log g)\), and differentiating at zero gives \(\log g\). The isometry bounds persist, including determinant sign. Thus the specialized geometric image again has closure \(G\); no specialization isomorphism for the full fundamental group of the open curve was presumed.
+
+Choose such a good residue characteristic \(p>3\) with \(p\equiv3\bmod4\), \(p\ne\ell\), and extend the finite residue field to one of even absolute degree of cardinality \(q\). The constant elliptic curve \(y^2=x^3-x\) has trace zero over \(\mathbb F_p\), by pairing \(x\) and \(-x\); its Frobenius over the chosen finite field acts by the scalar \(\pm\sqrt q\) on \(H^1\). A constant one-dimensional summand \(J\) therefore satisfies \(J^2=T\). Normalize the weight-one natural modules by \(J^{-1}\) before the exterior sums, including the primitive-square construction of the \(B_2\) module. This is a geometric constant line over the finite field. The arithmetic image is now bounded by the isometry product and has trivial orthogonal determinant sign by the sign cover. It contains the full geometric product, so equals it. The original modules have pure weight zero. Their dimension is 1024 and their degree-two total invariant dimension is 90, with indicators 6 and 10 from Theorem~\ref{eqth}.
+
+For a mixed word \(\mathcal E_{ab}\) of either lisse sheaf on \(U/\mathbb F_q\), let \(u=q^{-s}\). By the compactly supported cohomological trace formula its \(L\)-function is the alternating product of the determinants of \(1-u\operatorname{Frob}\) on \(H_c^i\) with exponents \((-1)^{i+1}\). In degree two, duality identifies the cohomology with the geometric coinvariants twisted by \((-1)\). Its dimension is \(M_{ab}\) by reductivity; the untwisted Frobenius on the coinvariants is the identity because arithmetic and geometric monodromy are equal. Hence this factor is \((1-qu)^{-M_{ab}}\). By the weight bounds of Weil II \cite[Cor.~3.3.4]{Deligne}, degrees zero and one have weights at most zero and one, so there is no cancellation or extra pole at \(u=q^{-1}\). The common moment identity proves the assertion. Every irreducible constituent of a mixed word has trivial determinant since the connected arithmetic group is semisimple. Thus Lafforgue's global function-field correspondence \cite{Lafforgue} also gives cuspidal transfers for the constituents (class field theory in rank one), but the pole calculation does not require transfer.
+\end{proof}
+
+The finite-field example also has equal scalar trace laws under the geometric equidistribution theorem; it does not have equal full ambient spectral laws. The number-field example provides actual invariant spaces, not an unconditional number-field Sato--Tate or automorphy theorem. In either setting the discrepancy in the flip demonstrates precisely the information lost by using unlabelled numerical moments rather than the full symmetric-group-labelled data.
+
+\begin{thebibliography}{20}
+\raggedright
+
+\bibitem{Larsen}
+M.~Larsen, Rigidity in the invariant theory of compact
+Lie groups, \emph{Int. Math. Res. Not.} 2015 (18),
+8357--8371.
+\href{https://doi.org/10.1093/imrn/rnu196}{DOI};
+\href{https://arxiv.org/pdf/math/0212193}{arXiv:math/0212193},
+Introduction and Cor.~3.4.
+
+\bibitem{LP}
+M.~Larsen and R.~Pink, Determining representations
+from invariant dimensions, \emph{Invent. Math.} 102
+(1990), 377--398.
+\href{https://people.math.ethz.ch/~pink/ftp/LP1.pdf}{Author scan},
+Thms.~1--3 and \S1.
+
+\bibitem{Yu}
+J.~Yu, On the dimension datum problem and the linear dependence problem,
+\href{https://arxiv.org/pdf/1303.0811}{arXiv:1303.0811v1},
+Introduction and \S\S3, 8--9.
+
+\bibitem{KS}
+J.~P. Keating and N.~C. Snaith,
+Random matrix theory and \(L\)-functions at \(s=1/2\),
+\emph{Commun. Math. Phys.} 214 (2000), 91--110.
+\href{https://people.maths.bris.ac.uk/~mancs/papers/RMTLfunction.pdf}{Author scan}.
+
+\bibitem{BG}
+D.~Bump and A.~Gamburd, On the averages of characteristic
+polynomials from classical groups,
+\emph{Commun. Math. Phys.} 265 (2006), 227--274.
+\href{https://doi.org/10.1007/s00220-006-1503-1}{DOI};
+\href{https://arxiv.org/pdf/math-ph/0502043}{arXiv:math-ph/0502043}.
+
+\bibitem{LSTX}
+A.~Landesman, A.~A.~Swaminathan, J.~Tao and Y.~Xu,
+Hyperelliptic curves with maximal Galois action on the torsion points of
+their Jacobians, \emph{Indiana Univ. Math. J.} 69
+(2020), 2461--2492.
+\href{https://arxiv.org/pdf/1705.08777v3}{arXiv:1705.08777v3},
+Thms.~1.2--1.3.
+
+\bibitem{CLV}
+V.~Cantoral-Farf\'an, D.~Lombardo and J.~Voight,
+Monodromy groups of Jacobians with definite quaternionic multiplication,
+\href{https://arxiv.org/pdf/2303.00804v3}{arXiv:2303.00804v3},
+Thm.~1.2.4, \S\S3, 6.
+
+\bibitem{Serre}
+J.-P.~Serre, Propri\'et\'es galoisiennes des points
+d'ordre fini des courbes elliptiques,
+\emph{Invent. Math.} 15 (1972), 259--331.
+
+\bibitem{Deligne}
+P.~Deligne, La conjecture de Weil II,
+\emph{Publ. Math. IH\'ES} 52 (1980), 137--252.
+\href{https://www.numdam.org/item/PMIHES_1980__52__137_0/}{Scan}.
+
+\bibitem{Lafforgue}
+L.~Lafforgue, Chtoucas de Drinfeld et correspondance de Langlands,
+\emph{Invent. Math.} 147 (2002), 1--241.
+
+\bibitem{Stacks}
+The Stacks Project,
+\href{https://stacks.math.columbia.edu/tag/0559}{Tag 0559}
+(geometric irreducibility),
+\href{https://stacks.math.columbia.edu/tag/095T}{Tag 095T}
+(proper base change),
+\href{https://stacks.math.columbia.edu/tag/0EYU}{Tag 0EYU}
+(smooth base change).
+\end{thebibliography}
+\end{document}
