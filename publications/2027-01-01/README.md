@@ -45,7 +45,7 @@ These are working manuscripts, not journal publications. Read the hypotheses in 
 | [有限层收缩与导出群根数据](monodromy/intrinsic-contractions.pdf) | Intrinsic contractions · [TeX](monodromy/intrinsic-contractions.tex) | 8 | 按文中指定的收缩运算，四对可恢复根系，五对可恢复导出群的整数根数据，不含完整中心环面。 |
 | [稳定伴随子空间与相对四阶矩](monodromy/stable-adjoint.pdf) | Relative fourth moments · [TeX](monodromy/stable-adjoint.tex) | 6 | 同一空间中的连通约化群已知有包含关系时，四阶矩相等足以确定导出群；中心需另行比较。 |
 | [单个辅助素位与 Hodge 余特征生成](monodromy/hodge-generation.pdf) | Hodge cocharacters · [TeX](monodromy/hodge-generation.tex) | 6 | 条件判据：在 End(V) 的自守匹配及零权传递之外，还需要辅助位的满秩环面和精确晶体比较。 |
-| [固定素数的高度有限性与平方判据](monodromy/fixed-prime-heights.pdf) | Fixed-prime heights · [TeX](monodromy/fixed-prime-heights.tex) | 8 | 固定素数及阿贝尔簇，平方的单阈值检验与所有正整数次幂的相应有限性等价。并未证明所有簇都满足判据。 |
+| [固定素数的高度有限性与平方判据](monodromy/fixed-prime-heights.pdf) | Fixed-prime heights · [TeX](monodromy/fixed-prime-heights.tex) | 10 | 固定素数时可检验平方；对固定阿贝尔簇及每个充分大的素数，检验原簇即可。不主张所有簇都满足判据。 |
 
 ### 补录的早期手稿 · Earlier companion manuscripts
 

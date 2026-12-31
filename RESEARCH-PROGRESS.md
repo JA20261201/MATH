@@ -10,7 +10,7 @@
 
 ### 已复核 · Checked
 
-- [固定素数的高度有限性与平方判据 / Fixed-prime heights](publications/2027-01-01/monodromy/fixed-prime-heights.pdf)：固定一个素数 p。对平方 A²，在其 p 幂次同源类中，稳定 Faltings 高度不超过 A² 自身高度的几何同构类只有有限多个，当且仅当 A 的所有正整数次幂都具有相应的有界高度有限性。证明使用 [Bellaïche 的平均权重公式](https://people.brandeis.edu/~jbellaic/BKHawaii5.pdf#page=9) 和 [Kisin–Mocz 第二节](https://people.math.harvard.edu/~kisin/dvifiles/northcott.pdf) 的斜率与紧致性论证。这是等价判据，不是所有阿贝尔簇都满足它的证明；不允许 p 任意变化。
+- [固定素数的高度有限性与平方判据 / Fixed-prime heights](publications/2027-01-01/monodromy/fixed-prime-heights.pdf)：固定一个素数 p。对平方 A²，在其 p 幂次同源类中，稳定 Faltings 高度不超过 A² 自身高度的几何同构类只有有限多个，当且仅当 A 的所有正整数次幂都具有相应的有界高度有限性。证明使用 [Bellaïche 的平均权重公式](https://people.brandeis.edu/~jbellaic/BKHawaii5.pdf#page=9) 和 [Kisin–Mocz 第二节](https://people.math.harvard.edu/~kisin/dvifiles/northcott.pdf) 的斜率与紧致性论证。修订稿第 5 节结合 [Hui–Larsen 定理 1.3(a)](https://arxiv.org/pdf/1707.07366v2#page=5)，证明对固定的 A 和每个充分大的 p，检验原簇 A 自身就够了。该等价性并不证明所有簇都满足判据，也不把不同素数的同源类合并起来。
 
 - [单个辅助素位与 Hodge 余特征生成 / Hodge cocharacters](publications/2027-01-01/monodromy/hodge-generation.pdf)：对 End(V) 的真实不可约分量，假设自守匹配、带标号的零权传递及一个满足满秩与分裂条件的辅助素位上的精确晶体比较，可推出所有带标号 Hodge 余特征及其共轭生成单值群的单位连通分支。不能只凭几乎处处匹配，也不由此推出 Mumford–Tate 猜想。对照 [Pink §3.17–18](https://people.math.ethz.ch/~pink/ftp/AMT-v3.pdf#page=24) 和 [Kisin–Mocz 推论 2.4.7](https://people.math.harvard.edu/~kisin/dvifiles/northcott.pdf#page=13)。
 
@@ -61,7 +61,6 @@
 
 ### 复核中 · In review
 
-- 从平方降到原簇：结合 [Hui–Larsen 定理 1.3(a)](https://arxiv.org/pdf/1707.07366v2#page=5)，对固定阿贝尔簇及每个充分大的素数，单份高度检验与平方检验等价的推导已通过数学初审。每次固定一个素数，不把不同素数的同源类合并起来。
 
 - 单生成塔的静态宽度：逐层都能用一个连续复坐标分离的有限覆盖，可按每层的片间距连续缩放后合成一个分离坐标。因而单靠连续分离的下界无法回答静态代数生成数能否无界。在逐坐标平方的复环面上，已复核一类指定支撑的泛型前置坐标：即使最后一个 Laurent 多项式没有次数限制，也无法补充分离。这不能推出任意坐标组的最小生成数无界。
 
