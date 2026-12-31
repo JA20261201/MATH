@@ -1,0 +1,265 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\CH}{\operatorname{CH}}
+\newcommand{\Inj}{\operatorname{Inj}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\title{Specializing configuration-torsor obstructions\\in moving finite-cover families}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let a specified finite \'etale cover of a smooth affine complex variety be the special map of a one-parameter affine family, with a fixed relative target and additional affine coordinates. Even if the source and the first-coordinate projection vary and the projection need not remain finite away from the special fiber, all characteristic-class relations holding in the corresponding universal configuration quotient must hold for the original ordering torsor and each of its subgroup quotients. We construct the actual relative ordered distinct-sheet space near the special fiber; its subgroup quotients are smooth with the desired special fibers. Generic geometric injectivity gives actual configuration classifying maps on their punctured opens, so principal-divisor specialization transfers integral Chow and algebraic K-theory relations. In particular the trace-zero sign line of the ordered-pair double cover must satisfy the appropriate vanishing powers. Applying the known torsion-line examples of First--Florence--Rosengarten gives an unbounded gap between continuous additional-coordinate separation and arbitrary algebraic moving families for the same specified finite map. A very general hypersurface-complement family illustrates an exact continuous cutoff. The static generator obstructions and specialization identities are classical; the result is the moving-family transfer, not an unrestricted ambient embedding theorem.
+\end{abstract}
+\noindent\textbf{2020 Mathematics Subject Classification.} 14D15, 14C15, 19E08, 55R40.\\
+\noindent\textbf{Keywords.} Finite \'etale covers; configuration spaces; specialization; Chern classes; embedding deformations.
+
+\section{Relative setup and main result}
+Let \(Y\) be a smooth connected affine complex variety and fix a finite \'etale cover \(\pi:X_0\to Y\) of constant degree \(n\ge1\). Let \(c\ge1\). We consider a finite-type affine complex scheme \(\mathcal X\) with parameter \(t:\mathcal X\to\A^1\), equipped with a specified scheme-theoretic identification of its special fiber \(\mathcal X_0\) with \(X_0\). Assume \(t\) is a nonzerodivisor in the local rings of \(\mathcal X\) at all points of the special fiber. In particular it suffices that the source be flat over the parameter near zero. Suppose there are morphisms
+\[
+ F:\mathcal X\longrightarrow Y\times\A^1,\qquad
+ h=(h_1,\ldots,h_c):\mathcal X\longrightarrow\A^c,
+\]
+where \(F\) is over \(\A^1\), and \(F_0=\pi\). Assume the combined map
+\[
+ \Phi=(F,h):\mathcal X\longrightarrow Y\times\A^c\times\A^1
+\]
+is geometrically injective on its generic parameter fiber, which is weaker than requiring that fiber to be a closed embedding. We do not assume \(F\) remains finite or proper away from zero. The special values of \(h\) may be arbitrary; in particular one may prescribe \(h|_{X_0}=0\).
+
+Write \(P=\Fr(X_0/Y)\) for the finite \'etale principal \(S_n\)-torsor of orderings of the cover's \(n\) sheets, so its fibers are bijections \([n]\to (X_0)_y\). For \(H\le S_n\) let \(Q_H=P/H\), a smooth affine finite \'etale \(Y\)-scheme. Let
+\[
+ C=\Inj([n],\A^c)
+       =(\A^c)^n\setminus\bigcup_{i<j}\Delta_{ij},
+ \qquad C_H=C/H.
+\]
+The symmetric group acts freely by reindexing and \(C_H\) is smooth quasi-affine. For a complex representation \(V\) of \(H\), denote by \(E_V(P)\) its associated bundle on \(Q_H\) and by \(E_V(C)\) the corresponding universal bundle on \(C_H\), using a common associated-bundle convention.
+
+\begin{theorem}[Moving characteristic-class transfer]\label{thm:transfer}
+Under the above hypotheses, for every \(H\le S_n\) the following implications hold.
+\begin{enumerate}
+\item Every integral polynomial relation in the Chern classes of a finite collection of the bundles \(E_V(C)\) in \(\CH^*(C_H)\) holds for the corresponding bundles \(E_V(P)\) in \(\CH^*(Q_H)\).
+\item Every relation in the classes of associated virtual bundles in ordinary algebraic \(K^0(C_H)\), formed using ring and \(\lambda\)-operations, holds for the corresponding classes in \(K^0(Q_H)\).
+\end{enumerate}
+\end{theorem}
+
+For distinct-sheet pairs, write \(D=(X_0\times_Y X_0)\setminus\Delta\) and let \(Q=D/S_2\) be the scheme of unordered pairs. If \(n\ge2\), the ordered-pair map \(D\to Q\) is a finite \'etale double cover. If \(a:D\to Q\) denotes this double cover, its trace-zero line is \(L=\ker(\Tr:a_*\mathcal O_D\to\mathcal O_Q)\); equivalently it is the sign line associated to this double cover. It is invertible with \(L^{\otimes2}\simeq\mathcal O_Q\).
+
+\begin{corollary}[Pair and larger-orbit obstruction]\label{cor:pair}
+A necessary condition for the moving family above is
+\[
+          c_1(L)^c=0\quad\text{in }\CH^c(Q),
+ \qquad (1-[L])^c=0\quad\text{in }K^0(Q).
+                                                        \tag{1}
+\]
+More generally, if \(H\le S_n\) preserves a subset \(O\subseteq[n]\) of size \(q\ge2\), let \(V_O=\C^O/\C\) be its reduced permutation representation, where \(\C\) is the constant line. Then
+\[
+    c_{q-1}(E_{V_O}(P))^c=0,\qquad
+    \lambda_{-1}(E_{V_O}(P))^c=0
+                                                        \tag{2}
+\]
+in the respective Chow and \(K\)-rings of \(Q_H\).
+\end{corollary}
+
+This is a relative theorem: the target \(Y\) of the first projection is fixed and \(c\) additional affine coordinates are permitted. It does not concern unrestricted embeddings into a different ambient affine space.
+
+The fixed-cover configuration construction is classical. Shukla--Williams \cite[Theorem 3.13]{SW} realize the universal scheme of generators of a finite \'etale algebra through this configuration quotient; in degree two, they identify generators with generation of the trace-zero line \cite[Proposition 6.3]{SW}. First--Florence--Rosengarten \cite[Corollary 5.13]{FFR} give torsion lines with nonzero powers of their first Chern classes on smooth affine schemes of controlled dimension. That static obstruction, and the top-Chern-class generator criterion itself, are not new. The characteristic-class specialization step below is also classical, coming from ordinary Chow and K-theoretic localization and a principal fiber. The point of Theorem~\ref{thm:transfer} is the actual ordered-sheet space connecting these two mechanisms for a moving projection that need not be finite off the special fiber.
+
+We will use it to distinguish continuous and algebraic families. Unlike a static generator obstruction, the necessary relations survive arbitrary changes of affine source and first-coordinate projection within the stated hypotheses. The companion affine-family study \cite{companion} treats one-coordinate monic towers under different hypersurface assumptions. Multiple-point spaces and their dimension constraints under unfoldings are classical; see Nu\~no-Ballesteros--Pe\~nafort-Sanchis \cite{NBPS,NBI}. We instead use the actual space of distinct \'etale sheets, retain its entire specified special fiber, and apply characteristic-class specialization, not a new local dimension test.
+
+\section{The actual moving configuration space}
+Put \(S=Y\times\A^1\). We first show that the \'etale locus \(U\subseteq\mathcal X\) of \(F\) contains the whole special fiber. At any special point let \(A=\mathcal O_{S,F(x)}\), \(B=\mathcal O_{\mathcal X,x}\). The element \(t\) is regular in \(A\) and, by assumption, in \(B\), giving \(\operatorname{Tor}_1^A(A/t,B)=0\) by the one-term resolution for multiplication by \(t\). The special map is \'etale, hence \(B/t\) is flat over \(A/t\). The local criterion for flatness \cite[Tag 00ML]{Stacks} with \(M=B\) implies that \(B\) is flat over \(A\). Relative differentials reduce modulo \(t\) to the special relative differentials, which vanish. Nakayama's lemma for this finite differential module gives its vanishing at \(x\). Thus the finite-presentation map is flat and unramified there, hence \'etale. This proves \(U_0=X_0\) scheme-theoretically. The locus \(U\) is open and quasi-affine over the affine scheme \(S\).
+
+By shrinking the parameter to an open \(T\subseteq\A^1\) containing zero, we may assume the full map is geometrically injective on every nonzero parameter fiber. Indeed the collision space
+\[
+    \bigl(\mathcal X\times_{Y\times\A^c\times\A^1}
+                     \mathcal X\bigr)\setminus\Delta
+\]
+is finite type, since the full morphism is separated and its diagonal is closed. Its image in the parameter line is constructible by Chevalley's theorem and misses the generic point by the hypothesized generic geometric injectivity. Hence it is a finite set of closed points. Delete the nonzero ones. Below all schemes are pulled back to this open parameter, and \(S=Y\times T\). No global properness or constancy of degrees of the moving projection is used.
+
+Over this actual \'etale locus form the relative ordered distinct-sheet scheme
+\[
+      Z=\Inj_S([n],U)
+        = U^n_S\setminus\bigcup_{i<j}\Delta_{ij}.           \tag{3}
+\]
+This is the open in the \(n\)-fold fiber product where all \(n\) entries are distinct points of the moving source lying over the same \((y,t)\). It is \'etale over \(S\), since products and opens preserve \'etaleness. The action of \(S_n\) by reindexing is free. For \(H\le S_n\) take \(Z_H=Z/H\). The scheme exists as a quasi-affine quotient: \(Z\) is an invariant open in the affine ambient scheme \(\mathcal X^n_S\); restriction of the finite affine group quotient to this saturated open gives the quotient. Equivalently one may use the standard finite free quotient theorem \cite[Tag 07S5]{Stacks}. The morphism \(Z\to Z_H\) is a finite \'etale principal \(H\)-torsor. By \'etale descent, \(Z_H\to S\) is \'etale, so \(Z_H\) is a smooth finite-type complex variety, possibly disconnected.
+
+At the special fiber there are exact scheme-theoretic identifications
+\[
+               Z_0=P,\qquad (Z_H)_0=Q_H.                 \tag{4}
+\]
+Indeed the \(n\) distinct ordered points of a degree-\(n\) finite \'etale fiber are precisely its orderings; this represents the frame torsor with its consistent reindexing. Free-torsor quotient formation commutes with base change, proving the second equality. The function \(t\) is regular on \(Z_H\) by flatness of the \'etale map \(Z_H\to S\). Its zero scheme \(Q_H\) is therefore a principal smooth Cartier divisor with trivial normal line.
+
+On the punctured open \(Z^\times=Z[t^{-1}]\), evaluate the \(c\) rows on its ordered \(n\) actual sheets. The values are pairwise distinct: otherwise two distinct points over the same \((y,t)\) would collide under \(\Phi\). Thus there is a genuine \(S_n\)-equivariant morphism
+\[
+                   Z^\times\longrightarrow C .
+                                                        \tag{5}
+\]
+This is an algebraic map, not a formal perturbation of a constant frame. The map to \((\A^c)^n\) avoids the diagonal schemes because their inverse images are empty on geometric points. It descends to \(Z_H^\times\to C_H\), where \(Z_H^\times=Z_H[t^{-1}]\). Moreover the induced map from the principal \(H\)-torsor on \(Z_H^\times\) to the pullback of \(C\to C_H\) is an isomorphism: it is equivariant and bijective on each geometric fiber, both fibers being principal \(H\)-sets, so is an isomorphism of finite \'etale covers. Every associated bundle of the actual \(Z\to Z_H\) therefore restricts on \(Z_H^\times\) to the pullback of its universal configuration bundle, and on the special fiber to the original bundle \(E_V(P)\).
+
+Equations (3)--(5) give the geometric bridge. The projection of \(Z_H\) need not be finite; no unmarked additional sheets or points escaping to infinity can remove the whole special ordering torsor from (4). Nor do we need an isomorphism of the moving cover with its special cover after a formal base change.
+
+\section{Specialization of the relations}
+Let \(i:Q_H\hookrightarrow Z_H\) be the special divisor, \(j:Z_H^\times\hookrightarrow Z_H\) the open inclusion, and \(\alpha\) be a polynomial as in Theorem~\ref{thm:transfer}, evaluated in the actual associated bundles on \(Z_H\).
+
+For Chow groups, (5) gives \(j^*\alpha=0\) in \(\CH^*(Z_H^\times)\). By ordinary localization,
+\[
+                   \alpha\cap[Z_H]=i_*\beta
+\]
+for a Chow class \(\beta\) on \(Q_H\) (componentwise if necessary). The Cartier Gysin and self-intersection formula \cite[Sections 1.8, 2]{Ful} give
+\[
+     i^!i_*\beta=c_1(N_i)\cap\beta=0,\qquad
+     i^!(\alpha\cap[Z_H])=(i^*\alpha)\cap[Q_H],
+\]
+where \(N_i\simeq\mathcal O_{Q_H}\) since \(t\) is a global equation of the divisor. The latter is the Chow-ring class on the smooth special variety, so \(i^*\alpha=0\). This is an integral argument, invoking no rational Chern character and no Chow theory of infinite formal schemes.
+
+For \(K^0\), use regularity and the resolution property of these smooth quasi-affine schemes to identify the vector-bundle and coherent Grothendieck groups. Coherent localization gives \(\alpha=i_*\beta\) when \(j^*\alpha=0\). Derived restriction along the divisor agrees with ordinary pullback on vector bundles. For a coherent sheaf \(\mathcal M\) on \(Q_H\), the resolution of the principal divisor gives
+\[
+   \operatorname{Tor}_0^{\mathcal O_{Z_H}}(\mathcal O_{Q_H},i_*\mathcal M)
+    =\mathcal M
+    =\operatorname{Tor}_1^{\mathcal O_{Z_H}}(\mathcal O_{Q_H},i_*\mathcal M)
+\]
+as sheaves on \(Q_H\); all higher Tor's vanish. Thus \(i^*i_*\beta=0\) in \(K^0(Q_H)\). Ordinary pullback respects the products and \(\lambda\)-operations on bundle classes, proving the second assertion. We have used only classical principal-fiber specialization, as in SGA~6 \cite[Expos\'e X, Section 7.7]{SGA} and the localization and regular Cartan identification in Weibel \cite[Chapter II, Application 6.4.2 and Theorem 8.2]{Wei}. Theorem~\ref{thm:transfer} follows.
+
+\section{Explicit pair and orbit tests}
+Take \(H=S_2\times S_{n-2}\), the subgroup stabilizing the unordered pair \(\{1,2\}\) (with \(S_0\) trivial). Then \(Q_H=Q\), and \(P/(1\times S_{n-2})\) is the corresponding ordered-pair double cover. Its trace-zero line is the sign representation of the first \(S_2\), trivial on the other factor. Over \(C_H\), the differences in each of the \(c\) affine coordinates of the first two labels give sections of this character line \(L_C\). They have no common zero on the configuration space, so give a nowhere-zero section of \(L_C^{\oplus c}\), or equivalently \(c\) generators of the line. The trivial subbundle has locally free quotient of rank \(c-1\), hence
+\[
+              c_1(L_C)^c=0,\qquad
+              \lambda_{-1}(L_C^{\oplus c})=(1-[L_C])^c=0.
+\]
+The two specialized relations are exactly (1). They apply to arbitrary finite \'etale degree and do not presume a Galois original cover.
+
+Similarly the \(c\) coordinate lists of the selected \(O\) give an equivariant section of the trivial representation bundle \(V_O^{\oplus c}\) over \(C\), obtained by projecting the lists to the quotient by the constant line. If this section were zero, all the points with labels in \(O\) would coincide. Thus its associated bundle over \(C_H\) has a trivial line subbundle, and its top Chern class and \(\lambda_{-1}\) vanish. Apply Theorem~\ref{thm:transfer} to give (2). For instance, for a cyclic group \(H\) of prime order \(p\) acting regularly on a \(p\)-orbit, choose its faithful character line \(M\) on \(Q_H\). The associated reduced permutation representation has all the \(p-1\) nontrivial characters and
+\[
+           c_{p-1}(E_{V_O}(P))=(p-1)!\,c_1(M)^{p-1}
+\]
+up to the harmless choice of character. Since \(M^{\otimes p}\) is trivial, multiplication by \((p-1)!\) is invertible on its \(p\)-torsion Chern powers, so \(c_1(M)^{c(p-1)}=0\) is necessary. We do not claim here that such an odd-prime condition alone is a complete generation or continuous-coherence criterion.
+
+In degree two, \(Q=Y\). If the special finite \'etale double cover already has \(c\) algebraic generators of its trace-zero line, it does have a genuine trivial-source embedding family: use their associated odd functions \(h^0\) on \(X_0\) and set \(h=t h^0\), with \(F=\pi\times\operatorname{id}\). Away from zero the \(c\) functions generate the finite algebra over the base, giving a relative closed immersion. In particular some finite \(c\) always suffices since \(Y\) is affine. We have not shown that the necessary vanishing relations alone guarantee this converse, especially for more than one additional coordinate.
+
+\section{An unbounded gap for actual moving families}
+For a specified degree-two finite \'etale cover \(\pi:X_0\to Y\), let \(b_{\rm cont}(\pi)\) be the smallest positive integer \(c\) for which a continuous map \(X_0(\C)\to\C^c\) separates its two sheets over every point of \(Y(\C)\). Such a map provides full continuous configuration data and the restrictions to every selected diagram. It also provides a constant-source continuous family of actual closed embeddings into \(Y(\C)\times\C^c\) away from zero, as checked below. Let \(b_{\rm mov}(\pi)\) be the smallest positive \(c\) for which a moving algebraic affine-source family satisfying Section 1 exists with special map \((\pi,0)\). We allow arbitrary moving source and first projection, and require only generic geometric injectivity on the algebraic side. In particular a lower bound for \(b_{\rm mov}\) is also a lower bound for the analogous minimum requiring generic closed embeddings.
+
+\begin{theorem}[Unbounded relative gap]\label{thm:gap}
+For each \(r\ge2\) there is a connected finite \'etale double cover \(\pi_r:X_r\to Y_r\) of smooth connected complex affine varieties with \(\dim_\C Y_r\le r+2\) and
+\[
+        b_{\rm cont}(\pi_r)\le\left\lceil\frac{r+3}{2}\right\rceil,
+        \qquad b_{\rm mov}(\pi_r)\ge r+1 .
+                                                        \tag{6}
+\]
+Thus the difference between the algebraic moving minimum and the continuous minimum can be arbitrarily large. Both minima are finite.
+\end{theorem}
+\begin{proof}
+Use the existing existence theorem of First--Florence--Rosengarten \cite[Corollary 5.13]{FFR}, which gives \(G_\C(2,r)\le r+2\). In their notation this is the minimum dimension of a smooth affine scheme admitting a two-torsion line bundle \(L\) with \(c_1(L)^r\ne0\). Choose such a scheme and pass to a connected component where the Chern power is nonzero. This gives \(Y=Y_r\) smooth affine and connected, \(\dim_\C Y\le r+2\), and \(L\) of exact order two. Choose a multiplication trivialization \(L^{\otimes2}\simeq\mathcal O_Y\). The algebra \(\mathcal O_Y\oplus L\) defines an actual double cover of \(Y\), \'etale since locally it is given by \(z^2=u\) with \(u\) a unit. It is connected: a disconnected finite \'etale degree-two cover of a connected base would be the trivial disjoint union of two degree-one covers and its sign line would be trivial. Thus its source \(X_r\) is smooth connected affine.
+
+Put \(c_r=\lceil(r+3)/2\rceil\). The complex topology of a smooth affine variety has CW type of real dimension at most its complex dimension by Andreotti--Frankel \cite[Section 2]{AF}; hence \(Y(\C)\) has CW type of dimension at most \(r+2\le2c_r-1\). The sphere bundle of the topological complex bundle \(L^{\oplus c_r}\) has fiber \(S^{2c_r-1}\), which is \((2c_r-2)\)-connected. Obstruction theory over the cells of that CW model gives a continuous section of the sphere bundle. Homotopy invariance of bundles transports it back to the actual manifold, giving a nowhere-zero section of \(L^{\oplus c_r}\) on \(Y(\C)\).
+
+Equivalently this is an odd continuous function \(h:X_r(\C)\to\C^{c_r}\) for the sheet involution, with \(h(\sigma x)=-h(x)\) and \(h(x)\ne0\). Distinct sheets have distinct values. Thus the full ordered configurations and all their coherent restrictions exist. More explicitly
+\[
+     (x,t)\longmapsto(\pi_r(x),t h(x),t)
+\]
+is a continuous family on \(X_r(\C)\times\C\), equal to the padded finite map at zero, and is a topological closed embedding on the punctured product. Indeed \(\pi_r\) is a finite-sheeted proper topological covering, so its product with the parameter is proper, and adding continuous coordinates into a Hausdorff space preserves properness. On the punctured product the combined map is injective, hence proper injective into a locally compact Hausdorff target and a closed topological embedding. This proves the first upper bound.
+
+On the algebraic side the necessary sign-line relation \(c_1(L)^c=0\) of Corollary~\ref{cor:pair} would imply \(c_1(L)^r=0\) by multiplication with \(c_1(L)^{r-c}\) if \(c\le r\), a contradiction. This applies to \emph{every} algebraic moving family in Section 1, including those with moving source and projection that is not finite on nonzero fibers. It gives the lower bound \(r+1\). Finally as noted in Section 4, some finite number of algebraic generators of the line exists and gives a constant-source algebraic family, so \(b_{\rm mov}<\infty\). This proves the claim.
+\end{proof}
+
+The lower bound for the difference in (6) is \(r+1-\lceil(r+3)/2\rceil\), tending to infinity. The relative continuous target \(Y_r(\C)\times\C^{c_r}\) has complex dimension at most \(r+2+c_r\); the ambient dimension of the algebraic target in this fixed relative category is at least \(\dim_\C Y_r+r+1\). Including the parameter adds one dimension in both cases. The same specified \(Y_r\) and finite map are used in the two problems for each \(r\); we do not impose a common \(Y_r\) for all \(r\). The static existence of a torsion-line gap itself is an immediate consequence of \cite{FFR} and the Stein CW bound. The theorem uses it to distinguish actual continuous families from \emph{arbitrarily moving} algebraic ones, not merely from static algebraic generation.
+
+\section{A hypersurface-complement example with exact continuous cutoff}
+There is a familiar, more geometric example of this phenomenon giving a precise continuous minimum. Fix \(r\ge2\), choose a sufficiently large odd integer \(q\), and take a very general smooth hypersurface \(D\subset\Pp_\C^{2r-1}\) of degree \(2q\). Put
+\[
+             Y=\Pp_\C^{2r-1}\setminus D,\qquad
+             L=\mathcal O(q)|_Y .
+\]
+Then \(Y\) is smooth affine. Divisor localization gives \(\operatorname{Pic}(Y)=\Z/(2q)\), generated by the restricted hyperplane line. Thus \(L\) has order two, and gives the smooth connected affine double cover as above. In the case \(r=2\) one may take a very general sextic surface, \(q=3\).
+
+Write \(u\) for the hyperplane class, using the appropriate Chow or cohomology class in each calculation. For sufficiently ample degree, the classical generalized Noether--Lefschetz argument gives that the rational middle Hodge classes of a very general \(D\) are multiples of \(u^{r-1}|_D\). See Voisin \cite[Theorem 4.17 and Remark 4.18]{Voi}: irreducibility of vanishing monodromy and non-middle Hodge types eliminate all rational vanishing Hodge classes. Sufficiently high degree guarantees the Hodge condition; in particular the canonical bundle has nonzero sections for \(2q>2r\), so the primitive structure is not all middle type. We do not need a numerical threshold beyond sufficiently large degree, or any claim over a number field.
+
+The integral weak Lefschetz theorem gives a primitive image of ambient cohomology in middle degree (the integral cokernel is torsion-free, as explained in the same discussion in \cite{Voi}). Hence the class of any codimension-\((r-1)\) algebraic cycle on \(D\) is, modulo torsion, an \emph{integer} multiple of \(u^{r-1}|_D\). Pushforward to the ambient projective space has degree divisible by \(2q\), and the hyperplane power itself realizes that degree. Chow localization therefore gives
+\[
+    \CH^{r}(Y)=\Z/(2q)\cdot u^r,\qquad
+    c_1(L)^r=q^r u^r=q u^r\ne0.                           \tag{7}
+\]
+This uses only the necessary Hodge condition on algebraic cycle classes, not the Hodge conjecture. It is the classical middle-dimensional degree calculation, related to the hypersurface-complement approach of \cite[Remark 5.14]{FFR}; their proposed sharper dimensions use more general degree-divisibility questions.
+
+By Andreotti--Frankel, the base here has CW type through real dimension \(2r-1\). The argument of Theorem~\ref{thm:gap} supplies a continuous section of the rank-\(r\) sign bundle, so \(b_{\rm cont}\le r\). Conversely the cohomological Gysin sequence contains
+\[
+ H^{2r-4}(D,\Z)\longrightarrow H^{2r-2}(\Pp^{2r-1},\Z)
+  \longrightarrow H^{2r-2}(Y,\Z)\longrightarrow H^{2r-3}(D,\Z).
+\]
+By integral weak Lefschetz below the middle degree of \(D\), the first group is generated by \(u^{r-2}|_D\), the first map is multiplication by \(2q\) in the hyperplane basis, and the last group vanishes. Thus \(H^{2r-2}(Y,\Z)=\Z/(2q)u^{r-1}\), and
+\[
+            c_1(L_{\rm top})^{r-1}=q u^{r-1}\ne0 .
+\]
+There is no continuous nowhere-zero section of \(L^{\oplus(r-1)}_{\rm top}\), nor with fewer summands. Any continuous separating two-point configuration gives an odd nonzero difference and hence such a section at its number of coordinates. We conclude \(b_{\rm cont}=r\), whereas \(b_{\rm mov}\ge r+1\) by (7) and Corollary~\ref{cor:pair}. The resulting continuous-versus-moving-algebraic separation holds even at this exact topological cutoff.
+
+\section{Scope}
+The relative target is always the given smooth affine \(Y\) with extra affine coordinates. The moving-family transfer requires only regularity of the parameter along the special source and generic geometric injectivity; it neither assumes nor proves that the first projection is finite off the special fiber. The Chow and K-theoretic tests are necessary, not a general converse for algebraic embeddings. In particular we have not converted the positive continuous coherent-data theorem of the planar companion \cite{coherent} into an algebraic sufficiency theorem. The examples of nonzero algebraic Chern powers and their static generator obstructions are classical and explicitly credited. The scope of the increment is the actual relative moving-family transfer to the original finite map, including the full subgroup quotients and the unbounded continuous/algebraic moving gap. Appendix~\ref{app:kernels} records the complete universal algebraic restriction kernels as a direct arrangement-localization application. No historical worldwide-priority claim or claim of formal verification is made.
+
+\appendix
+\section{Complete restriction kernels for the configuration quotient}
+\label{app:kernels}
+We record the ordinary degree-zero equivariant localization calculation that makes the preceding necessary relations explicit for the full configuration quotient. In particular Edidin--Graham \cite[Section 3.4, Proposition 7]{EG} already give the corresponding rational torus calculation for individually invariant linear subspaces. Here the finite group permutes the diagonal subspaces, which calls for orbit transfers. The classical classifying Chow ring and transferred Euler classes are discussed by Totaro \cite[Sections 4, 9--11]{Tot}; related representation-stratum methods also occur in Vezzosi--Vistoli \cite{VV}.
+
+Let \(E=(\C^n)^{\oplus c}\) be the permutation representation containing the ordered configuration open \(C\). For a set partition \(\tau\) of \([n]\), denote by \(E_\tau\) the equality subspace (entries constant on each block), by \(H_\tau\) its set stabilizer in \(H\), and by \(N_\tau=E/E_\tau\) its normal representation. Use one representative for each \(H\)-orbit of non-discrete partitions (partitions with fewer than \(n\) blocks). Write \(\CH^*(BH)\) for the integral equivariant Chow ring of a point and \(R(H)\) for the integral complex representation ring.
+
+\begin{theorem}[Partition transfer relations]\label{thm:kernels}
+The actual restriction maps to the smooth configuration quotient are surjective and give ring presentations
+\begin{align*}
+ \CH^*(C_H)&=\CH^*(BH)\bigg/
+    \sum_\tau \operatorname{Tr}_{H_\tau}^H
+      \bigl(c_{\rm top}(N_\tau)\,\CH^*(BH_\tau)\bigr),\\
+ K^0(C_H)&=R(H)\bigg/
+    \sum_\tau \operatorname{Ind}_{H_\tau}^H
+      \bigl(\lambda_{-1}(N_\tau^*)\,R(H_\tau)\bigr).
+\end{align*}
+Here \(\operatorname{Tr}\) denotes the finite proper Chow transfer, \(\operatorname{Ind}\) ordinary representation induction. The sums are additive subgroup sums and are ideals by the projection formula. No rational coefficients or completions are needed.
+\end{theorem}
+\begin{proof}
+For \(1\le k\le n-1\), let \(T_k\) be the closed union of the equality subspaces for partitions with at most \(k\) blocks, with \(T_0=\varnothing\). The reduced collision set is \(T_{n-1}\). Its stratum \(T_k\setminus T_{k-1}\) is the disjoint union of the exact-equality open pieces \(E_\tau^\circ\) for \(k\)-block partitions; distinct pieces are open and closed there, since equality subspaces for different \(k\)-block partitions intersect in fewer-block subspaces. Each orbit of pieces is \(H\times_{H_\tau}E_\tau^\circ\).
+
+In equivariant Chow homology, any class of this orbit stratum corresponds to a class for \(H_\tau\) on \(E_\tau^\circ\), and lifts to \(E_\tau\) by localization. The induced space \(H\times_{H_\tau}E_\tau\) maps properly to \(T_k\) (componentwise by closed linear embeddings), and its restriction over the open orbit stratum is the corresponding identification. Thus a class on \(T_k\) can be corrected on its open stratum by pushes from the induced \(k\)-block subspaces; subtract and localize again to obtain a class from \(T_{k-1}\). The identical argument works for equivariant coherent \(G_0\). Induction proves that the images of the collision set's groups in \(E\) are generated by all these induced subspace pushes. This handles integral orbit stabilizers without division by orbit sizes.
+
+Equivariant vector-bundle invariance identifies the ring of smooth \(E\) with the ring of a point, and likewise for \(E_\tau\) under \(H_\tau\). In Chow, the push from the subspace corresponds to multiplication by \(c_{\rm top}(N_\tau)\), since it is the zero locus of the equivariant linear quotient section \(E\to N_\tau\). In coherent \(G_0\) the Koszul resolution of this section gives multiplication by \(\lambda_{-1}(N_\tau^*)\). The induced push through \(H\times_{H_\tau}E\to E\) is the finite transfer, which corresponds respectively to Chow transfer and representation induction under these identifications. Thus the images calculated above are precisely the two displayed sums.
+
+Finally localization for the collision closed set in \(E\) identifies the restriction kernels with these images and gives surjectivity. Since the action on \(C\) is free, the equivariant groups descend integrally to the smooth quotient (for Chow see \cite[Section 4.1, Proposition 8(a)]{EG}). The standard equivariant coherent localization, homotopy invariance, free descent, and smooth Cartan identification used for \(K^0\) are summarized in \cite[Appendix A, Proposition A.1]{Kri}. This completes the proof.
+\end{proof}
+
+The second presentation gives a finite presentation of the \emph{additive abelian group} \(K^0(C_H)\): use the irreducible basis of \(R(H)\) and the displayed induced Euler products applied to the irreducibles of each \(R(H_\tau)\) as relations. This does not claim that \(K^0\) is a finite group. The first presentation is structural and does not presume an algorithm for computing arbitrary finite-group Chow rings.
+
+All of these relations are necessary in the moving-family problem. In \(K\)-theory this follows directly from Theorem~\ref{thm:transfer}. For the full classifying Chow ring, not just Chern polynomials, the usual characteristic-class construction is equally compatible with the specialization: in a fixed degree \(i\), choose a representation \(W\) with a free open \(U\) of complement codimension \(>i\), approximating \(BH\). For a torsor \(P'\to B\) over a smooth base, \((P'\times W)/H\) is a vector bundle on \(B\). Its open \((P'\times U)/H\) has complement of the same codimension, so pullback of \(\CH^i(B)\) onto this open is an isomorphism by vector-bundle invariance and localization. Pulling back a class from \(U/H\) to this open and using the isomorphism defines its characteristic class on \(B\). This is the standard construction of \cite{Tot,EG}; it is compatible with pullback between smooth bases, including the special principal divisor, since the same approximating vector bundle and open base-change and the codimension bound persists. Apply it to the actual torsor \(Z\to Z_H\) and the universal pullback on \(Z_H^\times\). Then the proof of Section 3 shows that every class in the first restriction kernel also vanishes on the original \(P\to Q_H\). No sufficiency of these universal characteristic-class tests is inferred. The arrangement calculation is a supplementary application of ordinary localization and transferred Euler classes, not a new general localization principle.
+
+\begin{thebibliography}{99}
+\bibitem{AF} A. Andreotti and T. Frankel, The Lefschetz theorem on hyperplane sections, \emph{Ann. of Math.} (2) 69 (1959), 713--717.
+\bibitem{EG} D. Edidin and W. Graham, Equivariant intersection theory, \emph{Invent. Math.} 131 (1998), 595--634, arXiv:alg-geom/9609018v3.
+\bibitem{FFR} U. A. First, M. Florence and Z. Rosengarten, Algebraic groups with torsors that are versal for all affine varieties, arXiv:2401.04458v2.
+\bibitem{Ful} W. Fulton, \emph{Intersection Theory}, 2nd ed., Springer, 1998.
+\bibitem{Kri} A. Krishna, Riemann--Roch for equivariant K-theory, \emph{Adv. Math.} 262 (2014), 126--192.
+\bibitem{NBI} J. J. Nu\~no-Ballesteros and G. Pe\~nafort Sanchis, Iterated multiple points I: Equations and pathologies, \emph{J. London Math. Soc.} 107 (2023), 213--253.
+\bibitem{NBPS} J. J. Nu\~no-Ballesteros and G. Pe\~nafort-Sanchis, Multiple point spaces of finite holomorphic maps, \emph{Q. J. Math.} 68 (2017), 369--390, arXiv:1509.04990.
+\bibitem{SGA} P. Berthelot, A. Grothendieck and L. Illusie (eds.), \emph{Th\'eorie des intersections et th\'eor\`eme de Riemann--Roch}, SGA 6, Lecture Notes in Math. 225, Springer, 1971, Expos\'e X, Section 7.
+\bibitem{SW} A. K. Shukla and B. Williams, Classifying spaces for \'etale algebras with generators, \emph{Canad. J. Math.} 73 (2021), 854--874, arXiv:1902.07745v3.
+\bibitem{Stacks} The Stacks Project Authors, \emph{The Stacks Project}, Tags \href{https://stacks.math.columbia.edu/tag/00ML}{00ML}, \href{https://stacks.math.columbia.edu/tag/07S5}{07S5}, and \href{https://stacks.math.columbia.edu/tag/02T7}{02T7}.
+\bibitem{Tot} B. Totaro, The Chow ring of a classifying space, arXiv:math/9802097.
+\bibitem{VV} G. Vezzosi and A. Vistoli, Higher algebraic K-theory for actions of diagonalizable groups, arXiv:math/0107174.
+\bibitem{Voi} C. Voisin, Hodge loci, in \emph{Handbook of Moduli}, vol. III, International Press, 2013; author manuscript, Theorem 4.17.
+\bibitem{Wei} C. A. Weibel, \emph{The K-book: An Introduction to Algebraic K-theory}, Grad. Stud. Math. 145, Amer. Math. Soc., 2013.
+\bibitem{companion} \emph{Monogenic towers and finite special images in affine hypersurface deformations}, companion study.
+\bibitem{coherent} \emph{Selective coherent configuration data and monodromy lifting for finite covers}, companion study.
+\end{thebibliography}
+\end{document}
