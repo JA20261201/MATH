@@ -10,6 +10,8 @@
 
 ### 已复核 · Checked
 
+- [从逐素数到全同源类的高度有限性 / Primary to global](publications/2027-01-01/monodromy/global-isogeny-northcott.pdf)：对数域上的阿贝尔簇 A，整个几何同源类具有 Northcott 性质，当且仅当每个素数 p 的 p 幂次同源类分别具有该性质。若整体失败，必有一个固定的 p，在高度不超过 A 自身时已经有无穷多个几何同构类。论证依赖[固定素数配套稿](publications/2027-01-01/monodromy/fixed-prime-heights.pdf)和 [Kisin–Mocz 的局部高度理论](https://people.math.harvard.edu/~kisin/dvifiles/northcott.pdf)。这是等价关系，并不证明所有 A 都满足有限性。第 6 节从一个素数传递的推论另有假设。
+
 - [有限群作用与拟阵跳变除子 / Divisorial constraints](publications/2027-01-01/geometry/DivisorialMatroidConstraints.pdf)：对正规仿射簇上随有限群作用变化的标号点，考察哪些线性依赖关系会在除子上改变。对复环面的逐坐标 p 次幂覆盖（p 为素数），分离坐标数加一，再加上覆盖变换在这些除子上的置换群秩，至少是环面维数。这不是对坐标数单独的普遍下界。
 
 - [固定素数的高度有限性与平方判据 / Fixed-prime heights](publications/2027-01-01/monodromy/fixed-prime-heights.pdf)：固定一个素数 p。对平方 A²，在其 p 幂次同源类中，稳定 Faltings 高度不超过 A² 自身高度的几何同构类只有有限多个，当且仅当 A 的所有正整数次幂都具有相应的有界高度有限性。证明使用 [Bellaïche 的平均权重公式](https://people.brandeis.edu/~jbellaic/BKHawaii5.pdf#page=9) 和 [Kisin–Mocz 第二节](https://people.math.harvard.edu/~kisin/dvifiles/northcott.pdf) 的斜率与紧致性论证。修订稿第 5 节结合 [Hui–Larsen 定理 1.3(a)](https://arxiv.org/pdf/1707.07366v2#page=5)，证明对固定的 A 和每个充分大的 p，检验原簇 A 自身就够了。该等价性并不证明所有簇都满足判据，也不把不同素数的同源类合并起来。
@@ -63,7 +65,6 @@
 
 ### 复核中 · In review
 
-- 跨素数的高度问题：对照 [Kisin–Mocz 第三节](https://people.math.harvard.edu/~kisin/dvifiles/northcott.pdf)，逐个素数的高度有限性与整个几何同源类的高度有限性之间的等价论证已通过两路数学初审。整稿待核。证明等价不代表证明任一侧无条件成立。
 
 
 - 单生成塔的静态宽度：逐层都能用一个连续复坐标分离的有限覆盖，可按每层的片间距连续缩放后合成一个分离坐标。因而单靠连续分离的下界无法回答静态代数生成数能否无界。在逐坐标平方的复环面上，已复核一类指定支撑的泛型前置坐标：即使最后一个 Laurent 多项式没有次数限制，也无法补充分离。这不能推出任意坐标组的最小生成数无界。
