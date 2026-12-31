@@ -10,6 +10,8 @@
 
 ### 已复核 · Checked
 
+- [有限 Schur 检验与全部普通张量矩 / Finite Schur tests](publications/2027-01-01/monodromy/schur-obstructions.pdf)：给定任意一张有限的 Schur 维数清单，即使再匹配全部普通混合张量矩，也会有不同根系的几何例子无法区分。清单先固定，例子随之改变；不假设完整维数数据相同。
+
 - [跨张量层的偏迹 / A missing tensor arrow](publications/2027-01-01/monodromy/tensor-arrows.pdf)：用阿贝尔簇的一阶上同调给出两组例子。即使逐层保留所有指定代数结构，补上第二层到第一层的一条完整偏迹仍能看出差异。不是对所有张量系统的最小次数断言。
 
 - [统一的有限维检验 / Uniform finite witnesses](publications/2027-01-01/geometry/UniformFiniteWitnesses.pdf)：固定有限群与目标维数上界后，一个光滑、单连通的仿射源可同时检验任意有限标签集。检验的是连续相容构型，不是代数变形的充分条件。采用经典[表示球面障碍](https://ir.library.osaka-u.ac.jp/repo/ouka/all/67005/ojm54_04_647.pdf)，不动点比较应用 [Miller 定理](https://math.mit.edu/~hrm/papers/miller-sullivan-conjecture.pdf)。
@@ -43,7 +45,7 @@
 
 ### 复核中 · In review
 
-- 不变量数据：保留指定的置换、乘法与收缩映射后，有限层数据恢复导出群根数据的论证通过两路独立 AI 初审。限制的是保留的层数，允许在层内重复运算。高阶 Casimir 的计算已有 [Isaev §4.1.1](https://arxiv.org/pdf/2601.01612#page=30) 等先例。仅保留维数不足的反例已写成八页配套稿并重编，仍待整稿复核。
+- 不变量数据：保留指定的置换、乘法与收缩映射后，有限层数据恢复导出群根数据的论证通过两路独立 AI 初审。限制的是保留的层数，允许在层内重复运算。高阶 Casimir 的计算已有 [Isaev §4.1.1](https://arxiv.org/pdf/2601.01612#page=30) 等先例。正向重建论证正在整合全文。
 - 正则标记的推广：联合几何例子已通过首轮数学复核。单个辛群因子的大像结论已有 [Weiss 等相关工作](https://arxiv.org/abs/1802.08537)，不另计为发现。当前保留不同几何来源的标记如何联合区分各因子这一问题。
 - 多余维变形：已找到固定覆盖的候选例。[扭线丛的已有构造](https://webusers.imj-prg.fr/~mathieu.florence/Versal_Torsors.pdf#page=16)覆盖部分存在性问题。在固定目标上把代数障碍传回特殊纤维的简化证明已通过独立数学检查，不要求移动投影在一般纤维上是有限映射。连续与代数所需附加坐标数的差距可任意大的推论也通过了独立初审。含特征类关系附录的整稿已重编并通过首轮独立审查。另在检查当所有二元符号线丛都平凡时，固定奇素数次覆盖能否给出类似差距。
 - 伴随表示：[Boxer–Calegari–Gee–Pilloni 定理 2.7.3](https://www.ma.imperial.ac.uk/~gboxer/abeliansurfacesmodular.pdf#page=35) 已覆盖平行权二、平凡中心特征的二次扩域情形，不计为新结果。混合签名二次扩域的秩二整稿通过两路独立 AI 数学检查，正核对定稿与引文。结论限于固定有限例外集外的良素位匹配及绝对不可约性。不声称已得到目标处的 de Rham 性质。二次扭曲分离已有 [Berger–Harcos](https://arxiv.org/abs/0707.1338) 和 [Mok](https://arxiv.org/abs/1109.5392) 的先例。

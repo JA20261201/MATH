@@ -1,0 +1,663 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\SO}{\operatorname{SO}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\End}{\operatorname{End}}
+\title{Finite Schur tests with all tensor moments\\
+\large A geometric obstruction for semisimple root recovery}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The complete ambient dimension datum of a faithful connected
+semisimple group determines its Lie algebra. We show that the
+ordinary mixed tensor moments, even in all degrees, do not turn
+any fixed finite repertoire of Schur dimensions into a uniform
+root-recovery test. Starting from a known explicit pair of equal
+trace laws on different connected semisimple groups, we use
+diagonal repetitions and independent products to cancel all mixed
+power-trace moments involving at most a prescribed number of
+power-trace factors, without any bound on the lengths of those
+powers. The two resulting represented groups have the same rank,
+dimension and integral formal character but different root systems.
+They are realized by actual pure weight-zero geometric compatible
+systems over a common number field for each cutoff. A simultaneous
+moduli construction ensures the required independence even of
+repeated simple types, including the four-dimensional orthogonal
+multiplicity space of a quaternionic abelian variety. The
+obstruction concerns numerical, not marked tensor maps or
+place-indexed Frobenius polynomials.
+\end{abstract}
+
+\section{The finite observation problem}
+
+Let \(V\) be a faithful representation of a connected semisimple
+group \(G\) over an algebraically closed field of characteristic
+zero. Define
+\[
+ M_{a,b}(G,V)=\dim\bigl(V^{\otimes a}\otimes
+                           (V^\vee)^{\otimes b}\bigr)^G .
+\]
+For partitions \(\lambda,\mu\) the corresponding mixed Schur
+observation is
+\[
+ d_{\lambda,\mu}(G,V)
+   =\dim\bigl(\mathbb S_\lambda V\otimes
+                       \mathbb S_\mu V^\vee\bigr)^G .
+\]
+Empty partitions are allowed. The size of a repertoire is
+independent of \(\dim V\): in particular its partitions are fixed.
+This is different from using a variable prescription such as the
+top exterior power of a representation whose rank is growing.
+
+Choose a compact form of \(G\); the numerical invariants agree
+with those of unitary representations by characteristic-zero
+representation theory. Put \(p_j(g)=\Tr_V(g^j)\) for nonzero
+integers \(j\), so \(p_{-j}=\overline{p_j}\) on the compact form.
+If \(\sigma\in S_a,\tau\in S_b\), the trace of
+\((\sigma,\tau)\) on the mixed invariant space equals
+\[
+  \int_G
+      \prod_{c\text{ cycle of }\sigma}p_{|c|}(g)
+      \prod_{e\text{ cycle of }\tau}p_{-|e|}(g)\,dg .
+ \tag{1}\label{cycle}
+\]
+Here and below Haar measures are probability measures and the
+integral denotes the compact form. To see this formula take the
+trace of the Haar projection multiplied by the place permutations:
+tracing a permutation of tensor slots contracts a matrix product
+around each cycle. The identity permutations in \eqref{cycle}
+give \(M_{a,b}\), while all the permutation traces at fixed
+\(a,b\) determine \(d_{\lambda,\mu}\) by Schur--Weyl duality.
+
+Ordinary mixed moments thus only record the law of \(p_1\);
+the complete ambient dimension datum records substantially more.
+Larsen--Pink \cite[Theorem 1]{LP} prove Lie algebra recovery from
+the complete ambient invariant dimensions in the semisimple case.
+Their finite-list question for fixed rank is distinct from a
+uniform bound on the degree of the tests as the faithful mother
+varies. This note concerns the latter even with all \(M_{a,b}\)
+retained.
+
+\begin{theorem}\label{main}
+For every integer \(D\ge1\) there are faithful pure weight-zero
+geometric compatible systems, over one number field for each \(D\),
+with connected semisimple arithmetic images \(G_L,G_R\), such that:
+\begin{enumerate}
+\item their dimensions, group ranks, Lie algebra dimensions
+and integral formal characters are the same, but their
+absolute root systems are different;
+\item \(M_{a,b}\) agree for every \(a,b\ge0\);
+\item the traces \eqref{cycle} agree for every pair of permutations
+having at most \(D\) cycles in total, with no bound on the
+individual cycle lengths.
+\end{enumerate}
+In particular their mixed Schur dimensions agree whenever
+\(|\lambda|+|\mu|\le D\), and any fixed finite list of mixed
+Schur tests can be defeated. The comparisons are of actual
+geometric groups and their numerical invariants at every
+coefficient prime, after a common finite extension of the
+base field.
+\end{theorem}
+
+The absolute group \(G\) throughout is the faithful \emph{image},
+not a covering group before removal of a central kernel. An
+integral formal character here means the multiset of weights
+in the actual character lattice of a maximal torus. Equality
+of it does not identify the roots.
+
+\section{The starting pair and its precise input}
+
+We use the publicly archived trace-law identity in
+\emph{Equal tensor-invariant counts for different connected
+semisimple groups} \cite[Sections 2--3]{ETM}. We recall exactly
+the pair used here. For the natural representations of
+\(B_r=\SO_{2r+1}\), \(C_r=\Sp_{2r}\) and \(D_r=\SO_{2r}\),
+write \(P\) for the sum of exterior powers, using degrees
+\(0,\ldots,r\) in type \(B\) and all degrees in types \(C,D\).
+In this notation \(D_2=\SO_4\).
+On the following rows take the external product of the three
+\(P\)'s, then the negative eigenspace \(P^-\) of the central
+element negating precisely the indicated natural blocks.
+Finally tensor with an independent standard two-dimensional
+\(\SL_2\) representation \(F\).
+\[
+\begin{array}{c|ccc|l}
+ &\text{first}&\text{second}&\text{third}&
+          \text{negated blocks}\\ \hline
+ L&B_2&C_3&D_2&C_3,D_2\\
+ R&D_4&C_1&D_2&D_4,C_1
+\end{array}
+\]
+Call the resulting represented compact groups and mothers
+\(L,R\). Both mother dimensions are \(n_0=4^7=16384\);
+their faithful groups are the indicated products modulo the
+simultaneous row sign and \(-I_F\). In fact the natural module
+of each negated block occurs separately in \(P^-\), forcing
+the same scalar sign on these blocks if the tensor action
+is trivial. Products of their modules with the remaining
+natural module occur as well, forcing the remaining factor
+to be the identity. The kernel after adjoining \(F\) is
+therefore precisely that order-two subgroup. The types of
+the two faithful groups are respectively
+\[
+           B_2+C_3+3A_1,\qquad D_4+4A_1 .
+ \tag{2}\label{types}
+\]
+Both ranks are eight and Lie dimensions forty.
+
+The input from \cite[Section 3]{ETM} is the parity-refined
+trace identity: the coordinates consisting of the exterior-product
+character and its translate by the indicated central sign have
+equal joint moments on the two rows. It implies equality of the
+ordinary trace law of \(P^-\), and tensoring with the independent
+factor \(F\) preserves this equality. The cited proof uses
+the Jacobi/Selberg integral for the two endpoint trace
+characters; in this \(r=2\) specialization the relevant
+numerator index multiset equality is
+\([1,3]\sqcup[0,1]=[0,3]\sqcup[1,1]\), with the same
+remaining indices and denominators. Thus the equality here
+is an exact identity, not a finite computation or extrapolation
+of a sample. Compact trace variables are bounded, so equality
+of all moments gives equality in law.
+
+For additional precision the integral formal character can
+be read without the integration identity. Order the seven
+reciprocal torus coordinates \(x_i\) with the five negated
+coordinates first; use \(y\) for the last \(\SL_2\) coordinate.
+The character lattice of either faithful torus is
+\[
+ \{(a_1,\ldots,a_7,c)\in\Z^8:
+                   a_1+\cdots+a_5+c\equiv0\pmod2\}.
+\]
+On that lattice the common character is
+\[
+ \frac{y+y^{-1}}{2}
+ \left\{\prod_{i=1}^7(2+x_i+x_i^{-1})
+   -\prod_{i=1}^7(2+\epsilon_i(x_i+x_i^{-1}))\right\},
+ \quad
+ \epsilon_i=\begin{cases}-1&i\le5,\\1&i>5.\end{cases}
+ \tag{3}\label{formal}
+\]
+Indeed each full exterior sum in a reciprocal pair has factor
+\(2+x_i+x_i^{-1}\); for the odd orthogonal group the middle
+truncation gives that same product after deleting the extra
+weight-one factor by exterior duality. Translating by the row
+sign changes the indicated coordinates to their negatives.
+Projecting to the negative eigenspace takes half their
+difference. The parity condition in the displayed lattice is
+exactly the central quotient condition.
+
+The reference \cite{ETM} also gives a number-field realization
+of these two rows at a chosen odd prime. For Theorem~\ref{main}
+we need more: an arbitrary prescribed number of independent
+copies of the connected groups, even when some factors have
+the same simple type. The next section's amplification will
+repeat a single representation diagonally \emph{inside} a
+block, but it needs independent factors \emph{between} blocks.
+We supply this geometric independence separately in Section 4.
+
+\section{A uniform finite-cycle cancellation}
+
+For \(1\le t\le D+1\) put
+\[
+                c_t=(-1)^{t+1}\binom{D+1}{t}.
+\]
+Make \(|c_t|\) independent blocks of size \(t\) for each \(t\).
+A size-\(t\) block is a direct sum of \(t\) copies of one
+row representation, with that single row group acting
+diagonally. On the first side use \(L\) when \(c_t>0\) and
+\(R\) otherwise; on the second reverse the choices.
+The actions on distinct blocks are independent, giving
+faithful direct sums of representations of products.
+By equality of the trace laws on the original rows, ordinary
+trace laws agree on size-\(t\) blocks, and then on their
+independent sums. Consequently every \(M_{a,b}\) agrees.
+
+To check the stronger conclusion, let \(J\) be an arbitrary
+finite list of nonzero signed integers. For either original
+row \(X=L,R\) use the multivariate formal series
+\[
+ {\cal K}_X(u)=\log\mathbb E_X
+              \exp\left(\sum_{j\in J}u_jp_j(X)\right).
+\]
+The formal logarithm exists because the constant term is one.
+For independent direct sums these series add, and a diagonal
+repetition \(t\) replaces \(u\) by \(tu\), since
+\(p_j\) scales by \(t\) for every nonzero \(j\), positive or
+negative. Thus the difference of the two new series in
+homogeneous degree \(h\) is
+\[
+       [ {\cal K}_L-{\cal K}_R ]_h
+                          \sum_{t=1}^{D+1} c_t t^h .
+\]
+For \(1\le h\le D\) the sum is zero by the
+\((D+1)\)-st finite difference of \(t^h\) (the term \(t=0\)
+is zero). Formal exponentiation gives equal joint power-trace
+moments of total degree at most \(D\) in these variables.
+There is no dependence of this construction on the values
+of the indices \(j\); hence take \(J\) to contain all cycle
+lengths occurring in any specified instance of \eqref{cycle}.
+This proves the claimed equality for every pair of permutations
+with at most \(D\) cycles. In particular the coefficient
+identities via Schur--Weyl give all the stated finite Schur
+tests. Any finite composition of fixed ordinary mixed Schur
+constructions is covered as well by bounding its expanded
+mixed tensor degree and expressing it in the characters of
+the ambient tensor group.
+
+The finite difference at degree zero instead gives
+\(\sum_{t=1}^{D+1}c_t=1\). Thus the difference of the lists
+of roots is exactly one copy of the difference in \eqref{types},
+not zero. Both mother dimensions are
+\(n_0(D+1)2^D\) because \(\sum_t t|c_t|=(D+1)2^D\).
+There are \(2^{D+1}-1\) independent blocks on each side,
+all with rank eight and Lie dimension forty. The torus
+lattices and weight configurations are identical block by
+block by \eqref{formal}, also after repetition, so their
+direct sum formal characters agree integrally. This proves
+the numerical and group-theoretic assertions of
+Theorem~\ref{main}. Notice the difference in quantifiers:
+the full dimension data of a fixed pair cannot agree here
+by Larsen--Pink, and the construction varies with \(D\).
+
+\section{Independent geometric factors over number fields}
+
+We give the geometric input needed for the numerous independent
+blocks. Only symplectic varieties and the quaternionic
+multiplicity modules of dimensions four and eight are needed.
+All products in this section are finite; their number can
+depend on \(D\).
+
+\begin{lemma}\label{geo}
+Over one number field one can choose any prescribed finite
+list of independent polarized abelian varieties of the following
+types, with repetitions allowed:
+\begin{itemize}
+\item abelian varieties of dimension \(a\ge1\) whose derived
+group acts as the natural \(\Sp_{2a}\);
+\item principally polarized abelian varieties of dimension
+\(2m\), for \(m=2,4\), with a definite quaternion action and
+derived image acting as two copies of the natural
+\(\SO_{2m}\).
+\end{itemize}
+After one common finite extension, the joint connected
+\(\ell\)-adic image at every coefficient prime has the product
+of the stated derived factors, with no diagonal identifications
+between copies, and just one continuous weight scalar.
+Statements about split representations may be made over
+the coefficient algebraic closures.
+\end{lemma}
+
+\begin{proof}
+\emph{Moduli and integral actions.}
+Use a self-dual integral symplectic lattice
+\((\Lambda,\psi)\) and a compatible real complex structure
+\(J\), meaning \(J^2=-1\), \(\psi\) is \(J\)-invariant and
+\(\psi(x,Jx)>0\) for \(x\ne0\).
+For the symplectic input take the usual rank-\(2a\) lattice
+and no extra automorphisms. For the quaternionic input put
+\(\mathcal D=(-1,-1)_\Q\), with quaternion generators
+\(i,j,k=ij=-ji\). Use row vectors in \(\mathcal D^m\),
+conjugate transpose denoted by \(*\), and put
+\[
+ C=\operatorname{diag}(i,i+j,i,\ldots,i),\qquad
+ \psi(x,y)=\operatorname{Re}(xCy^*),\qquad
+ Jx=x\operatorname{diag}(i,(i+j)/\sqrt2,i,\ldots,i).
+ \tag{4}\label{lattice}
+\]
+These formulas define an alternating form and compatible
+complex structure: the value of \(\psi(x,Jx)\) is the
+sum of squared quaternion norms with coefficients
+\(1,\sqrt2,1,\ldots,1\). Left multiplication by
+the eight quaternion units
+\(\mathcal F=\{\pm1,\pm i,\pm j,\pm k\}\)
+commutes with \(J\) and preserves \(\psi\).
+Its rational span gives the \(\mathcal D\)-action.
+On the original integral lattice
+\((\Z+\Z i+\Z j+\Z k)^m\), the \(i\) form is unimodular
+and the \(i+j\) block has determinant four and elementary
+divisors \(1,2\) (one matrix entry is a unit).
+Thus the discriminant group for the full form is
+\((\Z/2)^2\) with its nonsingular alternating pairing.
+The \(2\)-group \(\mathcal F\) has a fixed nonzero vector
+there, since there are three nonzero vectors. Its span is
+maximal isotropic; taking the inverse image yields an
+\(\mathcal F\)-stable self-dual overlattice. Retain that
+lattice, so the moduli below are principal.
+
+Work in fine Siegel moduli with full symplectic level
+\(N\ge3\) over \(\Q(\zeta_N)\), with analytic model
+\(\Gamma(N)\backslash\mathfrak H_g\) and universal abelian
+scheme. The standard moduli theorem and uniformization may
+be used here; see for example \cite[Section 6]{LeF}.
+In the quaternionic case use the fixed locus of the finitely
+many algebraic level changes induced by \(\mathcal F\).
+Take the geometric component through the point \eqref{lattice},
+over a number field of definition, enlarging it as necessary.
+The fixed locus is smooth in characteristic zero by local
+linearization of a finite action. Fine moduli identifies a
+level-fixed point with its unique lift of the changed level
+structure, giving the corresponding finite automorphisms of
+the universal family on this component. At the chosen
+point these are the prescribed ones; their types on homology
+persist locally in the markings. This also treats \(-I\):
+its level action on the moduli space is trivial and its
+universal-fibre action is the usual sign. A common finite
+extension of the fields of definition for all the components
+suffices.
+
+Let \(H_0\) be the identity component of the centralizer of
+\(\mathcal F\) in the rational symplectic group (the whole
+symplectic group for the first type). For each
+\(\gamma\in\Gamma(N)\cap H_0(\mathbb R)^0\), a real path in
+\(H_0(\mathbb R)^0\) from \(1\) to \(\gamma\) transports the
+chosen complex structure to one representing the same point
+of the level moduli. The whole path has the prescribed
+finite symmetries, so it gives a loop in our component.
+Its homology action is \(\gamma\) or its inverse depending
+on the marking convention. This gives an explicit supply of
+monodromy and avoids assuming independence for unrelated
+quaternionic specializations.
+
+\smallskip
+\emph{The two orthogonal centralizers and their density.}
+Over \(\Q(\mathrm i)\), where \(\mathrm i^2=-1\), represent the
+quaternions by
+\(i=\operatorname{diag}(\mathrm i,-\mathrm i)\) and
+\(j=B=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)\).
+Quaternion conjugation is \(M\mapsto B^{-1}M^tB\).
+On the multiplicity space of dimension \(2m\) the remaining
+form is symmetric, with blocks \(cB^{-1}\) for the diagonal
+entries \(c\) of \(C\), up to a common scalar. This follows
+from
+\(\operatorname{Re}(xc\bar y)=
+\frac12\operatorname{tr}(xcB^{-1}y^tB)\).
+Their determinants are the reduced norms of the entries of
+\(C\). The other dimension-two factor is the fixed symplectic
+quaternion module. Hence \(H_0\) has absolute type
+\(\SO_{2m}\), acting by its natural module twice.
+For \(m=4\) the Lie algebra is absolutely simple. For \(m=2\)
+the determinant of the symmetric multiplicity form is
+\(2\) modulo squares in \(\Q(\mathrm i)\), which is nonsquare.
+On \(\Lambda^2\Q(\mathrm i)^4\) the operator given by the
+volume pairing relative to the induced symmetric form has
+square the inverse determinant (with the chosen volume) and
+trace zero. Its two three-dimensional eigenspaces over the
+algebraic closure are the two simple ideals of
+\(\mathfrak{so}_4\) and are interchanged over \(\Q(\mathrm i)\).
+Therefore this rational Lie algebra is \(\Q\)-simple.
+This point prevents the argument from overlooking one
+absolute \(A_1\) ideal of the four-dimensional orthogonal
+space.
+
+We exhibit an infinite arithmetic isometry, also for \(m=2\).
+On the first two coordinates put \(C'=\operatorname{diag}(i,i+j)\),
+\[
+ X=\begin{pmatrix}0&1\\-1-k&0\end{pmatrix},\quad
+ s_0=-I-X^2=kI,\qquad u=s_0+X .
+\]
+For \(M^\dagger=C'M^*(C')^{-1}\) direct multiplication gives
+\(X^\dagger=-X\), \(s_0^\dagger=s_0\), and \(u u^\dagger=s_0\).
+Since \(s_0\) commutes with \(u\), the fourth power of \(u\)
+is a right isometry with integral inverse (already
+\(u^\dagger s_0^{-1}\) is integral).
+In the commutative subfield \(k\mapsto\mathrm i\) its eigenvalues
+before taking the fourth power are
+\(\mathrm i\pm\sqrt{-1-\mathrm i}\).
+Their half-difference has modulus \(2^{1/4}>1\), so at
+least one has modulus greater than one and their isometric
+fourth powers have infinite projective order.
+Extend by identity for \(m=4\).
+A power preserves the chosen overlattice by the finiteness
+of its discriminant group; further powers enter the real
+identity component and principal level. The usual integral
+symplectic transvection plays the same role in the
+symplectic case.
+
+The rational Cayley map \(Z\mapsto(1-Z)(1+Z)^{-1}\) on
+the skew-adjoint commutant is a birational chart at the
+identity of \(H_0\), with inverse of the same form.
+Thus \(H_0(\Q)\) is Zariski dense. It commensurates the
+integral arithmetic subgroup just used: rational lattice
+changes give commensurable integral stabilizers and
+taking level and real identity component changes only
+finite index. The identity component of the Zariski
+closure of that arithmetic subgroup is consequently
+normal in \(H_0\) and defined over \(\Q\).
+Its projection to the adjoint group is positive-dimensional
+by our exhibited infinite-order elements. Simplicity over
+\(\Q\) now yields the entire derived Lie algebra. Thus the
+geometric monodromy is dense in each indicated isometry
+group. The argument includes both absolute ideals of the
+\(\SO_4\) centralizer, rather than presuming density on a
+compact real factor.
+
+\smallskip
+\emph{Independence and specialization.}
+Take the product of as many moduli components of each type
+as prescribed, using a separate factor for every intended
+independent input. On the product, loops varying just
+one component give the product of the full derived groups
+in the joint geometric image. Fix an odd prime \(\ell_0\)
+splitting the displayed quadratic algebra. Comparison of
+Betti and étale homology gives the same lower bound there:
+Zariski density of rational matrices in their rational
+algebraic group is preserved under characteristic-zero
+extension, by linear relations among monomials degree by
+degree. The endomorphisms give the corresponding upper
+bound by the indicated similitude centralizers.
+
+To retain this independence at a number-field point, let
+\(\Gamma\) be the joint arithmetic \(\ell_0\)-adic image of
+the integral local systems on the product. Choose an
+open normal finitely generated pro-\(\ell_0\) subgroup \(P\)
+of \(\Gamma\), as for any compact \(\ell_0\)-adic matrix
+group (one can use sufficiently deep congruence subgroups).
+Its Frattini subgroup
+\(\Phi(P)=\overline{P^{\ell_0}[P,P]}\) is open and
+characteristic in \(P\). If a closed subgroup of \(\Gamma\)
+surjects onto \(\Gamma/\Phi(P)\), its intersection with
+\(P\) surjects onto \(P/\Phi(P)\) and hence equals \(P\)
+by the Frattini property; the subgroup is all of \(\Gamma\).
+The finite quotient is realized by a connected finite étale
+cover of the product base. On a dense affine open use
+Noether normalization, shrink to obtain a finite étale map
+to an open of affine space, and apply Hilbert irreducibility
+to the composite finite cover. There is a fibre consisting
+of one closed point in this composite; the intermediate
+fibre is then also a closed point. On the associated
+regular torsor the specialized Galois image acts transitively,
+hence surjects onto the whole finite quotient.
+The Frattini property gives the full joint \(\ell_0\)-adic
+image at that number-field point. This applies to the
+entire prescribed product at once. All subsequent finite
+base extensions preserve its algebraic identity component.
+
+\smallskip
+\emph{The weight direction and other primes.}
+On \(H^1\) the common similitude is the infinite Tate
+character \(T=\Q_\ell(-1)\). The connected simultaneous
+similitude centralizer for these symplectic and quaternionic
+blocks has exactly the product of their isometry groups
+and one scalar direction. This is an upper bound both
+for the connected \(\ell_0\)-adic monodromy and, by the
+rational endomorphisms and polarizations, for the
+Mumford--Tate group of the product. Deligne's inclusion
+of connected abelian-variety monodromy in the
+Mumford--Tate group, followed by the product derived
+lower bound and the nontrivial infinite multiplier, shows
+equality of those connected groups at \(\ell_0\) over
+the comparison algebraic closure.
+Apply the one-prime Mumford--Tate theorem for abelian
+varieties of Larsen--Pink \cite[Theorem 4.3]{LPAV} to
+this product abelian variety. It gives the same equality
+at every prime, without an assumed general
+Mumford--Tate conjecture. The common connectedness field
+of abelian varieties is independent of \(\ell\), by
+Serre's theorem (see \cite{SZ}); pass to that finite field
+extension and define the indicated endomorphisms there.
+The joint images are then connected at all primes, and
+the constructions give precisely the claimed independent
+derived factors and one weight scalar.
+\end{proof}
+
+This lemma is a simultaneous form of the geometric supply
+needed here. Definite quaternionic Jacobians with known
+Mumford--Tate groups also occur in the work of
+Cantoral-Farf\'an--Lombardo--Voight \cite[Theorem 1.2.4]{CLV};
+using that existence theorem on individual varieties alone
+would not prove independence between repeated orthogonal
+factors. The product-moduli argument above is used precisely
+for that independence.
+
+\section{Actual compatible realizations of the rows}
+
+We now apply Lemma~\ref{geo} to all the factors of all the
+independent blocks used in Section 3, on both sides at once.
+After splitting a quaternionic action over the coefficient
+algebraic closure, write \(Q_g\) for its natural
+orthogonal multiplicity space of dimension \(g\), so that
+\(H^1\) of the corresponding abelian \(g\)-fold is two
+copies of \(Q_g\); here \(g=4,8\).
+A rank-one idempotent of the split quaternion algebra
+cuts the indicated space on \(H^1\), whose induced
+symmetric polarization has multiplier \(T\).
+Use the following realizations of the two row inputs:
+\[
+\begin{array}{c|c|l|c}
+ &\text{type}&\text{natural realization}&\text{weight}\\\hline
+ L&B_2&(\Lambda^2_{\rm prim} H^1
+       \text{ of an abelian surface})\otimes T^{-1}&0\\
+ L&C_3&H^1\text{ of a threefold}&1\\
+ L&D_2&Q_4&1\\
+ R&D_4&Q_8&1\\
+ R&C_1&H^1\text{ of an elliptic curve}&1\\
+ R&D_2&H^1(E_2)\otimes H^1(E_3)\otimes T^{-1}&0\\
+ \text{both}&F&H^1\text{ of a separate elliptic curve}&1
+\end{array}
+\]
+The primitive exterior square of the symplectic surface
+standard has dimension five and gives the natural
+\(\SO_5\) image. The tensor product of two independent
+symplectic elliptic standards has symmetric form and
+gives the natural \(\SO_4\) image, with diagonal sign
+kernel. Each appearance of a listed factor in a different
+independent block uses its own independent inputs, as
+secured by the lemma.
+
+On the initial weight-one representations the connected
+centre acts by scalars whose squares are all \(T\).
+Since characters of a connected torus with square one
+are trivial, these scalar characters are the same.
+The common centre consequently acts trivially on the
+two weight-zero natural realizations in the table.
+Exactly the row's indicated negated natural blocks have
+weight one. Form each exterior-product summand in the
+row using a triple of exterior degrees, keeping it if the
+sum \(d\) of the degrees of the weight-one blocks is odd.
+Tensor with the indicated \(F\) factor and twist by
+\(T^{-(d+1)/2}\). This uses an integer Tate twist, cancels
+the entire continuous centre and gives weight zero.
+Taking their direct sum realizes precisely \(P^-\boxtimes F\)
+on the product of derived groups. Thus the faithful
+images and torus lattice are exactly the groups and
+lattices of \eqref{types}--\eqref{formal}.
+Different independent blocks have independent resulting
+derived images. Repetition within a block means taking
+the same direct summand \(t\) times, with diagonal action,
+as required for the finite-difference proof.
+
+These are actual compatible systems. Fix a coefficient
+number field splitting the quaternion action.
+At good places the full \(H^1\) polynomials are compatible
+and pure of weight one. On \(Q_g\) the polynomial is
+the unique monic square root (in the ordinary monic
+characteristic-polynomial convention) of the full
+\(H^1\) characteristic polynomial, because the splitting
+endomorphisms commute with Galois and the two
+multiplicity copies are isomorphic. The quaternion
+idempotents over the fixed splitting number field provide
+the actual subspaces at every coefficient comparison.
+The primitive exterior-square complement is given by
+the polarization and its contraction, exterior powers by
+the ordinary alternating projectors, and the tensor
+products and Tate lines by actual cohomological
+constructions. All their good-place characteristic
+polynomials are therefore compatible. Inserting suitable
+powers of \(H^2(\mathbb P^1)=T\) and compensating integral
+Tate twists places all the summands, if desired, in a
+common multidegree total of Tate-twisted cohomology.
+No new-prime companion existence theorem is used.
+This completes Theorem~\ref{main}.
+
+\section{Scope}
+
+The original trace-law identity is the indispensable starting
+input, cited in \cite{ETM}. We do not claim that equality of
+trace moments between different connected semisimple groups
+is new, nor do we claim a new Jacobi integral, moduli theorem,
+or general independence theorem for abelian varieties.
+The increment is the finite-cycle cancellation that works
+simultaneously for arbitrary fixed Schur degree on top of
+\emph{all} ordinary tensor moments, while retaining actual
+geometric systems. In our construction rank grows by adding
+independent factors; it makes no claim of growing simple
+ranks or of irreducible mothers. These are reducible
+semisimple examples, not reductive central-torus ambiguities.
+The semisimple rigidity from the full ambient dimension
+datum is not contradicted.
+
+The ordinary compact trace law has no common element labels.
+In particular these examples do not have the same indexed
+Frobenius polynomials over their common number field;
+semisimple equality of indexed polynomials at one coefficient
+comparison would imply isomorphism by Chebotarev and
+Brauer--Nesbitt. Nor is a bounded diagram of actual
+tensor products, evaluations and contractions determined by
+the numerical observations in this theorem. Supplying such
+maps is a different problem. No priority claim is made
+beyond the explicit deduction described above.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{ETM} \emph{Equal tensor-invariant counts for different
+connected semisimple groups}, companion study, Sections 2--4.
+\href{https://github.com/JA20261201/MATH/blob/a9ee10af7ee2e705d2296a6454b87293b6bf4097/publications/2027-01-01/monodromy/equal-tensor-moments.pdf}{Archived PDF (fixed revision)}.
+
+\bibitem{LP} M. Larsen and R. Pink,
+Determining representations from invariant dimensions,
+\href{https://people.math.ethz.ch/~pink/ftp/LP1.pdf}{author copy}.
+\bibitem{LPAV} M. Larsen and R. Pink,
+Abelian varieties, \(\ell\)-adic representations, and
+\(\ell\)-independence,
+\href{https://people.math.ethz.ch/~pink/ftp/LP3.pdf}{author copy},
+Theorem 4.3.
+\bibitem{CLV} V. Cantoral-Farf\'an, D. Lombardo and J. Voight,
+Monodromy groups of Jacobians with definite quaternionic multiplication,
+\href{https://arxiv.org/pdf/2303.00804v3}{arXiv:2303.00804v3},
+Theorem 1.2.4.
+\bibitem{LeF} S. Le Fourn,
+A ``tubular'' variant of Runge's method in all dimensions,
+with applications to integral points on Siegel modular varieties,
+\href{https://arxiv.org/pdf/1611.09054}{arXiv:1611.09054}.
+\bibitem{SZ} A. Silverberg and Yu. G. Zarhin,
+Connectedness extensions for abelian varieties,
+\href{https://arxiv.org/pdf/alg-geom/9603002}{arXiv:alg-geom/9603002}.
+\end{thebibliography}
+\end{document}
