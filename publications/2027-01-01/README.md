@@ -34,6 +34,7 @@ These are working manuscripts, not journal publications. Read the hypotheses in 
 | [固定素数下的忠实覆盖分离](geometry/FaithfulMixedExponentSeparators.pdf) | Faithful finite monodromy · [TeX](geometry/FaithfulMixedExponentSeparators.tex) | 8 | 两生成 p 群忠实正则作用，连续分离秩至多 4 而代数秩无界；固定秩的平凡丛不能替代可变向量丛。 |
 | [有限层与离散扩张的截面判据](geometry/DiscreteInflationCriteria.pdf) | Discrete section criteria V2 · [TeX](geometry/DiscreteInflationCriteria.tex) | 9 | 在指定有限 p 群核及低阶同伦条件下，任意高骨架上的截面存在性等价于离散扩张上的整体截面存在性。 |
 | [非中心核与交换子障碍](geometry/TransporterInflationCriteria.pdf) | Fusion and transporters · [TeX](geometry/TransporterInflationCriteria.tex) | 8 | 核上可分离且共轭相容仍可能不够；二维行列式平凡的情形有精确判据。 |
+| [分量交换子与任意秩分离](geometry/ComponentCommutatorWidths.pdf) | Component commutators · [TeX](geometry/ComponentCommutatorWidths.tex) | 10 | 对核自由作用的标签给出行列式平凡分离判据。同一覆盖上连续最小秩 n+1、代数最小秩 n²。 |
 
 补充证明 · [二幂阶核的变形塔分类 / Two-primary towers](geometry/TwoPrimaryTowers.md). This is a supplement to the punctured-curve paper, not a separate submission.
 
@@ -67,6 +68,7 @@ These are working manuscripts, not journal publications. Read the hypotheses in 
 | [非连通分量与必须联合的好位](monodromy/component-isotropic-certificates.pdf) | Componentwise certificates · [TeX](monodromy/component-isotropic-certificates.tex) | 11 | 在六维几何例子里，每个单独好位都不够，而 7、19 两处联用即可。 |
 | [极化行列式检验要用多少个好素数](monodromy/unbounded-certificate-places.pdf) | Unbounded certificate sizes · [TeX](monodromy/unbounded-certificate-places.tex) | 9 | 每个 k≥2 都有恰需 k+1 个好素数的有理兼容系；维数随 k 线性增加，权重不固定。 |
 | [权重二上同调中的联合检验](monodromy/fixed-weight-certificate-places.pdf) | Weight-two certificates · [TeX](monodromy/fixed-weight-certificate-places.tex) | 9 | 每个例子由同一代数对应从一个阿贝尔簇的二次上同调中选出；允许基域和系数域变化。 |
+| [符号环面上的两处判据](monodromy/sign-orbit-certificates.pdf) | Reciprocal sign orbits · [TeX](monodromy/sign-orbit-certificates.tex) | 10 | 指定权重二环面类中无四元符号关系时，有限证书存在便至多需要两处。六维例子达到上界。 |
 
 ### 补录的早期手稿 · Earlier companion manuscripts
 
