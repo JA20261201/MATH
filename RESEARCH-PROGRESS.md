@@ -10,6 +10,8 @@
 
 ### 已复核 · Checked
 
+- [有限 p 群覆盖的最小分离秩 / Finite p-group covers](publications/2027-01-01/geometry/FiniteGroupSeparators.pdf)：在充分高维的 Godeaux–Serre 模型上，自由选择连续复向量丛仍不能优于群表示给出的代数构造。对固定的有限 p 群，一个维数门槛适用于所有有限标签集。非交换 Heisenberg 群的连通正则覆盖需要 pᵃ 维，而分别拉回到任意初等阿贝尔子群时至多需要 a+1 维（奇素数 p，不限行列式）。没有给出一般门槛的数值，亦不推广到所有底空间。
+
 - [分次 Lie 模的双支撑与陪集归约 / Graded Lie modules](publications/2027-01-01/monodromy/two-support-modules.pdf)：全局作用有统一幂零界，当且仅当支撑内指定的完整子群陪集块上的对应限制作用都有统一界。只给定单位次作用界时，普遍成立的充要条件是模支撑不含任一允许非单位次数的完整循环轨道。文中与 [Moens 同支撑结果](https://arxiv.org/pdf/1605.05090#page=16) 区分，算术推论需要实际 Frobenius 的信息，不能仅从半单化数据推出。
 
 - [变动向量丛与行列式约束 / Varying vector targets](publications/2027-01-01/geometry/VaryingVectorTargets.pdf)：给定目标丛的变形时，一般纤维可分离与特殊纤维可分离是不同条件，文中给出两个方向的反例。若可自由选择行列式平凡的秩二目标丛，则连通固有复基底上的连通非平凡有限 étale 覆盖可分离，当且仅当它是 Galois 覆盖且覆盖变换群可嵌入 SL₂(C)。
@@ -71,9 +73,10 @@
 
 ### 复核中 · In review
 
-- 有限 p 群：正在测试不要求交换性的分离秩公式，并检验逐个限制到初等阿贝尔子群是否会低估整体所需的秩。
+- 非连通单值群：正在核查各分量的实际 Frobenius 半单密度，以及只比较半单化数据时遗漏的信息。
 
-- 向量丛分离秩：正在核对高维光滑射影模型上，任意初等阿贝尔群有限集的分离问题能否完全归结为线性表示问题。这里只讨论特定模型，不推断所有底空间都满足同一公式。
+
+- 初等阿贝尔群的有效维数界：用陈类和 Steenrod 运算给出另一条证明，正在核对排版后的手稿。
 
 
 - 半单化与扩张：对照 [Zou 命题 2.2](https://www.math.uni-bielefeld.de/~hzou/papers/semisimplicity/) 和[固定版本的重数定义](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L21822-L21825)，区分合成因子的重数和原表示的不变向量维数。不能仅凭前者断定原扩张分裂。结合同权纯性和 [Newton–Thorne 定义 1.1 附近的局部判据](https://arxiv.org/pdf/1912.11265#page=5)，可以检查局部 Selmer 条件；全局消失性仍需独立论证。

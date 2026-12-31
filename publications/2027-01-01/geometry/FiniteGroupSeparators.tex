@@ -1,0 +1,145 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Rep}{\operatorname{Rep}}
+\newcommand{\Conf}{\operatorname{Conf}}
+\newcommand{\pr}{\operatorname{pr}}
+\title{When variable vector bundles cannot save rank:\\finite $p$-groups and separation of covers}
+\author{}\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every finite $p$-group $P$, on sufficiently high-dimensional free projective complete-intersection models, we identify the minimum rank of a vector bundle separating an associated finite cover with the minimum dimension of a representation into which the defining $P$-set injects. One threshold works for all finite $P$-sets. Even continuous separation in an arbitrary complex bundle cannot improve on the associated algebraic construction. The same holds with trivial determinant, and there are real and oriented real topological versions. The proof uses a uniform finite-skeleton test for bundles with auxiliary sections, combining the Dwyer--Zabrodsky classification with Jackowski's fixed-point theorem. The dimension threshold is not effective. For a family of nonabelian groups the gap between the answer and all separate elementary abelian tests grows exponentially in the elementary abelian rank.
+\end{abstract}
+
+\section{The rank problem}
+Let $P$ be a finite $p$-group and $\Lambda$ a finite left $P$-set. For a principal $P$-bundle $Z\to Y$ put $X_\Lambda=Z\times_P\Lambda$. A separator in a vector bundle $E\to Y$ is a map over $Y$ from $X_\Lambda$ to the total space of $E$ that is injective on each geometric fiber. We work either continuously or algebraically over $\C$; in the algebraic case the cover is finite \'{e}tale. In this case a separator is a closed immersion: after \'{e}tale splitting its graphs are disjoint closed sections. We allow rank zero. Write
+\[
+ b_P(\Lambda)=\min\{\dim_{\C}V:\ V\text{ a complex }P\text{-representation},
+       \ \Lambda\hookrightarrow V\text{ equivariantly as sets}\}.
+\]
+Define $b_P^1$ by requiring trivial determinant. Use analogous real minima, with and without orientation preserved. Distinct orbits must have disjoint images. These are set embeddings, not embeddings of permutation modules.
+
+Let $Z$ be a smooth connected projective complete intersection of complex dimension $D$ in the projectivization of a linear complex $P$-representation, with free action on $Z$, and set $Y=Z/P$. We call these Godeaux--Serre models.
+
+\begin{theorem}\label{thm:width}
+There exists $D_0(P)$ such that on every such model with $D\ge D_0(P)$ the following hold simultaneously for all finite $P$-sets.
+\begin{enumerate}
+\item The minimum rank among arbitrary continuous complex bundles admitting continuous separation, and the minimum rank among algebraic complex bundles admitting algebraic separation, both equal $b_P(\Lambda)$.
+\item Requiring trivial determinant in the respective categories gives $b_P^1(\Lambda)$ in both cases.
+\item For real topological bundles, with or without orientation required, the corresponding representation minimum is again exact.
+\end{enumerate}
+\end{theorem}
+
+The issue is the lower bound. A representation embedding always gives a separator by the associated-bundle construction, algebraically in the complex case. But there is no assumption that the competing bundle is associated to the torsor, becomes trivial on $Z$, or has locally constant separating vectors. The theorem does not assert that all these bundles are themselves flat.
+
+Fiberwise embeddings in prescribed bundles and Euler class obstructions have a long history; see, for instance, Duvall--Husch \cite{DH} and Edmonds \cite[Theorem 1 and Corollary 5]{Ed}. The question here is what is possible when the target bundle itself varies. We use classical classifying-space and fixed-point results, not a new classification of maps out of $BP$. The point of the finite-stage argument is to handle unrelated bundles and separators on different models, without presupposing compatible choices. No numerical threshold is supplied.
+
+\section{Which bundles can appear on low skeleta?}
+Use a CW model of $BP$ with finite skeleta, for instance the bar construction. Put $B_j=(BP)^{(j)}$, and let $E_j$ be its inverse image in $EP$. Let $K$ be a compact Lie group, possibly disconnected.
+
+\begin{lemma}\label{lem:bundle}
+For every $m$ there is an $n\ge m$ such that every principal $K$-bundle on $B_n$ restricts on $B_m$ to one induced by a homomorphism $\rho:P\to K$.
+\end{lemma}
+\begin{proof}
+First fix $j\ge 1$. The image of $[B_{j+1},BK]\to[B_j,BK]$ is finite. Indeed the $j$th Postnikov section $T_j$ of $BK$ has finite fundamental group and finitely generated homotopy groups in positive degrees above one. These facts follow from compactness of the Lie group, the structure of its identity component and finite generation for simply connected finite complexes. Any map $B_{j+1}\to T_j$ extends over $BP$ by cellular obstruction theory. Moreover $[B_j,BK]\to[B_j,T_j]$ is bijective by dimension.
+
+To see that $[BP,T_j]$ is finite, the first stage allows only finitely many homomorphisms $P\to\pi_0 K$ up to conjugacy. At stage $i\ge2$, over a chosen lower-stage map that admits a lift, the choices up to vertical homotopy are a torsor for $H^i(P;\pi_i BK)$ with the induced action. This group is finitely generated by the finite-rank bar modules in each degree and annihilated by $|P|$ by restriction and transfer. Passing to ordinary homotopy classes cannot increase the count. This proves the finiteness assertion; for $j=0$ it is immediate.
+
+If the lemma fails, for arbitrarily large $n$ take maps $B_n\to BK$ whose restrictions at $m$ are not induced by any representation. By the preceding finiteness, diagonal extraction stabilizes the homotopy classes on each fixed skeleton. The resulting compatible sequence is realized by a map $BP\to BK$: inductively adjust representatives by the homotopy extension property of skeletal inclusions to agree on the nose, then use the CW topology. By Dwyer--Zabrodsky \cite{DZ}, in the uncompleted form recorded in \cite[Proposition 7.2]{BK},
+\[
+ \Rep(P,K)=\operatorname{Hom}(P,K)/K \ \xrightarrow{\ \sim\ }\ [BP,BK].
+\]
+This contradicts the choice at $m$. No assertion about finiteness of $[B_j,BK]$ itself, or uniqueness of a map of the union given its restrictions, is needed.
+\end{proof}
+
+\section{A uniform graph-subgroup test}
+For a space $A$ with commuting left actions of $P$ and $K$, and a principal right $K$-bundle $Q\to B_n$, consider the bundle with fiber $A$
+\[
+  (E_n\times_{B_n} Q)\times_{P\times K} A \longrightarrow B_n.
+\]
+Use right principal actions throughout. For a homomorphism $\rho:P\to K$, let $\Gamma_\rho=\{(g,\rho(g)):g\in P\}$. When $Q$ comes from $\rho$, the preceding bundle is $E_n\times_P A$ with action through $\Gamma_\rho$.
+
+\begin{lemma}\label{lem:join}
+For each integer $d\ge0$ there exists $m=m(P,d)$ such that no $P$-CW complex of dimension at most $d$ without $P$-fixed points admits a $P$-map from $E_m$.
+\end{lemma}
+\begin{proof}
+The trivial group case is immediate. For nontrivial $P$ let $S$ be the disjoint union of $P/H$ over all proper subgroups $H<P$. The join $J$ of $d+1$ copies of $S$, with action preserving the slots, is a finite $P$-complex with no fixed point. For every proper $H$ its fixed space is the join of $d+1$ copies of the nonempty $S^H$, hence is $(d-1)$-connected (nonempty for $d=0$). Equivariant cellular extension therefore maps every complex in the statement to $J$: on a cell of type $P/H$ extend in $J^H$.
+
+By Jackowski \cite[Theorem A]{J}, the projection $EP\times_P J\to BP$ fails to induce an injection in degree-zero stable cohomotopy. A nonzero kernel element is nonzero on some $B_m$. Indeed, in the Milnor exact sequence for stable cohomotopy the possible phantom term is $\lim^1_j\pi^{-1}_{\rm st}(B_j)$, using disjoint basepoints for unreduced groups. It vanishes: each group is finite by the finite cellular filtration and finiteness of the positive stable stems of spheres, so the system satisfies Mittag--Leffler. A $P$-map $E_m\to J$ would lift $B_m\hookrightarrow BP$ through the projection, contradicting this detection. Here a right action on $E_m$ is converted to a left action by inversion.
+\end{proof}
+
+\begin{theorem}\label{thm:graph}
+Fix $P,K,d$ as above. There is an $n=n(P,K,d)$ independent of $A$ with the following property. Suppose that for every $\rho$ with $A^{\Gamma_\rho}=\varnothing$, there is a $P$-map from $A$, acted on through $\Gamma_\rho$, to a fixed-point-free $P$-CW complex of dimension at most $d$ (meaning no \emph{global} fixed point). Then some $Q$ over $B_n$ admits a section of the displayed associated bundle if and only if $A^{\Gamma_\rho}\ne\varnothing$ for some $\rho$.
+\end{theorem}
+\begin{proof}
+Take $m$ from Lemma~\ref{lem:join} and $n$ from Lemma~\ref{lem:bundle} for this $m$. Restrict $Q$ to $B_m$, choose its induced form, and turn the section into an equivariant map $E_m\to A$ for that $\rho$. The composite with the hypothesized map would contradict Lemma~\ref{lem:join} if there were no graph fixed point for this very $\rho$. Conversely a fixed point gives a constant equivariant map for the associated bundle over all of $BP$.
+\end{proof}
+
+The hypothesis holds, for example, for an invariant subset of a real orthogonal $(P\times K)$-representation $W$ of dimension $\le d+1$. If it misses the fixed subspace of a graph, project to its orthogonal complement and normalize. The resulting sphere has no global fixed point and admits a finite $P$-CW structure: take the boundary of the convex hull of the translates of a signed basis, subdivide barycentrically and project radially. An empty source causes no difficulty.
+
+\section{From a projective base to a finite test}
+The model construction and comparison are classical \cite[Proposition 6.6]{AH}, \cite[\S5]{To}. To recall existence for each positive $D$, take sufficiently many copies of the regular representation. The projective fixed loci of all nonidentity elements then have codimension greater than $D$, by the eigenspace description. Invariant forms in sufficiently divisible degree are basepoint free (multiply translates of a linear form avoiding a given orbit). General invariant cuts to dimension $D$ miss the bad loci by dimension and are smooth by Bertini, or by pulling back general hyperplanes of the quotient on its smooth free locus. Connectedness follows from positive-dimensional complete intersection connectedness.
+
+The classifying map $c:Y\to BP$ admits a homotopy lift of each inclusion $B_n\hookrightarrow BP$ through $Y$ when $n\le D$. Indeed let $L$ be the unit circle bundle of the tautological line on $Z$, with an invariant metric. The map $Z\to\C P^\infty$ is $D$-connected by homotopy Lefschetz and the cell structure of projective space. Its homotopy fiber $L$ is $(D-1)$-connected. The map $L/P\to BP$ classifying $L\to L/P$ has homotopy fiber $L$ and factors up to homotopy through $c$. Lifting over $B_n$ follows by cellular extension. This uses the linearization and makes no choice of a map back from the whole $BP$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:width}]
+First fix $\Lambda$ and a positive rank $r$. Use $K=U(r),SU(r),O(r)$ or $SO(r)$ as appropriate; let $V$ be the standard vector space. With a metric, and a unit determinant trivialization or orientation when required, the competing bundle has a principal $K$-frame bundle. Take
+\[
+ A=\Conf_\Lambda(V)=\{f:\Lambda\to V : f\text{ injective}\},
+ \qquad ((g,k)f)(\lambda)= k f(g^{-1}\lambda).
+\]
+This is an invariant subset of the real orthogonal representation $V^\Lambda$. A separator is exactly a section of the associated configuration bundle, by writing its labels in a local frame and a local trivialization of the torsor. Pull both the bundle and labels to $B_n$ via the preceding lift. The induced $P$-bundle is isomorphic to $E_n$. Taking $n$ from Theorem~\ref{thm:graph} for $d=\dim_\R(V^\Lambda)$ shows that some $\rho:P\to K$ gives an equivariant injection into $V$. This proves necessity. The same argument applies to the underlying continuous data of any algebraic separator. Rank zero works precisely for at most one label.
+
+For uniformity, discard repeated isomorphic transitive orbits, keeping two fixed labels if there were at least two. An equivariant injection on this reduced set extends in the same representation: a nontrivial orbit avoids zero, so further copies are obtained by scaling it, avoiding finitely many forbidden scalars at each step. Two distinct fixed labels guarantee a nonzero fixed subspace and hence arbitrarily many fixed labels. Necessity on the reduced set follows by restriction. There are only finitely many reduced sets up to isomorphism. Also the regular representation always suffices: for stabilizer $H$, the indicator vector of $H$ has stabilizer exactly $H$, and scalings separate different copies. Adjoin the inverse determinant if required. Thus ranks up to $|P|+1$ suffice, and taking a maximum over finitely many tests proves the result.
+\end{proof}
+
+\section{An exponential loss in subgroup tests}
+We give a nonabelian example where replacing $P$ by its elementary abelian subgroups loses much of the answer. Fix an odd prime $p$ and $a\ge1$. Write $P$ for the Heisenberg group on triples $x,y\in\F_p^a$, $z\in\F_p$ with law
+\[
+ (x,y,z)(x',y',z')=(x+x',y+y',z+z'+y\cdot x').
+\]
+Its center $Z_0$ consists of the last coordinate, and $P/Z_0$ has dimension $2a$. Take $\Lambda=P\amalg P/Z_0$ with the left translation actions.
+
+\begin{proposition}
+On the models of Theorem~\ref{thm:width}, the complex minima for this cover are
+\[
+ b_P(\Lambda)=p^a+2a,\qquad b_P^1(\Lambda)=p^a+2a+1.
+\]
+For every elementary abelian $A\le P$, on pulling the cover back to $Z/A$ the two minima are at most $2a+2$ and $2a+3$ respectively. In fact these upper bounds on the pullbacks do not require the dimension threshold.
+\end{proposition}
+\begin{proof}
+An equivariant injection of the regular orbit requires faithfulness. Conversely, in a faithful representation a vector outside the finitely many proper fixed subspaces has trivial stabilizer. In addition, the second orbit requires that $V^{Z_0}$ be faithful as a representation of $P/Z_0$, by the same argument. This summand therefore needs at least $2a$ independent character directions, and needs dimension at least $2a+1$ if its determinant is trivial: a basis cannot sum to zero. A basis and, if needed, its negative sum attain these bounds.
+
+For completeness consider a nontrivial central character $\zeta^z$ on a central eigenspace, where $\zeta$ is a primitive $p$th root. The $y$-subgroup diagonalizes there, and the $x$-subgroup moves its weights simply transitively through all $p^a$ possible characters, by the commutator formula. Thus the eigenspace has dimension at least $p^a$. Translating a basis in its trivial $y$-weight space gives copies of the model
+\[
+ (x,y,z)e_t=\zeta^{z+y\cdot t}e_{t+x},\qquad t\in\F_p^a .
+\]
+This model is faithful, by inspecting the permutation and then the diagonal entries. Its determinant is trivial: translations have odd order, and the sum of each coordinate over $\F_p^a$ is zero in $\F_p$. Hence the entire nontrivial central part has trivial determinant. There must be at least one such summand; adjoining just one to the indicated quotient representation suffices. The two desired orbits have different stabilizers and so are disjoint.
+
+Finally the commutator defines a nondegenerate alternating form on the quotient. The image of $A$ is isotropic and has dimension at most $a$, whence $\dim A\le a+1$. The restricted set consists of regular $A$-orbits and copies of $A/(A\cap Z_0)$. Take a basis of the character space of $A$ and a basis for the characters annihilating $A\cap Z_0$, as two lists. The resulting representation realizes both types of nontrivial orbits, with multiplicities by scaling. A trivial line handles any fixed labels. This costs at most $(a+1)+a+1$ dimensions since the second list has length at most $a$. One more character suffices for the determinant. Associate the bundles to $Z\to Z/A$.
+\end{proof}
+
+The subgroup tests here allow separate choices of bundle on the different pullbacks. They do not supply a single bundle on the original base. The result is a failure of detection of the minimum by these separate tests, not a failure of any cohomological detection theorem. Even the connected cover given by the regular orbit alone has minimum $p^a$ in both complex versions, whereas a nontrivial elementary abelian subgroup needs at most $a+1$ dimensions without the determinant constraint for its restricted regular orbits.
+
+\begin{thebibliography}{9}
+\bibitem{AH} M.~F. Atiyah and F. Hirzebruch, Analytic cycles on complex manifolds, \emph{Topology} \textbf{1} (1962), 25--45.
+\bibitem{BK} C. Broto and N. Kitchloo, \href{https://math.jhu.edu/~nitu/papers/fulltext-2.pdf}{Classifying spaces of Kac--Moody groups}, \emph{Math. Z.} \textbf{240} (2002), 621--649.
+\bibitem{DH} P.~F. Duvall and L.~S. Husch, Embedding finite covering spaces into bundles, \emph{Topology Proc.} \textbf{4} (1979), 361--370.
+\bibitem{DZ} W.~G. Dwyer and A. Zabrodsky, Maps between classifying spaces, in \emph{Algebraic Topology, Barcelona 1986}, Lecture Notes in Math. \textbf{1298}, Springer, 1987, 106--119.
+\bibitem{Ed} A.~L. Edmonds, \href{https://doi.org/10.4153/CMB-1999-006-8}{Embedding coverings in bundles}, \emph{Canad. Math. Bull.} \textbf{42} (1999), 52--55.
+\bibitem{J} S. Jackowski, A fixed-point theorem for $p$-group actions, \emph{Proc. Amer. Math. Soc.} \textbf{102} (1988), 205--208.
+\bibitem{To} B. Totaro, \href{https://www.math.ucla.edu/~totaro/papers/public_html/chowBG.pdf}{The Chow ring of a classifying space}, in \emph{Algebraic $K$-theory} (Seattle, 1997), Proc. Sympos. Pure Math. \textbf{67}, 1999, 249--281.
+\end{thebibliography}
+\end{document}

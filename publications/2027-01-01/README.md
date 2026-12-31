@@ -4,7 +4,7 @@
 
 These are working manuscripts, not journal publications. Read the hypotheses in each statement: the reciprocity applications are conditional. No proof of general Langlands reciprocity or the Mumford–Tate conjecture is claimed here.
 
-## 仿射几何 · Affine geometry
+## 覆盖与几何 · Covers and geometry
 
 | 中文主题 | Paper | 页数 | 适用范围 |
 | --- | --- | ---: | --- |
@@ -23,6 +23,7 @@ These are working manuscripts, not journal publications. Read the hypotheses in 
 | [有限群作用与拟阵跳变除子](geometry/DivisorialMatroidConstraints.pdf) | Divisorial constraints · [TeX](geometry/DivisorialMatroidConstraints.tex) | 5 | 正规仿射簇上的群作用约束；不声称静态最小生成数无界。 |
 | [向量丛中的全局分离与 Stein 下降](geometry/GlobalLaurentBundles.pdf) | Global Laurent separation · [TeX](geometry/GlobalLaurentBundles.tex) | 8 | 固定向量丛，固有基底上移动分离与静态分离等价；扭曲线丛塔允许非约化基底。 |
 | [变动向量丛与行列式约束](geometry/VaryingVectorTargets.pdf) | Varying vector targets · [TeX](geometry/VaryingVectorTargets.tex) | 10 | 区分指定族的特化和延拓；另给出自由选择行列式平凡目标丛时的秩二分类。 |
+| [有限 p 群覆盖的最小分离秩](geometry/FiniteGroupSeparators.pdf) | Finite p-group covers · [TeX](geometry/FiniteGroupSeparators.tex) | 5 | 充分高维射影模型，任意有限 p 群。维数门槛为存在性结论，非显式界。 |
 
 补充证明 · [二幂阶核的变形塔分类 / Two-primary towers](geometry/TwoPrimaryTowers.md). This is a supplement to the punctured-curve paper, not a separate submission.
 
