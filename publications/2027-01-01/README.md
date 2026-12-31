@@ -22,6 +22,7 @@ These are working manuscripts, not journal publications. Read the hypotheses in 
 | [形式 Laurent 生成与移动分离](geometry/FormalLaurentMovingWidths.pdf) | Moving separation · [TeX](geometry/FormalLaurentMovingWidths.tex) | 9 | 在允许更换移动族源的条件下，几何一般纤维单射与闭嵌入所需的最少坐标数均等于形式 Laurent 生成数。 |
 | [有限群作用与拟阵跳变除子](geometry/DivisorialMatroidConstraints.pdf) | Divisorial constraints · [TeX](geometry/DivisorialMatroidConstraints.tex) | 5 | 正规仿射簇上的群作用约束；不声称静态最小生成数无界。 |
 | [向量丛中的全局分离与 Stein 下降](geometry/GlobalLaurentBundles.pdf) | Global Laurent separation · [TeX](geometry/GlobalLaurentBundles.tex) | 8 | 固定向量丛，固有基底上移动分离与静态分离等价；扭曲线丛塔允许非约化基底。 |
+| [变动向量丛与行列式约束](geometry/VaryingVectorTargets.pdf) | Varying vector targets · [TeX](geometry/VaryingVectorTargets.tex) | 10 | 区分指定族的特化和延拓；另给出自由选择行列式平凡目标丛时的秩二分类。 |
 
 补充证明 · [二幂阶核的变形塔分类 / Two-primary towers](geometry/TwoPrimaryTowers.md). This is a supplement to the punctured-curve paper, not a separate submission.
 

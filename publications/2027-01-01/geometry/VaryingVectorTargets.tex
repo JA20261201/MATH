@@ -1,0 +1,291 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\A}{\mathbb A}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\V}{\mathcal V}
+\newcommand{\Tot}{\operatorname{Tot}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\rk}{\operatorname{rk}}
+\title{Varying vector targets for finite \'{e}tale covers:\\specialization and determinant-constrained separation}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We consider separation of a fixed finite \'{e}tale special cover over a proper complex scheme into a prescribed, possibly nonconstant algebraic vector bundle over the base times the parameter line. Arbitrary moving realizations, even with nonproper sources, are equivalent to static separation of the fixed cover in the generic fiber of that bundle. If the special dual bundle is nef on a smooth projective base, moving separation implies special static separation. More precisely, an exact criterion uses the extendable special section representation on a Galois splitting cover, not the entire special section space. The reverse direction holds when the section dimension does not jump. Two connected double-cover examples with actual trivial determinant show why these two directions have different hypotheses: one preserves even the section representation but loses special pointwise separation; the other stays numerically flat but has a nonextendable special separator. For a connected nontrivial finite \'{e}tale cover of any proper complex scheme, we also show that some rank-two bundle of trivial determinant admits a separator exactly when the cover is Galois with deck group embeddable in \(\SL_2(\C)\). On a projective curve the free-choice determinant-trivial minimum rank is consequently two or three, with the same classification for varying-bundle moving realizations.
+\end{abstract}
+\noindent\textbf{2020 Mathematics Subject Classification.} 14D15, 14F06, 14H60, 14F35.\\
+\noindent\textbf{Keywords.} Finite \'{e}tale covers; moving separation; numerically flat bundles; monodromy; specialization; determinant.
+
+\section{The prescribed varying-target problem}
+Work over \(\C\). Let \(Y\) be a proper finite-type scheme, let
+\(\pi:X\to Y\) be a finite \'{e}tale surjection, and put
+\[
+        P=(X\times_Y X)\setminus\Delta_X .
+\]
+The off-diagonal pair scheme \(P\) is finite \'{e}tale over \(Y\), hence proper over \(\C\). Write \(T=\Spec R\) for \(R=\C[t]\) and \(K=\C(t)\), and \(Y_T,X_T,P_T\) for the constant products with \(T\). Fix an \emph{actual} vector bundle \(\V\) on \(Y_T\), and let \(V_0,V_K\) denote its special and generic bundles. Our target is \(\Tot_{Y_T}(\V)=\Spec_{Y_T}\operatorname{Sym}(\V^\vee)\).
+
+A moving realization in this prescribed family consists of a separated finite-type \(\mathcal X/T\), marked special fiber \(X\), a projection \(F:\mathcal X\to Y_T\) specializing to \(\pi\), and a section \(h\) of \(F^*\V\) zero at \(t=0\). Multiplication by \(t\) must be injective on the local rings of \(\mathcal X\) at all special points. The displayed map to \(\Tot_{Y_T}(\V)\) must be injective on geometric points of the geometric generic fiber. A closed realization requires a geometric generic closed immersion. Neither affineness nor properness of the original source is required.
+
+A static separator in a vector bundle is a section of its pullback to a finite \'{e}tale cover which separates all distinct geometric sheets. Such a section is an actual relative closed embedding into the total space of the bundle: on affine trivializing charts, interpolation in a geometrically split finite algebra followed by Nakayama shows that the coordinates generate that finite algebra. The finite \'{e}tale generator test remains valid over a nonreduced base; equivalently the coordinate ideal of the two evaluations' difference is the unit ideal on the off-diagonal pair scheme.
+
+For constant bundles the fixed-target affine and global comparisons are established in the companion papers \cite{laurent,bundles}; in particular properness eliminates the discrepancy between fixed-bundle moving and static separation. Here the bundle itself can vary. Its formal section modules cannot in general be identified with power series whose coefficients are special-fiber sections. Our first result replaces that identification by an actual lifting argument through formal functions.
+
+\begin{theorem}[Reduction to the given generic bundle]\label{thm:reduce}
+The following are equivalent for the prescribed \(\V\):
+\begin{enumerate}
+\item an arbitrary moving realization;
+\item a moving closed realization;
+\item a static separator of \(\pi_K:X_K\to Y_K\) in \(V_K\);
+\item a static separator over \(\overline K\).
+\end{enumerate}
+When these hold one can take the constant source \(X_T\) with its full finite \'{e}tale projection and an actual global section of \(\pi_T^*\V\) zero at \(t=0\), with a closed embedding over all but finitely many nonzero parameter fibers.
+\end{theorem}
+
+\begin{proof}
+Start with an arbitrary moving source. As in \cite{bundles}, \(F\) is \'{e}tale on an open \(U\) containing the special fiber: the local flatness criterion for the ideal \((t)\) and vanishing of differentials modulo \(t\) apply (Stacks Project \cite[Tag 00ML]{stacks}). On
+\[
+             Q=(U\times_{Y_T}U)\setminus\Delta_U
+\]
+the two evaluations of the actual section \(h\) define a difference section in its pulled-back bundle. Its zero locus has empty geometric generic fiber. Chevalley's theorem shows that its constructible parameter image is finite. Delete its nonzero values, leaving all the thickenings of the special fiber. The zero locus is now supported over \(t=0\); applying the radical criterion on a finite affine cover gives one \(N\) with \(t^N\) belonging locally to the coordinate ideal of differences.
+
+Let \(T_m=\Spec R/(t^{m+1})\). The infinitesimal lifting property of the \'{e}tale projection gives unique compatible actual lifts
+\[
+                         J_m:X\times T_m\longrightarrow U
+\]
+of the marked map over \(Y_T\), for every \(m\ge0\) \cite[Tag 02HF]{stacks}. Pulling back the section gives a compatible system \(a_m\) of sections of the restrictions of \(\pi_T^*\V\), with \(a_0=0\). Since \(X_T\to T\) is proper, put
+\[
+                      M_X=\Gamma(X_T,\pi_T^*\V).
+\]
+This is a finite \(R\)-module by proper coherent finiteness, and the theorem on formal functions \cite[Tag 02OC, \(p=0\)]{stacks} gives
+\[
+ \widehat{M_X}\ \simeq\
+    \varprojlim_m\Gamma(X\times T_m,(\pi_T^*\V)|_{X\times T_m}),
+\]
+where the completion is \(t\)-adic. Choose an actual \(a\in M_X\) agreeing with the image of this compatible system modulo \(t^{N+1}M_X\), so its restriction equals \(a_N\), in particular \(a_0=0\). We do not assert that an arbitrary special section, or even any arbitrary finite-thickening section, lifts: it is the compatibility of all the jets which is essential.
+
+The lifted pairs \(P\times T_N\to Q\) consist of distinct marked sheets. Pulling back the local ideal membership and lifting the local coefficients of its identity gives, near every special point of \(P_T\) in an affine bundle trivialization,
+\begin{equation}\label{eq:local}
+                      \sum_j q_j d(a)_j=t^N(1+t b),
+\end{equation}
+where \(d\) denotes the difference of the two evaluations. This local identity excludes punctured bad pairs on the open \(1+tb\ne0\) containing the special point. For the actual difference-zero locus \(B(a)\subseteq P_T\) it follows that
+\begin{equation}\label{eq:bad}
+           \overline{B(a)\cap\{t\ne0\}}\cap(P\times\{0\})
+                    =\varnothing .
+\end{equation}
+The pair scheme is proper over \(T\). The image of the closed closure in~\eqref{eq:bad} is closed and misses zero, hence finite. Thus the section on the constant source separates at the generic parameter and every nonzero parameter outside a finite set. The finite \'{e}tale generation criterion yields a closed embedding on those fibers. In particular this argument does not algebraize the original moving source and does not choose a global trivialization of \(\V\).
+
+Conversely by flat base change the generic section space is \(M_X\otimes_R K\). Multiplying a generic separator by a common polynomial denominator and then by \(t\) produces an actual section of \(\pi_T^*\V\), zero at the special parameter, separating generically on the constant cover. Finally the existence of a separator over \(\overline K\) implies its existence over \(K\): in the affine space of global sections over \(K\), the nonseparating locus is closed by proper projection of the difference-zero incidence with the proper pair scheme. A nonempty open in this affine space has a \(K\)-point since \(K\) is infinite. This proves all equivalences.
+\end{proof}
+
+\section{What extends: a finite representation criterion}
+Assume \(Y\) connected. Fix a connected finite \'{e}tale Galois splitting cover \(p:Z\to Y\) with deck group \(G\). There is a finite \(G\)-set \(\Lambda\) labeling the sheets, so \(X=Z\times^G\Lambda\); disconnected \(X\) is permitted. Let \(U_\Lambda=\C[\Lambda]\) be its permutation representation. We impose a geometric hypothesis only on the special bundle:
+\begin{equation}\label{eq:nozero}
+ \text{every nonzero section of \(p^*V_0\) on \(Z\)
+                      is nowhere zero on geometric points.}
+\end{equation}
+Define the extendable section representation
+\[
+        M=\Gamma(Z_T,p_T^*\V),\qquad
+        W=M/tM\hookrightarrow\Gamma(Z,p^*V_0).
+\]
+The injection follows from the sheaf sequence for multiplication by \(t\); its precise role is explained in the proof.
+
+\begin{theorem}[Extendable-label criterion]\label{thm:rep}
+Assume~\eqref{eq:nozero}. For the prescribed family \(\V\), the conditions of Theorem~\ref{thm:reduce} hold if and only if for each distinct \(\lambda,\mu\in\Lambda\) the linear map
+\begin{equation}\label{eq:rep}
+  D_{\lambda\mu}:\Hom_G(U_\Lambda,W)\longrightarrow W,\qquad
+           \phi\longmapsto\phi(e_\lambda-e_\mu)
+\end{equation}
+is nonzero. In particular moving separation implies an actual static separator in the special \(V_0\), without a no-jump assumption. This conclusion holds for a smooth projective connected \(Y\) whenever \(V_0^\vee\) is nef, in particular for numerically flat \(V_0\). On a smooth projective curve it includes semistable degree-zero special bundles.
+\end{theorem}
+\begin{proof}
+Pullback to the Galois splitting cover turns a section on \(X_T\) into an actual equivariant tuple of sections on \(Z_T\) indexed by \(\Lambda\), and conversely by finite \'{e}tale descent. Choosing the two deck action conventions compatibly gives
+\[
+       M_X=\Hom_{R[G]}(U_\Lambda\otimes_\C R,M).
+\]
+The proper coherent module \(M\) is torsion-free over \(R\), since \(p_T^*\V\) is locally free on the flat product \(Z_T\to T\). It is finite free over the PID \(R\). The sheaf exact sequence for multiplication by \(t\) gives the claimed \(G\)-equivariant injection \(W\hookrightarrow\Gamma(Z,p^*V_0)\), which need not be onto. Flat base change to \(K\) identifies \(M\otimes_R K\) with the full generic section representation.
+
+Maschke's split semisimplicity of the complex group algebra gives the actual \(R\)-linear decomposition
+\[
+     M=\bigoplus_\rho V_\rho\otimes_\C M_\rho,\qquad
+     M_\rho=\Hom_{\C[G]}(V_\rho,M),
+\]
+over the irreducible complex representations \(V_\rho\). Each multiplicity module is finite free over \(R\), since averaging exhibits it as a direct summand of a finite sum of copies of \(M\). For each ordered label pair, its difference evaluation on \(\Hom_G(U_\Lambda,M)\) is under this decomposition the direct sum of the fixed complex-linear maps
+\[
+        \Hom_G(U_\Lambda,V_\rho)\longrightarrow V_\rho,\qquad
+              \phi\longmapsto\phi(e_\lambda-e_\mu),
+\]
+tensored with the identity on \(M_\rho\). Thus its rank over \(K\) and its rank on reduction modulo \(t\) are equal. The equivariant tuple module also commutes with reduction; this follows equally by averaging or the decomposition. This is a statement about each individual evaluation difference, not just the total dimension of the sections.
+
+If a generic separator exists, every generic difference evaluation is nonzero on its tuple, so all maps~\eqref{eq:rep} are nonzero. Conversely suppose these maps are nonzero. Choose \(\phi\) outside their finitely many proper linear kernels in the extendable special tuple space. Hypothesis~\eqref{eq:nozero} implies that its nonzero difference sections are nowhere zero. The tuple descends to a static special separator, since geometric sheets split on \(Z\). Moreover \(\phi\) lifts to an actual equivariant tuple over \(R\). Its descended section is a label on \(X_T\) whose proper difference-zero locus misses parameter zero, so its image is closed and finite. It separates generically; multiplying by \(t\) yields a moving closed realization with zero special section.
+
+For the asserted sufficient hypothesis, the pullback of a nef dual remains nef. A nonzero section of a bundle with nef dual on a connected smooth projective variety is nowhere vanishing; this is the no-zero statement in Demailly--Peternell--Schneider \cite[Proposition 1.7]{DPS}. It also has an elementary algebraic proof here: through a hypothetical zero and nonzero point choose a smooth integral complete-intersection curve (or use the curve itself in dimension one). On that curve the saturated section gives a positive-degree line subbundle, hence a negative-degree line quotient of the pulled-back nef dual, impossible. For a smooth projective curve the \'{e}tale Galois pullback of a semistable degree-zero bundle remains semistable: its unique first destabilizing Harder--Narasimhan subbundle would be Galois invariant and descend if there were one. The same positive-degree line argument gives~\eqref{eq:nozero}. Higher-dimensional slope semistability for a single polarization is not asserted to suffice.
+\end{proof}
+
+For transitive labels \(\Lambda=G/H\), condition~\eqref{eq:rep} is equivalently that \(W^H\) is not contained in \(\operatorname{Fix}(g)\) for any \(g\notin H\). This does not require \(g\) to preserve \(W^H\): an equivariant tuple is determined by its \(H\)-fixed value at one label.
+
+There is also a static interpretation under~\eqref{eq:nozero}. For static separation replace \(W\) in~\eqref{eq:rep} by all of \(W_{\rm st}=\Gamma(Z,p^*V_0)\). The same argument gives the equivalence with an equivariant injection \(\Lambda\to W_{\rm st}\). Its evaluation morphism \(W_{\rm st}\otimes\OO_Z\to p^*V_0\) is fiberwise injective, so \(\dim W_{\rm st}\le\rk V_0\). Conversely an equivariant injection into any complex \(G\)-representation gives an actual separating section in the associated bundle trivialized on \(Z\), which is numerically flat on a smooth projective \(Y\). Consequently the least rank of a freely chosen static numerically flat separating bundle is the least dimension of a complex representation with such an equivariant injection; Theorem~\ref{thm:rep} gives the same minimum for moving families with numerically flat special bundle. These are direct associated-bundle and evaluation consequences, not new finite-group representation theorems.
+
+\begin{theorem}[Reverse in the absence of a section jump]\label{thm:reverse}
+For every proper \(Y\) of Section~1, assume
+\[
+                  \dim_\C\Gamma(X,\pi^*V_0)=\rk_R M_X .
+\]
+A static separator in \(V_0\) then implies the conditions of Theorem~\ref{thm:reduce} for the given family. With this dimension hypothesis and~\eqref{eq:nozero}, the special static and moving conditions are equivalent.
+\end{theorem}
+\begin{proof}
+The same finite torsion-free argument applies to \(M_X\), and multiplication by \(t\) gives
+\[
+           M_X/tM_X\hookrightarrow\Gamma(X,\pi^*V_0).
+\]
+This is an isomorphism under the dimension hypothesis; its source dimension is the generic section-space dimension by flat base change. Therefore any static special label lifts to an actual global section over \(X_T\). Its proper bad-pair locus has closed parameter image missing zero; it separates generically. Multiplication by \(t\) gives the zero special output. The remaining direction follows from Theorem~\ref{thm:rep}.
+\end{proof}
+Without the dimension hypothesis, but retaining~\eqref{eq:nozero}, the exact criterion remains~\eqref{eq:rep} on the \emph{extendable} sections; the full special section space need not be the correct one.
+
+\section{Two complementary proper boundary examples}
+Both examples have a connected nontrivial cover and a bundle family with actual trivial determinant, rather than just constant numerical class. The first preserves the full dimension of the sections and even their deck representation; the second preserves degree-zero semistability throughout the bundle family.
+
+\subsection{A pointwise separation failure without a section jump}
+Let \(Y\) be a smooth projective hyperelliptic curve of genus \(g\ge4\) given in affine coordinates by
+\[
+                     y^2=\prod_{i=1}^{2g+2}(x-a_i)
+\]
+with distinct constants \(a_i\). Let \(D\) be the divisor of the two points at infinity and \(A=\OO_Y(D)\) the hyperelliptic pencil line bundle. Choose four distinct finite branch points \(w_1,\ldots,w_4\), put \(S=w_1+\cdots+w_4\), and \(L=\OO_Y(S-2D)\). The divisor of \(x-a_i\) gives \(2w_i\sim D\), so \(L^2\simeq\OO_Y\).
+
+For clarity the following section counts hold without a genericity assumption:
+\begin{equation}\label{eq:hyper}
+       h^0(\OO_Y(S))=1,\qquad h^0(A)=2,\qquad
+       L\not\simeq\OO_Y,\qquad h^0(A\otimes L)=0.
+\end{equation}
+A rational function with poles bounded by \(S\) is \(u(x)+v(x)y\); both parts separately have those pole bounds because the hyperelliptic involution fixes \(S\). The even part is constant, since a pole of a rational function of \(x\) at a branch point has even order. The odd part can only have \(v\) with simple poles at the four selected branch values and no other finite poles, because \(y\) has just a simple zero at a finite branch point. At both infinities \(y\) has pole order \(g+1\), so \(v\) must vanish at infinity of the \(x\)-line to order at least \(g+1>4\). A nonzero rational function with those four allowed simple poles cannot do so. Thus \(v=0\). With poles bounded by \(D\) the same even/odd calculation gives just \(1,x\). If \(L\) were trivial then \(S\sim2D\) would have at least three independent sections; a nonzero section of \(A\otimes L=\OO_Y(S-D)\) would give \(S\sim D+D'\) with \(D'\) effective and at least two sections. Both contradict the first count. This proves~\eqref{eq:hyper}.
+
+Let \(\pi:X\to Y\) be the Kummer double cover associated with a trivialization of \(L^2\). It is connected because its pushforward is \(\OO_Y\oplus L^{-1}\) and \(h^0(L^{-1})=0\). The pullback \(\pi^*L\) has its tautological nowhere-zero separating section.
+
+The basepoint-free pencil of \(A\) supplies the bundle extension
+\[
+                     0\to A^{-1}\to\OO_Y^{\oplus2}\to A\to0.
+\]
+Let \(e\in H^1(Y,A^{-2})\) be its class, and \(\mathcal W\) on \(Y_T\) the extension with class \(te\) using the pulled-back end lines. This is an actual bundle family, obtained by multiplying the extension cocycle by \(t\) in its transition matrices. At zero it is \(A\oplus A^{-1}\), whereas on the punctured product the middle bundle is trivial of rank two, by scaling one of the end-line identifications by \(t\). Define
+\[
+                           \V=L\otimes\mathcal W .
+\]
+Its determinant is actually trivial on \(Y_T\). Generically it equals \(L\oplus L\); the tautological \(L\)-section gives a separator. Theorem~\ref{thm:reduce} supplies a moving closed realization even with the constant finite \'{e}tale source.
+
+At zero every section of \(\pi^*V_0\) lies in the positive-degree line \(\pi^*(L\otimes A)\), because the other summand has negative degree and no sections. For the nontrivial deck involution the difference of any such label with its translate is itself a section of that line on \(X\). It is either zero or vanishes somewhere, since the line has positive degree on the proper connected curve. Thus no static separator exists in \(V_0\).
+
+Nevertheless for every \(t\ne0\), \(\pi^*V_t\simeq\OO_X^{\oplus2}\), and
+\[
+ \begin{aligned}
+  h^0(X,\pi^*V_t)&=2,\\
+  h^0(X,\pi^*V_0)&=h^0(X,\pi^* A)
+               =h^0(Y,A)+h^0(Y,A\otimes L)=2 .
+ \end{aligned}
+\]
+Moreover both two-dimensional section representations consist of two copies of the sign character: at zero all the \(A\)-sections are pulled back from \(Y\), by~\eqref{eq:hyper}, and are multiplied by the tautological sign section of the pulled-back \(L\). Thus the obstruction is a geometric zero of a difference section, not a loss of its representation or of section-space dimension. This example also shows why mere nonzero evaluation maps as maps of section spaces do not suffice without the no-zero condition: taking the constant family of this special bundle still has nonzero sign differences as sections, but none are nowhere zero.
+
+\subsection{A special separator that cannot extend in a semistable family}
+Let \(Y\) be a smooth projective curve of genus at least two, let \(L\) be any nontrivial order-two line bundle and \(X\to Y\) its connected Kummer cover. Choose \(B\in\operatorname{Pic}^0(Y)\) different from \(\OO_Y,L\), and \(0\ne e\in H^1(Y,B)\), possible by Riemann--Roch. Let \(\mathcal W\) be the actual bundle extension on \(Y_T\) with class \(te\):
+\[
+                  0\to B\to\mathcal W\to\OO_{Y_T}\to0
+\]
+(pulled-back line notation). Set
+\[
+                    \V=(L\otimes\mathcal W)\oplus B^{-1}.
+\]
+This bundle has rank three and determinant \(\OO_{Y_T}\), and all its fibers are semistable of degree zero, as extensions, twists and direct sums of degree-zero line bundles.
+
+At zero the direct summand \(L\) provides the tautological separator. On the other hand
+\[
+        h^0(X,\pi^*B)=h^0(Y,B)+h^0(Y,B\otimes L)=0
+\]
+and the same holds for \(B^{-1}\). Pullback of \(e\) to \(H^1(X,\pi^*B)\) is nonzero since the trace gives a split injection for this finite \'{e}tale pullback. At every nonzero parameter the pulled-back extension has no nonzero section by its connecting map \(1\mapsto t\pi^*e\ne0\). Twisting by the trivialized \(\pi^*L\) changes nothing, and the last inverse-line summand also has no sections. In particular the generic pulled-back bundle has no nonzero section at all. Theorem~\ref{thm:reduce} rules out every moving realization in this prescribed family, even from an arbitrary nonproper source.
+
+Here the special no-zero property holds. There is a static special separator but it lies outside the extendable section space. The absence of a section-dimension jump in Theorem~\ref{thm:reverse}, or the actual extendability in~\eqref{eq:rep}, cannot simply be omitted from the reverse implication. Of course a \emph{different} family with this same special bundle, for instance the constant one, could work.
+
+\section{Determinant-trivial rank two and free-choice minima}
+So far the target family was given. We now allow the choice of a bundle subject to an actual determinant constraint. This produces a particularly simple rank-two rigidity, not requiring stability or smoothness of the base.
+
+\begin{theorem}[Rank two with trivial determinant]\label{thm:SL}
+Let \(Y\) be a connected proper finite-type complex scheme and \(\pi:X\to Y\) a connected finite \'{e}tale cover of degree \(n>1\). There exists a rank-two bundle \(E\) on \(Y\) with \(\det E\simeq\OO_Y\) admitting a static separator if and only if \(\pi\) is Galois and its deck group admits a faithful representation in \(\SL_2(\C)\).
+\end{theorem}
+\begin{proof}
+For necessity restrict to \(Y_{\mathrm{red}}\); finite \'{e}tale covers and their monodromy are invariant under this thickening by \cite[Tag 0BQB]{stacks}, and the geometric separation condition is unchanged. Let \(p:Z\to Y_{\rm red}\) be the connected Galois splitting cover of the faithful monodromy group \(G\) on the transitive label set \(\Lambda\). Then \(Z\) is connected proper reduced, so \(\Gamma(Z,\OO_Z)=\C\). Pull a static separating label back to the split cover of \(Z\). Select any two distinct labels: their difference is a genuinely nowhere-zero section of \(p^*E|_{Y_{\rm red}}\) and gives the line subbundle
+\begin{equation}\label{eq:extension}
+                      0\to\OO_Z\to p^*(E|_{Y_{\rm red}})
+                                     \to\OO_Z\to0.
+\end{equation}
+The quotient is locally free of rank one by nonvanishing and is trivial because of the actual determinant. This is why no stability argument is needed.
+
+Let \(W\) be the space of global sections of the middle bundle. By~\eqref{eq:extension}, \(1\le\dim W\le2\). If \(\dim W=2\), a lift of \(1\) of the quotient splits the sequence and evaluation \(W\otimes\OO_Z\to p^*(E|_{Y_{\rm red}})\) is an isomorphism. The deck action on \(W\) is an actual representation, and the pulled-back separator gives an equivariant injection \(\Lambda\to W\). This representation is faithful because the label action is faithful. If \(\dim W=1\), it follows that \(G\) is cyclic via a faithful character \(\chi\), and the stabilizer of a nonzero value is trivial. In the transitive orbit with \(n>1\) every label value is nonzero. Thus the action is regular, so \(\pi\) is Galois, and \(\operatorname{diag}(\chi,\chi^{-1})\) embeds \(G\) in \(\SL_2(\C)\).
+
+In dimension two, the evaluation isomorphism is equivariant. Its determinant and the pulled-back trivialization of \(\det E\) identify the determinant character of \(W\) with the trivial character: invertible functions on the connected proper reduced \(Z\) are constant. Thus \(G\) embeds faithfully in \(\SL(W)\). A nonidentity finite-order element of \(\SL_2(\C)\) cannot fix a nonzero vector, because having eigenvalue \(1\) forces both eigenvalues \(1\), and finite-order matrices are diagonalizable. The transitive pairwise distinct label orbit, of size \(n>1\), again consists of nonzero vectors with trivial stabilizer. Hence the label action is regular and \(\pi\) is Galois.
+
+For sufficiency, work on the original, possibly nonreduced base with the given actual \(G\)-torsor \(\pi\). A faithful determinant-one representation on \(\C^2\) defines an associated bundle with actual trivial determinant. The orbit of any nonzero vector is a free orbit, and hence gives an equivariant injection from the regular label set. The corresponding section descends by finite \'{e}tale descent and separates geometric sheet pairs. This gives the required actual separator.
+\end{proof}
+The group condition in Theorem~\ref{thm:SL} is the classical Klein list: cyclic, binary dihedral, binary tetrahedral, binary octahedral and binary icosahedral groups (with the usual small-order cyclic overlaps); see Flicker \cite[pp.\ 214--215 and Sections 2--3]{Flicker}. For example, a Galois cover with deck group the Klein four group fails the criterion, whereas one with the quaternion group of order eight satisfies it via its usual faithful determinant-one two-dimensional representation. No assertion of a new finite subgroup classification is made.
+
+On a reduced connected proper base this proof further characterizes the \emph{prescribed} rank-two determinant-trivial separating bundles for a connected nontrivial cover. For a noncyclic Galois group satisfying the theorem they are precisely the bundles associated to faithful two-dimensional determinant-one representations of that group: the dimension of \(W\) must be two, so equivariant evaluation is an isomorphism. For a cyclic Galois group they are precisely those containing, as a line subbundle with locally free quotient, the line associated to a primitive character of the group. Indeed for \(\dim W=1\) its equivariant evaluation line descends to such a subbundle, and for \(\dim W=2\) the representation splits into two inverse primitive characters by faithfulness and determinant one. The converses in both cases use the corresponding equivariant orbit label in the representation or its character line.
+
+There is also a local family rigidity in the noncyclic case. Suppose \(Y\) is reduced, the connected noncyclic Galois cover satisfies Theorem~\ref{thm:SL}, the prescribed actual rank-two family has trivial determinant, and its special bundle satisfies~\eqref{eq:nozero}. If it admits moving separation, generic separation forces the generic section representation on the splitting cover to have dimension two by the foregoing proof (applied also after extension to \(\overline K\)). Thus \(M\) of Section~2 has rank two. Its reduction consists of two independent extendable special sections by the base-change injection; hypothesis~\eqref{eq:nozero} makes their evaluation fiberwise injective, hence an isomorphism of rank-two bundles. The actual equivariant evaluation \(M\otimes_R\OO_{Z_T}\to p_T^*\V\) is therefore an isomorphism over an open parameter neighborhood of zero: its degeneracy locus has proper closed parameter image missing zero. The split isotypic decomposition of \(M\), with free multiplicity modules, identifies its \(G\)-action over \(R\) with the constant two-dimensional representation (faithful, by the label criterion in Theorem~\ref{thm:rep}). Descending the actual evaluation isomorphism shows that the bundle family on that open is isomorphic to the constant associated bundle of this representation. This is local rigidity of the prescribed bundle, rather than a claim that the original moving source remains constant.
+
+\begin{remark}
+The same proof also describes disconnected covers of degree greater than one over the same connected base. If the faithful monodromy group \(G\) is nontrivial, there is a determinant-trivial rank-two separator if and only if \(G\) embeds in \(\SL_2(\C)\) and the label set is a union of regular orbits and at most one singleton. Necessity follows from the trivial stabilizers of nonzero label vectors in the preceding proof, with at most one zero vector. Conversely choose disjoint free orbits and optionally the zero vector in the determinant-one representation. If \(G\) is trivial the cover is split and constants in the trivial line already suffice.
+\end{remark}
+
+\begin{corollary}[Constrained minima]\label{cor:width}
+In the connected nontrivial setting let \(m_1^{\rm st}\) be the least rank of an arbitrary separating bundle with actual trivial determinant, or \(\infty\) if none exists. Define \(m_1^{\rm mov},m_1^{\rm clo}\) by allowing arbitrary actual bundle families of trivial determinant on \(Y_T\) and the moving realizations of Section~1. These latter minima leave the special bundle's isomorphism class unrestricted. Then
+\[
+                       m_1^{\rm st}=m_1^{\rm mov}=m_1^{\rm clo}.
+\]
+If \(Y\) is projective of dimension \(d\), the common minimum is at most \(d+2\). In particular on a smooth projective curve the exact minimum is
+\[
+ \begin{cases}
+   2,&\pi\text{ Galois with deck group admitting a faithful }
+                  \SL_2(\C)\text{ representation},\\
+   3,&\text{otherwise}.
+ \end{cases}
+\]
+\end{corollary}
+\begin{proof}
+Theorem~\ref{thm:reduce} replaces a successful varying-bundle realization by an actual section separating in some nonzero closed parameter fiber. Its determinant stays trivial, so the free-choice static minimum is no larger than the moving minimum. The reverse is realized in a constant bundle. Rank zero is impossible for \(n>1\), and rank one of trivial determinant would require an ordinary regular function on the connected proper \(X\) separating sheets, impossible even on its reduction. Theorem~\ref{thm:SL} therefore decides precisely when the minimum is two.
+
+For the upper bound choose a sufficiently ample line bundle \(A\) with \(\pi_*\OO_X\otimes A\) globally generated. Write \(S=\Gamma(X,\pi^*A)\). On each geometric ordered pair the difference evaluation \(S\to A_y\) is surjective by that global generation, which permits arbitrary values on the actual geometric fiber. Thus the difference map on \(P\), from the trivial bundle with fiber \(S^{\oplus(d+1)}\) to the rank-\((d+1)\) pullback of \(A^{\oplus(d+1)}\), is a surjection of bundles. Its zero-difference incidence is a vector-bundle kernel of dimension at most \((d+1)\dim S+\dim P-(d+1)< (d+1)\dim S\). Its image in the affine section-tuple space is closed by properness of \(P\), and proper by this dimension inequality. Choose a tuple outside the image. The rank-\((d+2)\) bundle \(A^{\oplus(d+1)}\oplus A^{-(d+1)}\) has trivial determinant, and is separating with last component zero. This proves the claimed upper bound; for a curve it is three.
+\end{proof}
+
+The equality here is for free-choice minima with the same determinant constraint, not for a preassigned special bundle \(V_0\). The examples in Section~3 show the two opposite failures for prescribed bundle families. No optimal higher-dimensional upper bound is claimed.
+
+\begin{remark}[A numerically trivial prescribed determinant]
+On a smooth projective connected base one can also prescribe a numerically trivial determinant line \(D\), rather than the trivial one. The proof of Theorem~\ref{thm:SL} gives \(0\to\OO_Z\to p^*E\to p^*D\to0\). Since a numerically trivial line on a connected smooth projective variety having a nonzero section is trivial, the section representation again has dimension one or two. In dimension one the faithful character forces a cyclic Galois cover; conversely a primitive character line supplies a separator and a second line adjusts the determinant to \(D\). In dimension two evaluation is an isomorphism and \(p^*D\) is trivial. The determinant of the representation must be the character associated to \(D\) by this splitting cover, unique once the associated-bundle action convention is fixed. Thus rank two is possible exactly for a cyclic Galois cover or when \(p^*D\) is trivial and a two-dimensional representation of the faithful monodromy group, with that determinant character, admits an equivariant injection of the label set. The associated bundle gives the converse in the latter case. Rank one with fixed determinant is the prescribed-line Kummer criterion of \cite{bundles}. The upper bound above also works with final summand \(D\otimes A^{-(d+1)}\). We do not assert the finite subgroup classification for arbitrary determinant characters.
+\end{remark}
+
+\section{Prior and scope}
+The ingredients used here include the classical formal-functions theorem, finite \'{e}tale descent and associated bundles, the nonvanishing property for sections with nef dual, and split finite-group representation theory. Static questions about \'{e}tale algebra generators and twisted monogenerators have been studied in \cite{SW,ABHS}. Deopurkar--Patel \cite[Section 2.5 and Proposition 2.12]{DP} study the canonical affine embedding from the Tschirnhausen bundle of a finite cover and its characterization under affine general position and matching rank and degree. Their proof of \cite[Theorem 3.9]{DP} uses isotrivial bundle degeneration (Proposition 2.10) to realize bundles after twists as Tschirnhausen bundles of varying branched covers. This is a closely related embedding and degeneration antecedent, but not the specialization of arbitrary moving realizations of a fixed finite \'{e}tale special cover in a prescribed changing vector target. Our boundary examples use standard extension-cocycle families; the relevant point is what happens to actual pair separation in those families.
+
+For a smooth integral base, line-bundle homotopy invariance already implies that any line bundle on \(Y\times\A^1\) is pulled back from \(Y\): on divisor classes, restrict each horizontal prime to the affine line over \(\C(Y)\), subtract the corresponding principal polynomial divisor and retain only vertical prime divisors pulled back from \(Y\); regularity identifies the class groups with the Picard groups, and the zero section supplies injectivity. Thus the determinant condition alone does not capture the higher-rank bundle variations studied here. The main comparison is the generic reduction for arbitrary original sources, the special rigidity criterion expressed on actual extendable representations, and its sharp distinctions from the reverse implication and from a free choice of determinant-constrained target.
+
+\begin{thebibliography}{99}
+\bibitem{laurent} \emph{Formal Laurent generation and moving separation of finite \'{e}tale covers}, companion research manuscript, \href{https://github.com/JA20261201/MATH/blob/00739cce3d349388556b594647cf3ae51a59231e/publications/2027-01-01/geometry/FormalLaurentMovingWidths.pdf}{fixed version}.
+\bibitem{bundles} \emph{Global Laurent separation in vector bundles: proper rigidity and Stein descent}, companion research manuscript, \href{https://github.com/JA20261201/MATH/blob/6d68ffcf26e4dcd8f98c769cf7166119740282dd/publications/2027-01-01/geometry/GlobalLaurentBundles.pdf}{fixed version}.
+\bibitem{DPS} J.-P. Demailly, T. Peternell and M. Schneider, \emph{Compact complex manifolds whose tangent bundles satisfy numerical effectivity properties}, Proposition 1.7, \href{https://www-fourier.univ-grenoble-alpes.fr/~demailly/manuscripts/tifr.pdf}{author manuscript}.
+\bibitem{DP} A. Deopurkar and A. Patel, \emph{Vector bundles and finite covers}, Forum Math. Sigma 10 (2022), DOI: \href{https://doi.org/10.1017/fms.2022.19}{10.1017/fms.2022.19}.
+\bibitem{Flicker} Y. Z. Flicker, \emph{Finite subgroups of \(\SL(2,F)\) and automorphy}, Manuscripta Math. 167 (2022), 213--243, DOI: \href{https://doi.org/10.1007/s00229-021-01274-x}{10.1007/s00229-021-01274-x}.
+\bibitem{SW} A. Shukla and B. Williams, \emph{Classifying spaces for \'{e}tale algebras with generators}, arXiv:1902.07745v3; Canad. J. Math. 73 (2021), 854--874.
+\bibitem{ABHS} S. Arpin, S. Bozlee, L. Herr and H. Smith, \emph{The scheme of monogenic generators II: local monogenicity and twists}, arXiv:2205.04620v2.
+\bibitem{stacks} The Stacks Project Authors, \emph{The Stacks Project}, Tags \href{https://stacks.math.columbia.edu/tag/00ML}{00ML}, \href{https://stacks.math.columbia.edu/tag/02HF}{02HF}, \href{https://stacks.math.columbia.edu/tag/02OC}{02OC}, \href{https://stacks.math.columbia.edu/tag/0BQB}{0BQB}.
+\end{thebibliography}
+\end{document}

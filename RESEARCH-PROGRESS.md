@@ -10,6 +10,8 @@
 
 ### 已复核 · Checked
 
+- [变动向量丛与行列式约束 / Varying vector targets](publications/2027-01-01/geometry/VaryingVectorTargets.pdf)：给定目标丛的变形时，一般纤维可分离与特殊纤维可分离是不同条件，文中给出两个方向的反例。若可自由选择行列式平凡的秩二目标丛，则连通固有复基底上的连通非平凡有限 étale 覆盖可分离，当且仅当它是 Galois 覆盖且覆盖变换群可嵌入 SL₂(C)。
+
 - [向量丛中的全局分离与 Stein 下降 / Global Laurent separation](publications/2027-01-01/geometry/GlobalLaurentBundles.pdf)：对复数域上分离有限型概形的有限 étale 覆盖，若基底固有且目标向量丛固定，允许移动源并不会增加分离能力。稿件还给出了不要求平坦性的 Stein 下降论证，以及在非约化基底上使用同一线丛的逐层判据。经典固有下降与静态扭曲单生成的先例见文中引文。
 
 - [从逐素数到全同源类的高度有限性 / Primary to global](publications/2027-01-01/monodromy/global-isogeny-northcott.pdf)：对数域上的阿贝尔簇 A，整个几何同源类具有 Northcott 性质，当且仅当每个素数 p 的 p 幂次同源类分别具有该性质。若整体失败，必有一个固定的 p，在高度不超过 A 自身时已经有无穷多个几何同构类。论证依赖[固定素数配套稿](publications/2027-01-01/monodromy/fixed-prime-heights.pdf)和 [Kisin–Mocz 的局部高度理论](https://people.math.harvard.edu/~kisin/dvifiles/northcott.pdf)。这是等价关系，并不证明所有 A 都满足有限性。第 6 节从一个素数传递的推论另有假设。
@@ -67,7 +69,8 @@
 
 ### 复核中 · In review
 
-- 目标丛随参数变化：分别检查一般纤维的分离能否特化到零点、零点的分离能否延拓。正在复核对偶丛的正性条件、可延拓截面，以及保持行列式不变的两个反例。
+- Frobenius 半单性：正在核查连通单值群的密度二分，以及分次 Lie 代数与模的支撑如何共同限制作用长度。参照 [Moens 的同支撑路径判据](https://arxiv.org/pdf/1605.05090#page=16)，不把经典分次定理重报为新结果。
+
 - 半单化与扩张：对照 [Zou 命题 2.2](https://www.math.uni-bielefeld.de/~hzou/papers/semisimplicity/) 和[固定版本的重数定义](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L21822-L21825)，区分合成因子的重数和原表示的不变向量维数。不能仅凭前者断定原扩张分裂。结合同权纯性和 [Newton–Thorne 定义 1.1 附近的局部判据](https://arxiv.org/pdf/1912.11265#page=5)，可以检查局部 Selmer 条件；全局消失性仍需独立论证。
 
 
