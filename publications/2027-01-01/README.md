@@ -44,6 +44,7 @@ These are working manuscripts, not journal publications. Read the hypotheses in 
 | [全实数域二次扩域上的秩二对应](monodromy/quadratic-base-attachments.pdf) | Rank-two attachments · [TeX](monodromy/quadratic-base-attachments.tex) | 10 | 给定正则 C-代数尖点表示，在指定良素位匹配。修订稿用二元多重集直接处理零迹。未给出一般分歧局部参数或几何来源。 |
 | [有限层收缩与导出群根数据](monodromy/intrinsic-contractions.pdf) | Intrinsic contractions · [TeX](monodromy/intrinsic-contractions.tex) | 8 | 按文中指定的收缩运算，四对可恢复根系，五对可恢复导出群的整数根数据，不含完整中心环面。 |
 | [稳定伴随子空间与相对四阶矩](monodromy/stable-adjoint.pdf) | Relative fourth moments · [TeX](monodromy/stable-adjoint.tex) | 6 | 同一空间中的连通约化群已知有包含关系时，四阶矩相等足以确定导出群；中心需另行比较。 |
+| [单个辅助素位与 Hodge 余特征生成](monodromy/hodge-generation.pdf) | Hodge cocharacters · [TeX](monodromy/hodge-generation.tex) | 6 | 条件判据：在 End(V) 的自守匹配及零权传递之外，还需要辅助位的满秩环面和精确晶体比较。 |
 
 ### 补录的早期手稿 · Earlier companion manuscripts
 

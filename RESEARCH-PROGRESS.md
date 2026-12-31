@@ -10,6 +10,8 @@
 
 ### 已复核 · Checked
 
+- [单个辅助素位与 Hodge 余特征生成 / Hodge cocharacters](publications/2027-01-01/monodromy/hodge-generation.pdf)：对 End(V) 的真实不可约分量，假设自守匹配、带标号的零权传递及一个满足满秩与分裂条件的辅助素位上的精确晶体比较，可推出所有带标号 Hodge 余特征及其共轭生成单值群的单位连通分支。不能只凭几乎处处匹配，也不由此推出 Mumford–Tate 猜想。对照 [Pink §3.17–18](https://people.math.ethz.ch/~pink/ftp/AMT-v3.pdf#page=24) 和 [Kisin–Mocz 推论 2.4.7](https://people.math.harvard.edu/~kisin/dvifiles/northcott.pdf#page=13)。
+
 - [形式 Laurent 生成与移动分离 / Moving separation](publications/2027-01-01/geometry/FormalLaurentMovingWidths.pdf)：固定光滑仿射复基底，有限 étale 覆盖的移动分离宽度等于系数环完成再反演参数后的代数生成数，可用有限阶截断实现。修订稿通过改变族的源，在所有宽度下用相同数目的坐标实现整个去零参数线上的闭嵌入；新源不保证光滑。非平凡覆盖的宽度为一，当且仅当它可分解为逐层单生成的有限 étale 塔。仿射修改参见 [Kaliman–Zaidenberg](https://arxiv.org/pdf/math/9801076v2#page=5)，三角变形构造已有 [Catanese–Lee](https://arxiv.org/pdf/1708.07745#page=5) 等先例。
 
 - [稳定伴随子空间与相对四阶矩 / Relative fourth moments](publications/2027-01-01/monodromy/stable-adjoint.pdf)：在特征零、同一表示空间内，给出比较连通约化群的两类充分条件。特别地，若已知群包含关系，第四矩相等就能确定导出群；去掉包含假设则不成立。经典 [Larsen 判据及相关结果](https://arxiv.org/abs/math/0502080) 已覆盖一批自然表示。文中的 Mumford–Tate 应用只归约到比较两个维数，并未证明它们相等。
@@ -57,7 +59,6 @@
 
 ### 复核中 · In review
 
-- 单处晶体比较：关于实际 Hodge–Tate 余特征能否生成连通单值群的条件判据已通过独立数学初审。需要满秩 Frobenius 环面、真实直和分量的自守匹配、带标号的零权传递及系数素数处的精确晶体比较。仅在几乎处处匹配并不提供后两项输入。此处采用所有带标号嵌入，不能直接换成每个素位只选一个共轭类。参见 [Pink §3.17–18](https://people.math.ethz.ch/~pink/ftp/AMT-v3.pdf#page=24) 和 [Kisin–Mocz 推论 2.4.7](https://people.math.harvard.edu/~kisin/dvifiles/northcott.pdf#page=13) 的 Mumford–Tate 路线。非连通情形的推导已通过初审：比较在原基域进行，在连通化扩域完全分裂的素位中选取辅助位，结论针对单位连通分支。不预设零权表示必有有限像。
 
 - 环面覆盖的附加条件：从[现有手稿第五节](publications/2027-01-01/geometry/FormalLaurentMovingWidths.tex)的三角方程消去基底坐标，可见该例的源对参数线光滑，投影对整个目标有限自由。这些条件仍不足以让移动宽度等于静态生成数。若整个投影在含零的参数开集上有限 étale，经典基本群论证则恢复静态生成数。一般覆盖的最小宽度能否用有限平坦投影实现，仍在核查。
 - 二重覆盖：在整个目标上要求投影有限平坦时，所需坐标数等于迹零线丛的静态生成数。用 [Beauville–Laszlo 粘合](https://stacks.math.columbia.edu/tag/0BNI) 和 Bass–Quillen 排除了形式 Laurent 生成数至多二时的下降，已通过独立初审。[Schäppi 命题 2.5](https://arxiv.org/pdf/2204.06303#page=8) 说明不能任意延拓高秩补丛，但并不提供生成数下降的反例。与首一多项式局部化后幺模元存在性问题的归约已通过初审。结合 [Bhatwadekar–Keshari 定理 5.3](https://www.math.iitb.ac.in/~keshari/Nori.pdf#page=20) 和 [Asok–Bachmann–Hopkins 定理 7.1.1](https://arxiv.org/pdf/2306.04631v3#page=68) 等已知结果，二重覆盖在光滑复仿射基底维数不超过四时没有这一差距。更高维剩余范围未在此解决。
