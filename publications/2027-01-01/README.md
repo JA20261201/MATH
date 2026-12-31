@@ -37,6 +37,7 @@ These are working manuscripts, not journal publications. Read the hypotheses in 
 | [分量交换子与任意秩分离](geometry/ComponentCommutatorWidths.pdf) | Component commutators · [TeX](geometry/ComponentCommutatorWidths.tex) | 10 | 对核自由作用的标签给出行列式平凡分离判据。同一覆盖上连续最小秩 n+1、代数最小秩 n²。 |
 | [三生成元商的第二重分离障碍](geometry/SecondTransporterObstruction.pdf) | Second transporter obstruction · [TeX](geometry/SecondTransporterObstruction.tex) | 12 | 核上表示的中心化子连通，仍可能有任意素数幂阶的三维上同调障碍。 |
 | [离散可分离却不能降至有限层](geometry/DiscreteFiniteRankTwoGap.pdf) | Rank-two descent gap · [TeX](geometry/DiscreteFiniteRankTwoGap.tex) | 8 | 含两个连通分量的覆盖族：离散扩张上秩二可行，任意高有限模型最少需秩三。另给出有限表示的充分条件。 |
+| [单轨道恢复秩二分离](geometry/TransitiveRankTwoDescent.pdf) | Transitive rank-two descent · [TeX](geometry/TransitiveRankTwoDescent.tex) | 8 | 核自由作用且只有一个标签轨道时，离散扩张上可分离等价于任意高有限模型上可分离。 |
 
 补充证明 · [二幂阶核的变形塔分类 / Two-primary towers](geometry/TwoPrimaryTowers.md). This is a supplement to the punctured-curve paper, not a separate submission.
 

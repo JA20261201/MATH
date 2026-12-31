@@ -12,6 +12,8 @@
 
 ### 已复核 · Checked
 
+- [单轨道恢复秩二分离 / Transitive rank-two descent](publications/2027-01-01/geometry/TransitiveRankTwoDescent.pdf)：对文中三生成元同阶循环群直积作商的有限扩张族，当核自由作用、标签只有一个轨道时，行列式平凡的秩二分离在离散扩张和任意高有限模型之间等价。与[两个轨道的反例](publications/2027-01-01/geometry/DiscreteFiniteRankTwoGap.pdf)对照，不能直接删除单轨道条件。
+
 - [自乘积上的四项非负分解 / Complete finite pole defects](publications/2027-01-01/monodromy/complete-tate-pole-defects.pdf)：在文中好位互反假设下，完整有限位极点阶与基域上数值圈秩的差由四项组成，分别衡量整体非半单性、缺失的圈类、同调与数值等价的差异，以及坏处轨道余维。让四项全部消失需要额外上界，不能只用删去坏处的 Tate 表述。局部公式有 [Dat 等命题 6.10](https://arxiv.org/pdf/2406.09283#page=26) 等直接先例。
 
 - [离散与有限模型的秩二分离差异 / Rank-two descent gap](publications/2027-01-01/geometry/DiscreteFiniteRankTwoGap.pdf)：对每个大于 2 的素数幂构造一个双轨道例子。离散扩张上有行列式平凡的秩二分离，但有限层两个稳定子上必须消失的第二陈类引出矛盾，在任意高有限模型上需要秩三。这不是连通覆盖的反例。相关上同调计算见 [Adem–Carlson](https://personal.math.ubc.ca/~adem/discrete-groups-large-exp.pdf) 和 [Leary](https://arxiv.org/abs/0711.5007)。
@@ -116,8 +118,6 @@
 ### 复核中 · In review
 
 - 权重单值猜想的极点检验：正在核查经适当有限基变换后，四次自乘的中间上同调完整有限位 Euler 积在 Re(s)>1 的极点，是否能反推出全部局部单值权重的最大偏差。研究的是等价条件，不是证明猜想成立；不得删除坏位因子。
-
-- 连通覆盖与秩二分离：在文中三生成元商、核自由作用且标签仅有一个轨道的条件下，离散扩张上的行列式平凡秩二分离与任意高有限模型上的分离等价。两轨道反例说明不能直接去掉单轨道假设。证明稿通过两路独立数学复核，英文稿待验。
 
 - 符号轨道的交叠：内部研究笔记通过两路 AI 数学复核。对两个满足条件的轨道，是否存在非空符号选择使总权为零，可以归约为共同支撑上的有限傅里叶检验。已核实支撑交叠本身不够。该判据不处理任意多个轨道，也不单独成篇。
 
