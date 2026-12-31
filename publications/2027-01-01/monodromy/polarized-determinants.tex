@@ -1,0 +1,587 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\HT}{\operatorname{HT}}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\Dcris}{D_{\mathrm{cris}}}
+\title{Finite determinant certificates for semisimplicity\\of polarized geometric representations}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a finite sufficient test for semisimplicity of actual
+characteristic-zero polarized Galois representations.
+A failure of semisimplicity provides an invariant isotropic subspace;
+its determinant imposes both reciprocal eigenvalue multiplicity
+constraints and a single labelled Hodge--Tate signature shared by
+all test places. Combining the classical twisted-norm identity
+for rank-one characters with these constraints yields a joint
+exclusion test using genuine good-place characteristic polynomials.
+Repeated roots are allowed. Crystalline comparison at good reduction
+allows the same test places to be used even when their residue
+characteristic is the coefficient prime. An example in actual
+weight-one cohomology separates the joint signature test from each
+individual-place test. Its semisimplicity itself is classical.
+The criterion does not assert that suitable certificates always
+exist, nor does it deduce semisimplicity from ordinary matching of
+Frobenius polynomials alone.
+\end{abstract}
+
+\section{Setting and the finite test}
+
+The twisted-norm method of restricting the possible determinants
+of invariant subspaces is classical. In particular David's
+residual elliptic-curve irreducibility arguments
+\cite[Props.~2.6, 2.14--2.15 and 4.6]{David} already compare
+one signature across multiple primes, and identify a common
+imaginary quadratic field from the ordinary signatures.
+The rank-one algebraicity and infinity-type descent used here
+are the results of Tate, Serre and Weil--Artin, not new
+reciprocity conjectures. Lawrence--Venkatesh
+\cite[Def.~2.7 and Lemmas~2.8--2.10]{LV} use the determinant and
+Hodge-weight constraints at friendly places in characteristic zero.
+Our purpose is a different sufficient test: for actual polarized
+characteristic-zero modules, an isotropic obstruction to
+semisimplicity has a single determinant Hodge signature, and
+opposite generalized eigenvalue blocks restrict its allowable
+determinants. The test combines these conditions across finitely
+many places and retains the coefficient-characteristic places by
+crystalline comparison. We make no claim of introducing the
+twisted-norm method itself.
+
+Let \(K\) be a number field. Fix an embedding \(K\subset\overline\Q\).
+Consider actual continuous representations \(V_\ell\) over
+\(\Q_\ell\), of the same finite dimension \(n\), unramified outside
+finitely many places and de Rham at the places above \(\ell\).
+Assume they are pure of an integer weight \(w\) and carry actual
+nondegenerate symmetric or alternating equivariant pairings
+\[
+             V_\ell\times V_\ell\longrightarrow\Q_\ell(-w).
+\]
+We use geometric Frobenius and the Hodge--Tate convention
+\(\HT(\Q_\ell(-1))=+1\). All weight signs below use this convention.
+The labelled Hodge--Tate multisets of the mother representations,
+indexed via a chosen embedding
+\(\overline\Q\hookrightarrow\overline\Q_\ell\) by
+\(\sigma:K\hookrightarrow\overline\Q\), are assumed common,
+and are denoted \(\mathcal H_\sigma\).
+
+Let \(\mathcal V\) be a finite set of specified good places of
+\(K\). For \(v\in\mathcal V\), put \(q_v=|k_v|\) and
+\(p_v=\operatorname{char}(k_v)\). We assume the actual representation
+is unramified at \(v\) if \(\ell\ne p_v\), with common
+characteristic polynomial \(P_v(T)\in\Q[T]\) for
+geometric Frobenius. In particular all roots of \(P_v\) are
+\(q_v\)-Weil numbers of weight \(w\).
+At a comparison \(\ell=p_v\), we will permit use of \(v\)
+provided the representation is crystalline at \(v\) and
+the actual linearized crystalline Frobenius
+\(\varphi^{f_v}\), where \(f_v=[k_v:\F_\ell]\), has the
+same polynomial on a coefficient fiber. The meaning and proof
+of this last case are given in Section~\ref{sec:crystal}.
+It is an additional actual local input, not a conclusion from
+unramified compatibility of an abstract system.
+
+These hypotheses hold for \(V_\ell=H^i_{\mathrm{et}}
+(X_{\overline K},\Q_\ell)\) for a fixed smooth projective
+\(X/K\), with \(w=i\) and a \(K\)-defined ample class used
+in the Lefschetz--Poincar\'e pairing. For \(i\le\dim X\)
+use the cup product and the appropriate Lefschetz power,
+and for \(i>\dim X\) transport the dual pairing by hard
+Lefschetz. For the direct application of Katz--Messing take places where
+there is a smooth projective good-reduction model with
+geometrically integral special fiber. At such places the comparison
+at \(p_v\) follows from crystalline comparison and Katz--Messing
+\cite{Tsuji}\cite[Thm.~1]{KM}. In other cases the theorem uses
+the stated crystalline and polynomial hypotheses explicitly.
+For a specified cohomological summand one must know that the good
+comparison and pairing restrict to that actual summand.
+
+For every \(v\) let \(m_v(a)\) be the multiplicity of a root
+\(a\) of \(P_v\). The roots have the reciprocal involution
+\(a^\dagger=q_v^w/a\); by the pairing,
+\(m_v(a)=m_v(a^\dagger)\).
+For \(1\le d\le\lfloor n/2\rfloor\), put
+\[
+\begin{split}
+ \mathcal A_d(v)=\Big\{\,\prod_a a^{b_a}:\
+ &0\le b_a\le m_v(a),\quad b_a\in\Z,\quad\sum_a b_a=d,\\
+ & b_a+b_{a^\dagger}\le m_v(a)\quad(a\ne a^\dagger),\\
+ &2b_a\le m_v(a)\quad(a=a^\dagger)\,\Big\}.
+\end{split}
+\tag{1}\label{eq:bags}
+\]
+This finite set uses roots with their multiplicities; no choice of
+an ordering of the roots, of irreducible factors, or of a local
+splitting-field embedding is required. For a squarefree polynomial
+it simply forbids choosing both members of a reciprocal pair or a
+self-reciprocal root.
+
+Let \(\mathcal T_d\) consist of the tuples
+\((t_\sigma)_{\sigma:K\hookrightarrow\overline\Q}\)
+such that \(t_\sigma\) is a sum of \(d\) entries of
+\(\mathcal H_\sigma\), with repetitions allowed only up to the
+given multiset multiplicities. Choose
+\(h_v\ge1\) and \(a_v\in K^\times\) with
+\(\mathfrak p_v^{h_v}=(a_v)\), using finiteness of the class group.
+Define the finite subset
+\[
+ \mathcal T_d(v)=
+ \left\{t\in\mathcal T_d:
+ \ \exists\,z\in\mathcal A_d(v),\
+ \frac{z^{h_v}}{\prod_\sigma\sigma(a_v)^{t_\sigma}}
+       \in\mu_\infty\right\},
+ \tag{2}\label{eq:localtest}
+\]
+where \(\mu_\infty\subset\overline\Q^\times\) denotes
+the algebraic roots of unity. The potential Hodge labels are fixed
+in the same way at every test place. They are not relabeled
+independently for different \(v\).
+
+\begin{theorem}\label{thm:main}
+Suppose for every \(1\le d\le \lfloor n/2\rfloor\),
+\[
+                    \bigcap_{v\in\mathcal V}\mathcal T_d(v)
+                         =\varnothing.
+                    \tag{3}\label{eq:joint}
+\]
+Then every actual \(V_\ell\) is semisimple for which all places
+in \(\mathcal V\) are permitted at that coefficient prime.
+For arbitrary \(\ell\) it suffices to verify \eqref{eq:joint}
+with only the permitted places retained. In particular the test
+proves semisimplicity for all coefficient primes in the specified smooth projective good-reduction setting above,
+including \(p_v\).
+\end{theorem}
+
+The theorem is an exclusion condition. Surviving tuples need not
+be infinity types of global characters, and surviving determinant
+values do not imply an invariant subspace. One can strengthen the
+test by restricting \(\mathcal T_d\) to tuples satisfying
+\[
+                 \prod_\sigma \sigma(u)^{t_\sigma}\in\mu_\infty
+                 \quad(u\in\mathcal O_K^\times).
+                 \tag{4}\label{eq:units}
+\]
+This condition is necessary for all actual determinants by global
+reciprocity, as explained below. With this refinement changing
+\(a_v\) by a unit has no effect on the test.
+
+\section{Isotropic subspaces and the determinant restriction}
+
+\begin{lemma}\label{lem:isotropic}
+If one of the actual representations \(V_\ell\) is not
+semisimple, it has a nonzero invariant totally isotropic subspace
+\(W\), of dimension \(1\le d\le\lfloor n/2\rfloor\).
+For \(\ell\ne p_v\), the eigenvalue of the determinant
+of \(W\) at a good place \(v\) is in \(\mathcal A_d(v)\).
+\end{lemma}
+\begin{proof}
+If every invariant subspace were nondegenerate, taking its
+orthogonal complement for the equivariant pairing would give
+an invariant direct complement. Otherwise take the nonzero
+radical of a degenerate invariant subspace. The radical is
+invariant and totally isotropic. The dimension bound follows
+from the nondegenerate ambient pairing.
+
+For the second assertion write \(g\) for the actual Frobenius
+operator. Its adjoint is \(q_v^w g^{-1}\). Over an algebraic
+closure the generalized \(a\)-eigenspace \(V_a\) pairs
+perfectly with \(V_{a^\dagger}\), and pairs trivially with all
+other generalized eigenspaces. This follows by primary
+decomposition and the adjoint formula, without a semisimplicity
+hypothesis on \(g\). Write \(W_a=W\cap V_a\) after the same
+extension of scalars. The sum of these spaces is \(W\) by
+invariance under \(g\).
+If \(a\ne a^\dagger\), then \(W_{a^\dagger}\) lies in the
+annihilator of \(W_a\) in \(V_{a^\dagger}\), of dimension
+\(m_v(a)-\dim W_a\). On a self-paired generalized eigenspace
+the isotropic dimension is at most half its dimension.
+The determinant is \(\prod_a a^{\dim W_a}\), proving (1).
+\end{proof}
+
+In the proof we may work over a finite extension
+\(E/\Q_\ell\) containing the comparison labels and the
+coordinates of any hypothetical subspace. All determinants
+of \(d\)-dimensional subspaces are taken over \(E\), never
+as determinants of \(d[E:\Q_\ell]\)-dimensional underlying
+\(\Q_\ell\)-spaces. In particular characteristic-zero
+semisimplicity after scalar extension is equivalent to
+semisimplicity before scalar extension.
+
+\begin{lemma}\label{lem:idele}
+Let \(\delta\) be the determinant character of a hypothetical
+invariant \(W\) of rank \(d\) at one comparison with
+\(\ell\ne p_v\). Its actual labelled Hodge--Tate
+weights \(t_\sigma\) form a member of \(\mathcal T_d\).
+If \(z\in\overline\Q^\times\) is its geometric
+Frobenius eigenvalue at a good place \(v\), then
+\[
+                  z^{h_v}\equiv
+                  \prod_\sigma\sigma(a_v)^{t_\sigma}
+                  \pmod{\mu_\infty}.
+                  \tag{5}\label{eq:principal}
+\]
+The units condition \eqref{eq:units} holds as well.
+\end{lemma}
+\begin{proof}
+The determinant is de Rham at the places above \(\ell\)
+because the category of de Rham representations is closed
+under subobjects and exterior powers, and exact filtered
+comparison gives the asserted sums of \(d\) Hodge--Tate
+weights. The actual \(\delta\) is a rank-one, finitely ramified
+character. Fix a common comparison embedding
+\(\iota:\overline\Q\hookrightarrow\overline\Q_\ell\).
+At a place \(u\mid\ell\), Tate's local algebraicity theorem
+(see Serre \cite[Ch.~III, Appendix A.6]{Serre} and
+Conrad \cite[Appendix B]{Conrad}) gives, on an open subgroup
+of the local units,
+\[
+         \delta(r_{\rm geo}(x))
+         =\prod_{\iota\sigma\mid u}(\iota\sigma)(x)^{-t_\sigma}.
+\]
+The negative exponent is for geometric Artin reciprocity
+and our sign of the Hodge--Tate weights. On the full unit group
+this equality holds modulo roots of unity, since the quotient
+by that open subgroup is finite. At a finite place away from
+\(\ell\), the local unit value of the rank-one character has
+finite image: a pro-residue-characteristic open subgroup maps
+to a group with open pro-\(\ell\) subgroup. There are only
+finitely many places contributing nontrivially, and any real
+place contributes a finite sign.
+
+Apply \(\delta\) to the global reciprocity relation for the
+principal id\`ele \(a_v\). Its only nonzero finite ideal valuation
+is \(h_v\) at \(v\); at \(v\) the character is unramified, so the
+local contribution is \(\iota(z)^{h_v}\).
+Moving the local algebraic unit contributions at all
+\(\ell\)-adic places to the other side gives
+\eqref{eq:principal}. All quantities are algebraic under
+\(\iota\), and the finite factors are roots of unity.
+Applying the identical argument to a global unit proves
+\eqref{eq:units}.
+\end{proof}
+
+\section{The crystalline place itself}\label{sec:crystal}
+
+Suppose now that \(\ell=p_v\) and the actual crystalline
+hypothesis in Section 1 holds. Let \(L=K_v\) and \(L_0=K_{v,0}\).
+We may enlarge \(E\) so that \(L\otimes_{\Q_\ell}E\) is split.
+If \(W\) is the hypothetical actual subspace of Lemma
+\ref{lem:isotropic}, exact tensor crystalline comparison
+takes it to a free rank-\(d\) submodule of the free rank-\(n\)
+mother module over \(L_0\otimes E\).
+Its pairing remains zero, whereas the ambient pairing remains
+perfect. The tensor comparison also preserves the Tate-valued
+pairing.
+
+The factors of \(L_0\otimes E\) are indexed by embeddings
+of \(L_0\) in \(E\). The semilinear Frobenius permutes them
+cyclically, and its \(f_v\)-th power is \(E\)-linear on
+each dimension-\(n\) fiber, with these operators intertwined
+by Frobenius. On the Tate line that power is \(q_v^w\).
+The polynomial of the actual linear operator on a fiber is
+\(P_v\) by hypothesis. Thus the same generalized-eigenspace
+argument as Lemma \ref{lem:isotropic} applies to the
+dimension-\(d\) invariant isotropic fiber. In particular its
+determinant eigenvalue \(z\) lies in \(\mathcal A_d(v)\).
+By exterior compatibility this is precisely the scalar
+of \(\varphi^{f_v}\) on the corresponding rank-one fiber
+of \(\Dcris(\delta)\), where \(\delta=\det_E W\).
+
+We claim that \eqref{eq:principal} still holds at this place.
+Write
+\[
+      \theta_v(x)=\prod_{\iota\sigma\mid v}
+                             (\iota\sigma)(x)^{t_\sigma}
+      \quad (x\in L^\times).
+\]
+The crystalline character formula of Conrad
+\cite[Prop.~B.4(i),(ii)]{Conrad} asserts, in the arithmetic
+Artin convention, that the algebraic character agreeing
+with \(\delta\circ r_{\rm arith}\) on the whole unit group
+is \(\theta_v\), and that the scalar of \(\varphi^{f_v}\)
+is \(\delta(r_{\rm arith}(\pi))^{-1}\theta_v(\pi)\).
+Here \(\pi\) is any uniformizer and the sign in
+\(\theta_v\) takes account of our Hodge--Tate convention:
+Conrad uses the opposite weight sign.
+In the geometric convention the two identities are
+\[
+      \iota(z)=\delta(r_{\rm geo}(\pi))\theta_v(\pi),
+      \qquad
+      \delta(r_{\rm geo}(u))\theta_v(u)=1
+      \quad(u\in\mathcal O_L^\times).
+      \tag{6}\label{eq:cris}
+\]
+These formulas concern this \(E\)-valued rank-one character;
+there is no determinant over all its coefficient conjugates.
+For \(\Q_\ell(-1)\), \(\theta_v=\Nm_{L/\Q_\ell}\),
+the character cancels the unit part of the uniformizer norm,
+and (6) gives \(q_v=\ell^{f_v}\), as required.
+For the inverse of a Lubin--Tate character through one
+embedding \(\tau:L\hookrightarrow E\), with arithmetic
+Artin mapping units to their inverses before taking
+the character inverse, the unique labelled weight \(+1\)
+is at \(\tau\), the uniformizer value of the character
+for the chosen Lubin--Tate uniformizer is \(1\), and the
+formula gives \(\tau(\pi)\). This checks an individual
+label rather than just the norm. Changing the uniformizer
+by a unit leaves the first formula in (6) unchanged.
+
+Locally \(a_v=\pi^{h_v}u_v\) for \(u_v\in\mathcal O_L^\times\).
+It is not a unit. Equation (6) gives
+\[
+        \iota(z)^{h_v}=\delta(r_{\rm geo}(a_v))\theta_v(a_v).
+\]
+In global reciprocity for \(a_v\), the components at all
+other finite places are units. The local algebraicity
+argument in Lemma \ref{lem:idele} at the other
+\(\ell\)-adic places and finite unit values away from
+\(\ell\) therefore give \eqref{eq:principal}, now including
+the factor \(\theta_v(a_v)\). This proves the claim.
+The scalar \(\iota(z)\) was already known to be algebraic
+from the given polynomial.
+
+We have used the actual crystalline realization of the
+mother and its exact functor on the hypothetical submodule,
+not a comparison of filtered modules between coefficient
+primes, or just a Frobenius-semisimplified Weil--Deligne
+class at a bad place. Good-reduction crystalline comparison for
+a smooth projective model with geometrically integral special
+fiber, and Katz--Messing \cite{Tsuji}\cite[Thm.~1]{KM}, supply
+precisely the required polynomial in the stated geometric
+application.
+
+\begin{proof}[Proof of Theorem \ref{thm:main}]
+A hypothetical nonsemisimple actual \(V_\ell\) supplies the
+isotropic submodule \(W\) in Lemma \ref{lem:isotropic}.
+At every permissible test place, Lemmas
+\ref{lem:isotropic} and \ref{lem:idele}, with the crystalline
+argument just proved when \(p_v=\ell\), show that its actual
+determinant has the prescribed spectral and arithmetic
+conditions. The dimension \(d\) and the entire labelled tuple
+\(t\) are those of the \emph{same} \(W\) and are independent
+of the choice of test place. Thus \(t\) belongs to the
+intersection in (3), a contradiction.
+\end{proof}
+
+\section{A simpler test at certain places}
+
+The rank-one de Rham character \(\delta\) comes from a
+type \(A_0\) Hecke character (Serre \cite{Serre},
+Patrikis \cite[Thm.~2.3.13]{Patrikis}). By Weil--Artin
+the infinity type of such a character descends to the
+maximal CM subfield if one exists; otherwise it is parallel
+\cite[Lemma~2.3.4]{Patrikis}.
+The integer exponents of the local determinant
+use the sign fixed in (5). In particular if \(K\) contains
+no CM subfield, all \(t_\sigma\) equal an integer \(r\).
+The determinant has weight \(wd\), whence \(2r=wd\).
+Equivalently it is a finite-order twist of an appropriate
+Tate power; if \(wd\) is odd no such rank-\(d\) isotropic
+submodule exists. For totally real \(K\) the parallel
+condition also follows directly from (4) and Dirichlet's
+unit theorem. Every permitted place then satisfies
+\[
+               z\in\mathcal A_d(v),\qquad
+                       z^2/q_v^{wd}\in\mu_\infty .
+               \tag{7}\label{eq:simple}
+\]
+Indeed (5) and \(\Nm_{K/\Q}(a_v)=\pm q_v^{h_v}\) give
+(7), and the weight of the pure determinant identifies \(r\).
+
+There is a related point even over fields containing a CM
+subfield. Let \(F\subset K\) be the maximal CM subfield and
+suppose the restriction \(u\) of \(v\) to \(F\) is fixed by
+CM conjugation \(c\). By infinity-type descent the exponents
+\(t_\sigma\) come from exponents \(r_\tau\) on the embeddings
+of \(F\), with
+\(r_\tau+r_{\tau c}=wd\) by purity of the character.
+Put \(b=\Nm_{K/F}(a_v)\). The ideal \((b)\) is
+\(u^{h_v f(v/u)}\) and is fixed by \(c\). Thus \(b/c(b)\)
+is an algebraic unit of modulus one at every complex embedding
+of \(F\), hence a root of unity by Kronecker.
+The right side of (5) is
+\(\prod_\tau\tau(b)^{r_\tau}\). Squaring it modulo roots of
+unity yields
+\[
+   \prod_\tau\tau(b)^{r_\tau+r_{\tau c}}
+      =\Nm_{F/\Q}(b)^{wd}=q_v^{h_v wd}.
+\]
+This also proves (7). We made no assumption about the
+unramifiedness of some descended Hecke character at \(u\);
+we applied (5) directly at the actual permissible place \(v\).
+Rational primes whose Frobenius in the normal closure of \(F\)
+is complex conjugation give such \(u\), since that closure is CM
+with central complex conjugation. This is only a supply of
+eligible rational primes, not an assertion about which
+good polynomials satisfy the exclusion.
+
+\begin{corollary}\label{cor:one}
+Suppose \(K\) has no CM subfield, or \(v\) restricts to a
+conjugation-fixed prime of its maximal CM subfield.
+If at a permitted \(v\) no member of any
+\(\mathcal A_d(v)\), \(1\le d\le\lfloor n/2\rfloor\),
+satisfies (7), the actual representation is semisimple.
+One such genuine good place suffices for all coefficients
+in the indicated smooth projective good-reduction setting.
+\end{corollary}
+
+For example, suppose that \(P_v\) is squarefree and the
+normalized roots \(a_j/q_v^{w/2}\), with one \(a_j\) from
+each nontrivial reciprocal pair, are multiplicatively
+independent modulo roots of unity. Then (1) allows at most
+one choice from each pair, and no self-paired root, so any
+nonempty allowed product, after normalization, is not a
+root of unity. The corollary applies. The independence
+is not automatic. For the tensor of three independent
+two-dimensional standard representations of \(\mathrm{SL}_2\)
+the relative weight vectors are the vertices of a three-cube
+\(\{\pm1\}^3\); the four even-parity sign vectors sum to zero
+without containing an opposite pair. Their determinant
+relation exists even for generic independent torus parameters
+and an irreducible representation. Failure of the exclusion
+cannot diagnose nonsemisimplicity.
+
+For comparison there is also an elementary fixed-coefficient
+test away from the residue characteristic with no rank-one global
+argument: if the true
+\(P_v\) is squarefree and every orbit of the local coefficient
+Galois group on its roots is closed under the reciprocal
+involution, then every invariant rational subspace
+of Frobenius is nondegenerate, since the full eigenline blocks
+pair with themselves. Thus every actual invariant rational
+subspace of the global representation splits. This observation
+uses the same local pairing geometry familiar in finite-field
+abelian-variety computations (see Achter--Williams
+\cite[\S\S3.2, 5]{AW}); the proof in Section 2 permits repeated
+roots instead. The determinant signature test (3) ignores
+the coefficient Galois orbits altogether, and excludes any
+putative isotropic submodule with a common signature
+at all the retained places.
+
+\section{Strictness of the joint signature test}
+
+Here is an example with actual geometric polynomials. It illustrates
+the added information of the joint test, not a new semisimplicity
+result for elliptic curves. Let
+\[
+  K=\Q(i,\sqrt{-2}),\qquad E:\ y^2=x^3+339x-272.
+\]
+The primes \(17\) and \(41\) split completely in \(K\).
+At any place over \(17\), respectively \(41\), the reduction
+of \(E\) is the nonsingular curve in the first column:
+\[
+\begin{array}{c|c|c|c}
+ \text{equation}&p&\#E(\F_p)&\text{Frobenius roots}\\ \hline
+ y^2=x^3-x&17&16&1+4i,\ 1-4i\\
+ y^2=x^3-30x+56&41&48&-3+4\sqrt{-2},\ -3-4\sqrt{-2}.
+\end{array}
+\]
+The counts follow by summing the quadratic-character values
+of the indicated cubic and adding \(p+1\). Both discriminants
+are nonzero modulo the indicated prime,
+and the roots have the displayed trace and norm.
+Fix one place \(v\mid17\) and one \(v'\mid41\).
+For the actual \(H^1(E)\) we have the alternating form,
+the isotropic rank \(d=1\), and the labelled mother
+Hodge--Tate multiset \(\{0,1\}\) for every embedding of \(K\).
+The candidate tuple has entries \(t_\sigma\in\{0,1\}\).
+
+Put \(F_1=\Q(i)\), \(F_2=\Q(\sqrt{-2})\), and
+\(H_j=\Gal(K/F_j)\). Identify the embeddings of \(K\)
+in the chosen algebraic closure with \(\Gal(K/\Q)\).
+If \(v^h=(a)\), the four elements \(\sigma(a)\) have respective
+ideal valuations \(h\) at the four distinct primes
+\(\sigma(v)\) above \(17\), and zero other valuations.
+For either eigenvalue \(z=1\pm4i\), its ideal in \(F_1\)
+is one of the primes over \(17\) (norm \(17\)).
+Its extension to \(K\) is supported on an \(H_1\)-orbit
+of two primes, each of valuation \(1\).
+Consequently \eqref{eq:localtest} forces the \(1\)-support
+of \(t\) to be one of the two cosets of \(H_1\).
+Both candidate tuples are allowed: for each such coset,
+\(\prod_{t_\sigma=1}\sigma(a)\) is a conjugate of
+\(\Nm_{K/F_1}(a)\), lies in \(F_1\), and has the
+same ideal as the corresponding \(z^h\).
+Their ratio is a unit of \(F_1\), necessarily a root of
+unity. These tuples also satisfy (4) by the unit norm to
+\(F_1\).
+
+At \(v'\) the same calculation, using the eigenvalues in
+\(F_2\), gives exactly the two coset supports of \(H_2\);
+again both tuples are locally allowed. But \(H_1\ne H_2\),
+and a coset of one subgroup cannot equal a coset of another.
+Thus
+\[
+              \mathcal T_1(v)\cap\mathcal T_1(v')=\varnothing,
+              \qquad
+              \mathcal T_1(v),\mathcal T_1(v')\ne\varnothing .
+\]
+The comparison labels are the same embeddings for both
+places at each comparison, and changing either prime over its
+rational prime only permutes which eigenvalue matches which
+coset. The actual good-reduction crystalline comparisons
+justify retaining both places even at \(17\) and \(41\).
+The joint test therefore strictly improves the individual-place
+tests as numerical certificates. Of course global
+semisimplicity of this \(H^1\) is already known.
+David's common-coset method \cite[Props.~2.15, 4.6]{David}
+is a direct methodological precedent in the residual
+elliptic-curve setting; this illustration is only of the
+characteristic-zero polarized criterion and its common
+labelled signature.
+
+The examples and theorems here impose finite exclusion
+conditions on given genuine geometric data. They do not
+provide a general source of those conditions, compare all
+possible nontrivial extensions, or assert that failure of
+an individual test is failure of semisimplicity.
+In particular no general Langlands, Tate or semisimplicity
+conjecture is resolved.
+
+\begin{thebibliography}{10}
+\bibitem{AW} J.~D.~Achter and C.~Williams,
+\emph{Local heuristics and an exact formula for abelian surfaces
+over finite fields}, Canad. Math. Bull. \textbf{58} (2015),
+673--691. \href{https://doi.org/10.4153/CMB-2015-050-8}{DOI}.
+\bibitem{Conrad} B.~Conrad,
+\emph{Lifting global representations with local properties},
+\href{https://math.stanford.edu/~conrad/papers/locchar.pdf}{author manuscript},
+Appendix B.
+\bibitem{David} A.~David,
+\emph{Caract\`ere d'isog\'enie et crit\`eres d'irr\'eductibilit\'e},
+\href{https://arxiv.org/abs/1103.3892v2}{arXiv:1103.3892v2}.
+\bibitem{KM} N.~M.~Katz and W.~Messing,
+\emph{Some consequences of the Riemann hypothesis for varieties
+over finite fields}, Invent. Math. \textbf{23} (1974), 73--77.
+\href{https://doi.org/10.1007/BF01405203}{DOI}.
+\bibitem{LV} B.~Lawrence and A.~Venkatesh,
+\emph{Diophantine problems and \(p\)-adic period mappings},
+Invent. Math. \textbf{221} (2020), 893--999.
+\href{https://arxiv.org/abs/1807.02721}{arXiv:1807.02721}.
+\bibitem{Patrikis} S.~Patrikis,
+\emph{Variations on a theorem of Tate}, Mem. Amer. Math. Soc.
+\textbf{258} (2019), no.~1238.
+\href{https://people.math.osu.edu/patrikis.1/variationsrevision.pdf}{author revision}.
+\bibitem{Serre} J.-P.~Serre,
+\emph{Abelian \(\ell\)-adic representations and elliptic curves},
+A.~K.~Peters, 1998.
+\bibitem{Tsuji} T.~Tsuji,
+\emph{\(p\)-adic \'etale cohomology and crystalline cohomology in
+the semi-stable reduction case}, Invent. Math.
+\textbf{137} (1999), 233--411.
+\href{https://doi.org/10.1007/s002220050330}{DOI}.
+\end{thebibliography}
+\end{document}
+
