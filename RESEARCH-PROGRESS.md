@@ -12,6 +12,8 @@
 
 ### 已复核 · Checked
 
+- [离散与有限模型的秩二分离差异 / Rank-two descent gap](publications/2027-01-01/geometry/DiscreteFiniteRankTwoGap.pdf)：对每个大于 2 的素数幂构造一个双轨道例子。离散扩张上有行列式平凡的秩二分离，但有限层两个稳定子上必须消失的第二陈类引出矛盾，在任意高有限模型上需要秩三。这不是连通覆盖的反例。相关上同调计算见 [Adem–Carlson](https://personal.math.ubc.ca/~adem/discrete-groups-large-exp.pdf) 和 [Leary](https://arxiv.org/abs/0711.5007)。
+
 - [三生成元商的第二重分离障碍 / Second transporter obstruction](publications/2027-01-01/geometry/SecondTransporterObstruction.pdf)：使用与分量交换子例子相同的有限群，改取另一个正规核和覆盖族。此时第一重条件自动满足，但对每个素数幂 n≥2，所有最小维候选都遇到阶恰为 n 的三维上同调障碍。对于任意高有限模型，文中判据在秩至少 3 时为充要条件，在秩 2 时只证明必要性。
 
 - [符号环面上的两处判据 / Reciprocal sign orbits](publications/2027-01-01/monodromy/sign-orbit-certificates.pdf)：在文中指定的权重二环面类中，如果任意四个不同符号特征的乘积都不为一，那么只要有限证书存在，两处就够。复乘椭圆曲线构成的六维有理例子恰需两处，7 与 13 即可。并非所有权重二系统都有这个上界。
@@ -110,8 +112,6 @@
 - [四次环复验证书](publications/2026-12-31/quartic-parity-certificates/README.md)：补齐两篇张量稿的五个 Python 文件和三项入口的复验记录。前一批稿件见 [2026-12-31](publications/2026-12-31/README.md)。
 
 ### 复核中 · In review
-
-- 秩二充分性的边界：两条标签轨道给出反例，离散扩张上可用行列式平凡的秩二丛分离，而任意高的有限模型需要秩三。证明稿通过两路数学复核，英文稿待验。相关上同调指数见 [Leary](https://arxiv.org/abs/0711.5007)。正在另行检验单轨道的连通覆盖是否避开这一障碍。
 
 - 坏处的单值算子：在文中好位互反假设下，已写出自乘积完整有限位极点阶与数值圈秩之差的四项非负分解，英文稿待终审。局部极点与轨道余维关系已有 [Dat 等命题 6.10](https://arxiv.org/pdf/2406.09283#page=26) 等先例。要使所有缺陷消失，需要额外的完整极点上界，不能只用删去坏位的 Tate 表述；匹配坏位半单 Weil 参数也须另作假设。
 
