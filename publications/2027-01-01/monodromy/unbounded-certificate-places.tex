@@ -1,0 +1,730 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\HT}{\operatorname{HT}}
+\title{Unbounded numbers of places in\\polarized determinant certificates}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+The minimum size of a finite isotropic determinant certificate
+for a polarized compatible system need not be bounded.
+For every \(k\ge2\) we construct a genuine rational,
+orthogonally polarized pure compatible system over \(\Q\)
+of dimension \(2h+12k+6\), where \(h\) is the least power of
+two at least \(k\), whose minimum certificate size is exactly
+\(k+1\). The construction uses signed weight subbags, a
+Hadamard matrix, bounded-digit compression, and actual
+quadratic algebraic Hecke characters, induction, tensor
+products and a common Tate twist. All common good places,
+including the coefficient characteristics by genuine crystalline
+comparison, are controlled; no generic-prime deletion is needed.
+Every certificate must meet each of \(k+1\) different specified
+quadratic splitting patterns, each of natural density
+\(2^{-k-1}\), but this is not a lower bound on the least
+prime in such a pattern. The represented dimension is linear
+in \(k\); the weight is not bounded. The systems constructed
+are already semisimple: the lower bound concerns these
+particular numerical certificates only.
+\end{abstract}
+
+\section{The numerical test and statement}
+
+We consider actual rational compatible systems of
+\(n\)-dimensional \(\Q_\ell\)-representations of \(G_\Q\),
+of pure weight \(2R\) for an integer \(R\ge0\), carrying
+actual nondegenerate symmetric pairings into \(\Q_\ell(-2R)\).
+We use geometric Frobenius and the Hodge--Tate convention
+\(\HT(\Q_\ell(-1))=1\).
+The systems are finitely ramified and de Rham at their
+coefficient places. A common good prime \(p\) has a
+rational polynomial \(P_p\) of actual unramified Frobenius
+for \(\ell\ne p\). At \(\ell=p\) it is an allowed
+test place when the actual representation is crystalline
+and the crystalline Frobenius has the same polynomial on
+the coefficient fiber. We will verify this last property
+in the construction.
+
+Let \(m(a)\) be the multiplicity of a root \(a\) of \(P_p\).
+The reciprocal involution is \(a^*=p^{2R}/a\).
+An allowed spectral subbag of size
+\(1\le d\le\lfloor n/2\rfloor\) has nonnegative integer counts of roots
+\(b_a\) satisfying
+\begin{equation}\label{eq:capacity}
+ \sum_a b_a=d,\qquad
+ b_a+b_{a^*}\le m(a)\ (a\ne a^*),\qquad
+ 2b_a\le m(a)\ (a=a^*).
+\end{equation}
+The determinant signature at \(\Q\) is a single
+Hodge--Tate weight \(t\), required to be a sum of \(d\)
+entries of the given mother Hodge multiset with its
+multiplicities. The unit condition at \(\Q\) is automatic
+and the principal ideal of \(p\) has generator \(p\).
+Thus the rank \(d\) survives the unit-filtered determinant
+test at \(p\) precisely when an eligible \(t\) and an
+allowed spectral product \(z=\prod a^{b_a}\) satisfy
+\begin{equation}\label{eq:det}
+                         z/p^t\in\mu_\infty .
+\end{equation}
+By purity necessarily \(t=Rd\), since all roots have
+complex absolute value \(p^R\).
+In particular there is at most one signature for each
+size \(d\). A finite certificate is a finite set of common
+good test places at which no one signature survives all.
+Our lower bounds are about the existence of such a set,
+not about all possible methods of proving semisimplicity.
+
+For completeness, a hypothetical failure of actual
+semisimplicity yields an invariant isotropic subspace
+\(W\): take the nonzero radical of an invariant subspace
+with no complement. By the adjoint relation
+\(g^*=p^{2R}g^{-1}\), the primary spaces of the actual
+Frobenius at reciprocal roots pair perfectly.
+Isotropy gives the inequalities \eqref{eq:capacity} on
+the dimensions of its actual primary subspaces.
+The determinant of \(W\) is a genuine rank-one de Rham
+character, with one fixed Hodge--Tate weight.
+Class field theory for \(\Q\) gives a finite-order twist
+of the Tate character of that weight; hence its good
+determinant values satisfy \eqref{eq:det}.
+At an actual crystalline place the exact tensor functor
+gives the same inequality on the crystalline fiber, and
+Conrad's rank-one scalar formula
+\cite[Prop.~B.4]{Conrad} gives \eqref{eq:det} there as well.
+This is the previously studied finite isotropic
+determinant certificate \cite{Connected,Components}.
+In particular the finite test is a sufficient condition
+for actual semisimplicity, not a necessary one. The
+rank-one twisted-norm method is classical; compare also
+\cite{David,LV}. Our purpose is the cardinality of the
+necessary collection of sites within this particular test.
+
+\begin{theorem}\label{thm:main}
+For every integer \(k\ge2\), put \(h=2^{\lceil\log_2 k\rceil}\).
+There is an actual rational compatible system over \(\Q\)
+of dimension \(2h+12k+6\) and a positive even pure weight
+with a perfect symmetric polarization and genuine
+crystalline comparison at every common good prime.
+Its minimum finite certificate size is exactly \(k+1\).
+More precisely the family has \(k+1\) independent imaginary
+quadratic fields whose splitting symbols prescribe
+\(k+1\) different mandatory patterns: every certificate
+contains at least one prime in each, and any choice of
+one good prime in each of those patterns gives a
+certificate. Each pattern has natural density \(2^{-k-1}\).
+\end{theorem}
+
+\section{Signed weight sets with exact switches}
+
+First consider independent variables
+\(\alpha_1,\ldots,\alpha_k,\beta_1,\ldots,\beta_m\)
+in a rational character space, where \(m=h+3k+3\).
+Take \(k\) distinct columns of an \(h\)-by-\(h\) real
+Hadamard matrix; such a matrix for \(h\) a power of two
+is constructed by repeatedly replacing \(H\) by
+\(\left(\begin{smallmatrix}H&H\\H&-H\end{smallmatrix}\right)\)
+starting at \(1\). For \(1\le i\le k\), define
+\(v_i\in\{-1,0,1\}^m\) by using its chosen Hadamard column
+on the first \(h\) entries, then \(3i\) entries equal to
+\(1\), and then zeros. In particular
+\[
+     |\operatorname{supp}(v_i)|=h+3i,\qquad
+                 n_i=h+3i+2 .
+\]
+The mother formal weights, before Tate twist, are the
+opposite pairs represented by
+\begin{equation}\label{eq:weights}
+       \beta_j,\quad \alpha_i,\quad
+             \gamma_i^\pm=v_i\cdot\beta\pm\alpha_i .
+\end{equation}
+There are \(m+3k=h+6k+3\) pairs and thus twice that
+dimension. Equip the formal representation with a
+symmetric form pairing the two lines of each pair.
+Consider signs \(\delta_i\) that negate \(\alpha_i\),
+interchange \(\gamma_i^+\) and \(\gamma_i^-\), and fix
+the other independent variables. Let \(c_0\) negate
+all the variables, and the formal weights.
+They generate a group of order \(2^{k+1}\).
+
+\subsection{Identity sector}
+
+A signed subbag at identity has coefficient variables
+\[
+   a_i,\ b_j,\ c_i^+,\ c_i^-\ \in\{-1,0,1\}
+\]
+for \(\alpha_i,\beta_j,\gamma_i^+,\gamma_i^-\).
+Only one sign of each pair is selectable, because
+each pair has multiplicity one. A balanced bag is
+a nonempty choice with sum zero in the normalized
+character lattice. Put \(C_i=c_i^++c_i^-\).
+The condition is
+\begin{equation}\label{eq:coefficients}
+    a_i+c_i^+-c_i^-=0,\qquad
+                         b+\sum_i C_i v_i=0 .
+\end{equation}
+On the first \(h\) coordinates the Hadamard columns
+are pairwise orthogonal, and hence
+\[
+             h\sum_i C_i^2
+      =\left\|\sum_i C_i v_i\right\|^2_{\text{first }h}
+                           \le h .
+\]
+Thus either every \(C_i=0\), or precisely one equals
+\(1\) or \(-1\). In the former case an inactive
+gamma pair cannot have opposite nonzero coefficients,
+as the alpha equation would require \(a_i=\pm2\).
+The subbag is empty. In the latter case exactly one
+gamma weight, one alpha weight and all \(h+3i\)
+beta weights in the corresponding support are
+chosen with the required signs.
+The balanced identity ranks are exactly
+\begin{equation}\label{eq:identity}
+                         \{n_1,\ldots,n_k\}.
+\end{equation}
+
+\subsection{Singleton-flip sectors}
+
+For \(\delta_i\), the fixed-torus projection makes
+\(\alpha_i=0\) and merges the projections of
+\(\gamma_i^+,\gamma_i^-\).
+The alpha pair gives self-reciprocal eigenvalues
+\(1,-1\), each a singleton, hence neither alpha slot
+is selectable. The two gamma pairs give two scalar
+sign variants for each of the two opposite projected
+weights \(v_i\cdot\beta,-v_i\cdot\beta\).
+One may select opposite projected weights with different
+(nonreciprocal) signs, giving a balanced size-two bag.
+Equivalently their coefficient sum \(C_i\) is zero
+and they contribute two slots. With a nonzero \(C_i\)
+one selects one gamma weight, or two of the same
+projected sign if \(C_i=\pm2\).
+The beta equation and the Hadamard inequality above
+still hold, and prohibit \(\pm2\) or several
+nonzero coefficients. The other alpha equations are
+unchanged. Thus the exhaustive balanced ranks
+before the Hodge eligibility filter are
+\begin{equation}\label{eq:singleton}
+                \{2,n_i-1\}
+                     \ \cup\
+                 \{n_j,n_j+2:\ j\ne i\}.
+\end{equation}
+For zero active coefficients the only nonempty
+option is the size-two folded gamma choice.
+When the active gadget is \(i\), its alpha is
+unavailable, giving \(n_i-1\).
+When it is \(j\ne i\), its identity relation has
+size \(n_j\), with an optional additional folded
+gamma pair at \(i\).
+This also proves every displayed rank is realized
+as a formal allowed balanced bag.
+In particular \(n_i\) is absent, since differences of
+two distinct \(n_i\)'s are nonzero multiples of three.
+
+\subsection{Every other nonidentity sector}
+
+For a product \(\delta_S=\prod_{i\in S}\delta_i\)
+with \(r=|S|\ge2\), all \(r\) folded alpha pairs belong
+to one and the same self-reciprocal block, with
+eigenvalue \(+1\) of multiplicity \(r\) and eigenvalue
+\(-1\) also of multiplicity \(r\).
+Its total capacity is \(2\lfloor r/2\rfloor\ge2\).
+For \(i\in S\) choose the size-\(n_i-1\) folded
+nonself relation and one of these self slots; this
+restores \(n_i\). For \(i\notin S\) the original
+identity relation still works. Rank two is available
+as the folded gamma pair.
+
+On any \(c_0\delta_S\), including \(S=\varnothing\),
+all the \(m\) beta pairs fold to the common self block.
+Its capacity is at least \(m-1\).
+Indeed eigenvalues there are of sign \(+1\) or \(-1\)
+in the finite-order representative, each beta pair
+contributing one of each; adding other self slots can
+only increase their capacities. Since
+\(m-1=n_k\), every \(n_i\) and rank two survive
+using this block alone.
+Thus in the entire formal component table only the
+sector \(\delta_i\) lacks \(n_i\), and only the identity
+sector lacks rank two. We will verify the eligibility
+and unconditional-in-the-good-pool arithmetic
+realization of these statements next.
+
+\section{Radix specialization}
+
+We will realize the preceding weights over \(\Q\) with
+independent character directions
+\(b,\alpha_1,\ldots,\alpha_k\).
+It is not necessary to realize \(m\) independent beta
+directions with the same quadratic action, which would
+introduce an arithmetic obstruction to this construction.
+Choose an integer \(D>2k+1\), and specialize
+\begin{equation}\label{eq:radix}
+                      \beta_j=D^{j-1}b .
+\end{equation}
+Then all signed relations relevant to the preceding
+calculation are preserved. Indeed the beta coefficient digits
+in \eqref{eq:coefficients} satisfy
+\[
+       u_j=b_j+\sum_i(c_i^++c_i^-)v_{ij},
+                 \qquad |u_j|\le 2k+1<D.
+\]
+If \(\sum_j u_jD^{j-1}=0\), reduction modulo \(D\)
+forces \(u_1=0\); division and iteration force all \(u_j=0\).
+There are no unintended pair coincidences:
+for example the integers
+\[
+                    q_i=\sum_j v_{ij}D^{j-1}
+\]
+are distinct up to sign, nonzero, and none is
+\(\pm D^{j-1}\). Differences or sums of the corresponding
+digit vectors have coefficients of absolute value at most
+two, so the same argument applies. The \(v_i\)'s are
+nonopposite by Hadamard orthogonality and each has
+at least five nonzero entries.
+
+In components fixing \(b\) and negating some alpha
+directions, the only collapses in \eqref{eq:weights}
+are the ones forced by those alpha directions:
+the associated gamma pairs merge with the two signs,
+and the flipped alpha slots form the common self block.
+Thus the raw ranks \eqref{eq:identity} and
+\eqref{eq:singleton}, and the survival witnesses in
+the other such components, are unchanged.
+For \(c_0\delta_S\) the beta direction instead folds
+entirely, and the lower bound using its \(m\) pair slots
+still applies. We do not require a calculation of the
+extra ranks in those components. In summary the signed-bag
+construction needs only the \(k+1\) independent normalized
+character directions, although the represented dimension
+remains \(2h+12k+6\).
+
+\section{Actual rational quadratic systems}
+
+Choose distinct odd rational primes \(q_0',\ldots,q_k'\),
+and let
+\[
+ L_i=\Q(\sqrt{-q_i'}),\qquad
+ N=L_0\cdots L_k.
+\]
+Their square classes are independent, so
+\(\operatorname{Gal}(N/\Q)=(C_2)^{k+1}\).
+Global complex conjugation restricts nontrivially to
+every \(L_i\).
+
+Choose a common positive \(h_0\) divisible by the class
+numbers of all the \(L_i\), and a common positive \(w_0\)
+divisible by their unit orders. For a fractional ideal
+\(I\) of \(L_i\), choose \(a\in L_i^\times\) with
+\(I^{h_0}=(a)\) and define
+\begin{equation}\label{eq:hecke}
+            \psi_i(I)=a^{w_0},\qquad
+            \chi_i(I)=(a/\bar a)^{w_0}.
+\end{equation}
+These are well-defined multiplicative algebraic ideal
+Hecke characters, of trivial conductor at finite ideals:
+changing \(a\) by a unit has no effect.
+The character \(\chi_i=\psi_i/\psi_i^c\) is of pure
+weight zero and opposite nonzero labelled types of
+absolute value \(A=h_0w_0\).
+Here \(c\) is quadratic conjugation. In particular
+\[
+         \chi_i(cI)=\overline{\chi_i(I)}=\chi_i(I)^{-1}.
+\]
+Use the genuine adic realizations of these algebraic
+Hecke characters \cite{Serre}\cite[Thm.~2.3.13]{Patrikis}.
+The algebraic ideal values lie in \(L_i\), and the adic
+realizations take values in the corresponding completions
+under the chosen coefficient embeddings.
+The conjugation identities hold for the actual characters
+by class field theory, or by comparing the genuine
+characters at all good Frobenius elements.
+This is a rank-one construction, not an assumption of
+higher-dimensional reciprocity.
+
+We describe its rational pair module explicitly.
+For an integer \(u\), let
+\[
+                  U_i(u)=L_i\otimes_\Q\Q_\ell
+\]
+as a two-dimensional \(\Q_\ell\)-space.
+On \(G_{L_i}\) use multiplication by the actual
+\(\chi_i^u\), using the conjugate coefficient components
+on the two factors when \(\ell\) splits.
+On global complex conjugation use the
+\(\Q_\ell\)-linear involution \(x\mapsto\bar x\).
+The multiplication and conjugation relations are
+compatible, since conjugating the character gives its
+inverse. Global complex conjugation has order two,
+so this is an actual representation of \(G_\Q\).
+Equivalently its two weight lines over the algebraic
+closure give the induction of \(\chi_i^u\).
+The symmetric form
+\[
+                    (x,y)\longmapsto
+        \operatorname{Tr}_{L_i\otimes\Q_\ell/\Q_\ell}
+                                (x\bar y)
+\]
+is nondegenerate and invariant under both multiplication
+by norm-one scalars and conjugation. In the split
+coefficient case this is the usual hyperbolic pairing
+on the two coordinates.
+
+At every rational prime \(p\) unramified in \(L_i\),
+away from the coefficient characteristic, the roots of
+the good polynomial of \(U_i(u)\) are
+\begin{equation}\label{eq:pair-roots}
+ \begin{cases}
+  \chi_i(P)^u,\ \chi_i(P)^{-u},&
+        p \text{ split, with one prime }P|p,\\
+  +1,-1,&p \text{ inert}.
+ \end{cases}
+\end{equation}
+In the split case they are conjugates in \(L_i\), so
+their polynomial is rational.
+In the inert case multiplication by a norm-one scalar
+followed by the involution is an order-two operator
+interchanging the two embedding lines, hence has
+the displayed distinct eigenvalues.
+The identities hold for all integer powers \(u\).
+Consequently they describe a genuine rational compatible
+system.
+
+At a coefficient-characteristic good \(p\) these are also
+the genuine crystalline polynomials.
+Indeed the finite conductor of \(\chi_i^u\) is trivial;
+its adic realization is crystalline on the local
+\(L_i\)-field by Conrad's criterion: the character on all
+local units is the prescribed algebraic type
+\cite[Prop.~B.4(i)]{Conrad}.
+Its actual rank-one crystalline Frobenius, linearized
+over the residue-degree fiber, has scalar equal to the
+ideal character value. This follows directly from the
+idele construction of the adic realization: in geometric
+Artin reciprocity the uniformizer value is the ideal
+character value times the inverse labelled algebraic
+uniformizer factor, which cancels that factor in the
+crystalline scalar formula
+\cite[Prop.~B.4(ii)]{Conrad}.
+At a split coefficient prime, use the two rank-one
+summands. At an inert coefficient prime the quadratic
+extension is unramified, and crystalline induction
+gives the cyclic Frobenius operator on the two labelled
+fibers. Its square has scalar
+\(\chi_i((p))^u=1\), since \(p\) generates the inert
+ideal and equals its conjugate. One may see this
+induction formula directly by taking ordinary additive
+induction, tensoring with \(B_{\rm cris}\), and using
+Shapiro evaluation at the identity coset. The invariants
+are the crystalline module over the unramified quadratic
+field, viewed over \(\Q_p\), whose Frobenius cyclically
+interchanges its two coefficient fibers. Hence its polynomial is \(T^2-1\),
+as in \eqref{eq:pair-roots}.
+All statements use actual crystalline operators and
+actual coefficients, not a comparison of only their
+semisimplifications at a bad place.
+
+Now take the direct sum
+\begin{equation}\label{eq:mother}
+   V^{(0)}=
+      \bigoplus_{j=1}^{m} U_0(D^{j-1})
+      \ \oplus\
+      \bigoplus_{i=1}^{k} U_i(1)
+      \ \oplus\
+      \bigoplus_{i=1}^{k}
+                   \big(U_0(q_i)\otimes U_i(1)\big),
+\end{equation}
+with \(q_i\) the radix integers of Section 3.
+This uses a common multiplication realization for the
+powers of \(\chi_0\). The last block is an actual
+four-dimensional tensor product of two orthogonal
+pairs, with its orthogonal tensor-product form.
+The direct sum is pure of weight zero and orthogonal.
+Twist it by the single \(\Q_\ell(-R)\), with \(R>0\)
+large enough that every Hodge--Tate weight becomes
+nonnegative. The result \(V\) is a genuine actual
+rational pure weight-\(2R\) system with perfect symmetric
+pairing into \(\Q_\ell(-2R)\), and dimension
+\[
+             2m+2k+4k=2h+12k+6 .
+\]
+The weight \(2R\) is allowed to be large.
+All unramified and actual crystalline comparisons follow
+from the preceding pair comparisons and exact tensor
+operations. The term geometric here concerns precisely
+these finitely ramified de Rham pure systems with the
+stipulated genuine good local comparisons.
+The theory of CM motives gives an additional motivic
+interpretation of algebraic Hecke characters
+\cite[Thm.~2.3.13]{Patrikis}; we do not assert
+a common Chow projector or a realization in a fixed
+ordinary cohomological degree of a smooth projective
+variety.
+
+For clarity, the actual algebraic envelope has the
+claimed structure, not just the prescribed abstract
+weights. On restriction to \(G_N\), the normalized
+characters \(\chi_i\) have independent labelled infinity
+types. On the embeddings of \(N\) these types are,
+up to initial signs, \(A\) times the distinct quadratic
+sign functions on the cube \((C_2)^{k+1}\).
+The constant Tate type is independent of them, by
+character orthogonality. Thus no nonzero integer relation
+among them can have finite image, since any finite
+character has zero Hodge--Tate weights. The actual
+connected envelope of their joint rank-one representation
+on \(G_N\) is the full torus.
+Outside \(G_N\) the independent quadratic symbols act by
+the corresponding swaps of the basic pair weight lines.
+Every symbol is detected by the basic \(U_0(1)\)
+and \(U_i(1)\) present in \eqref{eq:mother}.
+Thus the normalized joint group is the product of
+the rank-one torus normalizers
+\((\Gm\rtimes C_2)^{k+1}\),
+represented in the indicated direct and tensor sums.
+The common Tate twist amounts to including an independent
+Tate torus and taking the faithful mother image,
+a finite central quotient on the connected part:
+a scalar in the kernel must multiply both weights of
+each basic pair to one, forcing its Tate power and
+each normalized character value to have finite order.
+No swap of a basic pair is killed by a scalar.
+The components remain the same sign cube.
+Writing \(b,\alpha_i\) for the normalized \(\chi_0,\chi_i\)
+directions, the pullback of the actual mother weights
+is exactly \eqref{eq:weights} with \eqref{eq:radix}, after
+the common Tate shift. The element called \(c_0\)
+in Section 2 is global conjugation on the quadratic
+cube; \(\delta_i\) flips precisely \(L_i\)'s symbol,
+fixing \(L_0\) and all other symbols.
+The finite quotient does not change the character equalities
+or the actual normalized pair eigenvalue computations.
+
+\section{Every good prime and the sharp certificate size}
+
+We verify the character calculations at actual Frobenius
+polynomials without passing to a generic good-prime subset.
+Let \(p\) be unramified in all of the \(L_i\).
+For each split \(L_i\), choose one prime \(P_i\) over \(p\)
+and put \(X_i=\chi_i(P_i)\).
+In the compositum of just the split quadratic fields,
+\(p\) splits completely. If \(P_i^{h_0}=(a_i)\), the two
+\(p\)-valuations in \(L_i\) of
+\(X_i=(a_i/\bar a_i)^{w_0}\) are
+\(+A\) and \(-A\), with \(A=h_0w_0\).
+The primes of the split-fields compositum over \(p\)
+realize all the independent sign choices. Hence
+\[
+        \prod_{i\ {\rm split}} X_i^{s_i}\in\mu_\infty
+               \quad\Longrightarrow\quad
+        \sum_{i\ {\rm split}} s_i\epsilon_i=0
+                    \quad\text{for every sign vector }(\epsilon_i)_i,
+\]
+by taking these valuations and dividing by \(A\).
+This forces \(s_i=0\) for all the split axes.
+Thus the split-axis values are multiplicatively independent
+modulo roots of unity at \emph{every} such prime.
+The assertion uses independence of the chosen square classes,
+not independence of arbitrary CM elliptic spectra.
+
+At inert axes the pair matrix is conjugate to a pure swap,
+so its two eigenvalues are \(1,-1\), as in
+\eqref{eq:pair-roots}. The powers and tensors in
+\eqref{eq:mother} use the same swap actions and the same
+split-axis values. On each folded gamma block its two
+scalar signs are indeed the ones used in Section 2:
+when one factor swaps and the other remains split,
+each of the other's weights is multiplied by both
+signs. When both factors swap all four normalized
+eigenvalues are two copies of each sign. A self block
+of several such pairs uses their aggregate eigenvalue
+multiplicities, not separate per-factor multiplicities.
+In particular the alpha-folding block of \(r\) swaps
+has self slot capacities \(2\lfloor r/2\rfloor\), and
+the all-beta folding block contains at least \(m\) of each
+sign.
+
+It follows that normalized eigenvalue equality and
+reciprocity are precisely equality and reciprocity of the
+split-axis formal exponent vectors with their scalar
+signs. A normalized product is torsion if and only if
+its total split-axis exponent vector is zero.
+There are no additional collisions caused by special
+good primes. When the beta axis survives, reduction
+modulo the radix and then iteration recover all the
+formal beta coefficient equations, as in Section 3.
+Thus the formal identity and singleton-flip balanced-rank
+computations are exact at every prime of their respective
+patterns, not just away from a density-zero exception.
+The survival witnesses provided in the other sectors
+are valid at every prime in those sectors too.
+By the genuine crystalline comparison already proved
+the same polynomials may be used at their own coefficient
+characteristics.
+
+For the Hodge eligibility filter in \eqref{eq:det},
+purity forces \(t=Rd\). Each size \(n_i\)
+is eligible: its identity balanced weight relation is
+\(\gamma_i^+-\alpha_i-v_i\cdot\beta=0\);
+evaluating its actual selected weights on the Hodge
+cocharacter gives normalized Hodge sum zero. The common
+Tate twist thus gives Hodge sum \(Rn_i\).
+Rank two is always eligible by taking two
+opposite Hodge entries from any reciprocal pair of
+weight lines. This assertion concerns the Hodge multiset
+only; the separate spectral capacity forbids selecting
+both opposite roots when a reciprocal pair has
+multiplicity one.
+
+In fact all the raw ranks in \eqref{eq:singleton} also
+pass the Hodge filter.
+Each \(n_j+2\) is obtained by appending one unused spare
+beta reciprocal pair to the Hodge selection for \(n_j\).
+For \(i\ge2\) we have \(n_i-1=n_{i-1}+2\);
+for \(i=1\) the integer \(n_1-1=h+4\) is even,
+since \(k\ge2\). The latter is eligible by selection
+of opposite Hodge pairs. These are Hodge-submultiset
+choices, not extra spectral pairings.
+Consequently the numerical signature-size sets after
+filtering at every common good prime with identity or
+singleton pattern are exactly \eqref{eq:identity} and
+\eqref{eq:singleton}. In the other sectors we need
+only the proven surviving \(n_i\)'s and rank two,
+all of which are Hodge-eligible.
+
+There is no additional common unramified good place at
+a prime where some \(L_i\) ramifies: the corresponding
+basic induced module has the nontrivial ramified
+quadratic determinant before twisting, and the Tate twist
+is unramified there at other coefficient primes.
+Its nontrivial inertia is therefore present in the mother
+direct sum. The entire common-good numerical pool of
+this system is covered; no assertion is made about
+using different kinds of test data at a bad prime.
+
+We now prove the claimed minimum. For each \(i\),
+the rank \(n_i\) survives at every good prime except
+those of the singleton-flip pattern \(\delta_i\).
+Therefore a finite certificate must include a prime of
+each of those \(k\) different patterns.
+But rank two survives at every nonidentity pattern,
+so the certificate must also include an identity-pattern
+prime. These \(k+1\) requirements are distinct.
+Conversely take any one prime from each of the
+\(k+1\) patterns. The identity-pattern survivors are
+exactly the \(n_i\)'s, and the singleton-flip prime
+for each \(i\) eliminates \(n_i\).
+Their intersection is empty.
+This proves the exact minimum \(k+1\).
+Each required splitting pattern of \(N/\Q\) has
+natural density \(2^{-k-1}\) by finite Chebotarev.
+In particular primes of each required pattern do exist.
+The density statement does not estimate the least prime
+of a pattern. All places selected are permissible at all
+coefficient comparisons, so the test itself can be used
+without deleting the coefficient prime.
+This completes the proof of Theorem~\ref{thm:main}.
+
+\section{Example with three necessary places}
+
+Take \(k=2\), so \(h=2\), \(m=11\) and dimension \(34\).
+Use the two columns of
+\(\left(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right)\).
+For example \(D=6\) satisfies the radix bound.
+Choose \(L_0,L_1,L_2\) to be
+\(\Q(\sqrt{-3}),\Q(\sqrt{-7}),\Q(\sqrt{-11})\).
+Here \(n_1=7\) and \(n_2=10\).
+Quadratic symbols at the following primes give the
+indicated patterns in the order \(L_0,L_1,L_2\).
+\[
+\begin{array}{c|c|l}
+ p&\text{pattern}&\text{raw balanced ranks}\\ \hline
+ 37&+++& 7,\ 10\\
+ 31&+-+& 2,\ 6,\ 10,\ 12\\
+ 43&++-& 2,\ 7,\ 9\\
+ 13&+--& \text{contains }2,\ 7,\ 10 .
+\end{array}
+\]
+The first three rows are the exact raw balanced rank
+sets from the identity and singleton tables.
+They are also the actual Hodge-filtered rank sets:
+\(7,10\) from the identity relations, the even ranks
+by reciprocal Hodge pairs, and \(9=7+2\) by adding
+an unused spare beta reciprocal pair to the Hodge
+selection for \(7\).
+The fourth row states only the surviving ranks needed
+for the argument.
+Thus \(37,31,43\) together give a certificate,
+and no pair of good primes anywhere can give a
+certificate for this system. The chosen primes are
+illustrative, without any minimality claim for the
+prime values.
+
+\section{Scope}
+
+Both the pairwise and the joint component determinant
+tests in this paper are refinements of the numerical
+isotropic-capacity criterion of the companion work
+\cite{Connected,Components}.
+The ordinary weak abelian part of a representation,
+including the description via derived-zero weights in
+B\"ockle--Hui \cite[Prop.~2.9, Cor.~2.10]{BH},
+is a different, established theory; it does not
+impose the reciprocal-capacity restriction on the
+selected determinants. The Hadamard matrices, radix
+encoding of bounded integer relations, algebraic Hecke
+characters, induction, and rank-one crystalline comparison
+are established tools. The contribution here is their
+combination into the exact unbounded collection-size
+obstruction with linear represented dimension and
+genuinely rational common good-polynomial data.
+The actual constructed systems are direct sums and
+tensor products of semisimple dihedral systems,
+with a Tate twist. Their semisimplicity already follows
+from those constructions and reductivity of the represented
+group. In particular, our examples do not show that any
+actual obstruction to semisimplicity occurs, or that
+a method other than this particular determinant test
+needs many places.
+
+\begin{thebibliography}{10}
+\bibitem{BH} G.~B\"ockle and C.-Y.~Hui,
+\emph{Weak abelian direct summands and irreducibility
+of Galois representations}, Math. Ann. \textbf{393}
+(2025), 543--569.
+\href{https://doi.org/10.1007/s00208-025-03252-0}{DOI}.
+\bibitem{Connected}
+\emph{Isotropic weight subbags and finite semisimplicity
+certificates}, companion manuscript, version 3 (2027).
+\href{https://github.com/JA20261201/MATH/blob/71d912e03f99d9f37c698e54f86ef98ccca8b4e3/publications/2027-01-01/monodromy/isotropic-weight-certificates.pdf}{Fixed version}.
+\bibitem{Components}
+\emph{Componentwise isotropic determinant certificates
+and a genuinely two-place geometric example},
+companion manuscript, version 2 (2027).
+\href{https://github.com/JA20261201/MATH/blob/f1fa0cb24e497456082639cc5fd1924302aee0cf/publications/2027-01-01/monodromy/component-isotropic-certificates.pdf}{Fixed version}.
+\bibitem{Conrad} B.~Conrad,
+\emph{Lifting global representations with local properties},
+\href{https://math.stanford.edu/~conrad/papers/locchar.pdf}{author manuscript},
+Appendix B.
+\bibitem{David} A.~David,
+\emph{Caract\`ere d'isog\'enie et crit\`eres d'irr\'eductibilit\'e},
+\href{https://arxiv.org/abs/1103.3892v2}{arXiv:1103.3892v2}.
+\bibitem{LV} B.~Lawrence and A.~Venkatesh,
+\emph{Diophantine problems and \(p\)-adic period mappings},
+Invent. Math. \textbf{221} (2020), 893--999.
+\bibitem{Patrikis} S.~Patrikis,
+\emph{Variations on a theorem of Tate},
+Mem. Amer. Math. Soc. \textbf{258} (2019), no.~1238.
+\href{https://people.math.osu.edu/patrikis.1/variationsrevision.pdf}{author revision}.
+\bibitem{Serre} J.-P.~Serre,
+\emph{Abelian \(\ell\)-adic representations and elliptic curves},
+A.~K.~Peters, 1998.
+\end{thebibliography}
+\end{document}
+

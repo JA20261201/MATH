@@ -31,6 +31,7 @@ These are working manuscripts, not journal publications. Read the hypotheses in 
 | [有界分离秩与轨道类型](geometry/UniformOrbitTypeWidths.pdf) | Uniform widths and orbit types · [TeX](geometry/UniformOrbitTypeWidths.tex) | 8 | 连续秩一致有界时，代数秩一致有界当且仅当不同轨道类型数一致有界。 |
 | [分离秩比较的非统一维数门槛](geometry/LargePrimeModelThresholds.pdf) | Large-prime model thresholds · [TeX](geometry/LargePrimeModelThresholds.tex) | 8 | 群与模型一起变化时，即使覆盖连通、维数趋于无穷，连续最小秩也可以固定为 2 而代数最小秩无界。 |
 | [有限群扩张与统一配置提升](geometry/FrattiniInflationSeparators.pdf) | Finite Frattini inflation · [TeX](geometry/FrattiniInflationSeparators.tex) | 9 | 有限维数范围内可选同一扩张，适用于所有单连通目标。须区分实际分裂群与有效置换群。 |
+| [固定素数下的忠实覆盖分离](geometry/FaithfulMixedExponentSeparators.pdf) | Faithful finite monodromy · [TeX](geometry/FaithfulMixedExponentSeparators.tex) | 8 | 两生成 p 群忠实正则作用，连续分离秩至多 4 而代数秩无界；固定秩的平凡丛不能替代可变向量丛。 |
 
 补充证明 · [二幂阶核的变形塔分类 / Two-primary towers](geometry/TwoPrimaryTowers.md). This is a supplement to the punctured-curve paper, not a separate submission.
 
@@ -62,6 +63,7 @@ These are working manuscripts, not journal publications. Read the hypotheses in 
 | [极化几何表示半单性的有限判据](monodromy/polarized-determinants.pdf) | Polarized determinants · [TeX](monodromy/polarized-determinants.tex) | 8 | 多处好位须共用同一组带标记的权。晶体比较条件满足时，判据可覆盖所有系数素数。 |
 | [半单性有限证书何时存在](monodromy/isotropic-weight-certificates.pdf) | Isotropic weights V3 · [TeX](monodromy/isotropic-weight-certificates.tex) | 13 | 参考半单化单值群连通等条件下的证书二分、跨系数推论及不可约与可约极化表示分类。 |
 | [非连通分量与必须联合的好位](monodromy/component-isotropic-certificates.pdf) | Componentwise certificates · [TeX](monodromy/component-isotropic-certificates.tex) | 11 | 在六维几何例子里，每个单独好位都不够，而 7、19 两处联用即可。 |
+| [极化行列式检验要用多少个好素数](monodromy/unbounded-certificate-places.pdf) | Unbounded certificate sizes · [TeX](monodromy/unbounded-certificate-places.tex) | 9 | 每个 k≥2 都有恰需 k+1 个好素数的有理兼容系；维数随 k 线性增加，权重不固定。 |
 
 ### 补录的早期手稿 · Earlier companion manuscripts
 
