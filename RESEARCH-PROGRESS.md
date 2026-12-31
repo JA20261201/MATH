@@ -67,8 +67,8 @@
 
 ### 复核中 · In review
 
-- 目标丛随参数变化：分别检查一般纤维的分离能否特化到零点、零点的分离能否延拓。正在检验数值平坦性与截面维数不跳变在两个方向上的不同作用。
-- 半单化与扩张：对照 [Zou 命题 2.2](https://www.math.uni-bielefeld.de/~hzou/papers/semisimplicity/) 和[固定版本的重数定义](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L21822-L21825)，区分合成因子的重数和原表示的不变向量维数。不能仅凭前者断定原扩张分裂。
+- 目标丛随参数变化：分别检查一般纤维的分离能否特化到零点、零点的分离能否延拓。正在复核对偶丛的正性条件、可延拓截面，以及保持行列式不变的两个反例。
+- 半单化与扩张：对照 [Zou 命题 2.2](https://www.math.uni-bielefeld.de/~hzou/papers/semisimplicity/) 和[固定版本的重数定义](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L21822-L21825)，区分合成因子的重数和原表示的不变向量维数。不能仅凭前者断定原扩张分裂。结合同权纯性和 [Newton–Thorne 定义 1.1 附近的局部判据](https://arxiv.org/pdf/1912.11265#page=5)，可以检查局部 Selmer 条件；全局消失性仍需独立论证。
 
 
 - 互反命题的假设核对：按经典对象解释时，[固定版本的双向匹配条款](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L23721-L23727)和[逐位相容性与独立性](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L31992-L32026)，连同局部对应数据的存在性，可提供单处判据所需的标号与局部比较。只在几乎处处匹配不够。本项只分析条件，未核验该仓库的证明或形式定义与经典理论的完整对应。
