@@ -1,0 +1,811 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\HT}{\operatorname{HT}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\title{Isotropic weight subbags and finite\\semisimplicity certificates}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a polarized rational geometric compatible family, we characterize
+when a finite good-place determinant exclusion test can succeed.
+At a single connected reference semisimplified monodromy group,
+consider the weight subbags compatible with a totally isotropic
+torus-stable space. The criterion is that none of their nonempty
+sums vanish on the derived torus. If it holds, individual
+density-one good places of the original number field give
+certificates; if not, one signature survives every permissible
+test place, including genuine crystalline comparisons. The
+criterion also yields a separate cross-coefficient semisimplicity
+implication requiring no common monodromy identification or
+de Rham hypothesis, by the local algebraicity theorem of
+B\"ockle--Hui. Its difference from ordinary weak abelian divisibility
+is the reciprocal capacity restriction, not a new weak-divisor
+theory. We classify the resulting weight condition on irreducible
+polarized reductive representations. Failure of the condition is
+a limitation of the certificates, not of actual semisimplicity.
+\end{abstract}
+
+\section{Setup and statements}
+
+The weak abelian direct-summand theory of B\"ockle--Hui
+\cite[Props.~2.4, 2.9, Cor.~2.10 and Thm.~2.20]{BH}
+identifies weak abelian factors using weights trivial on the
+derived torus. We use this existing theory, and distinguish
+a different, strictly restricted weight condition. A failure of
+semisimplicity of an actual polarized module has an actual
+invariant isotropic subspace. Its exterior determinant is
+not an arbitrary weight of the exterior power: in each reciprocal
+pair there is a capacity restriction. We characterize the existence
+of a finite numerical certificate based on that restriction.
+The elementary twisted-norm method for determinants is also
+classical; compare David \cite[Props.~2.6, 2.14--2.15, 4.6]{David}
+and Lawrence--Venkatesh \cite[Def.~2.7, Lemmas~2.8--2.10]{LV}.
+The additional condition here concerns isotropic weight subbags,
+and not a new general theory of weak abelian divisors or
+determinant characters.
+
+Let \(K\subset\overline{\Q}\) be a number field. Let \(V_\ell\) be
+finite-dimensional continuous representations of \(G_K\) over \(\Q_\ell\),
+unramified outside finitely many places and de Rham
+above \(\ell\), with common labelled Hodge--Tate multisets
+\(\mathcal H_\sigma\), indexed by embeddings
+\(\sigma:K\hookrightarrow\overline{\Q}\) via chosen coefficient
+comparisons. Let the common dimension be \(n\) and pure weight
+be \(w\in\mathbb Z\). Assume an actual nondegenerate equivariant
+symmetric or alternating pairing into \(\Q_\ell(-w)\) at each
+comparison. We use geometric Frobenius and
+\(\HT(\Q_\ell(-1))=+1\). At a common good place \(v\), of residue
+cardinality \(q_v\) and characteristic \(p_v\), assume the
+actual unramified polynomial for every \(\ell\ne p_v\)
+is the same \(P_v\in\Q[T]\).
+We assume a cofinite set of these common good places.
+A place is permitted at \(\ell=p_v\) when \(V_\ell\) is
+crystalline there and its actual \(\varphi^{f_v}\) on a
+single coefficient fiber has polynomial \(P_v\), where
+\(f_v\) is the residue degree of \(K_v/\Q_\ell\).
+For example, actual cohomology at a smooth projective
+good-reduction model with geometrically integral special fiber
+has this comparison by Tsuji and Katz--Messing
+\cite{Tsuji}\cite[Thm.~1]{KM}; the pairing comes from
+Lefschetz and Poincar\'e duality. For other situations we
+assume the actual comparison explicitly.
+
+Fix a reference coefficient prime \(\ell_0\) and a
+comparison. Let \(H\) be the algebraic envelope of the
+actual semisimplification of \(V_{\ell_0}\), over an
+algebraic closure of the coefficient field. Assume \(H\)
+is connected. Equivalently we may use the faithful
+representation of a Levi of the original algebraic
+envelope, since the restriction of the perfect pairing
+to that Levi remains perfect. Write \(T\) for a maximal
+torus, \(T_d=T\cap H_{\rm der}\) for its derived maximal
+torus, \(X=X^*(T)\), and \(\nu\in X\) for the multiplier
+character. If the distinct weights are \(\lambda\in\Omega\)
+with multiplicities \(m_\lambda\), the involution
+\(\lambda^*=\nu-\lambda\) preserves multiplicities.
+
+A \emph{permitted weight subbag} is a collection of integers
+\(b_\lambda\) of positive total size \(d=\sum_\lambda b_\lambda\)
+satisfying
+\begin{equation}\label{eq:weight}
+ 0\le b_\lambda\le m_\lambda,\qquad
+ b_\lambda+b_{\lambda^*}\le m_\lambda\ (\lambda\ne\lambda^*),
+ \qquad 2b_\lambda\le m_\lambda\ (\lambda=\lambda^*).
+\end{equation}
+It has \(1\le d\le\lfloor n/2\rfloor\).
+Over the algebraic closure these are precisely the weight
+subbags of isotropic \(T\)-stable spaces: distinct reciprocal
+weight spaces pair perfectly, and a self-paired space has
+isotropic subspaces of every dimension up to half its
+dimension. This is emphatically not a statement of \(H\)-stability.
+Write \(\lambda_b=\sum_{\lambda\in\Omega}b_\lambda\,\lambda\in X\).
+The condition of interest is
+\begin{equation}\tag{F}\label{eq:F}
+       \lambda_b|_{T_d}\ne0
+       \quad\text{for every permitted nonempty weight subbag }b.
+\end{equation}
+Characters trivial on \(T_d\) are exactly restrictions of
+characters of \(H\), as \(T/T_d\simeq H/H_{\rm der}\).
+
+We recall the numerical exclusion criterion to make the
+meaning of the theorem precise. At a common good place
+write \(m_v(a)\) for the multiplicity of the root \(a\) of
+\(P_v\) and \(a^*=q_v^w/a\). Let \(\mathcal A_d(v)\) be
+all products \(\prod_a a^{b_a}\) of total size \(d\),
+where the \(b_a\) are nonnegative integers with
+\(b_a+b_{a^*}\le m_v(a)\) for distinct partners and
+\(2b_a\le m_v(a)\) for self-partners.
+Let \(\mathcal T_d\) be all tuples \(t=(t_\sigma)_\sigma\)
+where each \(t_\sigma\) is a sum of \(d\) entries of
+\(\mathcal H_\sigma\), using their given multiplicities,
+and satisfying the unit condition
+\begin{equation}\label{eq:unit}
+  \theta_t(u):=\prod_\sigma\sigma(u)^{t_\sigma}\in\mu_\infty
+       \quad(u\in\mathcal O_K^\times).
+\end{equation}
+Here \(\mu_\infty\) is the group of algebraic roots of unity.
+For \(v\) choose \(\mathfrak p_v^{h_v}=(a_v)\) with
+\(h_v>0\). A signature \(t\in\mathcal T_d\) survives \(v\)
+if there exists \(z\in\mathcal A_d(v)\) with
+\begin{equation}\label{eq:place}
+             z^{h_v}/\theta_t(a_v)\in\mu_\infty .
+\end{equation}
+A finite set of places gives a certificate when no signature
+of any eligible \(d\) survives every place in the set.
+The unit condition makes the choice of generator irrelevant.
+
+\begin{theorem}\label{thm:main}
+Under the geometric compatibility assumptions above:
+\begin{enumerate}
+\item If \eqref{eq:F} holds, a Dirichlet density-one set of
+individual common good places of the original \(K\), away
+from the reference coefficient characteristic, give
+certificates. Every comparison for which one such place is
+permitted has actual semisimple \(V_\ell\).
+\item If \eqref{eq:F} fails, one common \((d,t)\) survives
+every common good place away from the reference coefficient
+characteristic, as well as every common good place of
+reference residue characteristic where the stipulated actual
+crystalline comparison holds.
+\end{enumerate}
+In particular, when all the stipulated good places have
+the indicated crystalline comparison, condition \eqref{eq:F}
+is equivalent to the existence of any finite certificate,
+equivalent to a single-place certificate on a density-one set,
+and implies semisimplicity at all coefficient primes.
+The equivalence concerns certificates, not semisimplicity itself.
+\end{theorem}
+
+There is also a direct transfer not using Hodge signatures:
+\begin{theorem}\label{thm:direct}
+Let the reference and target representations instead be
+actual continuous finitely ramified characteristic-zero
+adic representations, carrying actual perfect symmetric
+or alternating polarizations with matching multiplier values
+at cofinite common unramified places. Assume common
+polynomials at those places in a fixed number field \(E\).
+If the reference semisimplified envelope \(H\) is connected
+and satisfies \eqref{eq:F}, all the target representations
+are semisimple. No de Rham, purity, crystalline, or common
+group-marking assumption is required for this implication.
+\end{theorem}
+The target need not have connected envelope. In the
+cross-coefficient implication one can also first replace
+the base by a finite extension over which the reference
+semisimplified envelope is connected. Semisimplicity then
+descends by averaging over finite-index cosets, using a
+normal finite-index subgroup. The density and universal
+survival conclusions of Theorem~\ref{thm:main}, in contrast,
+are for the base over which its connectedness assumption is made.
+
+\section{The determinant obstruction}
+
+If an actual polarized representation is not semisimple then
+it has an invariant subspace with no invariant direct complement.
+If that subspace were nondegenerate, its orthogonal complement would
+split it. Thus there is a nonzero invariant isotropic subspace
+\(W\), by taking the radical of the form on this subspace.
+Extend coefficients finitely if necessary; here and below
+absolute semisimplicity is equivalent to semisimplicity in
+characteristic zero. The dimension \(d\) of \(W\) is at most \(n/2\).
+Its determinant is an actual rank-one character \(\delta\).
+
+For an actual similitude \(g\) on \(V\) with multiplier \(c\),
+the adjoint is \(cg^{-1}\). The generalized \(a\)-eigenspaces
+pair perfectly with the generalized \(c/a\)-eigenspaces,
+and trivially with other primary spaces. This follows by
+primary decomposition and the adjoint formula and does not
+require \(g\) to be semisimple. The invariant isotropic
+\(W\) decomposes by these primary spaces. Their dimensions
+therefore satisfy exactly the spectral inequalities defining
+\(\mathcal A_d(v)\) when \(c=q_v^w\).
+It follows that \(\delta(\operatorname{Frob}_v)\in\mathcal A_d(v)\).
+
+Under the geometric assumptions \(\delta\) is de Rham
+and its labelled Hodge--Tate tuple is in \(\mathcal T_d\).
+Indeed de Rhamness is preserved by subobjects and exterior
+powers; the Hodge tuple of a subobject cuts the ambient
+multiset at each label. The global rank-one reciprocity
+formula gives \eqref{eq:unit} and \eqref{eq:place}, by
+evaluating on a principal idele and noting that all other
+finite unit factors contribute roots of unity. We recall
+the local comparison at the coefficient characteristic.
+With geometric Artin reciprocity, the local unit restriction
+of a de Rham character of type \(t\), modulo roots of unity, is
+\(\prod_{\sigma\mid v}\sigma(u)^{-t_\sigma}\); the formula
+may be read with this convention from Conrad
+\cite[Def.~B.1, Props.~B.3--B.4]{Conrad} by reversing
+the Artin and Hodge signs. For a crystalline character
+at \(v\mid\ell\) the equality holds on all units, and
+the scalar of the linearized crystalline Frobenius on
+one coefficient fiber is
+\[
+  \delta(\operatorname{Art}_{\rm geom}(\pi_v))
+             \prod_{\sigma\mid v}\sigma(\pi_v)^{t_\sigma}.
+\]
+This is the formula for \(\varphi^{f_v}\), with residue
+degree rather than total local degree. For \(a_v=\pi_v^{h_v}u_v\)
+the unit equality gives exactly the same principal-ideal
+formula \eqref{eq:place} with the crystalline scalar in place
+of \(\delta(\operatorname{Frob}_v)\).
+The determinant is taken on the actual \(d\)-dimensional
+coefficient fiber, not a restriction of scalars.
+The crystalline functor is exact tensor on crystalline
+representations and their subobjects. Consequently the
+isotropic subspace yields a spectral subbag at a permitted
+crystalline place too, by applying the preceding pairing
+argument to its actual crystalline operator. Thus if no
+signature survives the selected permitted places, an actual
+obstruction to semisimplicity is impossible.
+
+\section{The weight obstruction at every permitted place}
+
+First suppose a permitted subbag \(b\) has
+\(\lambda_b|_{T_d}=0\). Let \(\chi_b\) be the corresponding
+algebraic character of \(H\). It gives a genuine rank-one
+representation \(\delta_b=\chi_b\circ\rho_{\ell_0}^{\rm ss}\),
+defined after a finite coefficient extension. It is de Rham
+because it is an object of the actual mixed tensor/subquotient
+category generated by the faithful \(H\)-representation.
+
+The Hodge--Tate cocharacter at each specified label belongs,
+after tensor identification of the graded de Rham and
+ordinary fiber functors over an algebraic closure, to \(H\).
+Conjugate it into \(T\), and denote it by \(\mu_\sigma\).
+The Hodge weight of the rank-one object is
+\[
+       t_\sigma=\langle\lambda_b,\mu_\sigma\rangle
+           =\sum_\lambda b_\lambda\langle\lambda,\mu_\sigma\rangle.
+\]
+Here the value is independent of the conjugation used,
+because \(\chi_b\) is a character of \(H\).
+It is a sum of \(d\) entries of the actual mother Hodge
+multiset. Since the tuple is the infinity type of a genuine
+rank-one geometric character, \eqref{eq:unit} holds.
+This is a single fixed tuple, not a tuple chosen separately
+for each place.
+
+For any reference good unramified place the semisimple part
+of actual Frobenius is conjugate to some \(t\in T\).
+The multiset \(\{\lambda(t)\}\) is the root multiset of \(P_v\),
+and \(\nu(t)=q_v^w\).
+The permitted weight subbag specializes to a permitted spectral
+subbag \emph{even when different weights collide}.
+Indeed, set \(b_a=\sum_{\lambda(t)=a}b_\lambda\).
+If \(a\ne a^*\), the map \(\lambda\mapsto\lambda^*\)
+between the distinct fibers above \(a\) and \(a^*\) is
+a bijection, so the sum of the inequalities in
+\eqref{eq:weight} gives \(b_a+b_{a^*}\le m_v(a)\).
+If \(a=a^*\), the fiber is invariant under the involution.
+Sum over its two-element orbits and singletons to get
+\(2b_a\le m_v(a)\). Its product is
+\(\lambda_b(t)=\delta_b(\operatorname{Frob}_v)\).
+Apply the rank-one principal-ideal formula to this genuine
+character to see that the same signature survives.
+
+At a permitted good place of reference residue characteristic,
+the actual reference semisimplification remains crystalline:
+it is the sum of crystalline subquotients of the crystalline
+mother. Exactness of \(D_{\rm cris}\) also preserves the
+characteristic polynomial of its linearized Frobenius.
+The crystalline tensor functor on the entire category generated
+by the semisimplification gives, on a single embedding fiber
+and after algebraically closed extension of scalars, a faithful
+exact tensor fiber functor. Its comparison with the usual
+fiber functor is an \(H\)-torsor, which has a point over the
+algebraic closure. The actual \(\varphi^{f_v}\) is a tensor
+automorphism of the crystalline fiber; transporting it by
+this identification gives a point of \(H\).
+This is the usual tensor Frobenius transport, for which
+Pink \cite[Def.~3.9, Thm.~3.10, Eq.~3.12]{Pink}
+is a direct precedent (in his unramified local setup).
+No comparison between different coefficient monodromy groups
+is involved. The scalar on \(\chi_b\) is the genuine
+crystalline scalar of \(\delta_b\). Passing to its semisimple
+part and conjugating into \(T\), we may use the identical
+specialization argument, now for the actual crystalline
+polynomial. The crystalline principal-ideal identity in
+Section 2 again gives \eqref{eq:place}.
+All Hodge data and the rank-one character are those of
+the same reference. This proves the survival assertion of
+Theorem~\ref{thm:main} at every permitted place, not just
+the generic ones.
+
+\section{The density-one assertion over an arbitrary number field}
+
+Assume \eqref{eq:F}. There are only finitely many eligible
+pairs \((d,t)\) with the unit condition. We construct an
+auxiliary rank-one character for each such tuple, whether
+or not it is the determinant of an actual submodule.
+Let \(L\) be the normal closure of \(K\) in \(\overline{\Q}\).
+By \eqref{eq:unit}, the values of \(\theta_t\) on units lie
+in the finite group of roots of unity of \(L\). Choose one
+positive integer \(M_0\) killing all these values, and choose
+\(h>0\) divisible by the class number of \(K\).
+For a fractional ideal \(I\), choose \(a\in K^\times\) with
+\(I^h=(a)\), and put
+\[
+           \Psi_t(I)=\theta_t(a)^{M_0},\qquad M=hM_0 .
+\]
+The definition is independent of the generator and multiplicative.
+On principal ideals \((a)\) it is \(\theta_t(a)^M\).
+Thus it is an algebraic ideal Hecke character, with the
+indicated infinity type in the geometric convention, and
+values in \(L\). The classical algebraic Hecke character
+construction gives a genuine adic realization at the
+reference prime; see Serre \cite{Serre} and Patrikis
+\cite[\S2.3, Thm.~2.3.13]{Patrikis}.
+For every principal power \(\mathfrak p_v^{h_v}=(a_v)\),
+\(\Psi_t(\mathfrak p_v)^{h_v}=\theta_t(a_v)^M\).
+In particular \eqref{eq:place} is equivalent to
+\begin{equation}\label{eq:ratio}
+                    z^M/\Psi_t(\mathfrak p_v)\in\mu_\infty.
+\end{equation}
+This uses the global ideal class group and a common unit
+exponent, not independently chosen local signatures.
+
+Let \(J\) be the algebraic envelope of the joint actual
+reference semisimplification and all these rank-one adic
+realizations, viewed inside \(H\times\Gm^s\).
+Its projection \(p:J\to H\) is onto, and \(J^\circ\to H\)
+is also onto, since \(H\) is connected. The joint representation
+is semisimple, so \(J^\circ\) is reductive. The kernel of
+\(p\) is central and diagonalizable. Every component of \(J\)
+is thus a central translate \(kJ^\circ\), with \(k\in\ker p\):
+given a representative \(j\), divide it by a point of \(J^\circ\)
+with the same projection. We may arrange that \(k\) has finite
+order. Indeed a suitable power of \(k\) lies in
+\((\ker p)^\circ\), and taking a corresponding root of its
+inverse there modifies \(k\) as required.
+
+Choose a maximal torus \(T'\subset J^\circ\) projecting onto
+\(T\). Away from the finitely many proper torus equalizers
+where distinct mother weights have equal values, the
+reciprocal spectral pairings are exactly those of the weight
+involution. Consequently every permitted spectral subbag at
+such an element comes from a permitted weight subbag.
+Write \(\Psi_t\) also for its coordinate character of \(J\).
+On the torus translate \(kT'\), the ratio of
+\eqref{eq:ratio} for a bag \(b\) becomes
+\[
+       \Psi_t(k)^{-1}\eta_{b,t}(t'),\qquad
+       \eta_{b,t}=Mp^*(\lambda_b)-\Psi_t|_{T'} ,
+\]
+using additive character notation for \(\eta_{b,t}\).
+The projection maps the derived group of \(J^\circ\)
+onto \(H_{\rm der}\) and maps the derived maximal torus
+onto \(T_d\). The character \(\Psi_t|_{T'}\) is trivial
+on that derived maximal torus. Hence \eqref{eq:F} shows
+that every \(\eta_{b,t}\) is nonzero on it.
+
+At an actual common good place away from the reference
+coefficient characteristic, the ratio in \eqref{eq:ratio}
+belongs to the compositum of \(L\) and the splitting field
+of a rational polynomial of degree \(n\). Thus its degree
+over \(\Q\) is at most \(n![L:\Q]\). There are only finitely
+many possible orders \(r\) of any root of unity of that
+degree. On each component the equations
+\[
+                    \eta_{b,t}(t')^r=\Psi_t(k)^r
+\]
+are therefore a finite list of proper Laurent equalizers
+on \(T'\). Take the finite union over all bags, signatures,
+orders, and components, together with the weight-collision
+loci.
+The conjugacy saturation of these subsets in their
+respective components has proper Zariski closure: a
+proper torus subset has dimension at most
+\(\operatorname{rank}J^\circ-1\), and the centralizer of each
+of its elements has dimension at least
+\(\operatorname{rank}J^\circ\). Exclude also the complement
+of the regular semisimple locus of \(J^\circ\), translated
+by \(k\). Conjugation by the finitely many components
+preserves this finite union after saturating by all of
+\(J\). Its closure contains no component.
+The algebraic Chebotarev density theorem
+\cite[Thm.~1]{Rajan} shows that the corresponding actual
+Frobenius elements occupy Dirichlet density zero.
+Thus a density-one set of individual places of \(K\)
+has no surviving signature of any eligible size.
+This proves the positive assertion of Theorem~\ref{thm:main};
+the elementary splitting inference in Section 2 applies.
+
+The auxiliary Hecke characters are crucial in this proof:
+there is no need for a positive-density set of places fixed
+by some complex conjugation, and no assumption that \(K\)
+has no CM subfield. The argument uses finite Laurent equations,
+not a uniform avoidance theorem for all multiplicative relations.
+For any coefficient prime, one can choose a certificate
+away from that prime as well; when all genuine crystalline
+comparisons are available, an individual certificate is
+also permitted at its own residue characteristic.
+
+\section{Direct cross-coefficient transfer}
+
+For Theorem~\ref{thm:direct}, suppose some actual target
+fails semisimplicity. Take an actual nonzero invariant
+isotropic \(W\) and \(\delta=\det W\).
+This continuous finitely ramified rank-one character is
+a composition factor of \(\bigwedge^d V_{\ell'}\).
+The exterior power of a filtered representation has an
+associated graded built from exterior powers of its graded
+factors. Hence \(\delta\) occurs as a factor of
+\(\bigwedge^d(V_{\ell'}^{\rm ss})\), which is semisimple,
+since the semisimplified envelope in characteristic zero is
+reductive, possibly disconnected. This exterior power is
+\(E\)-rational at common unramified places by symmetric
+polynomials in the given mother eigenvalues.
+
+Directly by B\"ockle--Hui
+\cite[Thm.~1.1]{BH}, a weak abelian direct summand of this
+semisimple finitely ramified \(E\)-rational representation
+is locally algebraic. This theorem does not require connected
+target monodromy. Apply it to \(\delta\), which is even an
+actual rank-one summand of the semisimple exterior power.
+Rank-one algebraic Hecke character theory then supplies
+an actual adic companion of \(\delta\) at the reference
+prime, matching cofinite algebraic Frobenius values under
+the chosen comparisons. This is the precise existing input
+removing the de Rham assumption; no conjectural existence
+of higher-dimensional companions is invoked.
+
+For every common unramified place retained in this matching,
+the eigenvalue of \(\delta\) is an allowed spectral product
+by the generalized pairing argument of Section 2, using
+the common multiplier. Form the joint envelope of the
+reference semisimplification and this rank-one companion.
+As in Section 4 its connected part projects onto \(H\)
+and all its components are central translates.
+For every permitted reference weight subbag, the ratio
+of its product to the rank-one companion's value is a
+character on the joint torus, times the component's constant
+shift. Condition \eqref{eq:F} implies this character is
+nontrivial on the derived torus. Equality to \(1\) is a
+proper Laurent locus on each component. Weight collisions
+and the nonregular-semisimple locus can again be removed
+at density zero. Algebraic Chebotarev gives a density-one
+set where no allowed reference product has the required
+value, contradicting cofinite matching.
+This proves Theorem~\ref{thm:direct}.
+Here we need neither an enumeration of Hodge signatures
+nor a bound for varying torsion orders: the matching value
+is that of one actual rank-one companion, and equality is
+exact. A self-dual polynomial alone is not an actual
+polarization of the target. Weak divisibility alone is not
+claimed to construct the target isotropic subobject.
+
+We record a purely represented consequence and an alternative
+route in systems with known formal bi-character independence.
+Let the multiplicity of a restriction weight \(\beta\) on
+\(T_d\) count all mother weights mapping to it.
+The reciprocal involution restricts to \(\beta\mapsto-\beta\).
+If a nonzero restricted weight occurs twice, then we can
+choose two distinct occurrences of it, use one and the
+reciprocal of the other, and obtain a permitted zero-sum bag.
+When their actual mother weights are equal the multiplicity
+is at least two; when distinct they do not use the same
+reciprocal pair. If the restricted zero weight occurs twice,
+then either one of the mother weights over it is not
+self-paired and is eligible by itself, or they are the same
+self-paired character of multiplicity at least two.
+In either case there is a permitted zero-sum bag.
+Conversely, if all restricted weights have multiplicity one,
+their nonzero reciprocal pairs lift uniquely, and the
+possible zero weight lifts to a single self-paired character
+which cannot be used. Thus \eqref{eq:F} is exactly the
+following condition on the derived formal character:
+all restricted weights have multiplicity one, and the
+representatives of their nonzero opposite pairs admit no
+nontrivial signed subsum with coefficients in \(\{-1,0,1\}\).
+In particular it is a derived formal character property.
+For systems with the formal bi-character independence
+used in B\"ockle--Hui \cite[Thm.~2.17]{BH},
+independence of this property follows from the existing
+independence theorem of Hui. This is an alternative route
+to transfer in that setting, not a new independence theorem.
+
+Indeed, condition \eqref{eq:F} already implies
+semisimplicity at the reference by elementary duality.
+If a simple constituent of the semisimplification were
+not self-dual with respect to the multiplier, it would
+be an isotropic summand, and the whole subbag of its weights
+would have sum equal to its determinant character. If
+a self-dual constituent occurred more than once, its
+multiplicity space would have an isotropic line over the
+algebraic closure, yielding the same contradiction.
+The semisimplification must therefore be multiplicity-free,
+with all simples individually self-dual up to the multiplier.
+In the actual module any simple subobject is then
+nondegenerate: its being isotropic would make that same
+simple occur once as a subobject and again as a quotient
+of its orthogonal pairing, contradicting multiplicity one.
+Orthogonally splitting and inducting gives actual
+semisimplicity. With known formal bi-character independence
+the same elementary proof applies at the other
+comparisons, after connected base change if required.
+Theorem~\ref{thm:direct} gives instead a direct proof from
+pairwise cofinite mother polynomial matching and the
+connected reference weight condition; it requires no
+common group or prior formal bi-character theorem.
+Theorem~\ref{thm:main} answers the different question of
+when the finite certificates themselves exist.
+
+\section{Scope and strictness}
+
+Without the isotropic capacity restriction, a sum of \(d\)
+weights is simply a weight of \(\bigwedge^d V\).
+The characterization of derived-zero weights in that
+unrestricted representation is exactly the weak abelian
+part theory in B\"ockle--Hui
+\cite[Prop.~2.9 and Cor.~2.10]{BH}.
+A weak divisor is not generally an actual direct summand;
+see, for example, Calegari--Gee \cite[Def.~4.6]{CG}.
+Our permitted subbags are not the weights of an exterior
+power representation, and need not consist of weights of
+an \(H\)-submodule.
+For the standard representation of \(\operatorname{Sp}_{2r}\),
+the derived weights are \(\pm e_1,\ldots,\pm e_r\), with
+multiplicity one. Each allowed nonempty bag uses at most
+one sign of each pair, so its sum cannot vanish.
+But the exterior square has \(r\) zero-derived-weight
+vectors from opposite pairs. Even the primitive exterior
+square has \(r-1\) such vectors for \(r\ge2\), since contracting
+to the one-dimensional multiplier line removes only one.
+None of these zero weights is the determinant of an allowed
+two-dimensional torus-isotropic plane. Thus simply deleting
+the evident Tate line does not convert ordinary weak
+abelian divisibility into the criterion.
+
+In particular the difference belongs to the constrained
+subbags, not to the established general facts on weak
+abelian divisibility, rank-one algebraicity, or algebraic
+Chebotarev. The universal survival direction is only
+about signatures of this numerical test. It neither
+constructs a nonsplit extension nor shows that a failure
+of semisimplicity ever occurs. The next appendix gives
+a finite representation-theoretic classification of the
+irreducible case and illustrates this limitation.
+
+\appendix
+\section{Classification in the irreducible represented case}
+
+Suppose \(H\) acts absolutely irreducibly on the polarized
+module. Its connected centre acts by scalars, so the
+multiplier restricts to the square of that central character.
+The condition \eqref{eq:F} is equivalent to absence of a
+nonempty permitted zero-sum bag on the derived torus, or to
+absence of a permitted equality \(2\lambda_b=d\nu\).
+This can be examined on the product of simply connected
+simple factors covering \(H_{\rm der}\). The preceding
+description by signed subsums applies.
+
+\begin{theorem}\label{thm:class}
+Assume the derived group is nontrivial.
+For one nontrivial simple factor, the irreducible polarized
+representations satisfying \eqref{eq:F}, up to central
+twists and the usual low-rank identifications, are exactly:
+\begin{itemize}
+\item \(A_1\), \(\operatorname{Sym}^m\) of its standard
+representation, \(1\le m\le5\);
+\item \(A_3\), its middle minuscule representation
+(equivalently the \(D_3\) vector representation);
+\item the standard vector representations of \(B_r,C_r,D_r\);
+\item the two \(D_4\) half-spin representations.
+\end{itemize}
+For more than one nontrivial simple factor, the only
+possibilities are two factors of type \(A_1\), with the
+standard tensor standard or standard tensor
+\(\operatorname{Sym}^2\), up to order of the factors.
+For a torus the irreducible case has dimension one and
+the condition is vacuous.
+\end{theorem}
+
+\begin{proof}
+Condition \eqref{eq:F} entails weight multiplicity freedom.
+With that condition, the representatives of the nonzero
+opposite pairs must form a dissociated set: there is no
+nonzero signed subsum with coefficients in \(\{-1,0,1\}\).
+We apply the established weight-multiplicity-free list of
+Howe \cite[Thm.~4.6.3]{Howe}, also reproduced in
+Haines--Richarz \cite[Thm.~4.4]{HR}:
+all minuscule modules, \(A_1\) arbitrary, multiples of
+end fundamentals in type \(A_r\), the \(B_r\) vector,
+\(C_3\) of highest weight \(\omega_3\), and
+\(G_2\) quasi-minuscule. The representation is self-dual on
+the derived group. For type \(A_r\), \(r\ge2\), nontrivial
+symmetric powers of the end fundamentals are exchanged
+by duality; only the middle exterior power of an even
+standard space can be self-dual among minuscule modules.
+The two \(E_6\) minuscule types are exchanged by duality too.
+There are no candidates of type \(F_4\) or \(E_8\).
+We now test the remaining list.
+
+\smallskip\noindent
+\emph{Type \(A\).}
+In \(A_1\) the positive weight-pair representatives are
+\(1,3,\ldots,m\) for odd \(m\) and \(2,4,\ldots,m\)
+for even \(m\). The lists for \(1\le m\le5\) pass
+(the only three-term list is \(1,3,5\)).
+For odd \(m\ge7\) the relation \(1+7-3-5=0\)
+fails the test, and for even \(m\ge6\) use \(2+4-6=0\).
+The zero weight in the even case has multiplicity one and
+is ineligible.
+In \(A_3\) the three opposite pairs of the middle exterior
+power can be represented by the mutually orthogonal
+nonzero vectors \(e_1+e_i-\frac12\sum_{j=1}^4 e_j\),
+\(i=2,3,4\). They are independent, hence dissociated.
+In \(A_{2k-1}\), \(k\ge3\), each middle exterior weight
+is the indicator of a \(k\)-subset minus half the
+all-ones vector. On the first six coordinates use the
+four subsets \(123,145,246,356\). Each coordinate occurs
+twice and no pair is complementary. Partition the
+remaining coordinates into pairs, adding the first
+element of each pair to the first two subsets and the
+second element to the last two. The four resulting
+\(k\)-subsets still have each coordinate twice and no
+complementary pair. Their weights give an allowed zero sum.
+
+\smallskip\noindent
+\emph{Types \(B,C,D\) and \(G_2\).}
+The vector weights \(\pm e_i\) are dissociated by pairs,
+with one ineligible zero weight in type \(B\).
+The \(B_r\) spin weights form a half-sign cube. If
+\(r\ge3\), choose the four even-parity sign patterns in
+the first three coordinates, and choose two plus and
+two minus signs among the four rows in each remaining
+coordinate. These four weights sum to zero without
+opposite pairs. The \(B_2\) spin case is the \(C_2\)
+vector under the low-rank identification.
+The \(C_3\) module of highest weight \(\omega_3\) contains
+the eight sign-cube vertices in its highest-weight Weyl
+orbit, so the same obstruction applies. For \(G_2\)
+the quasi-minuscule weights contain a hexagon of short
+roots; its three alternating vertices give the obstruction.
+The \(D_r\) half-spin weights have prescribed sign
+parity, and are self-dual precisely for even \(r\).
+In \(D_4\) take the four representatives with first sign
+positive; they are mutually orthogonal, hence dissociated.
+For even \(r\ge6\), use six columns of four signs, with
+minus-row sets equal to all six two-element subsets of the
+four rows. Each row now has three minus signs, and each
+column has two. Any two rows agree in a column (one with
+both minus), so no two rows are opposite. These give four
+odd-parity weights summing to zero. Flipping an entire
+column gives the even-parity case. Adding extra coordinates
+in identical pairs of columns with two minus signs preserves
+parity, balance, and the absence of opposite pairs.
+
+\smallskip\noindent
+\emph{Type \(E_7\).}
+The minuscule weights are
+\(\pm\lambda_{ij}\), where
+\(\lambda_{ij}=e_i+e_j-\frac14\sum_{k=1}^8 e_k\)
+in the sum-zero subspace. To see the orbit description,
+the roots are \(e_i-e_j\) and the half-sign vectors with
+four signs each. Their root pairings with \(\lambda_{ij}\)
+are in \(\{-1,0,1\}\); permutations of the coordinates
+and reflection in a half-sign root with \(i,j\) in its
+plus set yield the displayed orbit, namely the minuscule
+one. The relation
+\(\lambda_{12}+\lambda_{34}-\lambda_{13}-\lambda_{24}=0\)
+uses no opposite pair. This concludes the one-factor case.
+
+\smallskip\noindent
+\emph{Several factors.}
+An irreducible module is a tensor product of irreducibles
+on the simply connected simple factors. Each is self-dual,
+and multiplicities multiply.
+If a factor has two nonzero, nonopposite weights
+\(\lambda_1,\lambda_2\), choose a nonzero weight-pair
+\(\pm\mu\) in another factor. The four weights
+\[
+(\lambda_1,\mu),\quad(-\lambda_1,\mu),\quad
+(\lambda_2,-\mu),\quad(-\lambda_2,-\mu)
+\]
+sum to zero with no opposites. Extend the four rows
+in any further factors by two signs each from a nonzero
+pair. A factor failing weight multiplicity freedom
+also repeats a product weight. In the remaining cases
+every factor has only one nonzero opposite pair and
+at most one zero weight, so the one-factor list forces
+\(A_1\) standard or \(\operatorname{Sym}^2\).
+Three or more factors already contain the sign cube,
+giving the four-pattern obstruction as above.
+For two \(\operatorname{Sym}^2\) factors,
+\((\lambda,\mu),(-\lambda,0),(0,-\mu)\) gives the
+obstruction. Standard tensor standard has two independent
+opposite-pair representatives.
+For \(\operatorname{Sym}^2\) of one factor and standard
+of another we can choose
+\((\lambda,\mu),(\lambda,-\mu),(0,\mu)\), with the
+\(\lambda\) coordinate in the \(\operatorname{Sym}^2\)
+factor. In a signed relation with coefficients \(a,b,c\)
+one has \(a+b=0\), \(a-b+c=0\); hence \(c=-2a\),
+impossible unless all three coefficients are zero.
+This completes the classification.
+\end{proof}
+
+For an illustration in genuine geometry, the
+symmetric powers of \(H^1\) of a non-CM elliptic curve
+over \(\Q\) occur via the symmetrizer on tensor powers
+and have the indicated connected \(A_1\) derived image.
+The first five symmetric powers give the density-one
+certificates, while all higher symmetric powers fail the
+weight condition and thus have no such certificate.
+Their actual semisimplicity is already known from that
+of \(H^1\) and reductivity of its envelope. Likewise the
+direct sum of \(H^1\) of two geometrically nonisogenous
+non-CM elliptic curves has independent \(A_1\) derived
+axes (Faltings, open image, and the Lie-algebra
+Goursat argument). Its four weights are independent by
+opposite pairs; this is a reducible positive example.
+These examples illustrate the criterion, not a new
+semisimplicity theorem for elliptic curves. The
+classification is of represented weight data; it does
+not assert the existence of geometric realizations of
+every listed type.
+
+\begin{thebibliography}{12}
+\bibitem{BH} G.~B\"ockle and C.-Y.~Hui,
+\emph{Weak abelian direct summands and irreducibility of
+Galois representations}, Math. Ann. \textbf{393} (2025),
+543--569. \href{https://doi.org/10.1007/s00208-025-03252-0}{DOI}.
+\bibitem{CG} F.~Calegari and T.~Gee,
+\emph{Irreducibility of automorphic Galois representations of
+\(\mathrm{GL}(n)\), \(n\) at most \(5\)}, Ann. Inst. Fourier
+\textbf{63} (2013), 1881--1912.
+\href{https://arxiv.org/abs/1104.4827}{arXiv:1104.4827}.
+\bibitem{Conrad} B.~Conrad,
+\emph{Lifting global representations with local properties},
+\href{https://math.stanford.edu/~conrad/papers/locchar.pdf}{author manuscript},
+Appendix B.
+\bibitem{David} A.~David,
+\emph{Caract\`ere d'isog\'enie et crit\`eres d'irr\'eductibilit\'e},
+\href{https://arxiv.org/abs/1103.3892v2}{arXiv:1103.3892v2}.
+\bibitem{HR} T.~J.~Haines and T.~Richarz,
+\emph{Smoothness of Schubert varieties in twisted affine
+Grassmannians}, Duke Math. J. \textbf{169} (2020), 3223--3260.
+\href{https://math.umd.edu/~tjh/STAG_HR_11.pdf}{author manuscript}.
+\bibitem{Howe} R.~Howe, \emph{Perspectives on invariant theory},
+Israel Conf. Proc. \textbf{8} (1995), 1--182.
+\bibitem{KM} N.~M.~Katz and W.~Messing,
+\emph{Some consequences of the Riemann hypothesis for varieties
+over finite fields}, Invent. Math. \textbf{23} (1974), 73--77.
+\href{https://doi.org/10.1007/BF01405203}{DOI}.
+\bibitem{LV} B.~Lawrence and A.~Venkatesh,
+\emph{Diophantine problems and \(p\)-adic period mappings},
+Invent. Math. \textbf{221} (2020), 893--999.
+\href{https://arxiv.org/abs/1807.02721}{arXiv:1807.02721}.
+\bibitem{Patrikis} S.~Patrikis, \emph{Variations on a theorem of Tate},
+Mem. Amer. Math. Soc. \textbf{258} (2019), no.~1238.
+\href{https://people.math.osu.edu/patrikis.1/variationsrevision.pdf}{author revision}.
+\bibitem{Pink} R.~Pink,
+\emph{\(\ell\)-adic algebraic monodromy groups, cocharacters,
+and the Mumford--Tate conjecture}, J. Reine Angew. Math.
+\textbf{495} (1998), 187--237.
+\href{https://people.math.ethz.ch/~pink/ftp/AMT-v3.pdf}{author manuscript}.
+\bibitem{Rajan} C.~S.~Rajan, \emph{An algebraic Chebotarev
+density theorem}, Proceedings of the International Conference
+on Cohomology of Arithmetic Groups, L-functions, and Automorphic
+Forms (2001). \href{https://repository.ias.ac.in/95376/}{repository}.
+\bibitem{Serre} J.-P.~Serre, \emph{Abelian \(\ell\)-adic
+representations and elliptic curves}, A.~K.~Peters, 1998.
+\bibitem{Tsuji} T.~Tsuji,
+\emph{\(p\)-adic \'etale cohomology and crystalline cohomology in
+the semi-stable reduction case}, Invent. Math.
+\textbf{137} (1999), 233--411.
+\href{https://doi.org/10.1007/s002220050330}{DOI}.
+\end{thebibliography}
+\end{document}
+
