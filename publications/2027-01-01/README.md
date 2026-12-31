@@ -65,6 +65,7 @@ These are working manuscripts, not journal publications. Read the hypotheses in 
 | [半单性有限证书何时存在](monodromy/isotropic-weight-certificates.pdf) | Isotropic weights V3 · [TeX](monodromy/isotropic-weight-certificates.tex) | 13 | 参考半单化单值群连通等条件下的证书二分、跨系数推论及不可约与可约极化表示分类。 |
 | [非连通分量与必须联合的好位](monodromy/component-isotropic-certificates.pdf) | Componentwise certificates · [TeX](monodromy/component-isotropic-certificates.tex) | 11 | 在六维几何例子里，每个单独好位都不够，而 7、19 两处联用即可。 |
 | [极化行列式检验要用多少个好素数](monodromy/unbounded-certificate-places.pdf) | Unbounded certificate sizes · [TeX](monodromy/unbounded-certificate-places.tex) | 9 | 每个 k≥2 都有恰需 k+1 个好素数的有理兼容系；维数随 k 线性增加，权重不固定。 |
+| [权重二上同调中的联合检验](monodromy/fixed-weight-certificate-places.pdf) | Weight-two certificates · [TeX](monodromy/fixed-weight-certificate-places.tex) | 9 | 每个例子由同一代数对应从一个阿贝尔簇的二次上同调中选出；允许基域和系数域变化。 |
 
 ### 补录的早期手稿 · Earlier companion manuscripts
 
