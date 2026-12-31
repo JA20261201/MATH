@@ -1,0 +1,248 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Conf}{\operatorname{Conf}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\cor}{\operatorname{cor}}
+\newcommand{\Map}{\operatorname{Map}}
+\title{Separating finite covers: algebraic rigidity\\and Sylow assembly of continuous configurations}
+\author{}\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+On a smooth connected projective complete intersection of dimension $D$, the global sections of a rank-$r$ algebraic vector bundle that vanish somewhere form a linear subspace if $D>2(r-1)$. We apply this to finite covers from free linearized actions of arbitrary finite groups. The quotient by this subspace is an actual representation of the group, embeds as an associated subbundle, and exactly controls separation in the prescribed algebraic target. Thus the free-choice algebraic minimum equals the representation minimum in the indicated range. For finite nilpotent groups, in contrast, the continuous minimum on sufficiently high-dimensional such models is the maximum of the individual Sylow representation minima. We prove the upper bound on arbitrary numerable torsors through a twisted Postnikov assembly of configuration sections, aligning invariant Sylow components at every stage. Both assertions hold with trivial determinant. On regular covers with monodromy a product of Heisenberg groups at distinct odd primes, the algebraic minimum is the sum of these primes while the continuous minimum is their maximum. Their ratio is therefore unbounded, also for holomorphic versus continuous separation over the same connected projective base.
+\end{abstract}
+\noindent\textbf{2020 Mathematics Subject Classification.} 55R40, 55S35, 14F35, 14D15, 20C15.\\
+\textbf{Keywords.} finite covers; vector bundles; homotopy fixed points; Sylow subgroups; projective models.
+
+\section{Two minima for the same cover}
+Let $G$ be a finite group and $\Lambda$ a finite nonempty left $G$-set. A principal right $G$-torsor $Z\to Y$ gives the associated cover
+\[
+                         X_\Lambda=Z\times_G\Lambda\longrightarrow Y .
+\]
+A \emph{separator} in a vector bundle $E$ over $Y$ is a map $X_\Lambda\to E$ over $Y$ that takes distinct points of every fiber to distinct vectors. Over $\C$, for an algebraic finite \'{e}tale cover, algebraic separation is a relative closed embedding: after \'{e}tale splitting the sheets are disjoint closed graphs, and the property descends. For a continuous cover it is fiberwise topological separation. The target bundle is not prescribed in the free-choice minimum.
+
+Define the representation minimum
+\[
+ b_G(\Lambda)=\min\{\dim_\C V:\ V\text{ a complex }G
+       \text{-representation and }\Lambda\hookrightarrow V\text{ equivariantly}\}.
+\]
+Write $b^1_G$ when $\det(V)$ is required to be the trivial character. These are embeddings of sets, not linear embeddings of permutation modules. Even the regular representation suffices: for a subgroup $H$ the indicator of $H$ has stabilizer exactly $H$, and different scalar multiples realize any finite number of copies of a nontrivial orbit. Fixed labels can be assigned distinct fixed vectors. Adjoining an inverse determinant character gives the other upper bound.
+
+For a finite $G$ we use a standard Godeaux--Serre model: $Z$ is a smooth connected projective complete intersection of complex dimension $D$ in the projectivization of a linear complex $G$-representation, with the action free on $Z$; put $Y=Z/G$. Such examples exist in every positive dimension. Indeed, take sufficiently many copies of the regular representation so every nonidentity projective fixed locus has codimension greater than $D$. The invariant homogeneous systems of sufficiently divisible degree are basepoint free (multiply translates of a linear form nonzero along the orbit of a point). General invariant cuts to dimension $D$ miss the bad loci and are smooth by Bertini on the smooth free locus of the quotient. Positive-dimensional complete intersections are connected. This is the usual Serre and Atiyah--Hirzebruch construction \cite[{\S}20, Proposition 15]{Se}, \cite[Proposition 6.6]{AH}; see also \cite[{\S}5]{To}.
+
+Here are the two conclusions proved below. Rank zero suffices exactly for a singleton.
+\begin{theorem}[Rank comparison]
+\label{thm:main}
+For arbitrary finite $G$, in the range $D>2(r-1)$, some algebraic rank-$r$ bundle separates $X_\Lambda$ if and only if $b_G(\Lambda)\le r$ (respectively $b^1_G(\Lambda)\le r$ with trivial determinant).
+
+If $G$ is finite nilpotent, put $P_p\in\operatorname{Syl}_p(G)$. Then on sufficiently high-dimensional such models the continuous complex minimum is
+\[
+                \max_{p\mid |G|} b_{P_p}(\Lambda|_{P_p}),
+\]
+respectively the same formula with $b^1$. The necessary dimension threshold can be chosen independently of the finite $G$-set, but is not effective. For the trivial group use its own representation minimum instead of the empty maximum.
+
+The upper bound by the indicated maximum holds on any base with a specified numerable principal $G$-torsor, without a dimension assumption.
+\end{theorem}
+
+The algebraic proof in Section~\ref{sec:kernel} is independent of the topological one, and it also identifies separators in a \emph{fixed} algebraic bundle (Theorem~\ref{thm:vanish}). In particular one uses only the effective algebraic dimension bound to exclude algebraic candidates of a given rank, not to exclude continuous ones.
+
+\begin{corollary}[Unbounded holomorphic--continuous gap]\label{cor:gap}
+For any list of distinct odd primes $p_1,\ldots,p_k$, let $G$ be the product of the Heisenberg groups of order $p_i^3$. For the connected regular cover on sufficiently high-dimensional models the continuous and algebraic minima are, respectively,
+\[
+                   \max_i p_i,\qquad \sum_i p_i.
+\]
+Both hold unchanged with trivial determinant. The quotient of the latter by the former is unbounded in this family. The same comparison holds with holomorphic in place of algebraic, by GAGA.
+\end{corollary}
+
+We retain the distinction between the classical configuration-space formulation of covering embeddings \cite{DH,Ha,Ed}, and the present minimum when the bundle is allowed to vary. Our finite $p$-group necessity uses the independent uniform finite-skeleton theorem \cite[Theorem 1]{Pgroups}. The effective elementary abelian bounds of \cite{Elementary} are another independent result, not claimed as a new general $p$-group dimension estimate here. The new arguments here are a twisted assembly of actual configuration sections in the nilpotent case and a geometric constraint on global algebraic sections for any finite group.
+
+\section{A Sylow assembly lemma for homotopy fixed points}
+Suppose $G=\prod_p P_p$ is finite nilpotent and $T$ is a nonempty simply connected $G$-space of CW type. Write $Q_p=\prod_{q\ne p}P_q$. Use one free contractible $G$-CW complex $EG$ for all restrictions, so $BG=EG/G$ and $BP_p=EG/P_p$.
+Its Borel construction $E=EG\times_G T\to BG$ is a fibration (or use a fibration replacement). For $P=P_p$ and $Q=Q_p$, the homotopy fixed-point space $T^{hP}=\Map_P(EG,T)$ is its space of sections over $BP$. The deck group $Q$ acts on it, equivalently by
+\[
+                    (qf)(e)=q\, f(q^{-1}e).
+\]
+A global section restricts to a literally $Q$-invariant section.
+
+\begin{lemma}[Simultaneous component alignment]\label{lem:assembly}
+If for each $p$ there is a $Q_p$-invariant path component of $T^{hP_p}$, then $T^{hG}$ is nonempty. More precisely, there is a global section whose restriction to each $BP_p$ is in the prescribed component at every finite relative Postnikov stage. Conversely a global section gives invariant components. The lemma makes no assertion of uniqueness or of matching the full specified $BP_p$ homotopy class beyond the finite stages.
+\end{lemma}
+\begin{proof}
+For every $G$-module $A$ and positive degree $m$, classical restriction and corestriction give
+\begin{equation}
+ H^m(G;A)\ \xrightarrow[\hspace{3mm}]{\res}\
+ \bigoplus_{p\mid |G|}H^m(P_p;A)^{Q_p}
+ \quad\text{an isomorphism}.                         \label{eq:res}
+\end{equation}
+Positive-degree cohomology is killed by the order of a finite group. The restriction of the $p$-primary part lands in the $Q_p$-invariants and is injective, since $\cor\res$ is the prime-to-$p$ index. On $Q_p$-invariants, $\res\cor$ is multiplication by that same index by the double-coset formula, hence invertible; this gives surjectivity to the $p$-summand. Cross-prime restrictions vanish. Here $Q_p$ acts on cohomology via the coefficient action and the trivial conjugation on $P_p$. No finiteness assumption on $A$ is needed.
+
+Use a relative Postnikov tower $E_n\to E_{n-1}$ over $BG$, with $E_1=BG$ since the fiber $T$ is simply connected. At stage $n\ge2$ write $A=\pi_n(T)$, with its $G$-monodromy. The local coefficient system on $E_{n-1}$ is pulled back from $BG$ because their fundamental groups agree. The standard twisted Postnikov fibration is classified by a $k$-invariant $\kappa:E_{n-1}\to K_{BG}(A,n+1)$ over $BG$. Here $K_{BG}(A,n+1)=EG\times_G K(A,n+1)$ is the local-system Eilenberg--Mac Lane bundle, using the functorial simplicial abelian group model. Realize the stage by fiberwise paths from the zero section to $\kappa$. Thus lifts of a fixed lower section on $BH$ are precisely section-nullhomotopies of its composite with $\kappa$. We may work throughout in fibrant simplicial models over $BG$, with mapping-path fibrations for the stages.
+
+Choose local sections $f_p$ in the specified components and denote their $n$th stage images by $f_{p,n}$. All these components are invariant under the complementary deck actions. Inductively assume an actual global section $s_{n-1}$ whose restriction to each $BP_p$ lies in the component of $f_{p,n-1}$; this holds for $n=2$. The obstruction to lifting it is the class of $\kappa s_{n-1}$ in $H^{n+1}(G;A)$. Its restrictions vanish, since each $f_{p,n-1}$ lifts. By \eqref{eq:res} it vanishes, and we choose a global lift $s_n^0$. The vertical lift classes of this fixed lower section form a torsor for $H^n(G;A)$.
+
+It remains to align its local restrictions. Fix $P=P_p$ and $Q=Q_p$ and put $u=s_{n-1}|_{BP}$ and $v=s_n^0|_{BP}$ (these are fixed by $Q$). Let $\Gamma_P$ denote the space of sections over $BP$ of the indicated pullback. With $v$ as origin, the vertical lift classes of $u$ form $L=H^n(P;A)$. Two such lifts lie in the same component of the upper section space exactly when their difference belongs to
+\begin{equation}
+ J=\operatorname{im}\left(
+ \pi_1(\Gamma_P(E_{n-1}),u)
+ \xrightarrow{\kappa_*}
+ \pi_1(\Gamma_P(K_{BG}(A,n+1)),\kappa u)
+ \simeq H^n(P;A)\right).                         \label{eq:loop}
+\end{equation}
+Indeed a loop of lower sections acts on a nullhomotopy by concatenation with its $\kappa$-image. Since the local-system Eilenberg--Mac Lane section space is a simplicial abelian group, this action is translation, not an additional change of the coefficient system. This is also the component exact sequence of the homotopy-fiber description of the lift space. Homotopy lifting of a path in the lower space shows every upper component over the component of $u$ has a representative that is an actual lift of $u$.
+
+Hence the desired component $f_{p,n}$ determines a coset $c_p\in L/J$. The origin, the chosen models and the construction in \eqref{eq:loop} are natural under the deck transformations of $BP\to BG$. In particular $J$ is $Q$-invariant, and $Q$ acts on $L/J$ by its ordinary cohomology action, since the chosen origin lift is a restriction of a global section. By hypothesis $c_p$ is $Q$-invariant. If $a$ represents it in $L$, then so does
+\[
+                 a_p=|Q|^{-1}\sum_{q\in Q}qa
+                    \ \in H^n(P;A)^Q ,
+\]
+where the inverse is an integer inverse modulo $|P|$, which kills $L$. Averaging the coset representatives, rather than assuming that an arbitrary chosen representative is invariant, is important.
+
+Equation~\eqref{eq:res} now gives a global class restricting to all $a_p$ simultaneously. Translating $s_n^0$ by it chooses an actual lift $s_n$ of the already fixed $s_{n-1}$ with the required local stage components. This completes the induction.
+
+The compatible sections form a section of the relative Postnikov limit. The natural map from $E$ to that homotopy limit is a fiberwise weak equivalence: on every fiber the homotopy groups stabilize degree by degree in the ordinary Postnikov tower. In fibrant models over $BG$, taking the derived section space preserves that equivalence (the base is cofibrant), so there is an actual section of $E\to BG$. Equivalently a homotopy section can be rectified by fibration homotopy lifting. There is no need for an absence-of-phantoms assertion about all local maps $BP_p\to T_{hP_p}$.
+\end{proof}
+
+\section{From local representations to a global separator}
+Write $K=U(r)$, or $K=SU(r)$ when a trivial determinant is required. Let
+\[
+ C=\Conf_\Lambda(\C^r)=\{v:\Lambda\to\C^r:\ v\text{ injective}\},
+ \qquad T=EK\times_K C.
+\]
+The $G$-action permutes labels by $(gv)_\lambda=v_{g^{-1}\lambda}$ and commutes with the linear action of $K$. For $r\ge2$, removing the diagonals from $(\C^r)^\Lambda$ removes a finite union of real linear subspaces of codimension at least four; general position on paths and disks proves that $C$ is connected and simply connected. The fibration $C\to T\to BK$ gives the same properties for $T$, since $K$ is connected.
+
+The Borel fibration $T_{hG}\to BG$ has total space the $(G\times K)$-homotopy quotient of $C$. A section after pullback along the classifying map of a specified principal $G$-torsor amounts to a $K$-bundle and an actual continuous configuration section. This is the usual frame-bundle classification: in local frames and torsor trivializations, the label map gives exactly an ordered configuration of vectors, transformed by the two commuting actions. Conversely those local configurations give a separator. For numerable torsors and bundles (in particular on CW or paracompact Hausdorff bases), the bundle and section are classified over $BG$; a homotopy lift can be made a section. The $SU(r)$ structure gives a genuine determinant trivialization. We use this classification only for the indicated numerable torsors, in particular the compact projective bases.
+
+\begin{theorem}[Sylow sufficiency]\label{thm:sylow}
+Let $G=\prod_p P_p$ be finite nilpotent and let $\Lambda$ be any finite nonempty $G$-set. Assume $r\ge1$; rank zero is governed separately by the singleton condition. Suppose each restricted $P_p$-set injects equivariantly into a complex rank-$r$ representation with structure group $U(r)$, respectively $SU(r)$. Then the associated cover of any specified numerable principal $G$-torsor admits a continuous separator in such a rank-$r$ target.
+\end{theorem}
+\begin{proof}
+First suppose $r\ge2$. Fix $P=P_p$, $Q=Q_p$, and a representation $\rho:P\to K$ with an equivariant injection $v\in C$. For fixed $\rho$, the injection space is the complement of a finite union of proper complex-linear subspaces in
+\[
+                       \operatorname{Hom}_P(\C[\Lambda],\C^r_\rho).
+\]
+Each collision equality cuts out a proper subspace because an injection exists. This complement is path-connected.
+
+Use free left actions on $EG$ and $EK$ and the diagonal quotient convention for $T$. Choose a $P$-equivariant map $\psi:EG\to EK$ where $P$ acts via $\rho$; it exists because $EG$ is free and $EK$ contractible, and any two such maps are equivariantly homotopic by cell extension. The map $e\mapsto[\psi(e),v]$ is $P$-equivariant, because on this $v$ the label action of $p$ equals the linear action of $\rho(p)^{-1}$. For $q\in Q$ its translate is represented by $\psi(q^{-1}e)$ and $qv$. The first is still equivariant through the same $\rho$ since $P$ and $Q$ commute, and the second lies in the same path-connected injection space. Thus the corresponding component of $T^{hP}$ is $Q$-invariant. This holds even if $Q$ permutes distinct $P$-orbits of $\Lambda$. Lemma~\ref{lem:assembly} produces a $G$-homotopy fixed point, hence a global configuration section over $BG$. Pull it back along the classifying map of the given torsor.
+
+For $r=1$ a separate elementary argument works. If the $P$-action is nontrivial, an injective label into a character line has every nonzero label vector stabilized by the character kernel; the only possible $P$-fixed label is at zero. Such a unique fixed label, when it exists, is $G$-fixed because the complementary group commutes with $P$. For trivial $P$-actions use trivial characters. Unless the entire $G$-action is trivial, there is at most one $G$-fixed label, and all remaining stabilizers are products of the respective character kernels: every subgroup of a direct product of groups of pairwise coprime orders is the product of its intersections with the factors, as seen by taking powers. The product character has precisely this product kernel since the prime-power images have coprime orders. It realizes nonzero scalar orbits of the required stabilizer, choosing disjoint copies by scaling, and the possible singleton at zero. If the whole action is trivial any list of distinct scalars suffices. For $SU(1)$ the local characters must be trivial, so all actions are trivial. Rank zero is immediate.
+\end{proof}
+
+Conversely, for the projective model, pull a candidate separator and its target back to $Z/P_p$. This is itself a model for $P_p$ with the same complete intersection $Z$, and the associated cover is $Z\times_{P_p}\Lambda|_{P_p}$. The finite $p$-group theorem \cite[Theorem 1]{Pgroups} gives the lower bound by the restricted representation minimum for sufficiently high $D$. Its threshold is uniform over finite label sets, so one maximum of finitely many such thresholds for the Sylows suffices. The rank tests include the determinant-one case. Theorem~\ref{thm:sylow}, padding representations with trivial summands as necessary, therefore proves the continuous assertion of Theorem~\ref{thm:main}. We make no analogous all-group continuous claim.
+
+\section{The algebraic answer for every finite group}\label{sec:kernel}
+Here $G$ is any finite group, not necessarily nilpotent. Let $f:Z\to Y=Z/G$ be a free Godeaux--Serre model, with $Z$ a smooth connected complex projective complete intersection of dimension $D$. If $E$ is an algebraic vector bundle of rank $r\ge1$ on $Y$, put
+\[
+ W_E=H^0(Z,f^*E),\qquad
+ K_E=\{s\in W_E:s(z)=0\ \text{at some point }z\in Z\}.
+\]
+One must distinguish $K_E$ from the kernel of evaluation at a prescribed point: it is a \emph{union} of such kernels. We give $W_E$ the natural left action from descent; in right torsor notation $(g s)(z)=s(zg)$, using the common fiber over $f(z)$.
+
+\begin{theorem}[The vanishing subspace]\label{thm:vanish}
+Suppose $D>2(r-1)$. Then $K_E$ is a $G$-submodule. Write $U_E=W_E/K_E$. Every $G$-linear splitting $U_E\to W_E$ induces a vector subbundle
+\[
+                   Z\times_G U_E \ \lhook\joinrel\longrightarrow\ E .
+\]
+In particular $\dim U_E\le r$. The cover $Z\times_G\Lambda\to Y$ admits an algebraic separator in this \emph{fixed} $E$ if and only if there is a $G$-equivariant injection of sets $\Lambda\to U_E$.
+\end{theorem}
+\begin{proof}
+The only issue with linearity is addition. If all sections vanish somewhere, $K_E=W_E$ and there is nothing to check. Otherwise a nowhere vanishing section gives a trivial line subbundle of $f^*E$, so $c_r(f^*E)=0$.
+
+In this second case every nonempty zero locus contains a component of codimension at most $r-1$. Indeed locally there are only $r$ equations. If no such component existed, the nonempty zero scheme would be purely of codimension $r$, and the section would be regular since $Z$ is Cohen--Macaulay. Its cycle would represent $c_r(f^*E)\cap[Z]$ by the top Chern class formula (Stacks Project, \href{https://stacks.math.columbia.edu/tag/0FA8}{Chern classes and sections}, Lemma 42.44.1). This is impossible: a nonzero effective cycle on $Z$ has positive degree in its projective embedding.
+
+For $s,t\in K_E$, choose components of their respective zero loci of codimensions $i,j\le r-1$. By weak Lefschetz the rational cohomology classes of these components are positive multiples of $h^i,h^j$, where $h$ is the hyperplane class: the degrees $2i,2j$ are below $D$, and the coefficients are positive by pairing with complementary powers of $h$. Their cup product is nonzero since $i+j\le 2(r-1)<D$. Classes supported on disjoint closed subsets have zero cup product. Thus $s,t$ have a common zero, and $s+t\in K_E$. Invariance under $G$ and scalar multiplication follows from the definition.
+
+Choose an equivariant splitting by averaging. Each nonzero vector in its image is a nowhere vanishing section. Thus evaluation is injective at every point on this image, giving an equivariant constant-rank subbundle upstairs and hence the asserted subbundle by descent.
+
+A separator on the split cover is a tuple of sections $(s_\lambda)_{\lambda\in\Lambda}$, equivariant in the labels, with each pairwise difference nowhere vanishing. Passing to $U_E$ therefore gives an equivariant injection. Conversely lift an injection with the chosen splitting: each difference has nonzero class and thus has no zero. The tuple descends to the desired separator.
+\end{proof}
+
+The quotient description also gives an algebraic contraction within the space of separators of a fixed target: choose an equivariant splitting and write each label section as $s_\lambda=u_\lambda+k_\lambda$, with $u_\lambda$ in its image and $k_\lambda\in K_E$. Then
+\[
+                       s_\lambda(a)=u_\lambda+a k_\lambda,\qquad a\in\C
+\]
+is a separating tuple for every $a$, since every difference keeps its nonzero class in $U_E$. This is a genuine $\mathbb A^1$-family in the same target, starting at the associated subbundle and ending at the original tuple, not a change of determinant or of target bundle.
+
+The proof uses only the intersection of every two nonempty closed subvarieties of codimensions at most $r-1$, besides smoothness, connectedness and projectivity. The strict dimension hypothesis cannot simply be dropped from the linearity assertion. On a smooth quadric surface $\mathbb P^1\times\mathbb P^1$, with trivial group and $E=\mathcal O(1,0)^{\oplus2}$, the sections $(x_0,0)$ and $(0,x_1)$ vanish somewhere but their sum never does. Here $D=2(r-1)$. This example concerns linearity, not sharpness of every rank bound.
+
+\begin{corollary}\label{cor:algrank}
+In the same range, some rank-$r$ algebraic bundle separates the cover if and only if some dimension-$r$ complex representation admits an equivariant injection of $\Lambda$. The statement remains true with trivial determinant required on both sides. Without the determinant condition, at the least possible rank in this range every separating bundle is associated to a representation.
+\end{corollary}
+\begin{proof}
+An injection into a representation supplies an associated bundle. In the opposite direction pad $U_E$ by trivial summands to rank $r$ in the unconstrained case. At minimum rank $\dim U_E=r$, so the subbundle in Theorem~\ref{thm:vanish} is all of $E$. If $\det E$ is required to be trivial and $\dim U_E<r$, first adjoin the inverse determinant character of $U_E$, then pad by trivial summands. This constructs a possibly different target. If $\dim U_E=r$, triviality of the associated determinant line forces the determinant character to be trivial: an equivariant trivialization upstairs is given by an invertible regular function on $Z$, hence a constant.
+\end{proof}
+
+This also supplies a single effective range for all finite $G$-sets. The regular representation contains a vector of each stabilizer $H\le G$ (the indicator of $H$), and scalings realize repetitions with disjoint orbits. It suffices to adjoin one character for trivial determinant. Consequently for $D>2(|G|-1)$ all ranks below the respective upper constructions are tested by the corollary, with rank zero immediate. Whenever the unconstrained minimum itself is $|G|$, this same range also tests it. This is an algebraic assertion; its intersection argument is not valid for arbitrary continuous sections.
+
+\subsection{An unbounded discrepancy on connected covers}\label{sec:heisgap}
+Let $p_1,\ldots,p_k$ be distinct odd primes. Take $G=\prod_i H_{p_i}$, where $H_p$ consists of triples over $\mathbb F_p$ with law
+\[
+ (x,y,z)(x',y',z')=(x+x',y+y',z+z'+yx').
+\]
+Take the regular $G$-set, so the cover is the connected torsor itself. On sufficiently high-dimensional models the least complex ranks are
+\[
+ \boxed{\quad r_{\rm cont}=\max_i p_i,\qquad r_{\rm alg}=\sum_i p_i .\quad}
+\]
+Both formulas hold unchanged with trivial determinant required.
+
+Here are the details. A free orbit in a complex representation is equivalent to faithfulness: in a faithful representation a vector outside the finite union of the proper fixed subspaces of nonidentity elements has trivial stabilizer. With $\zeta$ a primitive $p$th root, the representation on a basis indexed by $\mathbb F_p$ given by
+\[
+              (x,y,z)e_t=\zeta^{z+yt}e_{t+x}
+\]
+is faithful by inspection and has determinant one, as the translations have odd order and the sum of all indices vanishes modulo $p$. Conversely on a nontrivial central-character space the $x$-translations permute the characters of the $y$-subgroup transitively, by the commutator formula, so this space has dimension at least $p$. Thus the minimum faithful dimension of each Sylow factor is $p$.
+
+For the joint lower bound, decompose a faithful representation into irreducibles. Each summand is an external tensor product. If $I$ is the set of factors on whose centers that summand is nontrivial, its dimension is at least $\prod_{i\in I}p_i\ge\sum_{i\in I}p_i$ when $I$ is nonempty. The sets $I$ cover all factors. Summing gives the required lower bound; the direct sum of the inflated displayed representations attains it with trivial determinant. This elementary representation calculation is included for clarity, not as a claim of new minimal faithful dimension theory.
+
+Apply Corollary~\ref{cor:algrank} to all smaller positive ranks, taking $D>2(\sum_i p_i-2)$. For the continuous calculation the restricted label set at each Sylow subgroup is a disjoint union of regular orbits. Their embeddings in the displayed representation can be made disjoint by scaling, and trivial summands pad each representation to the largest dimension. The Sylow separation theorem above gives the continuous upper bound, and the finite $p$-group test on the pullback to the largest Sylow gives the lower bound once $D$ is sufficiently large. In particular the stated explicit algebraic dimension inequality alone is not being used as a topological threshold.
+
+Finally, dyadic intervals $[N,2N)$ contain unbounded numbers of primes as $N$ ranges over powers of two: a uniform bound would make the sum of the reciprocals of primes converge. Choosing $k$ odd primes in one such interval gives $r_{\rm alg}/r_{\rm cont}\ge k/2$. The discrepancy is between two free choices of target bundle for the very same cover, not between different covers used for the two categories.
+
+
+\subsection{Small-rank comparisons}
+On sufficiently high models, $Q_8\times C_3$ with regular labels has continuous minimum two with trivial determinant. The quaternion group $Q_8$ embeds into $SU(2)$, and $C_3$ has the diagonal faithful representation $(\zeta,\zeta^{-1})$. There is no faithful dimension-two determinant-one representation of their product: the faithful $Q_8$ restriction must be irreducible, and hence its commuting $C_3$ image is scalar by Schur's lemma. The scalars in $SL_2(\C)$ have order at most two. A faithful determinant-one representation of dimension three is
+\[
+                (u,\zeta)\longmapsto
+                 \bigl(\zeta \rho(u)\bigr)\oplus\zeta^{-2},
+\]
+with $\rho$ the standard faithful quaternion representation. Its determinant is one, and its kernel is trivial since the scalar values of $\rho$ are $\pm I$, disjoint from the nontrivial scalar cube roots. Thus the algebraic determinant-one minimum is three. Without the determinant restriction, use $Q_8\times C_3^2$: each Sylow has a faithful representation of dimension two, but two independent $C_3$ characters cannot be faithful within the scalar centralizer of an irreducible $Q_8$ representation. Multiplying the quaternion representation by one of those characters and adding the other character as a third coordinate gives a faithful dimension-three representation. Thus the unconstrained algebraic minimum is three and the continuous minimum is two. The p-group necessity excludes rank one in both comparisons.
+
+These are comparisons of ranks in freely chosen targets. More generally the proper-base transfer for varying bundles in \cite[Theorem 1]{Varying} identifies the algebraic free-choice moving minimum, with or without trivial determinant, with the static algebraic minimum: a moving realisation yields a static separator in some nonzero parameter fiber, and a constant target with its separator multiplied by the parameter gives the reverse. On the same projective base, GAGA identifies holomorphic bundles and holomorphic label maps (sections of the pulled-back bundle on the projective cover) with algebraic ones, including determinant trivializations. Thus Corollary~\ref{cor:gap} and the two small-rank comparisons also describe holomorphic versus continuous separation.
+
+\section{Prior and scope}
+The classification of fiberwise embeddings of coverings by configuration spaces, and characteristic-class necessities, appear in earlier work of Duvall--Husch \cite{DH}, Hansen \cite{Ha} and Edmonds \cite{Ed}. We address freely chosen targets, retaining actual full configurations rather than only an ordinary Euler obstruction.
+
+Sylow restriction in one equivariant obstruction group is classical. In the untwisted mapping problem, Wojtkowiak \cite[Proposition 1]{W86} treats Sylow assembly of homotopy classes of maps into simply connected spaces in the direct-product example. The general finite nilpotent case appears in \cite[Lemma 4, p.~456]{W88}, using the homology equivalence from the wedge of Sylow classifying spaces. Wojtkowiak \cite[Example 2, p.~457]{W88} also constructs maps from $B(Q_8\times C_p)$ to $BSU(2)$ not induced by a homomorphism, for odd primes $p$. This is especially close to our rank-two comparison on the bundle side; the extra requirement here is a full separating label, a section of a configuration fibration with label permutation. Dror Farjoun--Zabrodsky \cite[Theorem E and {\S}3, pp.~291--294]{FZ} already use invariant prime-primary homotopy fixed components in their mixed-prime fixed-point-free join examples. We do not claim a new mixed-prime failure of fixed-point detection. Lemma~\ref{lem:assembly} treats the particular twisted assembly problem for a simply connected target and simultaneously aligns the selected invariant components at each finite Postnikov stage. The invariance hypothesis and the alignment of lifts after quotienting by lower-section loops are essential to this argument; merely having arbitrary independent primary obstruction vanishings is not the asserted sufficient condition.
+
+The algebraic union of kernels of evaluation is a familiar discriminant construction, for example in Gelfand--Kapranov--Zelevinsky \cite[Chapter 3, {\S}3.C, p.~110]{GKZ}; their discriminant setting has other very-ampleness and dimension hypotheses. Our linearity argument uses the low-codimension intersection property in a high-dimensional projective complete intersection, and does not assume that the bundle is very ample or globally generated. The elementary faithful representation dimensions used in Section~\ref{sec:heisgap} are classical, not a new group-theoretic sum formula: see Bardestani--Mallahi-Karai--Salmasian \cite[Theorem 1.1]{BMS} for individual Heisenberg groups and Kaur--Kulshrestha--Singh \cite[Theorem 4.1(2) and Corollary 4.2]{KKS} for the sum in the applicable noncyclic Sylow, cyclic-center case. The novelty claimed here is the combination of the geometric kernel constraint with genuine Sylow-assembled configuration sections, giving different exact ranks on the same connected projective cover. No priority assertion about all such comparison questions is intended.
+
+We do not assert the topological Sylow sufficiency for nonnilpotent finite groups, effective topological dimension thresholds for general nilpotent groups, or classification of arbitrary topological bundles by representations. The algebraic statement applies to every finite group under the explicit dimension bound and identifies a subrepresentation in a given target, not a deformation theorem for every preassigned varying target. Holomorphic comparison uses the same proper base; nothing is asserted for arbitrary nonproper analytic bases.
+
+\begin{thebibliography}{99}
+\bibitem{AH} M.~F. Atiyah and F. Hirzebruch, Analytic cycles on complex manifolds, \emph{Topology} \textbf{1} (1962), 25--45.
+\bibitem{BMS} M. Bardestani, K.~Mallahi-Karai and H.~Salmasian, \href{https://arxiv.org/abs/1505.00626v3}{Minimal dimension of faithful representations for $p$-groups}, arXiv:1505.00626v3.
+\bibitem{FZ} E.~Dror Farjoun and A.~Zabrodsky, \href{https://doi.org/10.1007/BF02566768}{Fixed points and homotopy fixed points}, \emph{Comment. Math. Helv.} \textbf{63} (1988), 286--295.
+\bibitem{DH} P.~F. Duvall and L.~S. Husch, Embedding finite covering spaces into bundles, \emph{Topology Proc.} \textbf{4} (1979), 361--370.
+\bibitem{Ed} A.~L. Edmonds, \href{https://doi.org/10.4153/CMB-1999-006-8}{Embedding coverings in bundles}, \emph{Canad. Math. Bull.} \textbf{42} (1999), 52--55.
+\bibitem{GKZ} I.~M. Gelfand, M.~M. Kapranov and A.~V. Zelevinsky, \emph{Discriminants, Resultants, and Multidimensional Determinants}, Birkh\"auser, 1994.
+\bibitem{Ha} V.~L. Hansen, Embedding finite covering spaces into trivial bundles, \emph{Math. Ann.} \textbf{236} (1978), 239--243.
+\bibitem{KKS} G.~Kaur, A.~Kulshrestha and A.~Singh, \href{https://arxiv.org/abs/2308.01612v2}{Representation dimension of some finite groups}, arXiv:2308.01612v2.
+\bibitem{Se} J.-P. Serre, Sur la topologie des vari\'et\'es alg\'ebriques en caract\'eristique $p$, Symposium internacional de topolog\'ia algebraica, Mexico (1958), 24--53, {\S}20, Proposition 15.
+\bibitem{To} B. Totaro, The Chow ring of a classifying space, Proc. Sympos. Pure Math. \textbf{67} (1999), 249--281.
+\bibitem{W86} Z.~Wojtkowiak, \href{https://ddd.uab.cat/pub/pubsecmat/pubsecmat_a1986v30n2-3/pubsecmat_a1986v30n2-3p89.pdf}{Maps from $B\pi$ into $X$}, \emph{Pub. Mat. UAB} \textbf{30} (1986), 89--100.
+\bibitem{W88} Z.~Wojtkowiak, \href{https://doi.org/10.4153/CMB-1988-066-1}{A remark on maps between classifying spaces of compact Lie groups}, \emph{Canad. Math. Bull.} \textbf{31} (1988), 452--458.
+\bibitem{Elementary} \href{https://github.com/JA20261201/MATH/blob/8c77526170000512744c5fefa5dac782c81202ec/publications/2027-01-01/geometry/ProjectiveRepresentationWidths.pdf}{Exact separation ranks of finite coverings on projective approximations to elementary abelian groups}, companion research manuscript, fixed version.
+\bibitem{Pgroups} \href{https://github.com/JA20261201/MATH/blob/0c1c3ef4d8abaf8781b71927c41684ef52a2f5a7/publications/2027-01-01/geometry/FiniteGroupSeparators.pdf}{When variable vector bundles cannot save rank: finite $p$-groups and separation of covers}, companion research manuscript, fixed version.
+\bibitem{Varying} \href{https://github.com/JA20261201/MATH/blob/6e773fcfe7175122be64445b73c3912653b0214b/publications/2027-01-01/geometry/VaryingVectorTargets.pdf}{Varying vector targets for finite \'{e}tale covers: specialization and determinant-constrained separation}, companion research manuscript, fixed version.
+\end{thebibliography}
+\end{document}
+

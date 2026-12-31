@@ -10,11 +10,13 @@
 
 ### 已复核 · Checked
 
+- [代数与连续分离秩的无界差距 / Algebraic vs. continuous separation](publications/2027-01-01/geometry/AlgebraicContinuousSeparators.pdf)：对同一个连通覆盖，分别自由选择代数向量丛和连续复向量丛，最小秩之比可以任意大。在充分高维的 Godeaux–Serre 模型上，取不同奇素数对应的三阶上三角幺幂群的直积及其正则覆盖，代数与全纯最小秩是这些素数之和，连续最小秩是其中的最大值。要求行列式平凡也成立。代数一侧的显式维数界不替代连续一侧的充分高维条件。
+
 - [初等阿贝尔群的有效判据 / Effective character criterion](publications/2027-01-01/geometry/ProjectiveRepresentationWidths.pdf)：对 (ℤ/p)ˢ 的正则覆盖，在复维数 D > 2ps 的 Godeaux–Serre 模型上，最小复秩是 s，要求行列式平凡则是 s+1。一般有限标签集的秩 r 判据适用范围是 D > 2pr。这一特例给出了下篇一般 p 群论证未给出的显式充分维数界。
 
 - [有限 p 群覆盖的最小分离秩 / Finite p-group covers](publications/2027-01-01/geometry/FiniteGroupSeparators.pdf)：在充分高维的 Godeaux–Serre 模型上，自由选择连续复向量丛仍不能优于群表示给出的代数构造。对固定的有限 p 群，一个维数门槛适用于所有有限标签集。非交换 Heisenberg 群的连通正则覆盖需要 pᵃ 维，而分别拉回到任意初等阿贝尔子群时至多需要 a+1 维（奇素数 p，不限行列式）。没有给出一般门槛的数值，亦不推广到所有底空间。
 
-- [分次 Lie 模的双支撑与陪集归约 / Graded Lie modules](publications/2027-01-01/monodromy/two-support-modules.pdf)：全局作用有统一幂零界，当且仅当支撑内指定的完整子群陪集块上的对应限制作用都有统一界。只给定单位次作用界时，普遍成立的充要条件是模支撑不含任一允许非单位次数的完整循环轨道。文中与 [Moens 同支撑结果](https://arxiv.org/pdf/1605.05090#page=16) 区分，算术推论需要实际 Frobenius 的信息，不能仅从半单化数据推出。
+- [分次 Lie 模的双支撑与陪集归约 / Graded Lie modules](publications/2027-01-01/monodromy/two-support-modules.pdf)：全局作用有统一幂零界，当且仅当支撑内指定的完整子群陪集块上的对应限制作用都有统一界。只给定单位次作用界时，普遍成立的充要条件是模支撑不含任一允许非单位次数的完整循环轨道。单一中心特征情形的半单性论证有直接先例 [Nekovář 定理 2.4、2.6](https://webusers.imj-prg.fr/~jan.nekovar/pu/semi.pdf#page=10)，不计作新的半单性原理。文中与 [Moens 同支撑结果](https://arxiv.org/pdf/1605.05090#page=16) 区分，算术推论需要实际 Frobenius 的信息，不能仅从半单化数据推出。
 
 - [变动向量丛与行列式约束 / Varying vector targets](publications/2027-01-01/geometry/VaryingVectorTargets.pdf)：给定目标丛的变形时，一般纤维可分离与特殊纤维可分离是不同条件，文中给出两个方向的反例。若可自由选择行列式平凡的秩二目标丛，则连通固有复基底上的连通非平凡有限 étale 覆盖可分离，当且仅当它是 Galois 覆盖且覆盖变换群可嵌入 SL₂(C)。
 
@@ -75,7 +77,8 @@
 
 ### 复核中 · In review
 
-- 混合素数与分离秩：给定代数向量丛的分离判据已通过两路内部数学复核。在所用的光滑射影完全交覆盖上，若复维数 D > 2(r−1)，秩 r 的判据不要求群交换或为 p 群。连续侧的 Sylow 拼接论证已形成完整证明稿，正在独立复核；两类最小秩的比较仍待统一稿验收。
+- 超出幂零群：检验 Sylow 子群上的表示在共轭及交集上需要哪些相容性，以及这些条件在何种情形下足以拼接。
+
 
 - 非连通单值群：逐分量的实际 Frobenius 半单密度公式与两组算术对照例已通过内部数学复核。总密度相同、原表示特征多项式相同，不保证每个标记分量上的密度相同。例子不满足处处 Hodge–Tate 条件，不是纯几何情形的反例。 在连通部分只有一个完整中心特征的前提下，另有一个只观测部分分量的充分判据，已通过内部数学复核。其反向构造仅在抽象代数群层面成立。
 

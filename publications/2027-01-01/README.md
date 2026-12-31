@@ -1,6 +1,6 @@
 # 研究手稿 · Research manuscripts | 2027-01-01
 
-本目录收录两个方向的研究稿。推荐先读**局部与整体的差距**及**构型空间障碍**，或把**单标记与分裂域**和**张量标记的最优次数**对照阅读。文件数量不代表独立发现的数量。
+本目录收录两个方向的研究稿。推荐先读[**代数与连续分离秩的无界差距**](geometry/AlgebraicContinuousSeparators.pdf)及其[有限 p 群前篇](geometry/FiniteGroupSeparators.pdf)，或把**单标记与分裂域**和**张量标记的最优次数**对照阅读。文件数量不代表独立发现的数量。
 
 These are working manuscripts, not journal publications. Read the hypotheses in each statement: the reciprocity applications are conditional. No proof of general Langlands reciprocity or the Mumford–Tate conjecture is claimed here.
 
@@ -25,6 +25,7 @@ These are working manuscripts, not journal publications. Read the hypotheses in 
 | [变动向量丛与行列式约束](geometry/VaryingVectorTargets.pdf) | Varying vector targets · [TeX](geometry/VaryingVectorTargets.tex) | 10 | 区分指定族的特化和延拓；另给出自由选择行列式平凡目标丛时的秩二分类。 |
 | [有限 p 群覆盖的最小分离秩](geometry/FiniteGroupSeparators.pdf) | Finite p-group covers · [TeX](geometry/FiniteGroupSeparators.tex) | 5 | 充分高维射影模型，任意有限 p 群。维数门槛为存在性结论，非显式界。 |
 | [初等阿贝尔群的有效分离秩判据](geometry/ProjectiveRepresentationWidths.pdf) | Effective character criterion · [TeX](geometry/ProjectiveRepresentationWidths.tex) | 9 | 复维数 D > 2pr 时，秩 r 分离等价于一组字符的张成条件，另处理固定标签及行列式。 |
+| [代数与连续分离秩的无界差距](geometry/AlgebraicContinuousSeparators.pdf) | Algebraic vs. continuous separation · [TeX](geometry/AlgebraicContinuousSeparators.tex) | 10 | 代数判据适用于任意有限群，连续拼接定理针对有限幂零群。 |
 
 补充证明 · [二幂阶核的变形塔分类 / Two-primary towers](geometry/TwoPrimaryTowers.md). This is a supplement to the punctured-curve paper, not a separate submission.
 
@@ -52,7 +53,7 @@ These are working manuscripts, not journal publications. Read the hypotheses in 
 | [单个辅助素位与 Hodge 余特征生成](monodromy/hodge-generation.pdf) | Hodge cocharacters · [TeX](monodromy/hodge-generation.tex) | 6 | 条件判据：在 End(V) 的自守匹配及零权传递之外，还需要辅助位的满秩环面和精确晶体比较。 |
 | [固定素数的高度有限性与平方判据](monodromy/fixed-prime-heights.pdf) | Fixed-prime heights · [TeX](monodromy/fixed-prime-heights.tex) | 10 | 固定素数时可检验平方；对固定阿贝尔簇及每个充分大的素数，检验原簇即可。不主张所有簇都满足判据。 |
 | [从逐素数到全同源类的高度有限性](monodromy/global-isogeny-northcott.pdf) | Primary to global · [TeX](monodromy/global-isogeny-northcott.tex) | 9 | 判据：若整体有限性失败，某一个固定素数的同源类在原簇高度以下（含等号）已出现无穷多个几何同构类。 |
-| [分次 Lie 模的双支撑与陪集归约](monodromy/two-support-modules.pdf) | Graded Lie modules · [TeX](monodromy/two-support-modules.tex) | 8 | 任意分次群上的完整陪集判据；对实际 Frobenius 的应用有额外假设。 |
+| [分次 Lie 模的双支撑与陪集归约](monodromy/two-support-modules.pdf) | Graded Lie modules · [TeX](monodromy/two-support-modules.tex) | 8 | 任意分次群上的完整陪集判据；单一中心特征的半单性应用参见 [Nekovář 定理 2.6](https://webusers.imj-prg.fr/~jan.nekovar/pu/semi.pdf#page=11)。 |
 
 ### 补录的早期手稿 · Earlier companion manuscripts
 
