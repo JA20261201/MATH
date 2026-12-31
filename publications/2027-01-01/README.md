@@ -26,6 +26,7 @@ These are working manuscripts, not journal publications. Read the hypotheses in 
 | [有限 p 群覆盖的最小分离秩](geometry/FiniteGroupSeparators.pdf) | Finite p-group covers · [TeX](geometry/FiniteGroupSeparators.tex) | 5 | 充分高维射影模型，任意有限 p 群。维数门槛为存在性结论，非显式界。 |
 | [初等阿贝尔群的有效分离秩判据](geometry/ProjectiveRepresentationWidths.pdf) | Effective character criterion · [TeX](geometry/ProjectiveRepresentationWidths.tex) | 9 | 复维数 D > 2pr 时，秩 r 分离等价于一组字符的张成条件，另处理固定标签及行列式。 |
 | [代数与连续分离秩的无界差距](geometry/AlgebraicContinuousSeparators.pdf) | Algebraic vs. continuous separation · [TeX](geometry/AlgebraicContinuousSeparators.tex) | 10 | 代数判据适用于任意有限群，连续拼接定理针对有限幂零群。 |
+| [融合相容性与连续分离](geometry/FusionCompatibleSeparators.pdf) | Fusion and separation · [TeX](geometry/FusionCompatibleSeparators.tex) | 10 | 一般有限群的必要条件；不同共轭 Sylow 子群交平凡时给出充要判据。 |
 
 补充证明 · [二幂阶核的变形塔分类 / Two-primary towers](geometry/TwoPrimaryTowers.md). This is a supplement to the punctured-curve paper, not a separate submission.
 
