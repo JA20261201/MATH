@@ -1,0 +1,200 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ct}{b_{\mathrm c}}
+\newcommand{\bt}{b_{\mathrm{lin}}}
+\title{Uniform separation of finite coverings:\\orbit types, fusion and the Jordan property}
+\author{}\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We characterize when the minimum algebraic rank of a freely chosen separating vector bundle stays bounded in families of finite covers on sufficiently high-dimensional projective models. A uniform continuous rank bound implies a uniform algebraic rank bound for connected covers, for arbitrary finite monodromy. For disconnected covers the additional necessary and sufficient condition is a uniform bound on the number of distinct isomorphism types of transitive monodromy orbits, not their multiplicities. The proof passes from fusion-compatible separating Sylow representations to a generated Jordan bound on the effective permutation group via the theorem of Mundet i Riera and Turull, then constructs small representations separating the specified orbits. A converse stabilizer count follows from bounded-index abelian normal subgroups and first group cohomology. Even cyclic groups give disconnected families with continuous rank two and unbounded algebraic rank. The results also hold with trivial determinant and compare holomorphic with continuous separation.
+\end{abstract}
+\noindent\textbf{2020 Mathematics Subject Classification.} 20D60, 20C15, 55R40, 14F35.\\
+\textbf{Keywords.} finite covers; orbit types; Jordan property; fusion; representations.
+
+\section{The uniform boundedness question}
+Let $G$ be a finite group and $\Lambda$ a finite nonempty left $G$-set. Write $N$ for the kernel of the action and $\Gamma=G/N$ for the effective group. Let $k_G(\Lambda)$ be the number of distinct isomorphism types of transitive $G$-sets occurring among the orbits of $\Lambda$, equivalently the number of conjugacy classes of point stabilizers of this action. This number does not count repeated copies of the same orbit.
+
+A principal right $G$-torsor $Z\to Y$ gives the associated finite cover $X_\Lambda=Z\times_G\Lambda\to Y$. A separator is a map from $X_\Lambda$ to the total space of a complex vector bundle over $Y$, over the base and injective on each fiber. The vector bundle itself is not prescribed. In the algebraic category with a finite \'{e}tale cover such a map is a relative closed embedding, checked after an \'{e}tale splitting of the labels.
+
+Let $\bt(G,\Lambda)$ be the least dimension of a complex $G$-representation admitting a $G$-equivariant injection of $\Lambda$. Let $\ct(G,\Lambda)$ be the least complex rank admitting continuous separation for the universal principal $G$-torsor $EG\to BG$. The latter condition includes the actual labelled configuration in the chosen topological bundle, not merely its classifying map. A universal separator pulls back to every numerable $G$-torsor. Associated representation bundles give
+\[
+                 \ct(G,\Lambda)\le \bt(G,\Lambda).
+\]
+These minima are finite: the regular representation contains a nonzero vector of each stabilizer $S\le G$, for example the indicator of the subgroup in the permutation basis, and distinct positive scalar multiples realize any repetitions. We allow rank zero exactly for a singleton label set. Superscript $\det$ denotes the corresponding minimum with trivial determinant, with the usual convention for rank zero. Both variants satisfy
+\begin{equation}\label{eq:detpadding}
+ b\ \le\ b^{\det}\ \le\ b+1
+\end{equation}
+by adjoining the inverse-determinant line and the zero vector in that coordinate (the inverse determinant of the actual topological bundle in the continuous case).
+
+To interpret these invariants geometrically, take Godeaux--Serre models: smooth connected projective complete intersections $Z$ in projectivizations of linear complex $G$-representations, with free action, $Y=Z/G$, and let $D=\dim_{\C}Z$. We use the following previously established comparisons, without reproving their topological and algebraic foundations.
+First, on all sufficiently high such models the continuous minimum is $\ct(G,\Lambda)$, including the determinant convention; the qualitative threshold can be chosen for all $\Lambda$ and ranks with \emph{fixed} $G$ \cite[Theorem 1]{Coherent}. Second, a rank-$s$ algebraic separator on such a model with $D>2(s-1)$ exists if and only if a rank-$s$ associated representation separator exists, also with trivial determinant \cite[Theorem 5 and Corollary 6]{Rigidity}. In that range the holomorphic statement is identical by projective GAGA (a label map over the base is a global section of the pullback bundle on the proper cover). In particular the algebraic and holomorphic minima equal $\bt(G,\Lambda)$ and its determinant analogue once $D>2(|G|-1)$, by the regular-representation bound and \eqref{eq:detpadding}. The thresholds here may grow with $G$.
+
+We prove the following group-uniform comparison, and then apply it to these geometric models.
+
+\begin{theorem}[Boundedness and orbit types]\label{thm:main}
+There is a positive integer function $F(r)$, independent of the finite group and the label set, with the following properties for every positive integer $r$.
+If $\ct(G,\Lambda)\le r$, then $\Gamma$ has an abelian subgroup generated by at most $r$ elements and of index at most $F(r)$, and
+\begin{equation}\label{eq:upper}
+        \bt(G,\Lambda)\le k_G(\Lambda)\,rF(r).
+\end{equation}
+If the continuous separator has trivial determinant, an algebraic representation separator with trivial determinant has rank at most the same right-hand side plus one.
+
+For any family of pairs $(G,\Lambda)$ the following three uniform boundedness conditions are equivalent:
+\begin{enumerate}
+\item the ranks $\bt(G,\Lambda)$ are bounded;
+\item both $\ct(G,\Lambda)$ and $k_G(\Lambda)$ are bounded;
+\item $k_G(\Lambda)$ is bounded and the effective groups $\Gamma$ satisfy a generated Jordan bound: each has an abelian subgroup of uniformly bounded index generated by a uniformly bounded number of elements.
+\end{enumerate}
+The equivalence is unchanged by using the determinant-one minima in (1) and (2).
+\end{theorem}
+
+In particular for connected covers, where the monodromy labels are transitive, there is a bound on the algebraic width depending only on the continuous width. No uniform bound on the degree of the cover is assumed. We will also exhibit why the orbit-type condition cannot be removed. The same distinction is transferred to sufficiently high projective models through the preceding comparisons.
+
+\section{From fusion to the effective group's Jordan bound}
+For the group-theoretic part we need the actual fusion-compatible separating representations, not just separate faithful representations of Sylow groups. For each Sylow $P$ of $G$, the existence of a continuous universal rank-$r$ separator implies the existence of a representation $\rho_P:P\to U(r)$ into which $\Lambda|_P$ injects equivariantly, and which is fusion-compatible: its restrictions along inclusions of subgroups $R\le P$ and along conjugations $gRg^{-1}\le P$ are isomorphic via the indicated conjugation. This follows from the necessary fusion theorem \cite[Theorem 1]{Fusion}, since the universal separator pulls back to arbitrarily high projective models. Alternatively it follows directly from the universal bundle classifying map, its restrictions to $p$-groups, the Dwyer--Zabrodsky classification of those maps and the fixed-point test for their actual configurations used there. We use the necessity, not a converse for arbitrary $G$. If the original rank is smaller than $r$, add trivial summands.
+
+\begin{lemma}[Effective quotient]\label{lem:quot}
+Under the hypotheses just stated, for every $q$-subgroup $Q$ of $\Gamma$ there is a faithful complex representation of $Q$ of dimension at most $r$ whose isomorphism class is invariant under $N_\Gamma(Q)$.
+\end{lemma}
+\begin{proof}
+Let $\pi:G\to\Gamma$ be the quotient, take a Sylow $q$-subgroup $R$ of $\pi^{-1}(Q)$, and choose a Sylow $q$-subgroup $P$ of $G$ containing $R$. Restrict $\rho_P$ to $R$. The subgroup $R$ maps onto $Q$, with kernel $R\cap N$, by the Sylow order formula for the finite group $\pi^{-1}(Q)$. All the label vectors of the equivariant injection of $\Lambda|_R$ are fixed by $R\cap N$. Thus
+\[
+                 W_Q=(\C^r)^{R\cap N}
+\]
+with the restricted action descends to a representation of $Q$ on a space of dimension at most $r$. It contains the full separating configuration for the restricted $Q$-action. Every element acting trivially on this space fixes every label; because $\Gamma$ acts faithfully on $\Lambda$, this representation of $Q$ is faithful.
+
+If $\bar g\in N_\Gamma(Q)$, choose $g\in G$ lifting it. Conjugation by $g$ preserves $\pi^{-1}(Q)$ and sends $R$ to another of its Sylow $q$-subgroups. Since $\pi^{-1}(Q)=NR$, Sylow conjugacy allows us to correct $g$ by left multiplication by an element of $N$ so as to normalize $R$: a conjugator from $R$ to $gRg^{-1}$ in $NR$ can be taken in $N$ because the factor in $R$ normalizes $R$. This correction does not alter $\bar g$. Fusion compatibility of $\rho_P$ applied to this conjugation in $R\le P$ identifies the two actions on $\C^r$. Because $R\cap N$ is preserved by the conjugation, the intertwiner preserves the subspace of invariant vectors. The resulting intertwiner on $W_Q$ identifies the two $Q$-representations. This proves the required invariance.
+\end{proof}
+
+Notice why the fixed subspace is essential: the original representation may have nontrivial action of $R\cap N$ on other coordinates. We do not assume that the universal topological separator itself comes from a bundle on $B\Gamma$.
+
+We use a group-theoretic consequence of Lemma~\ref{lem:quot}. Let $J(n)$ be a weak Jordan bound for finite subgroups of $GL_n(\C)$, so each such subgroup has an abelian subgroup of index at most $J(n)$.
+
+\begin{lemma}[A two-prime linearization]\label{lem:two}
+Suppose a finite group $\Gamma$ has the property of Lemma~\ref{lem:quot} for all its prime-power subgroups. If $T\le\Gamma$ is of the form $PQ$ where $P$ and $Q$ are respectively Sylow $p$- and $q$-subgroups of $T$ and $Q$ is normal in $T$, then $T$ has a faithful complex representation of dimension at most $r^2+r$. Moreover every abelian subgroup of $\Gamma$ is generated by at most $r$ elements.
+\end{lemma}
+\begin{proof}
+For $p=q$ the group $T$ is itself a prime-power group and the assertion follows at once. For distinct primes, $T=Q\rtimes P$. Let $\rho_Q:Q\to GL(W)$ be the faithful representation of dimension at most $r$ invariant under conjugation by $P$ as in the hypothesis. Form the unital matrix algebra
+\[
+             \mathcal A=\operatorname{span}_{\C}\{\rho_Q(q):q\in Q\}
+                         \ \subset\operatorname{End}_{\C}(W).
+\]
+It is a vector space of dimension at most $r^2$. For each $a\in P$, the rule on matrix generators
+\[
+             \alpha_a(\rho_Q(q))=\rho_Q(aqa^{-1})
+\]
+defines an actual algebra automorphism of $\mathcal A$: an intertwining linear isomorphism exists by invariance of $\rho_Q$, and its conjugation action on the span is uniquely determined on these generators. Consequently $\alpha_a\alpha_b=\alpha_{ab}$. No multiplicatively compatible choice of the intertwiners on $W$ has to be made.
+
+On $\mathcal A$, represent $Q$ by left multiplication and $P$ by $\alpha$. Their compatibility is
+\[
+                \alpha_a L_{\rho_Q(q)}\alpha_a^{-1}
+                       =L_{\rho_Q(aqa^{-1})}.
+\]
+This gives a linear representation of the semidirect product $T$, faithful on $Q$ since left multiplication is faithful on its action on the identity matrix. Adjoin a faithful representation of $P$ of dimension at most $r$, inflated via $T\to T/Q\simeq P$. The direct sum is faithful on all of $T$: a kernel element has trivial image in $P$, then lies in the kernel of the faithful left action of $Q$. This proves the dimension bound (the degenerate trivial subgroup cases are covered by the same assertion).
+
+For the generator statement, an abelian $q$-subgroup embeds faithfully in a complex space of dimension at most $r$. Its simultaneous diagonalization embeds it in a product of at most $r$ finite cyclic groups, hence it is at most $r$-generated. An arbitrary finite abelian subgroup is the direct product of its primary factors. Because their orders are relatively prime, at most $r$ generators suffice for the full product too: pad lists and multiply corresponding generators, and recover the individual prime-primary components by suitable powers.
+\end{proof}
+
+By Jordan's theorem, Lemma~\ref{lem:two} implies that in each such $T$ there is an abelian subgroup of index at most $J(r^2+r)$ and generated by at most $r$ elements. Apply the theorem of Mundet i Riera and Turull \cite[Corollary 1.1 and Theorem 3.8]{MT}. Its precise hypothesis is this bounded-index, bounded-generator assertion for all subgroups $T=PQ$ with a normal Sylow $Q$; the conclusion is the same type of bound for the whole group, with a new uniform index bound. Their corollary is formulated for a single arbitrary finite $\Gamma$ and a bound depending only on the two constants in the hypothesis. We obtain an abelian subgroup $A\le\Gamma$ with
+\begin{equation}\label{eq:jordan}
+              [\Gamma:A]\le F(r),\qquad d(A)\le r,
+\end{equation}
+where $d(A)$ is the minimum number of generators. This defines a suitable $F(r)$. In particular we invoke their theorem with its classification-dependent proof, not a new proof of a general Jordan theorem. We make no attempt to optimize its index constant.
+
+The fusion assumption is not dispensable in this argument: Mundet i Riera and Turull themselves give the family $\mathbb F_p\rtimes\mathbb F_p^*$ in their introduction where every Sylow group is cyclic, yet there is no uniform abelian-index bound. In the separation setting the necessary fusion restriction detects such examples \cite{Fusion}. The construction in Lemma~\ref{lem:two} uses that extra representation invariance to meet precisely their two-prime hypothesis.
+
+\section{A small representation for a specified orbit}
+The next construction depends only on an abelian index and generator bound, independently of topology.
+
+\begin{lemma}[Specified stabilizers]\label{lem:orbit}
+Let $\Gamma$ have an abelian subgroup $A$ of index $L$ generated by at most $d$ elements. For any subgroup $S\le\Gamma$, the transitive set $\Gamma/S$ admits an equivariant injection with nonzero label values into a complex representation of dimension at most $L\max(1,d)$. The subgroup $A$ need not be normal.
+\end{lemma}
+\begin{proof}
+Set $\Omega=\Gamma/S$ and let $x=S$ be the base label. The $A$-orbit of $x$ is $A/(A\cap S)$. If this quotient is nontrivial, select at most $d$ characters of the quotient which jointly separate its elements (choose generators of its character group). If the quotient is trivial select the single trivial character. In either case the list is nonempty. For each selected character $\chi$ let $f_\chi$ be the complex-valued function on $\Omega$ defined by
+\[
+ f_\chi(a x)=\chi(a),\quad a\in A,\qquad
+ f_\chi(y)=0\quad(y\notin A x).
+\]
+It is well-defined and an eigenvector for the left translation action on functions defined by $(g f)(y)=f(g^{-1}y)$: $a f_\chi=\chi(a)^{-1}f_\chi$. Therefore its full $\Gamma$-translate span has dimension at most $[\Gamma:A]$, using representatives for the left cosets of $A$. Let $W$ be the span of the translates of all the selected functions; it is an actual subrepresentation of the function permutation representation of dimension at most $L\max(1,d)$.
+
+For every label $y\ne x$ some $f_\chi$ distinguishes $y$ from $x$: outside $A x$ all are zero at $y$, and inside the orbit the characters separate. Here $f_\chi(x)=1$. Translates of these functions distinguish every pair of labels by transitivity. Thus the evaluation map $\Omega\to W^*$ is an injective $\Gamma$-map. All its values are nonzero, since evaluation at $x$ is nonzero and the action is transitive. This establishes the claim.
+\end{proof}
+
+For a general $\Lambda$, apply this construction to a representative transitive set for each of its $k_G(\Lambda)$ types over the effective group $\Gamma$. Take the direct sum of the resulting representations, and put each representative orbit into its own summand. Each label is nonzero. Repeated copies of the same type are realized by distinct positive scalar multiples of its image (their norms differ after choosing an invariant Hermitian metric). Distinct types lie in distinct summands and cannot meet. Inflating the direct sum along $G\to\Gamma$ gives a genuine representation separation of the full prescribed set, of dimension at most
+\begin{equation}\label{eq:orbitbound}
+                      k_G(\Lambda)\, L\max(1,d).
+\end{equation}
+Combining \eqref{eq:jordan} and \eqref{eq:orbitbound} proves \eqref{eq:upper}. Adjoin the inverse determinant character to handle the determinant version. The argument also proves the implication from condition (3) to (1) of Theorem~\ref{thm:main} without any topological hypothesis.
+
+This is a fixed-orbit version of a familiar representation-dimension bound. For comparison Reichstein \cite[Theorem 2 and its proof, \S2]{Re} bounds the minimum faithful representation dimension by inducing a faithful representation of an abelian subgroup of bounded index and generator rank, in his application from essential dimension (see also Remark 6, where normality is not needed). His Lemma 8 and Theorem 3 treat the related faithful-dimension obstruction for cyclic semidirect products. That bound directly handles regular labels by finding some free vector. Lemma~\ref{lem:orbit} instead realizes each specified, possibly nontrivial stabilizer $S$ exactly. The mechanism is the elementary translation span of character functions on the distinguished orbit, extended by zero. We need it for possibly many orbit types, not merely a faithful action.
+
+\section{Why the orbit-type count is necessary}
+\begin{lemma}[Uniform stabilizer types in linear actions]\label{lem:count}
+For a fixed integer $R\ge1$ there is a bound $B(R)$ such that, for any finite group and any finite subset embedded equivariantly in its complex representation of dimension at most $R$, the number of conjugacy classes of stabilizers of points of that subset is at most $B(R)$.
+\end{lemma}
+\begin{proof}
+We can pass to the effective group $\Gamma$ of the given subset: the subspace fixed by the kernel of the action contains the entire point set and descends to a faithful representation of this group (if a group element acts trivially on that space it fixes every point). Stabilizer conjugacy classes for the given set correspond bijectively under the quotient. Thus suppose $\Gamma$ acts faithfully on the representation space. Take a normal abelian subgroup $A$ of index $L$ bounded in terms of $R$ by Jordan's theorem, taking the normal core of an abelian subgroup if needed. The core has index at most the factorial of the original index. The subgroup $A$ is generated by at most $R$ elements, as follows from diagonalization.
+
+Fix a point stabilizer $S\le\Gamma$, and set $D=S\cap A$ and $B=SA/A\le\Gamma/A$. The space splits into weight spaces for $A$. The subgroup $D$ is exactly the intersection of the kernels of those weights on which the point has nonzero projection. There are at most $R$ distinct weights, including the possible trivial one, so there are at most $2^R$ possibilities for $D$. There are at most $2^L$ choices of $B$ (even this crude subset bound suffices). It remains to bound the number of conjugacy classes of $S$ with the same $D,B$.
+
+In the inverse image $\Gamma_B$ of $B$ in $\Gamma$, the subgroup $D$ is normal: $\Gamma_B=AS$, $S$ normalizes its intersection with $A$, and $A$ is abelian. Thus in $\Gamma_B/D$ every $S/D$ with these data is a complement to the abelian normal subgroup $A/D$. If there is no such complement there is nothing to count. Otherwise fix one complement and identify the extension with $(A/D)\rtimes B$. The other complements are graphs of crossed homomorphisms $B\to A/D$, with conjugation by $A/D$ identifying exactly the functions differing by a coboundary. Their $A$-conjugacy classes are therefore counted by $H^1(B,A/D)$, for the actual conjugation action of $B$ on this abelian quotient.
+
+The group of cocycles is a subgroup of the product $(A/D)^{|B|}$; for finite abelian groups, passing to a subgroup or a quotient cannot increase the number of generators. Hence $H^1(B,A/D)$ is generated by at most $R|B|$ elements. It is killed by $|B|$, by the standard restriction-transfer identity in positive-degree finite-group cohomology. Its order is thus at most $|B|^{R|B|}$ (equal to $1$ if $B$ is trivial). Every pair $(D,B)$ contributes at most this many $\Gamma$-conjugacy classes, since conjugation by $A$ is already allowed. Consequently the total is bounded by $2^R2^L L^{RL}$, where $L$ itself is bounded in terms of $R$. This proves the lemma.
+\end{proof}
+
+To finish Theorem~\ref{thm:main}, if $\bt(G,\Lambda)\le R$, then $\ct(G,\Lambda)\le R$ and $k_G(\Lambda)\le B(R)$ by Lemma~\ref{lem:count}. The implication from (2) to (3) is \eqref{eq:jordan}; the reverse passage to (1) is \eqref{eq:orbitbound}. Singleton sets and trivial effective groups present no exception, taking a positive uniform rank bound if necessary. Equation~\eqref{eq:detpadding} gives the determinant equivalence.
+
+Mostow's Lemma 2.1 already realizes specified stabilizers by some representation. The classical Mostow--Palais equivariant embedding theorems \cite{Mos,Pa} concern existence of equivariant linear embeddings for a fixed compact group (with appropriate orbit-type finiteness); Mostow also proves finiteness of orbit types in a fixed linear compact-group action. The bound above concerns the number of conjugacy types uniformly across \emph{varying finite groups} in a fixed representation dimension, and is what is necessary for the family-wise converse. Related stabilizer-number results of Csik\'os, Mundet i Riera, Pyber and Szab\'o \cite[Theorem 1.3]{CMPS} study continuous finite $p$-group actions on manifolds with finitely generated integral cohomology after passing to a controlled-index subgroup, a different hypothesis and stabilizer count. Their Remark 1.4 illustrates why counting literal subgroups rather than conjugacy types is a different problem.
+
+\section{Connected and disconnected covers}
+\begin{corollary}[Uniform connected-cover bound]\label{cor:conn}
+Consider any family of finite nonempty label sets with their finite monodromy groups, and projective models in the comparison ranges of Section~1. If the associated covers are connected and their continuous complex separation ranks are bounded, then their algebraic and holomorphic separation ranks are bounded, also for the determinant-one versions.
+For arbitrary covers in the same range these algebraic ranks are bounded if and only if both the continuous ranks and the number of distinct monodromy orbit types are bounded.
+\end{corollary}
+Indeed $Z$ is connected and the connected components of $X_\Lambda=Z\times_G\Lambda$ correspond to the transitive orbits, so a connected cover has $k_G(\Lambda)=1$. The bounds follow from Theorem~\ref{thm:main} and the comparison theorems. The dimension requirements depend on the individual monodromy groups; the resulting \emph{rank} bound is independent of them. We do not assert such a comparison on arbitrary fixed low-dimensional models.
+
+The orbit-type condition is genuine even for cyclic monodromy. Let $p_1,\ldots,p_k$ be distinct odd primes, $k\ge2$, and put
+\[
+     G=\prod_{i=1}^{k} C_{p_i},\qquad
+     H_i=\prod_{j\ne i} C_{p_j},\qquad
+     \Lambda=\coprod_{i=1}^{k}G/H_i .
+\]
+This is a cyclic group, acting effectively on the given label set of $k$ distinct transitive types. Its restricted labels for the $p_i$-Sylow consist of a single free orbit of $p_i$ labels and at least two fixed labels from the other orbits. A nontrivial character and a trivial character therefore separate the restricted set in rank two, and rank one cannot do so. For determinant one the three characters $(\chi,\chi^{-1},1)$ suffice, while rank two cannot: a fixed line is necessary and a nontrivial character is necessary, so their product is not trivial. Because the Sylows of this cyclic group are normal and all classes are fusion-compatible, the actual Sylow assembly theorem \cite[Theorem 4]{Rigidity} (or \cite[Theorem 2]{Fusion}) gives universal continuous separators in the respective ranks. The necessary fusion test gives the corresponding lower bounds. Thus
+\[
+                       \ct(G,\Lambda)=2,\qquad
+                       \ct^{\det}(G,\Lambda)=3 .
+\]
+For a global linear separation, since $G$ is abelian the representation decomposes into characters. The image of the label with stabilizer $H_i$ must have a nonzero component of some character trivial on $H_i$ but nontrivial on the $i$th factor. These must be distinct characters for different $i$. The $k$ resulting one-factor characters do suffice, by placing each transitive orbit in its separate coordinate line. Consequently $\bt(G,\Lambda)=k$. In exactly $k$ dimensions the one required nontrivial character for each factor occurs once and no other character occurs; their product is nontrivial. Adding the inverse determinant character yields
+\[
+                       \bt^{\det}(G,\Lambda)=k+1 .
+\]
+This elementary linear lower bound is the eigenvalue obstruction reflected more generally by Wang \cite[Propositions 1.3, 4.1 and Lemma 3.1]{Wa} for equivariant Euclidean embeddings with pairwise relatively prime nontrivial orbit lengths (the underlying complex rank $k$ gives real dimension $2k$). We retain the elementary proof to track the determinant convention. The comparison of these same prescribed label sets with bounded-rank continuous variable bundles is the point here.
+
+Taking projective models in the separate comparison ranges gives actual disconnected finite \'{e}tale covers of smooth connected projective bases for which the continuous minima stay fixed but the algebraic and holomorphic minima are unbounded. In contrast Theorem~\ref{thm:main} rules out such a bounded-continuous-rank discrepancy for connected covers on the high models. This does not rule out unbounded \emph{ratios} of algebraic to continuous rank when both ranks grow, as happens in connected examples in \cite{Rigidity}.
+
+\section{Prior and scope}
+The group-theoretic Jordan theorem of Mundet i Riera and Turull, the induced-representation bounds of Reichstein, and the classical equivariant embedding and stabilizer-count literature are essential antecedents. The new combination here is a generated Jordan bound obtained from the separating and fusion-compatible Sylow representations of a prescribed monodromy problem, the construction for its specified orbit stabilizers, and the resulting family-wise boundedness characterization. The qualitative high-model reduction and algebraic rigidity are taken from the companion results, not counted as new proofs here. We neither assert that arbitrary independent Sylow separators suffice nor solve the exact continuous minimum for general finite groups. All assertions concern complex vector targets chosen freely; the determinant-one comparison is included and no fixed-target-bundle bound is claimed. No global priority assertion is made.
+
+\begin{thebibliography}{99}
+\bibitem{CMPS} B.~Csik\'os, I.~Mundet i Riera, L.~Pyber and E.~Szab\'o, On the number of stabilizer subgroups in a finite group acting on a manifold, \href{https://arxiv.org/abs/2111.14450}{arXiv:2111.14450} (2021), Theorem 1.3 and Remark 1.4.
+\bibitem{Mos} G.~D. Mostow, Equivariant embeddings in Euclidean space, \emph{Ann. of Math.} \textbf{65} (1957), 432--446, Lemma 2.1 and Theorem 6.1'.
+\bibitem{MT} I.~Mundet i Riera and A.~Turull, Boosting an analogue of Jordan's theorem for finite groups, \emph{Adv. Math.} \textbf{272} (2015), 820--836; \href{https://arxiv.org/abs/1310.6518}{arXiv:1310.6518}, Corollary 1.1 and Theorem 3.8.
+\bibitem{Pa} R.~S. Palais, Imbedding of compact, differentiable transformation groups in orthogonal representations, \emph{J. Math. Mech.} \textbf{6} (1957), 673--678.
+\bibitem{Re} Z.~Reichstein, The Jordan property of Cremona groups and essential dimension, \emph{Arch. Math.} \textbf{111} (2018), 449--455; \href{https://arxiv.org/abs/1803.09008}{arXiv:1803.09008}, Theorems 2--3, Lemma 8.
+\bibitem{Wa} Z.~Wang, Equivariant embeddings of manifolds into Euclidean spaces, \emph{Topology Appl.} \textbf{320} (2022), 108239; \href{https://arxiv.org/abs/2208.14633}{arXiv:2208.14633}, Proposition 1.3, Lemma 3.1.
+\bibitem{Rigidity} \href{https://github.com/JA20261201/MATH/blob/7109cd066ef2473f1afe8f570b50669c8372a881/publications/2027-01-01/geometry/AlgebraicContinuousSeparators.pdf}{Separating finite covers: algebraic rigidity and Sylow assembly of continuous configurations}, companion research manuscript, fixed version.
+\bibitem{Fusion} \href{https://github.com/JA20261201/MATH/blob/a82545343c9c54a80331cc6fd048945d1d69d2f7/publications/2027-01-01/geometry/FusionCompatibleSeparators.pdf}{Fusion obstructions and continuous separation of finite coverings}, companion research manuscript, fixed version.
+\bibitem{Coherent} \href{https://github.com/JA20261201/MATH/blob/01361d6eda3043c0df3b55371ff50fac1a4b6626/publications/2027-01-01/geometry/CoherentPrimarySections.pdf}{Coherent primary sections and finite-cover separation beyond trivial-intersection Sylow subgroups}, companion research manuscript, fixed version.
+\end{thebibliography}
+\end{document}
