@@ -1,0 +1,380 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\A}{\mathbb A}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\kk}{\Bbbk}
+\newcommand{\Frac}{\operatorname{Frac}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\dd}{\mathop{\mathrm D}}
+\newcommand{\Hilb}{\operatorname{Hilb}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Jac}{\operatorname{Jac}}
+\title{Normal leading towers and tame rectification\protect\\of codimension-one polynomial embeddings}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let a polynomial closed immersion of affine $n$-space into affine $(n+1)$-space over an algebraically closed characteristic-zero field have a selected system of $n$ positive-degree output polynomials whose leading forms have no common nonzero zero. We prove that its successive genuine monic leading-algebra extensions are all normal. The key is a transverse formal disk obstruction: actual saturation of the two divided differences by a power of the deformation parameter excludes a singular reduced special branch, even when the special parametrization is multiple. Finite Laurent-jet reconstruction reduces this to an analytic embedded-disk obstruction, for which we give a signed-cabling signature argument and credit the closely related analytic lemma of Tang. A first nonnormal monic stage necessarily produces such a transverse disk. This removes Jacobian-multiplicity hypotheses from the normal-tower criterion. It yields tame rectification, in the original ambient dimension, an exact graded divisibility-path and derivative-factorization structure in arbitrary selected degrees, and a triangular affine flag at equal prime degree. As an application, with one excess output and prime total-degree budget, every integer-valued polynomial simultaneously maximizing image cardinality at all positive moduli admits compatible additive subgroup complements.
+\end{abstract}
+
+\noindent\textbf{2020 Mathematics Subject Classification.} 14R10, 14R20, 13H10, 57K10, 11B83.\par
+\noindent\textbf{Keywords.} Polynomial embedding; monic leading algebra; formal divided difference; iterated cable; residue tiling.
+
+\section{Statements and scope}
+Let $\kk$ be algebraically closed of characteristic zero. For $n\geq 2$ consider an actual polynomial closed immersion
+\[
+ F=(b_1,\ldots,b_n,h):\A^n_{\kk}\longrightarrow\A^{n+1}_{\kk},
+ \qquad \kk[x_1,\ldots,x_n]=\kk[b_1,\ldots,b_n,h].
+\]
+The $b_i$ have positive ordinary degrees $p_i$ and leading homogeneous parts $B_i$. Throughout the geometric theorem, the only leading-projection condition is
+\begin{equation}\label{eq:finite}
+ B_1=\cdots=B_n=0\ \Longrightarrow\ x=0 .
+\end{equation}
+Thus the selected leading map is finite, not merely generically finite. Write $N=\prod_i p_i$ and $L=\kk(x_1,\ldots,x_n)$. Let $K_0=\kk(B_1,\ldots,B_n)$. When $N>1$, we can subtract polynomials in the $b_i$ from $h$ to arrange that its leading part lies outside $K_0$. We define the genuine monic tower by forming the minimal monic relation of that part over $K_0$, evaluating it on actual rows, subtracting successive highest parts already representable in the preceding leading ring, and repeating. All new generators will be actual polynomials in the given outputs. Section~\ref{sec:tower} gives the precise construction.
+
+\begin{theorem}[Normality without a Jacobian gate]\label{thm:main}
+Under \eqref{eq:finite}, every stage of the genuine monic tower is normal, through its termination at $\kk[x_1,\ldots,x_n]$. In particular the embedding is rectified to $(x_1,\ldots,x_n,0)$ by affine transformations and elementary polynomial shears in its original $n+1$ target coordinates.
+\end{theorem}
+
+For rational input, the ambient transformations can be chosen rational. The proof also gives exact numerical constraints on the degrees of the actual generators and the selected Jacobian determinant. In particular:
+
+\begin{corollary}[Equal-degree projection]\label{cor:equal}
+Suppose all $p_i=P\geq 2$. After the initial cancellation the positive degree $d$ of the last row is a proper divisor of $P$, and its leading form satisfies $H^{P/d}=\ell(B)$ for some nonzero linear form $\ell$. If all original output degrees are at most $P$ and their degree-$P$ parts jointly have no common projective zero, those parts span exactly $n$ dimensions. The unique constant output cancellation has degree a proper divisor of $P$.
+\end{corollary}
+For prime $P$, the normalized last row is affine and there is a nested triangular affine flag using constant combinations of the normalized outputs and affine input coordinates. In the common total-degree bound case of Corollary~\ref{cor:equal}, these are constant combinations of the original outputs. Its arithmetic consequence is the following precise all-moduli statement.
+
+\begin{theorem}[Compatible complements at prime budget]\label{thm:arith}
+Let $P$ be prime and let $F:\Z^n\to\Z^{n+1}$ be a rational polynomial map of total degree at most $P$ with integer values. Put $s_q=\lfloor\log_q P\rfloor$ for every prime $q$. If the image of $F$ modulo every positive integer $M$ has the largest possible size
+\begin{equation}\label{eq:capacity}
+  \prod_{q^a\parallel M}q^{\min((n+1)a,n(a+s_q))},
+\end{equation}
+then its image at each $M$ tiles the additive group $(\Z/M\Z)^{n+1}$ by a subgroup of translations. The subgroup complements may be chosen to commute with reduction between all positive moduli.
+\end{theorem}
+
+Condition \eqref{eq:finite} and actual closed immersion are essential hypotheses of Theorem~\ref{thm:main}. Generic field generation alone cannot provide the genuine divided-difference identity in our argument. We make no unrestricted Abhyankar--Sathaye claim: constructions of noncoordinate hypersurfaces with affine-space fibers in dimension at least four are reported in \cite{openaiAS}. Nor do we assert simultaneous additive subgroup tiling for composite budgets or several excess outputs.
+
+A close earlier global analogue is Catanese--Lee \cite[Theorem~2.4(A), Lemmas~3.5--3.6, Proposition~3.7]{CataneseLee}: for their projective deformation of a generically finite morphism to a hypersurface embedding, with ample canonical bundle on the source special fiber, they prove smoothness of the image and a structure theorem of iterated univariate coverings; their proof also uses transverse plane-curve normality. Our affine finite-leading, actual polynomial-recovery setting differs. Frolov--Fedorov \cite[Theorem~A]{FrolovFedorov} consider arbitrary embeddings in the strictly higher ambient range $m\geq(3n+3)/2$, not the present $m=n+1$. The analytic ingredient has a particularly close recent antecedent. In the recent preprint \cite{Tang}, Lemma~2.1, pp.~4--5, Tang proves smoothness of a nonconstant reduced limit branch of holomorphic embeddings of a fixed disk, using lexicographically selected Laurent monomials, successive cables and the Alexander polynomial. That is the analytic statement needed here. We give a self-contained variant of its knot-theoretic argument using signatures rather than the Alexander polynomial; the formal power-series reduction and the all-dimensional monic-tower application are the additional steps. The earlier relationship of polynomial plane embeddings, iterated torus knots and the epimorphism theorem is classical, notably Rudolph \cite{Rudolph,RudolphSurvey}. We use approximate-root and monic subduction methods in the tradition of Abhyankar--Moh \cite{AM}, and complementary minors and elementary elimination rather than a general embedding theorem.
+
+\section{A formal transverse obstruction}\label{sec:local}
+For $a(s,t)\in\kk[[s,t]]$, its original divided difference is the formal series
+\[
+ \dd a(s,s',t)=\frac{a(s',t)-a(s,t)}{s'-s}\in\kk[[s,s',t]].
+\]
+In particular it records the diagonal derivative as well as the noncoincident differences.
+
+\begin{proposition}[Formal smoothness of the special reduced branch]\label{prop:local}
+Suppose $f,g\in\kk[[s,t]]$, with $f(s,0)=s^p$, $p\geq2$, and
+\begin{equation}\label{eq:sat}
+ t^L\in(\dd f,\dd g)\quad\text{in }\kk[[s,s',t]]
+\end{equation}
+for some integer $L\geq1$. If $g(s,0)$ has a first positive non-$p$-divisible exponent $q>p$, then these hypotheses are inconsistent. Equivalently, a nonconstant special parametrized plane branch under the true ideal condition \eqref{eq:sat} has regular completed image ring.
+\end{proposition}
+
+\subsection{A finite-root norm and its leading powers}
+Put $R=\kk[[s,t]]$. As a series in $s'$, $\dd f$ is regular of order $p-1$ modulo $(s,t)$: at $t=0$ it equals
+\[
+ \dd f(s,s',0)=s'^{p-1}+s s'^{p-2}+\cdots+s^{p-1}.
+\]
+Formal Weierstrass preparation identifies
+$R[[s']]/(\dd f)$ with a free $R$-algebra of rank $p-1$. Let $\mathcal N$ be the determinant of multiplication by the class of $\dd g$ in that algebra. From \eqref{eq:sat}, multiplication by another element composes with this multiplication to $t^L I$. Hence its determinant times $\mathcal N$ is $t^{L(p-1)}$. Since $R$ is a factorial local domain,
+\begin{equation}\label{eq:norm}
+ \mathcal N=t^\alpha U(s,t),\qquad U\in R^\times,\quad \alpha\geq0 .
+\end{equation}
+
+Over the ring $\kk((s))[[t]]$, put
+\[
+ u=\phi(s,t)=s\left(f(s,t)/s^p\right)^{1/p}=s+O(t).
+\]
+This is an invertible formal change in the Laurent coefficient ring, with inverse $s=\psi(u,t)=u+O(t)$. Compositions here mean $t$-adic substitution; at a bounded $t$-degree only finitely many formal derivatives of Laurent series are needed. Put $G(u,t)=g(\psi(u,t),t)$. The roots of the Weierstrass factor of $\dd f$ are exactly $s'=\psi(\zeta u,t)$ for $\zeta\in\mu_p\setminus\{1\}$, distinct modulo $t$ over the Laurent field. Indeed these satisfy $f(s',t)=f(s,t)$ with $s'-s$ invertible there, and give all $p-1$ roots. The corresponding norm is
+\begin{equation}\label{eq:roots}
+ \mathcal N(\psi(u,t),t)=
+ \prod_{\zeta\ne1}
+ \frac{G(\zeta u,t)-G(u,t)}{\psi(\zeta u,t)-\psi(u,t)} .
+\end{equation}
+Every numerator is nonzero, since otherwise \eqref{eq:norm} fails. Write $a_\zeta\geq0$ for its first $t$-degree and $m_\zeta\in\Z$ for the first Laurent exponent at that degree. The denominator is a $t$-unit with special part $(\zeta-1)u$. Comparing the first nonzero $t$-coefficient in \eqref{eq:roots} with \eqref{eq:norm} gives
+\begin{equation}\label{eq:conserve}
+ \alpha=\sum_{\zeta\ne1}a_\zeta,\qquad
+ \sum_{\zeta\ne1}(m_\zeta-1)=0 .
+\end{equation}
+The second equality uses $U(u,0)$ a unit in $\kk[[u]]$, and does not assert conservation at each separate $t$-layer.
+
+\subsection{Formal to polynomial reconstruction}
+We explain why an analytic theorem suffices, even though $f,g$ in Proposition~\ref{prop:local} need not converge over $\C$. Keep the coefficients of $\phi$ and $G$ at $t$-degrees $0,\ldots,\alpha$. Each is an actual Laurent series with a finite lower exponent bound. Retain all nonpositive exponents and all exponents below a sufficiently large positive cutoff, the same for every coefficient. Denote the retained finite Laurent polynomials in $t$ by $\widetilde\phi,\widetilde G$. Keep $\phi(s,0)=s$ exactly. In the Laurent coefficient ring form
+\[
+ \widetilde f=\widetilde\phi(s,t)^p\pmod {t^{\alpha+1}},
+ \qquad
+ \widetilde g=\widetilde G(\widetilde\phi(s,t),t)
+                         \pmod {t^{\alpha+1}}.
+\]
+Use the unique representative of $t$-degree at most $\alpha$ in these expressions.
+
+For a sufficiently large cutoff these are polynomials in $s,t$ without negative $s$-powers. To see this precisely, at each of the finitely many $t$-degrees the composition is a finite sum of products of Laurent coefficients and their formal derivatives of order at most $\alpha$. Each factor has a fixed finite lower exponent bound, uniform in the cutoff. Replacing any retained factor by a discarded tail shifts the order arbitrarily high as the cutoff grows (a derivative loses at most $\alpha$). Thus the negative exponents agree exactly with those of the original expressions $f=\phi^p$ and $g=G(\phi,t)$, which are regular. The finite Laurent-polynomial expansions in the truncated expressions are legitimate also for negative exponents: one expands a power of $s+O(t)$ using the invertible leading $s$ in the Laurent ring, to the bounded $t$-degree.
+
+For the reconstructed pair the unique inverse-normalized coordinate and its second output agree with $\widetilde\phi,\widetilde G$ modulo $t^{\alpha+1}$. All first pairs $(a_\zeta,m_\zeta)$ remain unchanged: every earlier $t$-coefficient was exactly invariant under $u\mapsto\zeta u$, and cutting by exponent preserves that invariance; at the first coefficient keep its first distinguishing monomial. Also keep the special first non-$p$-multiple exponent $q$. Equation \eqref{eq:roots}, applied now to the actual polynomial reconstruction, gives determinant of $t$-order exactly $\alpha$ and leading coefficient of $s$-order zero, by \eqref{eq:conserve}. Since this determinant belongs to $\kk[[s,t]]$, it equals $t^\alpha$ times a unit there. The adjugate multiplication matrix gives $t^\alpha\in(\dd\widetilde f,\dd\widetilde g)$ (apply it to the class of $1$ and divide by the unit). Consequently this is a genuine local polynomial family, not a Laurent or merely pointwise approximation.
+
+The polynomial coefficients lie in a finitely generated characteristic-zero field, which embeds into $\C$. The finite recursion, invariant coefficients and first differences above are preserved under that embedding; the norm has the same first orders and special unit, and the special branch has the same $p,q$. Hence it is enough to disprove this reconstructed pair over $\C$. We use analytic Weierstrass preparation for $\dd\widetilde f$; its norm matrix gives the same formal determinant by uniqueness. Therefore its determinant is analytically $t^\alpha$ times a unit on a neighborhood. The analytic adjugate identity shows the divided differences cannot vanish simultaneously on a sufficiently small fixed polydisk for $t\ne0$. In particular there is both injectivity and immersion of the reconstructed $(\widetilde f_t,\widetilde g_t)$ on a fixed small source disk, for every sufficiently small nonzero $t$.
+
+\subsection{Analytic limit and its knot}
+For clarity in this paragraph write $f,g$ for the reconstructed analytic family. The following argument is a signature variant of the analytical disk-limit lemma of Tang \cite[Lemma~2.1]{Tang}. Choose a small positive $\epsilon$ first, with the closed collar about $|s|=\epsilon$ entirely in the embedding neighborhood. For $t$ sufficiently small the set $\Omega_t$ bounded by $|f_t(s)|=\epsilon^p$ near this collar is a disk. Indeed $f(s,0)=s^p$; the radial derivative of $|f(s,t)|^2$ is uniformly positive on a sufficiently narrow collar for small $t$, and the inner and outer radii lie strictly on the two sides of the level. The inside holds the inner disk, and along every radial ray there is exactly one crossing in the collar. Thus the boundary is smooth and the region is a star-shaped closed disk. Choose $R_y$ larger than $|g_t|$ throughout this region, so the image is a proper embedded disk in the bidisk
+$\{|x|\leq\epsilon^p,|y|\leq R_y\}$. Its boundary lies on the vertical side and is transverse there. Smoothing the corners away from the disk produces a smooth four-ball. The boundary is a slice knot.
+
+On a compact annulus about $|u|=\epsilon$, the root coordinate $\phi=s+O(t)$ and its inverse $\psi$ are analytic for small $t$. For example take slightly wider collars; uniform near-identity and Rouch\'e on small disks about each annular point give a unique near-identity inverse, and these local inverses agree. The boundary braid is
+\[
+                 (u^p,G(u,t)),\qquad |u|=\epsilon.
+\]
+Each coefficient of the analytic $t$-expansion of $G$ is the meromorphic germ obtained by the same Laurent recursion as above. List all distinguishing monomials of $G$ that are the first lexicographic pairs $(a_\zeta,m_\zeta)$ for some $\zeta$. Order the distinct pairs lexicographically and write their nonzero terms as
+\[
+ c_j t^{a_j}u^{m_j},\quad 1\leq j\leq r.
+\]
+For each $\zeta$ the corresponding difference is dominated by its first monomial. More precisely, first choose $\epsilon$ sufficiently small that the absolute sum of all later Laurent contributions at the first $t$-degree is smaller than a fixed small fraction of that first difference, for every $\zeta$. Then choose $|t|$ sufficiently small that the sum of higher $t$-degrees on the fixed annulus has the same bound, by uniform convergence. These bounds also control every retained subset of monomials. Terms invariant under $\zeta$ cancel exactly in the difference. Hence straight-line deletion of all unselected terms preserves the separation of every pair of sheets over $u^p$ throughout. The first coordinate gives immersion of each such braid, and enlarging $R_y$ if necessary keeps the isotopy on its open vertical side. Thus the boundary knot is isotopic to the braid defined by the retained sum. The same choice, shrinking $\epsilon$ and then $|t|$ further if necessary, makes successive retained amplitudes sufficiently small relative to the preceding ones, as used next.
+
+Set $d_0=p$ and $d_j=\gcd(p,m_1,\ldots,m_j)$, with absolute values understood for negative exponents. We have
+\[
+                p=d_0>d_1>\cdots>d_r=1
+\]
+because each retained term breaks the stabilizer of the preceding sum, and the selected terms distinguish all nontrivial roots. For the partial sum through $j$, the braid is a single embedded core, once parametrized by $v=(u/\epsilon)^{d_j}$. At each stage, for the preceding core, small vertical $y$-displacements give a tubular solid torus: over the same first coordinate the core sheets have a positive minimum separation, and on each local arc the first coordinate is a local parameter. The next retained displacement is hierarchically smaller than that separation, by the estimates just given (one can apply them to the finitely many preceding partial differences). In the vertical framing the next core winds longitudinally $d_{j-1}/d_j$ times, and meridionally $m_j/d_j$ times, since its parameter $w=(u/\epsilon)^{d_j}$ enters the previous core as $w^{d_{j-1}/d_j}$ and the displacement as a constant times $w^{m_j/d_j}$. These integers are coprime. Adjusting to the zero-linking framing adds an integral multiple of the longitudinal winding to the meridional winding. In particular every subsequent meridional winding can have either sign, but is coprime to its longitudinal winding, which is at least two.
+
+The first retained term occurs at $t$-degree zero with exponent $q>p$ not divisible by $p$. The initial core is the circle $(u^p,0)$ traversed once; the vertical framing of that circle is the zero-linking framing since a small constant vertical push-off bounds a disjoint parallel disk. The first knot is therefore the torus knot
+$T(p/\gcd(p,q),q/\gcd(p,q))$, with both windings greater than one and coprime. Subsequent retained terms give iterated signed cables of that nontrivial torus knot.
+
+\subsection{A signature jump survives every subsequent cable}
+Use the classical Levine--Tristram signature jump at a unit-circle root. Litherland \cite[Proposition~1 and Theorem~2]{Litherland} proves the nonzero jumps at simple torus-knot roots and the satellite signature formula
+\[
+ \sigma_{K_{m,k}}(\omega)=
+          \sigma_K(\omega^m)+\sigma_{T(m,k)}(\omega),
+\]
+on the regular sides of roots of unity, for coprime windings $m>1$ and signed $k$. For negative $k$ the torus knot is mirrored. Signature jumps vanish for a slice knot. We do not need a positivity condition on the sequence of cabling slopes.
+
+The initial positive nontrivial torus knot has a nonzero signature jump at a root of unity of order $d>1$. Given such a jump for $K$ at $\omega$, choose an $m$th root $\lambda$ of $\omega$ which is not a root of the torus pattern's Alexander polynomial. If $\gcd(d,m)=1$, choose $\lambda$ also of order $d$; since a torus root needs a nontrivial $m$-part, this suffices. If $\gcd(d,m)>1$, there exists an $m$th root of primitive order $dm$: writing $\omega=\exp(2\pi i a/d)$ with $(a,d)=1$, choose $b\equiv a\pmod d$ coprime to $dm$ by the Chinese remainder theorem. At any prime dividing both $d$ and $m$, the order $dm$ has larger valuation than $m$. Since $(m,k)=1$ it cannot divide $m|k|$, so again $\lambda$ is not a torus Alexander root. This includes $|k|=1$, where the torus pattern has no roots. The satellite formula on two sides of $\lambda$ therefore preserves the companion's nonzero jump. Induction gives a nonzero jump for the final boundary knot, contradicting the embedded disk. This proves Proposition~\ref{prop:local}.
+
+To obtain the equivalent regularity formulation, center any nonconstant special pair and choose the smaller positive order as $p$. An order-one coordinate already generates the full regular power series ring, and a pair with only one nonconstant coordinate has regular image ring as well. Otherwise a $t$-independent invertible formal change makes that series $s^p$ using a unit root; its divided difference is a unit under the corresponding pair substitution, so \eqref{eq:sat} is preserved. If the second series has only $p$-multiple powers the image is $\kk[[s^p]]$, regular. If not, its first nonmultiple exponent is strictly greater than $p$, which is excluded above.
+
+\begin{remark}[A necessary scope distinction]\label{rem:scope}
+A nonprimitive smooth special image is not excluded. For instance $f=s^p$, $g=ts$ are actual polynomial embeddings at $t\ne0$, and $t\in(\dd f,\dd g)$ while the special image ring is $\kk[[s^p]]$. With three outputs even a singular reduced special image can occur: $(s^2,s^3,ts)$ has $t$ in the ideal of its three divided differences and is an embedding off $t=0$, but its reduced special image is a cusp. Thus the two-coordinate transverse chart of the proof below is substantive.
+\end{remark}
+
+\section{Constructing genuine monic stages}\label{sec:tower}
+We now return to the actual embedding in Theorem~\ref{thm:main}. We briefly supply the filtered algebra and the actual graph identities, since a purely field-theoretic tower would be insufficient.
+
+The finite homogeneous map \eqref{eq:finite} has algebraically independent $B_1,\ldots,B_n$. The regular sequence $B$ in $\kk[x]$ has a zero-dimensional quotient with Hilbert series $\prod_i(1-z^{p_i})/(1-z)^n$ and dimension $N$. Lift a homogeneous basis of that quotient; degree subtraction shows that its lifts generate $\kk[x]$ over $\kk[B]$. The Hilbert series identity gives independence, so we obtain a free basis. The same lifts form a free basis over $\kk[b]$: generation follows by filtering by ordinary degree and subtracting highest parts using the $B$-basis; for independence take a purported relation of highest weight, assigning $b_i$ weight $p_i$, and reduce to the independent leading basis. Algebraic independence of the $b_i$ follows in the same way. In particular the genuine field degree of $h$ over $\kk(b)$ is $N$, since the actual output algebra equals $\kk[x]$.
+
+If $N=1$, all $b_i$ are independent affine coordinates and an elementary shear removes $h$. Suppose $N>1$. If the leading form $H$ of $h$ lies in $K_0$, it lies in $\kk[B]$ by integrality and normality; represent it by a weighted homogeneous polynomial $Q(B)$ (weights $p_i$). Replace $h$ by $h-Q(b)$. This is an elementary ambient shear and strictly lowers the degree without changing the genuine field degree of $h$. Repeat until $H\notin K_0$; no constant or zero last row can remain.
+
+Define
+\[
+ Z_i=\kk[B,S_0,\ldots,S_{i-1}],\quad K_i=\Frac Z_i,
+ \quad r_i=[K_i:K_0],\quad n_i=[K_{i+1}:K_i],
+\]
+where $g_0=h$, $S_i$ is the highest homogeneous part of an actual $g_i$, and $e_i=\deg g_i>0$. We inductively have $S_i\notin K_i$, $n_i>1$, and $g_i$ monic in $h$ of $h$-degree $r_i$ over $\kk[b]$. Whenever $Z_i$ is normal, the monic minimal polynomial $M_i$ of $S_i$ over $K_i$ has coefficients in $Z_i$ by integrality. It is weighted homogeneous of weight $q_i=n_i e_i$ by scalar dilation and uniqueness of the minimal polynomial. Division by this monic relation gives the exact presentation
+\[
+ Z_{i+1}=Z_i[S_i]\simeq Z_i[V_i]/(M_i).
+\]
+Hence $Z_{i+1}$ is an integral complete intersection, finite free over $Z_i$, and satisfies $S_2$. Iterating the presentations yields the bounded mixed-radix basis over $\kk[B]$, with each earlier symbol exponent less than its respective field degree.
+
+If $Z_{i+1}$ is normal and $r_{i+1}<N$, evaluate the relation $M_i$ in the original $b$ and the actual $g_0,\ldots,g_i$, using bounded homogeneous representatives of its coefficients in the preceding basis. This cancels the highest homogeneous part. The resulting polynomial is monic in $h$ of degree $r_{i+1}=n_i r_i$: all lower powers of $g_i$ have coefficient lifts of $h$-degree at most $r_i-1$, by the mixed-radix bound. Its ordinary degree is strictly less than $q_i$. If its current highest symbol lies in $K_{i+1}$ it lies in $Z_{i+1}$ by normality. Express it in the bounded basis and subtract its actual lift, which has $h$-degree at most $r_{i+1}-1$. This preserves monicity and strictly lowers ordinary degree. The finite descent cannot yield zero or a constant because the genuine degree of $h$ over $\kk(b)$ is $N$. It terminates at $g_{i+1}$ with highest symbol outside $K_{i+1}$. Its exact identity is
+\begin{equation}\label{eq:graph}
+ g_{i+1}=M_i(b,g_0,\ldots,g_i)
+          -\sum_\ell L_{i\ell}(b,g_0,\ldots,g_i),
+ \qquad \wt(L_{i\ell})<q_i,\quad e_{i+1}<q_i ,
+\end{equation}
+with all the subtracted homogeneous representatives recorded. All coefficient weights are those of the actual previous rows. Thus coalescing degrees do not erase earlier graph relations.
+
+\section{The nonnormal-stage contradiction}\label{sec:bridge}
+Let $Z_m$ be a putative first nonnormal stage, with all previous stages normal. Write $Y=\Spec Z_m$ and $Y_0=\Spec Z_{m-1}$, with coordinate labels the actual leading rows introduced above. Since $Y$ is an integral $S_2$ complete intersection, a nonnormal prime divisor $D\subset Y$ exists by Serre's criterion. Its image $D_0\subset Y_0$ is a divisor by finiteness. The normal predecessor is smooth at the generic point of $D_0$. The leading map
+$\gamma=(B,S_0,\ldots,S_{m-1}):\A^n\to Y$ is finite.
+
+\subsection{Normalization is generically one-to-one over the divisor}
+Define the actual deformed family of $n+m$ outputs
+\[
+ U_t(x)=\big(t^{p_j}b_j(x/t),\ t^{e_i}g_i(x/t)\big)_{j,i} .
+\]
+It is polynomial, equals $\gamma$ at $t=0$, and is an embedding at $t\ne0$ because the original $n+1$ rows already are one. Its first $m-1$ graph identities \eqref{eq:graph} take the polynomial form
+\begin{equation}\label{eq:deformed}
+ R_{i,t}=t^{q_i-e_{i+1}}V_{i+1}-M_i(Y,V_0,\ldots,V_i)
+       +\sum_\ell t^{q_i-\wt(L_{i\ell})}L_{i\ell}(Y,V_0,\ldots,V_i)=0
+\end{equation}
+for $0\leq i<m-1$, in the coordinate variables of the augmented target. Here $Y$ in a polynomial expression denotes its $n$ selected variables, rather than the variety $Y$. At $t=0$ these are the $m-1$ equations of the normal predecessor. Their Jacobian has rank $m-1$ on the smooth locus of that predecessor.
+
+Consider any pair of distinct source points with the same leading value over this smooth-predecessor open. Telescoping differences of \eqref{eq:deformed} between $U_t(x)$ and $U_t(x')$ gives $m-1$ actual linear identities in their $n+m$ output differences. At the given pair at $t=0$, the coefficient matrix is the derivative matrix of the predecessor equations. Its rank is $m-1$. On the actual open where the indicated minor is invertible, the pair ideal is therefore generated by only $n+1$ equations in the $2n+1$ variables $(x,x',t)$. Every reduced off-diagonal pair component meeting that open has dimension at least $n$ by the height theorem; it is confined to $t=0$ by actual injectivity at $t\ne0$. The leading pair scheme is finite over each copy of the source, so those components have dimension at most $n$ and both projections are dominant. The diagonal is already dominant.
+
+The finite leading map from the normal source factors through the finite normalization $\nu:Y^\nu\to Y$; the lift is finite and onto by integrality. On each pair component the two lifts agree generically, where normalization is an isomorphism, hence everywhere by separatedness. Thus each normalization fiber over the smooth-predecessor open has only one point. In particular above the generic point of $D$ there is a unique normalization divisor with the same residue field: a larger residue degree would be separable in characteristic zero and give multiple points over a general closed point of $D$. The one-dimensional local domain at $D$ is nonregular and its finite normalization has a single DVR with matching residue. This argument uses no bound on any Jacobian multiplicity.
+
+\subsection{Actual transverse coordinates}
+Choose $n-1$ among the predecessor coordinate labels, denoted $z_1,\ldots,z_{n-1}$, with independent differentials on the generic divisor $D_0$. They exist since the coordinate function differentials span the differentials of its function field. They also have independent differentials in the smooth predecessor cotangent fiber at that point, and can be extended by one more predecessor coordinate $v$ to a basis of the $n$-dimensional cotangent fiber. This uses generic smoothness of the divisor and the conormal sequence. The $(m-1)$ predecessor equations consequently have an invertible partial minor in the remaining $(m-1)$ predecessor labels. The new output $w=S_{m-1}$ is not a predecessor coordinate; retain it as the second transverse coordinate. For $m=1$ the elimination of omitted predecessor coordinates is vacuous.
+
+Fix a source divisor $E$ over $D$. The field extensions of divisors are finite and separable, so the same $z_i$ have independent differentials on $D$ and on $E$. Their derivative matrix with respect to the $n$ original source variables has rank $n-1$ at the generic point of $E$. Choose an invertible minor in $n-1$ of those variables and keep the remaining original coordinate.
+
+Set $K=\kk(z_1,\ldots,z_{n-1})$. Localizing by nonzero polynomials in the $z_i$ gives curves over $K$, and the generic points of $D,D_0,E$ become closed points with unchanged local rings. Extend to an algebraic closure $\bar K$, choose a point $d$ over the $D$-point and a source point $a$ over it from the chosen $E$. The normalization remains the normalization after this field extension: a normal finite-type curve over the perfect field $K$ is smooth, the finite normalization remains normal over $\bar K$, and remains birational on every component off its finite exceptional locus; the base-changed curve is reduced. The residue extensions at the chosen points are separable. Since the unique normalization point over the $D$-point had equal residue field, tensoring them with $\bar K$ shows that over $d$ there is exactly one normalization point with residue field $\bar K$ (not a claim about a scheme-reduced fiber).
+
+The local curve ring $T$ at $d$ remains nonregular by the separable smoothness criterion. It is a domain because a reduced local curve with distinct components would have distinct normalization points. Its finite local normalization is a DVR $T^\nu$, and completion gives an injection
+\[
+                  \widehat T\hookrightarrow\widehat{T^\nu}
+                                  \simeq\bar K[[\xi]].
+\]
+Indeed completion is flat on the finite inclusion and the target maximal-ideal topology induces the DVR topology, since the extension ideal is primary. Thus $\widehat T$ is itself a one-dimensional nonregular domain. Formal implicit elimination in the predecessor equations at the fixed $z_i$ solves the omitted predecessor coordinates using the invertible minor above. After centering the retained $v,w$, it follows that $\widehat T$ is a completed plane image ring
+\begin{equation}\label{eq:plane}
+                   \widehat T\simeq\bar K[[V,W]]/(P(V,W)).
+\end{equation}
+It is the final, not a previous, relation that gives the plane equation.
+
+At $a$ in the source generic curve the derivative minor of the $z_i$ is invertible. Its completed local ring is $\bar K[[s]]$ with $s$ the retained original source coordinate minus its value. The finite map gives a finite $\widehat T$-algebra structure on that completion: completing the finite source algebra at the target maximal ideal decomposes it into the finite product of these source completions. The selected factor is finite, and the map from $\widehat T$ into it is injective. Otherwise its nonzero prime kernel would be maximal in the one-dimensional domain, and the regular source completion of dimension one would be finite over the residue field, impossible. Thus \eqref{eq:plane} is the actual nonregular completed ring in $\bar K[[s]]$ generated by the two retained coordinates. The source cover of its normalization need not have degree one.
+
+\subsection{True divided-difference saturation on the slice}
+Use the same field $\bar K$, the chosen $z_i$-values and the same source point $a$. The invertible original-variable minor and formal implicit function theorem solve
+\[
+ z_i(U_t(X(s,t)))=z_i\in\bar K,\qquad
+ X_{j_*}(s,t)=a_{j_*}+s,\qquad X(0,0)=a
+\]
+for $X(s,t)\in\bar K[[s,t]]^n$. Center the $v,w$-outputs of this family to obtain series $f(s,t),g(s,t)$. At $t=0$ they give the completed image ring \eqref{eq:plane}. The actual preceding graph identities \eqref{eq:deformed}, with fixed $z_i$, solve all omitted outputs formally as series in the centered $v,w,t$, since the same omitted-output minor is a unit at $t=0$. Substituting $f,g$ gives the omitted actual outputs by uniqueness of the implicit solution. In particular differences of every omitted output at a pair of source parameters lie in
+\[
+ I=(f(s',t)-f(s,t),\ g(s',t)-g(s,t))
+                       \subset\bar K[[s,s',t]],
+\]
+by telescoping their formal series in the two centered arguments. The fixed $z_i$-outcomes have zero difference; therefore every augmented actual output difference lies in $I$.
+
+The actual original polynomial inverse recovers the retained $x_{j_*}$ from $(b,h)$. After rescaling, clear powers of $t$ to obtain a polynomial identity
+$t^L x_{j_*}=Q(U_t(x),t)$ with $L\geq1$. Indeed it is obtained by substituting the inversely scaled original outputs into the recovery polynomial, and multiplying the recovered coordinate by $t$. Take the difference of the two identities on $X(s',t),X(s,t)$. Its left side is exactly $t^L(s'-s)$ and its right side lies in $I$. Cancelling the common factor $s'-s$ in this actual ideal witness in the integral power series ring yields
+\[
+                      t^L\in(\dd f,\dd g).
+\]
+This is not just a statement about absence of distinct equal pairs; it includes the diagonal. The special pair has nonregular, nonconstant completed image ring as proved above. Proposition~\ref{prop:local} now gives a contradiction, over the algebraically closed characteristic-zero field $\bar K$.
+
+Consequently no first nonnormal stage exists. The construction of Section~\ref{sec:tower} proceeds until $K_m=L$ since the increasing degrees $r_i$ divide $N$. The final normal ring is $\kk[x]$ by integrality. This proves normality in Theorem~\ref{thm:main}.
+
+\section{Graded structure and elimination in the original ambient space}\label{sec:elimination}
+Let $r$ be the number of genuine nontrivial stages, with relation weights $q_i=n_i e_i$ as above. The original selected degree multiset is $(p_j)$ and $\prod_i n_i=N$. Free homogeneous monic bases give
+\[
+ \Hilb \kk[x](z)=\frac{\prod_{i<r}(1-z^{q_i})}
+   {\prod_j(1-z^{p_j})\prod_{i<r}(1-z^{e_i})}=(1-z)^{-n}.
+\]
+Thus the multisets satisfy
+\begin{equation}\label{eq:weights}
+ \{p_j\}\sqcup\{e_i\}=\{1\text{ repeated }n\}\sqcup\{q_i\}.
+\end{equation}
+Indeed finite products of factors $1-z^w$ are multiplicatively independent with integral exponents: the least weight having nonzero exponent would give a nonzero coefficient at that very weight in the putative identity $1$. The edges $e_i\to q_i$ increase strictly and each is multiplication by $n_i$. Equation \eqref{eq:weights} balances arrivals and departures, with $n$ starting tokens at weight one and sink multiset $(p_j)$. Passing through weights in increasing order decomposes the edges into $n$ divisibility paths (allowing empty paths). In particular every $e_i,q_i$ divides one of the selected degrees.
+
+There is also an exact derivative factorization. Put
+\[
+ J_i=\gcd\{\text{maximal minors of }d(B,S_0,\ldots,S_{i-1})\},
+ \qquad D_i=\frac{\partial M_i}{\partial V_i}(B,S_0,\ldots,S_i).
+\]
+All are nonzero, up to scalar for the gcd, by separability. The relation derivative matrix of the $i$ equations in the $n+i$ coordinate labels has complementary $i$-minors with unit gcd on the source. Its rank-deficient locus is the singular locus of the normal complete intersection, hence codimension at least two, and its finite pullback still has codimension at least two. At the generic point its rows annihilate the $n$-dimensional tangent image. The complementary-minor vector and the maximal tangent-minor vector are therefore proportional. Their scalar ratio is a polynomial up to scalar (a denominator would divide every complementary minor), and equals $J_i$ up to scalar. Use the first $n$ tangent rows: the complementary columns of the relation matrix are triangular in the successively introduced symbols. Thus
+\[
+                 \det dB\doteq J_i\prod_{j<i}D_j .
+\]
+The final ring is the full polynomial ring, so $J_r$ is a unit; consequently
+\begin{equation}\label{eq:factor}
+ J_i\doteq\prod_{j\geq i}D_j,\qquad
+              \deg J_i=\sum_{j\geq i}(n_j-1)e_j ,
+\end{equation}
+where $\doteq$ denotes equality up to nonzero scalar.
+
+We verify actual tame elimination. In the final homogeneous presentation by the $n+r$ labels, the $r$ relation linear parts $\ell_i$ are independent: the graded origin is a smooth point of dimension $n$. Each $\ell_i$ has support only on variables of weight $q_i>e_i$ which appear no later than relation $i$. The actual list initially has $n+1$ rows $b_1,\ldots,b_n,g_0$; introducing $g_{i+1}$ by \eqref{eq:graph} will always replace one of the current rows, not add a free coordinate. Inductively express each previously removed row in the current rows, with weighted degree bounded by its old weight. Substitute these expressions into \eqref{eq:graph}. Its weighted degree is at most $q_i$. A variable of this weight can appear only linearly with a constant coefficient (all weights are positive). The coefficient vector on the current variables of weight $q_i$ cannot vanish: at that weight, substitution of rows of smaller weight and products of positive-weight factors do not affect the linear coefficient, and larger weights cannot occur. Earlier substitutions at weight $q_i$ are exactly Gaussian elimination of the earlier independent rows $\ell_j$ of that weight. Independence leaves a nonzero reduced row for $\ell_i$. This proves that the actual identity is $g_{i+1}=a v+Q(\text{other current rows})$, for some current row $v$ of weight $q_i$, $a\ne0$. Replacing $v$ by this expression is an elementary (scaled) shear, with polynomial inverse; the new row has weight $e_{i+1}<q_i$, preserving the induction.
+
+Perform the steps through $i=r-2$. The $n$ degree-one symbols counted in \eqref{eq:weights} are independent, since they generate the degree-one space of the final polynomial ring. They are actual affine rows now present, none having been eliminated (every pivot weight is at least two). Affine changes on those rows give the original coordinates and a shear removes the last row. This proves Theorem~\ref{thm:main} in the original ambient dimension. The case $r=1$ merely has no intermediate replacements. If the data are rational, each homogeneous coefficient representation of minimal polynomials and each subtraction solves a finite rational linear system in fixed weighted monomials. They can thus be chosen rational; so can the nonzero constant pivots and final affine change. No modular invertibility of rational coefficients was asserted.
+
+For common selected degree $P$, the first edge has $n_0d=q_0$ dividing $P$. If it were smaller than $P$, every lower coefficient of the first relation would have weight less than $P$ over $\kk[B]$, hence could only be a constant of weight zero; no nonzero lower term then has the relation weight. The relation would be $H^{n_0}=0$, impossible. Therefore $q_0=P$ and only the constant-in-$H$ coefficient can involve $B$, necessarily linearly. This proves the first assertion of Corollary~\ref{cor:equal}. For all original row degrees at most $P$, with jointly basepoint-free degree-$P$ parts, their span has dimension at least $n$ by the height theorem. If dimension $n+1$, choose $n$ constant combinations of the degree-$P$ parts giving a basepoint-free system, by projecting the proper projective image of $\mathbb P^{n-1}$ away from a point of $\mathbb P^n$ outside that image. Complete to an invertible row change with independent last leading part $H$ of degree $P$. This part is outside $K_0$: otherwise integrality, normality of $\kk[B]$ and homogeneity would make it a linear combination of $B$. But $d=P$ contradicts the proper-divisor conclusion. Thus span is $n$; select $n$ independent degree-$P$ rows and cancel the remaining row to degree $0<d<P$ (degree zero contradicts the genuine degree $P^n>1$). Scalar $\mu_P$ fixes $B$ but not this positive-degree part of degree less than $P$, so it is outside $K_0$ and the conclusion follows. Over $\Q$ the resulting cancellation and choice of basis are rational linear algebra.
+
+\subsection{The stronger flag at prime degree}
+If $p_j=P$ is prime, there are at most $n$ genuine steps since $N=P^n$. To generate the $n$-dimensional degree-one space of the final ring requires at least $n$ new symbols of degree one; hence there are exactly $n$ steps, all of relative degree $P$, and the symbols $S_0,\ldots,S_{n-1}$ are independent linear forms. Every relation has weight $P$ and its degree-$P$ terms containing any selected $B_j$ must be constant linear terms; all other terms involve only the positively weighted preceding linear symbols. Every lower-weight correction in \eqref{eq:graph} contains only preceding $g$'s, never $b$. The independent relation linear parts on the $B_j$ therefore give independent constant forms $\ell_i(b)$ satisfying, for $0\leq i<n-1$,
+\[
+             g_{i+1}=\ell_i(b)+Q_i(g_0,\ldots,g_i).
+\]
+Together with the normalized last row $g_0=h$, this gives $n$ independent constant output forms $u_i$ and independent affine input coordinates $y_i$, for which
+\begin{equation}\label{eq:flag}
+ u_i(F)=c_i y_i+P_i(y_1,\ldots,y_{i-1}),\qquad
+                  c_i\ne0,\quad 1\leq i\leq n.
+\end{equation}
+Here we can simply take the affine rows $g_0,\ldots,g_{n-1}$ as the input coordinate system, changing scales if desired. For the common prime total-degree case the initial cancellation was constant, so the forms $u_i$ really are constant combinations of the original outputs. Rational input again gives a rational flag.
+
+\begin{example}[Composite degrees do not force a constant affine row]
+For integers $a,b\geq2$ let
+\[
+ A=x^a+y^a,\quad C=2x^a+y^a,\quad h=A+y,\qquad
+ b_1=h^b-C,\quad b_2=C^b-x.
+\]
+Recover $C=h^b-b_1$, $x=C^b-b_2$, $y=h-C+x^a$, so this is an actual embedding. Its selected degrees are $ab,ab$, with independent leading forms $A^b,C^b$ jointly basepoint-free. No constant combination of its three original rows has positive degree one: canceling degree $ab$ first forces the coefficients of $b_1,b_2$ to vanish, and $h$ has degree $a$. The leading tower has successive symbol degrees $a,a,1,1$ and relative degrees $b,b,a,a$, illustrating the general divisibility paths and the distinction between tame rectification and the prime affine flag.
+\end{example}
+
+\section{The arithmetic application}\label{sec:arith}
+We prove Theorem~\ref{thm:arith} directly so that the all-moduli claim is separate from mere rational rectification.
+
+\subsection{Sharp image bound}
+Any rational polynomial integer-valued on $\Z^n$ of total degree at most $P$ has an integral expansion in the products $\prod_i\binom{x_i}{j_i}$ with $\sum_i j_i\leq P$, by multivariable finite differences. For $s=s_q=\lfloor\log_q P\rfloor$ and $a\geq1$, the integer-valued polynomials have input period $q^{a+s}$ at depth $q^a$. Indeed Vandermonde's identity and
+\[
+ v_q\binom{q^{a+s}}j\ \geq a+s-v_q(j)\quad(1\leq j\leq P)
+\]
+prove the period, first for unit positive steps and then for integer multiples. The bound follows by counting the full period input box and the output group; CRT independently combines the boxes at distinct primes. At local depth $a\geq ns$, $a\geq1$, equality in the bound forces injectivity on the entire period box, and through depth $ns$ it forces full image.
+
+For attainability at every modulus, choose a univariate integer-valued $g$ of degree $P$ whose local model at $q\leq P$ is
+$g_q(u)=\binom{u}{q^s}$. Its digit law is
+\begin{equation}\label{eq:digit}
+ g_q(u+q^{s+l}v)-g_q(u)\equiv q^l v\pmod{q^{l+1}},
+                  \quad l\geq0,\quad v\in\Z.
+\end{equation}
+At $v=1$ the Vandermonde terms except $j=q^s$ vanish modulo $q^{l+1}$, and that term, divided by $q^l$, is
+$\binom{q^{s+l}-1}{q^s-1}\equiv1\pmod q$ by the base-$q$ binomial congruence. Iterate with signs. The chain
+\[
+        (x_1,x_2+g_q(x_1),\ldots,x_n+g_q(x_{n-1}),g_q(x_n))
+\]
+is injective on the period box at $a\geq ns$: equality of successive rows first gives equality of inputs at depths $a-(i-1)s$, at least $s$ for the last. The digit law and equality of its final output then give equality for that input at depth $a+s$ (a smaller valuation would contradict the law). Work backwards to obtain this precision on each input. At $a=ns$ its image is full by size and hence is full at smaller depths.
+
+Clear $P!$ and choose one polynomial $g$ by coefficientwise CRT, agreeing with $g_q$ up to $q^{ns_q+1}\Z_{(q)}[u]$ at each $q\leq P$, with denominators supported on these primes. It is integer-valued by local integrality at every prime, and degree $P$ since at $q=P$ its top coefficient cannot lose its pole. Through depth $ns$ the chain agrees with its local model. At greater depth $a$ an induction gives input equality mod $q^{a-1+s}$ for any two equal outputs (so mod $q^a$ since $s\geq1$). The ordinary $q$-integral differences between the models are then equal mod $q^a$ at those inputs, so the model injectivity proves the next precision. At $q>P$ the first $n$ triangular rows alone recover all inputs, as $g$ is $q$-integral. Thus the bound \eqref{eq:capacity} is indeed simultaneously sharp.
+
+\subsection{Actual characteristic-zero geometry from simultaneous optimality}
+Assume now that an arbitrary $F$ attains that bound at every modulus. At $P$, the only product-binomial basis terms that need not have ordinary $P$-integral coefficients are $\binom{x_i}P$. Write their vector coefficients as an integer $(n+1)\times n$ matrix $C$. It has rank $n$ modulo $P$: a nonzero kernel vector stepped by $P^n$ would give a collision mod $P^n$ on distinct inputs mod $P^{n+1}$, by \eqref{eq:digit} with $s=1,l=n-1$; the ordinary integral terms do not affect this. Select nonsingular rows. Their degree-$P$ parts multiplied by $P$ reduce to the selected invertible matrix times the pure powers $x_i^P$ up to a nonzero common scalar. Any characteristic-zero common projective zero of the selected parts has an algebraic-number representative by the algebraic equations. Over an algebraic closure of $\Q_P$ it could be scaled to integral coordinates with at least one unit; reduction would contradict the displayed invertibility. Hence the selected leading forms are basepoint-free. In particular the map is finite onto its image by the degree-reduction argument of Section~\ref{sec:tower}.
+
+For any prime $q>P$, ordinary coefficient integrality holds and optimality at depths one and two implies injectivity on the reduced input space and full rank of the derivative at every rational residue point: a nonzero tangent kernel over $\mathbb F_q$ would give a collision at depth two by a step of $q$. Any distinct algebraic equal pair or nonzero tangent kernel over $\overline\Q$ would be defined over a number field. At arbitrarily large completely split primes of its normal closure, excluding finitely many denominators and primes losing nonvanishing, reduction contradicts these tests. A characteristic-zero witness, if one existed over any algebraically closed extension, likewise has an algebraic witness by the Nullstellensatz applied to its equations and inequations. Thus over $\overline\Q$ the map is injective and immersive. The image subalgebra has the source ring finite over it; every closed fiber is a single point with zero cotangent space (by immersion), hence a single reduced point by local Artin Nakayama. The cokernel of the inclusion of coordinate algebras vanishes locally by Nakayama, because the fiber ring is generated by $1$. The two rings coincide. This is precisely the actual closed immersion required above. All degree-$P$ parts are jointly basepoint-free; the rational prime flag \eqref{eq:flag} follows.
+
+\subsection{Integral flags and translation complements}
+In the integral dual input lattice take the saturated sublattices obtained by intersecting the successive rational spans of linear parts of the $y_i$ with that lattice. Do the same in the integral dual output lattice for the initial spans of the $u_i$. Each nested rank increment is primitive, so adapted bases, completed to full bases, give genuine unimodular coordinate changes. The induced re-basing of either flag is lower triangular with nonzero diagonal. Input translations are absorbed in preceding polynomials. In the new coordinates the first $n$ outputs retain the form
+\[
+       A_i x_i+R_i(x_1,\ldots,x_{i-1}),\qquad A_i\in\Z\setminus\{0\}.
+\]
+The integrality of the diagonal follows by taking a unit step in the $i$th input; setting $x_i=0$ shows the lower polynomials are integer-valued. We have not divided by a diagonal entry in any residue ring.
+
+At $q\leq P$, put $s=s_q$. For $a\leq ns$ take the zero subgroup complement, since the image is full. For $a>ns$ take the subgroup on the first output axis with coordinate in $q^{ns}\Z/q^a\Z$. If a nonzero difference of images lies there with valuation $l\geq ns$, the images agree mod $q^l$, so the inputs agree mod $q^{l+s}$ by period-box injectivity at that depth. Their first affine outputs must agree mod $q^{l+1}$, a contradiction. Thus translates by this subgroup are disjoint; the subgroup order $q^{a-ns}$ times the image size $q^{n(a+s)}$ equals the ambient order.
+
+At $q>P$, if every $A_i$ is a unit mod $q$, omit the last output. Otherwise omit the first triangular output whose diagonal vanishes mod $q$. Given earlier outputs its residue is redundant since those earlier diagonals are units, and its derivative row lies in the span of their derivatives. The remaining $n$ outputs therefore are injective mod $q$ and have everywhere invertible derivative mod $q$, using the previously established full-image tests. They are bijective mod $q$ by size, and lift bijectively through every higher depth by solving the invertible next-digit system. The entire omitted axis is a subgroup complement at every depth.
+
+These primewise choices commute with reduction; CRT assembles them into compatible additive subgroups at every $M$, and undoing the unimodular output change preserves the tilings. This proves Theorem~\ref{thm:arith}.
+
+\section{Relation to earlier methods and scope}
+The central algebraic step is that a first nonnormal stage, while still finite over a normal predecessor, has a transverse \emph{plane} image with the actual divided-difference identity, not merely a formal field-generation argument. No uniform bound on leading divisorial ramification is required. The formal reconstruction is important: the transverse slice is over an algebraic closure of a generic function field and may initially give nonconvergent series. We have explicitly preserved the first Laurent-root separations and the unit leading norm to obtain a genuine convergent local model. Tang's analytic embedded-disk result \cite{Tang} independently supplies its analytic obstruction; the signed-cabling proof here also follows the classical knot-theoretic approach of Rudolph and Litherland.
+
+Weighted degree reduction and the use of monic approximate roots have classical precedent \cite{AM,Moh,Assi,Ollivier}. For equal-pair and divided-difference methods see Ronga \cite{Ronga} and Nu\~no-Ballesteros--Pe\~nafort Sanchis \cite{NBPS}. The finite-cover tower and transverse normality also have the projective antecedent \cite{CataneseLee}; the derivative identities rely on finite free monic bases and normality, not on an independent assertion of a new general ramification theory. The actual normalization bridge permits these tools without a multiplicity gate precisely for a finite selected leading system. Neither the formal disk theorem nor the algebraic elimination applies to arbitrary numbers of excess outputs; Remark~\ref{rem:scope} explains why the two-output transverse hypothesis matters. Composite degree may retain nonlinear affine-cancellation directions, as the displayed example demonstrates. Prime-budget simultaneous arithmetic optimality is a stronger hypothesis than isolated or finitely many modulus tests. None of these conclusions asserts a general classification of affine-space embeddings beyond the finite-leading-projection class.
+
+\begin{thebibliography}{99}
+\bibitem{AM} S.~S. Abhyankar and T.~T. Moh, Embeddings of the line in the plane, \emph{J. Reine Angew. Math.} 276 (1975), 148--166.
+\bibitem{Assi} A.~Assi, The embedding conjecture for quasi-ordinary hypersurfaces, \emph{J. Pure Appl. Algebra} 214 (2010), 1623--1632, arXiv:0905.0275.
+\bibitem{CataneseLee} F.~Catanese and Y.~Lee, Deformation of a generically finite map to a hypersurface embedding, \emph{J. Math. Pures Appl.} 125 (2019), 175--188, arXiv:1708.07745.
+\bibitem{FrolovFedorov} A.~Frolov and T.~Fedorov, On the rectification problem for embeddings of affine spaces, Hexagon preprint, 2026, \url{https://hexagonmath.org/2612.12636v1}.
+\bibitem{Litherland} R.~A. Litherland, Signatures of iterated torus knots, in \emph{Topology of Low-Dimensional Manifolds}, Lecture Notes in Math. 722, Springer, 1979, pp.~71--84.
+\bibitem{Moh} T.~T. Moh, On two fundamental theorems for the concept of approximate roots, \emph{J. Math. Soc. Japan} 34 (1982), 637--652.
+\bibitem{Ollivier} F.~Ollivier, Canonical bases: relations with standard bases, finiteness conditions and application to tame automorphisms, in \emph{Effective Methods in Algebraic Geometry} (MEGA'90), 1991, pp.~379--400.
+\bibitem{openaiAS} OpenAI, An explicit noncoordinate polynomial with affine three-space zero fibre, preprint, 24 September 2026; see also \emph{A stable coordinate that is not a coordinate in four variables}, 5 October 2026; repository scope note \url{https://github.com/openai/math/blob/main/lean/docs/049.md}.
+\bibitem{NBPS} J.~J. Nu\~no-Ballesteros and G.~Pe\~nafort Sanchis, Iterated multiple points I: Equations and pathologies, \emph{J. London Math. Soc.} 107 (2023), 213--253.
+\bibitem{Ronga} F.~Ronga, La classe duale aux points doubles d'une application, \emph{Compos. Math.} 27 (1973), 223--232.
+\bibitem{Rudolph} L.~Rudolph, Embeddings of the line in the plane, \emph{J. Reine Angew. Math.} 337 (1982), 113--118.
+\bibitem{RudolphSurvey} L.~Rudolph, Some knot theory of complex plane curves, \emph{Enseign. Math.} (2) 29 (1983), 185--208; updated electronic redaction arXiv:math/0106058, esp. \S\S4, 6.1.
+\bibitem{Tang} Q.~Tang, The equivalence of the three-variable Abhyankar--Sathaye conjecture, Gupta's Question 4B and the plane extension problem, Hexagon preprint, 2026, \url{https://hexagonmath.org/2612.12508v1}, Lemma~2.1, pp.~4--5.
+\end{thebibliography}
+\end{document}

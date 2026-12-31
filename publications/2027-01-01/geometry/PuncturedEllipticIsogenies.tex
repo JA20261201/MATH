@@ -1,0 +1,331 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\divisor}{\operatorname{div}}
+\newcommand{\Frac}{\operatorname{Frac}}
+\title{Monogenicity of punctured elliptic isogenies:\\
+finite cyclic loci and exact tower criteria}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a complex elliptic curve with a marked cyclic subgroup of order \(m\), remove the subgroup from the source and its image from the isogeny quotient. We prove that for each fixed \(m>1\) only finitely many marked isomorphism classes can have a global monogenerator, and that their \(j\)-invariants are algebraic. For even \(m\) monogenicity is impossible, while for odd \(m\) the direct-image module is free. The finite-locus argument combines the classical function-field \(S\)-unit bound with an obstruction to a trace-zero unit on a normal one-gon degeneration with smooth marked sections. We give an exact finite relative-divisor test for every intermediate cyclic stage, including multiple puncture orbits, and identify the affine-equivalence classes of actual generators. A directed divisibility-path criterion then decides the existence of the entire monogenic tower in the prescribed affine hypersurface deformation problem. Cubic isogenies have an explicit complete criterion; by contrast, the punctured full two-torsion isogeny is monogenic for every elliptic curve, directly from the classical tangent formulas.
+\end{abstract}
+\noindent\textbf{2020 Mathematics Subject Classification.} 14H52, 14H60, 14G35, 13B22, 14D15.\\
+\noindent\textbf{Keywords.} Elliptic isogeny; monogenic algebra; punctured curve; modular curve; unit equation; affine deformation.
+
+\section{Introduction}
+Let \(E\) be a complex elliptic curve, \(P\in E\) a point of exact order \(m>1\), \(H=\langle P\rangle\), and \(D=E/H\). The quotient isogeny restricts to a finite \'etale cover
+\[
+ E\setminus H\longrightarrow D\setminus\{0\},\qquad
+ R=\C[D\setminus\{0\}]\subset S=\C[E\setminus H].
+\]
+The question is whether these actual affine coordinate rings satisfy \(S=R[v]\) for a single element. This is stronger than generation of the extension of function fields or generation after localization at each individual point. It is also stronger than freeness as an \(R\)-module.
+
+\begin{theorem}[Finite exceptional loci]\label{thm:finite}
+For every fixed \(m>1\), the marked pairs \((E,P)\) for which \(S=R[v]\) lie in a finite closed algebraic locus over \(\Q\) on \(Y_1(m)\), understood as the moduli stack when necessary. In particular their \(j\)-invariants are algebraic. If \(m\) is even, no such generator exists. If \(m\) is odd, \(S\) is free over \(R\) for every pair, and for every \(m\) the extension is Zariski-locally monogenic.
+\end{theorem}
+The finite locus contains the actual monogenic points; it need not consist entirely of them. We will give an exact test at any given marked pair and at every stage of a cyclic tower. No assertion that all exceptional points are CM is made.
+
+The function-field bound for a unit equation is classical, notably Mason and Silverman \cite{Mason,Silverman}. The latter proves the bound by Riemann--Hurwitz, as in our genus-one argument. Affine equivalence of generators belongs to classical monogenic-order theory \cite{BEG}. Arpin--Bozlee--Herr--Smith \cite{ABHS1,ABHS2} develop the spaces of generators, their local structure, and Steinitz and twisted-monogenic obstructions; in particular \cite[Corollary~3.8]{ABHS2} gives trivial determinant for odd torsors. We use these classical ingredients in a specific geometric setting. The finite modular locus follows by combining the bounded marked divisors with the failure of trace zero at a fixed singular point of a generalized elliptic curve. The marked Tate degeneration and its action are classical \cite{Conrad1,Conrad2}. The exact finite generator criterion is sharpened by a cyclic divisor-descent identity, including the multiple-orbit situations necessary for composite degrees.
+
+The motivation from deformations is the affine variant \cite{AffineTowers} of Catanese--Lee's normally induced monic coverings in their projective deformation theorem \cite[Theorem~2.4]{CL}. We state the precise affine criterion used in Section~\ref{sec:towers}; the elliptic algebra and finite-locus arguments in this paper are independent of it. For a prescribed finite special map, global monogenicity of the total cover is not the same as the existence of a tower of monogenic covers. Our criterion for the latter is exact, rather than an inference from failure of a single generator at composite degree.
+
+\section{Cyclic divisor descent and parity}\label{sec:descent}
+We work first in the general stage needed for the tower problem. Let \(T=\langle P\rangle\) have order \(q=bd\), where \(d>1\), let \(G=\langle bP\rangle\) have order \(d\), and \(\pi:E\to D=E/G\). Remove all of \(T\) and its image \(\bar T=\langle\bar P\rangle\) (of order \(b\)), respectively. Put
+\[
+ S=\C[E\setminus T],\quad R=\C[D\setminus\bar T],\quad
+ \sigma(h)(Q)=h(Q+bP).
+\]
+The original once-punctured target is the special case \(b=1\). Index the \(b\) orbits of \(d\) punctures by
+\[
+           Q_{j,\ell}=(j+b\ell)P,\qquad 0\le j<b,\ 0\le\ell<d .
+\]
+The morphism \(\pi\) is unramified; each \(Q_{j,\ell}\) lies over \(j\bar P\), with multiplicity one in the pullback.
+
+\begin{lemma}[Invariant principal divisors]\label{lem:descent}
+If \(u\in S^\times\) and \(\divisor(u)\) is invariant under translation by \(bP\), then \(u\in R^\times\), where base functions are identified with their pullbacks. More generally a degree-zero divisor supported on \(\bar T\) with principal pullback to \(E\) is itself principal.
+\end{lemma}
+\begin{proof}
+An invariant degree-zero divisor supported on \(T\) has the form
+\[
+   \sum_{j=0}^{b-1} c_j\sum_{\ell=0}^{d-1}[Q_{j,\ell}],
+                       \qquad \sum_jc_j=0 .
+\]
+The sum of points in this divisor, in the group law of \(E\), is
+\[
+       \sum_{j,\ell}c_j(j+b\ell)P
+                    =d\Big(\sum_j j c_j\Big)P .
+\]
+The \(\ell\)-term vanishes because \(\sum_jc_j=0\). The degree-zero divisor criterion on an elliptic curve says that this divisor is principal precisely if that point is zero, equivalently \(b\mid\sum_jj c_j\). This is exactly the principal-divisor criterion for \(\sum_jc_j[j\bar P]\) on \(D\). Choose a rational function on \(D\) with that divisor. It is a unit on \(D\setminus\bar T\), and its pullback has the original divisor. The ratio of two functions on the complete connected curve with equal divisors is a nonzero constant. This proves both assertions.
+\end{proof}
+
+In particular a unit \(u\) with \(\sigma u/u\) a nonzero constant must itself be invariant. This assertion uses the cyclic torsion set \(T\), not just a finite \(\sigma\)-invariant set of punctures.
+
+For the complete isogeny, character idempotents of the finite \'etale cyclic torsor yield line bundles
+\[
+              \pi_*\mathcal O_E=\bigoplus_{i=0}^{d-1}L^i,\qquad
+                       L^d\simeq\mathcal O_D .
+\]
+Multiplication identifies the character lines by the usual torsor trivialization. Their pullbacks to the torsor are trivial. The order of \(L\) is exactly \(d\): a trivial nonzero character line would give a nontrivial-character global regular function on \(E\), where all global regular functions are constants. If any \(L^i\) became trivial on \(D\setminus\bar T\), it would have a degree-zero divisor representative supported on \(\bar T\), since the kernel of Picard restriction on a smooth curve is generated by the removed points. Its pullback is principal, so Lemma~\ref{lem:descent} makes \(L^i\) trivial already on \(D\). Thus the nontrivial character classes remain nontrivial on the punctured base.
+
+\begin{proposition}[Parity in every cyclic stage]\label{prop:parity}
+In the above multiple-orbit setting the \(R\)-module \(S\) is free of rank \(d\) exactly when \(d\) is odd. For even \(d\) it is not monogenic. For every \(d\), the algebra is monogenic locally at every closed point of the base.
+\end{proposition}
+\begin{proof}
+Its determinant is \(L^{d(d-1)/2}|_{D\setminus\bar T}\). This is trivial in odd degree and nontrivial of order two in even degree, by the preceding descent. The Steinitz decomposition over the Dedekind coordinate ring \(R\) gives the freeness assertion. A finite monogenic domain extension of degree \(d\) over the normal base \(R\) has an integral generator whose monic minimal polynomial belongs to \(R[V]\), so monic division yields a free basis \(1,v,\ldots,v^{d-1}\). This excludes even degree.
+
+At every closed point choose an element with \(d\) distinct coordinates in the \'etale fiber \(\C^d\), and lift it to \(S\). The first \(d\) powers span that fiber; their determinant in the finite locally free module becomes a unit on a neighborhood. Thus the lifted element generates on that neighborhood.
+\end{proof}
+The determinant obstruction for the full even-degree cyclic map also excludes every finite monogenic tower, because a composite of finite free extensions is finite free. None of these odd-degree freeness assertions by itself proves global monogenicity.
+
+\section{Finite relative-divisor patterns}\label{sec:patterns}
+\subsection{An elementary height bound}
+Suppose \(S=R[v]\) in the above cyclic stage. The generator distinguishes all points in each \'etale fiber. Thus
+\[
+      u=v-\sigma v,\qquad v-\sigma^kv=\sum_{\ell=0}^{k-1}\sigma^\ell u
+                   \quad(1\le k<d)
+\]
+are units on \(E\setminus T\), and \(\Tr_G(u)=\sum_{\ell=0}^{d-1}\sigma^\ell u=0\). For \(d=2\), this would imply \(\sigma u=-u\), contrary to Lemma~\ref{lem:descent}; it is also excluded by parity. For \(d\ge3\),
+\[
+                     f=-\frac{\sigma u}{u},\qquad
+                     1-f=\frac{u+\sigma u}{u}
+\]
+are units. If \(f\) were constant, Lemma~\ref{lem:descent} would make \(u\) invariant, contrary to its zero trace. Thus \(f:E\to\mathbb P^1\) is a nonconstant map. The three disjoint fibers over \(0,1,\infty\) lie in the \(q\)-point set \(T\). Writing \(h=\deg f\), their ramification contribution is at least \(3h-q\), while Riemann--Hurwitz gives total ramification \(2h\). Hence
+\begin{equation}\label{eq:height}
+                               \deg f\le q .
+\end{equation}
+This is the genus-one instance of the classical function-field \(S\)-unit bound \cite{Mason,Silverman}.
+
+Write the finite marked divisor as
+\[
+ \divisor(u)=\sum_{j,\ell}a_{j,\ell}[Q_{j,\ell}],\qquad
+   \sum_{j,\ell} a_{j,\ell}=0,\qquad
+   \sum_{j,\ell}(j+b\ell)a_{j,\ell}\equiv0\pmod q.
+\]
+The pullback convention for \(\sigma\) shifts its divisor coefficients by one in each \(\ell\)-row. Therefore
+\begin{equation}\label{eq:variation}
+          \sum_{j,\ell}(a_{j,\ell+1}-a_{j,\ell})_+=\deg f\le q ,
+\end{equation}
+with \(\ell\) modulo \(d\) and \(s_+=\max(s,0)\). The range of coefficients in each row is at most this total positive cyclic variation. Consequently for the relative coefficients
+\[
+                 r_{j,\ell}=a_{j,\ell}-a_{j,0}
+\]
+we have \(r_{j,0}=0\), \(|r_{j,\ell}|\le q\), and the same bound \eqref{eq:variation} with \(r\) in place of \(a\). Unlike the once-punctured target case, the row offsets need not be bounded absolutely before normalization.
+
+\subsection{Removing the offset search}
+\begin{lemma}[Offset criterion]\label{lem:offset}
+Suppose \(d\) is odd. An integer array \(r_{j,\ell}\), \(r_{j,0}=0\), has some integer offsets \(c_j\) such that \(\sum_{j,\ell}(c_j+r_{j,\ell})[Q_{j,\ell}]\) is principal if and only if
+\[
+       d\mid A_r,\qquad d\mid W_r,\qquad
+       A_r=\sum_{j,\ell}r_{j,\ell},\quad
+       W_r=\sum_{j,\ell}(j+b\ell)r_{j,\ell}.
+\]
+Any two such choices give rational unit functions which differ by multiplication by a base unit.
+\end{lemma}
+\begin{proof}
+Degree zero requires \(\sum_j c_j=C=-A_r/d\). The group-law sum is the multiple of \(P\) with coefficient
+\[
+                  d\sum_jj c_j+b\,d(d-1)C/2+W_r .
+\]
+Since \(d\mid d(d-1)/2\) for odd \(d\), divisibility by \(bd\) implies \(d\mid W_r\). Conversely under both divisibilities we need only
+\[
+           \sum_jj c_j\equiv-W_r/d-b(d-1)C/2\pmod b .
+\]
+For \(b>1\) choose \(c_1\) to be a representative of the indicated residue and set \(c_j=0\) for \(j\ge2\), \(c_0=C-c_1\). For \(b=1\) use \(c_0=C\), with no congruence left to impose. Thus the divisor is principal. A rational function with this divisor is unique up to scalar; ratios from different choices have invariant principal divisor supported on \(T\), so the assertion follows from Lemma~\ref{lem:descent}.
+\end{proof}
+This explicitly eliminates the row-offset search. Equivalently one can bound row offsets modulo actual base units with divisors \(b([j\bar P]-[0])\); these are principal and their pullbacks shift just rows \(j,0\) oppositely. The lemma gives one deterministic offset choice and fully accounts for the equivalence of choices.
+
+\subsection{Classification of actual generators}
+\begin{theorem}[Finite exact patterns]\label{thm:patterns}
+For odd \(d>1\), form the finite integer arrays \(r_{j,\ell}\) satisfying
+\[
+\begin{gathered}
+ r_{j,0}=0,\qquad |r_{j,\ell}|\le q,\qquad
+       \sum_{j,\ell}(r_{j,\ell+1}-r_{j,\ell})_+\le q,\\
+                          d\mid A_r,\qquad d\mid W_r .
+\end{gathered}
+\]
+For each such array choose the offsets in Lemma~\ref{lem:offset} and a nonzero rational unit \(u\) with the resulting divisor. Retain the array if and only if
+\begin{equation}\label{eq:actualtests}
+ \sum_{\ell=0}^{d-1}\sigma^\ell u=0,\qquad
+      \sum_{\ell=0}^{k-1}\sigma^\ell u\in S^\times
+                            \quad(1\le k<d).
+\end{equation}
+The retained arrays are in bijection with the classes of actual monogenerators of \(S/R\) for the equivalence
+\[
+               v'\sim v \quad\Longleftrightarrow\quad
+               v'=h v+k,\quad h\in R^\times,\ k\in R .
+\]
+In particular \(S/R\) is monogenic exactly when at least one array is retained. For even \(d\) there are no monogenerators.
+\end{theorem}
+\begin{proof}
+The necessity of the finite pattern and tests was proved above. Scalar and offset choices in the construction of \(u\) change it by a base unit, by Lemmas~\ref{lem:descent} and~\ref{lem:offset}; thus the tests do not depend on those choices.
+
+For any retained array put
+\[
+                 v=\frac{1}{d}
+                       \sum_{\ell=0}^{d-1}(d-1-\ell)\sigma^\ell u .
+\]
+The trace-zero equality gives \(v-\sigma v=u\) by telescoping. The other differences \(v-\sigma^kv\) are the partial sums in \eqref{eq:actualtests}. All pairwise conjugate differences are consequently units. On each closed fiber of the finite \'etale cover the generator takes \(d\) distinct values. Its polynomials span the full product of \(d\) copies of \(\C\) by interpolation. Since \(v\in S\) is integral, the finite \(R\)-module \(S/R[v]\) has zero closed fibers and is zero by Nakayama. Thus \(v\) is an actual ring generator.
+
+An affine equivalence multiplies \(u=v-\sigma v\) by a base unit and preserves the relative exponent array. Conversely if two actual generators give the same relative array, the ratio of their associated units has invariant divisor. Lemma~\ref{lem:descent} makes that ratio \(h\in R^\times\). Hence \((1-\sigma)(v'-hv)=0\), and the fixed ring of \(S\) is \(R\) (normality of \(R\) and integrality in the fixed field also prove this). This gives the stipulated equivalence. Distinct arrays therefore yield distinct classes in the fixed marking and orbit indexing. The even-degree case is Proposition~\ref{prop:parity}.
+\end{proof}
+
+For algebraically represented curves and marked torsion points, this supplies finite exact tests. The rational function \(u\) with prescribed principal divisor is obtainable from the Riemann--Roch linear system with those bounded poles and required zeros; its space is one-dimensional. The trace condition is a rational-function identity; for each partial sum its poles already lie in \(T\), and one must check that it is nonzero and its zeros lie there too. This can be done from valuations at the marked points and total divisor degree. No unbounded search over functions remains. We assert neither a complexity estimate nor numerical decidability of arbitrary unrepresented complex coefficients. The equivalence relation itself and finite-generator problems are classical \cite{BEG}; the specific marked relative-divisor classification above is the more precise assertion in this cyclic geometric setting.
+
+\section{A fixed-node trace obstruction}\label{sec:node}
+\begin{lemma}[Nodal degeneration]\label{lem:node}
+Let \(A\) be a DVR, \(K=\Frac A\) of characteristic zero and residue characteristic prime to \(m\) (or zero). Let a normal integral proper flat genus-one curve \(\mathcal E/A\) have smooth generic fiber and a geometrically integral nodal special fiber. Suppose a marked cyclic order-\(m\) translation action is defined on \(\mathcal E\) and all marked sections specialize to its smooth locus. There is no nonzero \(u\in K(E)\) supported in divisor on the generic marked subgroup with \(\Tr_H(u)=0\).
+\end{lemma}
+\begin{proof}
+The special fiber is reduced and has a single irreducible component. In the Weil divisor of \(u\) the only possible vertical prime is this fiber, with coefficient one in the divisor of a uniformizer. Multiplying \(u\) by an appropriate power of the uniformizer removes the vertical coefficient and leaves the trace-zero identity unchanged.
+
+All remaining horizontal divisor components are the marked sections, disjoint from the node. The local ring of the node is a normal Noetherian domain, hence the intersection of its height-one localizations. Both \(u\) and \(u^{-1}\) have nonnegative valuation at every such height-one prime, so \(u\) is an actual unit at the node. Each translation fixes the unique singular point of the geometric special fiber. Evaluating the trace at that point over the algebraic closure of the residue field gives \(m u(\mathrm{node})\), which is nonzero. This contradicts trace zero.
+\end{proof}
+
+For a Tate curve with parameter \(q_0\) and a marked point represented by a primitive \(m\)-th root of unity, use the generalized one-gon model, with all marked sections in its smooth multiplicative group. The group action extends across the nodal fiber by the generalized elliptic curve construction; see Conrad \cite[Definition~2.1.4, Remark~2.1.13 and Example~4.5.3]{Conrad1}, and \cite[Section~3.1]{Conrad2}. Over \(\C[[q_0]]\) with smoothing parameter \(q_0\) the total curve is regular. Over a DVR with Tate parameter of positive valuation, or after finite extension of the original field, use the contracted one-gon model (rather than a reducible regular polygon model). Its completed ordinary nodal local equation has the form \(xy=\varepsilon\varpi^e\), with a unit \(\varepsilon\), uniformizer \(\varpi\), and \(e>0\). This hypersurface is a domain, regular in codimension one, hence normal; the model is smooth away from the node and the special fiber remains geometrically integral. The marked roots of unity are smooth and distinct if residue characteristic does not divide \(m\). Lemma~\ref{lem:node} therefore applies even after finite discretely valued extension.
+
+A monogenerator of the punctured isogeny would provide the unit \(u=v-\sigma v\) of zero trace. This proves nonmonogenicity in this local Tate case, even after passage to the algebraic closure, since any proposed generator descends to a finite extension. The local result is about regular functions on the punctured curve, not about arithmetic division fields. It is not asserted for an arbitrary reducible fiber or a subgroup meeting the nodes.
+
+\section{The finite modular locus}\label{sec:moduli}
+We prove the remaining assertion of Theorem~\ref{thm:finite}. For the original subgroup \(H=\langle P\rangle\) of order \(m\), the target has just one puncture and the source has one orbit. If a monogenerator exists and \(m\ge3\), the preceding argument in this one-orbit case gives a divisor
+\[
+    \divisor(u)=\sum_{j\in\Z/m}a_j[jP],\qquad
+    \sum_j a_j=0,\quad \sum_j j a_j\equiv0\pmod m,\quad |a_j|\le m .
+\]
+Indeed the variation bound shows that maximum minus minimum is at most \(m\); the zero sum gives the absolute bound. These are a finite set of necessary integer arrays for fixed \(m\).
+
+Work on the characteristic-zero moduli stack \(\mathcal Y_1(m)\) of smooth elliptic curves with a point of exact order \(m\), with universal elliptic curve \(\pi:\mathcal E\to\mathcal Y_1(m)\). We can equivalently make the following constructions on scheme charts and descend them. It has the irreducible one-dimensional coarse modular curve: analytically the primitive marked vectors form a single \(\mathrm{SL}_2(\Z)\)-orbit and the upper half-plane is connected. Smoothness gives the irreducible stack, with finite stabilizers. The moduli construction and its Tate families are classical \cite{Conrad1,Conrad2}.
+
+For each necessary array \(a\), let \(D_a=\sum_j a_j[jP]\) be its universal relative divisor. Its restrictions to all geometric fibers are principal, by the degree and point-sum congruences. Thus the line bundle \(\mathcal O(-D_a)\) on each fiber is trivial, with \(h^0=h^1=1\). Cohomology and base change give the line bundle \(\mathcal L_a=\pi_*\mathcal O(-D_a)\) on the moduli stack. Its nonzero fiber elements are precisely the functions with that divisor, since a nonzero section of a degree-zero line bundle has zero effective section divisor. Choose the invariant effective relative divisor
+\[
+                        B=m\sum_j[jP].
+\]
+This dominates the poles of every translate of every candidate function. The sheaf \(\pi_*\mathcal O(B)\) is locally free and commutes with base change; on a smooth genus-one fiber its line bundle has degree \(m^2\), \(h^1=0\), \(h^0=m^2\). The trace is therefore an algebraic bundle morphism
+\[
+             \tau_a:\mathcal L_a\longrightarrow\pi_*\mathcal O(B),
+                  \qquad u\longmapsto\sum_{j=0}^{m-1}\sigma^j u .
+\]
+The zero locus of this morphism is closed. Its geometric points are exactly those where a nonzero function of the prescribed divisor has zero trace. All these bundle constructions and their zero loci are defined over \(\Q\).
+
+The morphism is not identically zero. Take the complex Tate trait \(\C[[q_0]]\) with marked point represented by \(\zeta_m\), as in Section~\ref{sec:node}, and pull to its characteristic-zero generic field \(\C((q_0))\). The actual candidate divisor is principal there: its degree-zero line bundle has a nonzero section over the algebraic closure, so by scalar extension of its \(H^0\) a nonzero section exists over the generic field itself. No such section can have trace zero by Lemma~\ref{lem:node}. In particular the algebraic trace section on \(\mathcal Y_1(m)\) is not identically zero. This reasoning requires no choice of a global unit extending a trivialization across the cusp.
+
+The proper closed zero locus has finite coarse geometric support on the irreducible one-dimensional stack. The finite union of these loci over the candidate arrays is the required containing finite closed algebraic locus, over \(\Q\). Its \(j\)-values lie in \(\overline{\Q}\). Together with Proposition~\ref{prop:parity} this proves Theorem~\ref{thm:finite}; the exact tests of Theorem~\ref{thm:patterns} distinguish the actual monogenic pairs within the finite containing locus. We have not replaced the partial-sum unit conditions by trace zero alone.
+
+\section{The entire affine monogenic tower}\label{sec:towers}
+We explain the precise application to deformation of a prescribed finite map. The companion affine criterion \cite{AffineTowers} treats a smooth integral affine \(n\)-fold with coordinate ring \(A_0\), \(n\ge2\), a finite map given by \(n+1\) functions \(B_i\), and its reduced hypersurface image algebra \(Z_0=\C[B_1,\ldots,B_{n+1}]\). A family is a finite-type affine \(\C[t]\)-algebra \(A\) with \(t\) a nonzero divisor, \(A/tA=A_0\), and functions \(U_i\) lifting \(B_i\), such that
+\begin{equation}\label{eq:recovery}
+               A[t^{-1}]=\C[t,t^{-1},U_1,\ldots,U_{n+1}].
+\end{equation}
+This uses the specified functions, not just generic field recovery, and imposes smoothness of the special source (not of every punctured fiber). The criterion states that such a family exists exactly if \(A_0/Z_0\) is a finite tower of smooth integral globally monogenic extensions. Its necessity gives these actual intermediate normal rings; its converse deforms successive monic relations by introducing equations \(M_i-tV_{i+1}=0\) and retaining the last monic relation. It is an affine analogue of the projective iterated covering theorem of Catanese--Lee \cite[Theorem~2.4]{CL}. The full proof is in the companion; our statement below invokes it only for its stipulated affine situation.
+
+Consider the original cyclic isogeny with \(H=\langle P\rangle\) of order \(m\) and multiply the punctured map by \(\A^{n-1}\), using the affine Weierstrass plane realization of the punctured quotient. For every divisor \(q\mid m\) let
+\[
+ E_q=E/\langle qP\rangle,\qquad
+ T_q=\langle P_q\rangle,\qquad R_q=\C[E_q\setminus T_q],
+\]
+where \(P_q\) is the image of \(P\), of order \(q\). Thus \(R_1\) is the actual original reduced curve image and \(R_m\) the original source. For \(b<q\), \(b\mid q\), the algebra \(R_q/R_b\) is exactly the stage of Section~\ref{sec:descent} with \(d=q/b\). Give the finite directed divisibility graph an edge \(b\to q\) exactly when the test in Theorem~\ref{thm:patterns} is positive; no even-degree edges exist.
+
+\begin{theorem}[Whole towers]\label{thm:tower}
+The prescribed finite special map admits the affine family \eqref{eq:recovery} if and only if the directed graph has a path from \(1\) to \(m\). Every edge can be tested using the finite relative-divisor arrays and yields an actual monogenerator. In particular for fixed \(m>1\) at most finitely many marked pairs admit such a family, with algebraic \(j\)-invariants; for every even \(m\) none does. Any elliptic curve of transcendental \(j\) is excluded from these prescribed families for all its nontrivial cyclic subgroups, irrespective of their orders.
+\end{theorem}
+\begin{proof}
+For necessity the affine criterion yields the actual finite smooth integral tower. Every intermediate normal ring is the integral closure of the initial ring in its own intermediate field: it is integral over the initial ring, and every element in the intermediate field integral over the initial ring is integral over the intermediate ring and belongs to it by normality.
+
+The function field extension for the product with spectators \(z=(z_1,\ldots,z_{n-1})\) is \(\C(E)(z)/\C(E/H)(z)\), still cyclic Galois of degree \(m\). Pure transcendental extension preserves the Galois group and gives the intermediate fixed fields \(\C(E_q)(z)\). The ring \(R_q[z]\) is finite over \(R_1[z]\), normal, with this fraction field; hence it is the actual integral closure. Each strict monogenic step of the tower then has the form \(R_q[z]=R_b[z][v]\) and specializes at \(z=0\) to \(R_q=R_b[v_0]\), since the original intermediate rings have these polynomial presentations, not merely the corresponding fields. This is exactly the specified edge.
+
+For sufficiency a path provides the actual monogenic extensions, and adjoining spectators preserves them. Each has a monic minimal relation over the preceding normal ring. Its coefficients have polynomial representatives in the preceding actual algebra generators, so the affine converse gives the required graph family with \eqref{eq:recovery}.
+
+To prove the finiteness assertion, the first nontrivial step is a monogenic punctured isogeny for the marked pair \((E_q,P_q)\) of a nontrivial divisor \(q\mid m\), with only the origin punctured at its target. For every such \(q\), its marked pair must belong to the finite containing locus of Theorem~\ref{thm:finite}. The map of marked moduli
+\[
+                   (E,P)\longmapsto(E/\langle qP\rangle,P_q)
+\]
+has finite fibers. Indeed a fixed resulting elliptic curve has only finitely many source isomorphism classes of isogenies of fixed degree \(m/q\), by the dual isogeny and the finitely many possible torsion subgroup kernels of that degree; there are only finitely many order-\(m\) markings on each. The construction is algebraic over \(\Q\), so pulling back the finite algebraic locus gives finitely many algebraic marked classes. Taking the union over the finitely many divisors proves the assertion for fixed \(m\). None of the edges has even degree, so there is no path when \(m\) is even, also following from the nontrivial determinant of the total direct-image module. The transcendental-\(j\) consequence follows for every \(m\) individually.
+\end{proof}
+For composite \(m\), the first-step condition in the finiteness proof is only necessary. The whole finite path criterion, including its later multiple-orbit tests, is the sufficiency statement. This also distinguishes global monogenicity of the total field order from a chain of monogenic orders.
+
+\section{Cubic classification and the noncyclic contrast}\label{sec:examples}
+\begin{proposition}[Cubic cyclic isogenies]\label{prop:cubic}
+For \(m=3\) and the once-punctured target, \(S/R\) is monogenic if and only if \(j(E)=0\) and \(H\) is the fixed subgroup of a primitive order-three origin-preserving automorphism.
+\end{proposition}
+\begin{proof}
+If \(S/R\) is monogenic, the function \(f=-\sigma u/u\) in Section~\ref{sec:patterns} is nonconstant and its three fibers over \(0,1,\infty\) exhaust the three marked points, each consisting of one point. Riemann--Hurwitz gives \(2\le\deg f\le3\); degree two is impossible because two totally ramified fibers would make \(2(Q-Q')=0\) for distinct members of \(H\), which differ by an order-three point. Thus \(\deg f=3\), and the three fibers already give all ramification, each with a single index-three point. The degree-three cover of the thrice-punctured sphere has transitive monodromy generated by \(3\)-cycles, hence is cyclic. Its primitive deck automorphism on \(E\) fixes exactly the three marked points, including the origin. An elliptic curve admits an origin-preserving order-three automorphism only for \(j=0\), and its fixed subgroup is exactly \(H\).
+
+Conversely put \(E:y^2=x^3-1\), \(H=\{O,P,-P\}\), \(P=(0,i)\), with \(i^2=-1\); any pair in the proposed case is isomorphic to this one. Set \(u=(y-i)/x\), \(w=(y+i)/x\). We have \(uw=x\), and the divisor of \(u\) is \(2[P]-[-P]-[O]\), so its deck translates are units. The chord addition formula gives, for translation by \(P\), \(x'=u^2-x=-2iu/x\), \(y'=-i-u x'\), and hence \(\sigma u=-u+w\). Addition by \(-P\) likewise gives \(\sigma^2u=-w\). In particular their sum is zero and each proper partial sum is a unit. Therefore \(v=(u+w)/3=2y/(3x)\) is an actual generator by the proof of Theorem~\ref{thm:patterns}.
+\end{proof}
+The positive case even has a direct monic graph family: the quotient coordinates are \(X=x-4/x^2,\ Y=y(1+8/x^3)\) with \(Y^2=X^3+27\). To check the presentation, the three conjugates of \(v\) are \((u+w)/3,(w-2u)/3,(u-2w)/3\); the sum of their squares is \(2X/3\), their product \(2Y/27\), and their sum zero. Thus \(X,Y\) are invariant, satisfy the stated nonsingular elliptic relation by substitution, and their function field has index at most three in \(\C(E)\) since \(x^3-Xx^2-4=0\) and \(y\) is rationally recovered. It has index exactly three by invariance. The poles of \(X\) are exactly \(H\), so the affine punctured quotient ring is \(\C[X,Y]/(Y^2-X^3-27)\). The monic relation of \(v\), namely \(v^3-Xv/3-2Y/27=0\), has degree three and gives the actual ring by the generator proof and monic division. The equations
+\[
+              Y^2-X^3-27=tV,\qquad V^3-XV/3-2Y/27=0
+\]
+are therefore the explicit one-step affine deformation (with spectators if desired); the special fiber is smooth, and at \(t\ne0\) the auxiliary \(V\) is recovered by division by \(t\).
+
+\begin{proposition}[A classical noncyclic contrast]\label{prop:klein}
+For every complex elliptic curve \(E\), the full two-torsion isogeny
+\[
+        E\setminus E[2]\ \xrightarrow{\ [2]\ }\ E\setminus\{0\}
+\]
+is globally monogenic. It admits the corresponding prescribed affine family after adjoining spectators.
+\end{proposition}
+\begin{proof}
+This is a direct ring-theoretic consequence of the classical tangent/halving formulas; see Salmon \cite[Art.~78]{Salmon}, Silverman \cite[III.2.3]{SilvermanAEC}, and Bekker--Zarhin \cite[Section~2, equations (3)--(8)]{BZ}. Use \(E:y^2=p(x)=x^3+a x+b\), \(p\) squarefree, and write \((X,Y)=[2](x,y)\). On the punctured source \(y\) is invertible and all points and their doubles are affine. The tangent slope \(T=p'(x)/(2y)\) is regular. The tangent at \((x,y)\) passes through \((X,-Y)\), so
+\[
+                   y=T(x-X)-Y,\qquad x=(T^2-X)/2 .
+\]
+Indeed the three intersection roots after substituting the line in the cubic are \(x,x,X\), counting multiplicities also for a flex, and the coefficient of the quadratic term gives \(2x+X=T^2\). These identities recover \(x,y\) in the actual ring \(\C[X,Y][T]\). Since \(p\) is squarefree, choose polynomials \(U,V\) with \(U p+V p'=1\); dividing by \(y\) gives
+\[
+                           1/y=U(x)y+2V(x)T.
+\]
+This yields equality with the entire punctured source ring
+\(\C[x,y,1/y]/(y^2-p(x))\). The cover is finite \'etale of degree four and the kernel is the noncyclic group \(E[2]\), not a cyclic group of order four.
+\end{proof}
+In the above notation substituting the recovered \(x,y\) into \(2Ty=p'(x)\) gives the degree-four monic relation
+\[
+                    T^4-6XT^2-8YT-3X^2-4a=0 .
+\]
+It has the correct degree and hence, by monic division and field minimality, presents the actual finite cover over \(\C[X,Y]/(Y^2-X^3-aX-b)\). The explicit graph family is
+\[
+       Y^2-X^3-aX-b=tT,\qquad T^4-6XT^2-8YT-3X^2-4a=0 .
+\]
+The smooth special fiber is the punctured full-two-torsion source, and the graph equation yields \eqref{eq:recovery} after inversion of \(t\). The relative Jacobian rank at the smooth special fiber ensures that \(t\) is a nonzero divisor as in the affine converse. This gives an everywhere-positive statement in elliptic moduli, in contrast to the cyclic finite loci, without a new claim about the classical tangent formulas or a claim for other noncyclic groups. The determinant of a full two-torsion torsor is already trivial by \cite[Corollary~3.8]{ABHS2}; actual global monogenicity here uses the literal coordinate recovery.
+
+\section{Scope}
+The finite modular-locus result, the exact relative-divisor classification, and the composite-degree tower criterion are for punctures given by a single cyclic torsion subgroup. The invariant-unit descent is special to that setup, and the fixed-node argument needs a normal one-gon model with smooth marked sections. The full two-torsion case demonstrates that the cyclic qualifier is essential: neither the parity obstruction nor the finite-locus assertion extends automatically to arbitrary finite subgroups. The cubic classification is complete, whereas for higher fixed cyclic degree this paper gives a finite necessary modular locus and exact tests, not a determination of all resulting points as CM or otherwise. The affine applications refer only to the prescribed finite special map and actual relative recovery condition \eqref{eq:recovery}; they are not obstructions to arbitrary local analytic deformations or embeddings in larger ambient dimension. Classical monogenic-order, \(S\)-unit, generalized elliptic curve and projective deformation theory are essential antecedents, as cited, and no general novelty for those theories or for the tangent formulas is asserted.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{ABHS1} S.~Arpin, S.~Bozlee, L.~Herr and H.~Smith, The scheme of monogenic generators I: Representability, arXiv:2108.07185.
+\bibitem{ABHS2} S.~Arpin, S.~Bozlee, L.~Herr and H.~Smith, The scheme of monogenic generators II: Local monogenicity and twists, arXiv:2205.04620v2. See especially Theorems~1.8, 1.10--1.11, Example~3.1 and Corollary~3.8.
+\bibitem{BZ} B.~M.~Bekker and Y.~G.~Zarhin, The divisibility by \(2\) of rational points on elliptic curves, arXiv:1702.02255, Section~2.
+\bibitem{BEG} A.~B\'erczes, J.-H.~Evertse and K.~Gy\H{o}ry, Multiply monogenic orders, \emph{Ann. Sc. Norm. Super. Pisa Cl. Sci.} (5) 12 (2013), 467--497.
+\bibitem{CL} F.~Catanese and Y.~Lee, Deformation of a generically finite map to a hypersurface embedding, \emph{J. Math. Pures Appl.} 125 (2019), 175--188, arXiv:1708.07745.
+\bibitem{Conrad1} B.~Conrad, Arithmetic moduli of generalized elliptic curves, \emph{J. Inst. Math. Jussieu} 6 (2007), 209--278. See Definition~2.1.4, Remark~2.1.13 and Example~4.5.3.
+\bibitem{Conrad2} B.~Conrad, Modular curves and rigid-analytic spaces, \emph{Pure Appl. Math. Q.} 2 (2006), 29--110, Section~3.1.
+\bibitem{Mason} R.~C.~Mason, The hyperelliptic equation over function fields, \emph{Math. Proc. Cambridge Philos. Soc.} 93 (1983), 219--230.
+\bibitem{Salmon} G.~Salmon, \emph{A Treatise on the Higher Plane Curves}, 2nd ed., Dublin, 1873, Art.~78, pp.~60--61.
+\bibitem{Silverman} J.~H.~Silverman, The \(S\)-unit equation over function fields, \emph{Math. Proc. Cambridge Philos. Soc.} 95 (1984), 3--4.
+\bibitem{SilvermanAEC} J.~H.~Silverman, \emph{The Arithmetic of Elliptic Curves}, 2nd ed., Springer, 2009, Chapter~III.
+\bibitem{AffineTowers} \emph{Monogenic towers and finite special images in affine hypersurface deformations}, companion manuscript.
+\end{thebibliography}
+\end{document}
+
