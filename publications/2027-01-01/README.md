@@ -1,0 +1,35 @@
+# 研究手稿 · Research manuscripts | 2027-01-01
+
+本目录收录两个方向的研究稿。推荐先读**局部与整体的差距**及**构型空间障碍**，或把**单标记与分裂域**和**张量标记的最优次数**对照阅读。文件数量不代表独立发现的数量。
+
+These are working manuscripts, not journal publications. Read the hypotheses in each statement: the reciprocity applications are conditional. No proof of general Langlands reciprocity or the Mumford–Tate conjecture is claimed here.
+
+## 仿射几何 · Affine geometry
+
+| 中文主题 | Paper | 页数 | 适用范围 |
+| --- | --- | ---: | --- |
+| [首项塔与余维一嵌入](geometry/NormalLeadingTowers.pdf) | Normal leading towers · [TeX](geometry/NormalLeadingTowers.tex) | 15 | 首项满足指定有限性条件，不声称解决一般嵌入猜想。 |
+| [仿射超曲面变形](geometry/AffineMonogenicDeformations.pdf) | Monogenic towers · [TeX](geometry/AffineMonogenicDeformations.tex) | 10 | 给定有限特殊映射，区分局部生成和全局逐层生成。 |
+| [穿孔椭圆曲线](geometry/PuncturedEllipticIsogenies.pdf) | Punctured elliptic isogenies · [TeX](geometry/PuncturedEllipticIsogenies.tex) | 11 | 固定循环度的例外有限性；判据针对指定穿孔。 |
+| [局部与整体的差距](geometry/LocalGlobalEmbeddingGap.pdf) | Local-to-global gap · [TeX](geometry/LocalGlobalEmbeddingGap.tex) | 9 | 同一映射的例族，局部增加一个坐标，整体恰需 n+1 个。 |
+| [构型空间障碍](geometry/RegularConfigurationObstructions.pdf) | Regular configurations · [TeX](geometry/RegularConfigurationObstructions.tex) | 10 | 同最高次项、同目标 Fitting 理想仍不足以决定能否变形。 |
+
+补充证明 · [二幂阶核的变形塔分类 / Two-primary towers](geometry/TwoPrimaryTowers.md). This is a supplement to the punctured-curve paper, not a separate submission.
+
+## 表示、互反与单值群 · Representations and monodromy
+
+| 中文主题 | Paper | 页数 | 适用范围 |
+| --- | --- | ---: | --- |
+| [权重一的共同模型](monodromy/affine-packets.pdf) | Multiplicity-one descent · [TeX](monodromy/affine-packets.tex) | 15 | 完整群上的重数一；线性规模针对单包和可复用的共同来源。 |
+| [局部表示恢复](monodromy/marked-probes.pdf) | Marked probes · [TeX](monodromy/marked-probes.tex) | 15 | 局部参数的逐表示恢复有额外前提，不能自动推出整体同时共轭。 |
+| [单标记与分裂域](monodromy/single-marker-weyl.pdf) | One trace marker · [TeX](monodromy/single-marker-weyl.tex) | 12 | 共同标记和有限迹域是明确假设；密度一不等于所有素位。 |
+| [张量标记的最优次数](monodromy/separating-tensor-depth.pdf) | Separating tensor depth · [TeX](monodromy/separating-tensor-depth.tex) | 10 | 秩 r 的最坏界为 r(r+1)/2；选到标记不等于得到有理模型。 |
+
+## 复核范围 · Verification
+
+- 九篇正文均提供 PDF 与独立 LaTeX 源码。使用含 Latin Modern 的 TeX Live，在对应目录运行三遍 `pdflatex -halt-on-error <name>.tex`。不同 TeX 环境可能产生不同 PDF 字节。
+- [SHA256SUMS](SHA256SUMS) 记录此目录的文件版本。在本目录运行 `sha256sum -c SHA256SUMS` 可核对完整性。校验值不能证明数学结论正确。
+- Proofs and text were produced primarily with AI assistance. Separate AI checks and document builds are not human peer review or end-to-end formal proof. No priority claim is made.
+- 证明与写作主要由 AI 完成，经过独立 AI 复核。未经过人类同行评议，不声称全部经过形式化验证或全球首创。
+
+[研究进度 · Progress](../../RESEARCH-PROGRESS.md) · [上一批手稿 · Previous archive](../2026-12-31/README.md)

@@ -8,6 +8,8 @@
 
 **许可：** [MITNC-1.1（MIT + No Capture）](LICENSE)，非标准 MIT。[许可范围与第三方声明](LICENSE-SCOPE.md)。
 
+**[研究进度](RESEARCH-PROGRESS.md)** · [1 月 1 日手稿：PDF 与 TeX](publications/2027-01-01/README.md) · [文件校验清单](publications/2027-01-01/SHA256SUMS)
+
 **[12 月 31 日手稿归档](publications/2026-12-31/README.md)** · [互反与几何单值群](publications/2026-12-31/langlands/INDEX.md) · [张量手稿](publications/2026-12-31/tensors/INDEX.md)。收录五篇已提交稿及其余研究稿。部分工作相互覆盖或有明确前提。证明和文本主要由 AI 生成，收件不代表已发表或通过同行评审。
 
 ## 代表性成果与验证范围
