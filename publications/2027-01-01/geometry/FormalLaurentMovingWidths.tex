@@ -1,0 +1,265 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\gen}{\operatorname{gen}}
+\newcommand{\Nm}{\operatorname{Nm}}
+\newcommand{\mov}{\mathrm{mov}}
+\newcommand{\clo}{\mathrm{clo}}
+\title{Formal Laurent generation and moving separation\\of finite \'{e}tale covers}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We identify the minimum additional-coordinate count for geometric generic injectivity of an affine moving family, with prescribed finite \'{e}tale special map to a fixed smooth affine target, with the algebra-generator count after coefficient-ring completion and inversion of the parameter. The equivalence is witnessed by a finite polynomial jet and one base norm denominator. Every such realization can be replaced at the same width by a constant cover restricted over a single principal open retaining the whole special fiber; one further coordinate gives a closed immersion over the entire punctured line. For width one the formal generator determines a tower of actual relative monogenic finite \'{e}tale extensions, so no further coordinate is required. For all nontrivial complex torus isogenies the moving closed width is one, whereas the original algebra is monogenic precisely when the deck group is cyclic. The monic deformation construction and the static generation criterion are classical; the comparison concerns arbitrary moving sources, finite-jet extraction, and the distinction between formal and static generation.
+\end{abstract}
+\noindent\textbf{2020 Mathematics Subject Classification.} 14D15, 14F35, 13B22, 14L30.\\
+\noindent\textbf{Keywords.} Finite \'{e}tale covers; algebra generators; formal Laurent series; moving embeddings; monogenic towers.
+
+\section{The fixed-target problem}
+Let \(Y=\Spec R\) be a smooth connected affine complex variety and
+\(\pi:X=\Spec A\to Y\) a finite \'{e}tale cover of constant degree \(n\ge1\).
+The source need not be connected.
+A moving realization of width \(c\) is an affine finite-type scheme
+\(\mathcal X\) over \(\A^1\), with parameter \(t\), a specified identification
+\(\mathcal X_0=X\), and a map
+\[
+       \Phi=(F,h):\mathcal X\longrightarrow
+                                  Y\times\A^c\times\A^1
+\]
+over the parameter, with \(F_0=\pi,\ h_0=0\). We require multiplication by \(t\) to be injective on the local ring of \(\mathcal X\) at every point of the special fiber. No finiteness of the projection \(F:\mathcal X\to Y\times\A^1\) away from zero is assumed. We define \(b_{\mov}\) as the minimum width for which the geometric generic fiber of \(\Phi\) is injective on geometric points, and \(b_{\clo}\) as the corresponding minimum with a geometric generic closed immersion. Here the target \(Y\) and its special map are fixed, and widths are nonnegative.
+
+For an algebra \(A'\) over \(R'\), write \(\gen_{R'}(A')\) for its minimum number of algebra generators. Put
+\[
+       R((t))=R[[t]][t^{-1}],\qquad
+       A((t))=A[[t]][t^{-1}].
+\]
+These are coefficient-ring power series localized at \(t\), \emph{not}
+\(R\otimes_\C\C((t))\) and \(A\otimes_\C\C((t))\). The algebra \(A\) is finite projective over \(R\), so the natural map
+\(A\otimes_R R[[t]]\to A[[t]]\) is an isomorphism: it is so for a finite free module, and a finite projective module is a direct summand. Consequently \(A((t))\) is finite \'{e}tale over \(R((t))\).
+
+\begin{theorem}[Finite-jet realization]\label{thm:width}
+For every cover as above,
+\[
+ b_{\mov}=\gen_{R((t))}(A((t))),\qquad
+ b_{\mov}\le b_{\clo}\le \min\{\gen_R(A),b_{\mov}+1\}.
+\]
+Every moving realization of width \(c\) can be replaced at width \(c\) by the constant cover over a single base principal open \(S(y,t)\ne0\), with \(S(y,0)=1\). This is a finite-type affine family, retaining the full prescribed special fiber and separating geometric points over the entire punctured line. With one further output, vanishing at zero, it gives a closed immersion over the entire punctured line into the full prescribed target.
+\end{theorem}
+
+\begin{theorem}[Width one]\label{thm:one}
+For \(n>1\), the following are equivalent:
+\begin{enumerate}
+\item \(b_{\mov}=1\).
+\item \(A((t))\) is monogenic over \(R((t))\).
+\item There is a finite tower \(Y=X_0\leftarrow X_1\leftarrow\cdots\leftarrow X_s=X\) of surjective finite \'{e}tale maps, in which each coordinate algebra is monogenic over its immediate predecessor.
+\item A moving realization with one additional coordinate is a closed immersion over the whole punctured line. In particular \(b_{\clo}=1\).
+\end{enumerate}
+There is no assertion of monogenicity of the composite over \(R\).
+\end{theorem}
+
+\begin{theorem}[Torus isogenies]\label{thm:torus}
+Let \(\pi\) be a nontrivial isogeny of connected complex algebraic tori with deck group \(G\). Then
+\[
+ b_{\mov}=b_{\clo}=\gen_{R((t))}(A((t)))=1,\qquad
+ \gen_R(A)=1\quad\Longleftrightarrow\quad G\text{ is cyclic}.
+\]
+The moving closed realization in this case has a finite free projection to \(Y\times\A^1\).
+\end{theorem}
+
+For \(n=1\) the map is an isomorphism and all widths and generator numbers in Theorem~\ref{thm:width} are zero. We henceforth take \(n>1\).
+
+The static configuration-space characterization of generation is classical; see Shukla--Williams \cite[Theorem 3.13]{SW} and Arpin--Bozlee--Herr--Smith \cite[\S3]{ABHS}. The deformation of successive monogenic extensions is a familiar construction in the projective normally induced setting of Catanese--Lee \cite[Theorem 2.4(B)]{CL} and the affine hypersurface setting of \cite{tower}. Our argument in the finite \'{e}tale relative category starts instead from geometric generic \emph{point-injectivity}, in arbitrary additional-coordinate count. It uses just one finite infinitesimal jet of the moving family, and reads actual monogenic intermediate covers from ordered-pair components in the one-generator case. The static torsion-line obstructions of First--Florence--Rosengarten \cite[Corollary 5.13 and Remark 5.14]{FFR} and their moving-family application \cite{move} supply a complementary obstruction regime. In contrast, Theorem~\ref{thm:torus} exhibits a class of strict gaps in the other comparison, between static and moving widths.
+
+\section{An exact finite polynomial certificate}
+The off-diagonal pair scheme
+\[
+    D=(X\times_Y X)\setminus\Delta_X=\Spec B
+\]
+is finite \'{e}tale of rank \(n(n-1)\) over \(Y\), since the diagonal is open and closed. In particular it is affine, and \(B\) is finite projective over \(R\). For \(a\in A\), set \(d(a)=(a\otimes1-1\otimes a)|_D\), extended coefficientwise to series and polynomials.
+
+\begin{lemma}[Static separation]\label{lem:sep}
+Let \(A'\) be a finite \'{e}tale algebra over any ring \(R'\), and let \(a_1,\ldots,a_c\in A'\). This list generates over \(R'\) if and only if it separates every distinct pair in every geometric fiber. Equivalently its pair differences generate the unit ideal on the affine off-diagonal scheme.
+\end{lemma}
+\begin{proof}
+Over an algebraically closed residue field the algebra is a finite product of copies of that field. If the tuples of values at distinct factors are all different, polynomial interpolation gives the characteristic function of each factor: for each competing factor use one coordinate on which its value differs from the desired factor and multiply the resulting normalized linear factors. The converse is immediate. The finite \(R'\)-module \(A'/R'[a_1,\ldots,a_c]\) then vanishes modulo each maximal ideal, because it vanishes after the faithfully flat field extension to an algebraic closure. Nakayama gives zero. The ideal criterion is equivalent to the absence of a common zero on any geometric off-diagonal point.
+\end{proof}
+
+\begin{lemma}\label{lem:jet}
+A width-\(c\) moving realization exists if and only if there are polynomials
+\[
+ a_i(t)\in tA[t],\quad q_i(t)\in B[t],\quad S(t)\in R[t],\quad S(0)=1,
+\]
+and a nonnegative integer \(N\), satisfying
+\begin{equation}\label{eq:cert}
+             t^N S(t)=\sum_{i=1}^c q_i(t)d(a_i(t))
+                       \qquad\text{in }B[t].
+\end{equation}
+This condition is also equivalent to \(c\)-generation of \(A((t))\) over \(R((t))\).
+\end{lemma}
+\begin{proof}[Necessity from an actual family]
+Put \(T=Y\times\A^1\). The projection \(F:\mathcal X\to T\) is \'{e}tale along the whole special fiber. Indeed, the local criterion for flatness applies to \(I=(t)\): the vanishing of \(\operatorname{Tor}_1(-,\,\mathcal O_T/I)\) is precisely injectivity of multiplication by \(t\), and the special projection is flat because it is \'{e}tale. Thus the local map is flat. Relative differentials vanish at those points by base change modulo \(t\) and Nakayama. The map is locally of finite presentation, so it is \'{e}tale on an open neighborhood of \(X\). See \cite[Tag 00ML]{Stacks}. Let \(U\) be that \'{e}tale open; then \(U_0=X\).
+
+Form the actual ordered-pair scheme
+\[
+ Z=(U\times_T U)\setminus\Delta_U .
+\]
+It is of finite type and quasi-compact, and the complement is open because the projection is separated. On \(Z\) let \(\mathcal I\) be the ideal sheaf generated by the actual differences \(h_i\circ p_1-h_i\circ p_2\). Its zero locus has empty geometric generic fiber because \(\Phi\) is generically injective on geometric points. By Chevalley's theorem the image in \(\A^1\) of this zero locus is constructible and omits the generic point. A constructible subset of the affine line omitting the generic point is finite. After discarding finitely many nonzero parameter values, every prime in the zero locus contains \(t\). A finite affine-open cover of \(Z\) now gives a single exponent \(N\) with
+\begin{equation}\label{eq:sheaf}
+                      t^N\in\mathcal I
+\end{equation}
+everywhere, as a sheaf-local membership: on each affine open a suitable power belongs to the ideal by the radical criterion, and the maximum exponent works. There is no assertion of global coefficients on \(Z\).
+
+Let \(T_N=\Spec(\C[t]/(t^{N+1}))\). Its map to the parameter line lands in the just-chosen open. The natural map \(X\times T_N\to T\) together with \(\operatorname{id}_X:X\to U_0\) gives a unique lift
+\[
+                   J_N:X\times T_N\longrightarrow U
+\]
+over \(T\), by the nilpotent lifting property of \'{e}tale morphisms
+\cite[Section 37.8, Tag 02HF]{Stacks}. This is a finite thickening, not an algebraization of the entire formal neighborhood. Composing the two projections from \(D\times T_N\) with \(J_N\) gives a map \(D\times T_N\to Z\): the base images agree, and every underlying point lies over zero where the original two sheets are distinct. Pull back \eqref{eq:sheaf} along this actual morphism. Since
+\[
+                D\times T_N=\Spec(B[t]/(t^{N+1}))
+\]
+is affine, the pulled-back membership is an ordinary ideal membership in that ring, with global coefficients. The pulled-back values of \(h_i\) on \(X\times T_N\) belong to \(A[t]/(t^{N+1})\), with constant coefficient zero. Taking polynomial representatives \(a_i(t)\in tA[t]\) and coefficient lifts \(b_i(t)\in B[t]\) therefore gives, in \(B[t]\),
+\begin{equation}\label{eq:trunc}
+       \sum_i b_i(t)d(a_i(t))=t^N+t^{N+1}b(t)
+                             =t^N(1+tb(t))
+\end{equation}
+for some \(b(t)\in B[t]\).
+
+For \(s=1+tb(t)\) put \(S(t)=\Nm_{B[t]/R[t]}(s)\). This is the determinant of multiplication by \(s\) on a finite locally free module, so \(S(0)=1\). The characteristic polynomial identity for multiplication by \(s\), checked locally on free bases, provides \(z\in B[t]\) with \(sz=S(t)\cdot1\): every nonconstant term of the characteristic polynomial is a multiple of the multiplication map, and the constant term is \((-1)^{n(n-1)}S(t)\). Apply the identity to \(1\), absorbing the sign. Multiplying \eqref{eq:trunc} by \(z\) yields \eqref{eq:cert} with \(q_i=zb_i\).
+\end{proof}
+
+\begin{proof}[Formal generation and sufficiency]
+In \eqref{eq:cert}, \(S\) is a unit in \(R[[t]]\). After inverting \(t\), Lemma~\ref{lem:sep} proves \(c\)-generation of \(A((t))\) over \(R((t))\). Conversely, scale any \(c\) formal Laurent generators by a common positive power of \(t\) so that all lie in \(tA[[t]]\). Their differences generate the unit ideal in \(B((t))\) by the same lemma, since the pair scheme after base change is the given \(D\) after base change. Clearing the finitely many \(t\)-denominators in such an ideal identity gives an identity equal to \(t^N\) in \(B[[t]]\), for some \(N\ge0\). Taking polynomial representatives modulo \(t^{N+1}\) gives \eqref{eq:trunc}; the same norm argument gives \eqref{eq:cert}.
+
+Finally, from \eqref{eq:cert} construct
+\begin{equation}\label{eq:open}
+               \mathcal X'=\Spec A[t,S^{-1}].
+\end{equation}
+It is the inverse image of the base principal open \(S\ne0\) under the constant cover, and no other subset of the source is deleted. Because \(S(0)=1\), its marked special fiber is exactly \(X\), with \(t\) a nonzerodivisor and \(a_i(0)=0\). Over the punctured parameter line, the pair differences are a unit ideal after inverting both \(t\) and \(S\); thus the map to \(Y\) together with the \(a_i(t)\) separates every distinct pair of geometric points over each base point. This gives the asserted moving realization.
+\end{proof}
+
+The norm in this construction is a single polynomial on the fixed target and the parameter. It does not replace \(R[[t]][t^{-1}]\) by a rational function field, or require choosing infinitely many denominators.
+
+\begin{proof}[Proof of Theorem~\ref{thm:width}]
+Lemma~\ref{lem:jet} gives the width equality. To obtain a genuine closed immersion, use the source \eqref{eq:open} and add the single regular coordinate \(t/S\). It vanishes at zero. Over the punctured parameter line it recovers \(S^{-1}\), because \(t^{-1}\) is a base scalar. Lemma~\ref{lem:sep} applied over \(R[t,t^{-1},S^{-1}]\) gives
+\[
+ A[t,t^{-1},S^{-1}]
+       =R[t,t^{-1},S^{-1}][a_1(t),\ldots,a_c(t)].
+\]
+Thus the polynomial ring over \(R[t,t^{-1}]\) in the \(c+1\) displayed outputs surjects onto the full punctured-source coordinate ring. This gives a closed immersion into \(Y\times\A^{c+1}\times\Gm\), not just into a target open. All additional special values remain zero. This proves \(b_{\clo}\le b_{\mov}+1\). Alternatively any static generating list multiplied by \(t\) gives a closed immersion on the punctured line in the unchanged full constant family, so \(b_{\clo}\le\gen_R(A)\). The reverse inequality \(b_{\mov}\le b_{\clo}\) follows from the definitions.
+\end{proof}
+
+\section{A monogenic tower from one formal unit}
+We prove Theorem~\ref{thm:one}. By Theorem~\ref{thm:width}, conditions (1) and (2) agree. Suppose (2) and write a generator as \(a(t)=\sum_{j\ge0}a_jt^j\in A[[t]]\), scaling by a power of \(t\) if needed. By Lemma~\ref{lem:sep}, \(d(a(t))\) is a unit of \(B((t))\).
+
+Since \(D\) is smooth and noetherian, its finitely many connected components \(D_\alpha\) are integral: the irreducible components of a regular scheme are disjoint. Hence \(B=\prod_\alpha B_\alpha\), with domains \(B_\alpha\). Restrict the unit and its inverse to the Laurent series ring of each component. In a domain the initial power of \(t\) is additive, and the initial coefficient is multiplicative. The unit therefore has a finite first nonzero coefficient that is a unit of \(B_\alpha\):
+\[
+    d(a(t))|_{D_\alpha}=t^{m_\alpha}(u_\alpha+O(t)),
+                   \qquad u_\alpha\in B_\alpha^\times .
+\]
+Every earlier coefficient vanishes identically on \(D_\alpha\). Let \(M=\max_\alpha m_\alpha\).
+
+For \(-1\le j\le M\), define the equivalence relation \(E_j\) on the geometric fibers of \(X/Y\) by equality of all values \(a_0,\ldots,a_j\), with no conditions for \(j=-1\). Scheme-theoretically this is the open-and-closed union of the diagonal and the \(D_\alpha\) with \(m_\alpha>j\): on those components every specified difference vanishes identically, and on all others one is a unit. Thus \(E_{-1}=X\times_YX\) and \(E_M=\Delta_X\).
+
+There is an actual quotient \(X/E_j\) finite \'{e}tale over \(Y\). For instance, by the finite \'{e}tale fiber-functor equivalence with finite continuous \(\pi_1^{\rm et}(Y,\bar y)\)-sets \cite[Theorem 58.6.2]{Stacks}, the clopen relation corresponds to a monodromy-invariant equivalence relation on the finite fiber, and the equivariant quotient onto its classes is represented by a finite \'{e}tale scheme. These quotients give surjective finite \'{e}tale maps \(X/E_j\to X/E_{j-1}\); the same reasoning follows from finite \'{e}tale descent after trivialization. Ranks may vary among connected components of the target of a step.
+
+Regular functions descend by faithful flatness along \(X\to X/E_j\). In particular \(a_j\) descends: its two pullbacks agree as regular functions on \(E_j\), as just proved. The resulting \(\bar a_j\) on \(X/E_j\) separates two distinct geometric classes above one point of \(X/E_{j-1}\): choose original representatives, whose values through index \(j-1\) agree, but whose \(a_j\)-values differ. Lemma~\ref{lem:sep} shows that \(\bar a_j\) generates its stage over the preceding stage. The finite chain of quotients starts at \(Y\) and ends at \(X\); remove isomorphism steps. This proves (2)\(\Rightarrow\)(3).
+
+\paragraph{The actual punctured closed immersion.}
+Let \(R=A_0\subseteq A_1\subseteq\cdots\subseteq A_s=A\) be the algebras of a tower in (3), and let \(v_i\) generate \(A_i\) over \(A_{i-1}\). Each step is finite locally free. On a connected component of the target, the multiplication characteristic polynomial of \(v_i\) is monic of that component's relative rank, and by Cayley--Hamilton gives a surjection from the corresponding polynomial quotient onto \(A_i\) there. Both modules are locally free of the same rank, hence the surjection is an isomorphism. Combining these polynomials using the idempotents of \(A_{i-1}\) gives
+\[
+             A_i=A_{i-1}[V_i]/(P_i(V_i)).
+\]
+The combined polynomial may have different degrees on different components, so need not be monic of one global degree. Its evaluated derivative \(P_i'(v_i)\) is a unit in \(A_i\): the algebra is \'{e}tale and its module of relative differentials in this presentation vanishes.
+
+Choose representatives \(\widetilde P_i\in R[V_1,\ldots,V_i]\) for these successive polynomial relations, lifting their coefficients through the previously chosen generators. They give a triangular presentation of \(A\). Define the actual affine family
+\begin{equation}\label{eq:tower}
+ \mathcal A=R[t,V_1,\ldots,V_s]/
+ \bigl(\widetilde P_i-tV_{i+1}\ (i<s),\ \widetilde P_s\bigr).
+\end{equation}
+Modulo \(t\) this is precisely \(A\) with the given map to \(Y\). The relative Jacobian matrix of the \(s\) equations in the \(s\) variables \(V_i\), restricted to the special fiber, is lower triangular with unit diagonal entries \(P_i'(v_i)\). Thus the Jacobian criterion for a square \'{e}tale presentation makes the projection to \(Y\times\A^1\) \'{e}tale locally along every special point. It is flat there, and \(t\) is a nonzerodivisor in those local rings. This suffices for the moving-family hypothesis without any constant-rank assumption between components, and does not assert global flatness away from the special fiber.
+
+Take \(h=tV_1\), which vanishes at zero. Over the punctured line \(V_1=h/t\) and recursively \(V_{i+1}=\widetilde P_i(V_1,\ldots,V_i)/t\). Therefore \(R[t,t^{-1}][h]\to\mathcal A[t^{-1}]\) is surjective. This is the actual punctured closed immersion in (4), and (4) implies (1). Theorem~\ref{thm:one} follows. The construction \eqref{eq:tower} is the usual triangular deformation of monogenic relations; the new implication here starts from geometric generic point-injectivity rather than a hypersurface closed-embedding hypothesis.
+
+\begin{corollary}
+Suppose \(n>1\). If \(X\) is connected and the monodromy action on a geometric fiber is primitive, in particular if \(n\) is prime, then
+\[
+ b_{\mov}=1\quad\Longleftrightarrow\quad b_{\clo}=1
+                    \quad\Longleftrightarrow\quad \gen_R(A)=1 .
+\]
+\end{corollary}
+\begin{proof}
+A quotient finite \'{e}tale intermediate cover corresponds to an invariant partition of the finite transitive monodromy set. In a primitive action only the indiscrete and discrete partitions occur. A transitive action in prime degree is primitive, because the equal-sized blocks of an invariant partition have size dividing the degree. Thus the tower of Theorem~\ref{thm:one}, with isomorphisms omitted, must consist of exactly the given composite map.
+\end{proof}
+
+\section{Torus isogenies and strict separation of widths}
+The Smith normal form for the finite-index inclusion of character lattices gives monomial coordinates
+\[
+ R=\C[x_1^{\pm1},\ldots,x_d^{\pm1}],\qquad
+ A=\C[u_1^{\pm1},\ldots,u_d^{\pm1}],\qquad x_i=u_i^{n_i}.
+\]
+Reorder so that \(n_i>1\) for \(1\le i\le s\) and all other \(n_i=1\). The deck group is \(G=\prod_i\mu_{n_i}\). Since the cover is nontrivial, \(s>0\).
+
+\paragraph{The static cyclic criterion.}
+Suppose \(a\in A\) is a monogenerator. For any nonidentity \(g\in G\), \(a-g(a)\) is nowhere zero on the torus: every geometric sheet and its translate by \(g\) are distinct in one fiber. Thus \(a-g(a)\) is a Laurent unit, and the units of a Laurent polynomial ring over \(\C\) are nonzero scalar multiples of individual Laurent monomials. Each monomial carries a character of \(G\). If the Laurent support of \(a\) contained two different monomials with nontrivial characters, there would be a \(g\) outside both character kernels, since no group is the union of two proper subgroups. Then both monomials would survive in \(a-g(a)\), a contradiction. There must be exactly one nontrivial-character monomial in \(a\), and its character must be faithful, since otherwise a nonidentity \(g\) fixes \(a\). Hence \(G\) is cyclic.
+
+Conversely, for cyclic \(G\) there is a Laurent monomial with faithful character: all characters of \(G\) are represented by classes of Laurent monomials modulo the base lattice. Powers of this monomial represent every class. Every monomial of \(A\) is consequently an invertible base monomial times a power of the chosen monomial; negative powers can be replaced using its \(|G|\)-th power, a unit of \(R\). It follows that the monomial generates \(A\) over \(R\). This establishes the static iff.
+
+\paragraph{The moving width.}
+The torus tower admits the explicit simplified finite free version of \eqref{eq:tower}:
+\[
+ \mathcal A=
+ R[t,V_1,\ldots,V_s]/
+ (V_i^{n_i}-x_i-tV_{i+1}\ (i<s),\ V_s^{n_s}-x_s).
+\]
+Build this algebra from \(V_s\) backwards, adjoining one root of a monic polynomial at a time. It is finite free over \(R[t]\) of rank \(\prod_i n_i=n\). In the special algebra the \(V_i\) are automatically units because \(V_i^{n_i}=x_i\); the inactive coordinates already belong to the base. The marked special algebra is \(A\). With \(h=tV_1\), all variables are recovered on the punctured line by
+\[
+                   V_{i+1}=(V_i^{n_i}-x_i)/t .
+\]
+As above this gives a closed immersion into the full relative target with exactly one extra coordinate, and the width cannot be zero. Theorem~\ref{thm:torus} follows from Theorem~\ref{thm:width} and the static criterion, including the strict static-versus-moving gap for every noncyclic torus isogeny.
+
+\section{Limits of the comparison}
+Theorem~\ref{thm:width} does not assert that static generator counts determine moving widths. It identifies the latter with generation after a specific ring operation, and realizes it by actual polynomials with a base denominator retaining the whole marked special fiber. The optional extra coordinate encodes precisely that denominator. Theorem~\ref{thm:one} removes the extra coordinate only in width one, where the first nonzero coefficient of a Laurent unit forces clopen pair relations. No equality \(b_{\mov}=b_{\clo}\) in arbitrary width is asserted here. Neither a change of the target nor arbitrary deletion of source sheets is part of the equivalence. The static cyclic criterion and monogenic construction for tori are elementary; their role is to distinguish the two invariants concretely. We make no claim of priority for the classical generation and monic-cover mechanisms, or of a converse to general configuration characteristic-class obstructions.
+
+\begin{thebibliography}{99}
+\bibitem{ABHS} S.~Arpin, S.~Bozlee, L.~Herr and H.~Smith,
+\emph{The Scheme of Monogenic Generators II: Local Monogenicity and Twists},
+\href{https://arxiv.org/abs/2205.04620}{arXiv:2205.04620}.
+\bibitem{CL} F.~Catanese and Y.~Lee,
+\emph{Deformation of a generically finite map to a hypersurface embedding},
+J.~Math.~Pures Appl.~125 (2019), 175--188,
+\href{https://arxiv.org/abs/1708.07745}{arXiv:1708.07745}.
+\bibitem{FFR} U.~A.~First, M.~Florence and Z.~Rosengarten,
+\emph{Algebraic Groups with Torsors That Are Versal for All Affine Varieties},
+\href{https://arxiv.org/abs/2401.04458v2}{arXiv:2401.04458v2}.
+\bibitem{SW} A.~K.~Shukla and B.~Williams,
+\emph{Classifying spaces for \'{e}tale algebras with generators},
+Canad.~J.~Math.~73 (2021), 854--874,
+\href{https://arxiv.org/abs/1902.07745v3}{arXiv:1902.07745v3}.
+\bibitem{Stacks} The Stacks Project Authors,
+\emph{Stacks Project}, Tags
+\href{https://stacks.math.columbia.edu/tag/00ML}{00ML},
+\href{https://stacks.math.columbia.edu/tag/02HF}{02HF},
+\href{https://stacks.math.columbia.edu/tag/0BL6}{0BL6},
+Theorem 58.6.2 (\href{https://stacks.math.columbia.edu/tag/0BND}{Tag 0BND}).
+\bibitem{tower} \emph{Monogenic towers and finite special images in affine hypersurface deformations}, companion preprint,
+\href{https://github.com/JA20261201/MATH/blob/201f9dd8b0270a6c3ebab22eadc0dd648966cf8d/publications/2027-01-01/geometry/AffineMonogenicDeformations.pdf}{repository version}.
+\bibitem{move} \emph{Specializing configuration-torsor obstructions in moving finite-cover families}, companion preprint,
+\href{https://github.com/JA20261201/MATH/blob/70be59704c4326a6b3a7bafb519680ea4e5533c1/publications/2027-01-01/geometry/MovingConfigurationObstructions.pdf}{repository version}.
+\end{thebibliography}
+\end{document}

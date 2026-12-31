@@ -19,6 +19,7 @@ These are working manuscripts, not journal publications. Read the hypotheses in 
 | [一个覆盖检验任意有限标签集（补充）](geometry/UniformFiniteWitnesses.pdf) | Uniform finite witnesses · [TeX](geometry/UniformFiniteWitnesses.tex) | 8 | 同一有限群和目标维数上界下，使用同一光滑仿射源检验连续相容性。不要求稳定子忠实作用。 |
 | [移动变形中的无界坐标差距](geometry/MovingConfigurationObstructions.pdf) | Moving finite covers · [TeX](geometry/MovingConfigurationObstructions.tex) | 10 | 固定目标与特殊纤维的覆盖，允许源和投影变化。不涉及任意环境中的嵌入维数。 |
 | [奇素数次覆盖的真子集检验](geometry/PrimeCoverProperSubcoverGaps.pdf) | Prime-degree covers · [TeX](geometry/PrimeCoverProperSubcoverGaps.tex) | 7 | 每个真子集在自己的参数空间上可独立代数分离，不主张能同时相容地选择。 |
+| [形式 Laurent 生成与移动分离](geometry/FormalLaurentMovingWidths.pdf) | Moving separation · [TeX](geometry/FormalLaurentMovingWidths.tex) | 7 | 固定光滑仿射基底的有限 étale 覆盖；几何一般纤维单射所需坐标数等于形式 Laurent 生成数，闭嵌入至多多用一个。 |
 
 补充证明 · [二幂阶核的变形塔分类 / Two-primary towers](geometry/TwoPrimaryTowers.md). This is a supplement to the punctured-curve paper, not a separate submission.
 

@@ -10,6 +10,8 @@
 
 ### 已复核 · Checked
 
+- [形式 Laurent 生成与移动分离 / Moving separation](publications/2027-01-01/geometry/FormalLaurentMovingWidths.pdf)：固定光滑仿射复基底，有限 étale 覆盖的移动分离宽度等于系数环完成再反演参数后的代数生成数，可用有限阶截断实现。非平凡覆盖的宽度为一，当且仅当它可分解为逐层单生成的有限 étale 塔；此时闭嵌入也只需一个额外坐标。三角变形构造已有 [Catanese–Lee](https://arxiv.org/pdf/1708.07745#page=5) 等先例。
+
 - [稳定伴随子空间与相对四阶矩 / Relative fourth moments](publications/2027-01-01/monodromy/stable-adjoint.pdf)：在特征零、同一表示空间内，给出比较连通约化群的两类充分条件。特别地，若已知群包含关系，第四矩相等就能确定导出群；去掉包含假设则不成立。经典 [Larsen 判据及相关结果](https://arxiv.org/abs/math/0502080) 已覆盖一批自然表示。文中的 Mumford–Tate 应用只归约到比较两个维数，并未证明它们相等。
 
 - [奇素数次覆盖的真子集检验 / Prime-degree covers](publications/2027-01-01/geometry/PrimeCoverProperSubcoverGaps.pdf)：对任意固定奇素数，可构造这一次数的循环覆盖族。每一种真子集的关联覆盖单独只用一个代数坐标即可分离，但完整覆盖的连续分离和代数移动变形所需坐标数差距仍无界。
@@ -55,7 +57,6 @@
 
 ### 复核中 · In review
 
-- 移动族的有限阶检验：形式生成与一般纤维几何单射所需坐标数的等价性通过独立初审。正核查单坐标的分层判据。三角变形构造已有 [Catanese–Lee](https://arxiv.org/pdf/1708.07745#page=5) 等先例。
 - 正则标记的推广：联合几何例子已通过首轮数学复核。单个辛群因子的大像结论已有 [Weiss 等相关工作](https://arxiv.org/abs/1802.08537)，不另计为发现。当前保留不同几何来源的标记如何联合区分各因子这一问题。
 - 跨系数比较：附加条件下排除稀疏例外的论证已通过初审。所构造的歧义只出现在逐个素位选择数据时，不是两个真实全局表示的反例。潜在阿贝尔情形已有 [Johansson 的结果](https://arxiv.org/abs/1307.6478)。
 - 迹匹配密度：对照 Rajan 的强重数一定理，分别检查原基域和扩域后同构的条件。
