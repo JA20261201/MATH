@@ -32,7 +32,7 @@ These are working manuscripts, not journal publications. Read the hypotheses in 
 | [分离秩比较的非统一维数门槛](geometry/LargePrimeModelThresholds.pdf) | Large-prime model thresholds · [TeX](geometry/LargePrimeModelThresholds.tex) | 8 | 群与模型一起变化时，即使覆盖连通、维数趋于无穷，连续最小秩也可以固定为 2 而代数最小秩无界。 |
 | [有限群扩张与统一配置提升](geometry/FrattiniInflationSeparators.pdf) | Finite Frattini inflation · [TeX](geometry/FrattiniInflationSeparators.tex) | 9 | 有限维数范围内可选同一扩张，适用于所有单连通目标。须区分实际分裂群与有效置换群。 |
 | [固定素数下的忠实覆盖分离](geometry/FaithfulMixedExponentSeparators.pdf) | Faithful finite monodromy · [TeX](geometry/FaithfulMixedExponentSeparators.tex) | 8 | 两生成 p 群忠实正则作用，连续分离秩至多 4 而代数秩无界；固定秩的平凡丛不能替代可变向量丛。 |
-| [有限层与离散扩张的截面判据](geometry/DiscreteInflationCriteria.pdf) | Discrete section criteria · [TeX](geometry/DiscreteInflationCriteria.tex) | 9 | 在指定有限 p 群核及低阶同伦条件下，任意高骨架上的截面存在性等价于离散扩张上的整体截面存在性。 |
+| [有限层与离散扩张的截面判据](geometry/DiscreteInflationCriteria.pdf) | Discrete section criteria V2 · [TeX](geometry/DiscreteInflationCriteria.tex) | 9 | 在指定有限 p 群核及低阶同伦条件下，任意高骨架上的截面存在性等价于离散扩张上的整体截面存在性。 |
 
 补充证明 · [二幂阶核的变形塔分类 / Two-primary towers](geometry/TwoPrimaryTowers.md). This is a supplement to the punctured-curve paper, not a separate submission.
 

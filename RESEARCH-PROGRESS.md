@@ -10,7 +10,7 @@
 
 ### 已复核 · Checked
 
-- [有限层与离散扩张的截面判据 / Discrete section criteria](publications/2027-01-01/geometry/DiscreteInflationCriteria.pdf)：对文中指定的有限 p 群扩张和满足低阶同伦条件的目标，每个固定截断的离散截面同伦类都来自某个有限商，但未必唯一。允许有限商随骨架维数改变。另给出循环中心核情形的覆盖分离判据。
+- [有限层与离散扩张的截面判据 / Discrete section criteria](publications/2027-01-01/geometry/DiscreteInflationCriteria.pdf)：对文中指定的有限 p 群扩张和满足低阶同伦条件的目标，每个固定截断的离散截面同伦类都来自某个有限商，但未必唯一。允许有限商随骨架维数改变。另给出循环中心核情形的覆盖分离判据。V2 统一了定理 1(b) 与证明的分项编号，数学结论不变。
 
 - [极化行列式检验所需的素数个数无界 / Unbounded certificate sizes](publications/2027-01-01/monodromy/unbounded-certificate-places.pdf)：对每个 k≥2 构造一个恰需 k+1 个好素数的有理系数纯兼容系。缺少任一指定分裂类型，检查其他类型再多次也不够。每种必需类型的自然密度均为 2⁻⁽ᵏ⁺¹⁾。维数随 k 线性增长，权重不固定。下界只针对这套检验，不是最小素数的下界，也不限制其他证明方法。
 
