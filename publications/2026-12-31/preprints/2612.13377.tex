@@ -1,0 +1,695 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\DeclareMathOperator{\Ex}{Ex}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Coind}{Coind}
+\newcommand{\coarse}{\mathcal F}
+\newcommand{\bbF}{\mathbb F}
+\newcommand{\co}{\mathrm{co}}
+\title{Finite-index transfer and a sharp criterion\\for realizing coarse extensions}
+\author{An Ju}
+\date{31 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Drinfeld introduced a coarse extension category that records conjugacy
+fibres, powers and subgroup extensions modulo coinvariants. His
+full-faithfulness theorem for finite cyclic-Sylow action images imposes
+an additional normalizer hypothesis for essential surjectivity.
+We prove a finite-index transfer principle for arbitrary objects of
+the coarse category: if the restriction to a subgroup of index \(n\)
+is represented by a genuine extension, then the \(n\)-fold Baer sum
+of the object is represented by a genuine extension. The coefficient
+module can be any abelian group. The proof constructs an actual
+transfer extension from arrays on cosets and compares the subgroup
+laws \emph{after} the coefficient norm. This removes the additional
+normalizer hypothesis by a signed B\'ezout argument on Sylow indices.
+A second construction gives an abstract coarse object with no genuine
+realization over every elementary abelian plane. Inflation and a
+coarse induction construction propagate these examples. Thus, already
+for essential surjectivity alone, the universal finite-group criterion
+is exactly that all Sylow subgroups be cyclic, even on finite faithful
+coefficient modules.
+\end{abstract}
+
+\section{Statement and scope}
+
+The ordinary extension groupoid \(\Ex(G,A)\), for a group \(G\) and a
+discrete abelian \(G\)-module \(A\), has as morphisms isomorphisms
+of extensions inducing the identity on \(G,A\), modulo conjugation by
+\(A\). In \cite[\S C.2]{drinfeld}, Drinfeld associates to each extension
+its coarse conjugacy and power data, together with central extensions
+over all subgroups. Denote the resulting target groupoid by
+\(\Ex'(G,A)\) and the functor by \(\coarse\).
+
+Drinfeld's Proposition C.2.3(a) proves full faithfulness if the action
+image \(\Delta=\operatorname{im}(G\to\Aut A)\) is finite and all its
+Sylow subgroups are cyclic. Part (b) proves equivalence with the
+additional sufficient assumption that the normalizers of two nested
+nontrivial \(p\)-subgroups of \(\Delta\) coincide. We retain the original
+category, including the subgroup group laws. The result below removes
+the additional assumption.
+
+\begin{theorem}[Finite-index transfer]\label{thm:transfer}
+Let \(G\) be arbitrary, \(A\) any abelian \(G\)-module, and
+\(H\leq G\) of finite index \(n\).
+Let \(S\) be an object of \(\Ex'(G,A)\).
+If its restriction to \(H\) is isomorphic to the coarse object of a
+genuine extension of \(H\) by \(A\), then the \(n\)-fold Baer sum
+\(nS\) is isomorphic to the coarse object of a genuine extension
+of \(G\) by \(A\).
+\end{theorem}
+
+In particular the object \(S\) need not initially come from an
+extension. This is a statement about essential images, not only
+about lifting a morphism between two existing extensions.
+
+\begin{corollary}\label{cor:equiv}
+If the action image \(\Delta\) is finite and all its Sylow subgroups are
+cyclic, then \(\coarse:\Ex(G,A)\to\Ex'(G,A)\) is an equivalence.
+\end{corollary}
+
+\begin{samepage}
+\begin{corollary}\label{cor:sharp}
+For a finite group \(G\), the following are equivalent:\begin{enumerate}
+\item all Sylow subgroups of \(G\) are cyclic;
+\item \(\coarse\) is an equivalence for every abelian \(G\)-module;
+\item \(\coarse\) is essentially surjective for every abelian \(G\)-module;
+\item \(\coarse\) is essentially surjective for every finite faithful abelian \(G\)-module.
+\end{enumerate}
+\end{corollary}
+\end{samepage}
+
+The classical ingredients are ordinary transfer, Drinfeld's cyclic-action
+case, and the Burnside basis theorem. Our main steps are the transfer
+of a genuinely arbitrary coarse object, in particular the comparison of
+its central subgroup laws, and the construction and propagation of
+objects outside the essential image. We use no divisibility or
+invertibility of the index in the coefficient group. All claims concern
+abstract groups and modules; no arithmetic realization of the negative
+examples is asserted. The necessity is stronger than the separate,
+classical failure-of-faithfulness obstruction from local first
+cohomology.
+
+\section{Coarse data and ordinary transfer}
+
+Write
+\[
+ A(g)=A/(g-1)A,\qquad A(U)=A/\sum_{u\in U}(u-1)A
+ \quad(U\leq G).
+\]
+We recall explicitly the structures from \cite[\S C.2.2]{drinfeld}
+used in the proof. An object \(S\) has a fibre \(S_g\) over \(g\in G\)
+which is a torsor under \(A(g)\). The conjugation action of \(G\)
+on \(S\) is compatible with its coefficient action on \(A\).
+There are compatible positive power maps \(P_r:S_g\to S_{g^r}\);
+they commute with conjugation, compose by multiplication of the
+exponents and are affine with the norm
+\[
+ N_{g,r}:A(g)\longrightarrow A(g^r),\qquad
+ a\longmapsto\sum_{j=0}^{r-1}g^j a.
+\]
+For each subgroup \(U\), the fibres over \(U\) taken modulo the
+further coefficient differences form a central extension
+\[
+ 1\longrightarrow A(U)\longrightarrow S(U)\longrightarrow U
+ \longrightarrow 1.
+\]
+The \(U\)-conjugations and powers induced on this central extension
+are its actual group operations. When \(kUk^{-1}\subset V\), conjugation
+by \(k\) followed by inclusion induces a homomorphism
+\(S(U)\to S(V)\), on the kernel given by \(a\mapsto ka\) modulo the
+target differences. In particular the action of \(g\) on \(S_g\)
+is trivial: take \(U=\langle g\rangle\), for which the quotient
+of the fibre is unchanged. These structures, including all the
+subgroup group laws, are exactly the data of the defining conditions
+(i)--(vi) of Drinfeld's category.
+
+If \(E\) is a genuine extension, the coarse fibre over \(g\) is
+the quotient of \(E_g\) by conjugation by \(A\). Conjugating any lift
+of \(g\) by \(A\) changes it by \((g-1)A\) (up to sign), explaining
+the torsor under \(A(g)\). The central group \(E(U)\) is the pushout
+of \(E|_U\) by \(A\to A(U)\).
+
+Coarse objects admit Baer sums: take contracted sums of the
+coefficient torsors with their induced operations, and the ordinary
+Baer sums of the central subgroup extensions. These constructions
+respect the defining conditions by additivity of their coefficient
+maps. Inverses are obtained by negating the coefficients and the
+split object is the identity. The functor \(\coarse\) respects these
+sums, as follows directly by taking fibres of the usual fibre product
+of extensions and pushing out the kernel by addition. In a repeated
+sum there is a diagonal map \(x\mapsto [x,\ldots,x]\) from a fibre of
+\(S\) to the corresponding fibre of \(nS\), affine with multiplier
+\(n\). We do not assume that this diagonal map is surjective.
+
+Let \(E_H\) be a genuine extension representing \(S|_H\), with a
+specified coarse isomorphism. Fix representatives \(t_b\) for the
+left coset space \(X=G/H\), with \(t_H=1\), and write
+\[
+ h(g,b)=t_{gb}^{-1}gt_b\in H .
+\]
+The identity \(h(gu,b)=h(g,ub)h(u,b)\) gives the ordinary
+coinduced array extension \(E^\uparrow\) of \(G\) by
+\(C=\Coind_H^G(A|_H)\). Its fibre over \(g\) consists of arrays
+\(v=(v_b)_{b\in X}\) with \(v_b\in E_H\) above \(h(g,b)\), and
+\begin{equation}\label{eq:arrays}
+ (vw)_b=v_{ub}w_b \qquad(w\text{ above }u).
+\end{equation}
+This is a group: associativity is componentwise, and an inverse
+is obtained by inverting the appropriate reindexed edges.
+Its kernel action is
+\[
+ (g c)_{gb}=h(g,b)c_b .
+\]
+We use additive notation for the kernel, multiplicative notation for
+lifts. Under the change of coordinates \(c_b\mapsto t_b c_b\) the
+action is the ordinary permuted coordinate action together with the
+global coefficient action. The equivariant norm
+\[
+ N:C\longrightarrow A,\qquad N(c)=\sum_{b\in X}t_b c_b
+\]
+gives a genuine transfer extension \(E^{\mathrm{tr}}\) by pushout.
+It is the array extension modulo the kernel of \(N\), which is normal;
+\(N\) is surjective. This is the elementary extension realization of
+ordinary restriction/corestriction (cf.\ \cite[Ch. XII, \S\S9--10]{ce}).
+
+\section{Comparing the coarse fibres}
+
+For \(x\in S_g\), prescribe an array \(v\) over \(g\) as follows.
+For each cycle of the permutation of \(X\) induced by \(g\), starting
+at \(b\) and of length \(l\), require its loop product
+\begin{equation}\label{eq:loop}
+ v_{g^{l-1}b}\cdots v_b
+\end{equation}
+to belong to the \(A\)-conjugacy orbit in \(E_H\) represented by
+\begin{equation}\label{eq:prescribe}
+ t_b^{-1}\cdot P_l(x)\ \in\ S_{t_b^{-1}g^lt_b}.
+\end{equation}
+The last component lies in \(H\), so the specified isomorphism for
+\(S|_H\) supplies this actual orbit. Here the dot denotes the conjugation
+action on the coarse object, not multiplication in a hypothetical
+extension of \(G\).
+
+The prescription is independent of cycle start: moving the start
+from \(b\) to \(gb\) conjugates the loop by a lift of \(h(g,b)\).
+The corresponding conjugation of \eqref{eq:prescribe} agrees because
+\(g\) fixes \(x\) and commutes with its powers. The prescribed arrays
+exist, since one may choose all but one edge of each cycle and then
+choose a desired loop product, solving for the closing edge. They
+form one \(C\)-conjugacy orbit: to relate two arrays \(v,w\), select
+a conjugator \(c_b\in A\) at the starting vertex conjugating their
+loop products; the equations
+\(w_b=c_{gb}v_bc_b^{-1}\) uniquely determine the remaining
+conjugators on the cycle and their consistency is precisely the
+loop relation.
+
+Let \(\phi_g(x)\) be the coarse fibre point of \(E^{\mathrm{tr}}\)
+obtained by sending this array through the norm pushout. The point
+is well-defined, since a \(C\)-conjugacy becomes an \(A\)-conjugacy.
+
+\begin{lemma}\label{lem:fibres}
+The maps \(\phi_g\) are affine with scalar \(n\) on \(A(g)\).
+They induce torsor isomorphisms from the fibres of \(nS\) to those of
+\(\coarse(E^{\mathrm{tr}})\), respecting conjugation and every positive
+power operation.
+\end{lemma}
+
+\begin{proof}
+Translate \(x\) by the class of \(a\in A\). Its prescribed loop at
+a length-\(l\) cycle translates by
+\(t_b^{-1}\sum_{j=0}^{l-1}g^ja\). The constant diagonal element of
+\(C\) in the changed coordinates is \(c_b=t_b^{-1}a\).
+Left translation of an array by this kernel element inserts
+\(c_{gb}\) at the edge \(b\). Collecting these translated coefficients
+around the loop gives exactly
+\(t_b^{-1}\sum_{j=0}^{l-1}g^ja\).
+Thus translation by the diagonal element implements the change in
+the prescription, and its norm is \(na\). This proves
+\(\phi_g(x+a)=\phi_g(x)+na\) in the target torsor \(A(g)\).
+It uniquely extends to an affine isomorphism from the \(n\)-fold
+contracted sum of the source torsor: choose a diagonal basepoint,
+then extend equivariantly under \(A(g)\).
+No cancellation by \(n\) is involved.
+
+Conjugate an array by any lift of \(k\in G\) in \(E^\uparrow\).
+The cycles are transported by \(k:X\to X\), and the loops are
+conjugated by edges over \(h(k,b)\in H\). The defining orbit then
+matches the prescription for \(k\cdot x\), since
+\(h(k,b)=t_{kb}^{-1}kt_b\). Passing to the genuine norm extension
+gives its correct conjugation operation.
+
+For the \(r\)-th power of the array, each old cycle of length \(l\)
+decomposes into \(\gcd(l,r)\) cycles of length \(l/\gcd(l,r)\).
+The new loop is the old loop raised to \(r/\gcd(l,r)\), with
+the appropriate starting point. This agrees with the prescription
+for \(P_r(x)\) by composition of power maps and conjugation
+compatibility. These equalities on diagonal basepoints give the
+equalities on contracted sums, since the coefficient action and
+the affine norm of each map are the same in source and target.
+\end{proof}
+
+\section{Verification of the subgroup group law}
+
+The fibre isomorphisms are not enough: a coarse object contains
+\emph{actual central group laws} on all subgroup quotients.
+We now check this remaining requirement, after the genuine norm
+pushout. In particular we never infer multiplication in a smaller
+coinvariant group merely from multiplication in a larger one.
+
+Fix \(U\leq G\) and write \(B=A(U)\) and \(D=S(U)\).
+This is an actual central extension given in the abstract data.
+The central group \(E^{\mathrm{tr}}(U)\) is obtained by pushing
+\(E^\uparrow|_U\) out by \(C\xrightarrow{N}A\to B\).
+
+Decompose \(X\) into \(U\)-orbits. Fix one orbit \(Y\), basepoint
+\(a\), stabilizer \(U_a\), and choose \(u_b\in U\) taking \(a\) to
+\(b\in Y\), with \(u_a=1\). Put
+\[
+ H_a=t_a^{-1}U_a t_a,\qquad
+ \tau_b=t_b^{-1}u_b t_a\in H .
+\]
+Choose lifts \(p_b\in E_H\) of \(\tau_b\), with \(p_a=1\).
+There is an actual extension homomorphism
+\begin{equation}\label{eq:fa}
+ f_a:E_H|_{H_a}\longrightarrow D|_{U_a}.
+\end{equation}
+Indeed first use its central-coinvariant quotient, identify
+that with \(S(H_a)\) by the coarse isomorphism on \(H\), and
+then use the coarse conjugation/inclusion homomorphism into \(S(U)\).
+On bases this map is \(k\mapsto t_a k t_a^{-1}\);
+on kernels it is \(c\mapsto t_a c\bmod B\). This uses condition
+(vi) in Drinfeld's definition, which supplies exactly this
+homomorphism. It does not require any original noncentral
+extension above \(U\).
+
+For an array \(v\) over \(u\in U\) form the new edges
+\begin{equation}\label{eq:transport}
+ w_b=f_a(p_{ub}^{-1}v_b p_b),\qquad b\in Y.
+\end{equation}
+Their components are \(u_{ub}^{-1}u u_b\in U_a\).
+Thus they form the ordinary array extension of \(U\) induced from
+\(D|_{U_a}\) with the path representatives \(u_b\). Its kernel
+is \(B^Y\) with permutation action because \(D\) is central.
+The map \eqref{eq:transport} is a homomorphism over \(U\):
+path lifts cancel when edges are multiplied, by
+\eqref{eq:arrays}.
+
+Pass on each orbit to the sum pushout of this new array extension,
+with kernel \(B\), and take the Baer sum of the resulting extensions
+over \(U\) for all its orbits. Call this genuine central extension
+\(D'\). The homomorphism just constructed from \(E^\uparrow|_U\)
+to \(D'\) induces on kernel elements
+\[
+ c_b\longmapsto t_a\tau_b^{-1}c_b
+   =u_b^{-1}t_b c_b \equiv t_b c_b\pmod B.
+\]
+Summing over all edges and orbits is exactly \(N(c)\bmod B\).
+Hence we have a homomorphism
+\begin{equation}\label{eq:isocentral}
+ E^{\mathrm{tr}}(U)\longrightarrow D'
+\end{equation}
+fixing kernel \(B\) and quotient \(U\), and therefore an
+isomorphism (it is bijective on each fibre). This is the point
+at which the norm is essential.
+
+In the genuine central extension \(D\), choose lifts \(T_b\) of
+\(u_b\), with \(T_a=1\) for each orbit. There is a homomorphism
+from \(D\) to its associated orbit-array extension given by
+\begin{equation}\label{eq:ordinary}
+ z\longmapsto (T_{ub}^{-1}zT_b)_{b\in Y}
+ \qquad(z\in D\text{ over }u).
+\end{equation}
+The products telescope; its kernel map is constant across \(Y\),
+by centrality. After the sum pushouts and the Baer sum over
+the orbits, it gives \(D\to D'\) taking a kernel element to \(n\)
+times itself.
+
+It remains to compare this homomorphism with the already
+defined coarse fibre map, since agreement merely on extension
+classes would not suffice. Take \(s\in S_u\), with image \(z\in D\).
+Choose an array over \(u\) with the prescribed loops from
+Section 3. At a length-\(l\) cycle starting at \(b\in Y\), its
+transported loop \eqref{eq:transport} is
+\[
+ f_a\big(p_b^{-1}(v_{u^{l-1}b}\cdots v_b)p_b\big).
+\]
+The defining coarse orbit is transported by \(\tau_b^{-1}\), then
+\(t_a\); its image in \(D\) is precisely the image of
+\(u_b^{-1}\cdot P_l(s)\), because
+\[
+ t_a\tau_b^{-1}t_b^{-1}=u_b^{-1}.
+\]
+The compatibility of powers and conjugation with the genuine
+central group \(D\) identifies this image with
+\(T_b^{-1}z^lT_b\). This is an equality of actual elements:
+the central kernel acts trivially by conjugation in \(D\).
+On the other hand, the loop product of the array
+\eqref{eq:ordinary} is the same element \(T_b^{-1}z^lT_b\),
+by telescoping. Two arrays with the same loop products are
+conjugate by the array kernel \(B^Y\), by the cycle argument
+of Section 3. They become equal in the sum pushout, which is
+central over \(U\).
+
+This holds on every orbit, so the genuine homomorphism \(D\to D'\)
+just constructed agrees, via \eqref{eq:isocentral}, with the map
+on subgroup fibres induced by \(\phi\). In particular \(\phi\)
+descends to the actual homomorphism \(D\to E^{\mathrm{tr}}(U)\)
+with kernel multiplier \(n\). Equivalently it induces a group
+isomorphism from the \(n\)-fold Baer sum of \(D\) to
+\(E^{\mathrm{tr}}(U)\). Explicitly, a tuple \((z_1,\ldots,z_n)\)
+in a common fibre can be written \(z_i=a_i z\), \(a_i\in B\);
+its image is \((\sum_i a_i)\phi(z)\).
+A new choice of \(z\) changes the two terms by opposite amounts
+because the multiplier is \(n\). This gives a well-defined,
+multiplicative map bijective in each contracted-sum fibre.
+It is the fibre isomorphism of Lemma~\ref{lem:fibres} followed
+by subgroup quotient.
+
+As \(U\) was arbitrary, all the subgroup group laws are preserved.
+With Lemma~\ref{lem:fibres}, this proves
+\(nS\simeq\coarse(E^{\mathrm{tr}})\), hence
+Theorem~\ref{thm:transfer}. \(\square\)
+
+\section{Removing the normalizer hypothesis}
+
+\begin{proof}[Proof of Corollary~\ref{cor:equiv}]
+The proof of transfer only used finiteness of \(X=G/H\); in particular
+each permutation cycle is finite even if \(g\in G\) has infinite
+order. Let \(P\leq\Delta\) run over the Sylow subgroups of its
+finite action image and take \(H_P\) to be their preimages in
+\(G\). Their indices are \([\Delta:P]\).
+Every \(P\) is cyclic, so Drinfeld's Proposition C.2.3(b)
+already applies to \(H_P\) acting on \(A\): all subgroups of its
+action image \(P\) have normalizer \(P\).
+Thus \(S|_{H_P}\) is represented by an actual extension.
+Theorem~\ref{thm:transfer} shows that \([\Delta:P]S\) is represented
+by an actual transfer extension for each \(P\).
+
+The greatest common divisor of the indices \([\Delta:P]\) is
+one, so an integral B\'ezout combination of the resulting genuine
+extensions, using Baer-sum inverses for negative coefficients,
+has coarse object isomorphic to \(S\). For trivial \(\Delta\) use
+Drinfeld's original proposition directly. We obtain essential
+surjectivity, while full faithfulness is the existing part (a)
+of that proposition.
+\end{proof}
+
+The removal is a strict relaxation of the stated sufficient
+hypotheses. For example let
+\[
+ \Delta=\langle a,b:a^3=b^4=1,\ bab^{-1}=a^{-1}\rangle
+       \simeq C_3\rtimes C_4 .
+\]
+Both Sylow subgroups are cyclic. But \(\langle b^2\rangle\)
+is central, whereas \(\langle b\rangle\) has normalizer only
+\(\langle b\rangle\): conjugation by any nontrivial element
+of \(\langle a\rangle\) sends \(b\) outside \(\langle b\rangle\).
+Thus the nested nontrivial 2-subgroups
+\(\langle b^2\rangle\subset\langle b\rangle\) have different
+normalizers. Corollary~\ref{cor:equiv} applies to any module
+with this action image, including faithful finite modules.
+No new finite-group classification is asserted here.
+
+\section{Coarse objects without genuine realizations}
+
+We prove the essential-surjectivity converse itself, not merely a
+failure to lift a prescribed morphism. For a prime \(p\), put
+\(V=\bbF_p x\oplus\bbF_p y\), \(G=(V,+)\), \(z=x+y\), and
+\(A=\bbF_p f\oplus V\). Let \(g\in G\) act by \(f\mapsto f+g\),
+fixing \(V\) pointwise. This is a faithful action and
+\((g-1)A=\bbF_p g\) for \(g\ne0\).
+
+\begin{lemma}\label{lem:plane}
+For every prime \(p\) there exists an object of \(\Ex'(V,A)\)
+outside the essential image of \(\coarse\).
+\end{lemma}
+
+\begin{proof}
+For every line \(L\subset V\) choose a generator \(t_L\),
+including \(x,y,z\) on their respective lines. Take the genuine
+extension of \(L\) by \(A\) with generator \(T_L\) acting as
+\(t_L\) and \(p\)-th power zero in the additive kernel, except
+that \(T_{\langle z\rangle}^{p}=x\). These extensions exist:
+start with \(A\rtimes\mathbb Z\) for this action and identify the
+\(p\)-th power with the assigned, invariant kernel element.
+The resulting quotient has the stated kernel and base, as the
+relation projects to \(p\mathbb Z\) and is central.
+
+Take the cyclic coarse object of each of these genuine extensions,
+identifying their identity fibres with \(A\). At a nonzero
+\(g=i t_L\), \(1\leq i<p\), take the orbit of \(T_L^i\) as the
+chosen basepoint. Let \(G\) act on these fibres by its coefficient
+action fixing the chosen basepoints, and use the actual cyclic
+power maps on each line. Conjugation and powers are compatible:
+every element of \(G\) commutes with the line action, fixes the
+assigned power and so acts on the line extension fixing \(T_L\).
+For elements of \(L\) this agrees with its conjugation action
+on the coarse fibres. The sole additional subgroup law is over
+\(G\) itself: choose the split central extension by \(A(G)=A/V\),
+with those chosen points as section. Every projection from a line's
+central quotient to it respects the law because the only carry
+in the chosen lifts is the assigned power, which belongs to \(V\).
+Conjugation and powers on this quotient are therefore the split
+ones, including powers landing in the identity fibre. All
+conjugated inclusions respect the laws by the same argument.
+We have constructed the entire coarse object, not unrelated
+power assignments on distinct generators of the same line.
+
+Suppose a genuine extension realizes it. Choose lifts \(X,Y\) of
+the prescribed orbits over \(x,y\). Their \(p\)-th powers are one.
+Since conjugation by \(x\), respectively \(y\), fixes the
+prescribed orbit of \(Y\), respectively \(X\), their commutator
+belongs to both \((y-1)A\) and \((x-1)A\). The intersection is zero,
+so \(X,Y\) commute. All lifts of \(z\) have the form \(aXY\) and
+their \(p\)-th powers in \(A\) belong to \(N_z A\), for
+\(N_z=1+z+\cdots+z^{p-1}\) acting on the module.
+Writing \(z=1+(z-1)\) as an operator, with \((z-1)^2=0\),
+gives \(N_z=0\) for odd \(p\), and \(N_z=z-1\) for \(p=2\).
+Thus the image is zero or \(\bbF_2z\), respectively.
+It cannot contain \(x\), the required \(p\)-th power of a lift
+in the prescribed orbit of \(z\). Contradiction.
+\end{proof}
+
+\begin{lemma}[Inflation]\label{lem:inflate}
+Let \(\pi:B\twoheadrightarrow G\) be surjective; give \(A\) the
+inflated action. Any coarse object on \(G\) inflates to one on \(B\).
+If the inflated object has a genuine realization, the original
+object does also.
+\end{lemma}
+\begin{proof}
+Over \(b\) use the fibre over \(\pi(b)\); the operations inflate and
+the central law over \(U\leq B\) is the pullback of the law over
+\(\pi(U)\). In particular \(A(U)=A(\pi(U))\).
+If a genuine \(B\)-extension realizes this data, write \(K=\ker\pi\).
+Above \(k\in K\) take the orbit corresponding to the identity
+origin in \(S_1\); since \(k\) acts trivially it is a singleton
+orbit in the extension, hence specifies an actual lift. The
+central law on \(K\) makes these lifts a subgroup projecting
+isomorphically to \(K\). Conjugation compatibility makes it
+normal. Divide the extension by this subgroup, retaining \(A\).
+For \(b\) and \(bk\) the chosen lift of \(k\) transports the
+prescribed orbits compatibly: the central law for \(\langle b,k\rangle\)
+is the one pulled back from \(\langle\pi(b)\rangle\), and its
+coefficient coinvariants are exactly \(A(\pi(b))\), the original
+fibre coefficient group. Thus the quotient identifies the
+correct fibres and their operations. For subgroup laws take the
+full preimages of subgroups of \(G\) and divide by the same
+chosen lifts; the inflated law descends to the specified law.
+The quotient realizes the original object.
+\end{proof}
+
+To pass from a subgroup to a larger group we require a genuinely
+coarse version of coinduction. Ordinary coinduction of genuine
+extensions alone would not give the negative direction.
+
+\begin{lemma}[Coarse induction]\label{lem:coind}
+Let \(H\leq G\) have finite index and \(A_0\) be an abelian
+\(H\)-module. Every object \(S\) of \(\Ex'(H,A_0)\) induces an
+object of \(\Ex'(G,\Coind_H^G A_0)\). A genuine realization of the
+induced object would give one of \(S\).
+\end{lemma}
+\begin{proof}
+As before let \(X=G/H\), with representatives \(t_b\). At \(b\in X\)
+write \(G_b=t_bHt_b^{-1}\) and \(A_b,S^b\) for the transported
+module and coarse object on \(G_b\). For \(g\in G\) the transport
+from \(b\) to \(gb\) uses \(h(g,b)=t_{gb}^{-1}gt_b\) acting on
+the original coefficients and coarse data, so these transports
+compose strictly. The coefficient module \(C=\prod_b A_b\)
+with permutation and transport action is coinduced. Define
+the fibre \(Y_g\) to be the product over \(g\)-cycles in \(X\) of
+\[
+ S^b_{g^l},
+\]
+one start \(b\) per cycle of length \(l\); changing start uses
+the given transport. This is consistent because \(g^l\) fixes
+its own coarse fibre. Transporting and adding coefficients
+around each cycle identifies
+\(C(g)=C/(g-1)C\) with the product of the groups
+\(A_b/(g^l-1)A_b\), so \(Y_g\) is a torsor under \(C(g)\).
+Conjugation transports cycles and factors.
+
+For a positive \(r\)-th power, an old cycle of length \(l\)
+splits into \(d=\gcd(l,r)\) new cycles. On each new cycle take
+the old coarse point transported to its start and apply its
+\(r/d\)-th power, with target \((g^r)^{l/d}\).
+Composition is successive cycle subdivision and composition
+of powers on \(S\). To check norm-affinity, it suffices by
+additivity to start with a coefficient supported at a selected
+old basepoint \(b\). In the new cycle at \(g^s b\), \(0\le s<d\),
+the terms of \(1+g+\cdots+g^{r-1}\) contributing to it are
+the \(g^j\) with \(j\equiv s\bmod d\). Transporting to \(g^s b\)
+by steps of \(g^r\) replaces each corresponding exponent by
+\(s+k l\), modulo \(r l/d\). The residues \(k\bmod r/d\) exhaust
+all possibilities once, since \(l/d\) is coprime to \(r/d\).
+Thus the new coefficient is exactly the norm of \(g^l\) of
+length \(r/d\), after transport, as required. Conjugation
+commutes with this subdivision.
+
+We construct the central group law over each \(U\leq G\).
+For a \(U\)-orbit \(Y\) with base \(a\), write
+\(U_a=U\cap G_a\), \(B_a=A_a(U_a)\), and choose paths \(u_b\in U\)
+from \(a\) to \(b\in Y\). The coarse datum \(S^a\) supplies
+an actual central extension \(D_a=S^a(U_a)\).
+Form the ordinary array extension of \(U\) whose edges over \(u\)
+are lifts in \(D_a\) of \(u_{ub}^{-1}u u_b\).
+Push out its kernel \(B_a^Y\) by the sum map to \(B_a\).
+Take the fibre product over \(U\) of these extensions for all
+orbits \(Y\). This is a central extension with kernel
+\(\prod_a B_a=C(U)\), the last identification by ordinary
+transport and sum on each orbit.
+
+Identify its fibre over \(u\in U\) with the further
+coinvariant torsor from \(Y_u\) as follows. Transport each coarse
+label at the start \(b\) of a length-\(l\) \(u\)-cycle
+by \(u_b^{-1}\), then project into the actual \(D_a\) over
+\(u_b^{-1}u^lu_b\). Choose edges in the \(D_a\)-array extension
+whose loop product equals this element. This is possible
+by the closing-edge construction. Different choices differ
+by central factors with zero sum around each cycle; their
+images in the sum pushout agree. Changing cycle start cyclically
+conjugates its prescribed loop by a lift in \(D_a\), which
+gives the same array class. Thus the resulting map is well-defined.
+Its affine coefficient map is exactly \(C(u)\to C(U)\), by
+transport and sum around cycles. This map is surjective, so the
+induced map on the further coinvariant torsors is bijective.
+Transport the actual central group law along this identification.
+
+We verify all compatibility and choice issues. Changing a path
+to \(u_b d_b\) with \(d_b\in U_a\) transforms an array edge
+by left multiplication by a lift of \(d_{ub}^{-1}\) and
+right multiplication by a lift of \(d_b\), with consistent
+inverse choices. This is a group isomorphism by telescoping,
+and transports loop products by exactly the corresponding
+conjugation. It fixes the coefficient quotient. Changing base
+\(a\) to \(a'\) along a path \(p\in U\) transports \(D_a\)
+by conjugation to \(D_{a'}\), replaces \(u_b\) by \(u_bp^{-1}\),
+and uses the preceding path independence (one may renormalize
+the base path). Consequently the law is independent of choices.
+External conjugation by \(g\in G\) transports all orbits,
+paths, subgroup data and loop labels by \(g\). For internal
+conjugation by \(u\in U\), the loop of an array conjugated by
+a lift of \(u\) is the earlier loop conjugated by its corresponding
+\(u\)-edge. This agrees with the coarse transport action after the
+central projection. Powers likewise agree by the cycle-subdivision
+formula, now for actual array powers. These verify the conjugation
+and power requirements on the central laws.
+
+Finally let \(W\leq U\). Refine a \(U\)-orbit \(Y\) into \(W\)-orbits
+\(O\) with bases \(b_O\); choose \(v_b\in W\) carrying \(b_O\) to
+\(b\in O\), and \(p_O\in U\) carrying \(a\) to \(b_O\).
+By independence choose the \(U\)-paths to be \(u_b=v_b p_O\).
+For \(w\in W\), the \(U\)-edge component is
+\[
+ u_{wb}^{-1}wu_b=p_O^{-1}(v_{wb}^{-1}wv_b)p_O.
+\]
+Consequently the genuine central extension of \(W_{b_O}\) from
+the \(W\)-law maps homomorphically into \(D_a\) by transport
+through \(p_O^{-1}\) and inclusion (condition (vi)).
+Apply this map to each edge and concatenate across the \(W\)-orbits.
+It respects array multiplication and sends sums on kernel
+coordinates to the given projection \(C(W)\to C(U)\).
+It therefore descends through the sum pushouts. The loop products
+are exactly the prescribed \(U\)-loops because
+\(u_b^{-1}=p_O^{-1}v_b^{-1}\).
+The resulting actual homomorphism is the required quotient map
+on the coarse fibres. This proves compatibility for inclusions
+and, with the preceding external conjugation, for all conjugated
+inclusions. All axioms (i)--(vi) are now verified.
+
+Restrict the induced object back to \(H\) and push out by
+evaluation \(C|_H\to A_0\) at \(H\in X\).
+For every \(U\leq H\) that coset is a singleton orbit, and all
+the constructions on that factor reduce to the original data
+of \(S\). In particular the pushout coarse object is isomorphic
+to \(S\), respecting its central laws as well. If a genuine
+extension realizes the induced object, restrict and push it out
+by this coefficient map; the result realizes \(S\). 
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:sharp}]
+The implications from cyclic Sylows to equivalence and to
+universal essential surjectivity are Corollary~\ref{cor:equiv}
+and the fact that all action images of a finite group with cyclic
+Sylows again have cyclic Sylows. Conversely let \(P\) be a
+noncyclic Sylow \(p\)-subgroup of \(G\). By the Burnside basis
+theorem its Frattini quotient has a quotient \(C_p^2\).
+Lemmas~\ref{lem:plane} and \ref{lem:inflate} give a missing coarse
+object for \(P\), and Lemma~\ref{lem:coind} gives one for \(G\).
+All modules involved are finite. If necessary, make the action
+faithful by adjoining a finite faithful regular permutation
+module and taking the product with its split coarse object
+(fibrewise products, and fibre products of central subgroup
+extensions over the base). Projection to the first coefficient
+summand preserves genuine realizability, so the product cannot
+lift either. Thus condition (4) fails when a Sylow is noncyclic.
+\end{proof}
+
+The same inflation reflection applies to any prescribed quotient
+of an arbitrary group onto a finite bad action group, when allowed
+to vary the pulled-back coefficient module. This conclusion is
+about the existence of missing abstract objects. In particular
+even \(C_2^2\) has a counterexample to universal essential
+surjectivity; a classification of universal \emph{fullness}
+is logically separate. A locally trivial first cohomology
+class may witness failure of faithfulness without any missing
+object (cf.\ \cite[Remark C.2.4]{drinfeld} and
+\cite[Remark 3.6]{dz}); the present negative construction
+instead gives a missing object independently of that phenomenon.
+
+\section*{Research direction and use of generative AI}
+An Ju set the research direction and selected the problem area.
+OpenAI's ChatGPT and Codex tools were used extensively for literature
+searches, formulation of the results, development of proofs,
+drafting, and revision. The mathematical arguments and text were
+generated primarily by AI. Separate AI-assisted checks are not
+human peer review or formal proof verification.
+
+\begin{thebibliography}{9}
+\bibitem{drinfeld}
+V. Drinfeld, \emph{On the pro-semisimple completion of the fundamental
+group of a smooth variety over a finite field},
+Adv. Math. \textbf{327} (2018), 708--788;
+\href{https://arxiv.org/abs/1509.06059}{arXiv:1509.06059}, especially
+Appendix C, Proposition C.2.3 and Remark C.2.5.
+
+\bibitem{ce}
+H. Cartan and S. Eilenberg, \emph{Homological Algebra},
+Princeton University Press, 1956, Ch. XII, \S\S 9--10.
+
+\bibitem{dz}
+R. Dvornicich and U. Zannier, \emph{Local-global divisibility of rational
+points in some commutative algebraic groups},
+Bull. Soc. Math. France \textbf{129} (2001), 317--338,
+Remark 3.6.
+\end{thebibliography}
+\end{document}

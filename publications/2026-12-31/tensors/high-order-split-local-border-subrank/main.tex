@@ -1,0 +1,315 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Fb}{\overline{\mathbb F}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Qb}{\underline{\mathsf Q}}
+\newcommand{\Qo}{\mathsf Q}
+\newcommand{\D}{\mathsf D}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\GL}{\operatorname{GL}}
+\title{Border-subrank additivity for high-order split-local algebra products}
+\author{}
+\date{Research note (2026) --- not peer reviewed}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $A=\prod_{c=1}^{m} A_c$ be a product of finite-dimensional split-local algebras over an arbitrary field, with radical nilpotency bounds $J_c^{e_c}=0$ and $e=\max_c e_c$. We prove that the ordinary and geometric border subranks of the $k$-input multiplication tensor both equal $m$ when $k\ge 2e-1$, with no assumption of commutativity or Frobenius duality. For commutative Frobenius products, the same equality holds for the symmetric $K$-linear form, $K\ge\max(2,2e-1)$, whenever $K$ is even, the characteristic is two, or $K\ge 2e$. The proof applies the known multidimensional Cauchy--Binet/common-independence obstruction to a scalar-position intersection in the radical expansion. A fixed contraction of target slots removes the parity obstruction in the noncritical odd orders. The certificate is a polynomial identity on all restrictions, hence on their Zariski closure, and is valid in small characteristics without factorial normalization. At critical odd order $K=2e-1\ge3$, a contraction-determinant multiplicity condition further gives the universal upper bound $\lfloor3m/2\rfloor$ and yields exact equality for one or two components by a scalar-collision contradiction. For three-slot scalar-majority lists, extremal flag rigidity improves the upper bound to $\lfloor(3m-1)/2\rfloor$. General critical odd product additivity beyond two components is not established.
+\end{abstract}
+
+\section{Introduction}
+Subrank and border subrank measure the number of independent scalar products which can be extracted from a tensor, by ordinary restrictions and by their limits respectively. They are among the basic tensor invariants introduced in Strassen's work on bilinear complexity \cite{strassen}. Additivity of border subrank under direct sums is a significant question in this setting. In their study of higher-order structure tensors, Chang, Gesmundo and Zuiddam \cite[Sec.~3.1]{cgz} explicitly discuss the direct-sum lower bound for border subrank of local algebra summands, and report no known example of strictness at the date of their manuscript. Their local socle-degree argument yields, for a commutative local algebra over $\C$ of socle degree $s$ and socle dimension $r$, border subrank one at $k\ge 2s+1$, and also at $(k,r)=(2s,1)$; it yields an upper bound of two at $k=2s$. These local statements and their instability mechanism are important prior results. They do not by themselves yield an upper additive bound for borders of arbitrary products of local factors.
+
+We obtain equality for substantial product regimes by a polynomial certificate rather than by normalizing a degeneration. The certificate uses the classical first hyperdeterminant of Cayley. Amanov and Yeliussizov \cite{ay} study its rank implications. In the formulation most directly relevant to the present work, Ganz \cite[Sec.~10.1, Lem.~10.2 and Cor.~10.3]{ganz} proves the common-independent-column bound for geometric border subrank, using the multidimensional Cauchy--Binet formula (also Barvinok \cite{barvinok}) with the first index fixed, including the characteristic-two case. The determinant and common-independence theorem are thus known; the contribution here is the application to products of split-local algebras through the scalar-position intersection of radical expansions and the contraction needed for the remaining noncritical parity. The critical odd analysis then uses the determinant polynomial of a variable contraction, actual saturated scalar spaces, and valuation constraints on collided lines and flags. We make no claim of having introduced that invariant or of an all-arity direct-sum theorem.
+
+\paragraph{Notation.}
+For a field $\F$ and a tensor $T\in V_1\otimes\cdots\otimes V_d$, write $\Qo_\F(T)$ for its ordinary subrank: the largest $q$ with a restriction to
+\[
+ \D_{d,q}=\sum_{h=1}^q e_h^{\otimes d}\in (\F^q)^{\otimes d}.
+\]
+Here a restriction applies independent linear maps from the $V_j$ to $\F^q$. Write $\Qb(T)$ for the geometric border subrank, using Zariski closure of the restriction image over $\Fb$. In particular the polynomial identities below apply to all maps defined over $\Fb$, not merely the finite set of maps over a finite base field.
+
+Let $A=\prod_{c=1}^m A_c$, where $m\ge1$, each $A_c$ is finite-dimensional and split local, with unit $1_c$, two-sided radical $J_c$, residue algebra $A_c/J_c=\F$, and $J_c^{e_c}=0$. Put $e=\max_c e_c$. In the noncommutative case we use the ordered $k$-input product tensor $M_{A,k}$, with $k$ input modes and one separate output. In the commutative Frobenius case we use the $K$-linear form
+\[
+ F_{A,K}(u_1,\ldots,u_K)=\sum_{c=1}^m
+ \lambda_c(u_{1,c}\cdots u_{K,c}),
+\]
+where each $\lambda_c$ is a fixed nondegenerate Frobenius functional. This form is tensor-equivalent to $(K-1)$-input multiplication using the Frobenius pairings to identify its output with a dual input.
+
+\begin{theorem}[Ordered associative multiplication]\label{thm:assoc}
+For every field $\F$, every such product of split-local associative algebras, and every $k\ge 2e-1$,
+\[
+ \Qo_\F(M_{A,k})=\Qb(M_{A,k})=m.
+\]
+There is no commutativity, Frobenius, or parity hypothesis.
+\end{theorem}
+
+\begin{theorem}[Symmetric Frobenius form]\label{thm:frob}
+For every field $\F$ and product of split-local commutative Frobenius algebras as above, assume $K\ge\max(2,2e-1)$. If any of the following holds:
+\begin{enumerate}
+ \item $K$ is even;
+ \item $\operatorname{char}\F=2$;
+ \item $K\ge2e$,
+\end{enumerate}
+then
+\[
+ \Qo_\F(F_{A,K})=\Qb(F_{A,K})=m.
+\]
+\end{theorem}
+
+Thus, for the determinant-intersection proof alone, the remaining parity/arity case is $K=2e-1$ odd in characteristic different from two. This is a limitation of the proof for products; it is not an assertion that every local case or every special product in that regime is unknown. For instance the local commutative Frobenius case over $\C$ at the critical order is covered by the socle-one result of \cite[Prop.~3.1]{cgz} when the bound is its actual nilpotence index. Our result concerns product equality over arbitrary fields in the specified ranges. The critical-order refinements are stated and proved separately in Theorem~\ref{thm:critical}.
+
+\section{Determinant certificate for common independence}
+For $Y\in(\F^q)^{\otimes d}$ set
+\begin{equation}\label{eq:cayley}
+ C_{d,q}(Y)=\sum_{\sigma_2,\ldots,\sigma_d\in S_q}
+ \left(\prod_{j=2}^d\operatorname{sgn}(\sigma_j)\right)
+ \prod_{i=1}^q Y_{i,\sigma_2(i),\ldots,\sigma_d(i)}.
+\end{equation}
+For even $d$ this is Cayley's first combinatorial hyperdeterminant, not the discriminant hyperdeterminant of general tensor formats. The normalization with the first permutation fixed gives
+\begin{equation}\label{eq:unit}
+ C_{d,q}(\D_{d,q})=1
+\end{equation}
+in every field; it involves no $q!$ denominator.
+
+\begin{lemma}[Known multidimensional Cauchy--Binet identity]\label{lem:cb}
+Suppose $d\ge2$ is even or $\operatorname{char}\F=2$. Given any pure-tensor list
+\[
+ Y=\sum_{s\in E} v_{1s}\otimes\cdots\otimes v_{ds},
+ \qquad v_{js}\in\F^q,
+\]
+let $V_j(S)$ consist of the columns $v_{js}$ for $s\in S$ in a common ordering. Then
+\begin{equation}\label{eq:cb}
+ C_{d,q}(Y)=\sum_{\substack{S\subseteq E\\ |S|=q}}\prod_{j=1}^d\det V_j(S).
+\end{equation}
+\end{lemma}
+\begin{proof}
+We recall the proof for the characteristic and parity details; see \cite[Lem.~10.2]{ganz} and \cite{barvinok}. Expand the $q$ entries in each product in \eqref{eq:cayley}. An ordered selection $s_1,\ldots,s_q$ has contribution
+\[
+ \left(\prod_{i=1}^q v_{1s_i}(i)\right)
+ \prod_{j=2}^d\det[v_{js_1}\ \cdots\ v_{js_q}].
+\]
+A repeated index gives identical columns and hence zero. For distinct indices, fix the common ordering of $S=\{s_1,\ldots,s_q\}$. Permuting this ordering by $\tau$ multiplies the last $d-1$ determinants by $\operatorname{sgn}(\tau)^{d-1}$, equal in $\F$ to $\operatorname{sgn}(\tau)$ under our hypothesis. Summing the first-coordinate products with these signs supplies $\det V_1(S)$. This proves \eqref{eq:cb} without division, including in characteristic two.
+\end{proof}
+
+In particular, if a given expression of a source tensor admits no $q$-element sublist independent in all modes, its arbitrary $q$-label restriction maps make every summand in \eqref{eq:cb} zero. The polynomial therefore vanishes on the whole restriction image and on its Zariski closure, but by \eqref{eq:unit} does not vanish on the unit tensor. This is the common-independence obstruction of \cite[Cor.~10.3]{ganz}. Our application requires showing a structural dependence in each such sublist, not simply bounding the number of pure terms.
+
+\section{An intersection criterion with fixed target contractions}
+\begin{lemma}[Scalar-position intersection]\label{lem:intersection}
+Let the elementary pure-tensor terms in a $K$-slot source tensor be partitioned into $m$ component lists. For each component $c$ and slot $j$ in a fixed set of multiplication slots $M$, designate one vector $a_{cj}$ in that slot space. Each pure term of $c$ has a subset of \emph{scalar positions} at which it contains the designated vector; its coefficient may be kept separately. All other vectors may vary freely among terms.
+
+Suppose that for some retained slot set $P$, $d=|P|\ge2$ is even or $\operatorname{char}\F=2$, and within each component any two elementary terms have scalar-position sets whose intersections with $P$ intersect. Then the geometric border subrank of the source is at most $m$.
+\end{lemma}
+\begin{proof}
+Let $q>m$, and consider all ordinary restrictions to $q$ labels over $\Fb$. Restriction maps act on designated vectors in the same way for every term of the same component. Contract every unretained target slot with the fixed covector
+\[
+ \mathbf{1}_q^*=\sum_{h=1}^q e_h^*.
+\]
+This sends $\D_{K,q}$ to $\D_{d,q}$ and is a linear map on entire target tensors. Every surviving elementary term of the contracted restriction is again pure, with its scalar-position vectors unchanged in retained slots. Scalars from the original coefficients and from the contraction can be included as overall coefficients or absorbed into one column; this does not affect proportionality of repeated scalar columns.
+
+Any $q$ selected terms contain two from the same component. These two have a common retained scalar position by hypothesis, so the corresponding two columns in that mode are proportional. Their mode determinant in \eqref{eq:cb} is zero. Every summand therefore vanishes. By \eqref{eq:unit}, the polynomial on the original $q$-label tensor obtained by first contracting and then evaluating $C_{d,q}$ vanishes on the restriction image and its closure, but not on $\D_{K,q}$. Thus $q$ is impossible as geometric border subrank.
+\end{proof}
+
+A convenient sufficient test for the intersection premise is that each pair of terms in a component has together strictly more scalar positions in $P$ than the cardinality of those positions available. In particular a strict scalar majority in the retained slot set works. The proof of Lemma~\ref{lem:intersection} is simply application of the known determinant obstruction to this fixed-position structure. The contraction is performed on the actual target tensors, so no arity descent of hypothetical counterexamples, no Laurent curve normalization, and no boundedness of the restriction matrices are needed.
+
+\section{Proof of the product theorems}
+Fix, in each factor, a basis with $1_c$ and a basis of $J_c$. This exists because the residue algebra is the ground field: $A_c=\F 1_c\oplus J_c$ as vector spaces. After extension to $\Fb$ the radical subspace stays nilpotent with quotient $\Fb$. It remains local, since an element with nonzero scalar residue is a unit by a finite geometric series, and elements of the nilpotent ideal are nonunits. Frobenius pairings remain nondegenerate. Thus we may prove the polynomial upper bounds over $\Fb$ with the same nilpotence indices.
+
+In a basis expansion of either source structure tensor, any term with at least $e_c$ radical factors in the multiplication slots vanishes. To see this in the noncommutative case as well, the ordered product of $e_c$ radical elements, even interspersed with arbitrary algebra factors, lies in $J_c^{e_c}=0$ because $J_c$ is a two-sided ideal. Every remaining term has the unit basis covector in all its scalar positions. In each slot that vector is fixed for a given component and not dependent on the other basis choices. This is exactly the setup of Lemma~\ref{lem:intersection}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:assoc}]
+Expand the ordered $k$-input multiplication tensor componentwise. A surviving pure term has at least $k-e_c+1$ scalar positions among the $k$ inputs. Its output may be an arbitrary vector; it does not need to be scalar. By $k\ge2e-1$, we have
+\[
+ 2(k-e_c+1)>k.
+\]
+Thus any two terms in the same component share an input scalar position.
+
+When $K=k+1$ is even or the characteristic is two, retain all modes. Lemma~\ref{lem:intersection} applies directly, with the intersection within inputs. When $K$ is odd and the characteristic differs from two, contract the separate output slot with $\mathbf{1}_q^*$. The remaining $k$ input modes are even in number and retain all scalar positions, so the same lemma applies. We have proved $\Qb(M_{A,k})\le m$ in every case.
+
+To attain $m$ over $\F$, in each component send its own selected input label to the unit in every input, all other labels to zero, and use the output functional which sends that unit to one. Combine across components into independent output coordinates. This is exactly $\D_{K,m}$, proving both equalities.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:frob}]
+The form expansion gives each surviving term at least $K-e_c+1$ scalar positions among all $K$ slots, as there is no separate output in the Frobenius presentation. Under $K\ge2e-1$,
+\[
+ 2(K-e_c+1)>K.
+\]
+If $K$ is even or the characteristic is two, retain all slots in Lemma~\ref{lem:intersection}.
+
+If $K$ is odd, the characteristic differs from two, and $K\ge2e$, contract any one slot with $\mathbf{1}_q^*$. Each remaining term has at least $K-e_c$ scalar positions among the $K-1$ retained even number of modes. These sets pairwise intersect since
+\[
+ 2(K-e_c)>K-1\qquad (K\ge 2e).
+\]
+Thus the lemma again gives $\Qb(F_{A,K})\le m$.
+
+For the ordinary lower bound choose $h_c\in A_c$ with $\lambda_c(h_c)=1$, possible since the Frobenius functional is nonzero and we can rescale a nonzero evaluation. Use $h_c$ in the first slot of that component at its selected label, the unit at that label in every other slot, and zero elsewhere in that component. This restricts to $\D_{K,m}$ over the original field, completing the proof.
+\end{proof}
+
+\section{Critical odd order: multiplicity and scalar collisions}
+In the remaining parity case let $K=2e-1$ with $e\ge2$. We work more generally with $m$ component lists as in Lemma~\ref{lem:intersection}, each term having at least $e$ designated positions among the $K$ slots. No algebra structure or independence is required. The following conclusions hold in every characteristic.
+\begin{theorem}[Critical scalar-majority lists]\label{thm:critical}
+For such a tensor $T$,
+\[
+ \Qo_\F(T)\le m,\qquad
+ \Qb(T)\le\left\lfloor\frac{3m}{2}\right\rfloor.
+\]
+If $m\le2$, then $\Qb(T)\le m$. If $K=3$, the stronger uniform bound
+$\Qb(T)\le\lfloor(3m-1)/2\rfloor$ holds.
+\end{theorem}
+\begin{proof}[Ordinary upper bound]
+In an actual restriction to $\D_{K,q}$ with $q>0$, some term contributes nontrivially to a diagonal entry at label $h$. Its component has nonzero scalar entries at $h$ in at least $e$ designated slots. Select $e$ such slots. In each selected slot, replace each retained coordinate covector $e_l^*$, $l\ne h$, by $e_l^*-a_{cj}(l)e_h^*/a_{cj}(h)$. In unselected slots simply delete $h$. Every term of this component has a designated position intersecting the chosen slots, so the component is killed. As $e<K$, a slot deletes $h$ outright; the resulting restriction of the diagonal is exactly $\D_{K,q-1}$. Iterating with one fewer component proves $q\le m$. This also describes a permissible elimination over a Laurent field whenever the selected ratios are integral.
+\end{proof}
+
+\paragraph{Laurent lifting.}
+Write $L=\Fb$, $R=L[[z]]$ and $H=L((z))$. Membership of $\D_{K,q}$ in the geometric restriction closure gives actual mode maps over $H$ with $T(z)\in R^{q^K}$ reducing to $\D_{K,q}$. Here is an algebraic justification valid in every characteristic. Close the graph of the polynomial map from the affine space of restriction parameters in its projective compactification times the affine target. Properness of projection gives a point over the desired target. In an affine neighborhood of this point, choose an integral curve through the point meeting the dense original graph: by finite Noether normalization, a line through the image point not contained in the image of the boundary has a one-dimensional preimage component through the point, by the dimension theorem. That component is not contained in the boundary. Normalize the curve and complete its local DVR at a point above the chosen point. Its residue field is $L$ and the completion is $L[[z]]$ for a uniformizer $z$. Actual parameter functions are Laurent series there, while the target functions are regular. A zero-dimensional graph is already constant. Conversely such a Laurent family certifies closure, by specializing all polynomial identities. In what follows normalize each nonzero designated scalar vector by a Laurent power so that $A_{cj}(z)\in R^q$ is primitive, leaving identically zero vectors zero. Absorb the scaling in each term coefficient.
+
+\subsection{Contraction-determinant multiplicity}
+Fix any mode $j$ and a variable covector $x=(x_1,\ldots,x_q)$. Form
+\[
+ P_j(x)=C_{K-1,q}\bigl(\operatorname{contr}_j(x,T(z))\bigr)\in R[x].
+\]
+The retained order is even. In \eqref{eq:cb}, after contraction, a nonzero determinant product can select at most two terms per component: the selected terms of a given component must have disjoint retained scalar-position sets, each of size at least $e-1$, among $2e-2$ slots. If two are selected, each has exactly $e-1$ retained scalar positions and both must be scalar in slot $j$. Hence their contraction coefficient product contains $(x\cdot A_{cj})^2$, up to a Laurent scalar. For $q>m$, writing $t=q-m$, at least $t$ components must occur twice in each nonzero selection. Consequently
+\[
+ P_j(x)\in (x\cdot A_{1j},\ldots,x\cdot A_{mj})^{2t}\subset H[x].
+\]
+Let $U_j=\operatorname{span}_H\{A_{cj}\}_c\cap R^q$ and $U_j^0$ its reduction. Saturation over the DVR makes $U_j$ a direct summand: extend an integral basis of it to an ambient basis. In the corresponding linear coordinates the preceding ideal power is a monomial ideal in the first $\operatorname{rank}U_j$ variables. Its membership over $H$, for the integral polynomial $P_j$, gives identical vanishing of coefficients of all monomials of smaller degree in those variables, also after reduction. Since contraction of the diagonal has weights $x_h$, we obtain
+\begin{equation}\label{eq:multiplicity}
+ \prod_{h=1}^q x_h\in I(U_j^0)^{2(q-m)}.
+\end{equation}
+For a subspace of linear forms, the ideal-order of a product of linear forms equals the number of factors lying in that subspace. Indeed in adapted coordinates each such factor has lowest degree one in the ideal variables, all other factors degree zero, and the nonzero initial forms multiply in a domain. Thus \eqref{eq:multiplicity} implies
+\begin{equation}\label{eq:axes}
+ \#\{h:e_h\in U_j^0\}\ge2(q-m).
+\end{equation}
+As $\dim U_j^0\le m$, this proves $q\le\lfloor3m/2\rfloor$, including the one-component case. The argument imposes a multiplicity condition on each actual scalar span, not merely a count of its limiting nonzero columns.
+
+\subsection{Two components: exact collision obstruction}
+Suppose $m=2$ and a border restriction to $q=3$ exists. A larger diagonal could be projected to three labels, so it suffices to exclude this case. By \eqref{eq:axes}, each $U_j^0$ is a coordinate plane excluding one label $h_j\in\{1,2,3\}$. The two scalar columns in mode $j$ are nonzero and independent over $H$. Let $E_h=\{j:h_j=h\}$ and $n_h=|E_h|$. The saturated scalar plane admits an exact regular annihilator reducing to $e_{h_j}^*$, by dualizing an integral basis extension. If $n_h\ge e$, contracting $e$ slots from $E_h$ by these exact annihilators kills every term but has a nonzero residue on the diagonal. Thus $n_h\le e-1$. Since $\sum_h n_h=2e-1$, all three $n_h\ge1$.
+
+It is also impossible that the leading scalar line of either component equals $L e_h$ in $e$ slots. Such a component has unit primitive scalar entries at $h$ in these slots. The ordinary elimination above uses integral ratios and thus eliminates the component exactly while preserving $\D_{K,2}$ in the residue. This contradicts the one-component bound.
+
+Fix a label $h$. Contract all slots of $E_h$ by the exact annihilators. The resulting integral tensor $T_h(z)$ on the remaining slots $S_h$ reduces to $e_h^{\otimes S_h}$. Every surviving term has at most $r_h=e-1-n_h$ nondesignated positions among $S_h$.
+
+For component $c$ let $B_c\subset S_h$ be the slots where its primitive scalar residue is not proportional to $e_h$. In any such slot there is an exact integral scalar annihilator with residue nonzero on $e_h$: lift a desired residue covector and subtract a multiple of a unit scalar coordinate covector to cancel the scalar evaluation. The correction vanishes modulo $z$. Disjoint choices of $a=r_h+1$ slots from each $B_c$ would give a product functional killing both components but not the pure residue. Such choices exist exactly when $|B_1|,|B_2|\ge a$ and $|B_1\cup B_2|\ge2a$, by the elementary two-set matching condition. If $|B_c|<a$, its leading line equals $L e_h$ in at least $|S_h|-a+1=e$ slots, already ruled out. Thus $|B_1\cup B_2|<2a$, forcing both components' leading lines to equal $L e_h$ in at least $|S_h|-2a+1=n_h$ slots. These slots are disjoint for different $h$, and $\sum_h n_h=K$. Therefore every slot has a common leading label $d_j\ne h_j$, with
+\begin{equation}\label{eq:derangement}
+ \#\{j:d_j=h\}=n_h.
+\end{equation}
+
+In each slot rescale one primitive scalar vector by a unit to make a common unit coordinate agree with the other's. Call them $u_j,v_j$. They are independent over $H$ but have equal residues, so
+\[
+ v_j=u_j+z^{g_j}b_j,\qquad g_j\ge1,
+\]
+where $g_j$ is finite and $b_j$ primitive with zero at that chosen unit coordinate. The reductions of $u_j,b_j$ are independent and hence these vectors form a saturated plane basis. Let $\phi_j,\psi_j$ be integral dual covectors with evaluations $(1,0)$ and $(0,1)$ on $(u_j,b_j)$. The exact scalar annihilators of the two components include $\ell_{1j}=\psi_j$ and $\ell_{2j}=\psi_j-z^{g_j}\phi_j$.
+
+For the fixed $h$, call a slot of $S_h$ good if $d_j=h$, bad otherwise. There are $n_h$ good slots and $2r_h+1$ bad slots by \eqref{eq:derangement}. In a good slot $\psi_j^0(e_h)=0$ and $\phi_j^0(e_h)\ne0$; in a bad slot $\psi_j^0(e_h)\ne0$ because $e_h$ is in the scalar plane but not the common line. Select any good slot $a$ and bad slot $b$. Split the remaining $2r_h$ bad slots into two sets of size $r_h$, using $\ell_1$ in the first and $\ell_2$ in the second, and use $e_h^*$ in the remaining good slots. Consider two product functionals on $T_h$, sharing these factors, with factors at $(b,a)$ given respectively by $(\ell_{1b},\ell_{2a})$ and $(\ell_{2b},\ell_{1a})$. Each kills both components, since each component has $r_h+1$ exactly annihilated slots.
+
+Subtract the functionals. The differing two-slot factor is
+\[
+ z^{g_b}\phi_b\otimes\psi_a-z^{g_a}\psi_b\otimes\phi_a.
+\]
+Divide the entire difference by $z^{\min(g_a,g_b)}$. It remains integral and annihilates $T_h$. If $g_a\le g_b$, its evaluation on the pure residue is nonzero: the first term vanishes at the good slot, the second has nonzero evaluation there and at the bad slot. All shared factors have nonzero evaluation. This contradiction implies $g_a>g_b$ for every good/bad pair of every label $h$.
+
+Choose a slot $b$ of globally maximal collision order $g_b$. Select the third label $h$ distinct from $h_b,d_b$. Then $b$ is bad for this $h$ and there is a good slot since $n_h\ge1$. The strict inequality just proved contradicts maximality. This excludes $q=3$, proving the two-component statement of Theorem~\ref{thm:critical}.
+
+\subsection{Three slots: extremal flag rigidity}
+It remains to strengthen the upper bound when $K=3$ and $m=2t$ is even, by excluding $q=3t$; for odd $m$ the two rounded upper bounds coincide. Suppose an actual Laurent restriction to this size exists. By \eqref{eq:axes}, $U_j^0$ is a coordinate $m$-plane omitting a set $S_j$ of $t$ labels, and all $m$ scalar columns in each mode are independent over $H$. The sets $S_1,S_2,S_3$ are pairwise disjoint: a label omitted in two modes gives two exact scalar-annihilating regular covectors reducing to its coordinate covector. Their contraction kills every term but not the diagonal residue. Thus the $S_j$ partition all $q$ labels.
+
+For $h\in S_k$, and $i,j$ the other two modes, contract mode $k$ by a regular scalar annihilator reducing to $e_h^*$. The resulting actual pair tensor is
+\begin{equation}\label{eq:pair}
+ X_{ij,h}=\sum_{c=1}^m w_{hc} A_{ci}\otimes A_{cj}
+ \in R^{q\times q},\qquad X_{ij,h}(0)=e_h\otimes e_h,
+\end{equation}
+because every surviving term is scalar in both remaining slots. The coefficients $w_{hc}$ may be Laurent. For $D\subset E=\{1,\ldots,m\}$ write $U_i(D)$ for the saturated span of the scalar columns with components in $D$. Its reduction has dimension $|D|$. Exact annihilators of these saturated spaces, applied to \eqref{eq:pair}, give
+\begin{equation}\label{eq:complement}
+ e_h\in U_i(D)^0\quad\text{or}\quad e_h\in U_j(E\setminus D)^0.
+\end{equation}
+Indeed if both memberships fail, exact regular annihilators of the respective spaces each with residue nonzero on $e_h$ yield a contradiction to \eqref{eq:pair}.
+
+For a permutation $\pi$ of $E$, its successive prefixes yield a full nested flag of saturated reductions inside $U_i^0$. Each included coordinate label $h\notin S_i$ has an entry time $p_i^\pi(h)\in\{1,\ldots,m\}$, the least prefix length containing $e_h$ in its reduced span. The sorted entry times are at least $1,\ldots,m$, because a subspace of dimension $a$ contains at most $a$ independent coordinate axes. Hence
+\begin{equation}\label{eq:flag}
+ \sum_{h\notin S_i}p_i^\pi(h)\ge \frac{m(m+1)}2.
+\end{equation}
+Let $\pi^{\rm rev}$ denote the reversed permutation. Applying \eqref{eq:complement} to the prefix of length $p_i^\pi(h)-1$ gives
+\begin{equation}\label{eq:flagpair}
+ p_i^\pi(h)+p_j^{\pi^{\rm rev}}(h)\le m+1
+ \qquad(h\in S_k).
+\end{equation}
+Sum over the three unordered mode pairs (arbitrarily orient each) and their $t$ exposed labels. Average over all permutations; reversal preserves the average. Each inside label in each mode occurs once, so \eqref{eq:flag} bounds the left-hand total below by $3m(m+1)/2$. The right-hand total is $3t(m+1)$, equal to this lower bound. All individual slacks in both inequalities are nonnegative; their sums vanish, so both inequalities are equalities for every permutation.
+
+Therefore every reduced flag subspace is a coordinate span, as its included axes enter at precisely times $1,\ldots,m$. Every subset of columns can be a prefix; hence every $U_i(D)^0$ is a coordinate span. Furthermore \eqref{eq:complement} is now exclusive: for prefix length $a$, equality of \eqref{eq:flagpair} says the first membership holds iff $a\ge p_i^\pi(h)$, the second iff $a<p_i^\pi(h)$.
+
+Write $d_i(c)$ for the leading label of column $c$ in mode $i$, and $r_i(c)$ for the unique inside label omitted by the hyperplane $U_i(E\setminus\{c\})^0$. The exclusive complement relation yields
+\begin{equation}\label{eq:d-r}
+ d_i(c)=h\quad\Longleftrightarrow\quad r_j(c)=h
+ \qquad(h\in S_k,\ \{i,j,k\}=\{1,2,3\}).
+\end{equation}
+
+Choose a regular basis of $U_i$ reducing to its inside coordinate axes, and express its scalar matrix $M_i$ in this basis. It has primitive integral columns and is invertible over $H$. Row $c$ of its inverse has minimum valuation $-s_i(c)$, with integer $s_i(c)\ge0$ because its pairing with the integral column $c$ equals one. Multiply that row by $z^{s_i(c)}$ and extend to an ambient integral covector $\beta_{ic}$. Then
+\[
+ \beta_{ic}(A_{di})=z^{s_i(c)}\delta_{cd}.
+\]
+Its residue is nonzero on $U_i^0$ and annihilates the omitted-column hyperplane, hence within that plane is a nonzero multiple of the dual coordinate at $r_i(c)$. Evaluating on its own primitive column shows $s_i(c)=0$ iff $d_i(c)=r_i(c)$.
+
+Suppose a positive $s_j(c)$ is maximal among the three modes of component $c$. Put $h=r_j(c)\in S_k$; necessarily $k\ne j$. For the third mode $i$, \eqref{eq:d-r} gives $d_i(c)=h$, whereas $d_j(c)\ne h$ and hence $r_i(c)\ne h$. Contract \eqref{eq:pair} by $\beta_{jc}$ in mode $j$. The result $z^{s_j(c)}w_{hc} A_{ci}$ is integral with nonzero residue, giving $v_z(w_{hc})=-s_j(c)$ by primitivity. Contracting the same pair by $\beta_{ic}$ instead gives an integral vector with zero residue, hence $s_i(c)+v_z(w_{hc})>0$. This contradicts maximality. Thus all $s_i(c)=0$ and $d_i(c)=r_i(c)$.
+
+Now fix any component $c$. Up to permuting modes, $d_1(c)\in S_3$. Equation~\eqref{eq:d-r} forces $d_1(c)=d_2(c)\in S_3$. But $d_3(c)$ must belong to either $S_1$ or $S_2$. In the former case \eqref{eq:d-r} forces $d_3(c)=d_2(c)$, and in the latter it forces $d_3(c)=d_1(c)$, both impossible by disjointness. This final contradiction proves the three-slot bound and completes Theorem~\ref{thm:critical}.
+
+The flag argument uses equality at the extremal dimension, not independence of leading columns as an assumption. It provides a uniform strict top exclusion for every even $m$, not a proof of critical additivity for arbitrary $m$.
+
+\section{Consequences and boundaries}
+\begin{corollary}[Dual-number tensors]
+Let $W_K=\sum_{j=1}^K e_0^{\otimes(j-1)}\otimes e_1\otimes e_0^{\otimes(K-j)}$, the $K$-slot Frobenius structure tensor of $\F[x]/(x^2)$ with coefficient-of-$x$ functional. For $K\ge3$, every $m\ge1$ and every field,
+\[
+ \Qo_\F(W_K^{\oplus m})=\Qb(W_K^{\oplus m})=m
+\]
+if $K\ge4$, if $K=3$ in characteristic two, or if $m\le2$. For $K=3$ and arbitrary $m$ in all characteristics, the ordinary subrank is $m$ and the geometric border subrank is at most $\lfloor(3m-1)/2\rfloor$.
+\end{corollary}
+\begin{proof}
+Use the Frobenius theorem with $e=2$, or the ordered multiplication presentation with Frobenius identification at noncritical orders. Theorem~\ref{thm:critical} gives the critical-order statements. The direct sum of tensors here is precisely the structure form of the product algebra, since cross-component products vanish.
+\end{proof}
+
+\begin{corollary}[Critical Frobenius products]
+For $K=2e-1\ge3$, arbitrary split-local commutative Frobenius products satisfy
+\[\Qo_\F(F_{A,K})=m\le\Qb(F_{A,K})\le\lfloor3m/2\rfloor.\]
+If $m\le2$, all three values $\Qo_\F(F_{A,K}),\Qb(F_{A,K}),m$ agree.
+\end{corollary}
+\begin{proof}
+The radical expansion used for Theorem~\ref{thm:frob} meets the scalar-majority condition of Theorem~\ref{thm:critical}, and the same ordinary one-label-per-component lower bound applies.\end{proof}
+
+\begin{remark}[The critical odd order]\label{rem:critical}
+For odd $K=2e-1$ in characteristic different from two, contracting one Frobenius slot leaves at least $e-1$ scalar positions among $2e-2$ retained slots. This no longer guarantees a common scalar position. The original odd-order determinant also lacks the expansion \eqref{eq:cb} in such characteristics. For example one dual component $W_3$, with scalar vector $(1,1)$ and radical vector $(1,0)$ in each binary mode, has a restriction with entries $T_{ijl}=3-i-j-l$, for $i,j,l\in\{0,1\}$. Its fixed-first-index $C_{3,2}$ is $-2$, nonzero in odd characteristic and zero in characteristic two. Thus the odd polynomial cannot simply be used by the same argument. This example is not a strict border-superadditivity witness.
+\end{remark}
+
+\begin{remark}[Instability alone does not capture the certificate]
+The scalar-position argument uses vanishing of a particular determinant polynomial, not null-cone membership. Chang--Gesmundo--Zuiddam \cite[Prop.~3.1, Rem.~3.8]{cgz} already describe such limitations of instability arguments in local algebra examples. Over $\C$, a concrete example in the present product regime is $W_4^{\oplus3}$. Give each of the three components its own scalar axis $e_c$, $c=1,2,3$, and use a common fourth radical axis $b=e_4$. The resulting four-mode tensor is
+\[
+ B=\sum_{c=1}^3\sum_{j=1}^4
+ e_c^{\otimes(j-1)}\otimes b\otimes e_c^{\otimes(4-j)}.
+\]
+This is an actual restriction to four labels. In each mode, the row indexed by $b$ has three distinct remaining words; each scalar row also has three distinct words (the radical position is among the other three). All these rows are orthogonal, so the unnormalized mode marginals are $3I_4$. By the standard Kempf--Ness/tensor-scaling criterion \cite[Sec.~3]{scaling}, $B$ is semistable. Nevertheless $C_{4,4}(B)=0$ by the determinant argument and no full diagonal $\D_{4,4}$ can be obtained even from the whole source $W_4^{\oplus3}$. This distinguishes an exact relative-invariant certificate from a proof based on instability of every restriction. It is not a claim that all semistable restrictions have large border subrank.
+\end{remark}
+
+The results here treat geometric border subrank over the algebraic closure and ordinary subrank over the original field. They do not determine asymptotic subrank or establish direct-sum additivity for arbitrary tensors or nonsplit local algebras, nor do they resolve arbitrary numbers of factors at critical odd order in characteristic different from two. The determinant identity and common-independent-set obstruction are prior; the new result is their application to fixed scalar-position intersections in radical products, including the parity contraction and arbitrary-field statement, together with the critical-order multiplicity, two-component collision, and three-slot flag arguments. A direct mathematical proof of those applications has been supplied; the paper does not claim exhaustive global priority.
+
+\section*{Research provenance}
+These mathematical research notes were prepared primarily with generative AI.
+They have not undergone human peer review. No claim of human proof
+verification, formal certification, or priority is made.
+
+\begin{thebibliography}{9}
+\bibitem{strassen} V. Strassen, \emph{Degeneration and complexity of bilinear maps: some asymptotic spectra}, J. Reine Angew. Math. 413 (1991), 127--180. \href{https://doi.org/10.1515/crll.1991.413.127}{doi:10.1515/crll.1991.413.127}.
+\bibitem{cgz} C.-Y. Chang, F. Gesmundo and J. Zuiddam, \emph{Border subrank of higher order tensors and algebras}, \href{https://arxiv.org/abs/2604.19872}{arXiv:2604.19872v1}, 2026.
+\bibitem{ay} A. Amanov and D. Yeliussizov, \emph{Tensor slice rank and Cayley's first hyperdeterminant}, Linear Algebra Appl. 656 (2023), 224--246. \href{https://arxiv.org/abs/2107.08864}{arXiv:2107.08864}.
+\bibitem{barvinok} A. I. Barvinok, \emph{New algorithms for linear $k$-matroid intersection and matroid $k$-parity problems}, Math. Programming 69 (1995), 449--470. \href{https://doi.org/10.1007/BF01585571}{doi:10.1007/BF01585571}.
+\bibitem{ganz} D. Ganz, \emph{The complexity of tensor subrank and border subrank}, \href{https://hexagonmath.org/2612.02495v1}{Hexagon 2612.02495v1}, 15 December 2026, \S10.1, Lemma 10.2 and Corollary 10.3.
+\bibitem{scaling} P. B\"urgisser, A. Garg, R. Oliveira, M. Walter and A. Wigderson, \emph{Alternating minimization, scaling algorithms, and the null-cone problem from invariant theory}, 2018. \href{https://www.math.ias.edu/~avi/PUBLICATIONS/BurgisserGaOlWaWi_Nov2017.pdf}{Author-hosted manuscript}, \S\S2--3 and Appendix A.
+\end{thebibliography}
+\end{document}

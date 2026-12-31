@@ -1,0 +1,908 @@
+% Research snapshot, 31 December 2026.
+% Prepared primarily using generative AI for independent inspection.
+% Not human-peer-reviewed. No priority or human authorship attestation claim.
+% See INDEX.md for assumptions, overlap, and supersession status.
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=26mm,top=26mm,bottom=26mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr}
+\definecolor{ink}{RGB}{25,62,80}
+\definecolor{linkblue}{RGB}{13,83,111}
+\usepackage[colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue,
+ pdftitle={When do all-open representation diagrams lift?},pdfauthor={}]{hyperref}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\parskip}{1.5pt}
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Realization of representation diagrams}}
+\fancyhead[R]{\small\color{ink}Working paper \enspace / \enspace \thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\qbar}{\overline{\Q}}
+\newcommand{\QCM}{\Q^{\mathrm{CM}}}
+\newcommand{\Fr}{\mathrm{Fr}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Gal}{\mathrm{Gal}}
+\newcommand{\Nm}{\mathrm N}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\HT}{\mathrm{HT}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\Rep}{\operatorname{Rep}}
+\newcommand{\RR}{\mathsf R}
+\newcommand{\Arch}{\mathsf H}
+\newcommand{\MT}{\mathsf T}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\A}{\mathcal A}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Coind}{\operatorname{Coind}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\small\color{ink}\textsc{Algebraic groups}\hfill Working manuscript}
+\par\smallskip\noindent{\color{ink}\rule{\linewidth}{0.6pt}}
+\begin{center}
+{\LARGE\bfseries\color{ink} When do all-open representation\\[3pt]
+diagrams lift?\par}
+\vspace{6pt}
+{\large A finite obstruction and two Sylow criteria\par}
+\end{center}
+\begin{abstract}
+We study when a specified comparison of representation classes of
+disconnected reductive groups is induced by an isomorphism. The
+comparison runs over all open subgroups of a profinite component
+group, with exterior powers and finite representations marked.
+Assuming scalar degree-two vanishing on open subgroups, we give
+a finite obstruction depending on the action on the center.
+Every class occurs for an abstract comparison with the given pinned
+action. Uniformly over centers, existence holds precisely when the
+odd Sylow subgroups of the finite action group are cyclic and its
+$2$-Sylow subgroup is cyclic or dihedral, including the four group.
+Uniqueness modulo neutral conjugation has the stricter cyclic-Sylow
+criterion. The obstruction uses Drinfeld's coarse-extension data;
+its transfer and realization distinguish failure of a prescribed
+comparison from nonisomorphism of the underlying groups.
+\end{abstract}
+
+\section{The two questions}
+For a connected reductive group the positive semiring of
+representations is a powerful reconstruction invariant
+\cite{KLV}. For a disconnected group there is an additional problem:
+even if the neutral part and the component action are known, one
+has to recover how different components multiply. There are two
+questions about a specified comparison:
+\begin{enumerate}
+\item Does any isomorphism realize it?
+\item If so, do all realizations agree modulo inner automorphisms
+from the neutral component?
+\end{enumerate}
+The distinction matters even for a four group acting on the center.
+
+\subsection{Setting}
+Let $k$ be algebraically closed of characteristic zero. Write $\Pi$
+for a profinite group, viewed also as a proconstant group, and assume
+\begin{equation}\label{eq:tate}
+ H^2_{\rm cont}(U,k^\times_{\rm disc})=0
+       \quad\text{for every open }U\leq\Pi
+\end{equation}
+with trivial action. For instance this holds for absolute Galois
+groups of number fields: Tate's theorem gives the assertion for
+$\Q/\Z$ \cite[p.~139]{Miyake}, and the uniquely divisible quotient
+by the roots of unity has no positive continuous cohomology by
+finite averaging. We do not assume vanishing with arbitrary twisted
+central coefficients.
+
+Fix a finite quotient $\Pi\twoheadrightarrow\Gamma$, a connected
+reductive group $H$ with a pinning, and an action of $\Gamma$ by
+pinned automorphisms. We consider extensions of $\Gamma$ by $H$
+with this outer action, pulled back to $\Pi$. Write $P_i$ for two
+such pullbacks, $P_i(U)$ for the preimages of open subgroups, and
+\[
+ Z=Z(H)(k),\qquad M=X^*(Z(H)),\qquad
+ G=\operatorname{im}\big(\Pi\longrightarrow\Aut(M)\big).
+\]
+Use additive notation for $Z$ in extension calculations. The kernel
+of the action on $M$ can still act on the Dynkin diagram.
+
+A \emph{comparison} means an isomorphism of the diagrams of positive
+semirings $K^+(P_i(U))$ preserving exterior powers, restriction and
+conjugation by all component lifts, and fixing each inflated class
+of $K^+(U)$. This is the all-open framework of
+\cite[\S4.3]{Dr}. Representations are algebraic and finite-dimensional;
+their component coordinates factor through finite stages. Choices
+of lifts for conjugation do not affect classes. We identify the
+neutral groups so that the comparison on neutral types is identity.
+Indeed the colimit over small open subgroups sees $K^+(H)$:
+on a sufficiently small open the extension is a product and any
+given finite component representation becomes trivial on shrinking.
+Connected reconstruction identifies the neutral groups up to inner
+conjugation, and conjugation maps identify the outer actions.
+A realization is an isomorphism $P_2\to P_1$ over $\Pi$ inducing the
+comparison by pullback. It may be adjusted to be identity on $H$.
+We ask for uniqueness modulo conjugation by $H$, not for equality
+of particular intertwiners.
+
+\begin{theorem}[Universal criteria]\label{th:univ}
+Fix a finite group $G$. Range over the above setups with center
+action image isomorphic to $G$.
+\begin{enumerate}
+\item Every comparison is realizable if and only if every odd
+Sylow subgroup of $G$ is cyclic and its Sylow $2$-subgroup is
+cyclic or dihedral. Here dihedral includes $C_2\times C_2$.
+\item Every realizable comparison is unique modulo neutral
+conjugation if and only if all Sylow subgroups of $G$ are cyclic.
+\end{enumerate}
+For the necessity directions it suffices to use connected semisimple
+$H$ with finite center and faithful $G$-action on that center.
+The negative examples work for any fixed $\Pi$ satisfying
+\eqref{eq:tate} and surjecting onto $G$, taking $\Gamma=G$.
+One can mark corresponding faithful representations at the finite
+stage. The claims concern the augmented groups; a realization descends
+to the image of any such marked representation.
+\end{theorem}
+
+\begin{theorem}[Fixed action]\label{th:fixed}
+There is a finite abelian group $\OO(G,Z)$ killed by $|G|$,
+computable by integral presentations from $M$ and its action.
+Each comparison has a well-defined element of $\OO(G,Z)$
+vanishing exactly when a realization exists. For the fixed pinned
+action and quotient every element occurs as the obstruction of some
+comparison, allowing the two extensions to vary. The group admits
+restriction and transfer, and
+\[
+   \OO(G,\Coind_J^G Z_0)\simeq\OO(J,Z_0)
+                     \qquad(J\leq G)
+\]
+for diagonalizable kernels $Z_0$ with $J$-action. Here and below
+the formula allows actions that are not faithful.
+\end{theorem}
+
+These quantifiers are essential. A bad Sylow type does not decide
+a particular comparison or even a particular module. Nor is an
+abstract comparison asserted to occur between geometric Galois
+representations.
+
+\subsection{Relation to previous work}
+Drinfeld \cite[\S4.8 and Appendix C]{Dr} introduced the coarse
+extension structures used here. Proposition C.2.3(a) proves full
+faithfulness of the extension functor under the cyclic-Sylow
+assumption, while part (b) concerns equivalence with a further
+hypothesis. His Lemma 2.4.5 supplies the corresponding local
+$H^1$ detection. We do not claim the coarse data or cyclic-Sylow
+criterion of sufficiency as new. We give a coordinate obstruction
+for morphisms between genuine extensions, prove that all its
+classes occur for positive representation diagrams, and distinguish
+the universal existence and uniqueness ranges. In particular
+we do not assert essential surjectivity onto arbitrary coarse
+objects. The proof uses the adjoint case of Drinfeld's reconstruction
+theorem. It does not apply his product theorem to an arbitrary
+central quotient.
+
+A contemporaneous independent manuscript of Long
+\cite[Lemmas 6--8]{Long} pursues arithmetic disconnected
+monodromy reconstruction under companion and arithmetic-twist
+inputs. Its Lemma 6 uses highest-line character comparison
+and the sum of positive coroots to extract power compatibility
+from Adams operations, including scalar Tate vanishing for
+multiplication. These arguments overlap with our bridge from
+representation classes to prescribed coarse orbits.
+Its Lemma 7 treats the simply connected semisimple center case,
+including gluing across factor orbits, and Lemma 8 proves a
+specific gluing theorem on admissible subgroups constructed
+using three quadratic fields. These are existence and
+uniqueness results for the structures in that construction,
+not the universal classifications over all centers considered
+here. Our distinction is the fixed-action obstruction,
+its realization by abstract comparisons, and the separate
+necessary and sufficient universal Sylow conditions for
+existence and uniqueness. We make no priority claim over this
+same-date independent overlap or assessment of the full arithmetic
+claim of that manuscript here.
+
+\section{A finite presentation}
+For this section $Z$ may be the points of any finite-type
+diagonalizable group with an action of the finite group $G$.
+Set $A_g=(g-1)Z$. For a normalized inhomogeneous $2$-cocycle $c$
+use the formal extension with multiplication
+\[
+ (z,g)(z',h)=(z+g z'+c(g,h),gh),\qquad s_g=(0,g).
+\]
+Call $c$ admissible if, for all $g,h\in G$,
+\begin{align}
+ c(g,h)&\in A_g+A_h, \tag{M}\label{eq:M}\\
+ c(h,g)-c(hgh^{-1},h)&\in A_{hgh^{-1}}, \tag{C}\label{eq:C}\\
+ \sum_{i=0}^{n-1}c(g^i,g)&\in A_{g^n}
+       \qquad(1\leq n\leq\ord(g)). \tag{P}\label{eq:P}
+\end{align}
+The last condition includes $s_g^{\ord(g)}=1$, so holds for all
+positive powers by periodicity. Define
+\[
+ \OO(G,Z)=
+ \frac{\{\text{normalized admissible $2$-cocycles}\}}
+ {\{\delta u:\ u(g)\in A_g\ \text{for every }g\}},
+ \quad
+ \delta u(g,h)=u(g)+g u(h)-u(gh).
+\]
+
+Here is the intrinsic description. Prescribe one $Z$-conjugacy
+orbit $R_g$ in each fiber of an extension, represented by $s_g$.
+It is a coset modulo $A_g$. Conditions \eqref{eq:C} and
+\eqref{eq:P} express that conjugation and powers carry these
+representatives into the prescribed orbits. Condition \eqref{eq:M}
+says that the multiplication errors disappear after passage to
+coinvariants by the subgroup generated by the two factors. Indeed
+$(\langle g,h\rangle-1)Z=A_g+A_h$. This tests the required
+multiplication condition for all subgroups. Changing representatives
+within their orbits preserves the conditions, since
+$A_{gh}\subseteq A_g+A_h$ and $gA_h\subseteq A_g+A_h$.
+In particular the denominator is contained in the numerator.
+Two extensions with such orbits represent the same class if and
+only if they are isomorphic over $G$ and $Z$ respecting the orbits.
+Zero means a homomorphic section meeting every prescribed orbit.
+This is the difference-extension version of the data
+in \cite[Appendix C.2.2]{Dr}.
+
+There is a second useful comparison. Conditions \eqref{eq:C}
+and \eqref{eq:P} alone give the cyclic-family structures of
+Degrijse--Petrosyan \cite[Definition 1.1, Theorem 1.2 and
+Section 3.9]{DP}: choose a complement over each cyclic subgroup
+up to kernel conjugacy. A generator gives the complement by its
+powers, and conversely compatibility under inclusions and
+conjugations gives exactly those two conditions on the orbits.
+Condition \eqref{eq:M} is an extra restriction. For example in the
+split extension of $C_2^2$ by a trivial $C_2$, choose lifts with
+central coordinates zero on two generators and one on their sum.
+The three order-two subgroups have compatible complements in the
+cyclic family, but \eqref{eq:M} fails since all $A_g$ vanish.
+Thus we do not equate the obstruction with unrestricted
+cyclic-family Bredon cohomology.
+
+We repeatedly use the following elementary duality. For $J\leq G$,
+the annihilator in $Z$ of $M^J$ is $(J-1)Z$. For generators $g_i$
+of $J$, map $m$ to the tuple $((g_i^{-1}-1)m)_i$. The kernel is
+$M^J$; extend a character from the image to the whole direct sum
+by divisibility of $k^\times$. This proves the assertion even for
+torsion in $M$. In particular a character $m\in M^J$ extends
+canonically on an admissible extension over $J$ by
+$z s_g\mapsto m(z)$, killing each prescribed representative,
+by \eqref{eq:M}.
+
+\begin{proposition}\label{pr:finite}
+The displayed presentation defines a finite group killed by $|G|$.
+\end{proposition}
+\begin{proof}
+Let $S_g=\sum_{t\in G}c(g,t)$. Summing the cocycle identity gives
+$\delta S=|G|c$. In fact $S_g\in A_g$. On a cycle of left
+multiplication by $g$, expand $s_g^{\ord(g)}s_t$ by successive
+left multiplication. Modulo $A_g$ its discrepancy from $s_t$ is
+the sum of $c(g,g^i t)$ over the cycle, since $g$ acts trivially
+in that quotient. This is zero by \eqref{eq:P}. Summing over
+cycles proves the claim.
+
+All the operations are kernels, images and quotients of finite-type
+diagonalizable groups. For example, \eqref{eq:M} is a kernel
+condition after passing to $Z/(A_g+A_h)$. Duality with finitely
+generated abelian groups is exact on points here, since $k$ is
+algebraically closed. The quotient is of finite type and killed by
+$|G|$, hence finite. For an integral computation start with
+$Z^{G\times G}$, impose the normalization, cocycle and three
+displayed conditions, and divide by the image of $\prod_g A_g$
+under $\delta$. Dualizing the indicated homomorphisms gives a
+finite calculation on presentations of abelian groups.
+\end{proof}
+
+\section{From representations to prescribed orbits}
+We give the bridge explicitly, since a conclusion about coarse
+extensions alone would not settle the representation question.
+
+\subsection{Characters of pinned lifts}
+Let $E_i$ be the elements of $P_i$ preserving the neutral pinning
+by conjugation. These are extensions of $\Pi$ by $Z$; inner
+adjustment gives a representative over every component and
+the stabilizer of the pinning in $H$ is $Z$. Put
+\[
+             D=(E_1\times_\Pi E_2)/\operatorname{diag}Z .
+\]
+The diagonal is normal because the actions agree. Identify the kernel
+with $Z$ by first coordinate divided by second. A finite-stage
+splitting of $D$ is equivalent to an isomorphism $P_2\to P_1$
+fixing $\Pi$ and $H$: a section represented by $[x_1,x_2]$
+declares $x_2$ to map to $x_1$, extending by identity on $H$.
+Simultaneously changing the lifts by $Z$ does not alter this rule.
+
+\begin{lemma}\label{lem:ratios}
+A comparison determines characters $q_U(m)$ of $D(U)$ for
+$m\in M^U$, extending $m$, additive in $m$ and compatible with
+restriction and conjugation. A splitting $b$ realizes the comparison
+if and only if
+\[
+             q_U(m)(b(t))=1
+      \qquad(U\text{ open},\ m\in M^U,\ t\in U).
+\]
+\end{lemma}
+\begin{proof}
+Choose a dominant weight $\lambda$ of central type $m$ invariant
+under $U$. Such a choice exists equivariantly: $M$ is the weight
+lattice of the pinned torus modulo the root lattice. Replace the
+restriction on each simply connected simple factor by the unique
+dominant minuscule representative of its root-lattice coset, allowing
+zero \cite[Lemma 2.4.7]{Dr}. The changes are roots in the sense of
+integral root-lattice elements and so can be subtracted in the
+actual lattice of $H$. This does not change the rational central
+direction. Uniqueness follows since restriction on the root lattice
+is injective. Thus this lift is invariant under the full stabilizer
+of $m$.
+
+For every invariant dominant lift, extend the corresponding simple
+$H$-module to $P_i(U)$. Indeed its pinned intertwiners fixing a
+chosen highest vector compose exactly. The remaining scalar
+obstruction is the pushforward by $m$ of the extension cocycle,
+trivial by \eqref{eq:tate}. A continuous cochain into the discrete
+scalars factors through a finite stage by compactness, so this is
+an algebraic extension. The comparison carries an extension to
+another one by the neutral restriction. On $E_i(U)$ the highest
+line has a character $\xi_i$, restricting to $m$ on $Z$. Set
+\[
+               q_U(m)([x_1,x_2])=\xi_1(x_1)/\xi_2(x_2).
+\]
+Any change of the first extension for this weight is a finite
+character of $U$, marked on both sides, so the ratio is unchanged.
+
+For an invariant dominant weight in the root lattice the ratio
+is trivial. To see this, restrict the comparison to representations
+trivial on $Z$, detectable on neutral restriction. The quotient
+groups have adjoint neutral group, a product of almost-simple
+groups with trivial center. Drinfeld's Theorem 4.3.7(ii)
+\cite{Dr} applies to their marked diagrams: the center obstruction
+is zero. After an inner adjustment the realizing map fixes the
+adjoint neutral group; it must then match the unique pinned lift
+over each component. This gives the assertion on highest lines.
+If $H$ is a torus this step just uses the Artin marking.
+
+For any two invariant lifts $\lambda,\eta$ of $m$ choose an
+invariant dominant root-lattice weight $\alpha$ sufficiently far
+in the chamber that $\beta=\alpha+\lambda-\eta$ is dominant
+(use a multiple of the sum of positive roots). The two Cartan
+constituents of weights $\lambda+\alpha=\eta+\beta$ have
+multiplicity one as neutral top constituents. They are extensions
+of that same neutral type; the comparison identifies the top
+constituent in each tensor product by neutral restriction.
+Their ratios agree by independence of the extension, so the
+ratios for $\lambda,\eta$ agree. Compare
+\cite[Lemma 6]{Long} for the contemporaneous highest-line bridge.
+The same Cartan argument for
+two arbitrary weights proves additivity. Restriction and
+conjugation follow by the same choices and the diagram maps.
+
+Finally an irreducible representation over an open subgroup is
+induced from one of its neutral isotypic blocks over the stabilizer
+of the type. On the stabilizer it is the chosen extension tensored
+with a finite multiplicity representation: take the space of
+neutral intertwiners, on which $H$ acts trivially. Induction
+is recovered from restriction and multiplicities by Frobenius
+reciprocity. Hence matching the highest-line characters matches
+all blocks and all rows. Conversely a realizing map necessarily
+matches those characters by Schur's lemma.
+\end{proof}
+
+\subsection{The power condition from exterior powers}
+Let $B=\ker(\Pi\to G)$. Over $B$ each fiber of $D$ contains a
+unique element killing all $q_B(m)$: the values on any one lift
+define a homomorphism $M\to k^\times$, which can be canceled by
+a unique element of $Z$. These elements form a homomorphic section
+$b_B$, normal in $D$ by conjugation naturality. Its coordinates
+factor through finite stages since a finite generating list of
+$M$ suffices. Put $\overline D=D/b_B(B)$, an extension of $G$ by $Z$.
+The original $D$ is its pullback, as is seen on each torsor fiber.
+
+For $g\in G$ let $U_g$ be the preimage of $\langle g\rangle$.
+Choose $t\in\Pi$ over $g$. In $D_t$ choose $x=[x_1,x_2]$ killing
+all $q_{U_g}(m)$ for $m\in M^g$. Such an adjustment is possible
+since a homomorphism $M^g\to k^\times$ extends to $M$.
+The image of the solution set in $\overline D$ is a single
+$Z$-conjugacy orbit $R_g$ by duality. It is independent of $t$,
+by restriction to $B$, and $R_1=\{1\}$.
+Conjugation compatibility gives \eqref{eq:C}. Characters over
+the preimage of $\langle g,h\rangle$ kill all three representatives
+over $g,h,gh$, by restriction. They descend past $b_B(B)$, hence
+duality gives \eqref{eq:M}.
+
+\begin{lemma}\label{lem:power}
+For every $n\geq1$ the image of $x^n$ belongs to $R_{g^n}$.
+\end{lemma}
+\begin{proof}
+We first compare traces at $x_i a$ for any common $a\in H$ and
+matched representations over $U_g$. Only the neutral isotypic
+blocks stable under $t$ contribute. On each such block the central
+type $m$ is fixed by $g$. At the stabilizer of the neutral type,
+the ratio for an extension has value one on $x$, by restriction
+from $U_g$. Thus the two actions at $x_i$ on the extended simple
+module have the same highest-line scalar and the same pinned
+intertwiner. The multiplicity representation is a matched finite
+representation, by the block argument in Lemma~\ref{lem:ratios}.
+This proves trace equality. Applying it to every exterior power
+gives equality of the traces at $(x_i a)^n$ by Newton identities.
+
+Now take $m\in M^{g^n}$, and the canonical invariant dominant lift
+from Lemma~\ref{lem:ratios}. Choose matched extensions of its
+module over $U_{g^n}$, and induce them to $U_g$. These inductions
+are matched. Set $a=\delta(u)$ for $u\in k^\times$, where $\delta$
+is the sum of the positive coroots. It is an integral cocharacter
+fixed by all pinned automorphisms, so $x_i$ commutes with $a$.
+Representatives for $U_g/U_{g^n}$ lift to powers of $x_i$.
+Consequently the induced trace at $x_i^n a^n$ is the index times
+the uninduced trace there: all cosets are fixed and the lifted
+representatives commute with that element.
+
+In the uninduced trace the highest-line scalar of $x_i^n$ multiplies
+a common Laurent polynomial in $u$, the trace of the pinned
+intertwiner times $\delta(u)^n$. This polynomial is nonzero.
+The highest line contributes coefficient one in the highest
+degree since $\delta$ pairs positively with every simple root.
+For a torus the polynomial is simply one. Canceling this polynomial
+gives $q_{U_{g^n}}(m)(x^n)=1$ for all such $m$, as desired.
+\end{proof}
+
+These orbits define an admissible class. A realizing splitting
+descends to a section meeting them. Conversely a section meeting
+them pulls back to one satisfying Lemma~\ref{lem:ratios}: at any
+$t\in U$ with image $g$ test on $U\cap U_g$ by restriction. This
+proves the obstruction criterion. Notice that the power condition
+has used the actual exterior powers at all relevant stages.
+The positive-coroot Adams trace extraction also appears in
+\cite[Lemma 6]{Long}.
+
+\section{Every obstruction occurs}
+We prove the converse for the fixed $H,\Pi,\Gamma$. Given admissible
+$c$, compare the extension $H\rtimes_c\Gamma$ with $H\rtimes\Gamma$,
+using the inflation of $c$ from $G$ and the given pinned action.
+Thus the first multiplication inserts the central factor $c(g,h)$
+on a pair of components with images $g,h\in G$. In the augmentations
+and over every open subgroup compare characters in identical
+coordinates. We must check that this transports \emph{actual}
+representations and all the markings.
+
+Take a simple representation over $U$ and an isotypic block for
+$H$, with type stabilizer $U_\lambda$. The block is simple over
+the stabilizer preimage: a proper submodule and its translates
+would contradict simplicity. Conversely inducing such a block
+is simple, since the different translates have distinct neutral
+types. Its central character is invariant under $U_\lambda$.
+By \eqref{eq:M} it kills every discrepancy of multiplication on
+that stabilizer. Hence the same block matrices define a genuine
+simple block on the other side. Induce it there.
+
+Only fixed cosets contribute to the induced trace. Conjugating
+the argument by a chosen lift with component image $h$ introduces
+the central difference in \eqref{eq:C}, invisible on a block fixed
+by the conjugated component. Thus in identical coordinates the
+characters agree. The reverse procedure and character independence
+give a bijection of simple classes. These arguments reduce to finite
+stages in the component direction, and do not assume that $\Gamma$
+or $G$ is abelian.
+
+Pointwise character identities preserve sums, products and
+restrictions. The same fixed-block argument for conjugation gives
+naturality for all open morphisms. By \eqref{eq:P} the coordinate
+error at an $n$th power is killed by every block stable under that
+power. Newton identities therefore give all exterior powers.
+Artin classes are fixed. A faithful representation at the first
+finite stage tensored with the regular representation of $\Gamma$
+has trace zero off $H$. Its transported representation factors at
+that same stage by the block construction there; it is faithful
+on $H$ and has zero trace off $H$, hence is faithful.
+
+It remains to recover the \emph{specified} class, not just the
+ordinary extension class. Here the difference extension is the
+pullback of $Z\rtimes_c G$. On $\langle g\rangle$ the powers of
+$s_g$ form a section by \eqref{eq:P}. The discrepancy of this
+section from identical coordinates at $g^n$ lies in $A_{g^n}$,
+so it is invisible on all stable blocks on that cyclic preimage
+and every further open subgroup. Thus it is locally realizing.
+Over $B$ this is the standard section, and the prescribed orbits
+in the previous construction are precisely those of $s_g$.
+The returned obstruction is $[c]$.
+
+\begin{remark}
+The forgetful map $\OO(G,Z)\to H^2(G,Z)$ discards the constraint
+on the adjusting cochain. A class in its kernel can still obstruct
+a \emph{specified} comparison of a group with itself. A class
+with nonzero ordinary image may even distinguish nonisomorphic
+groups. Both phenomena will occur below.
+\end{remark}
+
+\section{Restriction, induction and transfer}
+The construction is additive in $Z$ and covariant for equivariant
+homomorphisms, by the cochain formulas. Restriction to subgroups
+and inflation along surjections are given by pullback.
+If $N\lhd G$ acts trivially, inflation from $G/N$ is an isomorphism
+on $\OO$. In fact $R_n$ is a singleton for $n\in N$, and
+\eqref{eq:M} gives a homomorphic section on $N$, normal by
+\eqref{eq:C}. Divide by its image. Replacing $g$ by $gn$ does
+not change the resulting orbit by \eqref{eq:M} since $A_n=0$.
+The three conditions descend, and the original extension with its
+orbits is the pullback. This proves both directions.
+
+\begin{proposition}[Induction]\label{pr:ind}
+For $J\leq G$, restriction followed by evaluation at the identity
+coset induces
+$\OO(G,\Coind_J^G Z_0)\simeq\OO(J,Z_0)$.
+\end{proposition}
+\begin{proof}
+Set $X=G/J$, choose representatives $t_a$ with $t_J=1$ and put
+$h(g,a)=t_{ga}^{-1}g t_a$. In the kernel $Z_0^X$ the action is
+$(g z)_{ga}=h(g,a)z_a$.
+
+Start with an extension $E$ over $J$ with prescribed orbits.
+The fiber above $g$ of the induced extension consists of arrays
+$(v_a)_{a\in X}$ in $E$ above $h(g,a)$. Multiply arrays above
+$g,k$ by $(v*w)_a=v_{ka}w_a$. The coset identity gives associativity
+and the claimed action. For each cycle of $g$ starting at $a$
+of length $l$, require
+\[
+             v_{g^{l-1}a}\cdots v_a\in R_{h(g^l,a)} .
+\]
+Starting elsewhere cyclically conjugates this product. Arrays
+exist by choosing all but the closing edge freely on each cycle.
+They form a single kernel orbit: choose a conjugator at the start
+matching the two loop products and solve $w_a=z_{ga}v_a z_a^{-1}$
+successively. Consistency is exactly the loop condition.
+
+Conjugation transports loop products by conjugation, proving
+\eqref{eq:C}. For the $n$th power, the new loop products are
+conjugates of the old ones raised to $n/\gcd(n,l)$, proving
+\eqref{eq:P}. For \eqref{eq:M} let $J'$ be generated by two
+elements of $G$. Test with a $J'$-invariant character on the
+kernel. On each $J'$-orbit in $X$ its coordinates are transported
+from a character $m$ at a base point $a$, invariant by the subgroup
+$J_a\subseteq J$ obtained by applying $h(-,a)$ to the stabilizer
+in $J'$. For each point $b$ of that orbit choose $j_b\in J'$
+from $a$ to $b$ and lift $h(j_b,a)$ to $p_b\in E$. For an array
+over $u\in J'$ each edge becomes
+\[
+                       p_{ub}^{-1}v_b p_b\in E|_{J_a}.
+\]
+The character $m$ extends on $E|_{J_a}$ killing the prescribed
+orbits, by \eqref{eq:M} for $E$. Evaluate it on these edges and
+multiply over $b$. This is a character by cancellation of adjacent
+paths and permutation of the points. On the kernel it gives the
+specified invariant character on this orbit. It kills the
+prescribed arrays by multiplication around each cycle and the
+loop condition. Multiplying over all orbits gives the desired
+test, proving \eqref{eq:M} by duality.
+
+Restricting this construction to $J$ and evaluating at the
+identity coset returns $E$ with the given orbits. For the reverse,
+start with an extension by the coinduced module and denote its
+restriction followed by pushforward by evaluation by $E$.
+Choose lifts $T_a$ of $t_a$ upstairs. Map an element $V$ over
+$g$ to the array whose $a$th entry is the image of
+$T_{ga}^{-1} V T_a$ in $E$. The map respects products and is
+identity on the kernel in these coordinates, hence an isomorphism
+on every fiber. Loop products are images of
+$T_a^{-1}V^l T_a$, so \eqref{eq:P} and \eqref{eq:C} identify
+the prescribed orbits. The construction on a split object with
+a realizing section $b$ has the realizing array section
+$(b(h(g,a)))_a$. This proves the isomorphism.
+\end{proof}
+
+\begin{corollary}\label{cor:transfer}
+Restriction to all Sylow subgroups jointly detects $\OO(G,Z)$.
+\end{corollary}
+\begin{proof}
+Define corestriction using inverse induction for $Z|_J$ followed
+by pushforward along the equivariant map
+$(z_a)\mapsto\sum_a t_a z_a$. On a global extension the same
+lift formula as in the proof gives a map to the array extension
+of its restriction, respecting the orbits by conjugation and
+powers. On the kernel this map is $z\mapsto(t_a^{-1}z)_a$.
+It therefore identifies the array extension with the pushforward
+along this map: on each fiber the induced map of torsors is an
+isomorphism. Composing with the sum gives
+$\operatorname{cor}\operatorname{res}=[G:J]$. The Sylow indices
+have greatest common divisor one.
+\end{proof}
+
+This concludes Theorem~\ref{th:fixed}. In particular vanishing
+passes to direct summands of finite sums of induced kernels
+whose individual stabilizer action images have the vanishing
+property. It is not necessary that the combined image satisfy
+the same group-theoretic restriction.
+
+\section{When the marked obstruction always vanishes}
+
+For a cyclic group, the chosen lift of a generator gives a
+realizing section by \eqref{eq:P}. Suppose next that
+\[
+ G=\langle x,y\mid x^2=y^2=(xy)^n=1\rangle,\qquad n\geq2 .
+\]
+Choose $X\in R_x$, $Y\in R_y$, $T\in R_{xy}$. By \eqref{eq:M},
+\[
+ XYT^{-1}\in A_x+A_y=A_x+x A_y .
+\]
+The equality follows by subtracting $u$ from $xu$. Hence one
+can change $X$ by left multiplication by an element of $A_x$,
+and $Y$ by one of $A_y$, to get product $T$. These changes stay
+in the prescribed orbits. The three order relations hold by
+\eqref{eq:P}, giving a section. Every element is a power of the
+rotation or conjugate to one of the two generating reflections.
+Thus \eqref{eq:C} and \eqref{eq:P} show that this section meets
+all the orbits. Corollary~\ref{cor:transfer} proves the positive
+existence direction of Theorem~\ref{th:univ}.
+
+\subsection{Four obstructions}
+All four kernels used below are finite. An obstruction for a
+subgroup lifts by Proposition~\ref{pr:ind}. The induced action on
+a nontrivial faithful kernel is faithful, since an element of the
+kernel of the action must fix the identity coset and act trivially
+on that coordinate. Alternatively a faithful permutation summand
+can always be added. These kernels really occur as centers. Embed
+their character modules equivariantly into products of regular
+permutation modules by $m\mapsto(x\mapsto x^{-1}m)$, expanding
+values in any fixed cyclic decomposition. A cyclic factor of
+order $n>1$ is the center character group of $\mathrm{SL}_n$.
+Take the corresponding product of pinned groups and quotient by
+the central annihilator of the embedded module. The preimage of
+the new center is central, since a commutator map from a connected
+group to a finite subgroup is constant. Thus the full center is
+as required. The construction in Section~4 applies with these
+pinned permutations.
+
+\subsubsection*{Elementary abelian groups}
+We treat $V=\F_p^2$ for odd $p$ and $V=\F_2^3$ simultaneously.
+Let $G=V$ additively, and take
+\[
+ M=V\oplus\bigwedge\nolimits^2 V,\qquad
+ g(x,y)=(x,y+g\wedge x),\qquad Z=M^* .
+\]
+Use the finite-field linear dual, identifying exponents with
+characters via a primitive root of unity. The action is faithful.
+For $g\ne0$ the fixed vectors are $(a g,y)$. Choose a function
+$F$ on $V$ with $F(tg)=t^2 F(g)$ and $F(0)=0$ which is not the
+evaluation of a homogeneous quadratic:
+\begin{itemize}
+\item In dimension two take $F$ supported on one line, with
+$F(tg_0)=t^2$ for a generator $g_0$. A nonzero binary quadratic
+cannot vanish on the other $p\geq3$ projective lines.
+\item In dimension three over $\F_2$ take $F(g)=g_1g_2g_3$.
+Its sum on the eight vectors is one in $\F_2$, unlike any
+polynomial of degree at most two.
+\end{itemize}
+
+On $M^g$ prescribe $f_g(a g,y)=a F(g)$ if $g\ne0$ and $f_0=0$
+on all $M$. Take arbitrary extensions $u_g\in Z$, with $u_0=0$,
+and put $c=\delta u$. On simultaneous fixed vectors the prescribed
+values are additive in the acting element: independent nonzero
+elements force $x=0$, while on a line the formula is linear in
+the acting element. This proves \eqref{eq:M}. Each $f_g$ is
+unchanged by any translate of its argument, giving \eqref{eq:C}.
+For \eqref{eq:P} test on $m\in M^{ng}$. The required identity is
+\[
+ f_{ng}(m)=f_g\left(\sum_{i=0}^{n-1}(-ig)m\right).
+\]
+If $p\nmid n$ the fixed spaces agree and this is linearity on the
+line. Otherwise the sum has first coordinate zero, so both sides
+vanish. If $[c]=0$ in $\OO$, subtracting an allowed correction
+from $u$ gives a crossed homomorphism with the prescribed values.
+It takes values in the annihilator of $\bigwedge^2 V$, a trivial
+module, so is linear. Evaluating at $(g,0)$ gives the forbidden
+quadratic. Thus the marked class is nonzero, despite ordinary
+splitting.
+
+\subsubsection*{The group $C_4\times C_2$}
+Take $Z$ over $\F_2$ with basis $e_0,e_1,w,f$. Use generators
+$a,b$ acting as $1+X,1+Y$, where
+\[
+ Xe_0=e_1,\quad Xe_1=w,\quad Yf=w
+\]
+and every unlisted image is zero. These commuting actions are
+faithful together. The element $w$ is fixed and belongs to $A_g$
+for each nonidentity $g=a^i b^j$: use $e_1$ for odd $i$, $e_0$
+for $i=2$, and $f$ for $i=0,j=1$. Put
+\[
+ c(a^i b^j,a^{i'}b^{j'})=(i\bmod 2)j'w .
+\]
+This is a cocycle by bilinearity into fixed elements.
+Conditions \eqref{eq:M} and \eqref{eq:C} follow immediately.
+The $n$th power error is $\binom n2(i\bmod 2)j w$;
+it vanishes at the group order of the element, since odd $i$
+gives order four. This proves \eqref{eq:P}. The chosen lifts of
+$a,b$ have commutation error $w$. Changes by $u\in XZ$ and
+$v\in YZ$ change it by $Xv-Yu=0$, since $XY=YX=0$.
+There is no realizing section. In contrast, changing the lift
+of $a$ by $f$ kills the commutation error and preserves its
+fourth power, giving an ordinary section.
+
+\subsubsection*{The quaternion group}
+Write $G=Q_8$ with quaternion units $i,j,k_0=ij$. Use the
+Hurwitz lattice $L$, consisting of quaternions with coordinates
+all integers or all in $\Z+\tfrac12$. It is a ring: the additive
+basis $1,i,j,(1+i+j+k_0)/2$ is closed under multiplication up to
+integral linear combinations by the quaternion relations. Take
+\[
+ Z=(\tfrac14 L)/L,\qquad w=(1+i)/2\bmod L
+\]
+with left multiplication action. This action is faithful since
+$-1$ acts nontrivially and belongs to every nontrivial subgroup.
+The class $w$ is nonzero of order two and fixed by $i$ and $j$:
+the differences are $-1$ and $(-1-i+j-k_0)/2$. For $g\ne1$
+each $2$-torsion point belongs to $A_g$: for $g=-1$ use doubling,
+and for order four use $(g-1)(-g-1)=2$ on a half in $Z$.
+
+Take the two coordinates $\alpha,\beta$ on $G/\{\pm1\}$ dual to
+$i,j$, and use $c(g,h)=\beta(g)\alpha(h)w$. Again \eqref{eq:M}
+and \eqref{eq:C} hold since $w\in A_g$ for $g\ne1$ and errors
+at the identity vanish. The restriction at $-1$ is zero, and
+the fourth power error at elements of order four is zero, giving
+\eqref{eq:P}.
+
+Let $I,J$ be the chosen lifts. Then $I^2=J^2$ and
+$JI=w I^{-1}J$, writing products with a kernel element as left
+translation. If $xI,yJ$ gave a group section, the equality of
+squares and the conjugation relation would require
+\[
+       (1+i)x=(1+j)y,\qquad (j-i)x+(1+i)y+w=0.
+\]
+But $u=(1+i-j-k_0)/2\in L$ satisfies
+$u(1+j)=1+i$ and $u(1+i)=i-j$.
+Applying $u$ to the first equality contradicts the second.
+Here even the ordinary extension is nonsplit.
+
+\subsection{Why this list suffices}
+We include the elementary group argument to make clear that
+failure on the displayed subgroups suffices without any quotient
+hypothesis on a Sylow subgroup. Let $P$ be a nontrivial Sylow
+$p$-subgroup avoiding the relevant forbidden subgroups.
+
+For odd $p$ choose $A=\langle a\rangle$ of maximal element order
+$p^n$. Its centralizer equals $A$, since a larger abelian subgroup
+would be cyclic of larger order or contain $C_p^2$. If $A$ were
+proper, the normalizer condition for finite $p$-groups gives
+$N=N_P(A)>A$ and $N/A$ embeds in $\Aut(A)$. This excludes $n=1$.
+Take $b$ representing an element of order $p$ of the quotient,
+acting by $a\mapsto a^r$. Then $r=1+v p^{n-1}$ modulo $p^n$
+for a unit $v$: reduce modulo $p$ and use
+$v_p(r^p-1)=v_p(r-1)+1$ by the binomial formula.
+Since $b^p=a^t$ is fixed, $p\mid t$. The sum of the first $p$
+powers starting at $r^0$ is $p$ modulo $p^n$. Adjusting $b$ by
+a power of $a$ thus makes $b^p=1$, giving a forbidden $C_p^2$
+with the order-$p$ subgroup of $A$.
+
+For $p=2$, exponent two gives an elementary abelian group of
+rank at most two. Otherwise choose $A$ of maximal order $2^n$
+with $n\geq2$. Its centralizer again equals $A$, using exclusion
+of $C_4\times C_2$. If $A$ is proper, $N/A$ is nontrivial and
+embeds in $\Aut(A)$. For an involution of the quotient write
+$b$ for a representative acting by $r$, and $b^2=a^t$.
+For $n=2$ only inversion occurs. For $n\geq3$, factoring
+$(r-1)(r+1)$ gives the three nonidentity possibilities:
+\begin{itemize}
+\item $r=1+2^{n-1}$ forces $t$ even, and $\gcd(1+r,2^n)=2$.
+Replacing $b$ by $a^s b$ makes its square one. It centralizes
+the order-four subgroup of $A$, giving $C_4\times C_2$.
+\item $r=-1+2^{n-1}$ forces $t=0$ or $2^{n-1}$ modulo $2^n$.
+Adjusting by a power of $a$ makes the square $a^{2^{n-1}}$;
+this gives $Q_8$ with the order-four subgroup.
+\item $r=-1$ allows the same two squares, but the nontrivial
+square likewise gives $Q_8$. Thus only a reflection remains.
+\end{itemize}
+Every quotient involution therefore acts by inversion.
+No odd square is $-1$ modulo four, so there is no element of
+order four in $N/A$. Its order is two by injectivity.
+Consequently $N$ is dihedral and $A$ is characteristic in $N$
+as the unique cyclic subgroup of index two. If $N$ were proper,
+$N_P(N)>N$ would normalize $A$, a contradiction. This proves
+the existence classification.
+
+\section{Uniqueness is stricter}
+After neutral adjustment two realizations differ by a crossed
+homomorphism $\Pi\to Z$. By Lemma~\ref{lem:ratios} its value
+at $t$ must lie in $A_g$ for the image $g$ of $t$, by testing
+on the full preimage of $\langle g\rangle$. Conversely this
+condition suffices on each open subgroup. Such a homomorphism
+vanishes on the action kernel and descends to $G$. The remaining
+inner ambiguity after fixing $H$ pointwise is conjugation by
+$Z$, precisely a coboundary. The set of realizations, if
+nonempty, modulo neutral inner conjugation is therefore a
+torsor under the classical group
+\[
+ H^1_{\rm loc}(G,Z)=\ker\left(H^1(G,Z)\longrightarrow
+              \prod_{C\le G\ {\rm cyclic}}H^1(C,Z)\right).
+\]
+See Dvornicich--Zannier \cite[\S2]{DZ} and
+Drinfeld \cite[Lemma 2.4.5]{Dr}; compare also the splitting
+interpretation of degree one in \cite[Theorem 1.2]{DP}.
+Restriction and corestriction
+give vanishing when all Sylow subgroups are cyclic.
+
+For the converse we recall the example in
+\cite[Remark 3.6]{DZ}. The additive group $\F_p^2$ acts on
+$\F_p^4$ by $1+a(E_{12}+E_{34})+b E_{14}$ for $(a,b)$.
+The crossed homomorphism $(a,b)\mapsto b e_1$ is locally a
+coboundary: solve using $(b/a)e_2$ for $a\ne0$ and $e_4$ for
+$a=0$. A global solution would require fourth coordinate one
+and then have a nonzero third-coordinate error for $a\ne0$.
+Every noncyclic Sylow $P$ has a quotient $\F_p^2$ by its
+Frattini quotient. Inflation preserves local triviality and
+nontriviality (the action factors through the quotient).
+For clarity, the Frattini assertion follows because maximal
+subgroups of a finite $p$-group are normal of index $p$, and
+a generator modulo their intersection generates the group if
+that quotient is cyclic.
+
+Coinduce from $P$ to $G$ with the coordinates of
+Proposition~\ref{pr:ind}. For the inflated cocycle $b$, the
+crossed homomorphism upstairs has coordinate $ga$ equal to
+$b(h(g,a))$. This follows from the coset identity; a global
+coboundary would give one at the identity coset on $P$.
+It is locally a coboundary: on any cycle of $g$ of length $l$,
+solve the coboundary equations successively, choosing the initial
+coordinate to solve the closing equation for $h(g^l,a)\in P$.
+That equation is solvable by local triviality on $P$. Adding a
+faithful permutation summand if needed and realizing the resulting
+finite center as above gives a non-inner automorphism of the split
+extension invisible on the diagram. Explicitly, multiply each
+component lift by its cocycle value: on each individual component
+this acts by conjugation by some element of $Z$, hence fixes
+characters on every open subgroup. This proves the second
+criterion of Theorem~\ref{th:univ}.
+
+\section{Limits of the conclusion}
+A Klein four action illustrates the difference: existence is
+universal, uniqueness is not. In contrast the quaternion example
+can detect nonsplitting itself. The presentation measures the
+information lost upon keeping representation \emph{classes};
+it does not describe equivalences of symmetric tensor categories.
+For number fields \eqref{eq:tate} is available, but our converse
+builds algebraic extensions and comparisons, not compatible
+geometric Galois realizations. It neither disproves arithmetic
+independence nor produces a common rational form.
+
+
+\par\medskip
+\noindent\textbf{Research snapshot and disclosure.}
+This research manuscript was prepared primarily using generative AI.
+It is provided for inspection and independent verification. It has not
+received human peer review. No priority claim, human authorship
+attestation, or unrestricted validity beyond the stated hypotheses
+is made. See the collection index for scope and related snapshots.
+\par\medskip
+\begin{thebibliography}{9}
+\bibitem{DP} D. Degrijse and N. Petrosyan,
+\emph{$\mathcal F$-structures and Bredon-Galois cohomology},
+\href{https://arxiv.org/abs/1104.1766}{arXiv:1104.1766}.
+\bibitem{Dr} V. Drinfeld, \emph{On the pro-semisimple completion
+of the fundamental group of a smooth variety over a finite field},
+\href{https://arxiv.org/abs/1509.06059}{arXiv:1509.06059},
+especially Sections 2.4, 4.3, 4.8 and Appendix C.
+\bibitem{DZ} R. Dvornicich and U. Zannier,
+\emph{Local-global divisibility of rational points in some
+commutative algebraic groups}, Bull. Soc. Math. France 129
+(2001), 317--338.
+\bibitem{KLV} D. Kazhdan, M. Larsen and Y. Varshavsky,
+\emph{The Tannakian formalism and the Langlands conjectures},
+\href{https://arxiv.org/abs/1006.3864}{arXiv:1006.3864}.
+\bibitem{Long} C. D. Long,
+\emph{Independence of $\ell$ for disconnected monodromy groups and recovery of constituents},
+\href{https://hexagonmath.org/2612.13187v1}{Hexagon 2612.13187v1},
+31 December 2026, Lemmas 6--8.
+\bibitem{Miyake} K. Miyake, \emph{Central extensions and Schur's
+multiplicators of Galois groups}, Nagoya Math. J. 90 (1983),
+137--144.
+\end{thebibliography}
+\end{document}

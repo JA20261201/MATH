@@ -1,0 +1,443 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem*{remark}{Remark}
+\newcommand{\Z}{\mathbf Z_p}
+\newcommand{\F}{\mathbf F_p}
+\newcommand{\reg}[2]{#1[\![#2]\!]}
+\newcommand{\cl}[1]{\overline{\langle #1\rangle}}
+\DeclareMathOperator{\aug}{aug}
+\DeclareMathOperator{\Hom}{Hom}
+\title{A rank-two obstruction to realizing coarse extensions\\with completed regular coefficients}
+\author{An Ju}
+\date{31 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study a continuous version of Drinfeld's coarse extension category. For an
+abelian pro-$p$ group $G$ and a nonzero profinite abelian pro-$p$ coefficient
+group $M$, use the completed regular module $\reg{M}{G}$ with coset-sum
+transition maps. If $M$ contains an element of order $p$, every coarse
+object is realizable if and only if no open subgroup of $G$ has generator
+rank two. In the positive case every object is split. For $G=\Z^d$
+we remove the restriction on $M$: a nonrealizable object exists precisely
+when $d=2$ and $M[p]\ne0$. In particular changing the regular coefficients
+from $\F$ to $\Z$ restores realizability in dimension two. The proof uses
+canonical fixed points of affine fibres, a modification of one subgroup
+law, and an integral commutator construction. It does not require a
+choice of compatible realizations on finite quotients.
+\end{abstract}
+
+\section{The two criteria}
+
+Fix a prime $p$. Throughout, $G$ is an abelian pro-$p$ group, not
+necessarily finitely generated, and $M$ a nonzero profinite abelian
+pro-$p$ group. Put
+\[
+ A=\reg{M}{G}=\varprojlim_{N\leq_o G} M[G/N],
+ \qquad d(U)=\dim_{\F}\Hom_{\rm cont}(U,\F),
+\]
+where $\leq_o$ means open subgroup. The finite arrays $M[G/N]$
+have the left translation action, and a transition adds the entries
+over each coset. The entries themselves can be infinite profinite groups.
+Throughout, $M$ has trivial action before forming the regular module.
+The notation $M[p]$ means the kernel of multiplication by $p$.
+
+\begin{theorem}\label{main}
+If no open subgroup $U$ of $G$ has $d(U)=2$, every continuous coarse
+object for $(G,A)$ is split. If $M[p]\ne0$, the converse holds in
+the stronger form: whenever there is such a $U$, some continuous coarse
+object has no realization by any profinite extension.
+\end{theorem}
+
+\begin{theorem}\label{free}
+For $G=\Z^d$, $0\le d<\infty$, all continuous coarse objects for
+$(G,A)$ are realizable if and only if $d\ne2$ or $M[p]=0$.
+For $d=2$ and $M[p]=0$ the realizable objects need not be split.
+\end{theorem}
+
+These are assertions about a \emph{fixed} coefficient module.
+For example a missing object exists for $\reg{\F}{\Z^2}$, but none
+exists for $\reg{\F}{\Z^3}$ or for $\reg{\Z}{\Z^2}$. The restored
+realizability in dimension three is not monotonicity under passing
+to closed subgroups: the rank-two subgroup is not open.
+For finite noncyclic abelian $p$-groups one always encounters an
+open subgroup of rank two, for instance a copy of $C_p^2$.
+
+Our starting point is Drinfeld's discrete category
+\cite[Appendix C, especially C.2.2--C.2.5]{D}. His Proposition C.2.3
+assumes finite action image; parts (a) and (b) distinguish morphisms
+between genuine objects from existence of a realizing extension.
+Here the action is faithful and usually infinite. We specify the
+continuous category directly. We do not assume the coarse object is given
+by genuine finite extensions. The problem is not the vanishing of ordinary
+second cohomology: in the negative construction every individual central
+law is abstractly split. No arithmetic origin of such data is asserted.
+
+The mechanisms behind the two thresholds are different. In high rank
+one can pass to arbitrarily small open subgroups still containing a
+given pair of elements. On a plane this need not be possible. Instead,
+after removing a genuine commutator, taking $p^n$-th powers multiplies
+a product defect by $p^n$, while projecting it from the corresponding
+open subgroup multiplies by $p^{2n}$. Comparing these operations is
+effective over $\Z$ but not over $\F$.
+
+\section{Data, quotients and fixed points}
+
+Write the base and kernels additively, but use $g$ for the corresponding
+translation operator. For a closed subgroup $U$ put
+\[
+ D_U=\overline{\sum_{u\in U}(u-1)A},\qquad A_U=A/D_U.
+\]
+A coarse object consists of a compact Hausdorff space $S$ continuously
+mapping onto $G$, with the following continuous operations.
+\begin{itemize}
+\item The action of $A$ on the fibre $S_g$ makes it a torsor for
+$A/(g-1)A$. There is a $G$-action (called conjugation) over the
+trivial action on $G$, affine with the given action on $A$.
+\item Positive powers $P_n:S_g\to S_{ng}$ form a multiplicative
+monoid action, commute with conjugation and have linear parts
+$1+g+\cdots+g^{n-1}$.
+\item For each open $U$, the space $S(U)=S|_U/D_U$ is equipped with
+a profinite central extension law over $U$ by $A_U$, inducing the
+specified translations. Conjugation by $U$ and the powers on this
+quotient are the genuine operations for that law. All maps for
+inclusions of open subgroups, also after external conjugation by
+$G$, are homomorphisms.
+\end{itemize}
+Isomorphisms are homeomorphisms over $G$ preserving all these operations.
+A genuine profinite extension inducing the specified action on $A$
+gives $S$ by taking $A$-conjugacy orbits; over $U$ its law is the
+extension restricted to $U$ and divided by $D_U$. Realizability means
+isomorphism to data so obtained. Split means isomorphism to the data
+of the semidirect product.
+
+We record some elementary details to avoid implicit discreteness
+assumptions. For every closed $C\le G$,
+\[
+ A_C=\reg{M}{G/C},\qquad D_C=\bigcap_{U\ge C,\ U\ {\rm open}}D_U.
+\]
+Indeed in each finite array the difference subgroup is the kernel
+of orbit summation, by transporting entries to one representative
+per orbit. Use $U=C+N$ at level $G/N$ and pass to the limit by
+compactness. Equivalently, to lift a compatible tuple impose its
+finite projection conditions, which are closed and solvable on
+every common refinement. If $C=\cl{g}$, then $D_C=(g-1)A$
+because the latter is compact and contains all differences by integral
+powers, hence by their limits. Thus $S|_C/D_C$ is the inverse limit of
+the laws $S(U)|_C$ over open $U\ge C$: the intersection identity separates
+the orbits, and compatible representatives exist by compactness.
+In particular $g$ acts trivially on $S_g$, since it does so over $g$
+in the central law for $\cl{g}$. The identity fibre has its canonical
+origin. All projections from $S$ and identifications by compact
+quotients used below carry their quotient topologies.
+
+On any open $U$ suppose points $s_g\in S_g$ have been chosen for
+$g\in U$. Their product defect in $S(U)$ is the unique
+$\delta_U(g,h)\in M[G/U]$ such that
+\[
+ \bar s_g\bar s_h=\delta_U(g,h)+\bar s_{g+h}.
+\]
+If the points are $G$-fixed, the defect is a constant vector by external
+conjugation. For $W\le_o U$ and $g,h\in W$, the defect at $U$ is the
+coset sum of the defect at $W$. In particular a constant vector projects
+by multiplication by $[U:W]$. A continuous choice of fixed points
+preserved by powers and with zero defects gives a splitting of the
+coarse object. Indeed $(b,g)\mapsto b+s_g$ factors through the compact
+split coarse quotient, bijectively by the torsor property.
+
+\begin{lemma}\label{affine}
+Let $Q$ be abelian pro-$p$ with $d(V)\ge2$ for every open $V$.
+Every continuous affine $Q$-torsor with coefficient $\reg{M}{Q}$
+and regular linear action has a unique fixed point.
+\end{lemma}
+\begin{proof}
+More generally, if $Q$ is infinite, $\reg{M}{Q}^Q=0$. For each finite
+quotient $M_0$ of exponent $p^r$ and open $V$, refine $V$ by an open
+$W$ of index divisible by $p^r$. Invariant vectors at $W$ are constant
+and project to zero at $V$. These projections separate points.
+
+For existence choose a point and let $b$ be its crossed homomorphism,
+so $b(v+w)=b(v)+v b(w)$. Fix $M_0,V$ as above and denote the
+projection to $M_0[Q/V]$ by $b_V$. Choose a chain of $r$ steps starting
+at $V$, each taking the common kernel of two independent characters
+on the current subgroup. Its final term $W$ has
+$[V:W]=p^{2r}$ and $p^r V\subset W$. For $v\in V$,
+\[
+ b_V(v)_{V}=\sum_{t\in V/W} b_W(v)_t
+           =b_W([V:W]v)_{W}=0.
+\]
+Indeed translation by $v$ has cycles of length $\ell=\operatorname{ord}(v+W)$
+on $V/W$. Each cycle sum equals the value of $b_W(\ell v)$ at its
+start. This is independent of the start: for $w\in W$ the crossed
+identity in both orders gives $q b_W(w)=b_W(w)$ for every $q$,
+since $w$ acts trivially. The restriction to $W$ is additive, giving
+the middle equality after adding cycles. The last equality follows
+from $p^{2r}v\in p^rW$.
+Similarly $b_V(v)$ is constant for $v\in V$, hence zero.
+
+Thus $b_V$ factors through $Q/V$ and is a coboundary on its regular
+module. Explicitly for a crossed map $c$ on a finite abelian group written
+additively, put $a_t=c(t)_t$; then $c(q)_t=a_t-a_{t-q}$.
+At each finite level we therefore have a fixed point, and the closed
+conditions of being fixed at each level have the finite intersection
+property by common refinement. Compactness proves existence.
+\end{proof}
+
+\section{Splitting away from rank two}
+
+\begin{proposition}\label{large}
+If $d(U)\ge3$ for every open $U\le G$, every coarse object is split.
+\end{proposition}
+\begin{proof}
+For each $g$ the action on $S_g$ factors through $Q=G/\cl{g}$ and the
+coefficient group is $\reg{M}{Q}$. Every open subgroup of $Q$ has at
+least two independent characters: on its preimage, vanishing at $g$
+imposes at most one linear condition. Lemma~\ref{affine} gives a unique
+fixed point $s_g$. The section is continuous, since the closed fixed
+locus in $S$ is compact and projects bijectively onto $G$. Powers
+preserve these points by uniqueness.
+
+Fix $g,h\in U$ and a finite coefficient quotient of exponent $p^r$.
+There is a subgroup $W$ of index $p^r$ in $U$ containing both elements.
+Indeed at each step choose a nonzero character annihilating both and
+pass to its kernel. The constant vector $\delta_W(g,h)$ projects to
+zero modulo this coefficient quotient, giving zero for $\delta_U(g,h)$
+there. All such finite quotients separate points, proving the claim.
+\end{proof}
+
+\begin{lemma}\label{small}
+For procyclic $G$ every object for the completed regular module is split.
+\end{lemma}
+\begin{proof}
+For finite $G$ with generator $x$ of order $m$, the norm
+$A/(x-1)A\to A^x$ is bijective: it writes the sum of the entries
+in each coordinate. For any point above $x$ its $m$-th power is fixed
+by $x$. Thus choose $s_x$ with $P_m(s_x)=0$ in the identity fibre.
+For infinite $G=\Z$ choose any $s_x$ above a topological generator $x$.
+
+Here are details that make the choice compatible on all fibres, even
+when the base is infinite. For each nontrivial $U_j=p^jG$, put
+$y_j=p^j x$. In the actual extension $S(U_j)$ take the image of
+$P_{p^j}(s_x)$ above $y_j$. This point generates a continuous splitting
+of $U_j$: for a finite cyclic base it has the required order, and for
+an infinite base any lift generates a section because the total group
+is pro-$p$. The sections agree after projection from smaller subgroups,
+by the power law on generators. Use the trivial section at the trivial
+subgroup. Above a generator $g$ of $U_j$ the map $S_g\to S(U_j)_g$
+is bijective since $D_{U_j}=(g-1)A$. Define $s_g$ there by this section,
+and take the origin at zero. By compatibility its images realize the
+sections in every open subgroup containing $g$.
+
+Conjugation fixes $s_x$, hence also its positive powers, and thus
+the entire sections by continuity and density in each $U_j$.
+This fixes $s_g$ in the original fibre as well. The section is
+continuous on each clopen generator stratum by compactness. At zero
+in the infinite case, any cluster point as $g\to0$ maps to the
+identity of every $S(U_j)$, hence is the origin since
+$\bigcap_jD_{U_j}=0$. This proves continuity, also for nets.
+For positive integers $n$ with $nx\ne0$ the definition gives
+$s_{nx}=P_n(s_x)$ by the splitting of $U_{v_p(n)}$;
+at $nx=0$ the order condition applies. Thus every power respects
+the section by density and continuity. The subgroup laws already
+split on it. The trivial group is immediate.
+\end{proof}
+
+If $d(G)\le1$, the group is procyclic: all finite quotients are cyclic,
+and the conditions of projecting to a generator are simultaneously
+soluble by compactness. Otherwise, in the absence of rank two we have
+$d(G)\ge3$. Along a finite chain of index-$p$ steps to any open subgroup,
+the kernel of each character restriction has dimension at most one.
+Hence every open subgroup still has rank at least three. This proves
+the first assertion of Theorem~\ref{main}.
+
+\section{Changing a single central law}
+
+Let $U$ be open with $d(U)=2$, and fix $0\ne a\in M[p]$.
+Write $V=U/pU\simeq\F^2$ with basis $x,y$ and set $z=x+y$.
+Indeed $pU$ is closed and the continuous characters separate points
+of the elementary abelian profinite quotient. Define
+\[
+ u(iz)=i\quad(i\in\F),\qquad u(v)=0\quad(v\notin\F z),\qquad
+ c(v,w)=u(v)+u(w)-u(v+w).
+\]
+The function $u$ is additive on every proper subspace but not globally.
+For $G$ take the split coarse data and change only the law on $S(U)$,
+adding
+\[
+ c(\bar g,\bar h)\,(a)_{G/U},\qquad g,h\in U,
+\]
+to the product, where bars denote images in $V$ and $(a)_{G/U}$
+is the constant vector. This is a continuous coboundary. The law
+remains commutative and the powers are unchanged. Every proper open
+subgroup of $U$ maps to a proper subspace of $V$, since its nontrivial
+finite quotient admits a nonzero character. The correction therefore
+vanishes upon restriction to every smaller open subgroup. In every
+strictly larger open subgroup $W$ it projects to zero because
+$[W:U]a=0$. External conjugations preserve it. Thus all compatibility
+requirements hold.
+
+\begin{proposition}\label{bad}
+The modified object cannot be realized.
+\end{proposition}
+\begin{proof}
+Restrict to $U$ and project coefficients to the identity coset in the
+finite decomposition of $\reg{M}{G}$ over $G/U$. This gives the
+regular module $\reg{M}{U}$, then project further to $B=M[V]$.
+The composite is a continuous $U$-equivariant surjection. On
+$U$-coinvariants it takes the constant vector to $a$. These operations
+preserve genuine realizability: divide the restricted extension by the
+kernel of the coefficient projection, which amounts on each fibre and
+subgroup law to the induced quotient. The resulting data are precisely
+the inflation of the corresponding modified object over $V$ with
+coefficient $B$. In fact every proper open subgroup of $U$ has proper
+image in $V$, and only the full law has been changed.
+
+If these inflated data are realized, the identity origins over $pU$
+are a continuous normal splitting of $pU$ in the extension: here
+$B$ acts trivially by conjugation on the preimage of $pU$, its
+specified subgroup law is split, and conjugation preserves the origins.
+The origin section is continuous by the compact identification with
+the given data. Dividing by this closed normal splitting realizes the
+object over $V$. To check the fibre assertion, on the preimage of the
+line spanned by $\bar g$ the subgroup differences are exactly
+$(g-1)B$. Thus the subgroup law identifies translation by the chosen
+lifts of $pU$ with the identity identification of the inflated fibres.
+The laws descend using the full preimages of subgroups of $V$.
+
+Finally every genuine extension of $V$ by $B$ is split. For clarity,
+choose normalized lifts with cocycle $f(v,w)\in M[V]$. In coordinates
+the cocycle identity evaluated at $t$ on $(v,w,t-v-w)$ gives
+\[
+ f(v,w)_t=b(v)_t+b(w)_{t-v}-b(v+w)_t,\qquad
+ b(v)_t=f(v,t-v)_t .
+\]
+This is the regular-module case of Shapiro's lemma. In a split extension
+the orbit above $v$ with $\operatorname{ord}(v)$-th power equal to the
+identity origin is unique: on each regular cyclic orbit the norm
+identifies coinvariants with invariants. The modified data have the
+same powers, so any isomorphism must preserve these origins. In the
+full central quotient their product over $x,y$ is changed by $-a\ne0$.
+This contradiction proves the proposition.
+\end{proof}
+This finishes Theorem~\ref{main}. Notice that $a$ need not remain
+nonzero in $M/pM$. The argument does not reduce $M$ modulo $p$.
+
+\section{Integral rigidity in dimension two}
+
+It remains to treat $G=\Z^2$ with basis $x,y$ and $M[p]=0$.
+In $S(G)$ the commutator $[X,Y]=XYX^{-1}Y^{-1}$ is a continuous
+alternating bilinear function of the base elements, since this extension
+is central. It is determined by one value $a\in M$ over $x,y$.
+
+\begin{lemma}\label{actual}
+Every such value occurs in the full central quotient of a genuine
+extension by $A$.
+\end{lemma}
+\begin{proof}
+This is a case of the profinite Magnus construction
+\cite[Theorems 2--3]{R} and the classical rank-two free
+metabelian pro-$p$ commutator module
+(cf.\ \cite[Proposition 1.2(i)]{S}). We include the elementary
+construction. Write $R=\reg{\Z}{G}$, and use multiplicative notation
+for group elements inside $R$. In $R^2\rtimes G$ take the closed subgroup
+$E$ generated by $X=(e_1,x)$ and $Y=(e_2,y)$. Their commutator is
+$k=(1-y,x-1)$. Its closed normal span is $Rk$: the translates
+generate densely over the integers and $Rk$ is compact.
+Multiplication by $x-1$ is injective in $R$. Indeed an $x$-invariant
+array at a finite level is constant on each $x$-orbit. Projecting
+from $G/p^{j+r}G$ to $G/p^jG$ sums multiples of $p^r$ equal entries
+along those orbits, hence is zero modulo $p^r$. This holds at all levels.
+Thus $Rk$ is a copy of $R$. The quotient $E/Rk$ is abelian pro-$p$
+on two generators mapping onto $G$ with the given basis images.
+The continuous map back from $\Z^2$ on these generators is an inverse.
+Consequently the kernel of $E\to G$ is exactly $Rk$.
+
+Push out by the continuous $G$-map $Rk\to A$ taking $k$ to the point
+mass of value $a$ at the identity, using $\Z\to M$, $1\mapsto a$,
+on coefficients. Explicitly, quotient $A\rtimes E$ by the closed
+normal antidiagonal copy of $Rk$. This works without surjectivity
+of the coefficient map. Augmentation of the commutator is $a$.
+\end{proof}
+
+Subtract this genuine coarse object by Baer sum from the given data.
+For this operation take the fibre product over the base and push out
+the two torsor coefficients by subtraction; on each subgroup law it
+is ordinary Baer difference. These are compact quotients, with the
+induced continuous operations. Addition recovers the original object
+up to isomorphism: in a difference of an object with itself, pairs
+of identical points give canonical origins with all laws split.
+We are thus reduced to proving splitting when $S(G)$ is abelian.
+
+\begin{lemma}\label{origins}
+In this reduced case each fibre has exactly one $G$-fixed point.
+\end{lemma}
+\begin{proof}
+At zero use the identity origin. For $g\ne0$ set $Q=G/\cl{g}$.
+By elementary divisors $Q\simeq\Z\times T$ with $T$ cyclic of finite
+$p$-power order, possibly trivial. The affine action has coefficient
+$\reg{M}{Q}$. Its crossed map $b$ has zero augmentation: on the image
+in $S(G)$ conjugation is internal in an abelian group. This property
+is unaffected by translating the chosen point.
+
+First kill $b|_T$ by a translation: the module on $T$ is the finite
+regular array with coefficient $\reg{M}{\Z}$, so the explicit crossed
+map formula of Lemma~\ref{affine} applies. For a generator $t$ of the
+$\Z$ factor, $b(t)$ is then $T$-invariant by commutation, hence is
+$|T|$ identical copies of a vector $v\in\reg{M}{\Z}$. We have
+$|T|\aug(v)=0$, so $\aug(v)=0$ by the hypothesis on $M$. The
+augmentation kernel equals $(t-1)\reg{M}{\Z}$ by the orbit-sum
+identity of Section 2. A $T$-invariant translation therefore kills
+$b(t)$ as well. Continuity gives a fixed point. For all $g$, including
+zero, $G/\cl{g}$ is infinite, so uniqueness follows from the
+invariant-vector argument of Lemma~\ref{affine}.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{free}]
+Once again the fixed section is continuous and preserved by powers.
+For $g,h\in U$ the images of the section in $S(U)$ commute by the internal conjugation
+law and fixedness. Hence for every $n\ge1$,
+\[
+ p^n\delta_U(g,h)=\delta_U(p^ng,p^nh)
+   =\operatorname{pr}_{p^nU,U}\delta_{p^nU}(p^ng,p^nh).
+\]
+The last defect is a constant vector and $[U:p^n U]=p^{2n}$.
+Consequently each entry $b$ of $\delta_U(g,h)$ satisfies
+$p^n b\in p^{2n}M$. Since $M[p]=0$, this implies $b\in p^nM$
+for all $n$. Finite $p$-group quotients separate points, so $b=0$.
+All subgroup laws split on the fixed section. Undoing the Baer
+subtraction gives a genuine realization. When $a\ne0$ in
+Lemma~\ref{actual} the full central quotient is nonabelian, so splitting
+is not forced. For $d=0,1$ and $d\ge3$ splitting was proved in Section 3;
+the negative direction for $d=2$ is Proposition~\ref{bad}.
+\end{proof}
+
+\section*{Research direction and use of generative AI}
+An Ju set the research direction and selected the problem area.
+OpenAI's ChatGPT and Codex tools were used extensively for literature
+searches, formulation of the results, development of proofs,
+drafting, and revision. The mathematical arguments and text were
+generated primarily by AI. Separate AI-assisted checks are not
+human peer review or formal proof verification.
+
+\begin{thebibliography}{9}
+\bibitem{D}
+V. Drinfeld, \emph{On the pro-semisimple completion of the fundamental
+group of a smooth variety over a finite field}, Adv. Math.
+\textbf{327} (2018), 708--788.
+\href{https://arxiv.org/abs/1509.06059}{arXiv:1509.06059}.
+\bibitem{R}
+V. N. Remeslennikov, \emph{Embedding theorems for profinite groups},
+Math. USSR-Izv. \textbf{14} (1980), 367--382.
+\href{https://doi.org/10.1070/IM1980v014n02ABEH001114}{doi:10.1070/IM1980v014n02ABEH001114}.
+\bibitem{S}
+D. Segal, \emph{On some relatively free pro-$p$ groups} (2025).
+\href{https://arxiv.org/abs/2505.04816}{arXiv:2505.04816}.
+\end{thebibliography}
+\end{document}

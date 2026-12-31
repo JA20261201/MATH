@@ -1,0 +1,845 @@
+% Research snapshot, 31 December 2026.
+% Prepared primarily using generative AI for independent inspection.
+% Not human-peer-reviewed. No priority or human authorship attestation claim.
+% See INDEX.md for assumptions, overlap, and supersession status.
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=27mm,top=28mm,bottom=28mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr}
+\definecolor{ink}{RGB}{25,62,80}
+\definecolor{linkblue}{RGB}{13,83,111}
+\usepackage[colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue,
+ pdftitle={How often do division fields agree?},pdfauthor={}]{hyperref}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\parskip}{1.5pt}
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{How often do division fields agree?}}
+\fancyhead[R]{\small\color{ink}Working paper \enspace / \enspace \thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Qb}{\overline{\mathbb Q}}
+\newcommand{\Fr}{\mathrm{Fr}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\fo}{\mathcal O}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\parts}{\mathcal P}
+\newcommand{\Sfam}{\mathcal S}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\zero}{\mathbf 0}
+\newcommand{\ind}[1]{\mathbf 1_{\{#1\}}}
+\newcommand{\blocks}{\mathcal D}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\absg}{\Gamma}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\giso}{\sim_{\rm geom}}
+\newcommand{\disc}{\mathfrak d}
+\newcommand{\mult}{\mathcal M}
+
+\newcommand{\GC}{G_\ell}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\kerp}{\ker p_{A,\ell}}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\galg}{\mathfrak g_\ell}
+\newcommand{\Kl}{K_{\mathrm c}}
+\newcommand{\LA}{L_A(\ell)}
+\newcommand{\LB}{L_B(\ell)}
+\newcommand{\Tt}{T_\ell}
+\newcommand{\Vv}{V_\ell}
+\newcommand{\Qp}{\Q_\ell}
+\newcommand{\Zp}{\Z_\ell}
+\newcommand{\Finite}{\mathbf F_\ell}
+\newcommand{\GalK}{\operatorname{Gal}(\overline K/K)}
+\newcommand{\GalF}{\operatorname{Gal}(\overline K/F)}
+\newcommand{\MT}{\operatorname{MT}}
+\newcommand{\Div}{\operatorname{Div}}
+\newcommand{\gabs}[1]{\operatorname{Gal}(\overline{\Q}/#1)}
+\newcommand{\RA}{R_A}
+\newcommand{\RB}{R_B}
+\newcommand{\QQ}{\mathcal Q}
+\newcommand{\sat}{\mathrm{sat}}
+\newcommand{\tor}{\mathrm{tors}}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\small\color{ink}\textsc{Number theory}\hfill Working manuscript}
+\par\smallskip\noindent{\color{ink}\rule{\linewidth}{0.6pt}}
+\begin{center}
+{\LARGE\bfseries\color{ink} How often do division fields agree?\par}
+\vspace{5pt}
+{\large Fixed kernels and prime densities approaching one\par}
+\end{center}
+
+\begin{abstract}
+For every $b\ge1$ we construct two geometrically simple CM abelian
+varieties whose division fields agree at all powers of a set of
+auxiliary primes of density $1-2^{-b}$. Yet neither direction of
+containment holds on a set of positive natural density among the
+integer levels, even after any fixed finite extension. The two
+projection kernels of the connected joint group have fixed character
+modules of orders two and four. We also give examples simple over
+$\Q$, geometrically isotypic. An integral formula computes the
+actual relative groups for CM varieties at every sufficiently large
+prime after a single normalization. For arbitrary abelian varieties
+we compare positive upper density of integer levels with density
+one of auxiliary primes.
+\end{abstract}
+
+\section{Prime density and integer density}
+Let $A,B$ be positive-dimensional abelian varieties over a number
+field $K$, and put $C=A\times B$. All fields lie in a fixed
+algebraic closure of $\Q$. For a finite extension $F/K$ set
+\[
+ \RA(m;F)=\Gal\big(F(C[m])/F(A[m])\big),\qquad
+ S_A(F)=\{m\ge1:\RA(m;F)=1\}.
+\]
+Thus $m\in S_A(F)$ means $F(B[m])\subseteq F(A[m])$. Interchanging
+$A$ and $B$ defines $\RB$ and $S_B$. We compare two questions:
+\begin{itemize}
+\item For what fraction of rational primes $\ell$ do all the levels
+$\ell,\ell^2,\ldots$ give the same division fields?
+\item For what fraction of positive integers $m$ do the level-$m$
+division fields agree?
+\end{itemize}
+All densities are natural densities in the indicated set. We use
+the same $F$ for all levels. The primes $\ell$ index torsion,
+not reductions of the varieties.
+
+\subsection{A sharp distinction}
+For CM varieties write $T_C\to T_A,T_B$ for the projections of
+the connected joint CM torus onto the two individual tori. We
+give a concrete definition and identify the corresponding connected
+monodromy groups in Section~\ref{sec:norm}. Put
+\[
+ Q_i=X^*(\ker(T_C\to T_i))\qquad (i=A,B).
+\]
+Here $X^*$ is the integral geometric character group with its Galois
+action. Let $\chi$ be the quadratic character of $\Q(\sqrt{-3})$,
+and denote by $(\Z/d)(\chi)$ the cyclic group with Galois action
+through multiplication by this sign.
+
+We keep these modules fixed while the ambient lattices change.
+We first vary the base field, then fix it to be $\Q$.
+
+\newpage
+\begin{theorem}\label{th:main}
+For every integer $b\ge1$ there is a pair $A,B$ of geometrically
+simple, geometrically nonisogenous CM abelian varieties of equal
+dimension over a number field $K$ with
+\[
+ Q_A\simeq (\Z/2)(\chi),\qquad Q_B\simeq(\Z/4)(\chi).
+\]
+For every fixed finite $F/K$ there is a finite set of primes $S(F)$
+such that for all $\ell\notin S(F)$ and all $j\ge1$ both relative
+groups are cyclic with the following orders, where
+$w=v_2(\ell-\chi(\ell))$:
+\begin{equation}\label{eq:table}
+\begin{array}{c|cc|c}
+ &|\RA(\ell^j;F)|&|\RB(\ell^j;F)|&\text{prime density}\\ \hline
+ w\le b&1&1&1-2^{-b}\\
+ w=b+1&2&2&2^{-b-1}\\
+ w\ge b+2&2&4&2^{-b-1}.
+\end{array}
+\end{equation}
+For every $m$ supported outside $S(F)$ the relative groups are
+the products of the corresponding prime-power groups. Both $S_A(F)$
+and $S_B(F)$ have natural density zero among all positive integers.
+\end{theorem}
+
+\begin{theorem}\label{th:Q}
+The conclusions of Theorem~\ref{th:main} also hold with $K=\Q$
+if geometric simplicity is replaced by simplicity over $\Q$.
+In this case each variety is geometrically isotypic and the two
+have no common geometric simple factor.
+\end{theorem}
+
+For example, take $b=10$. The two towers agree level by level at
+a fraction $1023/1024$ of the primes. Among the remaining primes
+each of the last two rows has conditional density one half.
+In contrast the fraction of integers $m\le x$ giving even the
+first containment tends to zero as $x$ tends to infinity.
+
+The dimensions grow with $b$. The character modules, including
+their Galois actions, do not. In particular the kernel towards
+$A$ has two rational points at every odd prime. The issue is
+whether its nonidentity point lies in the \emph{actual} Galois
+image. A bounded-index comparison with integral torus points
+does not answer that question.
+
+\subsection{Why density one is different}
+For general abelian varieties the following comparison explains the
+threshold. We say that a condition holds potentially if it holds
+over a \emph{single} finite extension of the field of definition.
+\begin{theorem}\label{th:threshold}
+For arbitrary $A,B/K$ the following are equivalent.
+\begin{enumerate}
+\item Potentially $S_A$ contains every integer coprime to some fixed
+positive integer.
+\item Potentially $S_A$ contains a set of rational primes of density one.
+\item Potentially $S_A$ has positive upper natural density in the
+positive integers.
+\end{enumerate}
+The equivalence also holds with $S_A$ replaced by $S_A\cap S_B$.
+\end{theorem}
+
+Only level $\ell$ is needed in the second condition. The first
+condition then gives every power outside finitely many primes.
+Theorems~\ref{th:main} and \ref{th:Q} show that no smaller fixed
+prime-density threshold suffices, even with equality at every power.
+
+\subsection{Previous work and the role of saturation}
+Kowalski \cite[Theorem 3.4 and Section 8]{Kow} related the division
+fields over finite fields to groups generated by Frobenius roots.
+Lombardo \cite{Lom} constructed geometrically simple, geometrically
+nonisogenous varieties with the same division fields at all levels.
+That phenomenon is different from near-total prime agreement with a
+persistent obstruction to containment.
+
+Ribet \cite[Theorem 2.4 and its proof]{Rib} established the independence
+of the kernel and cokernel from the congruence depth for unramified
+torus isogenies of degree prime to the residue characteristic.
+Lombardo \cite[Theorem 5.5]{LomCM} bounds the CM image index using
+the component group of the reflex norm kernel. Cadoret and Moonen
+\cite[Example 5.6]{CM} exhibit a CM type with one exceptional
+embedding over an imaginary quadratic subfield and calculate
+the index of the cocharacter lattice generated by the Hodge orbit.
+Achter, Duan and Wang \cite[Section 5.1, Examples 5.6, 5.7, 5.13]{ADW}
+study integral asymmetry, split auxiliary primes and obstructions
+to uniform base change.
+
+Here we use two interval types and keep track of both their
+\emph{relative} character quotients and their indices in a common
+saturation. Section~\ref{sec:formula} computes the true relative
+group as a restriction of characters. The larger saturation
+quotient controls which characters of a small relative quotient
+survive. This permits a fixed nonzero obstruction to be absent from
+the actual image at a fraction of primes tending to one.
+
+\section{A general density test}\label{sec:threshold}
+We include the large-prime argument needed for
+Theorem~\ref{th:threshold}. No Mumford--Tate hypothesis is used.
+After enlarging $K$ once, we may assume that the algebraic monodromy
+groups of $C$ are connected at every prime and that its adelic image
+is the product of its $\ell$-adic images. Indeed one may first pass
+to the connectedness field and then apply
+\cite[Theorem 1 and Section 3.1]{Ind}. We do not assume that full
+independence persists under every further extension. The connected
+groups do not change on finite extension. We use the standard
+monodromy facts as in \cite[Sections 1 and 2]{Zyw}.
+
+For this base let $G_\ell$ be the joint connected reductive group on
+$V_\ell C=T_\ell C\otimes_{\Zp}\Qp$, and $p_\ell:G_\ell\to G_{A,\ell}$ its surjective
+projection. Choose a common good place $v$ at which the multiplicative
+group $\Phi$ generated by all joint Frobenius roots is torsion-free
+of rank $\rk G_\ell$. Such places have density one
+\cite[Lemma 2.7 and Proposition 2.8]{Zyw}. Put
+\[
+ \Phi_A=\langle\text{Frobenius roots for }A\text{ at }v\rangle,
+ \qquad Q=\Phi/\Phi_A .
+\]
+We need only the abstract group $Q$ here.
+
+\begin{lemma}\label{lem:detect}
+If $Q=0$ then every sufficiently large prime $\ell$ satisfies
+$\RA(\ell^j;K)=1$ for all $j\ge1$. If $Q\ne0$ there is a
+positive-density set of primes with $\RA(\ell^j;K)\ne1$ for all
+$j\ge1$. In positive rank one may take all sufficiently large primes.
+\end{lemma}
+
+\begin{proof}
+Omit the residue characteristic of $v$ and choose an embedding
+$\Qb\hookrightarrow\overline{\Q}_\ell$. The Zariski closure of the
+cyclic group generated by joint Frobenius is a maximal torus:
+semisimplicity makes it of multiplicative type, and evaluation at
+the generator identifies its character group with $\Phi$. Indeed
+the weights of its faithful representation generate the integral
+character lattice, and evaluation is injective by density. Freeness
+gives connectedness and the rank gives maximality. The same argument
+for the image torus identifies the character group of the torus
+kernel with $Q$.
+
+Write $d_\ell=\dim G_\ell-\dim G_{A,\ell}$. If $Q$ has positive
+rank then $d_\ell\ge\rk Q>0$. If $Q$ is finite, the identity
+component of $\ker p_\ell$ is trivial: a positive-dimensional
+connected normal subgroup of a reductive group is reductive
+and would contain a nontrivial torus, conjugate into our maximal
+torus. The entire kernel is then finite central, so it lies in
+our torus and has geometric character group $Q$.
+
+For all sufficiently large $\ell$, uniformly in $j\ge1$,
+Le Fourn--Lombardo--Zywina \cite[Theorem 2.8 and Lemma 4.4]{LLZ}
+applied to $C$ and $A$ give
+\[
+ |\RA(\ell^j;K)|\asymp_{A,B,K}\ell^{j d_\ell}.
+\]
+Here $A$ and $C$ are taken over the fixed connected base; their
+schematic closures in the general linear groups of the actual Tate
+modules are reductive at the primes under consideration. The
+constants are independent of both the prime and the depth. This
+proves the positive-rank assertion. In the finite case put
+$\Gamma=\rho_{C,\ell}(\gabs K)$, $\Gamma_A=p_\ell(\Gamma)$,
+$D=\Gamma\cap\ker p_\ell$, and let $U_C(j)$ and $U_A(j)$ denote
+the kernels of reduction modulo $\ell^j$ in $\Gamma$ and
+$\Gamma_A$. There is an exact sequence
+\[
+ 1\longrightarrow D/(D\cap U_C(j))\longrightarrow
+ \RA(\ell^j;K)\longrightarrow U_A(j)/p_\ell U_C(j)
+ \longrightarrow1 .
+\]
+The last term is a finite $\ell$-group, since $U_A(j)$ is
+pro-$\ell$. The uniform bound forces it to vanish at all
+sufficiently large $\ell$. Also $D\cap U_C(j)=1$ for $\ell\nmid|Q|$.
+This proves the assertion for $Q=0$.
+
+Suppose now $1<|Q|<\infty$. By \cite[Theorem 1.2]{Zyw} there is
+an integer $M$ bounding the index of $\Gamma$ in
+$G_\ell(\Qp)\cap\GL(T_\ell C)$ for large $\ell$. Put $h=M!$
+and $e=\exp Q$. Take primes splitting completely in the splitting
+field of the joint Frobenius polynomial enlarged by $\mu_{eh}$.
+This is a positive-density set. In addition to the preceding
+exceptions, exclude primes dividing the norms of nonzero differences
+of distinct roots. At the remaining primes each projector onto a
+Frobenius eigenspace is integral by polynomial interpolation.
+Indeed, writing $u$ for the semisimple Frobenius operator, the
+projector at a root $\alpha$ is
+\[
+  \prod_{\beta\ne\alpha}\frac{u-\beta I}{\alpha-\beta}
+\]
+over the distinct other roots. Compare \cite[Section 4.1]{Zyw}.
+
+Any point of the geometric kernel is a homomorphism
+$Q\to\mu_e$. Pull it back to $\Phi$ and take $h$-th roots on a
+free basis of $\Phi$. The resulting homomorphism
+$\Phi\to\mu_{eh}$ gives a $\Qp$-point of the maximal torus acting
+by the indicated roots of unity on the Frobenius eigenspaces.
+It and its inverse are integral by the projector assertion.
+Its $h$-th power lies in $\Gamma$ by the permutation action on
+cosets. Thus every kernel point is attained, proving the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:threshold}]
+Condition (1) implies both others. Start with an extension witnessing
+(2) or (3), then enlarge it as at the start of this section.
+Containments persist. If $Q\ne0$, the primes in
+Lemma~\ref{lem:detect} already contradict (2). To rule out (3),
+consider any $m$ divisible by such a prime $\ell$, and put
+$j=v_\ell(m)$. Choose an element in the joint $\ell$-adic image
+trivial on $A[\ell^j]$ but not on $B[\ell^j]$. By independence
+we may realize it with identity at all other primes. Thus $m$
+cannot belong to $S_A$, even if $m$ has exceptional prime factors.
+
+The upper density of $S_A$ is bounded by the product of
+$1-1/\ell$ over any finite selection of the detected primes.
+Their reciprocal sum diverges by partial summation, so the upper
+density is zero. We conclude $Q=0$, and the first part of the lemma
+gives (1) by taking composita over prime powers. For equality apply
+the result in both directions and take a compositum of witnessing
+fields.
+\end{proof}
+
+\section{The actual joint CM image}\label{sec:norm}
+Suppose henceforth that $A,B$ are geometrically isogenous to
+products of simple CM abelian varieties. Fix a Galois CM field
+$L/\Q$ containing the normal closures of their simple CM fields
+$E_i$. Write $G=\Gal(L/\Q)$ and use composition from the left
+for field maps. For the Lie CM type $\Phi_i$ on $E_i$ define
+\[
+ X=\Z^G,\qquad f_i(g)=\one_{\Phi_i}(g|_{E_i}),\qquad
+ (\delta_a f)(g)=f(ga).
+\]
+Define three sublattices of $X$ by
+\[
+ \Lambda_A=\sum_{i\text{ in } A,\ a\in G}\Z\,\delta_a f_i,\qquad
+ \Lambda_B=\sum_{i\text{ in } B,\ a\in G}\Z\,\delta_a f_i,\qquad
+ \Lambda_C=\Lambda_A+\Lambda_B.
+\]
+The use of all $a$ lists the embeddings, including when $E_i$ is
+not normal. For $Y=A,B,C$, let $T_Y$ be the image torus of the
+simultaneous $L$-reflex norm for its factors. This is the image
+of a morphism of algebraic tori; the image of integral points is
+a separate question.
+
+\begin{lemma}\label{lem:norm}
+There exists a finite extension $k/K$ such that for any fixed finite
+$F/k$ the following holds. At all primes outside a finite set $S(F)$,
+the joint $\ell$-adic image, in suitable integral coordinates,
+is exactly the image of
+\begin{equation}\label{eq:norm}
+ (\OO_L\otimes\Zp)^\times
+ \xrightarrow{\ (N_{L,\Phi_i})_i\ }
+ \prod_i(\OO_{E_i}\otimes\Zp)^\times .
+\end{equation}
+These images can be prescribed independently, with identity
+at the exceptional primes. The connected groups are the scalar
+extensions of $T_Y$, and
+\[
+ X^*(T_Y)=\Lambda_Y,\qquad Q_A=\Lambda_C/\Lambda_A,\qquad
+ Q_B=\Lambda_C/\Lambda_B
+\]
+with the action $\delta$. One may take $k$ Galois over $\Q$.
+\end{lemma}
+
+\begin{proof}
+We recall the class-field normalization used by Lombardo
+\cite[Theorem 2.4, Corollary 2.5 and proofs of Lemma 4.1 and Theorem 5.1]{Lom};
+see also \cite[Section 5.1.2 and (5.6)]{ADW}. Over a finite
+extension $k_0/K$ containing $L$, choose models $X_i$ of all simple
+factors with full integer ring action, all endomorphisms defined,
+and everywhere good reduction. Choose isogenies over $k_0$ from
+their products to $A$ and $B$. To obtain a full order one can
+replace a complex period lattice by its $\OO_{E_i}$-span;
+the resulting finite quotient is defined over a number field.
+We may enlarge $k_0$ before the next step, in particular to make it
+Galois over $\Q$.
+
+Let $k$ be the Hilbert class field of $k_0$, Galois over $\Q$
+when $k_0$ is, since conjugation preserves the maximal unramified
+abelian extension. The simultaneous adelic representation of the
+$X_i$ over $k_0$ is abelian. Upon restriction to $\gabs k$ its
+image is obtained from ideles of $k_0$ represented by units at
+the finite places and arbitrary entries at the infinite ones.
+Indeed the quotient by this subgroup and the principal ideles
+is the ideal class group. The infinite factors are complex and
+map trivially under reciprocity, and the product of finite units
+has compact image.
+
+On these representatives the correcting characters in the CM
+formula are trivial, by everywhere good reduction and
+\cite[Theorem 2.4 and Remark 2.6]{Lom}. Thus the simultaneous
+adelic image over $k$ is the product over $\ell$ of the images of
+\[
+ (\OO_{k_0}\otimes\Zp)^\times
+ \xrightarrow{\ (N_{k_0,\Phi_i})_i\ }
+ \prod_i(\OO_{E_i}\otimes\Zp)^\times .
+\]
+Simultaneous inversion of the inputs does not change the image.
+At primes unramified in $k_0$ the common input maps onto the units
+for $L$ by the norm, since each unramified local field extension
+has surjective norm on units. This gives \eqref{eq:norm}.
+The isogenies to the original varieties identify the integral
+representations outside their degrees. At every prime they still
+identify the rational representations, so an identity action on
+the entire Tate module remains an identity action.
+
+A further fixed finite extension cuts out a closed subgroup of
+finite index in the product image, hence an open subgroup. This
+contains the whole product outside a finite set, with identity
+elsewhere. This is all the independence we need.
+
+For the character calculation, index the coordinates on the input
+torus $\Res_{L/\Q}\Gm$ by $g\in G$ corresponding to the embedding
+$g^{-1}$. The character indexed by $a|_{E_i}$ pulls back to
+\begin{equation}\label{eq:row}
+ \sum_{\varphi\in G,\ f_i(\varphi)=1}[a\varphi^{-1}]
+ \quad\longleftrightarrow\quad \big(g\mapsto f_i(ga)\big).
+\end{equation}
+For the inclusion embedding the reflex norm uses the inverse
+of the lifted type: composing with the norm from $L$ to the
+reflex field supplies every embedding in the lift once. Composing
+the output with $a$ gives \eqref{eq:row}; compare
+\cite[Section 2.3.1, (2)]{Lom} in right-action notation. Thus
+$\sigma\in G$ takes $[g^{-1}]$ to $[(g\sigma^{-1})^{-1}]$ and
+acts on coefficient functions by $\delta_\sigma$.
+
+The character group of the image torus is the image of pullback,
+not its saturation. Equations \eqref{eq:norm} and \eqref{eq:row}
+give the assertions for the lattices. The local input units are
+Zariski dense in the input torus, so the image tori also give
+the connected monodromy groups. For the finitely many primes where
+the norm on units to $L$ need not be onto, apply the same density
+argument on the $k_0$-input and use surjectivity of the algebraic
+norm morphism.
+\end{proof}
+
+\section{A formula for every sufficiently large prime}\label{sec:formula}
+We preserve the information about how $\Lambda_A$ lies inside the
+ambient character lattice. Set
+\[
+ M_A=X/\Lambda_A,\qquad
+ U_A=(M_A)_{\tor}=\Lambda_A^{\sat}/\Lambda_A,\qquad
+ r_A=\rk Q_A ,
+\]
+where $\Lambda_A^{\sat}=X\cap(\Lambda_A\otimes\Q)$. In particular
+$Q_A$ is a specified subgroup of $M_A$.
+For a finite abelian group $P$ write $P^\vee$ for its character dual.
+
+\begin{theorem}\label{th:formula}
+Let $k$ be as in Lemma~\ref{lem:norm}. For every fixed finite
+$F/k$, outside a finite set $S(F)$, put $D=\delta_\sigma$ for an
+arithmetic Frobenius $\sigma$ in $L$ above $\ell$. For every $j\ge1$,
+\begin{equation}\label{eq:formula}
+ \RA(\ell^j;F)\simeq
+ \left(\frac{Q_A}{Q_A\cap(D-\ell)M_A}\right)^\vee
+ \times (\Z/\ell^{j-1})^{r_A}.
+\end{equation}
+The first factor has order prime to $\ell$. For $m$ supported outside
+$S(F)$ the relative group is the product of these groups over the
+exact prime powers dividing $m$. The same statements hold in the
+other direction with the same $S(F)$.
+
+If $Q_A$ is finite, \eqref{eq:formula} reduces at all depths to
+\begin{equation}\label{eq:finite}
+ \RA(\ell^j;F)\simeq
+ \left(\frac{Q_A}{Q_A\cap(D-\ell)U_A}\right)^\vee .
+\end{equation}
+Thus for $e=\exp U_A$, with $e=1$ in the trivial case, the
+isomorphism type is governed by conjugacy classes in
+$\Gal(L(\mu_e)/\Q)$. Its prime density is the fraction of group
+elements giving that type. For two finite directions use the
+least common multiple of the exponents.
+\end{theorem}
+
+\begin{proof}
+Omit $2$ and the exceptional primes of Lemma~\ref{lem:norm}.
+Split the units of each unramified local integer ring into
+Teichm\"uller lifts of residue units and principal units.
+Monomial maps and descent respect the splitting. The two
+contributions have coprime orders at every finite depth.
+
+\emph{Residue units.} The common input modulo $\ell$ consists
+precisely of the homomorphisms
+$u:X\to\overline{\F}_\ell^\times$ satisfying $u(Dx)=u(x)^\ell$.
+Indeed a coordinate orbit of length $f$ is determined by one
+arbitrary element of $\F_{\ell^f}^\times$, with its other entries
+given by Frobenius conjugation. Triviality on $A$ means annihilating
+$\Lambda_A$. The remaining input group is therefore
+\[
+ \Hom\big(M_A/(D-\ell)M_A,\overline{\F}_\ell^\times\big).
+\]
+The quotient is finite since $D$ has finite order and $D-\ell$
+has no kernel over the rational vector space. Its order is prime
+to $\ell$ by reducing modulo $\ell$, where $D$ is invertible.
+
+The $B$ coordinates record exactly the restriction to the image of
+$Q_A$, by \eqref{eq:row}. Every character of this image extends to
+the quotient, by divisibility of $\overline{\F}_\ell^\times$.
+This gives the first factor of \eqref{eq:formula} upon identifying
+the relevant roots of unity with complex roots. The Teichm\"uller
+lifts preserve the calculation at every depth.
+
+\emph{Principal units.} Use the logarithm divided by $\ell$.
+For $\ell$ odd and unramified it identifies principal units
+modulo level $j$ with the additive integer module modulo
+$\ell^{j-1}$, including $j=1$. The norm maps become the
+linearizations of \eqref{eq:row}. Over an unramified splitting
+ring their matrices are the fixed integral character matrices
+transposed. Exclude the prime divisors of their nonzero Smith
+factors for $A,B,C$. Their images are then saturated, first after
+splitting and hence over $\Zp$ by faithful flatness.
+
+The joint additive image maps onto the $A$-image with a free
+kernel of rank $\rk\Lambda_C-\rk\Lambda_A=r_A$, and this sequence
+splits over $\Zp$. Since both images are saturated in their
+ambient modules, reducing modulo $\ell^{j-1}$ gives the actual
+reduced images and the stated kernel modulo $\ell^{j-1}$.
+This proves \eqref{eq:formula}. Lemma~\ref{lem:norm} gives the
+product over the prime divisors of $m$.
+
+\emph{Finite quotients.} If $Q_A$ is finite, it maps to zero
+in $M_A/U_A$. Since $D-\ell$ is injective on that free group,
+the intersection in \eqref{eq:formula} equals the one in
+\eqref{eq:finite}. No equivariant splitting of $M_A$ is required.
+The latter calculation needs only $\sigma$ and the residue of
+$\ell$ modulo $e$. Changing the prime over $\ell$ conjugates the
+calculation by an automorphism preserving the lattices.
+Chebotarev now applies in the indicated compositum, without any
+disjointness assumption.
+\end{proof}
+
+\begin{lemma}\label{lem:scalar}
+For all sufficiently large $\ell$ the image in \eqref{eq:norm}
+contains the simultaneous scalar $(-I,-I)$ at the entire
+$\ell$-adic level.
+\end{lemma}
+\begin{proof}
+Choose equal Teichm\"uller entries on the two members of each
+pair of embeddings interchanged by complex conjugation $c$.
+Frobenius permutes the pairs since $c$ is central. On one orbit
+of pairs of length $f$ choose Frobenius conjugates of an element
+of $\F_{\ell^f}^\times$ with norm $-1$ to $\F_\ell^\times$.
+Such an element exists by surjectivity of the finite-field norm.
+Choose $1$ on every other pair.
+
+This assignment is equivariant even if, after a full circuit
+of the pairs, Frobenius exchanges the two entries. The product of
+the lifts over one member of each pair is $-1$ in $\Zp$, not
+merely modulo $\ell$. Every row of \eqref{eq:row} selects one
+member of each pair.
+\end{proof}
+
+\section{Two interval types}\label{sec:intervals}
+Fix $b\ge1$. Choose an odd integer $h>2^b$, and set
+\[
+ N=2h+2^{b+1},\qquad t=h,\qquad t'=h-2^b .
+\]
+Let $L$ be the compositum of $\Q(\sqrt{-3})$ with a totally real
+cyclic field of degree $N$ over $\Q$. For example take the latter
+field in the cyclotomic field of a prime $p\equiv1\bmod 2N$, using
+Dirichlet's theorem. The two fields are disjoint by reality.
+Thus $G=C_2\times C_N$, where $C_d=\Z/d$ and $c=(1,0)$ is
+complex conjugation.
+
+For $s=t,t'$ use the functions
+\[
+ f_s(1,x)=\one_{\{0,\ldots,s-1\}}(x),\qquad
+ f_s(0,x)=1-f_s(1,x).
+\]
+These specify CM types. Both lengths are odd and prime to $N$,
+since $N-2s$ is a power of two. They lie strictly between zero
+and $N/2$. No translation exchanging the two sectors can
+stabilize a type since the sizes differ. Within $C_N$, the
+order of a period divides both $N$ and $s$. Thus each type has
+trivial stabilizer and is primitive. The unordered sector sizes
+differ between the two types, which therefore are not translates.
+By CM existence and classification
+\cite[Remark 2.2 and Theorem 2.3]{Lom}, \cite[Sections 3 and 7]{Milne},
+they give geometrically simple, geometrically nonisogenous abelian
+varieties $A,B$ of dimension $N$. We take full integer ring action
+and use the normalization of Section~\ref{sec:norm}.
+
+\subsection{The two indices and the common saturation}
+Inside $X$ let $W$ be the saturated lattice of functions $f$ for
+which $a=f(0,x)+f(1,x)$ is independent of $x$. Put
+\[
+ z=\sum_{x\in C_N} f(1,x).
+\]
+The map $W\to\Z^2$ given by $(a,z)$ is onto. For either type
+the lattice generated by its translates contains the kernel.
+Indeed, differences of consecutive shifts of the interval give
+two opposite rows, one a difference of delta functions at $x$
+and $x+s$. These generate the entire augmentation lattice
+because $\gcd(N,s)=1$.
+
+The coordinate image for $f_s$ is exactly
+\[
+ \Z(1,s)+\Z(1,N-s)=\Z(1,s)+\Z(0,N-2s).
+\]
+Thus $W$ is the saturation of either translate lattice and of
+their sum. The indices for $A,B$ are respectively $2^{b+1}$
+and $2^{b+2}$. For their sum the index is $2^b$, since
+$t-t'=2^b$. Consequently
+\begin{equation}\label{eq:indices}
+ U_A=W/\Lambda_A\simeq\Z/2^{b+1},\quad
+ U_B=W/\Lambda_B\simeq\Z/2^{b+2},\quad Q_i=2^bU_i .
+\end{equation}
+The coordinate modulo $N-2s$ is $z-sa$. The real cyclic factor
+acts trivially; $c$ sends $z$ to $Na-z$ and so acts by negation
+on the quotient. This gives both character modules in
+Theorem~\ref{th:main}.
+
+\subsection{Computing the densities}
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Take $K=k$ as in Lemma~\ref{lem:norm}. By
+\eqref{eq:finite} and \eqref{eq:indices} the relative groups
+are dual to the images of the multiples of $2^b$ in
+\[
+  \Z/2^{\min(w,b+1)}\qquad\text{and}\qquad
+  \Z/2^{\min(w,b+2)},
+\]
+respectively. This gives the orders and cyclicity in
+\eqref{eq:table}, and Theorem~\ref{th:formula} gives the
+product statement.
+
+For $u\ge2$, the condition $w\ge u$ means
+$\ell\equiv\chi(\ell)\bmod 2^u$. The quadratic field
+$\Q(\sqrt{-3})$ is ramified at 3, whereas every $2$-power
+cyclotomic field is unramified there. The intersection is
+therefore trivial. The quadratic sign and the invertible
+residue modulo $2^u$ are independent in Chebotarev's theorem,
+and the density is $1/\varphi(2^u)=2^{1-u}$. Taking $u=b+1,b+2$
+gives the three densities. There is no requirement that $\ell$
+split in $K$ or $F$.
+
+The same prime densities hold after every fixed finite
+extension. Neither direction can satisfy condition (2) of
+Theorem~\ref{th:threshold}, so neither set of integer levels
+has positive upper density.
+\end{proof}
+
+\section{A fixed base field}\label{sec:rational}
+The geometric factors just constructed have a useful symmetry:
+all conjugates of each individual factor are geometrically
+isogenous. We use the symmetry to keep the prime law unchanged
+under restriction of scalars, while a common quadratic twist
+ensures simplicity over $\Q$.
+
+\begin{proof}[Proof of Theorem~\ref{th:Q}]
+Since $L/\Q$ is abelian, conjugating the coefficients of an
+individual model in Section~\ref{sec:intervals} left-translates
+the type, which is also a right translation by an automorphism
+of $L$. The conjugates of $A$ are therefore geometrically
+isogenous to $A$, and similarly for $B$.
+
+Enlarge the Galois field $k_0$ of Section~\ref{sec:norm} to
+define all homomorphisms among the conjugates of these models.
+Only finitely many data are required: there are finitely many
+conjugates, and the Hom groups are finitely generated. Taking a
+larger field introduces no new conjugates of the original models.
+Now take its Hilbert class field $k$, still Galois over $\Q$.
+For every $\tau\in H=\Gal(k/\Q)$ fix actual $k$-isogenies to
+the $\tau$-conjugates. Outside the finitely many prime divisors
+of their degrees these identify the \emph{integral}
+$\gabs k$-representations.
+
+\emph{A common twist.}
+Choose a quadratic character $\xi$ of $\gabs k$ whose
+$H$-conjugates are pairwise distinct. Indeed choose an odd
+rational prime splitting completely in $k$. By weak approximation
+take $\alpha\in k$ with valuation one at one chosen prime above
+it and a local square unit at all the others. The extension
+$k(\sqrt{\alpha})/k$ ramifies at precisely that one prime among
+the primes over the chosen rational prime. The conjugates have
+different such primes since $H$ acts regularly on them. Other
+ramification is immaterial.
+
+Use the same twist by the central automorphism $-1$ on both
+varieties and put
+\[
+ \widetilde A=\Res_{k/\Q}(A^\xi),\qquad
+ \widetilde B=\Res_{k/\Q}(B^\xi).
+\]
+Over $k$ the first restriction is the product of the conjugates
+of the twist. Distinct blocks have no $k$-homomorphisms:
+the action on geometric Hom between untwisted conjugates was
+trivial, and twisting multiplies it by the nontrivial quotient
+of their two quadratic characters. Each diagonal rational
+endomorphism algebra over $k$ is $L$. By descent
+$\End^0_{\Q}(\widetilde A)\simeq L$: the group $H$ permutes
+the diagonal factors transitively with trivial stabilizers,
+so evaluation at the identity block is an isomorphism on
+invariants. This field property proves $\Q$-simplicity by
+complete reducibility. The same holds for $\widetilde B$.
+
+Geometrically the two restrictions are isogenous to
+$A^{[k:\Q]}$ and $B^{[k:\Q]}$, with no common simple factor.
+After killing all conjugate twists the rational representations
+are direct sums of copies of the original ones. The connected
+monodromy groups and their projections are identified by
+diagonal replication, so their character modules are unchanged.
+
+\emph{The actual relative groups.}
+Fix a finite $F/\Q$, not necessarily containing $k$. Let $F'$
+be the compositum of $Fk$ with the fields killing all conjugates
+of $\xi$. Apply Lemma~\ref{lem:norm} to $F'/k$, enlarging
+$S(F)$ to include the isogeny exceptions, $2$, and the
+exceptions in Lemma~\ref{lem:scalar}.
+
+Let $m>1$ be supported outside $S(F)$. An element of $\gabs F$
+acting trivially on $\widetilde A[m]$ lies in $\gabs{Fk}$:
+the permutation of the nonzero summands is the regular action
+of its restriction to $k$, so it must be trivial. For such an
+element $g$, under the fixed integral identifications the
+two block arrays are
+\[
+ \big(\xi^\tau(g)\rho_{A,m}(g)\big)_{\tau\in H},\qquad
+ \big(\xi^\tau(g)\rho_{B,m}(g)\big)_{\tau\in H}.
+\]
+The first array is the identity. Since $m$ is odd, all signs
+are equal to a single sign $\varepsilon$ and
+$\rho_{A,m}(g)=\varepsilon I$. The second array is diagonal
+replication of $\varepsilon\rho_{B,m}(g)$. By
+Lemmas~\ref{lem:norm} and \ref{lem:scalar} the simultaneous
+scalar $(\varepsilon I,\varepsilon I)$ belongs to the actual
+original joint $k$-image at level $m$. Hence the second array
+lies in the diagonal copy of $\RA(m;k)$.
+
+Conversely any element of $\RA(m;k)$ is attained, with trivial
+$A$-action, by an element of $\gabs{F'}$ by
+Lemma~\ref{lem:norm}. This kills the signs and gives its
+diagonal copy on the second array. Thus the relative groups
+are isomorphic, not merely of equal order. Exchange $A,B$
+for the other direction. We obtain \eqref{eq:table} and the
+product statement for every fixed $F$, with one exceptional
+set for all powers and both directions. Finally
+Theorem~\ref{th:threshold} again gives zero density among all
+integer levels, including levels divisible by exceptional primes.
+\end{proof}
+
+
+\par\medskip
+\noindent\textbf{Research snapshot and disclosure.}
+This research manuscript was prepared primarily using generative AI.
+It is provided for inspection and independent verification. It has not
+received human peer review. No priority claim, human authorship
+attestation, or unrestricted validity beyond the stated hypotheses
+is made. See the collection index for scope and related snapshots.
+\par\medskip
+\begin{thebibliography}{99}
+\small\raggedright
+
+\bibitem{ADW}
+J.~D.~Achter, L.~Duan and X.~Wang,
+\href{https://doi.org/10.1017/nmj.2023.19}{On the essential torsion
+finiteness of abelian varieties over torsion fields},
+\emph{Nagoya Math. J.}, doi:10.1017/nmj.2023.19;
+\href{https://arxiv.org/abs/2305.19134}{arXiv:2305.19134}.
+
+\bibitem{CM}
+A.~Cadoret and B.~Moonen,
+\href{https://arxiv.org/abs/1508.06426}{Integral and adelic aspects
+of the Mumford--Tate conjecture}, arXiv:1508.06426, Example 5.6.
+
+\bibitem{Kow}
+E.~Kowalski,
+\href{https://people.math.ethz.ch/~kowalski/kummer.pdf}{Some local-global
+applications of Kummer theory}, \emph{Manuscripta Math.}
+\textbf{111} (2003), Theorem 3.4 and Section 8.
+
+\bibitem{LLZ}
+S.~Le Fourn, D.~Lombardo and D.~Zywina,
+\href{https://arxiv.org/abs/2208.02345}{Torsion bounds for a fixed
+abelian variety and varying number field}, arXiv:2208.02345,
+Theorem 2.8 and Lemma 4.4.
+
+\bibitem{LomCM}
+D.~Lombardo,
+\href{https://doi.org/10.24033/bsmf.2745}{Galois representations attached
+to abelian varieties of CM type}, \emph{Bull. Soc. Math. France}
+\textbf{145} (2017), 469--501;
+\href{https://arxiv.org/abs/1506.04734}{arXiv:1506.04734}.
+
+\bibitem{Lom}
+D.~Lombardo, \href{https://doi.org/10.1090/tran/8767}{Non-isogenous
+abelian varieties sharing the same division fields},
+\emph{Trans. Amer. Math. Soc.} \textbf{376} (2023), 2615--2640;
+\href{https://arxiv.org/abs/2108.04270}{arXiv:2108.04270}.
+
+\bibitem{Milne}
+J.~S.~Milne, \href{https://www.jmilne.org/math/CourseNotes/CM.pdf}{Complex Multiplication},
+course notes, Sections 3, 7 and 8.
+
+\bibitem{Rib}
+K.~A.~Ribet,
+\href{https://www.numdam.org/article/MSMF_1980_2_2__75_0.pdf}{Division
+fields of abelian varieties with complex multiplication},
+\emph{M\'em. Soc. Math. France} (N.S.) \textbf{2} (1980), 75--94.
+
+\bibitem{Ind}
+J.-P.~Serre, \href{https://arxiv.org/abs/1006.2442}{Un crit\`ere
+d'ind\'ependance pour une famille de repr\'esentations $\ell$-adiques},
+arXiv:1006.2442, Theorem 1 and Section 3.1.
+
+\bibitem{Zyw}
+D.~Zywina, \href{https://arxiv.org/abs/1910.14171}{An effective open
+image theorem for abelian varieties}, arXiv:1910.14171,
+Theorem 1.2, Lemma 2.7 and Proposition 2.8.
+
+\end{thebibliography}
+\end{document}

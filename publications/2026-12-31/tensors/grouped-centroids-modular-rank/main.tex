@@ -1,0 +1,1055 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\BR}{\underline{\operatorname R}}
+\newcommand{\rk}{\operatorname{R}}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\soc}{\operatorname{soc}}
+\newcommand{\topm}{\operatorname{top}}
+\title{Exact modular rank from grouped centroids\\and internal modules}
+\author{}
+\date{Research note (2026) --- not peer reviewed}
+\hypersetup{pdftitle={Exact modular rank from grouped centroids and internal modules},pdfauthor={}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a conditional exact criterion for an integer tensor to
+admit a divisible-error correction of minimal rank in its original
+factors. The residue is saturated in any fixed partition into
+at least three groups and has rank-sized centroid on its compressed
+core. No original slot need have dimension equal to the rank
+budget, and no grouped direction need admit an invertible
+contraction. The criterion consists of grouped flattening minors,
+centroid minors and internal module-flattening minors over each
+actual prime-power coefficient ring. We prove polynomial necessity
+of the internal tests in the original secant cone, not only in
+a grouped rank relaxation. Their sufficiency under explicit
+residue law and module-lift hypotheses follows through actual
+balanced group surjections and a common arithmetic algebra lift,
+then a trace approximation at the real and finite places.
+We also identify the regular-group specialization with algebra
+singleton swaps, prove a relative generator budget for balanced
+surjections, and exhibit an eighteen-binary-slot family meeting
+the hypotheses with no invertible grouped reference. The established
+centroid, balanced-module and arithmetic smooth-law theories are
+credited. The result concerns exact single-copy congruence, without
+a norm restriction on the divisible correction.
+\end{abstract}
+
+\section{Setting and main result}\label{sec:setting}
+
+Let \(T\in\bigotimes_{h=1}^k\ZZ^{d_h}\) and fix a partition of the
+original slots into \(d\ge3\) nonempty groups \(G_1,\ldots,G_d\).
+Use \(D_g=\prod_{h\in G_g}d_h\) for their sizes and
+\(\Omega_g=\prod_{h\in G_g}[d_h]\) for their coordinate-word sets.
+Grouping is a device for constructing tests; the asserted ranks
+are always in the \(k\) \emph{original} factors.
+At modulus \(M=\prod_{p\mid M}p^{e_p}\ge2\), we ask whether some
+integer array \(T+MB\) has geometric complex border rank at most
+\(r\), and whether there is a representative of real ordinary
+rank \(r\). Border rank means membership in the affine secant
+cone, the Zariski closure of sums of pure tensors.
+
+At each \(p\mid M\) assume the following residue conditions.
+First, each grouped flattening of one full group against the
+others has rank \(r\) over \(k_p=\FF_p\). Choose row word sets
+\(J_g\subset\Omega_g\) of size \(r\) from corresponding nonzero
+\(r\)-minors and retain the selected column sets too. Write
+\(C=T|_{J_1\times\cdots\times J_d}\) for the grouped square core.
+Its residue is concise in every grouped mode, as proved below.
+For a core tensor and a tuple of matrices \(a=(a_1,\ldots,a_d)\),
+write \(a_g^{(g)}C\) for action on the indicated factor.
+Define its centroid matrix by the linear map
+\[
+ \Gamma_C:\bigoplus_{g=1}^d\Mat_r\longrightarrow
+             ((k_p^r)^{\otimes d})^{\oplus(d-1)},\qquad
+ a\longmapsto (a_1^{(1)}C-a_g^{(g)}C)_{g=2}^d.
+\]
+The same formula is used over any coefficient ring in place of
+\(k_p\). Second, assume its residue kernel has dimension exactly
+\(r\), equivalently rank \(s=dr^2-r\). Its kernel
+\(A_0=\ker\Gamma_{C\bmod p}\) is a unital commutative algebra
+under componentwise multiplication, with faithful projections,
+by the concise core argument of Section~\ref{sec:reconstruct}.
+We call this the sharp-centroid hypothesis, following
+Jelisiejew--Landsberg--Pal~\cite{jlp}. Assume that its geometric
+residue law is smoothable and has full unital-law tangent dimension
+\(r(r-1)\) in a basis beginning with \(1\).
+Here smoothable means in the closure of split rank-\(r\)
+algebra laws and the tangent dimension concerns the full law
+scheme, not just the reduced split closure.
+
+The construction below gives a canonical group graph \(B_g\)
+and the grouped dual coordinate module \(U_g=(R^r)^*\) for
+\(R=\ZZ/p^{e_p}\ZZ\). On residue these are unconditional under
+the stated cut and centroid ranks. Their full word family is
+\(x_{g,u}=B_g^{\mathsf T}e_u\) for \(u\in\Omega_g\), and contains
+the coordinate basis on \(J_g\). For an original slot \(h\in G_g\)
+write \(u=(w,z)\) with \(w\) its own coordinate and \(z\) the
+complementary group word. On residue define the internal map
+\begin{equation}\label{eq:F}
+ F_{h,0}:A_0^{d_h}\longrightarrow \bigoplus_z U_{g,0},
+ \qquad (b_w)_w\longmapsto
+        \left(\sum_w b_w x_{g,(w,z)}\right)_z.
+\end{equation}
+Assume it has rank \(r\) as a \(k_p\)-linear map. For its
+actual image modules \(N_{h,0}\) the remaining residue
+hypotheses are
+\begin{equation}\label{eq:modulehyp}
+ \Ext^2_{A_0}(N_{h,0},N_{h,0})=0\quad\text{for every }h,
+ \qquad
+ \dim_{k_p}\bigotimes_{h,A_0}N_{h,0}=r.
+\end{equation}
+These may be tested on geometric residue: finite-dimensional
+cohomology and tensor products commute with field extension.
+The product dimension in \eqref{eq:modulehyp} is a separate
+hypothesis, not a consequence of the individual module ranks.
+
+\medskip
+\noindent\textbf{Prime-power tests.}
+Work now over \(R=\ZZ/p^e\ZZ\), \(e=e_p\).
+\begin{enumerate}
+\item[(F)] All \((r+1)\)-minors of each of the \(d\) grouped
+flattenings vanish in \(R\).
+\item[(C)] All \((s+1)\)-minors of the actual core centroid
+matrix \(\Gamma_C\) vanish in \(R\).
+\item[(I)] Reconstruct the actual free centroid \(A\) and
+grouped modules \(U_g\) by (F),(C) as in the next section.
+For every original \(h\), test that the actual internal map
+\[
+ F_h:A^{d_h}\longrightarrow \bigoplus_z U_g,\qquad
+ (b_w)_w\longmapsto\left(\sum_w b_w x_{g,(w,z)}\right)_z
+\]
+has all \((r+1)\)-minors zero as an \(R\)-linear matrix
+in these free bases.
+\end{enumerate}
+
+\begin{theorem}[Exact original-format modular rank]\label{thm:main}
+Under the residue hypotheses above at each \(p\mid M\), the
+following are equivalent:
+\begin{enumerate}
+\item There exists an integer correction \(B\) such that
+\(\BR_{\CC}(T+MB)\le r\).
+\item Tests (F),(C),(I) pass over every \(R=\ZZ/p^{e_p}\ZZ\).
+\item There exists an integer correction \(B'\) with
+\(\rk_{\RR}(T+MB')=r\).
+\end{enumerate}
+The last representative can have real algebraic factors and a
+Galois-invariant collection of weighted pure terms.
+\end{theorem}
+
+Unlike a slice-normalized chart, no invertible contraction in
+any direction is needed. In particular no grouped module is
+designated as a regular input. There is also no lower bound \(r\)
+on any \emph{individual original slot dimension}: the domain in
+\eqref{eq:F} has dimension \(rd_h\), not \(d_h\).
+For singleton groups their word family spans the whole module,
+so the internal maps are onto that module and the additional
+minors are redundant. Thus the theorem includes the fully
+saturated original-cut setting of the centroid. It is a
+conditional criterion at the specified threshold, not a
+characterization of arbitrary singular residues.
+
+\section{Actual ring reconstruction}\label{sec:reconstruct}
+
+We work over one prime-power ring \(R\) under (F),(C),(I).
+All residue pivots selected above are units in this ring.
+For a matrix of residue rank \(r\) with all higher minors zero,
+an invertible \(r\)-submatrix gives an exact row or column graph:
+the block complement is zero after subtracting the product of
+the off-diagonal blocks through the inverse, because each entry
+of this complement times the pivot determinant is an
+\((r+1)\)-minor. Its image is free of rank \(r\), and the
+graph restriction to the selected coordinates is an isomorphism.
+This argument holds over the actual finite local ring.
+
+Apply this to each grouped flattening. Its column image has
+a unique graph matrix \(B_g:R^r\to R^{\Omega_g}\) whose
+restriction to rows \(J_g\) is identity. Since restricting a
+tensor in one factor commutes with the other factor operations,
+the graph relations for all factors give
+\[
+                         T=(B_1\otimes\cdots\otimes B_d)C .
+\]
+Each graph has a coordinate left inverse. The same relations
+over the residue field imply that the core has grouped cut
+rank \(r\) there: multiplication by the split graph maps and
+their coordinate left inverses does not change the rank.
+It follows that the core has a unit \(r\)-minor in every mode
+over \(R\). In particular an endomorphism in just one mode
+acting as zero on \(C\) must itself be zero.
+
+By (C) the same elimination argument on the centroid matrix
+with a unit size-\(s\) pivot gives its kernel \(A\) as a free
+rank-\(r\) graph, with exact residue \(A_0\).
+We record the algebra property over \(R\), not just over
+its residue. For \(a,b\in\ker\Gamma_C\) and distinct indices
+\(i,j,\ell\), equal centroid actions and commuting actions
+on different factors give
+\[
+ \begin{aligned}
+ a_i^{(i)}b_i^{(i)}C
+ &=b_j^{(j)}a_i^{(i)}C
+  =a_\ell^{(\ell)}b_j^{(j)}C\\
+ &=b_i^{(i)}a_\ell^{(\ell)}C
+  =b_i^{(i)}a_i^{(i)}C .
+ \end{aligned}
+\]
+The unit pivot of the \(i\)-th core cut implies that the two
+matrices commute. The product also belongs to the centroid,
+since \((a_i b_i)^{(i)}C=b_j^{(j)}a_j^{(j)}C\).
+The identity tuple supplies the unit, and each projection to
+\(\Mat_r(R)\) is injective: a zero component implies zero
+action in every other slot, and then all components are zero.
+The residue unit pivots give the same statements on \(A_0\).
+Thus \(A\) is an actual commutative free \(R\)-algebra and its
+transpose actions on the dual grouped modules \(U_g\) are
+faithful, on residue as well.
+
+The actual core multilinear form on these duals is \(A\)-balanced
+by the defining centroid equality. Therefore it induces a
+functional \(\Lambda_0:\bigotimes_{g,A}U_g\to R\) and
+\begin{equation}\label{eq:group}
+             T_{u_1,\ldots,u_d}
+             =\Lambda_0\left(\bigotimes_{g,A}x_{g,u_g}\right).
+\end{equation}
+The coordinate families \(x_{g,u}=B_g^{\mathsf T}e_u\) include
+bases. This proves the exact group representation used in the
+residue tests. Notice that no assumption of a regular grouped
+module or Frobenius pairing occurred.
+
+\subsection{Internal module images and balanced group surjections}
+
+Each \(F_h\) is \(A\)-linear. Its unit residue rank-\(r\) minor
+and test (I) give a free rank-\(r\) \(R\)-module
+\(N_h=\operatorname{im}F_h\), with a split coordinate graph
+and exact reduction \(N_{h,0}\). Its induced \(A_0\)-action
+is faithful: if an element kills every internal image, its
+action on the generators \(F_{h,0}(e_w)\), at every
+complementary \(z\)-coordinate, kills \(x_{g,(w,z)}\). These
+vectors span \(U_{g,0}\), a faithful module.
+
+Put \(n_{h,w}=F_h(e_w)\in N_h\). The actual free source
+\(A^{d_h}\) maps onto \(N_h\), with kernel relations
+\[
+        \sum_w b_w n_{h,w}=0
+        \quad\Longleftrightarrow\quad
+        \sum_w b_w x_{g,(w,z)}=0\quad\text{for every }z.
+\]
+For every \(g\) there is a surjective \(A\)-linear map
+\begin{equation}\label{eq:theta}
+ \theta_g:\bigotimes_{h\in G_g,A}N_h\longrightarrow U_g,\qquad
+ \bigotimes_{h\in G_g} b_h n_{h,w_h}
+       \longmapsto \left(\prod_{h\in G_g}b_h\right)x_{g,u}.
+\end{equation}
+Indeed first define the indicated multilinear map on the free
+sources \(A^{d_h}\). It is balanced by commutativity of \(A\).
+Holding the other coordinates fixed, a relation in the \(h\)-th
+kernel vanishes by the displayed equivalence, for every
+complementary word; multiplying by the other coefficients
+preserves zero. Therefore the map descends in every variable and
+through the balanced tensor product. Its image contains every
+\(x_{g,u}\), so it is onto.
+
+Composing \(\Lambda_0\) with the product of the group maps gives
+an actual \(R\)-linear functional
+\(\Lambda:N=\bigotimes_{h,A}N_h\to R\) and the full original
+coordinate formula
+\begin{equation}\label{eq:original}
+                 T_{i_1,\ldots,i_k}
+              =\Lambda\left(\bigotimes_{h,A}n_{h,i_h}\right).
+\end{equation}
+The balanced group products are not assumed free.
+The original product's freeness will instead follow from
+the two fibers of its lifted version. Formula~\eqref{eq:original}
+is the point of the internal test: each original slot has its
+own actual module and its own coordinate family, rather than
+one grouped factor whose internal purity is unknown.
+
+\section{Polynomial necessity on the original secant cone}
+\label{sec:necessary}
+
+Suppose an integer \(X=T+MB\) of geometric border rank at most
+\(r\) exists. Grouping and restricting coordinates preserve
+the corresponding border upper bound; thus (F) holds.
+On the dense ordinary rank-\(r\) parameter locus where the
+grouped restricted factor matrices are invertible, the core
+is equivalent to the diagonal \(d\)-way unit tensor. Its
+centroid has dimension \(r\). Indeed when \(d\ge3\) an
+off-diagonal entry of one action cannot occur in another
+action, since there is a third unchanged factor. The
+remaining diagonal actions agree precisely coordinatewise.
+Thus the higher centroid minors are polynomial necessities
+also on the closed secant cone, giving (C).
+
+For (I), first fix the selected size-\(r\) pivots of all group
+cuts and the selected size-\(s\) pivot of the centroid matrix.
+The graph matrices and the free-coordinate basis of the
+centroid kernel are rational functions of the original tensor
+entries with denominators consisting of powers of only these
+determinants. This follows by solving the exact pivot systems:
+for the centroid, eliminate the \(s\) dependent variables
+against the \(r\) free coordinates. These rational formulas
+are defined wherever the chosen determinants are nonzero,
+and evaluate to the actual graphs when the corresponding
+higher minors vanish. In particular the coordinate families
+\(x_{g,u}\) and the matrices of the centroid action are given
+by those rational functions. Every coefficient of every
+matrix \(F_h\) is consequently such a rational function in
+the \emph{original} tensor entries.
+
+The chosen determinants are nonzero on \(X\) because they
+are units modulo \(p\). Their product therefore does not
+vanish identically on the original rank-\(r\) secant cone,
+which is the irreducible closure of the original pure-factor
+parameterization. There is a dense open of that parameter
+space on which all these denominators are nonzero.
+On the resulting ordinary tensors the grouped restricted
+factor matrices are invertible, and by diagonalizing the
+core the centroid is the coordinate algebra with \(r\)
+characters. Each \(U_g\) is then regular. More importantly,
+the original factors show that on character \(\nu\)
+the coordinate \(x_{g,(w,z)}\) is
+\[
+                    f_{\nu,h}(w)\, f_{\nu,g\setminus h}(z).
+\]
+Indeed the full grouped factor columns are products of
+original factors; the invertible selected restrictions and
+graph reconstruct those same columns. A weight can be
+included in either part of the product. Hence on each
+character the map \(F_h\) sends \(b\) to the vector
+\((f_{\nu,g\setminus h}(z))_z\) times the scalar
+\(\sum_w b_{w,\nu}f_{\nu,h}(w)\). Its rank is at most one
+on that character, and at most \(r\) in total.
+
+Clear the fixed pivot denominators in every \((r+1)\)-minor
+of the rationally reconstructed \(F_h\). The polynomial
+numerator vanishes on the dense ordinary parameter open,
+hence on its entire original secant cone. In particular it
+vanishes on \(X\), whether or not \(X\) has any ordinary
+rank-\(r\) expression. The cleared denominators are units
+modulo \(p^e\); the rational reconstruction reduces exactly
+to the actual finite-ring pivot systems for \(T\), so the
+minor itself is zero in \(R\). This proves (I) with the
+actual prescribed coefficient ring. The argument does not
+assume that an arbitrary chart is generically nonempty:
+the hypothetical \(X\) ensures nonempty intersection.
+
+\section{Prescribed module lifts and composite real approximation}
+\label{sec:lift}
+
+We use the established arithmetic smooth-law input of
+Sheshadri~\cite[Theorem 7.4, Steps 3--4]{sheshadri}.
+At a geometric smoothable residue law with expected full tangent
+dimension \(r(r-1)\), the relative law scheme in a basis beginning
+with \(1\) has a smooth local chart and generically dense
+\'etale laws. In particular the \emph{given} free \(R\)-algebra
+\(A\) lifts to a finite free law \(\mathcal A\) over \(\ZZ_p\) with
+\(\mathcal A/p^e\mathcal A\simeq A\) and finite \'etale generic
+algebra \(K=\mathcal A[1/p]\).
+For this prescribed-precision consequence, the free variables
+of the smooth Jacobian chart range in their given \(p^e\)-cosets;
+Hensel lifts the dependent variables, preserving the given law.
+The proper generic non\'etale locus cannot fill these cosets.
+Indeed the chart is \'etale over the free coordinate space and
+the image of that lower-dimensional locus has proper Zariski
+closure. The product of the prescribed cosets is Zariski dense.
+This is an application of the cited relative arithmetic smoothness
+mechanism, not a new law-smoothing theorem.
+
+\begin{lemma}[Prescribed module lift]\label{lem:module}
+Let \(\mathcal A\) be a finite free unital \(\ZZ_p\)-algebra,
+\(A=\mathcal A/p^e\mathcal A\), and \(N\) a free \(R\)-module
+with unital \(A\)-action. If \(\Ext^2_{A_0}(N_0,N_0)=0\), then
+\(N\) extends to a free \(\ZZ_p\)-module \(\mathcal N\) with
+unital \(\mathcal A\)-action, reducing to the specified module
+modulo \(p^e\).
+\end{lemma}
+\begin{proof}
+Choose a law basis beginning with \(1\), and lift the matrices
+of the current action from precision \(p^n\) to \(p^{n+1}\),
+with unit acting by identity, initially \(n=e\).
+The multiplicative defect
+\(\widetilde\rho(ab)-\widetilde\rho(a)\widetilde\rho(b)\)
+divided by \(p^n\) defines a bilinear residue cochain \(c\) with
+values in \(\operatorname{End}_{k_p}(N_0)\). Associativity gives
+\[
+ \rho_0(a)c(b,d)-c(ab,d)+c(a,bd)-c(a,b)\rho_0(d)=0 .
+\]
+It is a Hochschild 2-cocycle for the endomorphism bimodule.
+The free left \(A_0\)-module bar resolution of \(N_0\), with
+terms \(A_0^{\otimes_{k_p}(q+1)}\otimes_{k_p}N_0\), is exact
+by insertion of the unit as a vector-space contracting homotopy.
+Applying \(\Hom_{A_0}(-,N_0)\) identifies the complex with
+these cochains. The assumed Ext vanishing gives \(c=\delta u\);
+\(c(1,1)=0\) forces \(u(1)=0\).
+Changing \(\widetilde\rho\) by \(p^n u\) kills the defect,
+since quadratic correction terms vanish modulo \(p^{n+1}\).
+It preserves unit and the original precision. Induction and
+completeness yield the actual action.
+\end{proof}
+
+Apply this familiar obstruction calculation to each actual
+module \(N_h\) along the \emph{same} fixed law lift \(\mathcal A\).
+The resulting modules \(\mathcal N_h\) are free of rank \(r\)
+over \(\ZZ_p\). Their generic \(K\)-modules are regular:
+faithfulness on residue was proved in
+Section~\ref{sec:reconstruct}, so the representation has an
+\(r\)-dimensional matrix-entry pivot remaining nonzero after
+lifting. Thus the generic action is faithful. Writing the
+finite \'etale algebra as \(\prod_j K_j\), a product of
+separable fields over \(\QQ_p\), faithfulness requires module
+multiplicity at least one over each \(K_j\). The total
+\(\QQ_p\)-dimension is \(r=\sum_j[K_j:\QQ_p]\), forcing
+each multiplicity to be exactly one.
+
+The balanced product
+\(\mathcal P=\bigotimes_{h,\mathcal A}\mathcal N_h\)
+is finite over \(\ZZ_p\) and has generic dimension \(r\);
+its residue also has dimension \(r\) by
+\eqref{eq:modulehyp} and tensor base change.
+Lift a residue basis to get a surjection
+\(\ZZ_p^r\twoheadrightarrow\mathcal P\) by Nakayama.
+The kernel is torsion-free and has generic rank zero,
+hence vanishes. Therefore \(\mathcal P\) is free and reduces
+modulo \(p^e\) to the \emph{actual} product \(N\) in
+\eqref{eq:original}. Lift \(\Lambda\) to a linear functional
+on this free module, and lift every \(n_{h,w}\) to the
+corresponding \(\mathcal N_h\). The resulting formula
+\eqref{eq:original} now gives an integral \(p\)-adic tensor
+with precisely the originally prescribed coefficients
+modulo \(p^e\). No grouped pure term is substituted for an
+original-slot product.
+
+Over \(K\) identify each generic regular module with \(K\);
+their balanced product is \(K\), and the lifted functional has
+the form \(\Tr_{K/\QQ_p}(v_p\,\cdot)\) by the perfect generic
+trace pairing. Choose a primitive generator for \(K\) with
+monic separable polynomial \(f_p\) of degree \(r\): primitive
+elements of its finite field components can be shifted by
+rational constants to have disjoint minimal polynomials.
+In this power basis write each original coordinate element
+and \(v_p\) as a degree-\(<r\) polynomial. With companion
+matrix \(C_{f_p}\), the local tensor has coordinate form
+\begin{equation}\label{eq:trace}
+     \Tr\left(v_p(C_{f_p})
+                    \prod_{h=1}^k q_{p,h,i_h}(C_{f_p})\right).
+\end{equation}
+These traces are polynomial expressions in the coefficient
+tuple and no integrality of the generic regular
+identifications is needed. At all \(p\mid M\), choose
+small neighborhoods preserving the integral tensor
+congruences. At the real place require the monic polynomial
+to have \(r\) distinct real roots, an open condition around
+such a polynomial. Ordinary rational weak approximation
+chooses a common coefficient tuple meeting these conditions.
+The resulting rational trace tensor \(X'\) is integral
+at every prime of \(M\) with \(X'\equiv T\bmod p^{e_p}\).
+There is a positive integer \(D\) clearing denominators
+coprime to \(M\); further multiply it by a positive inverse
+of \(D\) modulo \(M\), so the new \(D\equiv1\bmod M\).
+Then \(X=DX'\in T+M\bigotimes_h\ZZ^{d_h}\).
+If \(\xi_\nu\) are the real algebraic roots of the resulting
+polynomial, it has the actual pure expression
+\[
+       X=D\sum_{\nu=1}^r v(\xi_\nu)
+                   \bigotimes_{h=1}^k
+                    (q_{h,i}(\xi_\nu))_{i=1}^{d_h}.
+\]
+The collection is Galois-invariant. Here \(D\) is only a scalar
+multiple, not a change of the modulus. The grouped residue
+pivot bounds rank below by \(r\), which proves sufficiency
+and Theorem~\ref{thm:main}.
+
+\section{A regular-group reduction and relative generator budgets}
+
+The internal map recovers known algebra-valued swaps when the
+grouped dual module is regular; it does not force regularity
+in general.
+
+\begin{lemma}[Regular-group specialization]\label{lem:regular}
+Let \(A\) be a rank-\(r\) finite free commutative algebra over
+\(R=\ZZ/p^e\ZZ\), and suppose a group's coordinate family
+\(x_u\) spans \(U_g\simeq A\).
+The following are equivalent:
+\begin{enumerate}
+\item All singleton swaps \(x_u x_{u'}=x_{\hat u}x_{\hat u'}\)
+hold in \(A\), where the hatted words exchange any one
+original coordinate.
+\item For each original slot of this group the internal map
+has residue rank \(r\) and all actual higher minors vanish.
+\end{enumerate}
+When they hold every internal image \(N_h\) is regular and
+the group map \(\theta_g\), under regular product
+identifications, is multiplication by a unit.
+\end{lemma}
+\begin{proof}
+Decompose the finite commutative algebra into its local
+components. In each local factor some coordinate word \(u_0\)
+has unit value because the family spans. Swapping one
+coordinate with \(u_0\) and dividing by the unit, then
+inducting on the number of changed coordinates, gives
+\(x_u=w_0\prod_h f_{h,u_h}\), with \(w_0=x_{u_0}\) a unit
+and \(f_{h,(u_0)_h}=1\). Assemble the component choices
+by the idempotents. For a fixed \(h\), its internal image
+is that of \(b\mapsto (b s_z)_z\), where
+\(s_z=w_0\prod_{\ell\ne h}f_{\ell,z_\ell}\). Both the
+\(f_{h,w}\) family and \(s_z\) family generate the unit
+ideal, so the first produces all \(b\) and the second gives
+an \(A\)-linear left inverse by a linear combination.
+The image is split \(R\)-free rank \(r\), with the
+required minors and residue rank.
+
+Conversely the internal rank tests and
+\eqref{eq:theta} give a surjection of the product of the
+rank-\(r\) free image modules onto \(A\).
+In each local component at least one pure product
+has unit image, or the whole image lies in the maximal
+ideal. Holding all other positions fixed yields a
+surjection of each component module onto that regular
+component. Assemble the maps across components to get
+\(N_h\twoheadrightarrow A\). The equal free ranks over the
+finite ring \(R\) imply equal cardinalities, hence each map
+is an isomorphism. In the regular identifications \(\theta_g\)
+is multiplication by a unit. Formula~\eqref{eq:theta} gives
+the desired separated products, hence all singleton swaps.
+\end{proof}
+
+The residue rank of any internal map of a spanning regular
+family is in fact at least \(r\), because in each local
+residue component some coordinate is a unit; the corresponding
+image generator embeds that regular component in the internal
+image. Thus its upper-minor gate alone forces exact residue
+rank in the regular case. The statement concerns only the
+internal chart, not equivalence of all hypotheses of
+different rank criteria.
+
+For nonregular groups, there is a structural restriction on
+the group map under appropriate module hypotheses. We state
+it in the form of a relative top budget; this does not require
+the entire balanced product to be free.
+Let \(A\) now be a finite local algebra over a field \(k\)
+with residue field \(k\). Write \(\mathfrak m\) for its maximal
+ideal, \(\omega=A^*\) for its canonical dual, and
+\(t=\dim_k\soc(A)\). The top of a finite module \(L\)
+means \(L/\mathfrak m L\).
+
+\begin{theorem}[Relative generator budget]\label{thm:top}
+Let \(C_i,B\) be finite \(A\)-modules, each with homothety
+isomorphism \(A\to\operatorname{End}_A(C_i)\) or
+\(A\to\operatorname{End}_A(B)\). If there exists an actual
+surjection \(\theta:\bigotimes_{i,A} C_i\twoheadrightarrow B\),
+then the induced map on tops is an isomorphism. In particular
+\[
+                   \prod_i\dim_k\topm(C_i)=\dim_k\topm(B).
+\]
+\end{theorem}
+\begin{proof}
+For any such module \(L\), the canonical evaluation
+\(L\otimes_A L^*\to\omega\) dualizes to the homothety
+isomorphism, hence is itself an isomorphism. Taking tops
+gives \(\dim\topm(L)\dim\soc(L)=t\), since
+\(\topm(L^*)\simeq\soc(L)^*\) and \(\dim\topm(\omega)=t\).
+The socle action is an injection
+\(\soc(A)\to\Hom_k(\topm(L),\soc(L))\) by faithfulness;
+the dimension equality makes it the full matrix space.
+
+Use \(U_i,S_i,U_B,S_B\) for the respective tops and
+socles and \(\eta_i,\eta_B\) for their socle action
+isomorphisms. The induced top map \(F:\bigotimes_{i,k}U_i
+\twoheadrightarrow U_B\) is onto. Holding a socle argument
+in position \(i\), the actual map \(\theta\) gives
+\(G_i:S_i\otimes_k\bigotimes_{j\ne i}U_j\to S_B\):
+a radical change in any other position moves by balance
+to the socle position and vanishes. For \(a\in\soc(A)\),
+balance gives
+\[
+             \eta_B(a)F
+                =G_i(\eta_i(a)\otimes I_{\mathrm{other}}).
+\]
+Thus any vector in \(\ker F\) is killed by all maps
+\(G_i(H\otimes I)\) for \(H\in\Hom_k(U_i,S_i)\).
+Replacing \(H\) by \(HE\), \(E\in\operatorname{End}_k(U_i)\),
+shows that \(F((E\otimes I)v)\) is killed by all
+\(\eta_B(a)\), hence is zero. Therefore the kernel is
+invariant under every single-factor endomorphism.
+Those generate the full endomorphism algebra of the
+tensor product (by matrix units), so the kernel is zero
+or whole. Surjectivity onto the nonzero \(U_B\) rules out
+the latter.
+\end{proof}
+
+These standard homothety/dual identities are closely related
+to semidualizing module theory~\cite[Lemma 2.4]{cgk}.
+Theorem~\ref{thm:top} uses the actual relative balanced surjection,
+so it applies within each group of \eqref{eq:theta} when
+the indicated homothety hypotheses hold. It does not imply
+that the entire source has the target's dimension, and does
+not replace \eqref{eq:modulehyp}.
+
+\begin{corollary}[Relative canonical allocation]\label{cor:allocate}
+Suppose \(A=\bigotimes_j A_j\), with local residue-\(k\)
+algebras \(A_j\), and the source modules \(C_i\) and target
+\(B\) of an actual balanced surjection are each tensor
+products of regular or canonical-dual factor modules.
+For each non-Gorenstein \(A_j\), exactly one source has
+its canonical-dual factor if \(B\) does, and none otherwise.
+\end{corollary}
+\begin{proof}
+The balanced product rearranges into the factorwise products
+over the \(A_j\). If two canonical factors for a
+non-Gorenstein \(A_j\) are used, their tensor product is
+annihilated by its nonzero socle: its vector-space dual is
+\(\Hom_{A_j}(A_j^*,A_j)\), every map of which has image in
+the maximal ideal (a surjection would be an isomorphism by
+equal lengths). The socle kills that Hom, hence the tensor
+square. Further tensor factors preserve this annihilator,
+contradicting surjectivity onto the faithful target.
+Without repeats each factor product is regular or canonical,
+so the full source has the same dimension as \(B\); the
+surjection is an isomorphism. For each \(j\) compare the
+partial top quotient by the ideal generated by the radical
+of \(A_j\). A regular factor has top dimension one and a
+non-Gorenstein canonical factor has top equal to its type,
+strictly greater than one; the other factor dimensions
+coincide. Thus the chosen factor must match the target.
+\end{proof}
+
+Another useful elementary consequence is that if all the
+modules have dimension \(\dim_k A\), the target homothety is
+an isomorphism and one source is already \(B\), the remaining
+sources are regular. Curry the balanced surjection to a map
+from the remaining product to \(\operatorname{End}_A(B)=A\).
+Its image ideal satisfies \(IB=B\), so Nakayama gives
+\(I=A\). A pure product has unit image; fix all but one
+of its arguments to obtain a surjection onto \(A\) from
+each remaining module, hence an isomorphism.
+These restrictions concern actual relative maps, not an
+unrestricted classification of semidualizing products.
+
+\section{An eighteen-binary-slot example without any grouped reference}
+\label{sec:example}
+
+We give an original-format family meeting all the theorem's
+conditions, outside both the individual original-cut saturation
+case and the slice-normalized case. Let \(D=k[x,y]/(x,y)^2\),
+a local length-three non-Gorenstein algebra, and over the
+integers use the free family \(D_t\) on \(1,x,y\) with
+\(x^2=tx,\ y^2=ty,\ xy=0\). When \(t\ne0\) over a field of
+characteristic zero its three primitive idempotents are
+\(e_x=x/t,\ e_y=y/t,\ e_0=1-e_x-e_y\).
+
+One cell has six binary original slots, grouped in three pairs.
+Two regular pairs use the coordinate products of \((1,x)\)
+and \((1,y)\), giving \(1,y,x,0\). The canonical pair uses the
+matrix-valued functional
+\[
+ L(1)=(b_0+b_1)\otimes b_1,\qquad
+ L(x)=b_0\otimes b_0,\qquad L(y)=b_1\otimes b_0 ,
+\]
+where \(b_0,b_1\) are binary coordinates.
+Put \(T_t=(L(a_u c_v))_{u,v}\). This array is integral
+polynomial in \(t\). The idempotent values
+\[
+ L(e_x)=b_0\otimes b_0/t,\quad L(e_y)=b_1\otimes b_0/t,\quad
+ L(e_0)=(b_0+b_1)\otimes(b_1-b_0/t)
+\]
+are pure in the two original canonical slots, and the
+regular groups' character values are products in their
+two original slots. Thus at \(t=M\ge2\) there are three
+actual pure real terms, congruent in every coordinate to
+\(T_0\) modulo \(M\).
+
+In each pair select words \(00,10,01\). At \(t=0\) these
+form bases, respectively \(1,x,y\) and
+\(\lambda_x,\lambda_y,\lambda_0\) (the dual basis of \(D\)).
+The core is the concise multiplication-evaluation
+tensor with two regular and one dual module, with unit
+matrix pivots in every grouped cut: using the regular
+coordinate \(1\) recovers any dual pairing and the
+product contains all \(D\) basis elements. These are exact
+integral pivots in the displayed bases.
+
+Take three disjoint copies of this cell. Rotate which
+global group contains the canonical pair: in copy \(j\)
+place it in \(G_j\). Concatenate the corresponding pair
+words from all three cells in each global group, while
+retaining all original slots separately.
+The original tensor \(V_t\) has eighteen binary slots,
+three grouped dimensions \(64\), and threshold \(r=27\).
+The product of the selected grouped pivots gives the
+cut rank \(27\) on every residue. The grouped core at
+\(t=0\) has algebra \(A_0=D^{\otimes_k3}\) acting on
+\[
+             U_{g,0}=D^*\text{ on factor }g
+                                \ \otimes_k D\text{ on the other two}.
+\]
+This is the \emph{entire} centroid, not merely a chosen
+subalgebra. Balance includes its action in the concise
+core centroid; the latter is commutative with faithful
+projections. Each projected operator therefore commutes
+with \(A_0\), and
+\(\operatorname{End}_{A_0}(U_{g,0})=A_0\):
+the tensor-product Hom identity gives the endomorphism
+algebras of the regular or dual factors, all of which are
+\(D\) by homothety. Hence no larger centroid exists.
+
+Each \(U_{g,0}\) has top dimension two, so none is regular.
+Every vector \(u\) in it has a nonzero annihilator:
+otherwise \(A_0\to U_{g,0}:a\mapsto au\) would be an injection
+of equal finite dimensions, hence a regular identification.
+Balance shows that contraction by \(u\) in the grouped
+core is singular, since a nonzero element of the
+annihilator acts faithfully and nontrivially on another
+module and its image is in the contracted form's kernel.
+This argument works after every geometric residue extension.
+Thus no grouped contraction is invertible in any direction.
+
+For clarity verify the full law tangent hypothesis.
+The ideal \((x^2,xy,y^2)\) in \(k[x,y]\) has generating
+syzygies \((-y,x,0),(0,-y,x)\), as follows by dividing
+any relation first by \(x\), then collecting the two
+remaining terms. Its Hom to \(D\) is the space of triples
+\((u,v,w)\) with \(yu=xv,\ yv=xw\), leaving exactly six
+radical coefficients free, in all characteristics.
+For the three disjoint factors presenting \(A_0\) in
+six variables, the conormal is the direct sum of the
+three base conormals tensored with the other two algebras.
+Thus the ideal Hom dimension is \(3\cdot6\cdot3^2=6r\).
+To compare with the full law scheme, present \(A_0\)
+also by the \(r-1\) generators of a chosen basis other
+than \(1\). Adding either generator list to the other
+presentation adds free conormal summands, one per graph
+equation for the new generator. Hence the ideal Hom
+dimension in the basis presentation is
+\(6r+(r-1-6)r=r(r-1)\). With a basis beginning
+with \(1\), fixing those basis generators identifies the
+local border-basis law chart with that presentation chart,
+so this is the full law tangent dimension. Smoothability
+is explicit via \(D_t^{\otimes3}\), a finite free family
+split for \(t\ne0\). The argument is valid over every residue
+characteristic as a geometric family with generic parameter.
+
+\subsection*{Actual internal module types}
+
+Within one regular pair the internal maps have regular
+image \(D\), given by \(b\mapsto(b,by)\) when the other
+slot is spectator, or \(b\mapsto(b,bx)\) in the opposite
+direction. The coordinate identity supplies a unit pivot.
+In a canonical pair its word values are
+\(\lambda_x,\lambda_y,\lambda_0,\lambda_0\), with entries
+\(00,10,01,11\) respectively.
+For its first original coordinate the internal image
+in \((D^*)^2\) is spanned by
+\[
+ (\lambda_x,\lambda_0),\quad
+ (\lambda_y,\lambda_0),\quad
+ (\lambda_0,0).
+\]
+Indeed the first two are the coordinate generators,
+their products by \(x\) and \(y\) respectively give the
+third, and all other radical products vanish.
+This identifies the actual image with \(D^*\), with a
+unit pivot in the first block. For the second coordinate,
+the generators are
+\((\lambda_x,\lambda_y)\) and \((\lambda_0,\lambda_0)\);
+the latter is \((x+y)\) times the former. Its image is \(D\),
+since multiplying \((\lambda_x,\lambda_y)\) by \(1,x,y\)
+gives the three independent vectors
+\((\lambda_x,\lambda_y),(\lambda_0,0),(0,\lambda_0)\).
+Thus only one original slot of a canonical pair carries a
+canonical internal factor.
+
+In the global family, for an original \(h\) in copy \(i\),
+the internal map is, after reordering coordinates, the
+tensor product over \(k\) of the one-cell internal map with
+the other copies' maps
+\[
+        D_j\to\bigoplus_{u_j}U_{g,j},\quad
+                  b\longmapsto(bx_{j,u_j})_{u_j}.
+\]
+This follows by expanding a pure algebra coefficient in
+\(A_0\) and the product group word family. The latter two
+maps are injective, since their word families span faithful
+modules. Hence the global internal image is their tensor
+image, isomorphic to \(D\) or \(D^*\) on factor \(i\),
+regular \(D\) on both other factors. Its dimension is
+\(27\). In the full balanced product each of the three
+algebra factors occurs as canonical dual in exactly one
+original slot and regular in all others. Thus that product
+is \(A_0^*\) of dimension \(27\), as in
+Corollary~\ref{cor:allocate}. The positive self-Ext groups
+of each internal image vanish by K\"unneth on tensor
+products of finite free resolutions: a regular factor
+is projective and a canonical dual is injective.
+Equivalently these are the established tensor-product
+semidualizing constructions~\cite{altmann}.
+This verifies all the theorem's residue hypotheses.
+
+The actual \(V_M\) is the disjoint product of the three
+rotated integer cell arrays and has at most \(27\) real
+original pure terms from their explicit witnesses, hence
+exactly \(27\) by the grouped residue pivot.
+In particular the prime-power tests pass by the already
+proved necessity. The example is in the specified
+three-group chart, with original dimensions \(2<27\);
+no arbitrary repartition or tensor-rank multiplicativity
+is asserted.
+
+\section{A limitation of the unobstructed-module gate}
+\label{sec:boundary}
+
+Even allowing a choice of rank-sized subalgebra in a nonsharp
+centroid does not in general make the explicit sufficient
+Ext hypothesis necessary. We give a positive modular family
+calibrating this boundary. The underlying symmetric tensor
+in nine dimensions is Conca's nonsharp example recorded by
+Pal~\cite[\S1.5.1, (1.8)]{pal}; the cancellation mechanism
+below is an instance of the tangent-point degeneration
+method in~\cite[Proposition 2.5, Corollary 5.2]{hmv},
+attributed there to Buczy\'nska--Buczy\'nski~\cite{bb}.
+We give the particular integer realization and its
+unavoidable obstruction-space property.
+
+Let \(V=X\oplus Y\) with basis \(x_0,x_1,x_2\) on \(X\)
+and \(y_{ab}\), \(0\le a\le b\le2\), on \(Y\).
+Set \(Q_{aa}=x_a\otimes x_a\) and
+\(Q_{ab}=x_a\otimes x_b+x_b\otimes x_a\) for \(a<b\).
+Let \(F\in V^{\otimes3}\) be the sum, for each pair \(a,b\),
+of the three placements of \(y_{ab}\) and \(Q_{ab}\).
+All nonzero entries are \(1\). This coordinate definition
+works also in characteristic two or three; it is not a
+division-by-factorials polarization there.
+Each cut has a size-nine identity submatrix: for row
+\(y_{ab}\) choose column \((x_a,x_b)\), and for row \(x_a\)
+choose column \((y_{aa},x_a)\). Over characteristic zero it
+is the cited cubic up to rescaling the independent \(Y\)
+variables.
+
+For integer \(i,j=0,1,2\), write
+\(\ell_{ij}=x_0+i x_1+j x_2\),
+\(c_{ij}=a_i a_j\) with \(a=(1,-2,1)\).
+The double second difference annihilates every monomial of
+total degree at most three, so \(\sum c_{ij}\ell_{ij}^{\otimes3}=0\).
+The nine squares \(\ell_{ij}^{\otimes2}\) span the six
+symmetric coordinate quadrics over \(\QQ\): a total-degree
+two polynomial vanishing on the entire grid is zero,
+by the three values of each variable. Thus rational \(v_{ij}\in Y\)
+can be chosen with
+\(\sum c_{ij}\ell_{ij}^{\otimes2}\otimes v_{ij}
+=\sum Q_{ab}\otimes y_{ab}\).
+The tensor polynomial
+\[
+             W(t)=t^{-1}\sum_{i,j}c_{ij}(\ell_{ij}+tv_{ij})^{\otimes3}
+                  =F+tG+t^2H
+\]
+is regular at zero and gives nine rational pure terms for
+\(t\ne0\). If \(D\) clears denominators of the \(v_{ij}\),
+then \(D^2G,D^3H\) are integral, so \(W(MD^2)\) is an
+integer representative modulo any \(M\) with rational
+ordinary rank nine by the unit cut. Direct sums of \(m\)
+copies have the same property at rank \(r=9m\).
+Their ordinary-rank lifts exist independently of the
+sufficient law/module conditions.
+
+The centroid of \(F\) over \emph{any} field \(k\) is exactly
+\(kI\oplus J\) with \(\dim J=10\), \(J^2=0\).
+Here is an elementary verification. Symmetry and the
+injective single-slot actions imply the three compatible
+operators are equal. Write this common operator in blocks
+\(\left(\begin{smallmatrix}A&B\\ C&D_0\end{smallmatrix}\right)\)
+on \(X\oplus Y\).
+Comparing the \(Y\otimes X\otimes Y\) components of the first
+and second actions forces \(C=0\) by the diagonal \(Q_{aa}\).
+Comparing the \(X\otimes X\otimes Y\) components forces
+\((A\otimes1)Q_{ab}=(1\otimes A)Q_{ab}\); first \(A\) is
+diagonal by \(Q_{aa}\), then scalar by \(Q_{ab}\).
+Comparison with the third action gives \(D_0\) the same
+scalar. The remaining \(X^{\otimes3}\) condition is that
+\(\sum B(y_{ab})\otimes Q_{ab}\) be invariant under all
+slot permutations. Such coordinate arrays have dimension
+ten over every field, and give exactly the maps \(B:Y\to X\).
+They square to zero and multiply pairwise to zero.
+For a direct sum, off-block operators from copy \(j\) to
+\(i\ne j\) would contribute to \(V_i\otimes V_j\otimes V_j\)
+in one action but not another. Conciseness kills such
+operators. The centroid of the \(m\)-fold sum is therefore
+the product of these \(m\) algebras, of dimension \(11m\).
+
+\begin{theorem}[Unavoidable nonzero obstruction spaces]
+\label{thm:boundary}
+For every \(m\ge1\) and every field \(k\), every unital
+\(9m\)-dimensional subalgebra \(A\) of the centroid of this
+direct-sum tensor has nonzero \(\Ext^2_A(L,L)\) for each
+of its three actual dual coordinate modules \(L\).
+Nevertheless at every integer modulus \(M\ge2\) there is
+an integer representative of ordinary rational rank \(9m\).
+\end{theorem}
+\begin{proof}
+The scalar quotient image of \(A\) lies in \(k^m\), so is a
+split semisimple product of \(s\le m\) copies of \(k\).
+The kernel is the radical of \(A\) and squares to zero.
+Thus \(A\) decomposes into \(A_i=k\oplus J_i\) with
+\(J_i^2=0\) and \(e_i=\dim J_i\).
+The local idempotents allocate nonempty sets of copies of
+the tensor to each \(i\), say of size \(c_i\), since the
+idempotents of each ambient local centroid are just \(0,1\).
+As \(\sum (1+e_i)=9m\), some \(e=e_i\ge8\).
+On its coordinate dual component \(L_i\) of dimension
+\(d'=9c_i\), the radical acts by maps from the \(X^*\)
+into the \(Y^*\) positions, killing all \(Y^*\).
+Hence the socle dimension \(b\ge6c_i\), radical image
+dimension \(q\le6c_i\), and top dimension \(a=d'-q\ge3c_i\).
+For a minimal free cover \(A_i^a\to L_i\) the kernel is
+annihilated by \(J_i\), of dimension \(h=ea-q\);
+the next free cover is \(A_i^h\) with kernel \(J_i^h\).
+Dimension shifting gives the cokernel of the restriction
+\(\Hom_{A_i}(A_i^h,L_i)\to\Hom_{A_i}(J_i^h,L_i)\)
+as \(\Ext^2_{A_i}(L_i,L_i)\). The target has dimension
+\(ehb\); restriction is determined by \(h\) elements of
+\(L_i/\soc(L_i)\), so the cokernel has dimension at least
+\(h(eb-(d'-b))>0\), since \(e\ge8\).
+Ext over the product algebra splits, giving the required
+nonzero group. The preceding explicit \(W(MD^2)\) and direct
+sums give the last assertion.
+\end{proof}
+
+This shows that the unobstructed-module sufficient gate
+cannot become necessary merely by choosing a rank-sized
+unital subalgebra of a larger residue centroid, even in
+an unbounded positive modular family. Nonvanishing of the
+obstruction \emph{space} does not mean any particular
+obstruction class is nonzero. The construction is not a
+negative tensor-rank result and does not classify nonsharp
+centroids or claim novelty of the underlying field tensor.
+
+\section{Relation to prior work and scope}
+
+Jelisiejew--Landsberg--Pal~\cite[Theorem 1.11,
+Theorems 5.4--5.5, \S1.4 and \S5.2]{jlp} established
+the 111-algebra and the balanced-module dictionary for
+concise tensors, and isolated simultaneous algebra, module
+and map deformations as distinct problems in minimal border
+rank. Their \S1.4.7 notes the higher-order centroid algebra.
+Jagie{\l}{\l}a--Jelisiejew~\cite[Definition 3.9,
+Proposition 4.4, Theorem 4.10, Corollary 4.14]{jj} develop the
+unrestriction setting, including finite-scheme spans,
+regular line-bundle/evaluation modules and higher-order
+centroid constructions; stable module spans also occur
+in the discussion around Proposition 3.34.
+These are close antecedents, and we do not claim novelty
+for the field-level dictionary, higher-order centroid,
+balanced modules or general unrestrictions.
+The two-binding-side algebra and normalized matrix module
+viewpoints are in Bl\"aser--Lysikov~\cite{bl} and
+Landsberg--Micha{\l}ek~\cite{lm}. Our proof needs neither a
+binding side nor an invertible reference in any group.
+
+The law lift used in Section~\ref{sec:lift} is a direct
+prescribed-precision consequence of Sheshadri's
+arithmetic smooth-law mechanism~\cite[Theorems 7.3--7.4]{sheshadri},
+not a new smoothability theorem. The self-Ext calculation,
+DVR dimension argument, homothety duality and trace weak
+approximation are established tools; cf. the symmetric-product
+approximation context of Chen--Zhang~\cite{cz}.
+The particular assertion here combines true finite-ring
+centroid and internal \(A\)-linear rank charts over every
+prime-power precision, polynomial necessity from the
+original pure-factor parameter locus, and a simultaneous
+prescribed lift of actual internal modules and balanced
+functional producing one integer ordinary real witness.
+The regular specialization and relative top budgets describe
+these actual image modules, not all semidualizing modules.
+The nonsharp example is a boundary of the explicit sufficient
+condition rather than a new field-level wildness theorem.
+
+The fixed-precision divisible-error problem is motivated by
+arithmetic tensor geometry~\cite{atg}; its relative-norm and
+divisible-error bounds address a different complexity regime.
+Pullagurla~\cite{pull} treats certain diagonal and matrix
+multiplication examples with two-error norm restrictions and
+composite cut/CRT techniques. We consider a single-copy
+saturated threshold in a general original format with no
+norm restriction. Full text of an associated second record,
+DOI \(10.5281/\text{zenodo}.25188615\), was not verified
+in this related-work comparison. These comparisons do not
+establish global priority.
+
+The exact criterion is conditional on its specified residue
+cut, sharp centroid, smoothable full tangent, internal rank,
+Ext and balanced-dimension hypotheses. Failure of a sufficient
+hypothesis need not imply a negative rank decision, as
+Theorem~\ref{thm:boundary} illustrates. We do not obtain an
+unrestricted nonsharp classification, a correction-size bound,
+rational split rank in the general criterion, or rank values
+above the saturated threshold. This is written mathematics,
+not end-to-end formal certification or human peer review.
+
+\section*{Research provenance}
+These mathematical research notes were prepared primarily with generative AI.
+They have not undergone human peer review. No claim of human proof
+verification, formal certification, or priority is made.
+
+\begin{thebibliography}{99}
+\bibitem{jlp} J. Jelisiejew, J. M. Landsberg and A. Pal,
+\emph{Concise tensors of minimal border rank},
+Math. Ann. \textbf{388} (2024), 2473--2517;
+arXiv:\href{https://arxiv.org/abs/2205.05713v4}{2205.05713v4}.
+\bibitem{jj} J. Jagie{\l}{\l}a and J. Jelisiejew,
+\emph{Unrestrictions and concise secant varieties},
+arXiv:\href{https://arxiv.org/abs/2604.24879v3}{2604.24879v3} (2026).
+\bibitem{pal} A. Pal, \emph{Concise tensors of minimal border rank},
+PhD dissertation, Texas A\&M University, August 2023.
+\href{https://people.tamu.edu/~jml/Dissertation_Arpan_Pal.pdf}{Full text}.
+\bibitem{hmv} H. Huang, M. Micha{\l}ek and E. Ventura,
+\emph{Vanishing Hessian, wild forms and their border VSP},
+Math. Ann. \textbf{378} (2020), 1505--1532;
+arXiv:\href{https://arxiv.org/abs/1912.13174}{1912.13174}.
+\bibitem{bb} W. Buczy\'nska and J. Buczy\'nski,
+\emph{On differences between the border rank and the smoothable
+rank of a polynomial}, Glasg. Math. J. \textbf{57} (2015), 401--413.
+\bibitem{bl} M. Bl\"aser and V. Lysikov,
+\emph{On degeneration of tensors and algebras},
+arXiv:\href{https://arxiv.org/abs/1606.04253}{1606.04253}.
+\bibitem{lm} J. M. Landsberg and M. Micha{\l}ek,
+\emph{Abelian tensors},
+arXiv:\href{https://arxiv.org/abs/1504.03732v2}{1504.03732v2}.
+\bibitem{sheshadri} K. Sheshadri,
+\emph{Coefficient-space computation and arithmetic tensor complexity:
+Deterministic algorithms, integral descent, and smoothability},
+arXiv:\href{https://arxiv.org/abs/2612.00999v1}{2612.00999v1} (2026).
+\bibitem{altmann} H. Altmann,
+\emph{Semidualizing DG modules over tensor products},
+arXiv:\href{https://arxiv.org/abs/1411.6985v1}{1411.6985v1} (2014).
+\bibitem{cgk} E. Celikbas, H. Geller and T. Kobayashi,
+\emph{Semidualizing modules over numerical semigroup rings},
+arXiv:\href{https://arxiv.org/abs/2306.14989v1}{2306.14989v1} (2023).
+\bibitem{cz} S. Chen and Z. Zhang,
+\emph{Weak approximation of symmetric products and norm varieties},
+arXiv:\href{https://arxiv.org/abs/2305.12648v2}{2305.12648v2}.
+\bibitem{atg} OpenAI, \emph{Arithmetic tensor geometry},
+December 11, 2026.
+\href{https://github.com/openai/math/tree/main/preprints/Arithmetic-tensor-geometry-December-11-2026}{Primary preprint repository}.
+\bibitem{pull} A. R. Pullagurla,
+\emph{Two-error ordinary tensor rank of \(D_h(n)\) and
+\(\langle2,2,2\rangle\), composite-denominator simultaneous cuts,
+Dedekind \(O_K\) Steinitz obstructions, and ring-MPC / modulo-ADC
+thresholds},
+\href{https://doi.org/10.5281/zenodo.25181257}{DOI 10.5281/zenodo.25181257} (2026).
+\end{thebibliography}
+\end{document}

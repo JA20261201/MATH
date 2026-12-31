@@ -1,0 +1,310 @@
+% Research snapshot, 31 December 2026.
+% Prepared primarily using generative AI for independent inspection.
+% Not human-peer-reviewed. No priority or human authorship attestation claim.
+% See INDEX.md for assumptions, overlap, and supersession status.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\PGL}{\operatorname{PGL}}
+\newcommand{\PSL}{\operatorname{PSL}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\vp}{v_\ell}
+\title{Sharp integral precision for rank-two cycle certification\\ from ordinary Frobenius comparisons}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a free rank-two integral tensor lattice, we determine the optimal precision with which balance tests in several actual bases certify membership in the saturated determinant-pairing lattice. The key step is an exact largest Smith exponent for a weighted stack of opposite Boolean incidence maps, including unequal weights and the case of one missing direction. Comparisons whose residue eigenpairs differ have zero loss, and comparisons at unequal precisions combine by two effective depths and a separate saturation cap. We apply this calculation to projected geometric cycle images of odd-dimensional varieties with a rank-two middle cohomology factor, a primitive projected alternating cycle, and supplied ordinary good reductions of unit Frobenius discriminant. Free middle projection and determinant-pairing saturation are proved integrally, without requiring an integral algebraic K\"unneth decomposition. The result gives sharp guarantees for actual prolongation orbits of one supplied prime. For the Barth--Nieto threefold, the published traces at 5 and 7 imply an integral \(\SL_2(\Z_{13})\) image; all prolongations lose no digits, whereas two specified prolongations at 7 have sharp loss two on the fiftieth power. These are statements about projected cycle-image congruences, not full cohomological coniveau or prescribed Chow lifting.
+\end{abstract}
+
+\section{Introduction}
+Long's rational recovery theorems for rigid Calabi--Yau threefolds \cite{Long} describe geometric cycle spaces via ordinary reductions and recover rational geometric coniveau using prolongations. In particular, the diagonal and its Frobenius transform yield the local balanced tensor classes, and distinct comparison frames recover the rational algebraic class space (see \cite[Proposition 12 and \S6]{Long}). There is a separate integral question: if the local tests hold only modulo \(\ell^A\), how many digits of generic projected algebraicity can be certified? Even when two eigenspace tori are distinct in characteristic zero, their reductions may coincide to high precision. Rational intersections alone cannot answer this question.
+
+We solve the rank-two integral problem by a weighted opposite-incidence calculation. Classical diagonalization of a single subset inclusion matrix is due to Wilson \cite{Wilson}; the standard subset bases also appear in \cite{Bier}. We determine the largest elementary exponent of the \emph{sum of two opposite weighted row lattices}, rather than all Smith multiplicities. The distinction between an actual unit off-diagonal direction and a positive-depth direction is essential, especially when the tests have different precisions.
+
+Here \(R\) is \(\Z_\ell\) or the integer ring of a finite unramified extension, with uniformizer \(\ell\). A precision \(a\) membership test for a submodule \(B\subset M\) means \(x\in B+\ell^a M\). A depth \(\infty\) means a vanishing parameter; the convention \(\ell^\infty R=0\) is used for row lattices, and \(\ell^{(z-\infty)_+}=1\) for finite \(z\). For \(u,v\in\Z_{\ge0}\cup\{\infty\}\), not both infinite, put
+\begin{equation}\label{eq:loss}
+\mathcal L_d(u,v)=
+\max\{z\in\Z_{\ge0}:\ell^{(z-u)_+}+\ell^{(z-v)_+}\le d+1\}.
+\end{equation}
+Set \(\mathcal L_d(\infty,\infty)=\infty\). This expression will be the maximal Smith loss for positive-depth comparisons (not the full test of a unit direction).
+
+\section{Opposite incidence lattices}
+
+Let \(d\ge1\), \(n=2d\), and let \(M_k\) be the free \(R\)-module with basis \(e_S\) indexed by the \(k\)-subsets of \([n]\). The Boolean incidence operators
+\[
+E:M_d\longrightarrow M_{d+1},\qquad
+F:M_d\longrightarrow M_{d-1}
+\]
+add or remove one element, respectively, summing all choices with coefficient one.
+
+\begin{theorem}[Weighted opposite incidence]\label{thm:inc}
+For \(u,v\) not both infinite, the largest nonzero-factor Smith exponent of
+\[
+(\ell^u E,\ell^v F):M_d\longrightarrow M_{d+1}\oplus M_{d-1}
+\]
+is \(\mathcal L_d(u,v)\), where a direction of infinite depth is omitted. The generic rank of the stack is \(\binom{2d}{d-1}\), including the single-direction case.
+\end{theorem}
+
+\begin{proof}
+We give the integral basis and the exact annihilator calculation. For \(A=\{a_1<\cdots<a_i\}\subset[n]\) write
+\[
+v_{A,k}=\sum_{\substack{S\supseteq A\\|S|=k}}e_S,
+\qquad A\text{ standard if }a_j\ge2j\quad(1\le j\le i).
+\]
+Subsets of standard sets are standard. The vectors \(v_{A,k}\) for standard \(A\) of size at most \(\min(k,n-k)\) are an integral basis. For completeness, induct on \(n\), simultaneously for all \(k\). For \(k=0\) the assertion is immediate. For \(k\le n/2\), separate coordinates according to whether they contain \(n\). When \(n>2k\), standard labels not containing \(n\) give the basis of \(M_k([n-1])\) on the first components, and those containing \(n\) are \(B\cup\{n\}\) with \(|B|\le k-1\), giving the basis of \(M_{k-1}([n-1])\) on the second components, zero on the first. At \(n=2k\) all standard labels of size \(k\) contain \(n\); now the first component is the upper-layer basis of \(M_k([n-1])\) and the second the lower-layer basis. Each resulting block triangular matrix is unimodular by induction. Upper layers at each \(n\) follow from complement and inclusion--exclusion:
+\[
+v_{A,k}\longmapsto\sum_{B\subseteq A}(-1)^{|B|}v_{B,n-k}.
+\]
+This is triangular by size with diagonal entries \(\pm1\), giving the simultaneous induction. This is the classical Wilson--Bier basis construction.
+
+Identify \(M_d\) with its dual using the subset basis. The actual row lattice of \(F\) is
+\[
+L_0=\bigoplus_{\substack{A\ \mathrm{standard}\\|A|\le d-1}}
+(d-|A|)R\,v_{A,d},
+\]
+because \(F^t v_{A,d-1}=(d-|A|)v_{A,d}\). The row lattice of \(E\) is \(J L_0\), with \(J\) the complement involution on \(M_d\). The span \(W\) of the displayed standard-label vectors \(v_{A,d}\) is saturated, since they are part of a basis. The complement formula shows \(JW=W\). Thus both row lattices have generic rank \(\binom{2d}{d-1}\). By interchanging \(u,v\) and applying \(J\) if needed, we may assume \(u\le v\), \(u<\infty\), and calculate the exponents of
+\[
+\ell^u(L_0+\ell^q J L_0)\subset W,\qquad q=v-u.
+\]
+Scale out \(\ell^u\). For an integer \(e\ge1\), a remaining Smith exponent at least \(e\) exists if and only if a covector on \(W/\ell^e W\) annihilates the row lattice with at least one unit coordinate in a dual basis. Indeed this follows from Smith diagonal coordinates and is invariant under unimodular change. Write its coefficients \(a_A\) in the dual of the stated basis. The exact equations are
+\begin{align}
+(d-|A|)a_A &\equiv 0 \pmod{\ell^e},\label{eq:ann1}\\
+\ell^q(d-|A|)\sum_{B\subseteq A}(-1)^{|B|}a_B
+&\equiv0\pmod{\ell^e}.\label{eq:ann2}
+\end{align}
+Set \(P=\ell^e\) and \(Q=\ell^{(e-q)_+}\), with \(Q=1\) for \(q=\infty\). We prove that such a unit covector exists exactly when \(P+Q\le d+1\).
+
+If \(P+Q>d+1\) and \(P>d\), equation \eqref{eq:ann1} makes every residue coefficient zero. Otherwise \(P>d/2\), since \(Q\le P\), so any nonzero residue must have label size \(k=d-P\). In particular \(k<Q-1\). For an allowed label \(A\), put
+\[
+G(A)=(-1)^k\sum_{\substack{B\subseteq A\\|B|=k}}\overline a_B.
+\]
+By \eqref{eq:ann2}, \(G(A)=0\) whenever \(Q\nmid d-|A|\). Every standard set of size less than \(d\) can be extended by its largest missing integer: if this first broke standardness at the prefix \([2j-1]\), the former label would already contain \(j-1\) elements in that prefix and all \(2d-2j+1\) elements outside, hence at least \(d\) elements, a contradiction. Fix any standard \(B\) of size \(k\), extend to a standard \(D\) of size \(d-1\), and take \(T\subset D\setminus B\) of size \(k+1\). This is possible since \(P-1\ge Q-1\ge k+1\). For every nonempty \(S\subseteq T\), \(0<|S|<Q\), so \(G(B\cup S)=0\). The function of the \(k+1\) Boolean coordinates of \(S\) is a polynomial of degree at most \(k\), since each summand is indexed by a \(k\)-subset. Its full alternating finite difference vanishes in every characteristic. Hence \(G(B)=0\), so \(\overline a_B=0\). This holds for all eligible \(B\), contradicting the unit-coordinate requirement.
+
+Conversely suppose \(P+Q\le d+1\). Put \(k=d-P\ge Q-1\), let \(h\in[0,Q-1]\) be the residue of \(k+1\) modulo \(Q\), and fix a standard \(A_0\) of size \(h\). Set \(a_B=1\) for the standard size-\(k\) extensions of \(A_0\), and zero otherwise. Such an extension exists. Equation \eqref{eq:ann1} holds because \(d-k=P\). For \eqref{eq:ann2} the only possible nonzero subset sum occurs for \(A\supseteq A_0\), \(|A|=k+j\), and it is \((-1)^k\binom{k+j-h}{k-h}\). The identity
+\[
+j\binom{k+j-h}{k-h}=(k-h+1)\binom{k+j-h}{k-h+1}
+\]
+shows that \(Q\) divides \((P-j)\binom{k+j-h}{k-h}\), since it divides \(P\) and \(k-h+1\). This proves the required congruence at its full precision. The case \(Q=1\) is automatic. This gives the unit covector.
+
+Thus the maximal exponent after scaling out \(\ell^u\) is the greatest \(e\ge0\) with \(P+Q\le d+1\) (the \(e=0\) inequality always holds). Adding \(u\) is precisely \eqref{eq:loss}; for one direction it is \(u+\lfloor\log_\ell d\rfloor\), and for \(d=1\) it is \(u\). This proves the theorem.
+\end{proof}
+
+\section{Balance tests and unequal precisions}
+
+Let \(T\) be free of rank two over \(R\), \(M=T^{\otimes 2d}\), and in a chosen basis \(x,y\) let \(B\subset M\) be the span of words containing \(d\) copies of each letter (the balance lattice). Identify \(B\) with \(M_d\) using the \(x\)-positions. Write
+\[
+I_d=M\cap (M\otimes_R\operatorname{Frac} R)^{\SL_2}.
+\]
+This lattice is independent of basis.
+
+\begin{lemma}[Integral pairing saturation]\label{lem:pair}
+The lattice \(I_d\) equals the common kernel of \(E,F\) in \(B\), and is generated by products of the primitive alternating tensor \(x\otimes y-y\otimes x\) in disjoint pairs of positions.
+\end{lemma}
+\begin{proof}
+The rational common kernel has dimension \(\binom{2d}{d}-\binom{2d}{d-1}\), by the row basis above. Every product of alternating pairs is invariant and in both kernels. A noncrossing perfect matching of the \(2d\) positions has a distinct leading word, with \(x\) at its left endpoints and \(y\) at its right endpoints. These words are exactly the Dyck words, since the stack matching pairs each \(y\) to the last unmatched \(x\). Their number is the displayed binomial difference, by reflection. In lexicographic order \(x<y\), any nonleading term in a pairing tensor replaces an \(x\) by a \(y\) at the earliest changed position. Restricting the pairing-tensor matrix to Dyck word coordinates therefore gives a triangular unit minor. Their integral span is saturated in \(B\), hence in \(M\); since its rank already equals the common-kernel rank, it equals that kernel and \(I_d\). No factorial is inverted, including at \(\ell=2\).
+\end{proof}
+
+A second basis gives the lattice \(gB\), \(g\in\GL_2(R)\). Permuting the two basis vectors on either side preserves the respective balance spaces; choose a unit diagonal pivot of the change used to test membership. In the case of agreeing unordered residue pairs, label consistently. In the resulting basis the two off-diagonal Gauss parameters have valuations \(u,v\) equal to the two line displacement depths, namely the valuations of the determinants of respective primitive vectors (in either direction, the two depths can be interchanged by a simultaneous relabelling).
+
+\begin{lemma}[Exact row reduction]\label{lem:gauss}
+For tests in the base balance lattice and one other balance lattice at common precision \(a\), work in \(B\) by subtracting the outside-weight coordinates in \(\ell^a M\).
+If the unordered residue pairs coincide, the test is equivalent to the two row constraints \(\ell^u E,\ell^v F\) modulo \(\ell^a\), with \(u,v\ge1\) or \(\infty\).
+If the residue pairs differ, the full row lattice is the saturated row span \(W\) from the preceding proof, and the test is equivalent to membership in \(I_d+\ell^a M\).
+\end{lemma}
+\begin{proof}
+For the change of basis acting on the tested tensor, take \(g=L(\gamma)DU(\beta)\), with \(D\) diagonal of units, \(U(\beta)y=y+\beta x\) and \(L(\gamma)x=x+\gamma y\). With matrix entries \(a,b,c,d'\), \(a\) a unit, we have \(\beta=b/a\), \(\gamma=c/a\), \(D=\operatorname{diag}(a,d'-bc/a)\). Using the inverse change when necessary has the same two aligned off-diagonal depths. If \(gx_0\equiv y_0\pmod{\ell^a}\) with \(x_0,y_0\in B\), then
+\[
+DU(\beta)x_0\equiv L(-\gamma)y_0\pmod{\ell^a}.
+\]
+The left side has nonnegative weights, the right nonpositive weights. The weight-word decomposition is a direct sum over \(R\), so their off-weight parts vanish modulo \(\ell^a\), and \(y_0\equiv Dx_0\). On \(B\), \(D\) acts by a unit scalar. Thus the test is precisely the vanishing of all off-weight components of both unipotents on \(x_0\); conversely this vanishing suffices.
+
+The weight-changing components are \(\beta^j E^{(j)}x_0,\gamma^j F^{(j)}x_0\) for \(1\le j\le d\), where the divided incidence operators change \(j\) letters, each choice once. Counting which letter is changed first gives \(jE^{(j)}=E^{(j-1)}E\) and \(jF^{(j)}=F^{(j-1)}F\), with successive layer domains. If \(\vp(\beta)\ge1\), then \(\beta^{j-1}/j\) is integral; hence the first constraint implies every higher one. Likewise for \(\gamma\), and the zero parameter is omitted. This proves the positive-depth assertion. If the unordered residue pairs differ, at least one Gauss parameter is a unit. Retaining \emph{all} divided powers on that side yields \(W\) integrally: the rows of \(F^{(j)}\) are \(v_{A,d}\) for \(|A|=d-j\), so their union contains the full standard basis of \(W\); the \(E\)-side follows by complement. Every row on either side lies in \(W\) by the integral basis formula, or by invariance and saturation of \(W\). This proves the unit-depth assertion.
+\end{proof}
+
+\begin{theorem}[Simultaneous optimal certification]\label{thm:many}
+Consider a finite family of balance tests in any integral bases at precisions \(A_i\ge0\), with \(A=\max_i A_i\). Use a base of precision \(A\), set \(t_i=A-A_i\) for all other tests, and put
+\[
+U=\min_{i:\,\mathrm{same\ residue\ pair}}(t_i+u_i),\qquad
+V=\min_{i:\,\mathrm{same\ residue\ pair}}(t_i+v_i),\qquad
+b=\min_{i:\,\mathrm{different\ residue\ pair}}t_i.
+\]
+Here the two positive/infinite depths are measured consistently relative to the base, and an empty minimum is infinite. Then the optimal guaranteed precision for membership in \(I_d\) is
+\begin{equation}\label{eq:effective}
+a_*=\max\{0,A-L_{\rm eff}\},\qquad
+L_{\rm eff}=\min\{b,\mathcal L_d(U,V)\},
+\end{equation}
+with \(a_*=0\) for infinite loss. If there are no genuine comparisons there is no positive guarantee. Sharpness means that a vector in the ambient tensor lattice can pass every test but fail membership modulo \(\ell^{a_*+1}\).
+\end{theorem}
+\begin{proof}
+Subtract the outside-weight coordinates in \(\ell^A M\) using the base test; this preserves every other test. Apply Lemma~\ref{lem:gauss} at the \emph{actual} precision \(A_i\), and only then rescale its row lattice by \(\ell^{t_i}\) to precision \(A\). The exact combined row lattice is
+\[
+H=\ell^U\im E^t+\ell^V\im F^t+\ell^b W.
+\]
+In particular a unit direction at weaker precision supplies \(\ell^{t_i}W\), not just a weakened first-step constraint. If the positive-depth part is nonzero, its generic row span is \(W\); in its Smith basis addition of \(\ell^b W\) caps every exponent by \(b\). If it is zero, the last summand alone has exponent \(b\). Theorem~\ref{thm:inc} gives the displayed largest exponent. In ambient Smith dual coordinates each nonkernel coordinate corresponding to exponent \(e_j\) must be divisible by \(\ell^{\max(0,A-e_j)}\). Hence each such coordinate is divisible by \(\ell^{a_*}\); kernel coordinates are unrestricted. Setting a maximal-exponent coordinate equal to \(\ell^{a_*}\) and the others zero proves sharpness. If every row contribution vanishes, \(B\) already contains vectors outside the saturated kernel modulo \(\ell\), so no positive precision is forced.
+\end{proof}
+
+In particular at one common precision, any differing residue pair gives zero loss. For agreeing residue pairs with two equal finite depths \(\delta\) the loss is \(\delta+\lfloor\log_\ell((d+1)/2)\rfloor\), and with one missing direction it is the finite depth plus \(\lfloor\log_\ell d\rfloor\). The two effective minima can arise in different comparisons.
+
+\section{Actual projected cycle images}
+
+Let \(X/K\) be smooth projective and geometrically connected over a number field, of odd dimension \(h\ge1\), and set
+\[
+V=H^h_{\mathrm{\acute et}}(X_{\overline K},\Z_\ell)/\mathrm{tors}.
+\]
+Take \(T=V\) if \(V\) has rank two, or an actual equivariant free rank-two quotient \(V\twoheadrightarrow T\). All local quotients below are transported from this same quotient by smooth proper comparison at supplied good places of residue characteristic \(p\ne\ell\). Tate twists are inserted in the cycle class and trace maps; tensor lattices are written after suppressing the fixed geometric Tate generators. For \(d\ge1\), let \(A_d(X)\subset T^{\otimes 2d}\) denote the projected image of geometric codimension \(hd\) cycle classes on \(X^{2d}\), with \(\Z_\ell\)-coefficients, and use analogous notation for a good geometric special fibre identified by a chosen prolongation.
+
+\begin{proposition}[Integral middle projection]\label{prop:project}
+The rational middle K\"unneth projection to the tensor of free middle groups is integral on actual integral classes. It is compatible with specialization, factor permutations (with the odd-degree signs), external products and factorwise Frobenius, and surjects on the ambient free middle tensor; the same holds after the specified quotient. For the whole rank-two free middle, the actual diagonal projects to a primitive alternating tensor.
+\end{proposition}
+\begin{proof}
+The middle cup pairing on \(V\) is perfect. Indeed integral Poincar\'e duality and the universal coefficient theorem for the complex compact oriented manifold give a unimodular pairing on free quotients, and integral comparison transfers it to \(\Z_\ell\). Prime-to-\(p\) integral smooth proper base change transfers this pairing to the special fibre. It is alternating even at 2 by graded commutativity and torsion-freeness of top cohomology.
+
+For \(m\) factors, define the projection of a class \(c\) of degree \(mh\) by the perfect tensor pairing with \(t_1\otimes\cdots\otimes t_m\in V^{\otimes m}\): set that pairing equal to the trace of \(c\) cupped with the external product of any integral lifts of the \(t_i\). Changing a lift by torsion changes a trace by zero. The tensor pairing, with its Koszul signs, is perfect, so this integral functional uniquely determines an integral tensor. Pairing against external products of middle degree kills every other rational K\"unneth component; thus the rationalization is the indicated projection. The compatibilities follow from the rational projection and torsion-freeness of the target. Actual external products of lifts map to the given elementary tensors, proving surjectivity on ambient classes. Composition with the transported quotient preserves these properties. This constructs a projection on classes, not an integral algebraic K\"unneth correspondence.
+
+The diagonal acts as identity on cohomology. Its projected middle tensor is the inverse of the perfect middle pairing, hence in rank two it is a primitive alternating generator, up to a unit and signs.
+\end{proof}
+
+For a proper quotient we explicitly require that some actual codimension-\(h\) geometric cycle combination on \(X^2\) projects to a unit multiple of the primitive alternating generator of \(T\otimes T\). Proposition~\ref{prop:project} supplies this automatically for the whole rank-two free middle. Its external products along any pairing of positions give \(I_d\subset A_d(X)\) by Lemma~\ref{lem:pair}. This uses actual cycles, with coefficients replaceable by ordinary integers at any finite precision.
+
+Call a supplied comparison \emph{ordinary with unit discriminant} if the actual geometric Frobenius on \(T\) has algebraic eigenvalues \(\alpha,\beta\) of normalized \(p\)-valuations \(0,h\) (the norm \(q\) has valuation one), and characteristic polynomial over \(\Z_\ell\) with unit discriminant. This is an explicit condition on an actual quotient and reduction. No existence of such a prime for arbitrary input is assumed.
+
+\begin{proposition}[Exact local and generic lattices]\label{prop:actual}
+Assume the primitive projected alternating cycle above. At any supplied ordinary good comparison with unit discriminant, the projected special geometric cycle image over an unramified splitting ring \(O\) is exactly the balance lattice in a primitive integral eigenbasis. Generically, \(I_d\subset A_d(X)\), with equality if either the connected algebraic monodromy contains \(\SL_2\), or two supplied comparison pairs are distinct over characteristic zero.
+\end{proposition}
+\begin{proof}
+The characteristic polynomial splits after a finite unramified coefficient extension. The projectors \((F-\beta)/(\alpha-\beta)\) and \((F-\alpha)/(\beta-\alpha)\) are integral, so each eigenline is primitive and there is an integral eigenbasis \(x,y\). Specialize the primitive generic cycle, whose tensor is a unit multiple of \(x\otimes y-y\otimes x\). Apply actual Frobenius pullback on the first factor to obtain the corresponding unit multiple of \(\alpha x\otimes y-\beta y\otimes x\). Since \(\alpha-\beta\) is a unit, both individual mixed words are in the projected special cycle image over \(O\). Products and factor permutations now give every balanced word. Conversely each geometric cycle over the algebraic closure of a finite field descends to a finite extension; its untwisted tensor class is potential Tate of weight \(hd\). A word with \(a\) copies of \(x\) has normalized \(p\)-valuation \(h(2d-a)\), so can belong to this space only when \(a=d\). Since the eigenbasis is integral, this gives equality of lattices.
+
+The generic lower inclusion was proved above. If connected actual monodromy contains \(\SL_2\), each projected geometric cycle class after twist is fixed by an open Galois subgroup. Untwisted it spans a line stable under the connected algebraic closure of that image, which equals the identity component of the original Zariski closure on replacing the subgroup by finite index. Its scalar character on \(\SL_2\) is trivial. This proves the reverse inclusion into the saturated invariant lattice; no assumption that the Tate character factors through the original image is needed.
+
+Alternatively specialization puts the generic image inside both given rational balance spaces. Their two determinant-one diagonal tori are distinct. Over an algebraic closure the Lie algebra generated by them contains the first Cartan and a nonzero root direction (project the nondiagonal component of the second Cartan by brackets). In a characteristic-zero \(\SL_2\)-representation a weight-zero vector killed by a root operator is invariant: every nontrivial irreducible even highest-weight summand has a nonzero root map on its weight-zero line, and odd highest weights have no such line. Thus the intersection is the invariant space. Integrality and saturation give the reverse inclusion in this case as well.
+\end{proof}
+
+\begin{corollary}[Sharp projected certification]\label{cor:geo}
+For the geometry of Proposition~\ref{prop:actual}, membership at precisions \(A_i\) in any finite list of its actual projected special cycle images forces membership in the projected generic cycle image at precision \(a_*\) of \eqref{eq:effective}. If the generic equality hypothesis holds, this is optimal among ambient projected tensors. The statement and sharpness hold over \(\Z_\ell\), not just after unramified extension.
+\end{corollary}
+\begin{proof}
+Work over a common finite unramified splitting ring \(O\). The local equalities identify the actual modular tests with the balance tests. Theorem~\ref{thm:many} and the generic lower inclusion give the asserted guarantee. For descent, each local geometric cycle-image module is defined over \(\Z_\ell\) by its actual image; extending coefficients is tensoring that image with \(O\), since it is flat. The test modules \(A_d(Y_i)+\ell^{A_i} M\), their finite intersection, and the target \(I_d+\ell^a M\) commute with flat scalar extension (finite intersections follow from exactness of kernels). Faithful flatness therefore descends their containment, and descends failure of containment as well. Under the generic equality, the sharp Smith-coordinate witness over \(O\) shows failure of the stronger precision inclusion over \(\Z_\ell\). Proposition~\ref{prop:project} realizes ambient tensors by projected actual integral cohomology, not necessarily by Galois-invariant vectors or algebraic classes.
+\end{proof}
+
+\begin{remark}
+If the only supplied alternating cycle projects to \(\ell^c\) times a primitive generator, its products give \(\ell^{cd}I_d\subset A_d(X)\), not unscaled saturation. The local equality also requires primitiveness. Rational generative statements alone cannot rule out nonunit indices. Neither an integral algebraic projector onto all K\"unneth components nor lifting a prescribed Chow class is claimed.
+\end{remark}
+
+\section{All prolongations of one prime}
+
+Let an actual continuous Galois image \(\Gamma\subset\GL_2(\Z_\ell)\) and one supplied ordinary good prime of unit discriminant be as above. Over an unramified coefficient ring \(O\) of degree at most two, fix its primitive eigenbasis. All prolongations of this prime produce exactly the orbit of its unordered eigenline pair by \(\Gamma\): global Galois acts transitively on prolongations, transports decomposition groups and Frobenius, and inertia acts trivially on the unramified representation.
+
+\begin{theorem}[Orbit loss]\label{thm:orbit}
+At common precision \(A\), if some element of the residual image moves the unordered residue eigenpair, the entire orbit forces membership in \(I_d\) at precision \(A\). Otherwise align the two lines of each orbit frame with the base by their residue lines and let \(u,v\) be the separate minimum off-diagonal depths over the orbit. Unless both are infinite the exact loss is \(\mathcal L_d(u,v)\); both finite minima, if present, are attained in finitely many actual comparisons. If the residual image contains a line swap and at least one depth is finite, then \(u=v=\delta\), and the loss is
+\[
+\delta+\left\lfloor\log_\ell\frac{d+1}{2}\right\rfloor .
+\]
+With a finite selected family lacking the global minima, only that family's loss is guaranteed.
+\end{theorem}
+\begin{proof}
+The first assertion is Lemma~\ref{lem:gauss}. If the residue pair is stabilized, its aligned off-diagonal depths are positive integers or infinite. Integer minima are attained when finite, and the two directions contribute exactly the separate minima by Theorem~\ref{thm:many}. If all depths are infinite then the pair is fixed and the repeated test alone provides no extra invariant information. For the symmetry statement, a swapped matrix \(w=\begin{psmallmatrix}a&b\\c&d'\end{psmallmatrix}\) has unit \(b,c\); its aligned depths are the valuations of \(a,d'\) in the appropriate order. Inversion interchanges them. Let \(\delta\) be the overall least finite depth. If no swapped element attains it, there is a preserving matrix \(h=\begin{psmallmatrix}A&B\\C&D\end{psmallmatrix}\) of depth \(\delta\), with \(A,D\) units, and every swapped matrix has both diagonal valuations \(>\delta\). The product \(wh\) swaps, and its diagonal entries \(aA+bC,cB+d'D\) show that one attains \(\delta\) with no cancellation. Contradiction. A swapped minimum and its inverse therefore supply both directions at depth \(\delta\). Formula \eqref{eq:loss} gives the result.
+\end{proof}
+
+\begin{corollary}
+If \(\Gamma\) contains \(1+\ell^r\operatorname{Mat}_2(\Z_\ell)\), \(r\ge1\), the orbit loss is at most \(r+\lfloor\log_\ell((d+1)/2)\rfloor\). If \(\ell\ge3\) and the residual image contains \(\SL_2(\F_\ell)\), the orbit loss is zero.
+\end{corollary}
+\begin{proof}
+In the first case, conjugate the principal subgroup by the integral eigenframe matrix \(K\in\GL_2(O)\). Each off-diagonal coordinate of \(K^{-1} M K\) defines a nonzero linear functional on matrices over the residue field of \(O\); the rational matrix units span that space over this field. Some rational residue matrix supplies a unit in the desired coordinate, separately for each direction. Its lift gives depth \(r\) in that direction, proving \(u,v\le r\) unless already zero loss. In the second case, the stabilizer of an unordered split residue pair in \(\GL_2(\F_\ell)\) has order \(2(\ell-1)^2\), and the nonsplit one has order at most \(2(\ell^2-1)\), from the nonsplit torus plus its possible swap. Both are smaller than \(|\SL_2(\F_\ell)|\) for \(\ell\ge3\).
+\end{proof}
+
+\section{Two actual geometric examples}
+\subsection{A quotient may kill the diagonal}
+Take the smooth projective genus-two curve \(C\) and elliptic curve \(E_0\) given respectively by
+\[
+y^2=x^6+2x^4+2x^2+1,\qquad v^2=u^3+2u^2+2u+1.
+\]
+The sextic factors as \((x^2+1)(x^4+x^2+1)\), with distinct roots. The two actual degree-two morphisms \(f_1,f_2:C\to E_0\) are given by \((u,v)=(x^2,y),(x^{-2},y/x^3)\); the equations and degrees follow directly on function fields, and the maps extend on the smooth projective curves. The involution \(x\mapsto-x\) acts with opposite signs on the two pulled-back \(H^1(E_0)\) summands, by the hyperelliptic involution. At \(\ell=13\), each summand is primitive because \(f_{i*}f_i^*=2\), and they fill \(H^1(C,\Z_{13})\), by the integral eigenspace splitting for this involution. They are orthogonal and each pairing is twice that of \(E_0\). Thus the inverse pairing of the actual diagonal is \(\pm(\omega_1+\omega_2)/2\). Choose \(\lambda\in\Z_{13}\) with \(\lambda^2=-1\) and take the genuine equivariant quotient \((v_1,v_2)\mapsto v_1+\lambda v_2\). The projected diagonal is zero. The elliptic curve has \(c_4=-32,\Delta=-48,j=2048/3\); it is non-CM, hence its \(\ell\)-adic algebraic monodromy is \(\GL_2\) by Serre \cite{Serre}. At 5 both curves have good reduction, \(\#E_0(\F_5)=8\), and trace \(-2\), so the quotient is ordinary with discriminant \(-16\), a unit at 13. This example warns against automatic primitiveness of the quotient diagonal even in ordinary large-monodromy geometry. A different actual cycle, the pullback of the \(E_0\) diagonal by \(f_1\times f_1\), does provide a primitive projected generator, so it is not a counterexample to our corrected hypotheses.
+
+\subsection{Barth--Nieto: actual integral image and a sharp collision}
+
+Let \(X=Y/\Q\) be the smooth Barth--Nieto threefold of Hulek, Spandaw, van Geemen and van Straten \cite{Barth}. Their Theorem 2.1 gives the rigid Hodge numbers, hence rank-two free middle cohomology; Lemma 2.3 gives good reduction at \(p\ge5\). Their table on p.~21 gives actual point counts \(100,340\) on the indicated open locus at 5 and 7 and middle traces \(6,-16\). Put \(T=H^3_{\mathrm{\acute et}}(X_{\overline\Q},\Z_{13})/\mathrm{tors}\). Poincar\'e duality identifies its determinant with the appropriate cyclotomic cube (geometric Frobenius has determinant \(p^3\)). The characteristic polynomials at 5 and 7 are ordinary, with discriminants \(-464,-1116\), congruent to \(4,2\) modulo 13 respectively. Thus the prime 5 gives a split residue pair and prime 7 a nonsplit residue pair, each unit discriminant.
+
+\begin{proposition}\label{prop:barth}
+The actual image on \(T\) contains \(\SL_2(\Z_{13})\); indeed it is the inverse image of \((\Z_{13}^{\times})^3\) under determinant.
+\end{proposition}
+\begin{proof}
+The actual Frobenius residual matrices are conjugate to their companions, since their residue characteristic polynomials have two distinct roots:
+\[
+A_5=\begin{pmatrix}0&5\\1&6\end{pmatrix},\qquad
+A_7=\begin{pmatrix}0&8\\1&10\end{pmatrix}.
+\]
+Direct multiplication over \(\F_{13}\) gives
+\[
+\begin{array}{lll}
+A_5^4=\begin{psmallmatrix}10&2\\3&2\end{psmallmatrix},&
+A_5^6=\begin{psmallmatrix}10&5\\1&3\end{psmallmatrix},&
+A_5^{12}=I,\\
+A_7^2=\begin{psmallmatrix}8&2\\10&4\end{psmallmatrix},&
+A_7^7=\begin{psmallmatrix}4&4\\7&9\end{psmallmatrix},&
+A_7^{14}=5I.
+\end{array}
+\]
+Their projective orders are 12 and 14. The projective residual image \(J\) has order divisible by 84 and dividing \(2184=|\PGL_2(\F_{13})|\), so the candidates are \(84,168,1092,2184\). Any order-seven subgroup is nonsplit, and its projective normalizer has order dividing 28, by the nonsplit torus and possible eigenline swap. If \(|J|=84\), the Sylow-seven count is 1, impossible by this normalizer bound. If \(|J|=168\), the count is 1 or 8, and the latter gives a normalizer of order 21, also impossible. The unique index-two subgroup of \(\PGL_2(\F_{13})\) is \(\PSL_2(\F_{13})\): the determinant square-class quotient has this kernel, and the latter is perfect. Indeed upper/lower elementary matrices generate \(\SL_2\) and are commutators with a diagonal element whose squared entry is not 1. But \(\det A_5=8\) is nonsquare. Thus the projective residual image is all \(\PGL_2(\F_{13})\).
+
+The closure \(C_0\) of the actual commutator image lies in \(\SL_2(\Z_{13})\) and reduces to a subgroup projecting onto \(\PSL_2(\F_{13})\). This subgroup must be the full \(\SL_2(\F_{13})\), since a proper such subgroup would have index two in a perfect group.
+
+For clarity, a closed subgroup \(C_0\subset\SL_2(\Z_p)\) with full reduction for \(p\ge5\) is all of \(\SL_2(\Z_p)\). Take a lift in \(C_0\) of \(I+N\), \(N=E_{12}\), written \(A=I+N+pB\). Modulo \(p^2\),
+\[
+A^p\equiv (I+N)^p+
+p\sum_{i=0}^{p-1}(I+N)^i B(I+N)^{p-1-i}\equiv I+pN .
+\]
+The sum vanishes modulo \(p\) by \(N^2=0\) and the sums of powers of \(i\) of degree at most two. For \(K_j=\ker(\SL_2(\Z_p)\to\SL_2(\Z/p^j))\), the quotient \(K_j/K_{j+1}\) is the additive traceless matrix space over \(\F_p\), by determinant expansion and lifts using elementary matrices and determinant-one diagonal matrices. Conjugates of \(N\) span that space: Weyl conjugation gives the opposite root, then elementary conjugation gives the diagonal difference modulo the roots. Hence \(C_0\cap K_1\) surjects onto the first layer. Taking \(p\)-th powers raises one congruence layer without changing the leading matrix, so all layers are covered inductively. Successive approximation and closedness prove the asserted lifting. Applying it at 13 gives the full integral \(\SL_2(\Z_{13})\) containment, not merely full residual image. Cyclotomic surjectivity over \(\Q\) then gives precisely the claimed determinant inverse image.
+\end{proof}
+
+The whole rank-two free middle supplies the primitive alternating diagonal and the actual connected monodromy contains \(\SL_2\). Thus Corollary~\ref{cor:geo} applies. Theorem~\ref{thm:orbit} shows zero loss from all prolongations of either one of the supplied primes. Nevertheless two particularly chosen prolongations at 7 have exact equal collision depth one: fix one prolongation and translate it by an actual Galois element acting as \(g=I+13N\) for \(N=E_{12}\) in a fixed rational integral basis. Such an element exists by Proposition~\ref{prop:barth}. For either primitive eigenvector \(x\) over the unramified quadratic coefficient ring,
+\[
+\det(x,gx)=13\det(x,Nx).
+\]
+The second determinant is a unit: modulo 13 the only invariant line of \(N\) is rational, whereas both eigenlines at 7 are nonsplit. The two lines therefore move by exactly depth one each, with their distinct residue lines unchanged. At \(d=25\), i.e. \(X^{50}\), the sharp loss from these two comparisons is
+\[
+\mathcal L_{25}(1,1)=1+\lfloor\log_{13}(13)\rfloor=2.
+\]
+For every test precision \(A\), the exact guarantee is \(\max(0,A-2)\); all prolongations instead give precision \(A\). This is a sharp difference for actual projected cycle membership tests, not a statement about the first failure of recovery for full coniveau.
+
+\section{Scope}
+The arithmetic conclusions concern actual supplied good places, projected free middle tensor lattices, and geometric cycle images over algebraic closures. The abstract extremizers are genuine ambient tensor vectors, not necessarily arithmetic Galois-invariant classes. The geometric equality requires the primitive projected generator, and the local method requires unit eigenvalue difference, ordinary slopes, and \(\ell\ne p\). An arbitrary rank-two quotient, nonunit discriminant, integral full-cohomology coniveau, prescribed Chow lifts, or the existence of suitable ordinary places for general Galois representations requires additional ingredients. We neither assume nor conclude a general Tate or Hodge conjecture. The algebraic contribution is an exact maximal Smith loss, simultaneous precision rule and corresponding rank-two integral cycle application; no assertion of the complete Smith spectrum is made.
+
+
+\par\medskip
+\noindent\textbf{Research snapshot and disclosure.}
+This research manuscript was prepared primarily using generative AI.
+It is provided for inspection and independent verification. It has not
+received human peer review. No priority claim, human authorship
+attestation, or unrestricted validity beyond the stated hypotheses
+is made. See the collection index for scope and related snapshots.
+\par\medskip
+\begin{thebibliography}{9}
+\bibitem{Long} C. D. Long, \emph{Hodge and Tate classes and the recovery of coniveau on powers of rigid Calabi--Yau threefolds}, Hexagon preprint 2612.12992v1 (2026).
+\href{https://hexagonmath.org/2612.12992v1}{hexagonmath.org/2612.12992v1}.
+\bibitem{Wilson} R. M. Wilson, A diagonal form for the incidence matrices of \(t\)-subsets vs.\ \(k\)-subsets, \emph{European J. Combin.} 11 (1990), 609--615.
+\href{https://doi.org/10.1016/S0195-6698(13)80046-7}{doi:10.1016/S0195-6698(13)80046-7}.
+\bibitem{Bier} E. Ghorbani, G. B. Khosrovshahi, Ch. Maysoori and M. Mohammad-Noori, Inclusion matrices and chains, \emph{J. Combin. Theory Ser. A} 115 (2008), 878--887.
+\href{https://doi.org/10.1016/j.jcta.2007.09.002}{doi:10.1016/j.jcta.2007.09.002}.
+\bibitem{Barth} K. Hulek, J. Spandaw, B. van Geemen and D. van Straten, The modularity of the Barth--Nieto quintic and its relatives, \emph{Adv. Geom.} 1 (2001), 263--289.
+\href{https://arxiv.org/abs/math/0010049}{arXiv:math/0010049}.
+\bibitem{Serre} J.-P. Serre, Propri\'et\'es galoisiennes des points d'ordre fini des courbes elliptiques, \emph{Invent. Math.} 15 (1972), 259--331.
+\end{thebibliography}
+\end{document}
+

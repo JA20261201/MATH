@@ -1,0 +1,670 @@
+% Research snapshot, 31 December 2026.
+% Prepared primarily using generative AI for independent inspection.
+% Not human-peer-reviewed. No priority or human authorship attestation claim.
+% See INDEX.md for assumptions, overlap, and supersession status.
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=27mm,top=28mm,bottom=28mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr}
+\definecolor{ink}{RGB}{25,62,80}
+\definecolor{linkblue}{RGB}{13,83,111}
+\usepackage[colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue,
+ pdftitle={Blindness of prime-power Frobenius selectors},pdfauthor={}]{hyperref}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\parskip}{1.5pt}
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Frobenius selectors}}
+\fancyhead[R]{\small\color{ink}Working paper \enspace / \enspace \thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\GQ}{\Gamma_{\Q}}
+\newcommand{\Qb}{\overline{\mathbb Q}}
+\newcommand{\Fr}{\mathrm{Fr}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Gm}{G^\circ}
+\newcommand{\Rloc}{\textup{(H)}}
+\newcommand{\Raut}{\textup{(R)}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Li}{\operatorname{Li}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\fo}{\mathcal O}
+\newcommand{\bb}{\mathcal B}
+\newcommand{\mC}{\mathcal C}
+\newcommand{\eps}{\varepsilon}
+
+\begin{document}
+\thispagestyle{empty}
+\noindent{\small\color{ink}\textsc{Number theory}\hfill Working manuscript \quad 31 December 2026}
+\par\smallskip\noindent{\color{ink}\rule{\linewidth}{0.6pt}}
+\begin{center}
+{\LARGE\bfseries\color{ink} Blindness of prime-power Frobenius selectors\par}
+\vspace{5pt}
+{\large Finite Galois components and conditional moment recovery\par}
+\end{center}
+\begin{abstract}
+We consider rules that select good primes using the characteristic polynomial
+of Frobenius modulo a fixed integer \(m\), together with the prime modulo \(m\).
+For every prime power \(m\) we construct abelian varieties over \(\Q\) for which
+\emph{every} nonempty residue class mixes trivial and nontrivial actions on
+geometric endomorphisms. In each class the trivial fraction can be made
+arbitrarily small. Even nonnegative reweighting of the classes after seeing
+the data cannot make the unmodified first endomorphism moment recover
+the geometric rank. This is unconditional. For moduli with two distinct
+prime divisors a criterion of Silverberg and Zarhin supplies a class with
+trivial action. Separately, under bounded-depth reciprocity and an explicit
+local-control hypothesis, we give a conductor-uniform recovery statement
+using this class, without assuming a Riemann hypothesis. For labelled data
+we recover the entire finite character on every compatible arithmetic progression.
+\end{abstract}
+
+\section{What the residue data can distinguish}\label{sec:sieve}
+
+Let \(A/\Q\) be an abelian variety of dimension \(g>0\).
+For a good prime \(p\), write \(P_{A,p}(T)\) for the characteristic polynomial
+of arithmetic Frobenius on the covariant rational Tate module at any
+auxiliary prime different from \(p\). Put \(a_p(A)=\tr(\Fr_p)\).
+Fix \(m\ge2\) and partition good primes \(p\nmid6m\) by
+\[
+ b_m(p)=\big(P_{A,p}(T)\bmod m,\ p\bmod m\big).
+\]
+A \emph{cell} is a fibre of this map that actually occurs. A selector is a
+union of cells; more generally it may weight entire cells by nonnegative
+numbers. The restriction concerns selection, not the precision of the
+observations subsequently averaged.
+
+Use \(V=V_3(A)\), with scalars extended to \(\overline{\Q}_3\), and let
+\(G\) be the algebraic monodromy group, the Zariski closure of the image of
+\(\GQ=\Gal(\Qb/\Q)\). For a Galois summand \(W\) of
+\(\End(V)^{\otimes r}\), \(r\ge1\), set
+\[
+ W_0=W^{\Gm},\qquad W_*=W/W_0.
+\]
+These representations are semisimple by Faltings's theorem and reductivity
+in characteristic zero. The space \(W_0\) is the largest finite-image
+subrepresentation: every finite-index subgroup has Zariski closure
+containing \(\Gm\), and \(G/\Gm\) is finite. For \(W=\End(V)\), Faltings's
+homomorphism theorem over a sufficiently large finite extension yields
+\begin{equation}\label{eq:end}
+ W_0=\End_{\Qb}(A)\otimes_{\Z}\overline{\Q}_3,\qquad
+ \tr(\Fr_p\mid W)=a_p(A)^2/p .
+\end{equation}
+The second equality uses a polarization. In particular the local trace of
+\(W\) need not equal the trace of its finite part.
+
+\begin{theorem}[All-cell obstruction]\label{th:bad}
+Fix \(m=l^a\) with \(l\) prime and \(a\ge1\). For every \(k=l^b\ge5\) there
+exists an abelian variety \(A/\Q\) of dimension \(nk\), \(n=l^{a-1}\), with
+\(d_0=\rk_{\Z}\End_{\Qb}(A)=(nk)^2\), satisfying the following properties.
+\begin{enumerate}
+\item Each cell has positive prime density. Within \emph{each} cell, the
+relative density of primes acting trivially on the geometric endomorphisms is
+\(1/k\). At every other prime in that cell the trace on the geometric
+endomorphism space is zero.
+\item For every choice of weights \(w_x\ge0\) on the cells, possibly depending
+on the observed data, one has
+\begin{equation}\label{eq:blind}
+ \limsup_{x\to\infty}
+ \frac{\displaystyle\sum_{p\le x}w_x(b_m(p))\,\frac{a_p(A)^2}{p}\log p}
+ {d_0\displaystyle\sum_{p\le x}w_x(b_m(p))\log p}
+ \ \le\ \frac4k .
+\end{equation}
+Here and below such sums omit the excluded primes. The bound holds along
+all \(x\) with nonzero denominator, uniformly in the weights for this \(A,m\).
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}[Uniformity in the dimension]\label{cor:iff}
+For a fixed \(m\ge2\) the following are equivalent.
+\begin{enumerate}
+\item \(m\) has at least two distinct prime factors.
+\item For every \(A/\Q\) there exists a cell on which Frobenius acts
+trivially on \(W_0\) for all the summands and exponents above.
+\item For every \(A/\Q\) there exists a cell on which Frobenius acts
+trivially on the geometric endomorphisms.
+\end{enumerate}
+\end{corollary}
+
+The sufficiency in this corollary is a consequence of
+Silverberg--Zarhin \cite[Theorem 2.2, Lemma 2.4 and Proposition 2.5]{SZ}.
+The issue addressed by Theorem~\ref{th:bad} is not the failure of a
+particular unipotence test: \emph{no nonempty cell} works in the constructed
+family. This is not an impossibility result for other estimators, additional
+labels, signed inversion, or selection using the full characteristic-zero
+data. The dimension quantifier is essential.
+
+\section{A family invisible to every prime-power cell}\label{sec:proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:bad}]
+Choose a non-CM elliptic curve \(E/\Q\), for instance one with
+\(j(E)=1/2\), since CM \(j\)-invariants are algebraic integers.
+Put \(K=\Q(E[m],\zeta_m)\). Choose \(b\) distinct primes
+\(t_i\equiv1\pmod l\), unramified in \(K\) and avoiding \(6m\) and the bad
+primes of \(E\). Let \(L_i\) be the degree-\(l\) subfield of
+\(\Q(\zeta_{t_i})\), and put \(L=L_1\cdots L_b\). At the \(i\)-th step
+\(L_i\) is totally ramified at \(t_i\), whereas \(KL_1\cdots L_{i-1}\)
+is unramified there. The intersection is trivial because \([L_i:\Q]=l\).
+Consequently
+\[
+ U:=\Gal(L/\Q)\simeq(C_l)^b,\qquad
+ \Gal(KL/\Q)\simeq\Gal(K/\Q)\times U .
+\]
+
+Let \(B=\Res_{L/\Q}(E_L)\), and set \(A=B^n\).
+Over \(\Qb\) the factors of \(B\) are indexed by the embeddings of \(L\).
+Thus, for every auxiliary prime \(\lambda\),
+\begin{equation}\label{eq:restriction}
+ V_\lambda(B)\simeq V_\lambda(E)\otimes\Q_\lambda[U].
+\end{equation}
+The trivial submodule of the regular representation shows that good
+reduction of \(A\) at \(p\) forces good reduction of \(E\). When \(E\)
+has good reduction, inertia acts trivially in \eqref{eq:restriction} if
+and only if \(L\) is unramified at \(p\), by faithfulness of the regular
+action. This uses the N\'eron--Ogg--Shafarevich criterion with
+\(\lambda\ne p\). In particular no extra bad prime can support an isolated
+exceptional cell.
+
+Every \(u\in U\) has order \(1\) or \(l\); its regular permutation matrix
+is unipotent in characteristic \(l\). Triangularizing that matrix and
+using the tensor description on the natural product lattice gives
+\(P_{B,p}(T)\equiv P_{E,p}(T)^k\pmod l\). In the integral polynomial ring
+\[
+ f\equiv g\pmod{l^j}\quad\Longrightarrow\quad
+ f^l\equiv g^l\pmod{l^{j+1}}\qquad(j\ge1).
+\]
+Indeed the linear term of \((g+l^jz)^l-g^l\) has a factor \(l^{j+1}\),
+and every higher term has at least that valuation. Iterating \(a-1\) times
+proves the identity
+\begin{equation}\label{eq:loss}
+ \boxed{\ P_{A,p}(T)\equiv P_{E,p}(T)^{kn}\pmod{l^a}\ }
+\end{equation}
+for every prime in the sample, including when \(l=2\).
+
+Both entries of \(b_m(p)\) now depend only on the Frobenius class in
+\(\Gal(K/\Q)\): use \(E[m]\) for the first and the cyclotomic character
+for the second. Every cell is the pullback of a nonempty conjugacy-stable
+subset of this group on the allowed primes. Chebotarev for \(KL/\Q\)
+gives positive density for each cell, with \(u=1\) of relative density
+\(1/k\) independently of the cell. Partial summation gives the same
+proportion with weights \(\log p\).
+
+Write \(R_u\) for the matrix on \(n\) copies of the regular representation.
+As \(E\) is non-CM, the rational geometric endomorphism algebra of \(A\)
+is \(M_{nk}(\Q)\). The Galois action is \(X\mapsto R_uXR_u^{-1}\), of trace
+\[
+ \tr(R_u)\tr(R_u^{-1})=(nk)^2\mathbf1_{\{u=1\}} .
+\]
+Moreover \(a_p(A)=nk\,a_p(E)\) if \(u=1\) and is zero otherwise. Hence
+the Hasse bound gives
+\[
+ 0\le a_p(A)^2/p\le4(nk)^2\mathbf1_{\{u=1\}} .
+\]
+After division by \(d_0\), each cell average is at most \(4/k+o(1)\).
+There are finitely many cells for fixed \(A,m\), so this bound holds
+simultaneously on all cells. Any admissible weighted average is a convex
+combination of the cell averages, even if the weights are chosen afterwards.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:iff}]
+Only sufficiency remains. Put \(d=2g\). Take the cell
+\begin{equation}\label{eq:sieve}
+ P_{A,p}(T)\equiv(T-1)^d\pmod m,\qquad p\equiv1\pmod m .
+\end{equation}
+It contains all allowed primes splitting completely in
+\(\Q(A[m],\zeta_m)\). For the companion matrix \(\Phi\) of \(P_{A,p}\),
+Cayley--Hamilton gives \((\Phi-I)^d\in mM_d(\Z[1/p])\);
+\(\Phi\) is invertible over \(\Z[1/p]\). In the notation of
+\cite[Lemma 2.4]{SZ}, \(R(d,m)=1\) if \(m\) is not a prime power.
+
+For clarity, in a single splitting field of \(P_{A,p}\), all its roots
+reduce to \(1\) at primes over each prime factor of \(m\). The same holds
+for every integral monomial, allowing negative exponents since the roots
+are local units. A root of unity reducing to \(1\) in characteristic
+\(l\) has \(l\)-power order: otherwise raise it to the \(l\)-part of its
+order and reduce the geometric sum for the remaining nontrivial
+prime-to-\(l\) part. Two different residual characteristics therefore
+exclude every nontrivial root of unity. The eigenvalues on \(W_0\) are
+such monomials and are roots of unity, so they are all \(1\).
+Finite-order operators in characteristic zero are semisimple.
+The argument uses no independent compatible system for \(W_0\).
+\end{proof}
+
+\begin{remark}
+For fixed \(d\), \cite[Theorem 2.2 and Lemma 2.4]{SZ} also suffice for
+\(m=l^a\) when \(a(l-1)>d\). In contrast, the least integer working in
+Corollary~\ref{cor:iff} simultaneously in all dimensions is \(6\).
+The obstruction concerns characteristic polynomials, not matrix
+congruence to the identity on a full torsion module.
+\end{remark}
+
+\section{A conditional recovery statement}\label{sec:recovery}
+
+The rest of the paper has separate hypotheses. The aim is to average the
+actual traces on a selected set and to divide by its \emph{observed} mass.
+A finite character with an exceptional zero can reduce this mass; we do
+not substitute a predicted density for it.
+
+Fix \(g,r\), and fix an integer \(m\) divisible by two distinct primes.
+Put
+\[
+ F=\Q(A[3m],\zeta_m),\quad H=\Gal(F/\Q),\quad
+ D=\prod_{p\text{ bad for }A}p,\qquad V=V_3(A).
+\]
+One can replace \(3m\) in the definition of \(F\) by
+\(\operatorname{lcm}(3,m)\), which we do when \(m=6\). All statements
+also hold for a containing Galois field of bounded degree ramified only
+at primes dividing \(6mD\), with the corresponding detector hypotheses.
+In particular \(|H|\) is bounded in terms of \(g,m\). Fix a field
+isomorphism \(\overline{\Q}_3\simeq\C\) for trace comparisons.
+
+\paragraph{Analytic input and hypotheses.}
+Let \(\tau\) run through the tensor products of an irreducible representation
+of \(H\) with a finite-order Dirichlet character, viewed as a Galois
+representation. Let \(N_\tau\) be its Artin conductor. For each
+absolutely irreducible Galois constituent \(u\) of
+\begin{equation}\label{eq:hyp}
+ \End(V)^{\otimes j}\otimes\tau^{\otimes b}\otimes
+ (\tau^\vee)^{\otimes e},
+ \qquad 0\le j\le4r,\quad 0\le b,e\le2 ,
+\end{equation}
+assume the following.
+\begin{description}
+\item[\Raut] There is a unitary cuspidal representation of
+\(\GL_{\dim u}(\mathbb A_\Q)\), in weight-zero normalization, with
+the matching Satake multiset at almost all primes. Duals correspond to
+duals, and the trivial object to the trivial character. No regularity
+is required.
+\item[\Rloc] At each \(p\nmid 6mDN_\tau\) there is exact unramified
+matching. The arithmetic conductor is at most
+\((6mDN_\tau)^{C_{g,r,m}}\), the archimedean \(\Gamma_{\mathbb R}\)
+shifts are bounded nonnegative reals and finite bad inverse Euler
+roots have modulus at most \(\sqrt p\). The bounds are effective and uniform.
+\end{description}
+
+Use only the usual standard automorphic \(L\)-function theory for these
+objects: the functional equation and order-one continuation after clearing
+poles, with the completed zeta function furnishing the only poles.
+Indeed a rank-one unitary representation over \(\Q\) with real algebraic
+infinity parameters has no nonzero imaginary norm shift; a nontrivial
+Galois character cannot correspond to the trivial character by Chebotarev.
+At good primes unit absolute values follow from Weil purity and the
+balanced tensor construction. Throughout, \(L(s,u)\) for a direct sum
+denotes the product over its simple constituents. No general automorphic
+tensor-product theorem is assumed.
+
+In particular, \Rloc\ is not inferred from almost-everywhere matching.
+We keep ramified local information separate; see \cite[Section 4]{Raum}
+for the relevance of this distinction in interpreting reciprocity
+statements. Neither GRH nor the Mumford--Tate conjecture is an input.
+
+\begin{theorem}[Conditional recovery from labelled cells]\label{th:label}
+Assume \Raut\ and \Rloc. Let \(q\ge1\), \(a\in(\Z/q)^\times\),
+and let \(\mC\) be the conjugacy class of \(h\in H\).
+Assume that \(h\) and the automorphism
+\(\zeta_q\mapsto\zeta_q^a\) agree on \(F\cap\Q(\zeta_q)\). Let
+\[
+ \mathcal P_x=\{p\le x: p\nmid6mDq,\ 
+ \Fr_{p,F}\in\mC,\ p\equiv a\bmod q\},\qquad
+ T_x=\sum_{p\in\mathcal P_x}\log p .
+\]
+For \(W\) as in Section~\ref{sec:sieve}, \(W_0\) factors through \(H\).
+There exist effective \(c,C>0\), depending only on \(g,r,m\) and the
+uniform constants in \Rloc, such that if
+\(\log x\ge C\log^2(6mDq)\), then \(T_x>0\) and
+\begin{equation}\label{eq:label}
+ T_x^{-1}\sum_{p\in\mathcal P_x}
+  \tr(\Fr_p\mid W)\log p
+  =\tr(h\mid W_0)+O\big(\exp(-c\sqrt{\log x})\big)
+\end{equation}
+with the same allowed dependencies.
+\end{theorem}
+
+\begin{corollary}[Conditional recovery without class labels]\label{cor:recover}
+Use the assumptions and size condition of Theorem~\ref{th:label}.
+Select \(p\le x\), \(p\nmid6mDq\), by \eqref{eq:sieve} and
+\(p\equiv1\bmod q\). The \(\log p\)-weighted mean of
+\(\tr(\Fr_p\mid W)\) on this set equals
+\(\dim W_0+O(\exp(-c\sqrt{\log x}))\). In particular, for \(m=6\) one needs
+only \(P_{A,p}(T)\equiv(T-1)^{2g}\bmod6\) and \(p\equiv1\bmod q\)
+besides the exclusions. When \(W=\End(V)^{\otimes r}\), the observation
+is \((a_p(A)^2/p)^r\).
+\end{corollary}
+
+\begin{proof}
+The selected set is a union of compatible labelled cells in the theorem,
+including the identity class of \(H\). In each such cell
+Corollary~\ref{cor:iff} and its proof give the same main term
+\(\dim W_0\). Average using the actual \(\log p\) masses. The polarization
+pairs eigenvalues as \(\alpha,p/\alpha\), so their reduction to \(1\)
+modulo primes above \(3\) forces \(p\equiv1\bmod3\); \(p>3\) is odd.
+\end{proof}
+
+For \(A=A_1\times A_2\) take \(W=V_3(A_1)\otimes V_3(A_2)^\vee\).
+Equation~\eqref{eq:end} applied to a matrix block identifies the finite
+part with the geometric homomorphism space and the observed trace with
+\(a_p(A_1)a_p(A_2)/p\). Thus the nearest integer to the filtered mean
+gives \(\rk_{\Z}\Hom_{\Qb}(A_2,A_1)\) when \(C\) is sufficiently large.
+The selection uses the product of the two characteristic polynomials;
+the average uses their full traces. This does not construct a homomorphism
+or certify a practical numerical cutoff.
+
+\section{Removing finite components before averaging}\label{sec:analytic}
+
+First, if \(\gamma\in\GQ\) acts trivially on \(A[3]\), every eigenvalue
+of \(\gamma\) on \(V\) is in \(1+3\fo_{\overline{\Q}_3}\), by writing
+its matrix as \(I+3X\) on a stable lattice. The same is true of eigenvalues
+on the tensors. The only root of unity in this group is \(1\)
+(a nontrivial \(3\)-power root has \(v_3(\zeta-1)\le1/2\)).
+It follows that \(\gamma\) acts trivially on \(W_0\), proving the
+factorization in Theorem~\ref{th:label}. This is the odd-prime congruence
+argument used for finite subquotients in \cite[proof of Theorem 4]{Long};
+it uses a matrix congruence, unlike \eqref{eq:sieve}.
+
+Next, \(W_*\otimes\tau\) has no finite-image constituent. Otherwise,
+restriction to a common finite-index subgroup killing both \(\tau\)
+and that constituent would give a nonzero \(\Gm\)-fixed vector in \(W_*\).
+Here semisimplicity is preserved upon adjoining a finite-image
+representation, by restriction to its kernel and averaging a splitting.
+In particular no disjointness from the field of components is necessary.
+
+\begin{lemma}[Centred prime sum]\label{lem:pnt}
+Assume \Raut\ and \Rloc. Let \(S\) be the primes dividing
+\(U=6mDN_\tau v\), where \(v\ge1\) is any integer. If
+\(\log U\le\sqrt{\log x}\), then, uniformly in the allowed detectors,
+\[
+ \sum_{\substack{p\le x\\p\notin S}}
+  \tr(\tau(\Fr_p))\,\tr(\Fr_p\mid W_*)\log p
+ \ll x\exp(-c_0\sqrt{\log x})
+\]
+for an effective \(c_0>0\) and the dependencies in
+Theorem~\ref{th:label}.
+\end{lemma}
+
+\begin{proof}
+Let \(\sigma\) be any irreducible constituent of \(W_*\otimes\tau\).
+It has infinite image. We give the amplification step explicitly, following
+Hoffstein--Ramakrishnan \cite[Section 4]{HR}, in order to keep track of the
+finite tensor range. There exists an irreducible
+\(\eta\subset\sigma\otimes\sigma\) distinct from both \(1\) and \(\sigma\).
+Indeed if \(\sigma\) is self-dual it has dimension \(d'>1\); otherwise
+its image would be finite in rank one. The trivial summand occurs once,
+and the absence of \(\eta\) would force \((d')^2=1+jd'\) for an integer
+\(j\). If \(\sigma\) is not self-dual, the trivial summand is absent.
+Without \(\eta\) the character of \(\sigma\) would satisfy
+\(\chi_\sigma^2=(\dim\sigma)\chi_\sigma\) and hence would be constant
+\(\dim\sigma\) on the identity component of its algebraic envelope.
+By semisimplicity and character theory that component acts trivially,
+again impossible.
+
+Put \(u_0=1,\ u_1=\sigma,\ u_2=\eta\). For real \(t\) form
+\[
+ D_t(s)=\prod_{j,k=0}^2
+ L\big(s+i(j-k)t,u_j\otimes u_k^\vee\big).
+\]
+The largest term, \(\eta\otimes\eta^\vee\), is accounted for by
+\eqref{eq:hyp}; \(\End(V)\) is self-dual. By Schur's lemma the only
+trivial summands come once from each diagonal term. Consequently the
+completed product has poles only at \(0,1\), of order at most three.
+The prime-power coefficients of \(-D_t'/D_t\) away from \(S\) are
+\[
+ (\log p)\left|\sum_{j=0}^2p^{-iajt}
+            \tr(u_j(\Fr_p)^a)\right|^2\ge0\qquad(a\ge1).
+\]
+At \(s=1+\delta\), \(0<\delta\le1/2\), the omitted primes contribute
+\(O(\log U)\) in absolute value by \Rloc\ and bounded degree.
+
+If \(L(\beta+it,\sigma)=0\) with \(1/2<\beta\le1\), the factors
+\((j,k)=(1,0),(2,1)\) each supply one zero at \(s=\beta\):
+\(\sigma\subset\eta\otimes\sigma^\vee\) by tensor adjunction. The reverse
+two pairs supply the conjugate zeros. Multiplying the completed product
+by \(s^3(s-1)^3\) clears the possible poles, leaving a zero of multiplicity
+at least four even when \(\beta=1\).
+
+Write \(M=\log(U(3+|t|))\). For the resulting entire function \(\Xi_t\),
+the functional equation and the Hadamard product give, for real \(u>1\),
+\[
+ \Re\frac{\Xi_t'}{\Xi_t}(u)=\sum_{\rho}\Re\frac1{u-\rho}.
+\]
+Indeed the real constant in the genus-one logarithmic derivative cancels
+by reflection about the critical line (remove a central zero first if
+necessary). All terms are nonnegative. The pole-clearing factors,
+Stirling's formula, the conductor bound and the logarithmic derivative
+estimate at \(1+\delta\) just obtained imply
+\[
+ \frac4{1+\delta-\beta}\le\frac3\delta+C_0M .
+\]
+Taking \(\delta=1/(4C_0M)\), with \(C_0\) sufficiently large, gives
+\(1-\beta\ge3\delta/13\). Thus each required standard \(L\)-function
+has a uniform zero-free region
+\[
+ \Re s>1-\frac{c_2}{\log(U(3+|\Im s|))}.
+\]
+There is no corresponding assertion here for finite quadratic characters.
+
+For completeness, on a narrower region, also restricted to
+\(3/4\le\Re s\le2\), the logarithmic derivative of the standard
+\(L\)-function with the \(S\)-factors removed is \(O(M^2)\) at height
+\(t\). The real part of the completed logarithmic derivative at \(2+it\)
+bounds the number of zeros within unit height by \(O(M)\). Subtracting
+the partial fraction expansion at that point gives square decay in the
+height difference outside this window; inside it the narrower region
+gives distance \(\gg M^{-1}\) from each zero. Gamma terms and deleted
+Euler factors contribute \(O(M)\).
+
+Apply truncated Perron to the negative logarithmic derivative with those
+factors removed. Its coefficients are bounded by \((\dim\sigma)\Lambda(j)\)
+at integer \(j\) by purity. Take a half-integer endpoint within one of
+\(x\), initial line \(1+1/\log x\) and height \(T=\exp(\sqrt{\log x})\).
+The truncation costs \(O(x\log^2 x/T)\). Moving to
+\(1-c_3/\log(U(T+4))\), with \(c_3\) sufficiently small, costs
+\(O(x(\log x)^{O(1)}/T)\) on the horizontal segments and gives
+\[
+ \ll x(\log x)^{O(1)}
+         \exp\big(-c_3\log x/\log(U(T+4))\big)
+\]
+on the new vertical segment. Removing proper prime powers costs
+\(O(\sqrt{x}\log^2 x)\). Since \(\log U\le\sqrt{\log x}\), summing over
+boundedly many \(\sigma\), with multiplicity, proves the lemma.
+\end{proof}
+
+\section{Actual masses of compatible cells}\label{sec:mass}
+
+\begin{proof}[Proof of Theorem~\ref{th:label}]
+The field \(F\) has bounded degree and is unramified outside \(6mD\), so
+\(|d_F|\le(6mD)^{O_{g,m}(1)}\) by the local different bound. Expand
+\(\mathbf1_{\mC}\) into irreducible characters of \(H\), and the progression
+indicator into Dirichlet characters with coefficients of absolute value
+\(1/\varphi(q)\). The former expansion has bounded coefficient norm.
+Each detector \(\tau=\psi\otimes\chi\), with the associated primitive
+character used for \(\chi\), satisfies
+\[
+ N_\tau\le N_\psi q^{\dim\psi}\le |d_F|q^{|H|}
+\]
+by the tensor conductor bound and the conductor--discriminant formula.
+Set \(v=q\) in Lemma~\ref{lem:pnt}; \(S\) then consists precisely of the
+primes dividing \(6mDq\). For \(C\) in the theorem sufficiently large,
+the sum in the numerator of \eqref{eq:label}, less
+\(T_x\tr(h\mid W_0)\), is
+\begin{equation}\label{eq:num}
+ \ll x\exp(-c_0\sqrt{\log x}).
+\end{equation}
+
+To bound the denominator let
+\(M=F\Q(\zeta_q)\), \(U_q=(\Z/q)^\times\) and
+\(\Gamma=\Gal(M/\Q)\subset H\times U_q\).
+Compatibility means \((h,a)\in\Gamma\). Its conjugacy class in \(\Gamma\)
+is precisely \(\mC\times\{a\}\), since \(\Gamma\) projects onto \(H\)
+and \(U_q\) is abelian. Set
+\[
+ \Delta=\Gamma\cap(\langle h\rangle\times U_q),\qquad
+ K=M^\Delta=F^{\langle h\rangle}.
+\]
+This is an abelian subgroup containing \((h,a)\), of bounded index.
+Every character of \(\Delta\) extends to the finite abelian group
+\(\langle h\rangle\times U_q\). Its two factors come from \(F/K\)
+and from a Dirichlet character pulled back by the norm to \(K\),
+respectively. Their finite conductor norms are bounded by \(|d_F|\)
+and \(q^{[K:\Q]}\). Put
+\[
+ Q_\Delta=\max_{\lambda\in\widehat\Delta}
+           N_{K/\Q}\mathfrak f_\lambda,\qquad
+ \mathcal Q=|d_K|Q_\Delta[K:\Q]^{[K:\Q]} .
+\]
+It follows that \(\mathcal Q\le(6mDq)^{O_{g,m}(1)}\). In particular the
+degree of \(M\), which can grow with \(q\), is not the base-field degree
+in this parameter.
+
+By Thorner--Zaman \cite[Theorem 1.4]{TZ}, the number of unramified
+primes in this class up to \(x\) is
+\[
+ \frac{|\mC|}{|\Gamma|}
+ \big(\Li(x)-\theta\Li(x^\beta)\big)
+ \left(1+O\left(e^{-c_4\log x/\log\mathcal Q}
+                  +e^{-c_5\sqrt{\log x/[K:\Q]}}\right)\right)
+\]
+for \(x\ge\mathcal Q^{c_6}\), with absolute positive constants.
+If there is no exceptional zero the second main term is omitted;
+otherwise \(\theta=\pm1\). Here \(M\ne\Q\) since \(F\) contains
+\(\zeta_m\). The relative error is less than \(1/2\) on increasing \(C\).
+In the worst case \(\theta=1\), use their Theorem 3.3, Stark's bound
+for the real Hecke character of the abelian extension \(M/K\):
+\[
+ (1-\beta)\log\mathcal Q\gg\mathcal Q^{-2}.
+\]
+This uses the zeta function of \(K\) or of the quadratic field over \(K\)
+cut out by the character, not a bound requiring \(M\) to have fixed degree.
+Since
+\[
+ \Li(x)-\Li(x^\beta)\ge\frac{x-x^\beta}{\log x}
+ \gg\frac{x}{\log x}\min\{1,(1-\beta)\log x\},
+\]
+and \(|\Gamma|\le |H|\varphi(q)\), the count is
+\(\gg x/((6mDq)^B\log x)\) for an effective \(B=B(g,m)\).
+Deleting primes dividing \(6mDq\) and primes up to \(\sqrt x\) costs at most
+\(O(\log(6mDq)+\sqrt x)\). Consequently \(T_x\gg x(6mDq)^{-B}\).
+Choose \(C\) large enough that \(B\log(6mDq)\le(c_0/2)\sqrt{\log x}\)
+and divide \eqref{eq:num} by this actual mass.
+\end{proof}
+
+\paragraph{From averages to a representation.}
+If \(H\), the class labels and the traces on \(W\) are supplied,
+\eqref{eq:label} recovers the full character of \(W_0\) once the error is
+small enough. Indeed put \(N=\max(1,\dim W)\) and let \(e\) be the
+exponent of \(H\). Distinct sums of at most \(N\) roots of unity of order
+dividing \(e\) are separated by at least \((2N)^{1-\varphi(e)}\), by taking
+the norm of their difference in the \(e\)-th cyclotomic field. This gives
+a uniform positive separation. Each class is observed for \(q=1\), and
+for any given \(q\) has some compatible \(a\). Orthogonality gives the
+multiplicities. The classes with character value \(\dim W_0\) are exactly
+the kernel, hence determine its fixed field. No claim is made that a
+residue polynomial alone identifies an \(H\)-conjugacy class.
+
+\section{Scope and comparison}
+
+The finite homomorphism representation in \eqref{eq:end} and its
+off-diagonal analogue are classical. See Fit\'e
+\cite[Lemma 2.3, Proposition 2.1, Corollary 2.1 and Proposition 3.4]{Fite}.
+Long \cite[Sections 3--4]{Long} studies a common field for finite constituents
+and finite trace certificates in a broader cohomological setting.
+Zywina \cite[Lemma 2.7]{Zywina} relates torsion-free Frobenius groups to
+the connectedness field. The implication from two residue characteristics
+in Corollary~\ref{cor:iff} is already covered by \cite{SZ}.
+
+Artin labels and Sato--Tate statistics occur in Wong \cite{Wong};
+Goel \cite{Goel} treats actual joint-component weights for nongeneric
+abelian surfaces. Chen \cite[Theorem 1.1, (1.4)]{Chen} states a stronger
+square-root-scale estimate for fixed labelled polynomial tests, with
+constants allowed to depend on the fixed arithmetic data. Gao \cite{Gao}
+varies finite twists for a fixed elliptic curve. Amri \cite{Amri}
+studies varying finite extensions and regions under analytic hypotheses;
+Shunia \cite{Shunia} treats short intervals under additional Riemann
+hypotheses. Thorner \cite{Thorner} obtains exceptional-zero results and
+effective joint distributions for symmetric powers in the Hilbert modular
+setting. Our use of the amplification method \cite{HR} is not a claim of
+a new general zero-free principle.
+
+The comparison concerns the stated scopes, not a verification of the
+respective preprints. The distinction here is between the unconditional
+simultaneous obstruction of Theorem~\ref{th:bad} and a conditional result
+uniform in the bad-prime product and the progression modulus for fixed
+dimension and tensor degree. The latter keeps the finite-component
+mass, including a possible exceptional-zero bias, in the denominator.
+It does not give a short-interval estimate or a numerical rank certificate
+without an explicit error computation.
+
+\medskip
+\noindent\textit{Status.} AI-assisted research draft. No claim of priority,
+formal verification, or human peer review is made. Sections
+\ref{sec:recovery}--\ref{sec:mass} assume \Raut\ and \Rloc; the paper does
+not assess any proposed proof of global reciprocity.
+
+\begingroup\small
+
+\par\medskip
+\noindent\textbf{Research snapshot and disclosure.}
+This research manuscript was prepared primarily using generative AI.
+It is provided for inspection and independent verification. It has not
+received human peer review. No priority claim, human authorship
+attestation, or unrestricted validity beyond the stated hypotheses
+is made. See the collection index for scope and related snapshots.
+\par\medskip
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+\bibitem{Amri} M.\,A. Amri, \emph{Effective Chebotarev--Sato--Tate
+distribution for abelian varieties with applications},
+\href{https://arxiv.org/abs/2610.36464}{arXiv:2610.36464}.
+\bibitem{Chen} W. Chen, \emph{Quantitative Sato--Tate for joint
+Frobenius spectra of abelian varieties},
+\href{https://hexagonmath.org/2612.09214v1}{Hexagon 2612.09214v1}.
+\bibitem{Fite} F. Fit\'e, \emph{Artin representations attached to pairs
+of isogenous abelian varieties},
+\href{https://arxiv.org/abs/1012.3390v2}{arXiv:1012.3390v2}.
+\bibitem{Gao} Z. Gao, \emph{Uniform prime sums for finite Frobenius
+twists of elliptic curves},
+\href{https://hexagonmath.org/2612.09498v1}{Hexagon 2612.09498v1}.
+\bibitem{Goel} D. Goel, \emph{Chebotarev--Sato--Tate laws hold for
+all 33 nongeneric abelian surface groups in number field towers},
+\href{https://hexagonmath.org/2612.03683v1}{Hexagon 2612.03683v1}.
+\bibitem{HR} J. Hoffstein and D. Ramakrishnan,
+\href{https://doi.org/10.1155/S1073792895000225}{\emph{Siegel zeros and cusp forms}},
+Int. Math. Res. Not. 1995, no.~6, 279--308.
+\bibitem{Long} C.\,D. Long, \emph{Counting Artin constituents and
+certifying algebraic cycles},
+\href{https://hexagonmath.org/2612.12993v1}{Hexagon 2612.12993v1}.
+\bibitem{Raum} M. Raum, \emph{Langlands reciprocity and related conjectures
+in the Lean repository constantterm/gln},
+\href{https://hexagonmath.org/2612.12112v1}{Hexagon 2612.12112v1}.
+\bibitem{Shunia} J.\,M. Shunia, \emph{Joint Sato--Tate in short intervals},
+\href{https://hexagonmath.org/2612.12203v1}{Hexagon 2612.12203v1}.
+\bibitem{SZ} A. Silverberg and Yu.\,G. Zarhin,
+\href{https://www.numdam.org/item/CM_1995__97_1-2_273_0/}{\emph{Connectedness
+results for \(\ell\)-adic representations associated to abelian varieties}},
+Compositio Math. \textbf{97} (1995), 273--284.
+\bibitem{Thorner} J. Thorner, \emph{Exceptional zeros of Rankin--Selberg
+\(L\)-functions and joint Sato--Tate distributions},
+\href{https://arxiv.org/abs/2404.06482}{arXiv:2404.06482}.
+\bibitem{TZ} J. Thorner and A. Zaman, \emph{A unified and improved
+Chebotarev density theorem},
+\href{https://arxiv.org/abs/1803.02823v3}{arXiv:1803.02823v3}.
+\bibitem{Wong} P.-J. Wong,
+\href{https://doi.org/10.1016/j.jnt.2018.09.010}{\emph{On the Chebotarev--Sato--Tate phenomenon}},
+J. Number Theory \textbf{196} (2019), 272--290.
+\bibitem{Zywina} D. Zywina, \emph{An effective open image theorem
+for abelian varieties}, \href{https://arxiv.org/abs/1910.14171}{arXiv:1910.14171}.
+\end{thebibliography}
+\endgroup
+\end{document}

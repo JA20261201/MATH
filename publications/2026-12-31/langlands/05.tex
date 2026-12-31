@@ -1,0 +1,338 @@
+% Research snapshot, 31 December 2026.
+% Prepared primarily using generative AI for independent inspection.
+% Not human-peer-reviewed. No priority or human authorship attestation claim.
+% See INDEX.md for assumptions, overlap, and supersession status.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,xcolor}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue!50!black]{hyperref}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\PGL}{PGL}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Out}{Out}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\lcm}{lcm}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\Frob}{\operatorname{Fr}}
+\newcommand{\cN}{\mathrm N}
+\newcommand{\Sat}{\operatorname{Sat}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\title{Effective Frobenius certification of tensor relations\\
+and connected monodromy invariants}
+\hypersetup{pdftitle={Effective Frobenius certification of tensor relations and connected monodromy invariants},pdfauthor={}}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a conductor-sensitive finite test for tensor relations in semisimple Galois representations, conditional on specified finite layers of global reciprocity and local control. A compactly supported Mellin weight with a prescribed zero at \(s=1\) eliminates lower-order poles in products of Rankin--Selberg \(L\)-functions. Combined with Brumley's effective diagonal and off-diagonal bounds, it yields a polynomial-conductor comparison of isobaric multiplicities without a zero-free-region assumption. Virtual Adams operations then give conditional powered-Frobenius tests for potential equivalence, finite monodromy and finite projective monodromy. Under bounded-cocharacter generation, a finite family of torus equations recovers the formal character of connected algebraic monodromy, without knowing the component field or computing individual Frobenius splitting fields. For abelian varieties the requisite geometric conditions come from results of Pink and Bogomolov. The pole-order filter also recovers exact integer invariant dimensions; a uniform bound on the actual component-group order and a finite regular Artin tensor test remove the need to supply the unknown connectedness field. We distinguish the conditional complete-Euler-coefficient cutoff from earlier invariant-dimension and finite-prime algorithms.
+\end{abstract}
+
+\section{Introduction}
+The Frobenius polynomials of a Galois representation contain the local spectra of its tensor constructions. An effective finite test that certifies a global tensor relation must specify the needed analytic input, its local compatibility and the omitted primes. We isolate a comparison using full local spectra, not merely first traces. The key test weight detects differences in isobaric pole orders without having to dominate the lower terms of a polynomial in \(\log Y\).
+
+Theorem~\ref{thm:isobaric} compares arbitrary finite multisets of normalized cuspidal representations of bounded total degree. Theorem~\ref{thm:virtual} gives finite tests for specified virtual Galois relations, and Theorem~\ref{thm:potential} applies them to powers of Frobenius spectra. Theorem~\ref{thm:formal} recovers the maximal torus of the actual connected monodromy group under bounded-cocharacter generation. In Theorem~\ref{thm:connected-invariants}, we recover connected invariant dimensions by detecting exact integer pole orders, over an effective finite list of fields of bounded degree and ramification. Effectivity means that bounds can be selected from the stated analytic estimates and finite algebraic constructions. We do not evaluate their large exponents, or claim polynomial running time: the polynomial bound concerns the largest tested prime norm.
+
+Reciprocity is assumed only for the finitely many actual constituents of the representations specified below, with explicit conductor and ramified local controls. No general reciprocity theorem, arbitrary automorphic tensor functoriality, GRH or Mumford--Tate conjecture is asserted or assumed. Brumley's effective cuspidal comparison \cite{Brumley}, Das--Rajan's power-character finite tests \cite{DasRajan}, the finite-field Adams method of Rojas-Le\'on \cite{Rojas}, the work of Larsen--Pink and Pink \cite{LP1,Pink}, and Zywina's monodromy reconstruction \cite{Zywina} provide important precedents. Long~\cite{Long} also studies maximal invariant dimensions over finite Galois extensions and finite integer pole-order certification. The present finite-layer analytic route is not a claim that these methods are inferior, nor a claim of unconditional arithmetic consequences.
+
+\section{Effective isobaric comparison by pole-order filtering}
+Fix a number field \(K\) and an upper bound \(R\) on total degree. At a finite place \(v\), \(\Sat_v(\Pi)\) denotes the combined Satake multiset of the unramified constituents of a finite cuspidal multiset \(\Pi\), with multiplicities.
+
+\begin{definition}[Analytic controls]\label{def:control}
+Let \(Q\ge2\). Every constituent is unitary cuspidal on some \(\GL_r(\mathbb A_K)\), with central character trivial on the diagonally embedded positive real numbers and analytic conductor at most \(Q\). A set \(S\) of finite places contains all ramified places of the constituents and satisfies \(|S|\le c_S\log Q\). For the actual Rankin--Selberg local factors of every pair of constituents (including the duals used below), each inverse root \(\beta\) at \(v\in S\) satisfies
+\begin{equation}\label{eq:local}
+ |\beta|\le(\cN v)^{1-\eta},\qquad \eta>0,
+\end{equation}
+with local degree at most \(R^2\). The quantities \(K,R,\eta,c_S\) are fixed. This explicitly separates ramified local control from unramified Satake matching.
+\end{definition}
+
+\begin{theorem}[Finite comparison of isobaric multiplicities]\label{thm:isobaric}
+For two finite cuspidal multisets \(\Pi_\pm\) of total degree at most \(R\) satisfying Definition~\ref{def:control}, there are effective \(C,B>0\) depending only on the fixed controls such that
+\[
+ \Sat_v(\Pi_+)=\Sat_v(\Pi_-)
+ \quad(v\notin S,\ \cN v\le CQ^B)
+\]
+implies equality of the global multisets, including all multiplicities.
+\end{theorem}
+
+\begin{proof}
+If the multisets differ, choose a constituent \(\pi_0\) with multiplicity \(a>b\) on the plus and minus sides, exchanging the signs if necessary. Thus \(1\le a\le R\). Form
+\[
+ F_\pm(s)=\prod_{\pi\in\Pi_\pm} L(s,\pi\times\pi_0^\vee).
+\]
+Under the stated central-character normalization the only pole in the strip used below is \(s=1\), simple for a factor precisely when \(\pi=\pi_0\). Brumley's Theorem 5 and equation (21) in \cite{Brumley} give, uniformly in fixed ranks and field,
+\[
+ |L(1,\pi\times\pi_0^\vee)|\gg Q^{-A_1}\quad(\pi\ne\pi_0),
+ \qquad
+ \left|\operatorname*{Res}_{s=1} L(s,\pi_0\times\pi_0^\vee)\right|\gg Q^{-A_1}.
+\]
+Therefore \(F_+,F_-\) have exact pole orders \(a,b\), respectively, with effective inverse-polynomial lower bound for the highest Laurent coefficient of \(F_+\).
+
+The incomplete products \(F_\pm^S\) are obtained by multiplying \(F_\pm\) by
+\[
+ E_\pm(s)=\prod_{v\in S}\prod_\beta(1-\beta(\cN v)^{-s}).
+\]
+At \(s=1\), \eqref{eq:local} gives \(|E_\pm(1)|\ge (1-2^{-\eta})^{O_R(|S|)}\), so the pole orders are unchanged and the highest Laurent coefficient \(c_a\) of \(F_+^S\) obeys
+\begin{equation}\label{eq:highest}
+ |c_a|\ge c Q^{-A_2}>0 .
+\end{equation}
+Choose a fixed \(0<\theta<\min(\eta,1/2)\). On \(\Re(s)=1-\theta\) the omitted-factor polynomials are bounded by \(2^{O_R(|S|)}\), hence by a fixed power of \(Q\). The conductor and preconvex estimates of \cite[eqs.\ (8), (10)]{Brumley} give
+\[
+ F_\pm^S(1-\theta+it)\ll Q^{A_3}(1+|t|)^{A_3}.
+\]
+The pole-removed functions have corresponding polynomial growth in the fixed strip; this controls the original functions on horizontal lines at large height. This uses effective nonvanishing at \(1\), not a logarithmic zero-free region without exceptional zeros.
+
+Fix a nonnegative \(w_0\in C_c^\infty((0,1))\) with Mellin transform \(\widehat w_0(1)=1\), where \(\widehat w(s)=\int_0^\infty w(x)x^{s-1}\,dx\). Define
+\[
+ w_a(x)=\left(-x\frac{d}{dx}-1\right)^{a-1}w_0(x).
+\]
+Integration by parts gives
+\begin{equation}\label{eq:mellin}
+ \widehat w_a(s)=(s-1)^{a-1}\widehat w_0(s).
+\end{equation}
+The weight has the same compact support and rapidly decaying Mellin transform. All needed constants are uniform since \(a\le R\).
+
+Let \(\lambda_\pm\) be the incomplete Dirichlet coefficients, supported on ideals prime to \(S\). Define
+\[
+ \mathcal F_\pm(Y)=\sum_{(\mathfrak n,S)=1}\lambda_\pm(\mathfrak n)
+ w_a\left(\frac{\cN\mathfrak n}{Y}\right)
+ =\frac{1}{2\pi i}\int_{(3)} F_\pm^S(s)\widehat w_a(s)Y^s\,ds .
+\]
+Moving the absolutely convergent integral to \(1-\theta\), equation \eqref{eq:mellin} leaves a simple pole of the plus integrand with residue exactly \(c_aY\); no lower Laurent coefficient contributes. The minus integrand is holomorphic at \(1\). Rapid decay and polynomial growth therefore yield
+\[
+ \mathcal F_+(Y)=c_aY+O(Q^{A_4}Y^{1-\theta}),
+ \qquad
+ \mathcal F_-(Y)=O(Q^{A_4}Y^{1-\theta}).
+\]
+If the full combined local multisets agree for all good places of norm at most \(Y\), their Rankin products with the same \(\Sat_v(\pi_0^\vee)\) agree there. Multiplicativity gives equal coefficients for all ideals prime to \(S\) of norm at most \(Y\). The compact support implies \(\mathcal F_+(Y)=\mathcal F_-(Y)\) exactly. By \eqref{eq:highest}, \(Y^\theta\ll Q^{A_2+A_4}\), impossible for \(Y=CQ^B\) with \(B\theta>A_2+A_4\) and suitable effective \(C\).
+\end{proof}
+The weight \(w_a\) need not be nonnegative. In contrast to comparing two unfiltered pole polynomials in \(\log Y\), the leading Laurent coefficient alone suffices at a polynomial scale. The argument adapts known Rankin--Selberg estimates \cite{Brumley}; it does not invoke a new tensor-functorial lift.
+
+\section{Tensor relations and potential equivalence}
+\subsection{The finite reciprocity interface}
+Let \(U,W\) be genuine continuous semisimple \(\ell\)-adic Galois representations over a common algebraically closed coefficient field, unramified outside a finite set \(S\). Assume reciprocity only for the actual absolutely irreducible constituents of \(U\oplus W\). Each must have a normalized unitary cuspidal counterpart, full Frobenius--Satake compatibility outside \(S\), and the quantitative controls of Definition~\ref{def:control}.
+
+\begin{theorem}[Finite virtual-relation test]\label{thm:virtual}
+Under this interface, equality of the full Frobenius characteristic polynomials of \(U,W\) at every good place of norm at most \(CQ^B\), as in Theorem~\ref{thm:isobaric}, is equivalent to \(U\simeq W\).
+\end{theorem}
+\begin{proof}
+Use their actual cusp constituent multisets in Theorem~\ref{thm:isobaric}. Two Galois constituents with the same counterpart have equal characters at almost all Frobenii, hence equal characters by Chebotarev, and are isomorphic by semisimplicity. The converse is immediate.
+\end{proof}
+A fixed virtual expression \([U]-[W]\) can therefore be tested rigorously, once its actual positive and negative constituents satisfy the interface. Exact full spectra, not merely first traces, are essential.
+
+\subsection{A uniform powered-polynomial criterion}
+Suppose \(V_1,V_2\) are continuous semisimple rank-\(n\) Galois representations at the same \(\ell\), with common good Frobenius coefficient field \(E\), \([E:\Q]\le d\), under a consistent embedding. Put
+\begin{equation}\label{eq:power}
+ M=\lcm\{m\ge1:\varphi(m)\le dn^2\}.
+\end{equation}
+This is finite and computable, for example by \(\varphi(m)\ge\sqrt{m/2}\). Write \(P_{i,v}^{[M]}\) for the polynomial whose multiset of roots is that of the original Frobenius polynomial raised to \(M\)-th powers. The usual virtual Adams operation \(\psi_M\) has character \(g\mapsto\operatorname{Tr}(g^M)\), and can be expressed using hook Schur characters:
+\begin{equation}\label{eq:adams}
+ \psi_M(V)=\sum_{j=0}^{\min(M-1,n-1)}(-1)^j[S_{(M-j,1^j)}(V)].
+\end{equation}
+This is a virtual representation identity, not an assertion of actual positivity.
+
+\begin{theorem}[Conditional potential-equivalence detection]\label{thm:potential}
+Assume the finite reciprocity interface for the actual constituents of the positive and negative sums \(U,W\) realizing \([U]-[W]=\psi_M(V_1)-\psi_M(V_2)\). If the two original representations are of common integral pure weight \(w\), we may use a common \(Mw/2\) Tate normalization of both Adams expressions to weight zero (\(M\) is even), with sign consistent with the Frobenius convention. Then potential equivalence of \(V_1,V_2\) is equivalent to equality of \(P_{1,v}^{[M]},P_{2,v}^{[M]}\) at all good \(v\) of norm at most \(CQ^B\).
+\end{theorem}
+\begin{proof}
+If the representations are equivalent over a finite extension, take its Galois closure. Each good Frobenius has some positive power in the corresponding subgroup. Pair original eigenvalues \(\alpha,\beta\) with \(\alpha^k=\beta^k\) for that power. Their ratio is a root of unity in a field of degree at most \(dn^2\) over \(\Q\); its order divides \(M\). Thus fixed-\(M\) polynomial equality holds at every good place.
+
+Conversely, at any tested place, equality of the \(M\)-powered spectra implies equality of traces after every further power. By \eqref{eq:adams}, \(U,W\) have equal power traces there. Their dimensions agree, so Newton's identities give equal full Frobenius polynomials. A common Tate normalization preserves this equality. Theorem~\ref{thm:virtual} gives the global virtual relation.
+
+Let \(G\) be the algebraic monodromy of \(V_1\oplus V_2\). As this representation is faithful and semisimple, the unipotent radical of \(G^\circ\) acts trivially and \(G^\circ\) is reductive. The Adams character equality holds on \(G\) by density. Every semisimple element of \(G^\circ\) has an \(M\)-th root in a maximal torus of \(G^\circ\), so the ordinary characters of the two restrictions to \(G^\circ\) agree on all semisimple elements, a dense subset. These restrictions are completely reducible and therefore isomorphic. Pull back this connected component to the Galois group, obtaining the finite-index subgroup of potential equivalence.
+\end{proof}
+\begin{corollary}[Finite linear and projective monodromy]
+For a specified rank-\(n\) representation \(V\) with coefficient-degree bound \(d\), use \(M_0=\lcm\{m:\varphi(m)\le dn\}\). Under the corresponding finite-layer reciprocity and conductor assumptions, \(V\) has finite image if and only if all Frobenius roots at the tested good places are roots of unity. Application to \(\End(V)\) detects finite projective image, under its own constituent hypotheses.
+\end{corollary}
+\begin{proof}
+Compare with the trivial representation. The root-of-unity orders at the original good places divide \(M_0\), so they are equivalent to the powered polynomial being \((T-1)^n\). The preceding proof gives potential triviality, exactly finite image. The kernel of the conjugation action on \(\End(V)\) consists precisely of scalar matrices.
+\end{proof}
+
+The qualitative power-character criterion, its Newton linearization and prior finite tests are in Das--Rajan \cite{DasRajan}. The finite-field effective finite-monodromy criterion of Rojas-Le\'on \cite{Rojas} explicitly uses Adams operations. The conditional analytic interface here does not fix the residual size of a local coefficient field or construct finite Galois extensions. For fixed auxiliary \(\ell\), rank and local field, earlier Faltings--Serre type methods with effective Chebotarev already give polynomial bounds in appropriate settings. We do not claim a universally stronger potential-isogeny test.
+
+\subsection{A geometric conductor interface}
+The quantitative input can often be reduced to bounds on original geometric parameters, if actual Weil--Deligne parameters at all finite places, genuine local conductor compatibility and the bad-root bounds are supplied. Specifically,
+\[
+ a(A\otimes B)\le(\dim B)a(A)+(\dim A)a(B)
+\]
+for actual Weil--Deligne parameters: codimension of common inertia-filtration invariants gives the Swan inequality, and the remaining term uses \((\ker N_A)^I\otimes(\ker N_B)^I\subseteq(\ker N_{A\otimes B})^I\). Conductors are additive on direct sums, so a degree-\(M\) tensor power has conductor exponent at most \(Mn^{M-1}a(V)\), and its actual Schur constituents inherit bounds. A common Tate normalization does not change these inertia and monodromy bounds. With effective control of archimedean parameters, \(Q\) can thus be taken as a fixed power of the original conductor and supplementary bounds. None of these local compatibilities is inferred solely from almost-everywhere Satake matching.
+
+For equal-dimensional abelian varieties, the powered-polynomial test compares good reductions over the degree-\(M\) residue-field extension by Tate's criterion. Potential equivalence gives geometric isogeny by Faltings over a finite extension. This is a conditional application, with the same local hypotheses; earlier effective isogeny and big-image results under their own hypotheses are not superseded (see \cite{MayleWang,Chen}).
+
+\section{Effective recovery of the connected formal character}
+Let \(V\) be a semisimple rank-\(n\) Galois representation and \(G\subset\GL(V)\) its actual Zariski closure, so \(V\) is faithful as a representation of \(G\). Suppose its good Frobenius polynomials have algebraic coefficients in a number field of degree at most \(d\) over \(\Q\) (a possibly different such field at each place suffices). We impose:
+\begin{enumerate}
+\item \(G^\circ\) is generated by conjugates of cocharacters whose weights in \(V\) all lie in \([-B_0,B_0]\). It also suffices to assume directly that such cocharacters span the rational cocharacter space of a maximal torus.
+\item Either the original representation is pure of weight zero, or it is pure and \(G^\circ\) contains the entire scalar torus. In the second case we use only scalar-degree-zero Laurent expressions.
+\item The reciprocity interface of Theorem~\ref{thm:virtual} holds for the actual constituents of the finite lists of virtual expressions constructed below, with a common \(Q\) and fixed local controls.
+\end{enumerate}
+The conclusion will be the formal character of \(G^\circ\), i.e., the embedding of a maximal torus in the ambient diagonal torus up to permuting coordinates. It is not reconstruction of general reductive root data.
+
+\begin{lemma}\label{lem:span}
+Under the first condition, a maximal torus \(T_G\) conjugated into \(D=(\Gm)^n\) has rational cocharacter space spanned by a subset of the finite box \([-B_0,B_0]^n\cap\Z^n\).
+\end{lemma}
+\begin{proof}
+Conjugate the generating cocharacters into \(T_G\), and take their Weyl conjugates. They have the same bounded weights in \(V\). Their span is Weyl invariant. Rationally, the cocharacter space decomposes into its central summand and the coroot spaces of the simple derived factors, each an irreducible reflection representation of its Weyl factor. The projection of one generator to each simple factor is nonzero, or the conjugate-generated group would have trivial image in that simple adjoint factor. Subtracting a suitable Weyl translate gives a nonzero vector in that factor alone; its translates span the factor. The cocharacter images in the abelian quotient generate the quotient torus, since conjugation is trivial there and the original images generate the group. Subtracting the already-spanned derived summands yields the central summand. Thus the span is the full rational cocharacter space.
+\end{proof}
+Enumerate all distinct rational spans of subsets of the finite box and saturate their lattices in \(\Z^n\); this gives a finite computable family of subtori \(T_j\subset D\), containing \(T_G\). It need not comprise only realizable monodromy tori. In the scalar alternative, retain just those containing the diagonal scalar torus.
+
+For geometric input this finite-candidate principle is classical. Pink's Theorem 3.18 and its proof give weak-Hodge cocharacter generation of a maximal torus in the appropriate cohomological setting, and his Theorem 5.10 gives weak Mumford--Tate pairs of weights \(\{0,1\}\) for abelian varieties \cite{Pink}. Thus the required bound for a Tate module is \(B_0=1\) (also after changing the sign convention). The scalar inclusion in characteristic zero is Bogomolov's homothety theorem; see also Zarhin \cite{Zarhin}. No Mumford--Tate equality is required.
+
+\subsection{Powering into the actual identity component}
+Let
+\begin{equation}\label{eq:componentpower}
+ P=\lcm\{m\ge1:\varphi(m)\le dn!\}.
+\end{equation}
+A good semisimple Frobenius has eigenvalues \(z=(\alpha_1,\ldots,\alpha_n)\) in a splitting field of degree at most \(dn!\). The diagonalizable closure of its cyclic subgroup has character group equal to \(\Z^n\) modulo the exact multiplicative relations \(\alpha^a=1\). This group identifies with that generated by the \(\alpha_i\); its torsion subgroup is formed by roots of unity in the splitting field, all of order dividing \(P\). Those torsion characters are exactly the characters on its component quotient, so the \(P\)-th power belongs to its identity component. The Jordan decomposition stays inside \(G\), and the unipotent part belongs to the connected component; hence every actual good Frobenius has its \(P\)-th power in \(G^\circ\). We do not need the component field or individual splitting fields as computed inputs. This is the usual Frobenius-torus and bounded-torsion mechanism, not a new classification of components; see \cite[Prop.\ 2.2]{Chen} for closely related actual component cosets and torsion.
+
+\subsection{Integer equations for unordered torus containment}
+For a candidate \(T\subset D\), let \(\mathcal A\) be a basis of its saturated relation lattice \(\{a\in\Z^n:x^a=1\text{ on }T\}\). Membership of an unordered spectrum is membership in the algebraic set
+\(\mathcal U_T=\bigcup_{\sigma\in S_n}\sigma T\).
+It is important to test the whole union, not a chosen ordering. If \(\mathcal A\) is empty there is nothing to test. Otherwise form, for every selection \(a_\sigma\in\mathcal A\),
+\[
+ g_a(x)=\prod_{\sigma\in S_n}(x^{\sigma a_\sigma}-1).
+\]
+These vanish on \(\mathcal U_T\); if \(x\) is outside it, one choice gives a nonzero value by choosing a nonvanishing factor for each \(\sigma\). Include all positive-degree elementary symmetric polynomials of each list \((g_a(\tau x))_{\tau\in S_n}\). This finite family \(\mathcal F_T\) consists of symmetric Laurent integer polynomials and its simultaneous zero set is exactly \(\mathcal U_T\): a list with a nonzero entry cannot have all positive-degree elementary symmetric polynomials zero. The construction avoids cancellation from simply summing permuted equations.
+
+Via the representation ring \(R(\GL_n)=\Z[x_1^{\pm1},\ldots,x_n^{\pm1}]^{S_n}\), every \(f(x_1^P,\ldots,x_n^P)\) for \(f\in\mathcal F_T\) is a virtual algebraic character, expressible in Laurent Schur characters. In the scalar case each \(a\in\mathcal A\) has coordinate sum zero, so the whole expression is scalar-degree zero, with weight-zero actual tensor constituents. Each expression has a specified finite positive and negative direct sum. Their degrees and number are bounded effectively by the fixed \(n,d,B_0\); these are the actual constituents referred to in the third condition.
+
+\begin{theorem}[Conditional formal-character certification]\label{thm:formal}
+Under the three conditions, the original Frobenius polynomials at good places of norm at most \(CQ^B\), with effective constants in the fixed controls, determine \(T_G\subset D\) up to coordinate permutation, and hence the formal character of the actual connected monodromy representation.
+\end{theorem}
+\begin{proof}
+For each candidate \(T\), test the \(P\)-powered roots of every tested Frobenius against all equations in \(\mathcal F_T\). If the powered tuple belongs to \(\mathcal U_T\), every further positive power lies in the same subgroup \(\sigma T\). Thus for each virtual character \(f(x^P)\) its genuine positive and negative representations have equal power traces at the place. Their dimensions agree since \(f(1)=0\); Newton's identities give full local characteristic polynomial equality. Apply Theorem~\ref{thm:virtual} to all the finitely many actual relations, taking the maximum required prime bound.
+
+Passing is therefore equivalent to the corresponding global virtual relations, implying the same spectral containment at all good Frobenii. The invariant regular functions vanish on the entire actual monodromy by Chebotarev and Zariski density. Restricting to \(T_G\), the power map there is surjective, so \(T_G\subset\mathcal U_T\). As a connected torus it is irreducible, and the union is finite and closed; hence \(T_G\subset\sigma T\) for some \(\sigma\). Conversely that inclusion implies that every powered good Frobenius spectrum lies in \(\mathcal U_T\), since its semisimple part belongs to the connected group and is conjugate to an element of \(T_G\). Thus every test passes.
+
+The actual \(T_G\) is on the candidate list and passes. A passing candidate of least dimension must have that same dimension, and containment of connected subtori of equal dimension implies equality. The output is therefore \(T_G\) up to coordinate permutation, represented by its saturated integer lattice.
+\end{proof}
+The symmetric polynomial evaluations are algebraic computations from the original polynomials, not numerical root comparisons. The proof does not first require an actual Frobenius generating a maximal torus. It reconstructs neither the Weyl group nor general reductive root data. Zywina's stronger root-data recovery by two suitable Frobenius polynomials requires different additional assumptions \cite{Zywina}; Larsen--Pink's dimension-data counterexamples \cite{LP1} caution against asserting complete embedded-group recovery here.
+
+\begin{remark}[A necessary complexity input]
+For \(T_m=\{(z,z^m):z\in\Gm\}\subset(\Gm)^2\), if \(m>2L\), distinct monomials \(x^a y^b\) supported in \([-L,L]^2\) have distinct restricted exponents \(a+mb\). Hence no nonzero Laurent polynomial of that support vanishes on \(T_m\), despite its being a proper one-dimensional torus. This is a fixed-rank algebraic obstruction to a rank-only uniform vanishing-equation cutoff without a bounded-weight hypothesis; it is not a geometric counterexample to the stated assumptions.
+\end{remark}
+
+\section{Exact connected invariant dimensions}
+\label{sec:connected-invariants}
+The pole filter also gives another output: exact integer invariant multiplicities, rather than an equality test between specified tensor expressions. We first describe that output, then remove the need to know the actual connected-component field.
+
+\begin{proposition}[Integer pole-order detection]\label{prop:integer-pole}
+Let \(W\) be a specified genuine semisimple Galois representation of rank at most \(R\) whose actual constituents have normalized unitary cuspidal counterparts and the quantitative finite-layer interface of Theorem~\ref{thm:virtual}, with the standard local-factor controls also supplied by pairing with the trivial \(\GL_1\) representation, even if the trivial constituent is absent. Enlarge the fixed rank and conductor constants to include this test if necessary. For a literal finite arithmetic procedure assume that its good Frobenius polynomials are available with exact algebraic coefficients and a specified complex embedding compatible with the Satake data. Then its invariant dimension is determined effectively by the full good Frobenius polynomials at places of norm at most \(CQ^B\).
+\end{proposition}
+\begin{proof}
+Form the standard isobaric product \(L(s,W)=\prod_u L(s,\pi_u)\) over the actual constituents with repetition, and delete \(S\). The pole order \(m\) at \(1\) is the multiplicity of the trivial constituent, exactly \(\dim W^{G_K}\). Use the same Brumley nonvanishing bounds as above paired with the trivial rank-one representation, and the fixed-field zeta residue for the trivial factors. These bounds, together with the actual deleted local factors, give
+\[
+ |c_m|\ge c Q^{-A_0}\quad(m>0)
+\]
+for the highest Laurent coefficient and a fixed-line growth bound for \(L^S(s,W)\) of the form used in Theorem~\ref{thm:isobaric}. All constants are effective in the stated controls.
+
+Use the weights \(w_k=(-x\frac{d}{dx}-1)^k w_0\) for \(0\le k\le R-1\), and let
+\[
+ H_k(Y)=\sum_{(\mathfrak n,S)=1}\lambda_W(\mathfrak n)
+                                      w_k(\cN\mathfrak n/Y).
+\]
+Mellin inversion and the same shift give, with a uniform error \(O(Q^{A_1}Y^{1-\theta})\),
+\[
+ H_k(Y)=
+ \begin{cases}
+ O(Q^{A_1}Y^{1-\theta}),&k\ge m,\\
+ c_mY+O(Q^{A_1}Y^{1-\theta}),& k=m-1,\ m>0.
+ \end{cases}
+\]
+For \(k<m-1\) we need no assertion about the other Laurent coefficients. Round the given upper bound \(Q\) up to an integer, decrease \(c\) to a positive rational lower bound, and increase the exponents to integers if needed. Choose an integer \(Y\) effectively, bounded by \(CQ^B\), so the error is below \((c/4)Q^{-A_0}Y\). Then \(m\) equals one plus the greatest \(k\) for which \(|H_k(Y)|>(c/2)Q^{-A_0}Y\), or zero if none passes. This detects an integer, not a numerical guess from an uncontrolled prime average.
+
+For a literal arithmetic procedure, \(w_0\) can be chosen proportional to \((x-\tfrac12)^J(\tfrac34-x)^J\) on \([1/2,3/4]\) and zero outside. Normalize its integral to \(1\), and choose the integer \(J\) large enough that after all derivatives used here there is the required fixed Mellin decay by integration by parts. Its weights at rational norm ratios are rational. The finite sums are obtained from the exact good local polynomials by Euler factor expansion and multiplicativity. Use a conservative rational threshold and test the indices in descending order, stopping at the first pass. Every comparison actually reached then has a uniform strict gap, so certified arithmetic suffices; equality issues at unused lower indices cannot affect termination. If the desired output is instead the multiplicity of a specified actual cuspidal counterpart \(\pi_0\), replace the standard product by its Rankin--Selberg product with \(\pi_0^\vee\). Require the same analytic conductor, actual omitted Rankin--Selberg local-root controls and normalization for those genuine pairs, including \(\pi_0\), and use its supplied local data and the same proof.
+\end{proof}
+
+We next bound the order of the component group using only the original rank and good Frobenius coefficient degree. In the notation of \eqref{eq:componentpower} every component of \(G/G^\circ\) has order dividing \(P\): Chebotarev in the actual finite component quotient supplies a representative Frobenius of every conjugacy class, and we have already proved that all its \(P\)-th powers lie in \(G^\circ\). A bound on exponent alone would not bound the order of arbitrary finite groups.
+
+\begin{lemma}[Elementary bounded-exponent linear bound]\label{lem:burnside}
+If \(B\) is a finite subgroup of \(\GL_D\) over an algebraically closed characteristic-zero field and its exponent divides \(P\), then \(|B|\le P^{D^3}\).
+\end{lemma}
+\begin{proof}
+The linear span \(M\) of \(B\) in \(\End(F^D)\) is its group algebra image. It is semisimple by Maschke's theorem. The given matrix trace pairing on \(M\) is nondegenerate: on the direct sum of its simple matrix factors it is each ordinary trace pairing multiplied by the positive, nonzero multiplicity of the factor in the faithful module. Choose a basis \(b_1,\ldots,b_k\) of \(M\) from \(B\), so \(k\le D^2\). The map \(b\mapsto(\Tr(bb_j))_j\) is injective by the trace pairing. Each \(bb_j\) is a genuine element of \(B\) with \(D\) eigenvalues, each a \(P\)-th root of unity, so at most \(P^D\) trace values can occur. Multiplying the bounds proves the result.
+\end{proof}
+This is a coarse classical Burnside-type linear argument, not a claim of an improved Jordan theorem.
+
+\begin{proposition}[Uniform component-order bound]\label{prop:component-bound}
+For the actual monodromy group of a semisimple rank \(n\) representation with coefficient-degree bound \(d\) as above,
+\begin{equation}\label{eq:component-bound}
+ |G/G^\circ|\le L(n,d):=n!\,P^{n^6+n},
+ \qquad P=\lcm\{m:\varphi(m)\le dn!\}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Write \(A=G^\circ\), \(H=G/A\). Conjugation gives \(H\to\Out(A)\). Its image has order at most \(n!\). Indeed, after adjustment by an inner automorphism, a normalizer element preserves a chosen maximal torus and Borel of \(A\). The induced automorphism of the torus character lattice preserves the multiset of weights of \(V\), because it comes from conjugation in \(\GL(V)\). These weights generate the full character lattice by faithfulness. The action is therefore determined by a permutation of at most \(n\) weights. Two torus-and-Borel-preserving representatives of one outer class differ by an inner adjustment from the torus, acting trivially on it. Conversely a torus-and-Borel-preserving automorphism with trivial lattice action is inner, by the based-root-datum description of automorphisms of a connected reductive group. This proves the order bound for the actual outer image.
+
+If \(gA\) is in its kernel, some \(h\in A\) satisfies that \(h^{-1}g\) centralizes \(A\). Thus the kernel embeds in \(C/Z(A)\), where \(C=C_{\GL(V)}(A)\) and \(C\cap A=Z(A)\). In the actual isotypic decomposition \(V=\bigoplus_i V_i\otimes F^{m_i}\), Schur's lemma gives \(C=\prod_i\GL_{m_i}\), with \(Z(A)\subset Z(C)\). The quotient \(C/Z(A)\) maps to \(\prod_i\PGL_{m_i}\) with kernel the torus \(Z(C)/Z(A)\), of dimension at most \(n\). A finite subgroup of this torus of exponent dividing \(P\) has order at most \(P^n\). The projective product acts faithfully by conjugation on \(\bigoplus_i\End(F^{m_i})\), of dimension \(D=\sum_i m_i^2\le n^2\). The image of the actual outer-action kernel in this projective product is finite and has exponent dividing \(P\), so Lemma~\ref{lem:burnside} bounds its order by \(P^{n^6}\). Combining outer image, projective image and torus kernel proves \eqref{eq:component-bound}.
+\end{proof}
+No finite subgroup lifting from \(G/G^\circ\) into \(G\) was presumed. The proof also avoids a classification or optimized constants. In the abelian-variety setting a degree bound for the connectedness field already follows by a different route, namely \(\ell\)-independence and the two auxiliary primes 2 and 3 (\cite[Prop.\ 3.2]{Zywina}). Our bound instead uses only one given representation and the degree bound on its good Frobenius coefficients.
+
+\begin{theorem}[Connected invariant dimensions without the component field]\label{thm:connected-invariants}
+Let \(W\) be a specified actual algebraic tensor construction of \(V\), and let \(\mathcal L\) be the finite list of Galois extensions \(L/K\) of degree at most \(L(n,d)\) unramified outside the actual set \(S\). For each \(L\), let \(R_L\) be the regular Artin representation of \(\Gal(L/K)\), pulled back to \(G_K\). Assume the finite-layer reciprocity and conductor interface of Proposition~\ref{prop:integer-pole} for the actual constituents of the finitely many representations \(W\otimes R_L\), with a common effective \(Q\), with exact algebraic Frobenius data and compatible complex embedding as there.
+
+Then \(\dim W^{G^\circ}\) is determined by the finite original Frobenius data up to \(CQ^B\), together with the effective finite candidate list \(\mathcal L\). No actual component field is required as input.
+\end{theorem}
+\begin{proof}
+The true component field \(K_0\) is the fixed field of the inverse image of \(G^\circ\) under the Galois representation. It is Galois, unramified outside \(S\) and has degree bounded by \eqref{eq:component-bound}. So \(K_0\in\mathcal L\). The list is finite and effectively enumerable: bounded extension degree gives computable local discriminant exponent bounds at the finitely many allowed ramified places, and bounded global discriminant and degree allow effective Hermite--Minkowski enumeration, filtration by the \(K\)-embedding, Galois and ramification conditions. This type of finite extension enumeration is already used, for example, in \cite[\S3]{DasRajan}.
+
+For a good place \(v\), the permutation by \(\Frob_v\) on the regular representation of \(\Gal(L/K)\) has cycles of length \(f_v\), the residue degree in the actual Galois extension \(L/K\). Its eigenvalues are each \(f_v\)-th root of unity repeated \([L:K]/f_v\) times. Thus actual local tensor spectra of \(W\otimes R_L\) are computable from the original Frobenius polynomials and the residue degrees, with no labeling of conjugacy classes and no linear-disjointness assumption.
+
+Frobenius reciprocity gives an exact equality
+\[
+ \dim(W\otimes R_L)^{G_K}=\dim W^{G_L}.
+\]
+The Zariski closure of every finite-index subgroup of the actual Galois image contains \(G^\circ\) (the whole group is covered by finitely many translates of the subgroup closure, so the identity component is contained). Therefore the right side is at most \(\dim W^{G^\circ}\), with equality for \(L=K_0\). We have
+\begin{equation}\label{eq:max-invariants}
+ \dim W^{G^\circ}=\max_{L\in\mathcal L}\dim(W\otimes R_L)^{G_K}.
+\end{equation}
+Each term is an exact output of Proposition~\ref{prop:integer-pole}. The maximum-over-fields principle for potential invariants is classical; Long~\cite[\S3, Thm.\ 4]{Long} explicitly obtains it for semisimplified cohomological representations and describes the actual finite-image factor field. Here we use a uniform candidate degree bound and compute each term directly through a regular Artin tensor on the original field. The representation degrees are bounded by \(\dim(W)L(n,d)\), independently of the number of candidates, so all prime-norm bounds may be taken uniformly for the common conductor controls. This proves the assertion.
+\end{proof}
+
+If full actual local reciprocity and conductor controls hold, the conductors of the regular Artin representations are discriminants of the bounded-degree candidates, with fixed-power ramification-support bounds. Local tensor-conductor inequalities as above give a common polynomial conductor parameter from the original quantities under the specified hypotheses. The overall field-enumeration running time is not asserted to be polynomial. The maximum in \eqref{eq:max-invariants} recovers an integer; it does not identify which candidate is the actual connected field, since equality can occur for other candidates. If a finite quotient with kernel closure equal to \(G^\circ\) is already supplied, one regular tensor suffices and the enumeration may be omitted.
+
+\begin{corollary}[Connected semisimple dimension data]
+Suppose the actual \(G^\circ\) is semisimple and the fixed finite dimension-data tensor constructions satisfy the hypotheses of Theorem~\ref{thm:connected-invariants}. Then one obtains the Lie algebra of \(G^\circ\) from finite Frobenius data, and in the case where \(V|_{G^\circ}\) is irreducible, the abstract pair \((G^\circ,V)\), under the same controls.
+\end{corollary}
+\begin{proof}
+Larsen--Pink \cite[Thms.\ 1, 2 and \S5]{LP1} prove that these dimension data determine the Lie algebra, and the pair in the irreducible case, and that a finite amount suffices. Their last proposition in \S5 also extends Lie-algebra uniqueness to the disconnected semisimple case. These are prior algebraic uniqueness results, not conclusions first obtained by the present filter. For fixed \(n\), there is a computable finite family of faithful semisimple candidate pairs: the Lie algebra has bounded dimension, and simple highest-weight coefficients of each irreducible summand are at most \(n-1\), as is seen on each simple-root \(\mathfrak{sl}_2\) string. The relevant central quotient is the kernel of the representation of the simply connected cover. Weyl characters determine the dimension data for each candidate. Enumerate Schur Laurent tests until candidates with different Lie algebras (or different pairs in the irreducible case) are separated; Larsen--Pink ensures termination. Theorem~\ref{thm:connected-invariants} computes the required integer dimensions from the specified finite Frobenius range. No uniqueness of general reducible pairs nor of arbitrary reductive root systems is claimed.
+\end{proof}
+
+The integer pole-order test uses existing Rankin--Selberg analytic bounds and detects finite tensor multiplicities, not prime-trace averages. Long~\cite[\S4, Thm.\ 6]{Long} already gives a finite numerical interval for such an integer in a cohomological setting using a logarithmic-derivative explicit formula with Hasse--Weil and Riemann hypothesis assumptions. We do not claim priority for integer pole detection itself; the analytic feature here is the complete-Euler-coefficient Mellin filter with a polynomial-conductor cutoff, under the explicit reciprocity and local controls and without a GRH assumption. The connected-invariant application combines that filter with bounded actual component order and finite ramification-bounded fields. Its finite-group argument and field enumeration use classical tools. It is independent of the actual unknown component-field labeling, but relies on the explicit finite-layer reciprocity assumptions for all the specified regular Artin tensors. It does not construct Hodge or Tate cycles or reconstruct an arbitrary full disconnected group.
+
+\section{Scope and prior results}
+The analytic filter compares full Satake multisets for genuinely specified finite-layer constituents. It never deduces effective ramified Euler estimates from a bare unramified correspondence. No exceptional-zero-free region is required, but the explicit local and conductor hypotheses cannot be discarded. We credit the underlying Rankin--Selberg estimates, power-character algebra, canonical torus and dimension-data results to the preceding literature. What is combined here is a conditional effective finite relation filter, its use for powered polynomials and finite formal-character containment tests, and an exact integer pole-order procedure for connected invariants through regular Artin tensors. The component-degree and maximum principles have precedents as detailed above. The distinctive proposed analytic interface is a complete-Euler-coefficient polynomial-conductor cutoff using Brumley's effective bounds, with explicit finite-layer reciprocity and bad-root controls. Whether an equivalent analytic comparison already appears in the literature is a priority question beyond the proof; no first-publication claim is made.
+
+
+\par\medskip
+\noindent\textbf{Research snapshot and disclosure.}
+This research manuscript was prepared primarily using generative AI.
+It is provided for inspection and independent verification. It has not
+received human peer review. No priority claim, human authorship
+attestation, or unrestricted validity beyond the stated hypotheses
+is made. See the collection index for scope and related snapshots.
+\par\medskip
+\begin{thebibliography}{99}\small\setlength{\itemsep}{0pt}
+\bibitem{Brumley} F. Brumley, \emph{Effective multiplicity one on \(\GL_n\) and narrow zero-free regions for Rankin--Selberg \(L\)-functions}, Amer. J. Math. 128 (2006), 1455--1474. Theorems 3, 5, 7; equations (8), (10), (21). \href{https://doi.org/10.1353/ajm.2006.0042}{DOI}.
+\bibitem{Chen} W. Chen, \emph{Point counts, Frobenius powers and isogenies of abelian varieties}, preprint (2026), \href{https://hexagonmath.org/pdf/2612.04878v1}{hexagon:2612.04878v1}, Proposition 2.2.
+\bibitem{DasRajan} P. Das and C. S. Rajan, \emph{Finiteness theorems for potentially equivalent Galois representations: extension of Faltings' finiteness criteria}, \href{https://arxiv.org/abs/2012.15598}{arXiv:2012.15598v2}, Lemma 3, Theorems 4, 7, Corollary 8.
+\bibitem{Long} C. D. Long, \emph{Counting Artin constituents and certifying algebraic cycles}, preprint (2026), \href{https://hexagonmath.org/pdf/2612.12993v1}{hexagon:2612.12993v1}, \S\S3--4, Theorems 4, 6.
+\bibitem{LP1} M. Larsen and R. Pink, \emph{Determining representations from invariant dimensions}, Invent. Math. 102 (1990), 377--398, Theorems 1--3 and \S5.
+\bibitem{MayleWang} J. Mayle and T. Wang, \emph{An effective open image theorem for products of principally polarized abelian varieties}, J. Number Theory 274 (2025), 140--179. \href{https://arxiv.org/abs/2212.11472}{arXiv:2212.11472}.
+\bibitem{Pink} R. Pink, \emph{\(\ell\)-adic algebraic monodromy groups, cocharacters, and the Mumford--Tate conjecture}, J. Reine Angew. Math. 495 (1998), 187--237, Theorems 3.18, 5.10.
+\bibitem{Rojas} A. Rojas-Le\'on, \emph{An effective criterion for finite monodromy of \(\ell\)-adic sheaves}, \href{https://arxiv.org/abs/2207.07155}{arXiv:2207.07155}, Theorem 4, Proposition 2.
+\bibitem{Zarhin} Y. G. Zarhin, \emph{Abelian varieties without homotheties}, Math. Res. Lett. 14 (2007), 157--164. \href{https://arxiv.org/abs/math/0606422}{arXiv:math/0606422}.
+\bibitem{Zywina} D. Zywina, \emph{Determining monodromy groups of abelian varieties}, \href{https://arxiv.org/abs/2009.07441}{arXiv:2009.07441}, Theorem 1.1, Proposition 3.2, Remark 1.15.
+\end{thebibliography}
+\end{document}

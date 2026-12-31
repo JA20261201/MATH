@@ -1,0 +1,1832 @@
+% Research snapshot, 31 December 2026.
+% Prepared primarily using generative AI for independent inspection.
+% Not human-peer-reviewed. No priority or human authorship attestation claim.
+% See INDEX.md for assumptions, overlap, and supersession status.
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=26mm,top=26mm,bottom=26mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr}
+\definecolor{ink}{RGB}{25,62,80}
+\definecolor{linkblue}{RGB}{13,83,111}
+\usepackage[colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue,
+ pdftitle={Disconnected monodromy from original-base reciprocity},pdfauthor={}]{hyperref}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\parskip}{1.5pt}
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Disconnected monodromy}}
+\fancyhead[R]{\small\color{ink}Working paper \enspace / \enspace \thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\qbar}{\overline{\Q}}
+\newcommand{\Fr}{\mathrm{Fr}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Gal}{\mathrm{Gal}}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\Nm}{\mathrm N}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\Rep}{\operatorname{Rep}}
+\newcommand{\Out}{\operatorname{Out}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\Tp}{\mathsf T^+}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cZ}{\mathcal Z}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\small\color{ink}\textsc{Arithmetic geometry}\hfill Working manuscript}
+\par\smallskip\noindent{\color{ink}\rule{\linewidth}{0.6pt}}
+\begin{center}
+{\LARGE\bfseries\color{ink} Disconnected monodromy from\\[3pt]
+reciprocity over the original field\par}
+\vspace{5pt}
+{\large All-open representation diagrams and central reconstruction\par}
+\end{center}
+
+\begin{abstract}
+Under actual original-base cuspidal reciprocity with
+exact retained-good matching for genuine pure tensor words
+with finite Artin factors, we compare the positive
+$\lambda$-semirings on \emph{all} finite extensions of a
+number field, not only the common connectedness field.
+In particular the extension need not be normal or have
+connected monodromy. A finite character with assigned
+fractional root-of-unity phases separates the different
+residue-degree cycles of an induced polynomial; actual
+irreducible labels and every restriction, conjugation and
+exterior-power operation are transported without reciprocity
+over the auxiliary fields.
+We apply Drinfeld's all-open reconstruction theorem and
+Tate's cohomological vanishing to semisimple-product
+neutral groups. For general reductive neutral groups, a
+highest-weight bridge through the adjoint quotient
+identifies all invariant central character extensions.
+We then reconstruct the full disconnected group if the
+center character group has a permutation cyclic basis,
+including finite cyclic summands, or if the action image
+on the center has cyclic Sylow subgroups. The reconstruction
+preserves the actual tautological representation and
+thus gives geometric conjugacy, not only connected root
+data or abstract group isomorphism. A coprime descent
+argument also permits mixed subgroup criteria.
+We make no assertion of a common rational or integral
+form, nor a general reconstruction for arbitrary centers.
+\end{abstract}
+
+\section{The problem and the comparison input}
+
+Let $K$ be a number field and write $\Pi=G_K$, with
+one fixed algebraic closure. Let $(M_i)_i$ be a tuple of
+actual semisimple pure compatible families, with common
+algebraic good characteristic polynomials over a finite
+coefficient field $E_0$, finite bad support, and the usual
+geometric conditions on their actual realizations. Set
+\[
+                     V=\bigoplus_i M_i,\qquad n=\dim V>0.
+\]
+The weights of the different $M_i$ may be different.
+A pure word consists of mixed tensor products in the
+original families, their duals and unit, allowing direct
+sums within the same weight and arbitrary actual finite
+Artin tensor factors of weight zero. Its simple constituents
+are actual representation-theoretic subobjects, not
+conjectural motives or formal differences.
+The original families have all relevant coefficient
+comparisons, with a common designated embedding of $E_0$
+and consistent re-embedding of the finite Artin data.
+
+At each comparison $\lambda$ write
+\[
+ G_\lambda=\overline{\rho_{V,\lambda}(\Pi)}^{\,\mathrm{Zar}},
+ \qquad H_\lambda=G_\lambda^\circ.
+\]
+The identity groups are reductive by semisimplicity.
+The common connectedness field $L/K$ and its actual
+finite quotient $\Gamma_0=\Gal(L/K)$ identify
+$\pi_0(G_\lambda)$ in each realization; we take the
+usual compatible-system connectedness theorem
+\cite{Serre,LP} or the actual row transport of
+\cite{Connected}. We will use $\Pi$ itself, not just
+$\Gamma_0$, as component marking.
+
+The hypothesis on reciprocity is deliberately explicit.
+\begin{itemize}
+\item[($\Tp$)] For every required genuine pure $K$ word
+with \emph{arbitrary actual finite Artin factors}, in
+each coefficient comparison every absolute irreducible
+constituent has an actual unitary cuspidal counterpart
+over $K$. The arithmetic good eigenvalues are its
+normalized spectra multiplied by $q_v^{w/2}$,
+where $w$ is the common pure weight of that word and
+$q_v=\Nm v$. The spectra match at \emph{every retained
+good} $K$-prime, outside the coefficient characteristic.
+Here retained-good means every prime outside the fixed
+known bad support of the original families at which all
+finite Artin factors of the word are unramified, and
+outside the coefficient characteristic. For extraction
+on an auxiliary field we also require the prime to be
+unramified in that extension. It is not an arbitrary
+varying cofinite subset of these primes.
+\end{itemize}
+In particular one can tensor an already Artin-containing
+word by $\Ind_{G_M}^{G_K}\chi$ for any required
+finite extension $M/K$ and finite-order character
+$\chi$ of $G_M$. These extra finite factors are genuine
+weight-zero Artin representations, for example in
+degree-zero cohomology of finite \'etale schemes.
+This is the exact retained-place version of the
+marker input of \cite{Connected}, with the scope enlarged
+to the indicated arbitrary finite factors.
+Cofinite matching alone does not justify exact
+targeted extraction at specified places.
+
+We do not infer an actual finite-dimensional cuspidal
+realization from a formal matching statement. The
+conditional theorem below uses the stipulated actual
+classical inputs over $K$ alone. No reciprocity over
+$L$, the eventual auxiliary fields, or a general
+automorphic base-change theorem is assumed.
+
+For an open subgroup $U\subset\Pi$ and comparison
+$\lambda$, define the actual augmented group
+\[
+      P_\lambda=G_\lambda\times_{\Gamma_0}\Pi,\qquad
+      P_{\lambda,U}=P_\lambda\times_\Pi U ,
+\]
+with the second factors regarded as proconstant algebraic
+groups. The connected part is $H_\lambda$ and the
+component group is the \emph{full} $\Pi$. Let
+$\cK_\lambda(U)=K^+(P_{\lambda,U})$ denote the positive
+Grothendieck semiring of representations, with its
+exterior-power $\lambda$-operations. The finite
+Artin semiring $K^+(U)$ is marked in it.
+
+\begin{theorem}[All-open comparison]\label{thm:allopen}
+Under $\Tp$ the objects $\cK_\lambda(U)$ are
+coherently identified for all open subgroups $U$,
+including nonnormal ones. The identification preserves
+the actual simple labels and all sums, products, duals,
+exterior powers, restrictions and conjugation maps, and
+fixes the marked finite Artin representations. It
+preserves $V|_U$.
+
+For each finite list of actual rows these identifications
+give exact common Frobenius polynomials at the retained
+good places of the corresponding finite extension
+outside the respective coefficient characteristics,
+with the extension's finite ramification support
+allowed in the excluded set.
+\end{theorem}
+
+The all-open diagram is stronger than the connected
+based semiring or independence of dimension data.
+For example, a row of $P_{\lambda,U}$ may be
+irreducible but not Lie-irreducible, and two rows
+need not be distinguished by split Frobenius alone.
+We will prove Theorem~\ref{thm:allopen} in
+Sections~\ref{sec:graph}--\ref{sec:maps}.
+
+Here is a geometric independence application of
+this diagram, with several alternative hypotheses
+on the actual neutral group.
+
+\begin{theorem}[Full geometric monodromy]\label{thm:main}
+Identify the common neutral connected reductive group
+$H$ and the marked $\Pi$ outer action via
+Theorem~\ref{thm:allopen} and connected semiring
+reconstruction. Under $\Tp$, the full algebraic
+monodromy groups $G_\lambda$ are geometrically
+conjugate in the tracked representation $V$,
+preserving the actual component marking, in each of
+the following cases:
+\begin{enumerate}
+\item $H$ is a product of almost-simple semisimple groups.
+\item The center character group $X^*(Z(H))$ is a direct
+sum of finitely many nonzero cyclic groups, with
+specified generators permuted by $\Pi$. Infinite
+cyclic summands are allowed. In particular this
+holds if the action on $Z(H)$ is trivial, even when
+the outer Dynkin action is nontrivial. An equivariant direct
+summand of such a cyclic permutation group also suffices
+(Corollary~\ref{cor:summand}).
+\item The finite image of $\Pi$ acting on $Z(H)$
+has cyclic Sylow subgroups.
+\end{enumerate}
+More generally the same conclusion holds if restricted
+all-open diagrams on a finite collection of open
+subgroups admit realizing isomorphisms and their
+indices have greatest common divisor one
+(Theorem~\ref{thm:coprime}).
+
+In case (1) there is a realizing augmented
+isomorphism, unique modulo neutral inner
+conjugation, by Drinfeld. Our reconstruction in
+(2)--(3) also realizes every prescribed open-subgroup
+label, and not just the abstract group.
+The coprime assertion is an existence statement.
+\end{theorem}
+
+In (2)--(3) the neutral group may have a disconnected
+center and a nontrivial finite intersection of its
+center and derived group. In particular the proof is
+not restricted to neutral groups of the form direct
+product of a torus and a semisimple group. We do not
+claim these hypotheses on arbitrary centers or that
+a semiring diagram is itself a full Tannakian fibre
+functor without further conditions.
+
+The distinction with Serre's common rational form
+problem is essential. Geometric conjugacy means
+after passing to algebraically closed comparison
+fields. A single number-field form realizing the
+groups over their original local coefficient fields,
+or a model of their integral images, is considerably
+stronger. Hui \cite[Main Theorems I--II, Theorem~1.6
+and Section~4]{Hui} treats important rationality cases
+with explicit further conditions; we do not claim to
+remove the local inner-form and globalization issues.
+
+\section{The actual augmented group}\label{sec:graph}
+
+\begin{lemma}
+The map $\Pi\to P_\lambda$, $g\mapsto(\rho_{V,\lambda}(g),g)$,
+has Zariski-dense image at every finite-type stage,
+and likewise for its restriction to every $U$.
+Every actual simple type of $P_{\lambda,U}$ occurs
+in the restriction of a genuine pure $K$ word with
+a finite Artin factor.
+\end{lemma}
+\begin{proof}
+A cofinal set of finite levels has the form
+$G_\lambda\times_{\Gamma_0}(\Pi/N)$ for $N$ open
+normal contained in the connectedness kernel.
+The image of $N$ in $H_\lambda$ is Zariski
+dense, since it is a finite-index subgroup of a
+group with connected closure. Over every element
+of $\Pi/N$ choose an actual Galois lift. The
+translate of the dense $N$-image fills the
+corresponding component. For $U$ use $N$ also
+contained in the core of $U$, so the argument
+works irrespective of normality of $U$.
+
+Any finite-dimensional algebraic representation
+of $P_{\lambda,U}$ factors at a finite-type stage.
+The original faithful $V|_U$ and the restriction
+of a finite regular Artin representation of $\Pi/N$
+together faithfully embed this stage.
+Matrix-coefficient generation in characteristic
+zero then places every simple representation in
+mixed tensor words of their direct sum. Expanding
+these into pure words in the $M_i$, their duals
+and the finite regular representation proves the
+assertion. Restriction to an open subgroup and
+the joint finite graph preserve semisimplicity;
+the direct sum of the original simple factors and
+finite factors is a faithful completely reducible
+module of the finite-stage reductive group.
+\end{proof}
+
+This graph construction is useful because it remembers
+which finite Galois quotient and character is being
+considered. Drinfeld's theorem requires the \emph{full}
+profinite component group and its actual marks.
+Replacing it by $\Gamma_0$ would incorrectly
+require the vanishing of scalar obstructions for
+that finite group, which is not true in general.
+
+\section{Arbitrary finite extensions and fractional phases}
+\label{sec:phases}
+
+Fix $U=G_M$ with $M/K$ finite, degree $d$. The field
+$M$ need not be normal and its actual algebraic
+monodromy group need not be connected.
+Fix a finite list of genuine enclosing pure $K$ words
+and two comparisons. Enlarge $V$ to $V'$ by the
+necessary finite regular Artin factors, so every
+mother-word root is a Laurent monomial in the roots
+of its common good polynomial, of rank $n'$ over
+a finite coefficient field $E_0'$. Every splitting
+field at a good prime has degree over $\Q$ at most
+\[
+                       D=[E_0':\Q]\,n'!.
+\]
+This bound is for the fixed finite word list; it
+need not be uniform over all open subgroups.
+Choose an odd prime $r>d$ with $r-1>D$, and a common
+primitive $r$-th root of unity $\zeta$.
+
+\begin{lemma}[Finite marker and irreducible induction]
+\label{lem:mark}
+Choose a fresh $K$-prime $v_0$ split completely in
+the normal closure of $M/K$, avoiding the finite
+bad and comparison sets, and prescribe distinct
+unramified $\mu_r$-phases at its $d$ places in $M$.
+At any other finite set of retained good primes
+$v$, one may simultaneously prescribe the marker
+unramified at every $w\mid v$, with
+\[
+                 \chi(\Fr_w)=\zeta^{f_w b_w},
+        \qquad f_w=f(w/v),
+\]
+where the $b_w\in\F_r$ are distinct for the places
+above each fixed $v$. These prescriptions admit
+one actual finite-order character $\chi$ of $U$.
+
+For distinct actual simple $U$-types $W$ in the
+finite list, the induced objects
+\[
+                Y_W=\Ind_U^\Pi(W\otimes\chi)
+\]
+are distinct actual simple $\Pi$-representations.
+Their occurrences in the enclosing pure word
+$M_0\otimes\Ind_U^\Pi\chi$ have exactly the
+occurrence multiplicities of $W$ in $M_0|_U$.
+\end{lemma}
+
+\begin{proof}
+The finite local characters are actual
+unramified characters at the indicated places.
+The odd-order Grunwald--Wang theorem
+\cite[Theorem~2.2]{Wang} gives the global $\chi$;
+there is no special even-order obstruction.
+We may require a nontrivial phase at $v_0$
+if $d=1$. At a residue-degree $f_w$ the
+preassigned factor $f_w$ is invertible modulo
+$r$ since $f_w\le d$.
+
+For Mackey's irreducibility test choose any
+nonidentity double coset represented by $t\notin U$.
+One actual Frobenius $h$ above $v_0$ belongs to
+the normal core of $U$, so it and its conjugates
+lie in the relevant intersection of conjugate
+subgroups. The two embedding cosets are different
+and hence correspond to different places of $M$
+above the split $v_0$. Their $\chi$-phases are
+distinct. On either side every unmarked eigenvalue
+on that Frobenius is a Laurent monomial in the
+common $V'(\Fr_{v_0})$ roots. An equality
+between two roots of the differently marked
+spectra would put a nontrivial $r$-th root of
+unity in this splitting field, impossible by
+$r-1>D$. Therefore any intertwiner on that
+intersection vanishes: its value would have
+to map between generalized eigenspaces with
+disjoint spectra. This does not use irreducibility
+of the intersection restrictions.
+
+In the identity double coset the Hom term is
+$\Hom_U(W,W')$, giving dimension one if the
+simple types agree and zero otherwise.
+All induced representations are semisimple:
+restricting an irreducible representation to a
+finite-index normal subgroup is semisimple,
+as its simple submodules and their finitely
+many translates span; induction on the core
+and averaging over the finite quotient then
+give complete reducibility.
+Mackey's Hom formula proves the stated
+irreducibility and inequivalence.
+The projection formula gives the actual
+enclosing pure word and the occurrence
+multiplicities.
+\end{proof}
+
+The entire tagged mother word has a common good
+polynomial: its original factors are compatible, and its
+finite Artin factors are common. Apply $\Tp$ to the
+actual constituents. The corresponding isobaric sums
+have the same normalized good polynomials and hence
+identical multisets of cuspidal constituents, including
+multiplicity, by Jacquet--Shalika isobaric uniqueness
+\cite[Theorem~4.4]{JS}. This aligns the induced types
+across the two comparisons. Repeated or cross-word
+occurrences of the same type are matched as the same
+actual induced row. We now recover the individual
+uninduced spectra.
+
+\begin{proposition}[Fractional-phase extraction]
+\label{prop:fractional}
+At each of the prescribed retained good primes
+$v$, including nonsplit ones with unequal residue
+degrees, the marked induced polynomial of $Y_W$
+determines the actual $W(\Fr_w)$ polynomials
+at every $w\mid v$. No connectedness or normality
+hypothesis on $M/K$ is needed.
+\end{proposition}
+\begin{proof}
+We use determinant convention $P(T)=\det(1-T\Fr)$
+and discuss inverse roots, namely the actual
+eigenvalues. A Frobenius at $v$ acts on the
+cosets with cycles indexed by the $w\mid v$,
+of lengths $f_w$. The product of maps around
+one cycle is the actual $\chi(\Fr_w)W(\Fr_w)$.
+Thus
+\begin{equation}\label{eq:ind}
+ P_{Y_W,v}(T)=
+       \prod_{w\mid v}\prod_j
+         \big(1-\chi(\Fr_w)\alpha_{w,j}T^{f_w}\big),
+\end{equation}
+where the $\alpha_{w,j}$ are the eigenvalues
+of $W(\Fr_w)$. This is an unramified Frobenius
+calculation; it is not a formula for arbitrary
+ramified Weil elements.
+
+Since $W$ is a constituent of $M_0|_U$,
+its unmarked eigenvalues at $w$ are among
+those of the enclosing word evaluated on
+the $f_w$-th power of a $K$ Frobenius, and
+lie in the original common splitting field
+$F_v$ of $V'$.
+The inverse roots belonging to the $w$-factor
+of \eqref{eq:ind} are
+\[
+                    \zeta^{b_w}\beta,
+                       \qquad \beta^{f_w}=\alpha_{w,j}.
+\]
+Use as a finite candidate sector for $w$
+all $\zeta^{b_w}$ times the $f_w$-th roots
+of the enclosing word eigenvalues at $w$.
+These sectors, known from the full mother
+polynomial and the finite prescriptions, are
+disjoint for distinct $w$. In fact if
+$\zeta^{b_w}\beta=\zeta^{b_{w'}}\beta'$,
+raise the quotient to $\operatorname{lcm}(f_w,f_{w'})$.
+The resulting unmarked powers belong to $F_v$,
+and the least common multiple is prime to $r$.
+Distinct $b_w$ would then put a nontrivial
+$r$-th root of unity in $F_v$, contrary to
+$r-1>D$. We need not assume that $F_v$
+already contains the fractional roots,
+nor define a root-of-unity part of an
+arbitrary algebraic eigenvalue.
+
+Extract the submultiset in the $w$ sector,
+remove its scalar $\zeta^{b_w}$, raise to
+$f_w$, and divide the multiplicities by $f_w$.
+Each nonzero $\alpha$ has $f_w$ distinct
+fractional roots, in characteristic zero.
+Thus this recovers exactly the wanted
+$W(\Fr_w)$ polynomial with its actual
+multiplicities, even with coincident
+unmarked values at different places.
+\end{proof}
+
+Finite character marking and induced spectral
+isolation have antecedents in Cornelissen et al.\
+\cite[Lemma~6.8, Proposition~9.1 and Section~10]{Cornelissen}
+and in \cite{Connected}, whose connected-domain
+case used equal residue degrees. The separate
+split witness here proves the Mackey test, while
+the local prescriptions at nonsplit targets
+use \emph{fractional} phases to distinguish
+unequal cycle lengths. Merely assigning distinct
+$\chi(\Fr_w)$ without the $f_w$ adjustment would
+not give the above separation.
+
+\section{Coherent labels and all diagram maps}\label{sec:maps}
+
+\begin{proof}[Proof of Theorem~\ref{thm:allopen}]
+In the two actual $U$ realizations, take a finite
+set of good places of $M$ distinguishing every
+pair of distinct actual simple types in the
+finite mother list, in either comparison.
+This is possible by ordinary Chebotarev:
+nonzero trace difference has a nonempty open
+nonvanishing locus, and semisimple characters
+distinguish actual simple representations.
+One may choose places of absolute residue degree
+one, since higher absolute degree contributes
+density zero. The underlying primes of $K$
+need not be completely split in $M$.
+In particular a list of split witnesses alone
+would not suffice for a disconnected restriction;
+finite twists can agree on its connected core.
+
+Take the underlying finite set of $K$-primes
+and prescribe the fractional phases at all
+places above them, along with the separate
+split witness of Lemma~\ref{lem:mark}.
+The actual induced rows match by $\Tp$ and
+cuspidal multiplicity one. Proposition~\ref{prop:fractional}
+recovers their uninduced profiles on that
+distinguishing set, determining a unique
+pairing of the actual $U$-types in the two
+comparisons. For any additional retained
+good target $w$, repeat with the reference
+distinguishing set held fixed and include
+all places above the new underlying prime.
+The same pairing is forced by the reference
+profiles and hence the matched $W(\Fr_w)$
+data agree there. There is no moving-tag
+exception at the selected targets, because
+each marker was prescribed unramified there.
+The fixed excluded support may include
+ramification of $M/K$ and the finite mother
+Artin factors. We assert no exact recovery
+above the ramified places of $M/K$ by
+the unramified induction formula.
+
+Enlarging the finite list of words and
+considering three comparisons gives consistency
+by the same character uniqueness. All actual
+simple $U$-types are covered by
+Lemma~\ref{lem:mark} and the graph lemma, so
+these comparisons identify the full positive
+semiring. Sums, products, duals and exterior
+powers are preserved: they are determined by the
+respective exact Frobenius spectra, and two
+semisimple representations within one
+comparison with those same good spectra
+are isomorphic. In particular this is a
+$\lambda$-semiring identification, not just
+an additive or Grothendieck group comparison.
+Induction along finite-index inclusions is
+then also identified by Frobenius reciprocity:
+the multiplicities of every simple target
+in an induced row are the multiplicities
+of the source row in the restriction of
+that target.
+
+For open $U_1,U_2$, and $\gamma\in\Pi$
+with $\gamma^{-1}U_2\gamma\subset U_1$,
+the restriction/conjugation map on actual
+representations is identified by Frobenius
+powers and conjugation of the underlying
+field embeddings outside the common finite
+excluded supports. Same-comparison character
+rigidity shows that it respects the above
+pairings. Thus all these maps are coherent.
+Finite actual Artin labels are matched with
+themselves by their designated complex
+characters, and the distinguished faithful
+$V|_U$ is matched by its original data.
+This proves the full marked diagram statement.
+Targets over one comparison characteristic,
+when needed for a group of comparisons,
+can be handled using an auxiliary actual
+comparison away from that characteristic.
+No claim of ramified local Weil--Deligne
+comparison is involved.
+\end{proof}
+
+\section{Drinfeld reconstruction and the adjoint quotient}
+\label{sec:drinfeld}
+
+For a profinite group $\Pi$, Drinfeld
+\cite[Sections~4.3.1--4.3.5]{Drinfeld}
+uses the category with objects the open
+subgroups $U\subset\Pi$ and morphisms
+$U_1\to U_2$ indexed by $\Pi$-equivariant
+maps $\Pi/U_2\to\Pi/U_1$, equivalently
+a coset $\gamma U_1$ with
+$\gamma^{-1}U_2\gamma\subset U_1$.
+For a pro-semisimple group $P$ marked over
+$\Pi=\pi_0(P)$ his functor is
+\[
+      U\longmapsto K^+(P\times_\Pi U),
+          \qquad K^+(U)\longrightarrow K^+(P\times_\Pi U).
+\]
+The values are positive $\lambda$-semirings
+and the maps are conjugated restrictions.
+This is exactly the diagram in
+Theorem~\ref{thm:allopen}, not just its
+value at $\Pi$ or on normal subgroups.
+
+Drinfeld's Theorem~4.3.7 is fully faithful
+on the specified subcategory of augmented
+groups with neutral connected group a product
+of almost-simple groups and an extra scalar
+cohomological criterion.
+If $\nu$ denotes the extension class of the
+pinning-preserving group by the center $Z$,
+then for every open $U$ each $U$-invariant
+character $\chi$ of $Z$ must push $\nu$ to zero
+in $H^2(U,k^\times)$.
+Here $U=G_M$ is an absolute number-field
+Galois group. Tate's theorem
+\cite[Theorem~2.1.1]{Patrikis} gives
+\begin{equation}\label{eq:tate}
+                        H^2(U,\Q/\Z)=0 .
+\end{equation}
+The scalar group $k^\times$ with discrete trivial
+action has torsion $\mu_\infty\cong\Q/\Z$;
+the quotient is uniquely divisible and has
+vanishing higher continuous profinite cohomology
+by finite averaging. Thus $H^2(U,k^\times)=0$.
+This is exactly the scalar condition required
+in Drinfeld (see his Remark~4.3.8). It does not
+imply vanishing with finite coefficients or
+vanishing of the original twisted
+center-valued class.
+
+We can therefore apply his theorem over
+the algebraically closed comparison field
+in Theorem~\ref{thm:main}(1). It gives a
+realizing isomorphism of the whole augmented
+groups preserving $V$, unique up to conjugation
+by the neutral group. The kernels of $V$
+correspond; quotienting by them gives
+the actual finite-type $G_\lambda$ and
+conjugacy in $\GL(V)$. This proves (1).
+
+For a general connected reductive $H$ use
+the connected diagram and KLV
+\cite[Theorem~1.2]{KLV} to identify the
+neutral groups, preserving labels and marked
+outer action. The all-open diagram restricts
+to the adjoint-neutral quotient $P_\lambda/Z(H)$:
+a row descends exactly when its neutral
+restriction is trivial on the center.
+This criterion is preserved by the
+connected labelled identification (one can
+read neutral types in the direct limit
+over smaller open subgroups).
+The new identity component $H/Z(H)$ is
+adjoint semisimple, hence a product of simple
+groups. Drinfeld thus identifies these
+adjoint-neutral quotient diagrams and
+groups over $\Pi$, even when he does not
+yet apply to the original $P_\lambda$.
+
+After identifying pinnings on $H$, write
+$Z=Z(H)$ including finite components. The
+pinned adjoint-neutral quotient is
+$(H/Z)\rtimes\Pi$ with the given pinned action,
+because inner automorphisms of $H/Z$ fixing
+a pinning are trivial, and the kernel of the
+pinning-preserving group over $\Pi$ is
+trivial for this quotient. In this identification
+the realizing isomorphism of the adjoint
+quotients can be chosen to be the identity
+on $H/Z$ and on $\Pi$; there is no residual
+change of component lift commuting with the
+adjoint group because it has trivial center.
+We will repeatedly use these matched adjoint
+rows and their canonical highest-weight-line
+extensions.
+
+\section{Invariant central characters and the highest-weight bridge}
+\label{sec:bridge}
+
+Work with two actual compared augmented groups
+$P_1,P_2$ with the same identified $H$ and
+marked pinned outer action. Let $E_i$ be the
+pinning-preserving subgroup of $P_i$ over $\Pi$.
+The usual pinned extension description is
+\begin{equation}\label{eq:pinned}
+       1\longrightarrow Z\longrightarrow E_i
+             \longrightarrow\Pi\longrightarrow1,\qquad
+       P_i=(E_i\ltimes H)/\{(z,z^{-1}):z\in Z\}.
+\end{equation}
+This is the reductive version of
+\cite[Section~2.2.7]{Drinfeld}.
+Indeed adjust any lift of a component by an
+inner automorphism of $H$ to preserve the
+pinning. The inner stabilizer of a pinning
+is the center, and the pinned automorphisms
+act by the specified outer action.
+This works also for a central torus:
+pinning is on the derived root data and
+conjugation still fixes the center on
+the connected group. Notation $E_i(U)$
+means the preimage of an open subgroup
+$U$ of $\Pi$.
+
+\begin{lemma}[Invariant scalar extensions]\label{lem:extend}
+Every $U$-invariant algebraic character $\chi$ of $Z$
+extends to an actual algebraic character
+$\xi$ of $E_i(U)$.
+\end{lemma}
+\begin{proof}
+Push out the cocycle from \eqref{eq:pinned}
+by $\chi$; the induced action on scalars is
+trivial. The class vanishes by \eqref{eq:tate}.
+More precisely the pinned extension is pulled
+back from a finite component extension, so
+the scalar cocycle factors through a finite
+quotient of $U$. Modulo a scalar coboundary
+one may take root-of-unity values, by the vanishing
+of cohomology of the uniquely divisible
+scalar quotient on finite groups. Continuous
+Tate vanishing kills the resulting cocycle by
+a locally constant root-of-unity cochain.
+This cochain has finite image and factors
+through a finite quotient, since $U$ is
+compact. Thus the splitting of the scalar
+pushout, and hence the desired character,
+is algebraic on a finite stage.
+No splitting of the $Z$-extension is asserted.
+\end{proof}
+
+Let $T_H$ be the pinned maximal torus,
+$P=X^*(T_H)$ its character lattice, and
+$Q_{\rm rt}$ the root lattice (subgroup, not
+a coefficient field).
+The center character group is $P/Q_{\rm rt}$.
+Every $\chi\in X^*(Z)$ has a unique
+representative $\lambda_\chi\in P$ with
+dominant minuscule derived weight (including
+zero). To see this, restrict any representative
+to the full weight lattice of the derived
+root system. Each coset modulo roots has a
+unique such representative. Subtract the
+corresponding root-lattice displacement in
+$P$, and note that the root lattice injects
+into the derived weights. Uniqueness follows
+from the same injection. In particular, any
+pinned automorphism fixing $\chi$ fixes
+$\lambda_\chi$. This is the direct reductive
+extension of Drinfeld's semisimple
+Lemma~2.4.7.
+
+If $\lambda$ is any $U$-invariant dominant
+weight of central character $\chi$, write
+$W_\lambda$ for the corresponding $H$-irreducible.
+Its pinned $U$-intertwiners are canonically
+normalized by fixing a chosen highest weight
+vector. They are multiplicative by uniqueness.
+Using a character $\xi$ as in Lemma~\ref{lem:extend},
+one obtains an actual extension
+$W^{(i)}_{\lambda,\xi}$ of $W_\lambda$
+to $P_i(U)$: let $E_i(U)$ act by the
+pinned intertwiners times $\xi$.
+The diagonal kernel in \eqref{eq:pinned}
+acts trivially since $\xi|_Z=\chi$.
+It is irreducible as its neutral restriction
+is irreducible. Conversely every such
+multiplicity-one extension arises in
+this way, by Schur's lemma and the action
+on the highest line.
+
+\begin{theorem}[Central character transport]\label{thm:centerchars}
+For each open $U$, the actual all-open diagram
+canonically identifies the characters of $E_1(U)$
+and $E_2(U)$ over each $U$-invariant central
+character $\chi$. These identifications preserve
+multiplication, finite characters of $U$,
+restriction and conjugation.
+\end{theorem}
+
+\begin{proof}
+Match the actual irreducible
+$W^{(1)}_{\lambda_\chi,\xi}$ to its
+corresponding row, whose neutral restriction
+has the same simple type and multiplicity
+one. It therefore equals
+$W^{(2)}_{\lambda_\chi,\xi'}$ for some
+character $\xi'$ as above. This gives
+the proposed transport.
+
+We must show independence of the chosen invariant
+weight of central character $\chi$.
+Let $\lambda,\eta$ be any two such dominant
+weights. Then $\delta=\lambda-\eta$ lies
+in the $U$-invariant root lattice. Choose
+a sufficiently large positive multiple $\alpha$
+of the sum of the positive roots, and
+$\beta=\alpha+\delta$. Both are $U$-invariant
+dominant root-lattice weights with
+$\lambda+\alpha=\eta+\beta$.
+The central-trivial irreducibles $W_\alpha$,
+$W_\beta$ descend to $H/Z$. Their canonical
+pinned extensions with highest-line coefficient
+1 correspond via the adjoint reconstruction
+of Section~\ref{sec:drinfeld}.
+The Cartan highest constituent in
+\[
+     W^{(i)}_{\lambda,\xi}\otimes W^{(i)}_{\alpha,1}
+        \quad\hbox{and}\quad
+     W^{(i)}_{\eta,\xi}\otimes W^{(i)}_{\beta,1}
+\]
+has the same weight $\lambda+\alpha=\eta+\beta$,
+multiplicity one, and highest-line character $\xi$.
+Since these actual highest constituents are
+identified by the diagram, the transferred
+character $\xi'$ is independent of whether
+$\lambda$ or $\eta$ was used. In particular
+this argument does not assert that all
+multiplicity spaces in a tensor product have
+trivial pinned action. It uses only the
+multiplicity-one highest line.
+
+For two central characters and their extensions,
+the Cartan constituent of the tensor product
+has highest-line character the product.
+The established independence gives multiplicativity
+of the transported characters. Restriction to
+a smaller open subgroup uses the same extension
+and weight there; conjugation uses the conjugate
+weight. Independence again makes the maps
+coherent. With central character zero and
+highest weight zero this is exactly the fixed
+finite Artin-character marking. This proves
+all assertions.
+\end{proof}
+
+We record two useful consequences.
+
+\begin{lemma}[From a center-extension isomorphism to all labels]
+\label{lem:recover}
+Suppose an isomorphism $E_1\cong E_2$ over $\Pi$
+and $Z$ realizes the transports of
+Theorem~\ref{thm:centerchars} at all open subgroups.
+Then the induced isomorphism of $P_1,P_2$ in
+\eqref{eq:pinned} realizes the entire all-open
+$\lambda$-diagram, including $V$.
+\end{lemma}
+\begin{proof}
+For an actual simple $Y$ of $P_i(U)$, its neutral
+$H$-isotypic types form one orbit under $U$.
+Choose the highest weight $\lambda$ of one
+type and its open stabilizer $U_\lambda$.
+Its isotypic subspace $X$ is irreducible
+over $P_i(U_\lambda)$, and induction
+reconstructs $Y$. The central character
+$\chi$ of $\lambda$ is invariant under
+$U_\lambda$. Take the extension
+$W^{(i)}_{\lambda,\xi}$ there with $\xi$ from
+Lemma~\ref{lem:extend}. The multiplicity space
+\[
+                \Hom_H(W^{(i)}_{\lambda,\xi},X)
+\]
+is a genuine finite Artin irreducible of
+$U_\lambda$: the action of $H$ is trivial,
+and an algebraic representation of a
+proconstant group factors through a finite
+quotient. Its tensor product with the
+extension is $X$. Both the extension
+(via the transported $\xi$ and pinned
+identification) and the finite multiplicity
+representation match. Induction and tensor
+labels therefore give exactly the designated
+$Y$ on the other side. This works for all
+open $U$ and hence for $V$ itself.
+\end{proof}
+
+\begin{lemma}[Central quotient reconstruction]
+\label{lem:centralquotient}
+Write $(U-1)Z$ for the closed subgroup of
+the diagonalizable group $Z$ generated by
+$u(z)z^{-1}$, $u\in U$, and put
+$Z_U=Z/(U-1)Z$. The transported characters
+of Theorem~\ref{thm:centerchars} identify
+the central extensions
+\[
+         E_1(U)/(U-1)Z\ \cong\ E_2(U)/(U-1)Z
+\]
+over $U$ and $Z_U$, coherently with every
+restriction (followed by the corresponding
+central quotient) and conjugation.
+\end{lemma}
+\begin{proof}
+For a central extension $C_i$ of $U$ by
+$Z_U$, the group of algebraic characters
+$A_i$ of $C_i$ fits into the exact sequence
+\[
+ 0\longrightarrow B_U\longrightarrow A_i
+      \longrightarrow X^*(Z_U)\longrightarrow0,
+ \qquad B_U=\Hom_{\rm fin}(U,k^\times).
+\]
+Surjectivity is precisely Lemma~\ref{lem:extend}
+for characters trivial on $(U-1)Z$.
+Let $D(A)$ be the diagonalizable group for an
+abstract abelian character group $A$.
+The natural evaluation map identifies
+\[
+             C_i\ \cong\ U\times_{D(B_U)}D(A_i)
+\]
+by identity on the quotient $U$ and the
+common diagonalizable kernel $Z_U$ (dualize
+the exact sequence). This is an isomorphism
+on group schemes, or on every sufficiently
+large finite stage over the finite type
+kernel; on a fixed fibre it is an isomorphism
+of translated $Z_U$-torsors. Theorem~\ref{thm:centerchars}
+identifies the character sequence, preserving
+the finite evaluation data and central
+characters. Hence it gives the asserted
+central quotient isomorphisms. Naturality
+follows from its restriction and conjugation
+compatibility; conjugation by alternate lifts
+of a quotient element differs by conjugation
+by $Z$, which is trivial in the indicated
+target central quotient.
+\end{proof}
+
+In particular if the center action is trivial,
+take $U=\Pi$ in Lemma~\ref{lem:centralquotient}:
+it already identifies the full pinned
+extensions $E_i$. Lemma~\ref{lem:recover}
+proves full reconstruction with arbitrary
+neutral reductive group in this case, even
+if the Dynkin action is nontrivial.
+The next section includes this as a special
+case of an integral center character criterion.
+
+\section{Permutation cyclic character groups}\label{sec:perm}
+
+Suppose $X^*(Z)$ admits a basis of cyclic
+summands with specified generators $e_a$
+permuted by $\Pi$. Denote the finite index
+set of generators by $I$, and the order of
+$e_a$ by $m_a\in\{2,3,\ldots,\infty\}$.
+Zero summands are omitted. The order is
+constant on each orbit. The group $Z$ is
+therefore the independent product of the
+dual groups $\mu_{m_a}$ or $\Gm$.
+We will reconstruct its pinned extension
+explicitly, using the actual character
+transport above. Finite cyclic factors
+require a separate check: one cannot treat
+their exponents as ordinary integer
+coordinates without checking multiplicities.
+
+\begin{proposition}[Monomial extension coordinates]
+\label{prop:monomial}
+Under the permutation cyclic hypothesis the
+two pinned extensions $E_i$ admit an
+isomorphism over $\Pi$ and $Z$.
+\end{proposition}
+
+\begin{proof}
+For one representative $a_0$ of each orbit
+of $I$, let $\Pi_{a_0}$ be its open
+stabilizer. By Lemma~\ref{lem:extend}
+choose an extension $\xi_{1,a_0}$ of $e_{a_0}$
+over $E_1(\Pi_{a_0})$. Transport it by
+Theorem~\ref{thm:centerchars} to
+$\xi_{2,a_0}$. If its order $m$ on $Z$ is
+finite, the characters $\xi_{i,a_0}^m$
+descend to \emph{the same} finite character
+of $\Pi_{a_0}$, by multiplicativity and
+the finite-mark compatibility. There is
+no such condition when $m=\infty$.
+
+Choose the same coset representatives
+$\pi_a\in\Pi/\Pi_{a_0}$ carrying $a_0$
+to $a$, and lifts $g_{i,a}\in E_i$.
+Inducing $\xi_{i,a_0}$ to $E_i$ gives a
+monomial representation indexed by the
+orbit. For an element $e$ over $\pi$ its
+matrix sends line $a$ to line $\pi a$ with
+nonzero entry
+\[
+            x_{i,a}(e)=
+       \xi_{i,a_0}(g_{i,\pi a}^{-1} e g_{i,a}) .
+\]
+For $z\in Z$ this coordinate equals
+$e_a(z)$ in the chosen orientation of
+the character action. In each orbit the
+conjugated stabilizer characters agree across
+comparisons by Theorem~\ref{thm:centerchars};
+changing the lift within the same coset
+does not affect the conjugate rank-one
+character on its stabilizer, because that
+stabilizer fixes the relevant $e_a$.
+
+Use all these monomial representations and
+the marked $\pi$ together. They give a
+morphism into the common monomial group
+$(k^\times)^I\rtimes\Pi$ with the specified
+permutation action (one may write diagonal
+entries in source-indexed convention).
+For each finite $m=m_a$, its entries satisfy
+\begin{equation}\label{eq:powerconstraint}
+                    x_a(e)^m=d_a(\pi),
+\end{equation}
+where $d_a(\pi)$ evaluates the descended
+finite $\xi_{i,a_0}^m$ at
+$\pi_{\pi a}^{-1}\pi\pi_a$.
+These constraints coincide in the two
+comparisons; infinite-order coordinates
+are unconstrained. No extraction of
+geometric roots of Hecke characters is
+used here.
+
+Conversely fix any $\pi$ and one lift to
+$E_i$. Any tuple satisfying
+\eqref{eq:powerconstraint} differs from the
+coordinates of that lift by an independent
+tuple of $\mu_{m_a}$ for finite-order
+coordinates and $k^\times$ for the others.
+These are exactly the coordinates of $Z$,
+since the cyclic basis is a direct sum.
+Multiplying the lift by the appropriate
+element of $Z$ realizes the tuple.
+On each fibre the map is an isomorphism
+of translated $Z$-torsors, hence injective
+as well. These are algebraic maps on
+finite stages; choosing stages large enough
+for the finitely many $\xi$, cosets and
+constraints, then pulling back over
+$\Pi$, identifies both $E_i$ with the
+same subgroup of the monomial group.
+This proves the proposition on group
+schemes, not just a cardinality statement
+for a single finite quotient.
+\end{proof}
+
+An arbitrary extension isomorphism is not
+sufficient for our purpose. It must realize
+the given prescribed labels. The next
+argument uses an exterior power to recover
+norm characters, and is where independence
+of the cyclic summands matters.
+
+\begin{theorem}[Preservation of all labels]
+\label{thm:perm}
+The extension isomorphism of
+Proposition~\ref{prop:monomial} realizes the
+transport of all invariant central character
+extensions in Theorem~\ref{thm:centerchars}
+at every open subgroup. Thus it realizes the
+full $P_i$ diagram.
+\end{theorem}
+\begin{proof}
+Fix $U\subset\Pi$ open and a $U$-orbit
+$O\subset I$. For any $o\in O$ let
+$U_o=U\cap\Pi_o$. Define the product
+character of $E_i(U)$
+\[
+                  \nu_{i,O}(e)=\prod_{a\in O}x_{i,a}(e).
+\]
+The entries multiply under the monomial
+permutation, so the product on the
+$U$-orbit is a character. Its restriction to
+$Z$ is $\chi_O=\sum_{a\in O}e_a$.
+It is precisely the determinant of the
+monomial block of the restriction to the
+lines in $O$, divided by the sign of the
+finite permutation action of $U$ on $O$.
+The stabilizer line has character
+$\xi_{i,o}|_{E_i(U_o)}$, so this block
+is its ordinary monomial induction.
+In particular the coordinate isomorphism
+preserves $\nu_{i,O}$.
+
+To show that the actual representation
+labels identify this same character,
+we cannot simply treat $E_i$ as a
+quotient of $P_i$. Instead use the
+$U_o$-invariant neutral highest weight
+$\lambda_{e_o}$ and the actual extension
+$Y_i=W^{(i)}_{\lambda_{e_o},\xi_{i,o}|U_o}$
+on $P_i(U_o)$. These match by
+Theorem~\ref{thm:centerchars}.
+Induce to $P_i(U)$. On the neutral
+group this representation is the direct
+sum of exactly one copy of each of
+the conjugate $W_{\lambda_{e_a}}$,
+$a\in O$. Their central characters are
+the distinct generators $e_a$. Take
+its exterior power of degree $|O|$.
+
+Consider the neutral central character
+$\chi_O$ in that exterior power. If
+$n_a$ vectors are chosen from the
+summand of type $\lambda_{e_a}$, then
+\[
+            \sum_{a\in O} n_a=|O|,\qquad
+            n_a\equiv1\pmod {m_a}
+                     \quad (a\in O)
+\]
+for finite-order coordinates (equality
+$n_a=1$ for infinite ones).
+These conditions follow from the
+direct-sum cyclic basis, not from an
+ambiguous sum of weights in another
+presentation. Each finite $m_a\ge2$
+forces the nonnegative $n_a$ to be
+at least 1. The sum condition then
+forces $n_a=1$ for every $a$.
+Thus this central-character space is
+exactly the part taking one vector from
+each summand. Its largest weight
+\[
+                          \lambda_O=\sum_{a\in O}\lambda_{e_a}
+\]
+is a unique highest-weight Cartan constituent
+of multiplicity one. It is $U$-invariant.
+
+On its highest line, the pinned $E_i$
+action is the wedge of the highest
+lines from those summands. Pinned
+intertwiners preserve the chosen highest
+vectors, and the coset lifts give
+precisely the induced monomial action
+of the stabilizer character. Hence
+the scalar on this line is
+$\nu_{i,O}(e)$ times the finite
+permutation sign of $e\mapsto\pi$ on $O$.
+Twisting the constituent by the inverse
+of that actual finite sign character
+gives the actual multiplicity-one
+extension $W^{(i)}_{\lambda_O,\nu_{i,O}}$.
+The marked diagram preserves induction,
+exterior powers, its unique neutral
+highest constituent, and the finite
+sign character. It therefore matches
+this extension with its counterpart.
+Theorem~\ref{thm:centerchars} then
+identifies the character $\nu_{1,O}$
+with $\nu_{2,O}$, independently of the
+chosen neutral highest weight.
+
+Finally any $U$-invariant central
+character $\theta$ has an expression
+$\sum_O b_O\chi_O$ with coefficients
+constant on each $U$-orbit, modulo
+the common finite order where appropriate.
+Choose integer representatives $b_O$.
+The character $\prod_O\nu_{i,O}^{b_O}$
+extends $\theta$. It is preserved by
+both the coordinate isomorphism and
+the actual character transport, by
+multiplicativity. Any other extension
+of $\theta$ differs by a true finite
+character of $U$, which is marked
+and fixed. Hence the coordinate
+isomorphism realizes all the transported
+characters. Lemma~\ref{lem:recover}
+proves the full diagram assertion.
+\end{proof}
+
+This proves Theorem~\ref{thm:main}(2).
+The independent cyclic basis includes
+an arbitrary finite generation presentation
+when the action on the center is trivial.
+For nontrivial action this hypothesis
+is genuine: for instance inversion on
+a free cyclic character lattice is not
+such a permutation basis. The method
+does not require the finite center to split
+off from the derived group inside $H$;
+the bridge uses $X^*(T_H)/Q_{\rm rt}$
+of the actual group and the actual
+central finite orders.
+
+\section{Cyclic action on the center}\label{sec:cyclic}
+
+The cyclic-action case requires no permutation
+basis. We use a difference extension and a cyclic
+exterior-power trace test, then give a coprime
+transfer argument. This is a constructive way
+to realize the *prescribed* labels. Drinfeld's
+coarse-extension theorem
+\cite[Appendix~C, Proposition~C.2.3(a)]{Drinfeld}
+is close prior: its full faithfulness already
+holds for coarse extensions when the finite
+action image on the kernel has cyclic Sylow
+subgroups. We do not claim a new abstract finite
+group classification. Our proof works directly
+with the actual central character transport and
+its precise representation labels.
+
+\begin{lemma}[Difference extension and label criterion]
+\label{lem:diff}
+Define the difference extension of the two
+pinned extensions in \eqref{eq:pinned} by
+\[
+                    D=(E_1\times_\Pi E_2)/\Delta Z
+                                 \longrightarrow\Pi ,
+\]
+where $\Delta Z$ is the diagonal and the kernel
+is identified with $Z$ by first coordinate
+divided by second. A continuous finite-stage
+splitting of $D$ is an isomorphism $E_2\to E_1$
+over $\Pi$ and $Z$. For each open $U$ and
+$\chi\in X^*(Z)^U$, there is a character
+$q_U(\chi)$ on $D(U)$ extending $\chi$, given
+by the ratio of the matched highest-line
+characters from Theorem~\ref{thm:centerchars}.
+It is independent of their choice, additive
+in $\chi$, and restriction/conjugation compatible.
+
+The isomorphism of \eqref{eq:pinned} obtained
+from a splitting $b$ realizes the prescribed
+whole diagram if and only if
+\[
+           q_U(\chi)(b(u))=1
+       \quad\text{for all } U,\ \chi\in X^*(Z)^U,\ u\in U .
+\]
+The same criterion holds for a restricted diagram.
+\end{lemma}
+\begin{proof}
+The diagonal is normal since both actions
+on $Z$ agree. A section over $g$ represented
+by $[x,y]$ declares the second lift $y$ to
+map to the first $x$, independently of
+simultaneous multiplication by $Z$. The
+group law of a splitting is exactly the
+compatibility of these declarations with
+products. Conversely such an isomorphism
+gives this splitting.
+
+Choose matched $\xi_{i}$ on $E_i(U)$
+extending $\chi$, and set
+$q_U(\chi)([x,y])=\xi_1(x)/\xi_2(y)$.
+It is a character descending through
+$\Delta Z$; on the kernel it is $\chi$.
+Another choice differs by a finite
+character of $U$, the same in both
+comparisons, so the ratio is unchanged.
+The remaining naturality statements follow
+from Theorem~\ref{thm:centerchars}.
+The criterion is exactly preservation of
+all invariant-character extensions and
+hence of the whole diagram by
+Lemma~\ref{lem:recover}. In the other
+direction a realizing diagram isomorphism
+preserves the highest-line scalar by
+its action on the pinned representation.
+For a conjugated subgroup the same criterion
+holds on the conjugated splitting, since
+both lifts implement the prescribed
+conjugation maps on the diagrams, independently
+up to neutral inner changes.
+\end{proof}
+
+\begin{theorem}[Cyclic center action]\label{thm:cyclic}
+If the finite action image $\Delta$ of $\Pi$
+on $Z$ is cyclic, the pinned extensions have
+a realizing isomorphism. It induces the
+prescribed diagram. The outer action on
+the rest of the root datum need not be
+cyclic.
+\end{theorem}
+\begin{proof}
+Let $B=\ker(\Pi\to\Delta)$ and $d=|\Delta|$.
+The action on the entire center on $B$ is
+trivial. Section~\ref{sec:perm} gives a
+realizing splitting $b_B$ of $D(B)$,
+using any cyclic direct-sum presentation
+of the finitely generated abelian group
+$X^*(Z)$.
+Among splittings over $B$ fixing the
+neutral identification and component,
+this realizing splitting is unique:
+the ratio of two such splittings evaluated
+at $b\in B$ lies in $Z$ and is annihilated
+by every character of $Z$, by
+Lemma~\ref{lem:diff} with $U=B$.
+Consequently $b_B$ is equivariant for
+conjugation by elements of $D$ over $\Pi$:
+any conjugated splitting on this normal
+subgroup still realizes the same restricted
+diagram by its conjugation marking,
+so uniqueness applies. If $d=1$ the
+theorem is proved.
+
+Choose $g\in\Pi$ mapping to a generator
+of $\Delta$ and a lift $x=[x_1,x_2]\in D_g$.
+The lifts $x_i\in E_i$ act on $H$ by the
+same pinned automorphism $\alpha$.
+For $\chi\in X^*(Z)^\Pi$, the function
+$\chi\mapsto q_\Pi(\chi)(x)$ is a character
+of this invariant subgroup of the character
+lattice. Since $k^\times$ is divisible,
+extend its inverse from the subgroup
+to the whole finitely generated abelian
+character lattice (including torsion).
+Diagonalizable duality yields $z\in Z(k)$
+such that after replacing $x$ by $zx$,
+\begin{equation}\label{eq:generator}
+                   q_\Pi(\chi)(x)=1
+                      \quad(\chi\in X^*(Z)^\Pi).
+\end{equation}
+This adjustment leaves the established
+conjugation equivariance on $B$ intact.
+
+We must check proper stabilizers too,
+where more central characters are invariant.
+Let $\chi$ be arbitrary, let its orbit length
+under $\Delta$ be $j\mid d$, and put
+$U_\chi\subset\Pi$ equal to its stabilizer,
+the inverse image of the subgroup generated
+by the image of $g^j$.
+The canonical dominant representative
+$\lambda_\chi$ of Section~\ref{sec:bridge}
+has exactly the same stabilizer.
+Choose matched extensions $R_i$ of
+$W_{\lambda_\chi}$ on $P_i(U_\chi)$ via
+scalar Tate. Denote the highest-line scalar
+of the action of $x_i^j$ on $R_i$ by $a_i$.
+
+Consider the actual induced rows
+$I_i=\Ind_{P_i(U_\chi)}^{P_i}R_i$ and
+their exterior powers $\bigwedge^j I_i$.
+They correspond by the all-open diagram.
+The neutral decomposition of $I_i$ is
+the sum of $j$ distinct orbit types
+with highest weights
+$\lambda_\chi,\alpha\lambda_\chi,\ldots,
+\alpha^{j-1}\lambda_\chi$, one per slot;
+the orbit enumeration convention can be
+reversed without changing the argument.
+Their sum $\lambda_\Sigma$ is an invariant
+dominant weight under all of $\Pi$,
+because the canonical representative
+is equivariant and its orbit factors
+through the cyclic center action.
+Choose a matched extension $X_i$ of
+$W_{\lambda_\Sigma}$ to $P_i$.
+Its highest-line scalar $s_i$ on $x_i$
+is equal in the two comparisons by
+\eqref{eq:generator}.
+
+The actual finite representation
+\[
+                     F_i=\Hom_H(X_i,\bigwedge^j I_i)
+\]
+of $\Pi$ is the neutral-trivial part
+of $X_i^\vee\otimes\bigwedge^j I_i$.
+It is consequently matched, with its
+finite Artin character fixed. In particular
+its trace at the actual element $g\in\Pi$
+is equal in the two versions.
+
+Compute that trace by the multidegree
+counts $(n_0,\ldots,n_{j-1})$ of the
+exterior power on the neutral slots,
+with nonnegative counts summing to $j$.
+The operator $x_i$ acts on the Hom
+space by cyclic permutation of the
+count sectors, since the type of $X_i$
+is invariant. Every sector which is not
+fixed has zero trace contribution,
+independently of its Hom multiplicities.
+The sole fixed count sector has all
+$n_a=1$. It is the tensor product
+of the $j$ neutral types, with
+Cartan highest component $\lambda_\Sigma$
+of multiplicity one. Choose each slot
+highest vector by cyclic transport using
+$x_i$ from the first. The composite around
+the cycle is $x_i^j$ on the first
+slot, with scalar $a_i$ on its
+highest line. Thus the wedge of the
+$j$ highest vectors is multiplied by
+$(-1)^{j-1}a_i$, and its contribution
+on the Hom line is divided by $s_i$.
+We have obtained the exact nonzero trace
+\[
+                         \tr F_i(g)=(-1)^{j-1}a_i/s_i .
+\]
+Because $s_1=s_2$ and the finite Artin
+traces are identified, $a_1=a_2$.
+Equivalently
+\begin{equation}\label{eq:powers}
+                        q_{U_\chi}(\chi)(x^j)=1 .
+\end{equation}
+This exterior-power trace isolates the
+cyclic one-per-slot contribution, without
+assuming that a trace of an arbitrary
+pinned intertwiner at the identity is
+nonzero.
+
+For every $\chi$, its orbit length $j$
+divides $d$, so \eqref{eq:powers}
+and local necessity on $B$ imply
+\[
+                        x^d=b_B(g^d).
+\]
+Indeed $x^d$ and $b_B(g^d)$ are in
+the same fibre, and all $\chi$
+evaluate their ratio as one, by the
+power relation and restriction of
+$q_{U_\chi}(\chi)$ to $B$.
+Characters separate the whole
+diagonalizable center, including finite
+components.
+
+Together with the conjugation equivariance
+of $b_B$, this is the relation needed
+to glue a splitting of $D$ on $\Pi$:
+write each element uniquely as $g^ab_0$
+with $b_0\in B$, $0\le a<d$, and put
+\[
+                          b(g^ab_0)=x^a b_B(b_0).
+\]
+The conjugation relation and $d$-th
+power relation verify the group law.
+It is continuous finite-stage, since
+there are finitely many cosets and
+$b_B$ has that property.
+
+For any $U$ open, $\chi\in X^*(Z)^U$
+and $u=g^ab_0\in U$, its action on
+the center equals that of $g^a$;
+hence the orbit length $j$ of $\chi$
+divides $a$ (with $a=0$ handled by
+$b_B$). In $U_\chi$,
+$q_{U_\chi}(\chi)$ evaluates to one on
+$x^a$ by \eqref{eq:powers} and on
+$b_B(b_0)$ by local necessity. By
+restriction to $U\cap U_\chi$ this
+is exactly $q_U(\chi)(b(u))=1$.
+Lemma~\ref{lem:diff} gives the whole
+diagram as claimed.
+\end{proof}
+
+In the cyclic case uniqueness up to
+neutral inner conjugation also follows:
+after aligning $H$, two realizing
+splittings agree over $B$; their ratio
+on $g$ is annihilated by the invariant
+central characters, hence is in
+$(g-1)Z$ by duality of the character
+lattice. A central conjugation gives
+that ratio and fixes the entire
+$B$-splitting. Multiplicative generation
+by $g$ and $B$ then proves the claim.
+The existence argument above does not
+need global uniqueness in other cases.
+
+\section{Coprime descent of the actual diagram}
+\label{sec:coprime}
+
+We retain the full marked comparison, the
+identified neutral $H$, and the criterion
+of Lemma~\ref{lem:diff}. Suppose there
+are open subgroups with realizing local
+isomorphisms. It is not enough just to
+kill extension classes by restriction
+and corestriction: the global splitting
+must also realize every specified
+representation label. The following
+transfer controls these conditions.
+
+\begin{theorem}[Coprime descent]\label{thm:coprime}
+If the restricted diagrams over finitely
+many open subgroups $U_\ell$ admit
+realizing isomorphisms and
+$\gcd_\ell[\Pi:U_\ell]=1$, then the whole
+diagram admits a realizing isomorphism.
+No uniqueness is asserted.
+\end{theorem}
+\begin{proof}
+Arrange the local realizing isomorphisms
+to be identity on the marked neutral
+group by inner conjugation; they give
+realizing splittings of $D(U_\ell)$.
+
+For an integer $n$, let $nD$ denote
+the contracted $n$-th power of the
+extension by $Z$ (using its inverse if
+$n$ is negative, and the trivial
+extension when $n=0$). In coordinates
+with cocycle $c$, it has cocycle $c^n$.
+If $q=q_B(\chi)$ is a character of
+$D(B)$ with restriction $\chi$, the
+corresponding character $q^{[n]}$ on
+$(nD)(B)$ is defined by the product on
+contracted fibres. More explicitly
+if $q(z,g)=\chi(z)a(g)$ then
+$q^{[n]}(z,g)=\chi(z)a(g)^n$.
+It is a character because $\chi$
+is $B$-invariant and the new cocycle
+is $c^n$.
+Products of splittings of $nD$ and
+$mD$ in such coordinates give a
+splitting of $(n+m)D$, with the
+corresponding $q$-values multiplied.
+
+Fix one $U$ of index $n$ and a realizing
+splitting $b$ there. Select representatives
+$t_a$ for the left cosets $a\in\Pi/U$
+and lifts $d_a\in D$ of $t_a$. For
+$g\in\Pi$ put
+\[
+            v_{g,a}=
+       d_{ga}\,b(t_{ga}^{-1}g t_a)\,d_a^{-1}\in D_g .
+\]
+For $g,h\in\Pi$ one has exactly
+$v_{gh,a}=v_{g,ha}v_{h,a}$.
+Their contracted product over all $a$
+therefore defines a splitting of $nD$
+over $\Pi$: permutations of the factors
+have no effect in the contracted
+product. This is again continuous
+finite-stage.
+
+Take any open $B$ and
+$q=q_B(\chi)$ with $\chi$ invariant
+there. For $g\in B$, all $v_{g,a}$
+are over $g$, hence in $D(B)$.
+On a cycle of length $r$ of the
+action of $g$ on the cosets, their
+product in reverse traversal order
+telescopes to
+\[
+ v_{g,g^{r-1}a}\cdots v_{g,a}
+                    =d_a b(t_a^{-1}g^r t_a)d_a^{-1}.
+\]
+Its $q$-value is one by realizing
+necessity on the conjugated subgroup:
+$g^r\in B\cap t_a U t_a^{-1}$.
+Since $q$ is a character, multiplying
+over all cycles shows that the
+constructed splitting of $nD$ kills
+$q^{[n]}_B(\chi)$ for every $B,\chi$.
+There is no containment or normality
+condition between $B$ and $U$.
+
+Now choose integer B\'ezout
+coefficients for the indices of all
+the given open subgroups. Take the
+corresponding signed product of their
+contracted splittings. The result
+splits $D$ itself and kills every
+$q_B(\chi)$, by the product rule.
+Lemma~\ref{lem:diff} gives a realizing
+isomorphism of the full groups.
+\end{proof}
+
+Apply this to the preimages of the
+Sylow subgroups of the finite action
+image on $Z$. When they are cyclic,
+Theorem~\ref{thm:cyclic} realizes the
+restricted diagrams. Their indices
+have gcd one, proving
+Theorem~\ref{thm:main}(3).
+More generally each open subgroup in a
+coprime collection may satisfy a
+different available reconstruction
+criterion, for example a permutation
+center in one and cyclic center
+action in another. This transfers
+\emph{diagram-realizing} isomorphisms,
+not merely cohomology classes.
+
+The close algebraic antecedent is
+Drinfeld's Proposition C.2.3(a) for
+coarse extension data when the action
+image has cyclic Sylow subgroups
+\cite[Appendix~C]{Drinfeld}, with
+its stable-element and cyclic-extension
+arguments. Our explicit local transfer
+descent tracks every actual invariant
+highest-line label and admits mixed
+subgroup criteria. It does not assert
+new vanishing of center-valued $H^2$
+or a general reconstruction theorem
+from an arbitrary coarse extension
+datum.
+
+\begin{corollary}[Direct summands of permutation cyclic groups]
+\label{cor:summand}
+The hypothesis in Theorem~\ref{thm:main}(2) may be
+weakened to require that $X^*(Z)$ be an equivariant
+direct summand of a permutation direct sum of
+cyclic groups as in Section~\ref{sec:perm}.
+Finite and free summands are both allowed.
+\end{corollary}
+\begin{proof}
+Write $M=X^*(Z)$, and let $A$ be a larger
+permutation cyclic module with equivariant maps
+$p:A\to M$, $i:M\to A$, $pi=1$.
+Then $A=i(M)\oplus N$ where $N=\ker p$.
+Enlarge the \emph{difference extension}, not
+the geometric input, by the artificial split group
+$D(N)\rtimes\Pi$:
+\[
+                       D'=D\times_\Pi(D(N)\rtimes\Pi).
+\]
+Its kernel is the diagonalizable group $D(A)$.
+For a cyclic basis generator $e_a$ of $A$ and
+its open stabilizer $\Pi_a$, define the character
+on this enlarged extension over $\Pi_a$ by
+\[
+ q'_a(d,(z_N,g))=
+             q_{\Pi_a}(p(e_a))(d)
+                      \,(e_a-ip(e_a))(z_N).
+\]
+It restricts to $e_a$ on the kernel. The
+complementary character is invariant over the
+stabilizer, so this is indeed a character. For
+finite order $m_a$ it satisfies $(q'_a)^{m_a}=1$
+as a character, by additivity of the $q$-characters.
+These characters are conjugate along the basis
+orbits by naturality.
+
+Apply the monomial-coordinate construction of
+Proposition~\ref{prop:monomial} to this single
+extension and the $q'_a$. On finite-order
+coordinates the power constraints are now
+$x_a^{m_a}=1$; the independent kernel coordinates
+give every such monomial tuple. Hence the
+all-ones section of this split monomial group
+gives a splitting $b'$ of $D'$ such that
+$q'_a(b'(g))=1$ for $g\in\Pi_a$.
+Let $b$ be its projection onto $D$.
+
+For any $g\in\Pi$ let $B$ be the inverse image
+of the cyclic subgroup generated by its image
+in the finite action group on $A$.
+The action on $M$ over $B$ is cyclic, since
+$M$ is an equivariant summand. By
+Theorem~\ref{thm:cyclic} choose a local realizing
+splitting $l$ of $D(B)$ and enlarge it by
+the trivial complementary section to $l'$
+on $D'(B)$. Their ratio
+$z(h)=b'(h)l'(h)^{-1}\in D(A)$
+is a crossed homomorphism on $B$.
+For an orbit $O$ of $g$ on the cyclic
+basis, of length $r$, and $a\in O$,
+the element $g^r$ belongs to $\Pi_a\cap B$.
+Both $q'_a$ evaluations at the two sections
+there are one, by construction and local
+realizing necessity respectively. Thus
+$e_a(z(g^r))=1$; the crossed-homomorphism
+identity gives
+\[
+                         \prod_{a'\in O}e_{a'}(z(g))=1 .
+\]
+Orbit sums generate $A^g$, with coefficients
+modulo the finite order on a finite orbit.
+For any $\chi\in M$ fixed by $g$,
+$i(\chi)\in A^g$, so its evaluation on
+$z(g)$ is one. The projection of this
+ratio to $Z$ is therefore annihilated
+by $\chi$. Whenever $g\in U$ and
+$\chi\in M^U$, use that equality and
+the local necessity for $l$ on $U\cap B$
+to obtain $q_U(\chi)(b(g))=1$.
+Lemma~\ref{lem:diff} finishes the proof.
+No artificial geometric representation
+or new reciprocity probe has been inserted:
+the enlargement was only an algebraic
+difference extension.
+\end{proof}
+
+\section{Boundaries and consequences}
+
+The hypotheses of
+Theorem~\ref{thm:main} are genuine
+algebraic restrictions. In particular
+the general reductive analogue of
+Drinfeld's \emph{fully faithful} theorem
+is not invoked. His pro-reductive
+argument in \cite[Section~3.5]{Drinfeld}
+uses additional divisibility and
+character compatibility conditions
+in function-field arithmetic; a
+number-field rank-one geometric
+character need not have geometric
+roots of every order. Neither Tate
+scalar vanishing nor the above finite
+Artin construction provides such
+roots of, for example, the cyclotomic
+character.
+
+There are even abstract finite-stage
+counterexamples to unrestricted
+all-open reconstruction with nontrivial
+finite center action: a separate
+working construction
+\cite{Obstruction} uses a nonsplit
+alternating Frobenius pencil to give
+nonisomorphic groups with identical
+marked positive $\lambda$ diagrams.
+This is a warning about the algebraic
+information content of the diagram,
+not a counterexample from actual
+arithmetic compatible systems. Our
+positive statements do not include
+those arbitrary center actions.
+
+The conditional application here is
+to the geometric part of monodromy
+independence: actual full group
+conjugacy in the original representation
+under the stated neutral-group or
+center-action criteria.
+A common rational group form over
+the \emph{original} coefficient field
+is a different local-global descent
+problem. Even for fixed connected
+groups, inner forms may have different
+Tits classes; one cannot infer their
+global realization from a common
+complex root datum alone. See
+\cite{Hui}, especially the rigidity
+and local-global hypotheses in the
+main theorems and the discussion of
+remaining disconnected and reducible
+cases. We do not claim rational
+conjugacy, Mumford--Tate,
+or the identification of the monodromy
+group with algebraic cycles.
+
+The arithmetic diagram comparison in
+Theorem~\ref{thm:allopen} uses exact
+retained-good reciprocity over $K$
+only. It neither supplies bad-place
+Weil--Deligne data or integral images
+nor derives an affirmative answer
+from a bare formal or cofinite
+matching statement. In particular a
+general public reciprocity conjecture
+has not been verified here. The
+algebraic reconstruction conditions
+and the true original-base probe
+hypotheses remain named conditions.
+
+{\small
+
+\par\medskip
+\noindent\textbf{Research snapshot and disclosure.}
+This research manuscript was prepared primarily using generative AI.
+It is provided for inspection and independent verification. It has not
+received human peer review. No priority claim, human authorship
+attestation, or unrestricted validity beyond the stated hypotheses
+is made. See the collection index for scope and related snapshots.
+\par\medskip
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+
+\bibitem{Cornelissen}
+G.~Cornelissen, B.~de Smit, X.~Li, M.~Marcolli and H.~Smit,
+Characterization of global fields by Dirichlet
+$L$-series, \emph{Research in Number Theory} 5 (2019), article 7.
+Lemma~6.8, Proposition~9.1 and Section~10.
+\href{https://d-nb.info/1176381474/34}{Full text}.
+
+\bibitem{Connected}
+Connected tensor diagrams from reciprocity over
+the original field: Artin markers and coherent coefficient
+change. Companion working manuscript, version 2.
+Not published.
+
+\bibitem{Drinfeld}
+V.~Drinfeld,
+On the pro-semisimple completion of the fundamental group
+of a smooth variety over a finite field,
+\emph{Advances in Mathematics} 327 (2018), 708--788.
+Sections~2.2, 2.4, 4.3, 4.7--4.8 and Appendix~C.
+\href{https://arxiv.org/pdf/1509.06059}{arXiv:1509.06059}.
+
+\bibitem{Hui}
+C.~Y.~Hui,
+On the rationality of algebraic monodromy groups of
+compatible systems,
+\emph{J. Eur. Math. Soc.} 27 (2025), 3447--3495.
+\href{https://ems.press/content/serial-article-files/50817}{Full text}.
+
+\bibitem{JS}
+H.~Jacquet and J.~A.~Shalika,
+On Euler products and the classification of automorphic
+forms II,
+\emph{Amer. J. Math.} 103 (1981), 777--815.
+Theorem~4.4.
+\href{https://www.math.columbia.edu/~hj/On%20Euler%20products%20II.pdf}{Full text}.
+
+\bibitem{KLV}
+D.~Kazhdan, M.~Larsen and Y.~Varshavsky,
+The Tannakian formalism and the Langlands conjectures,
+\emph{Algebra Number Theory} 8 (2014), 243--256.
+\href{https://arxiv.org/abs/1006.3864}{arXiv:1006.3864}.
+
+\bibitem{LP}
+M.~Larsen and R.~Pink,
+On $\ell$-independence of algebraic monodromy groups
+in compatible systems of representations,
+\emph{Invent. Math.} 107 (1992), 603--636.
+
+\bibitem{Obstruction}
+Nonsplit Frobenius-pencil obstruction to full
+all-open $\lambda$-diagram reconstruction.
+Companion working proof, not published.
+
+\bibitem{Patrikis}
+S.~Patrikis, Variations on a theorem of Tate,
+\emph{Memoirs Amer. Math. Soc.} 258 (2019), no.~1238.
+Theorem~2.1.1.
+\href{https://arxiv.org/pdf/1207.6724}{arXiv:1207.6724}.
+
+\bibitem{Serre}
+J.-P.~Serre,
+\emph{Lectures on $N_X(p)$}, Chapman and Hall/CRC, 2012.
+
+\bibitem{Wang}
+S.~Wang, Grunwald--Wang theorem, an effective version,
+Theorem~2.2.
+\href{https://arxiv.org/pdf/1401.0389}{arXiv:1401.0389}.
+
+\end{thebibliography}}
+\end{document}

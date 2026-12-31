@@ -1,0 +1,1171 @@
+% Research snapshot, 31 December 2026.
+% Prepared primarily using generative AI for independent inspection.
+% Not human-peer-reviewed. No priority or human authorship attestation claim.
+% See INDEX.md for assumptions, overlap, and supersession status.
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=26mm,top=26mm,bottom=26mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr}
+\definecolor{ink}{RGB}{25,62,80}
+\definecolor{linkblue}{RGB}{13,83,111}
+\usepackage[colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue,
+ pdftitle={One coefficient field for every tensor depth},pdfauthor={}]{hyperref}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\parskip}{1.5pt}
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Coefficient fields at all depths}}
+\fancyhead[R]{\small\color{ink}Working paper \enspace / \enspace \thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Fr}{\mathrm{Fr}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Gal}{\mathrm{Gal}}
+\newcommand{\End}{\mathrm{End}}
+\newcommand{\Nm}{\mathrm N}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\SZ}{\mathsf Z}
+\newcommand{\SSS}{\mathsf S}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\orb}{\mathcal P}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Sw}{\operatorname{Sw}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\LQ}{L_Q}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\small\color{ink}\textsc{Arithmetic geometry}\hfill Working manuscript}
+\par\smallskip\noindent{\color{ink}\rule{\linewidth}{0.6pt}}
+\begin{center}
+{\LARGE\bfseries\color{ink} One coefficient field for every tensor depth\par}
+\vspace{5pt}
+{\large Conditional transport of actual irreducible labels\par}
+\end{center}
+
+\begin{abstract}
+Assume classical cuspidal reciprocity, with exact retained good-place
+matching, for the actual irreducible constituents of the pure tensor
+words of a compatible family. Changing the comparison embedding
+then permits a simultaneous permutation of their labels by algebraic
+Galois conjugation. We show that a single finite Galois extension of
+the original coefficient field contains the good-polynomial coefficients
+of every constituent at every tensor depth. An effective finite layer
+determines this field, via bounded-degree invariants of the algebraic
+monodromy group. If its component group has $b$ conjugacy classes of
+cyclic subgroups and the original rank is $n$, the row field is
+contained in the compositum of just $b$ original Frobenius splitting
+fields. Its Galois group is a section of $S_n^b$. The actual labels and
+finite tensor multiplication tables transport to every coefficient
+prime. For unknown subquotients of bounded geometric words this also
+allows a fixed-prime procedure to recover exact polynomial profiles
+from first traces, without invoking automorphy of competing lifts.
+We distinguish this Frobenius compatibility from descent of actual
+matrices, integral lattices, and strong local compatibility.
+\end{abstract}
+
+\section{The comparison problem}
+
+Fix a number field $K$, an algebraic closure of $\Q$ in $\C$, a
+number field $E_0\subset\overline{\Q}$, and a finite set $B$ of
+finite places of $K$. Write $q_v=\Nm v$.
+Given a finite tuple $(M_i)_i$ of pure semisimple families of
+representations of $G_K$ at all finite places of $E_0$, assume
+they have common good Frobenius polynomials in $E_0$ in the
+designated comparisons. They are unramified outside $B$ and the
+places above the coefficient characteristic, and de Rham above
+that characteristic. Their integral weights may differ.
+Representations are taken over algebraic closures of the
+coefficient completions.
+
+By a pure word we mean an ordinary tensor product in the
+$M_i$ and their duals, allowing also direct sums within a
+weight and the unit. The rational coefficient hypothesis here
+means \emph{Frobenius} compatibility: at each $v\notin B$ the
+polynomial in $E_0[X]$ agrees in every realization whose
+coefficient characteristic is different from the residue
+characteristic of $v$. We do not impose equality of labelled
+Hodge--Tate weights between different coefficient places as
+part of this definition. Such equality, or local compatibility
+at ramified places, would be an extra condition.
+
+Use the following classical input.
+\begin{itemize}
+\item[(R)] At each coefficient prime and \emph{every} comparison
+$\iota:\overline{\Q}_\ell\simeq\C$ respecting the designated
+embedding of $E_0$, each actual absolute irreducible constituent
+$U$ of a pure word of weight $w$ has an actual unitary cuspidal
+counterpart $\pi(U,\iota)$ of its rank. At every $v\notin B$
+away from the coefficient characteristic this counterpart is
+unramified and its Satake roots, multiplied by $q_v^{w/2}$,
+are the compared roots of $U$.
+\end{itemize}
+The families are given at all finite places of $E_0$; comparison
+of different coefficient embeddings is made by identifying the
+fixed $E_0$ polynomials in $\C$. For rational geometric full
+words there is no restriction on comparisons. The choice
+$q_v^{w/2}>0$ is removed only after comparing arithmetic
+polynomials, not by applying a field automorphism to that real
+normalizing factor.
+
+General classical geometric $\GL_n$ reciprocity with the stated
+local compatibility and pure unitary normalization is sufficient
+for (R). We will also discuss the weaker cofinite matching version.
+For the entire category (R) concerns every pure word; for
+a single requested finite diagram it concerns only the words
+used. The assumptions are about true objects, not arbitrary
+pointwise subsets of eigenvalues or guessed finite-ring lifts.
+
+In one reference realization put
+\[
+       V=\bigoplus_i M_i,\qquad n=\dim V>0,\qquad
+       G=\overline{\rho_V(G_K)}^{\,\mathrm{Zar}},\qquad A=G^\circ .
+\]
+Then $A$ is reductive by semisimplicity. Let $\Gamma=G/A$ and
+write $b_\Gamma$ for the number of its conjugacy classes of
+\emph{cyclic subgroups}, including the trivial subgroup.
+All algebraic groups below are over an algebraically closed
+field of characteristic zero. A row is the complete profile
+of one actual absolute irreducible type, not an independently
+chosen polynomial at each place.
+
+\begin{theorem}[The full-depth field]\label{fullfield}
+Under \textup{(R)} the compositum $F$ over $E_0$ of all
+good-polynomial coefficient fields of all absolute irreducible
+types in the tensor category generated by $V$ and $V^\vee$ is
+finite Galois. Every row has a canonically matched absolute
+Frobenius-compatible family at all coefficient places, with
+coefficients in $F$ and the same occurrence multiplicities
+in every word. All finite tensor decompositions agree under
+these labels.
+
+There exist $b_\Gamma$ individual good places such that $F$
+is generated by the row coefficients at those places.
+Consequently $\Gal(F/E_0)$ is a section of $S_n^{b_\Gamma}$,
+and
+\begin{equation}\label{strongbound}
+ [F:E_0]\mid (n!)^{b_\Gamma},
+ \qquad
+ \exp\Gal(F/E_0)\mid\operatorname{lcm}(1,\ldots,n).
+\end{equation}
+The places may be chosen of absolute degree one, avoiding any
+prescribed finite set. If $G$ is connected a single original
+Frobenius splitting field suffices. In rank at most four the
+extension is solvable.
+\end{theorem}
+
+Here a section of a finite group is a quotient of a subgroup.
+The actual coefficient field need not be the entire splitting
+field. We will give a finite effective generator depth for $F$,
+and a terminating computation under stated additional finite
+inputs. Theorem~\ref{fullfield} as stated is an existence result.
+Proposition~\ref{effective-sample} gives an effective norm
+range for the $b_\Gamma$ sample places under additional
+original arithmetic bounds.
+
+\subsection{Scope and precedents}
+
+The comparison of actual cuspidal sums uses the classical
+strong multiplicity-one theorem of Jacquet--Shalika \cite{JS}.
+Patrikis--Taylor \cite[Theorem 2.1]{PT} obtain potentially
+automorphic decompositions in their setting of pure regular,
+totally odd and polarized compatible systems. The general
+coefficient enlargement of B\"ockle--Hui
+\cite[Theorem 1.3]{BH}, as well as their residual irreducibility
+results, is a different important form of independence: a
+common enlargement giving local models does not alone identify
+the global coefficient field of every absolute row.
+Compare also Larsen--Pink \cite{LP}, Chin \cite{Chin} and
+Kazhdan--Larsen--Varshavsky \cite{KLV} for independence and
+reconstruction via representations.
+
+Single-eigenvalue generation of coefficient fields already has
+strong density results in important rank-two cases:
+Koo--Stein--Wiese \cite[Theorem 1 and Corollaries 1--3]{KSW}
+treat non-CM newforms of weight greater than one and analyze
+the inner-twist obstruction, and Kumar--Sahoo
+\cite[Theorems 3.1, 3.6 and Proposition 4.3]{KS} give
+corresponding results for Hilbert modular forms under the
+indicated residual-image conditions. Algebraic Chebotarev
+arguments underlying such sampling are classical \cite{Serre}.
+Here the sampled field is the one that controls every tensor
+depth of a possibly disconnected joint family, not merely
+a single known cusp's coefficient field.
+
+For bounding a generator layer we use Derksen's explicit
+invariant degree bounds \cite{Der}. The twisted-torus geometry
+needed for our sharper arithmetic sampling is classical
+(compare Digne--Michel \cite[Proposition 1.16]{DM}).
+Neither of those algebraic results is new here.
+Our focus is a transfer that couples all comparison embeddings
+in (R) to actual global row fields and to finite computation.
+The fixed-prime trace method and actual coherent-label completion
+used for the computation are those of Faltings and
+\cite{Coh,AL}; we distinguish them from the additional
+automorphic input for unknown subquotients.
+
+\section{The true permutation of rows}\label{sec:transport}
+
+\begin{lemma}\label{transport}
+For any finite tuple of pure words, the complete multisets of
+its irreducible rows with ranks, weights and marked occurrences
+are matched canonically between all coefficient comparisons
+respecting $E_0$. Changing a comparison by any automorphism
+$\sigma$ of $\overline{\Q}$ over $E_0$ gives a simultaneous
+permutation of the true types in the tuple, acting by $\sigma$
+on every raw good-polynomial coefficient. The action preserves
+tensor, dual and exterior-power identities.
+\end{lemma}
+
+\begin{proof}
+In each word, match its actual absolute constituents separately
+using (R), then compare the two normalized unitary isobaric sums
+including multiplicities. Outside a finite set their spectra
+agree, by compatibility of the aggregate polynomial and the
+common pure weight. Isobaric strong multiplicity one
+identifies the multisets of actual cusps. For two constituents
+of the same weight, equality of cusps means equality of almost
+all good-polynomial data, and the latter identifies their
+absolute Galois types in any one realization by Chebotarev
+and Brauer--Nesbitt. Different weights cannot share a type,
+as is seen by the different eigenvalue moduli at good places.
+Thus one uses the cusp and weight as a canonical label,
+and a type occurring in two words has the same label.
+
+Now work at the original coefficient prime and replace
+$\iota$ by $\sigma\circ\iota$, extending $\sigma$ to $\C$.
+The hypothesis (R) supplies actual cusps for this comparison,
+without the need for a separate automorphic Galois-conjugacy
+theorem. The total arithmetic polynomial remains unchanged
+over $E_0$; after removing the same real normalizing power,
+SMO again gives the same multiset of cusps. This is the claimed
+permutation, independent of choices by cofinite trace
+uniqueness. Since the same argument works at each other
+coefficient prime, the permutations obtained agree on their
+common cusps. To define the row polynomial at a place lying
+above the reference characteristic, use an alternative
+coefficient prime: exact retained-place matching gives the
+same canonical arithmetic polynomial at every allowed
+realization there. In particular the permutation describes
+its coefficients as well. We used (R) at all retained places
+for this assertion, not just cofinite matching.
+
+For tensor decompositions apply $\sigma$ to the trace identities
+at good places for a finite list of participating words.
+On a dense set of Frobenii these are identities between the
+actual transformed rows. Chebotarev and character rigidity
+prove the corresponding identities of absolute representations.
+Duality and exterior powers are treated by the ordinary
+inverse-root and elementary-symmetric identities of actual
+polynomials. Taking the union over all finite lists is
+consistent by cofinite uniqueness. It requires no intersection
+of infinitely many cofinite sets.
+\end{proof}
+
+\subsection{Finite diagrams}
+
+For a finite tuple with $r$ distinct absolute rows, let $F_r$ be
+the field generated by their good coefficients over $E_0$.
+There is a true permutation action of the algebraic Galois
+group on those $r$ rows whose kernel fixes $F_r$. It is a
+closed normal subgroup, as the common stabilizer of algebraic
+numbers. Hence $F_r/E_0$ is finite Galois of degree at most $r!$;
+a single row's field over $E_0$ has degree at most $r$.
+The orbit bound comes from the simultaneous permutation.
+Separate bounds on the degrees of numbers at each place
+cannot replace it.
+
+At any chosen embedding of $F_r$ into a coefficient
+algebraic closure, select the row matching its fixed complex
+label under an extending comparison. Its absolute type does
+not depend on the extension of that embedding: its good
+polynomials are fixed and they determine the semisimplification.
+This is the promised Frobenius-compatible absolute row
+realization. It is not a representation over the coefficient
+completion of $F_r$ itself. In particular we have made no
+assertion about a Schur index.
+
+
+\section{A finite generator layer}\label{sec:generators}
+
+For any fixed reference realization use its algebraic
+monodromy group $G$. Every algebraic irreducible representation
+of $G$ occurs in some mixed tensor word in the faithful $V$.
+Indeed the coordinate ring of $G$ is generated by entries
+of the tautological representation and its dual, and ordinary
+algebraic matrix-coefficient decomposition gives the claim.
+Expanding mixed words using the given direct sum $V$
+allows all irreducibles to be found in pure words.
+
+\begin{lemma}[Bounded character generators]\label{gen}
+Suppose the graph
+\[
+           G\ \hookrightarrow\ \operatorname{Mat}_n^2,\qquad
+                    g\longmapsto(g,g^{-1})
+\]
+is cut out set-theoretically by equations of degree at most
+$D\ge2$. There is an effective $L=L(n,D)$ such that
+$R(G)\otimes\Q$, the rational representation ring, is generated
+by the characters of actual irreducibles in mixed tensor words
+of length at most $L$ in $V,V^\vee$. For instance take
+\[
+         t=2n^2,\quad u=2n^2+n,\qquad L=2+uD^{2t}.
+\]
+This holds for disconnected $G$ as well.
+\end{lemma}
+
+\begin{proof}
+Let $G$ act linearly on
+\[
+                   \mathcal W=\operatorname{Mat}_n^2\oplus V
+\]
+by conjugation on the first two factors and the tautological
+action on the last. It is faithful, with matrix entries of
+degree at most two in the graph coordinates of $G$.
+Since $G^\circ$ is reductive and the component group is finite,
+$G$ is linearly reductive in characteristic zero. Derksen
+\cite[Proposition 1.2 and Theorem 1.1]{Der} gives a bound
+$D^{t-m}2^m\le D^t$, $m=\dim G$, for the null-cone degree,
+and consequently a bound $\max(2,3uD^{2t}/8)$ for invariant
+generator degrees of the polynomial ring of $\mathcal W$.
+The faithful summand is included so the finite-kernel condition
+in that proposition applies. Conjugation alone would not
+necessarily have finite kernel.
+
+The closed embedding $g\mapsto(g,g^{-1},0)$ is equivariant
+for conjugation. Exactness of invariants for linearly reductive
+groups gives a surjection from the polynomial invariants on
+$\mathcal W$ onto $\C[G]^G$. Thus this latter algebra is
+generated by restrictions of degree at most $L$.
+Such restrictions lie in the span of matrix coefficients
+of mixed words of length at most $L$: products of entries
+give tensor-product coefficients, inverse entries give those
+of the dual, and the last summand is zero on the graph.
+
+For a completely reducible algebraic group the regular
+matrix-coefficient algebra is the direct sum of the spaces
+$U^*\otimes U$ for its distinct irreducibles $U$ (algebraic
+Peter--Weyl). On each of these spaces the conjugation invariants
+are precisely the character line, by Schur's lemma.
+Equivalently the finite-dimensional image algebra of a
+semisimple sum of distinct types is the corresponding product
+of full matrix blocks. It follows that $\C[G]^G$ is generated
+by the indicated finitely many actual characters.
+
+To descend the generator assertion to $\Q$, express any
+irreducible character as a complex polynomial in these finite
+generators. Expand the finitely many monomials in that
+expression in the irreducible basis: the coefficients are
+integers, since the monomials are true tensor characters.
+The resulting finite system of linear equations over $\Q$
+has a complex solution, and therefore a rational one. This
+proves generation of the rational ring, not necessarily of
+the integral ring.
+\end{proof}
+
+Let $\mathcal J$ be the set of distinct irreducible types in
+the words of length at most $L$, expanded into the given
+pure factors. For existence of a finite generator layer alone
+one could instead use finite generation of $\C[G]^G$ and
+choose the finite union of the irreducible supports of
+generators. Lemma~\ref{gen} makes the length effective from
+a degree bound; it does not require knowing the actual
+generating equations.
+
+\begin{proposition}\label{finitefield}
+The full-depth coefficient field $F$ of
+Theorem~\ref{fullfield} equals the field generated by the
+good-polynomial coefficients of the finite list $\mathcal J$.
+\end{proposition}
+\begin{proof}
+By Lemma~\ref{transport} the permutations across all word
+lists define a based-ring automorphism of $R(G)$, as
+every irreducible occurs in a pure word. A Galois element
+fixing the coefficients of $\mathcal J$ fixes each of its
+labels. Its ring action fixes every rational polynomial
+in these generators and hence every irreducible label by
+Lemma~\ref{gen}. It then fixes all good coefficients of all
+rows by Lemma~\ref{transport}. This proves the two inclusions
+and finiteness by the finite-diagram result. One may
+alternatively evaluate the rational expressions for each
+exterior-power character to obtain its good-polynomial
+coefficients from the generator trace values at that place.
+\end{proof}
+
+\subsection{Specifying the degree from arithmetic bounds}
+
+We recall how to supply the bound $D$ in
+Lemma~\ref{gen} without first finding $G$. Suppose that a
+cocharacter box for $A=G^\circ$ is given in diagonal
+coordinates of a maximal torus of the original representation:
+its rational cocharacter space is spanned by integral vectors
+with bounded coordinates. A bound on absolute Hodge--Tate
+weights at all coefficient embeddings, together with finite
+ramification, suffices for such a box by
+\cite[Lemma 7.1]{Common}. No purity of the total direct sum
+is needed there.
+
+The bounded-degree connected subgroup construction and finite
+component bound of \cite[Lemma 4.1]{Coh} give an effective
+degree bound $D_c$ for set-theoretic equations of $A$ within
+$\GL_n$, and an effective bound $C$ on $|\Gamma|$.
+These depend on the box, rank and bound on the degrees of
+the original good-polynomial coefficient fields. We need
+only the bounds, not the equations or the actual components.
+Briefly the connected big cell is parametrized by a bounded
+set of torus cocharacters and bounded-degree root subgroup
+matrices; projection of the projective closure bounds the
+degree of set-theoretic equations. The finite component
+action on a bounded stabilizing tensor space then has bounded
+root-of-unity eigenvalues, with a trace-pairing bound for its
+order. The latter uses all actual Frobenius classes and the
+degree bound of the original polynomial splitting fields.
+See the cited proof for the explicit construction.
+
+Each left translate of $A$ has equations of the same degree
+in matrix coordinates. The union of at most $C$ such closed
+subsets of $\GL_n$ is cut out by products of equations choosing
+one factor from each component list: a point outside all the
+components admits a choice with every factor nonzero.
+Adding the equations $XY=I$ gives the graph of $G$ in the
+affine space of matrix pairs. Thus $D=\max(2,CD_c)$ works.
+This supplies a uniform effective layer in terms of the
+original data, rather than the dimension of any unknown
+later row.
+
+\section{Sampling cyclic subgroup classes}\label{sec:sampling}
+
+Write $\mathcal A=\Gal(F/E_0)$, now a finite group by
+Proposition~\ref{finitefield}. Its faithful action on the
+character ring extends \emph{$\C$-linearly} to
+$\C[G]^G$. This is an action on class functions by permuting
+their characters, not semilinear conjugation of all complex
+constants. In particular it fixes the ambient characteristic
+polynomial functions of $V$, since the exterior powers of
+$V$ are among the original tensor constructions whose
+characters are preserved.
+
+\subsection{The generic field from one piece}
+
+For a conjugacy class $c$ of $\Gamma$ let $U_c$ be its
+clopen inverse image in $G$. Restriction to one component
+of $U_c$ embeds its invariant ring $\C[U_c]^G$ into the
+coordinate domain there, because the other components
+in the class are conjugate by $G$. Thus these pieces
+give the primitive idempotents of $\C[G]^G$.
+The linearized action permutes them. Set
+\[
+ H_c=\ker\big(\operatorname{Stab}_{\mathcal A}(U_c)
+                      \longrightarrow\operatorname{Aut}_{\C}(\C[U_c]^G)\big).
+\]
+
+\begin{lemma}\label{generic}
+At a good Frobenius in a nonempty Zariski-open subset of
+$U_c$, the field generated by the coefficients of all its
+rows over $E_0$ is exactly $F^{H_c}$. The first traces of
+the finite generating labels $\mathcal J$ already generate
+this intermediate field.
+\end{lemma}
+\begin{proof}
+For each $\sigma\in\mathcal A\setminus H_c$ choose a
+generator character $\chi$ whose transform $\sigma\chi$
+has a different restriction to $U_c$. Such a generator
+exists: equality for all generators implies equality for
+every class function, including the primitive idempotents,
+and hence membership in $H_c$.
+The product of these finitely many nonzero differences is
+nonzero on a representative irreducible component. Take
+its nonvanishing open subset and the conjugate subsets of
+the other components in the class. At any Frobenius there,
+a Galois element fixing the first trace of every generating
+label must lie in $H_c$ by actual coefficientwise
+conjugation. Conversely every element of $H_c$ fixes
+the evaluation of every class function, including the
+exterior-power characters of every row.
+Galois theory proves the assertion.
+
+Such Frobenii exist outside any finite forbidden set:
+transport the regular functions to the coefficient algebraic
+closure via the reference comparison. The open set has
+nonempty inverse image under the dense Galois realization.
+This inverse image is open in the profinite topology and
+conjugation invariant. Chebotarev then supplies Frobenii,
+even of absolute degree one, since higher-degree prime
+ideals have density zero.
+\end{proof}
+
+The field in Lemma~\ref{generic} is contained in the
+splitting field over $E_0$ of the original polynomial
+$P_{V,v}$ at that place. Indeed every eigenvalue of every
+row is a Laurent monomial in its $n$ eigenvalues, because
+the row occurs in a mixed word. No distinct-root assumption
+is needed. We will reduce the number of necessary pieces
+below the possible number of element conjugacy classes.
+
+\subsection{Adams operations and powers of a component}
+
+The based-ring action commutes with every Adams operation
+$\psi^a$, $a\ge1$, acting on characters by
+\[
+                        (\psi^a\chi)(x)=\chi(x^a).
+\]
+This follows for actual row characters by applying
+coefficientwise conjugation to their good-polynomial
+identities for the traces of powers, then using Frobenius
+density. Equivalently use the exterior-power identities
+and the Newton formulas for the Adams operations.
+Extend linearly to the class-function ring.
+An arbitrary based-ring automorphism would not by itself
+justify this commutation.
+
+\begin{lemma}[Dense powers]\label{power}
+Suppose $\gamma\in\Gamma$ has order $m$, and $dA$ is
+its component. For every positive integer $a$ coprime
+to $m$, the $a$-th powers of elements of $dA$ are
+Zariski dense in the component associated to $\gamma^a$.
+\end{lemma}
+\begin{proof}
+Choose the representative $d$ to normalize a Borel pair
+$T\subset B_1\subset A$, by conjugacy of Borel pairs in $A$.
+Then $d^m\in N_A(T,B_1)=T$, so $d$ is semisimple in
+characteristic zero. Let $S=(T^{\mathrm{Ad}\,d})^\circ$.
+We recall why the conjugates of $dS$ under $A$ are dense
+in $dA$. This is the usual twisted-torus description
+(compare \cite[Proposition 1.16]{DM}). The action of $d$
+preserves the positive roots. Averaging an integral
+cocharacter strictly positive on the positive roots over
+its finite action yields such a cocharacter in $S$.
+Thus no root restricts trivially to $S$. For generic $s\in S$,
+the adjoint action of $(ds)^m=d^m s^m$ has no fixed
+vector on the sum of the root spaces: for each root its
+eigenvalue is different from one on a nonempty open.
+Then $\mathrm{Ad}(ds)$ has no fixed vector on that
+subspace either. On $\operatorname{Lie}T$ its fixed
+subspace equals $\operatorname{Lie}S$, and the finite-order
+action decomposes this Lie algebra into its fixed subspace
+and the image of $1-\mathrm{Ad}\,d$.
+The differential of
+\[
+                 A\times S\longrightarrow dA,\qquad
+                      (x,s)\longmapsto xdsx^{-1}
+\]
+therefore surjects at $(1,s)$ for generic $s$, proving density.
+The argument includes a torus or trivial identity component.
+
+For $a$ coprime to $m$, the action of $d^a$ on $T$
+has the same connected fixed torus $S$, since
+$\mathrm{Ad}(d)^m=1$ on $T$. The $a$-th powers of $dS$
+cover $d^aS$, as $d$ commutes with $S$ and powers are
+surjective on a torus. Conjugates of $d^aS$ are dense
+by the same argument for $d^a$. The lemma follows.
+\end{proof}
+
+\begin{proof}[Proof of the sample and group bound in
+Theorem~\ref{fullfield}]
+Choose one generator of a representative of each conjugacy
+class of cyclic subgroups of $\Gamma$. Let $c_j$ be their
+element conjugacy classes. We claim
+\[
+                             \bigcap_j H_{c_j}=1.
+\]
+If $\sigma$ belongs to the intersection, its linearized
+action fixes the restrictions of all characters on
+these components. For such a component and $a$ coprime
+to its order, the commutation with Adams operations gives
+at each $x$ in the component
+\[
+    (\sigma\chi)(x^a)=(\psi^a\sigma\chi)(x)
+       =(\sigma\psi^a\chi)(x)=(\psi^a\chi)(x)=\chi(x^a).
+\]
+Lemma~\ref{power} and conjugation invariance then extend
+the restriction equality to the component class of
+the $a$-th power. Every element of $\Gamma$ is conjugate
+to such a power of one of the chosen generators.
+Hence the action fixes the whole character ring, so
+$\sigma=1$.
+
+Use Lemma~\ref{generic} in each of the $b_\Gamma$ chosen
+classes, obtaining good places $v_j$. These may be
+chosen outside any prescribed finite set and of absolute
+degree one. Galois theory and the intersection just
+proved show that the compositum of the corresponding
+$F^{H_{c_j}}$ equals $F$.
+If fewer pieces suffice for the same intersection, one
+may use fewer samples. Merely choosing one piece per
+orbit of $\mathcal A$ on the component classes need
+not give the requisite intersection.
+
+Each of the $b_\Gamma$ row fields is contained in
+the splitting field of $P_{V,v_j}$ over $E_0$.
+The compositum of those splitting fields is Galois
+with group a subgroup of $S_n^{b_\Gamma}$, since these
+polynomials have degree $n$ and characteristic zero.
+The normal intermediate field $F$ therefore has group
+a section of that product. This proves
+\eqref{strongbound}, including the claims for connected
+$G$ and small rank. No separate cyclotomic extension
+has been adjoined.
+\end{proof}
+
+\subsection{A bound for the norms of a short successful sample}
+
+Assume now the arithmetic bounds of Section~\ref{sec:generators},
+and use a fixed reference coefficient prime, say two.
+The finite list $\mathcal J$ has a known rank bound $h$
+on each row and a common finite local realization field
+of bounded degree, as in \cite[Lemma 2.1]{Coh}.
+All rows are unramified off $B$ and the places above two.
+This also holds for the finite component quotient.
+Write $R_B=\prod_{v\in B}q_v$, with empty product one.
+
+\begin{proposition}\label{effective-sample}
+The $b_\Gamma$ places of Theorem~\ref{fullfield} may be
+chosen of norm at most $C'(2R_B)^{a'}$, with effective
+constants depending only on these original bounds,
+$K$ and the fixed reference prime. They may omit the
+places over two and one further arbitrary rational
+prime. In particular no dependence on the later tensor
+depth whose coefficients one wishes to recover enters
+this norm bound.
+\end{proposition}
+\begin{proof}
+For each selected cyclic-subgroup generator class $c$,
+choose one of the witness characters $\chi_\sigma$ of
+Lemma~\ref{generic} for every $\sigma\notin H_c$. Form the
+continuous class function on the reference Galois image
+\[
+        f(g)= {\bf1}_c(\bar g)
+                  \prod_{\sigma\notin H_c}
+                    \big(\chi_\sigma(g)-(\sigma\chi_\sigma)(g)\big).
+\]
+It is nonzero by the nonvanishing argument there; an
+empty product is allowed. The component indicator is
+a matrix coefficient of the regular representation of
+$\Gamma$. Each difference is a signed block-trace
+functional on a direct sum of two actual representations,
+so the product is a matrix-entry linear functional of
+the single tensor representation obtained from those
+direct sums and the regular representation. Its rank
+is at most $C(2h)^{(n!)^C}$ by \eqref{strongbound}.
+All its entries lie in a common fixed local field and it
+is unramified off $B$ and the reference prime.
+In particular the right translates of $f$ span a space
+over that field of dimension at most the square of this
+rank.
+
+Apply the finite class-function comparison of
+\cite[Lemma 2.2]{Coh}. For clarity the essential normalization
+step chooses a value of maximum adic absolute value in
+the compact image, divides $f$ by it, and reduces the
+integral-valued function. Its translate span over the residue
+field has dimension at most the characteristic-zero bound,
+by reducing evaluation determinants. The action on that
+finite span gives a bounded-order continuous quotient,
+unramified off the given set. A conjugacy class of the
+finite quotient has $f$ nonzero on its full inverse image.
+Bounded-degree effective Chebotarev, with a discriminant
+bound polynomial in the radical (as in the cited lemma),
+supplies an absolute-degree-one witness at a polynomial
+norm cutoff. The same lemma allows the extra deletion.
+There is no requirement that the \(f\) used in this proof
+be a character itself. We use no GRH or removal of a
+possible exceptional real zero.
+
+All data bounds are uniform in the chosen class, so take
+the common cutoff. A place with $f\ne0$ satisfies the
+simultaneous restriction inequalities of
+Lemma~\ref{generic}, and the subsequent Adams argument
+gives the field generation. This proves existence in
+the claimed range. It is not a numerical optimization of
+the least possible sample.
+\end{proof}
+
+
+\section{Effective output on a genuine family}\label{sec:algorithm}
+
+We specify the finite algebraic data needed for implementation.
+For a supplied tuple of full family polynomials away from the
+coefficient prime, compute the polynomials of the finite
+generating words by ordinary root arithmetic. At the
+reference prime two use one fixed algebraic comparison, and
+the separating finite set and local splitting bound of
+\cite{Coh}. In the geometric case the words have common
+rational polynomials. In the more general $E_0$ case use a
+bound on their coefficient degrees. The construction in
+\cite[Lemma 2.1]{Coh} gives a common effective local field for
+all their absolute types when the word ranks are bounded.
+
+The finite coherent-label search of
+\cite[Theorem 1.1]{Coh} takes as input the single integer
+\[
+                e(M)=\dim\End_{G_K}(M),\qquad
+                    M=\bigoplus_{\text{tested words}} M_{\text{word}},
+\]
+with absolute coefficients understood. It outputs consistent
+absolute polynomial profiles for these true rows on any
+finite set of places whose full word polynomials are supplied,
+with the multiplicity in every word. For clarity, at increasing
+local-ring depths one tests a finite set of putative row tables
+with the supplied commutant constraint $\sum_i m_i^2=e(M)$.
+Here $m_i$ is the total multiplicity of row $i$ in $M$.
+A table surviving arbitrarily deep tests gives, by finite
+branching, a continuous tuple of actual lifts with the correct
+total traces on the finite separating set. The equality of
+semisimplifications follows from the trace comparison. If
+$c_{ij}$ are the actual constituent multiplicities in a
+surviving column, the equality at the endpoints of
+\[
+  e(M)=\sum_j\Big(\sum_i m_i c_{ij}\Big)^2
+        \ \ge\ \sum_i m_i^2\sum_j c_{ij}^2
+        \ \ge\ \sum_i m_i^2=e(M)
+\]
+forces genuine irreducible columns and disjoint types.
+This is the coherent-label procedure, not a decision test
+for automorphy of the candidate lifts.
+
+The extra integer is not automatically known from polynomial
+bags. Under the true finite analytic hypotheses of
+\cite[Proposition 3.1]{Noisy} it is computable from the
+ambient exact first traces by a prescribed-zero
+Rankin--Selberg pole test applied to each pure weight.
+Different weights have no common constituent, so sum
+the commutants of the pure parts. For geometric bounded
+formats the conductor hypotheses for these finitely many
+words are supplied by the whole-word two/three switch of
+\cite[Section 6]{Common}, subject to its actual good-place,
+wild-inertia and infinite-parameter conditions. No general
+new tensor-product lift on the automorphic side is needed.
+The analytic assumptions can alternatively be replaced
+by supplying the integer. They are distinct from (R).
+
+\subsection{Finding the field and the short sample}
+
+Choose a separating set of good places, away from reference
+prime two, that distinguishes every pair of distinct rows in
+the finite word list. The same finite comparison bound permits
+one additional residue characteristic to be excluded if
+needed. From the coherent profiles of the generating words
+on this set form the number field generated by their exact
+first traces over $E_0$. It equals $F$: an automorphism fixing
+these traces permutes the actual generating labels, but
+the comparison set forces it to fix each label; then
+Proposition~\ref{finitefield} forces it to fix the entire
+field. The reverse inclusion holds by construction.
+This gives an effective field computation with the specified
+integer and exact ambient polynomial data.
+
+Under Proposition~\ref{effective-sample} enumerate the
+finite set of good absolute-degree-one places in its cutoff.
+Compute one simultaneous profile table on their union with
+the comparison set, always away from the reference
+characteristic. Enumerate subsets of at most $C$ of these
+places and test whether the field generated by all
+generating-row first traces on a subset is $F$.
+A successful subset of size at most $b_\Gamma$ exists;
+choose a shortest one. Number-field computations decide
+the equality. Neither the actual component count nor the
+actual cyclic-subgroup classes need be supplied to this
+search. The small sample determines the whole field,
+not the infinite table of all row coefficients.
+
+\subsection{Computing a requested finite multiplication table}
+
+Given additional finite words, enlarge the common profile
+calculation to contain the input rows and the enclosing
+words for every requested product. Use the correct commutant
+for the enlarged list. Include earlier identifying sets to
+align old and new labels. For $U\otimes U'$ for example,
+enumerate all nonnegative multiplicities of the rows of the
+enclosing tensor word with the required rank. Compare their
+weighted trace sum with the product of the traces of
+$U,U'$ on a finite comparison set for the rank bound of
+this test, not merely a set distinguishing the individual
+rows. Existence follows from actual semisimplicity, and
+uniqueness from the finite trace comparison and the
+independence of irreducible characters. For duals, symmetric
+and exterior powers use their actual polynomial identities.
+Lemma~\ref{transport} makes the answer valid at every
+coefficient realization. In particular the tensor tables
+are based-ring tables, not merely numerical dimension data.
+
+These computations take place away from the reference
+coefficient characteristic on supplied full word data.
+For a requested good place above two, compute with reference
+prime three and align the rows on a common finite separating
+set away from both. For supplied original polynomials
+this requires no bounds on their heights beyond the
+coefficient-degree and local comparison hypotheses.
+If only first traces of bounded geometric words are
+instead supplied, the trace-only variant of
+\cite[Corollary 3.1]{Coh} needs its additional bounds on
+root degrees, denominators and complex absolute values to
+produce finite exact target-polynomial candidate lists.
+No bound on the running time, congruence depth or size of
+the tables generated internally follows from the polynomial
+bound on observation norms.
+
+\section{Two fixed coefficient primes for unknown subobjects}
+\label{sec:subobjects}
+
+We apply the transport itself to an exact-data problem.
+Take a fixed bounded geometric format as in
+\cite[Section 6]{Common}: cohomology of smooth projective
+varieties over $K$ with smooth proper models off the
+supplied $B$, full words formed from bounded ranks, degrees,
+tensor lengths, duals and integer Tate twists, and direct
+sums within a weight. These full words have common rational
+good polynomials away from their coefficient characteristic.
+Their geometric root-degree and Tate-denominator bounds
+provide the finite target lists of
+\cite[Corollary 3.1]{Coh}.
+
+\begin{corollary}[Exact first traces with no candidate dictionary]
+\label{exact}
+At an arbitrary coefficient prime $\ell$ let the true system
+be a semisimple subquotient (or a sum of pure subquotients
+at finitely many allowed weights) of an \emph{unknown}
+tuple of full words of the above bounded format.
+Assume actual (R) for the true enclosing words at
+$\ell,2,3$, with exact retained-place matching and all
+coefficient comparisons. From just its exact raw total
+first trace at each good absolute-degree-one place of norm
+at most $C'(2R_B)^{a'}$, omitting the places above $\ell$,
+one can recover its total polynomial on any prescribed
+finite set of good places. The cutoff is effective and
+independent of $\ell$. No automorphy hypothesis is imposed
+on the competing finite-ring lifts.
+
+If the absolute composition length of the total system,
+or its absolute commutant integer, is additionally given,
+one can recover the actual irreducible profiles with
+multiplicity, using one simultaneous labeling across the
+target places.
+\end{corollary}
+
+\begin{proof}
+The finite-diagram transport of Section~\ref{sec:transport}
+applied to the actual full words proves that the selected
+submultisets of their rows occur as actual subrepresentations
+in each of the reference realizations at two and three.
+Their good polynomials agree with the algebraic polynomials
+of the selected $\ell$-system in the chosen comparisons.
+This asserts the existence of the particular companions
+needed for trace computation. We did not presume a
+compatible family of the selected subquotients.
+
+For each reference prime now use the finite-ring
+single-column comparison and output procedure of
+\cite[Section 3 and Corollary 3.1]{Coh}.
+The exact input traces of the unknown selected system can
+be interpreted in a fixed effective algebraic embedding
+into the reference coefficient algebraic closure. The
+bounding actual full words give the needed bounded-degree,
+denominator and conjugate-modulus inputs for possible
+good eigenvalues, uniformly even though their equations
+are not supplied. The actual companion has bounded rank,
+is continuous and unramified outside $B$ and the reference
+characteristic, and admits an integral model in the uniform
+local field of the procedure.
+
+In the comparison at two omit also the places above
+the arbitrary original $\ell$ by the additional-deletion
+clause of \cite[Lemma 2.2]{Coh}. This gives the total
+polynomials at every requested target away from two.
+For good targets above two perform the same computation
+at three, again deleting $\ell$. Both reference primes
+are fixed. Take the maximum of their polynomial cutoffs,
+which only depends on the original known bounds. When a
+target lies above the original $\ell$, the output means
+its common extrapolated polynomial from an allowed
+reference prime, not the Frobenius polynomial of an
+unramified action at that original coefficient prime.
+There is no label ambiguity for total polynomials.
+
+If an absolute composition length or commutant is given,
+it is preserved under the reference transport, which
+preserves the actual multiset of types. Invoke the
+corresponding coherent-label version. Compute all needed
+reference profiles also on a distinguishing set for the
+reference-two system excluding places above three; the
+extra deletion in the comparison lemma supplies this set.
+These separating-place profiles are computed outputs,
+not additional original observations. Both reference
+procedures can synthesize any such finite targets (in
+particular even above the original input characteristic).
+Match their rows on this set using the actual Frobenius
+compatibility proved above. Distinct true types have
+different first-trace profiles there. Repeated identical
+types do not affect the matching. This proves the
+claimed coherent output.
+\end{proof}
+
+If the commutant or length is not supplied, the total
+polynomial recovery still works. Under the additional
+actual finite analytic and geometric conductor conditions
+of \cite[Sections 3 and 5]{Noisy} on the true system and
+its true enclosing words, one can then compute the
+commutant by the exact pole test using the inferred
+polynomials, separated by weights. This requires no
+uniform analytic hypothesis on an effectively enumerable
+family of alternative candidates.
+
+The distinction from the noisy comparison in \cite{Noisy}
+is important. The present statement uses exact data.
+A finite-ring lift surviving numerical error tests need
+not be geometric or have any cuspidal counterpart.
+The uniform genuine-dictionary hypotheses of that paper
+remain a separate sufficient condition for noisy numerical
+input. The new fixed-prime switch alone does not remove
+them. Likewise exact-input recovery of full Tate modules
+at fixed primes is already part of the prior work
+\cite{AL,Goel,Ju,LongReal}; the unknown selected geometric
+subquotient, whose compatibility was not prescribed,
+is the extra conditional transfer here.
+
+\section{If the reciprocity comparison is merely cofinite}
+\label{sec:cofinite}
+
+The all-good clause in (R) served two roles: it made a
+single row polynomial at each retained place unambiguous
+over all coefficient realizations, and it identified
+the field automorphism action on all such polynomials.
+The following qualitative result keeps weaker cofinite
+matching, with its weaker conclusions explicit.
+
+\begin{proposition}[A fixed-reference fallback]\label{fallback}
+Replace exact retained-place matching in (R) by cofinite
+matching for every comparison, keeping the actual pure
+cusps. At a fixed reference coefficient prime there is
+one finite exceptional set of places such that, outside
+that set, the entire tensor-category row action is
+coefficientwise. The field generated by all these
+outside-set row coefficients is finite Galois over $E_0$
+and has the degree and exponent bounds in
+\eqref{strongbound}. At the fixed reference prime all
+good coefficients of all depths lie in a finite
+enlargement of that field. Neither the exceptional set
+nor the enlargement is claimed effective or uniform
+across coefficient primes.
+\end{proposition}
+
+\begin{proof}
+Work at the fixed reference prime. The cofinite part of
+Lemma~\ref{transport} still gives a permutation of actual
+labels and a based-ring action, preserving exterior
+powers from their cofinite identities.
+Every row's actual good-polynomial coefficients are
+algebraic, since it is a factor of a full word polynomial.
+Let $\mathcal J$ be a finite generating character list
+as in Section~\ref{sec:generators}.
+
+For a finite set $S$ containing $B$ and the reference
+prime places, let $P_S$ be the subgroup of
+$\Gal(\overline{\Q}/E_0)$ consisting of elements whose
+action on the polynomial coefficients of these finitely
+many rows at every $v\notin S$ agrees with a simultaneous
+permutation of the rows preserving their word
+occurrences. The defining equalities for a fixed
+permutation are intersections of closed conditions
+on algebraic numbers. Taking the finite union over
+permutations gives a closed subset. It is a subgroup
+by composition and inversion on the same outside-set
+data. Any such permutation is the true one by cofinite
+trace uniqueness. Cofinite comparison for each Galois
+element implies that the union of the $P_S$ over the
+countably many finite sets is the entire profinite group.
+
+Baire's theorem gives one $P_S$ with nonempty interior,
+hence finite index. Take finitely many coset representatives,
+each in some $P_{S_i}$. Enlarge to $S'=S\cup\bigcup_iS_i$.
+This subgroup contains $P_S$ and all representatives,
+so equals the entire Galois group. Thus $S'$ works
+simultaneously for the finite generators.
+
+Now express any row character, or any of its exterior
+power characters, as a rational polynomial in those
+generators using Lemma~\ref{gen}. Evaluating this at the
+reference Frobenii outside $S'$ proves coefficientwise
+conjugation with the same exceptional set for all
+depths. The argument of Proposition~\ref{finitefield}
+applies to the field generated by all row coefficients
+outside $S'$. Its Galois action on the character ring is
+faithful by cofinite uniqueness. The proof of the
+sampling and Adams argument in Section~\ref{sec:sampling}
+works on this outside-set field, excluding $S'$ when
+choosing sample places. It gives the claimed bounds.
+
+For the finitely many excluded but actual good places
+of the fixed reference realization, every row eigenvalue
+at every depth is a Laurent monomial in roots of the
+original polynomial there. Adjoin those finitely many
+splitting fields to obtain a finite extension containing
+all reference-good coefficients. No sharper component
+bound for this last enlargement is asserted.
+\end{proof}
+
+Cofinite strong multiplicity one across coefficient primes
+still aligns their complex cuspidal labels, giving pairwise
+cofinite polynomial agreement. But there need not be
+a single exceptional set from the above argument that
+works across all coefficient primes. In particular we
+do not use Proposition~\ref{fallback} to infer exact
+target-place polynomials in Corollary~\ref{exact}, or a
+uniform polynomial cutoff under cofinite matching alone.
+
+\section{Status of the reciprocity input}
+
+The motivation for (R) includes the publicly reported
+general reciprocity statements in \texttt{constantterm/gln}.
+In the public statement text \cite{Gln}, the definitions
+\texttt{IsIrreducibleGeometric} and \texttt{ReciprocityFor}
+in \texttt{ReciprocityAllWeights.GaloisAwayFromEll}
+explicitly quantify continuous absolute irreducible,
+finitely ramified de Rham representations; the latter has
+an actual automorphic existence clause. The enclosing
+\texttt{Reciprocity} ranges over every coefficient prime
+and every comparison field isomorphism. The
+\texttt{Matches} clause there is cofinite.
+There are separate \texttt{IsExact} and
+\texttt{UnramifiedAway} clauses under
+\texttt{LocalGlobalCompatibility}, including all
+retained good places, and further
+\texttt{GaloisConjugates} statements.
+These distinctions matter to Sections~\ref{sec:transport}
+and \ref{sec:cofinite}. Our transport uses the quantifier
+over comparisons, not a separate automorphic conjugacy
+theorem at bad places. We assume the stated classical
+interpretation for actual representations, under the
+normalizations used in this paper; we have not verified
+a formal proof or all classical comparison definitions.
+
+The conclusions are modest in a different sense: we
+produce a common field for Frobenius coefficients of a
+whole tensor category, not a simultaneous linear model
+over its completions, a compatible choice of integral
+lattices, or proof that all its labelled Hodge weights
+and ramified Weil--Deligne parameters agree. Nor does
+equality of the based tensor tables prove a symmetric
+tensor equivalence of arbitrary disconnected groups.
+The polynomial prime norm bounds are effective bounds
+on data, not on computational runtime.
+
+
+
+\par\medskip
+\noindent\textbf{Research snapshot and disclosure.}
+This research manuscript was prepared primarily using generative AI.
+It is provided for inspection and independent verification. It has not
+received human peer review. No priority claim, human authorship
+attestation, or unrestricted validity beyond the stated hypotheses
+is made. See the collection index for scope and related snapshots.
+\par\medskip
+\begin{thebibliography}{99}
+\footnotesize\raggedright\setlength{\itemsep}{2pt}
+
+
+\bibitem{AL} L.~Alp\"oge and B.~Lawrence,
+\href{https://arxiv.org/abs/2408.11653}{Conditional algorithmic Mordell},
+arXiv:2408.11653, Algorithm 3.1, Lemma 6.3 and Theorem 7.7.
+
+\bibitem{Goel} D.~Goel,
+\href{https://hexagonmath.org/pdf/2612.01092v1}{Effective Shafarevich,
+isogeny, and unfixed-conductor Northcott bounds for abelian varieties},
+Hexagon 2612.01092v1, Theorem 1.3.
+
+\bibitem{Ju} justin,
+\href{https://hexagonmath.org/pdf/2612.11867v1}{Sharp dimension bounds
+and multiplicity spectra for Tate module realizations with an
+application to algorithmic Shafarevich}, Hexagon 2612.11867v1,
+Theorem 10.
+
+\bibitem{LongReal} C.~D.~Long,
+\href{https://hexagonmath.org/pdf/2612.12091v1}{Exact realization
+of compatible systems by abelian varieties}, Hexagon 2612.12091v1,
+Corollary 5.
+
+
+\bibitem{BH} G.~B\"ockle and C.~Y.~Hui,
+\href{https://arxiv.org/abs/2602.16452}{On coefficients,
+potentially abelian quotients, and residual irreducibility of compatible
+systems}, arXiv:2602.16452, Theorems 1.3 and 1.4.
+
+\bibitem{Chin} C.~Chin,
+\href{https://arxiv.org/abs/math/0206147}{Independence of $\ell$ of
+monodromy groups}, arXiv:math/0206147.
+
+\bibitem{Der} H.~Derksen,
+\href{https://sites.lsa.umich.edu/hderksen/wp-content/uploads/sites/614/2018/05/A.I.a.7.pdf}{Polynomial bounds
+for rings of invariants},
+\emph{Proc. Amer. Math. Soc.} \textbf{129} (2001), 955--963,
+Theorem 1.1 and Proposition 1.2.
+
+\bibitem{DM} F.~Digne and J.~Michel,
+\href{https://arxiv.org/abs/1707.01328}{Quasi-semisimple elements},
+arXiv:1707.01328, Proposition 1.16.
+
+\bibitem{JS} H.~Jacquet and J.~A.~Shalika,
+On Euler products and the classification of automorphic forms, I, II,
+\emph{Amer. J. Math.} \textbf{103} (1981), 499--558, 777--815.
+
+\bibitem{KLV} D.~Kazhdan, M.~Larsen and Y.~Varshavsky,
+\href{https://arxiv.org/abs/1006.3864}{The Tannakian formalism and
+the Langlands conjectures}, arXiv:1006.3864.
+
+\bibitem{KSW} K.~T.-L.~Koo, W.~Stein and G.~Wiese,
+\href{https://arxiv.org/abs/0711.3405}{On the generation of the
+coefficient field of a newform by a single Hecke eigenvalue},
+arXiv:0711.3405.
+
+\bibitem{KS} N.~Kumar and S.~Sahoo,
+\href{https://arxiv.org/abs/2107.04861}{On generation of the
+coefficient field of a primitive Hilbert modular form by a
+single Fourier coefficient}, arXiv:2107.04861.
+
+\bibitem{LP} M.~Larsen and R.~Pink, On $\ell$-independence of
+algebraic monodromy groups in compatible systems of representations,
+\emph{Invent. Math.} \textbf{107} (1992), 603--636.
+
+\bibitem{PT} S.~Patrikis and R.~Taylor,
+\href{https://arxiv.org/abs/1307.1640}{Automorphy and
+irreducibility of some $\ell$-adic representations},
+arXiv:1307.1640, Theorem 2.1.
+
+\bibitem{Serre} J.-P.~Serre, Quelques applications du th\'eor\`eme
+de densit\'e de Chebotarev,
+\emph{Publ. Math. IHES} \textbf{54} (1981), 123--201.
+
+\bibitem{Gln} Anonymous,
+\href{https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean}{\texttt{Challenge.lean}},
+\texttt{constantterm/gln}, 9924a353b78b;
+\href{https://math.mit.edu/~drew/gln/challenge/Challenge.lean}{public
+statement mirror}, namespaces
+\texttt{ReciprocityAllWeights.GaloisAwayFromEll},
+\texttt{GaloisConjugates} and \texttt{LocalGlobalCompatibility}.
+
+\bibitem{Common} Companion manuscript,
+\emph{A common denominator for anonymous Frobenius data},
+Sections 5--7.
+
+\bibitem{Coh} Companion manuscript,
+\emph{Coherent Frobenius profiles from one commutant dimension},
+Theorem 1.1, Section 2, Corollary 3.1, Lemma 4.1.
+
+\bibitem{Noisy} Companion manuscript,
+\emph{Noisy first traces of mixed-weight systems},
+Proposition 3.1 and Section 5.
+\end{thebibliography}
+\end{document}

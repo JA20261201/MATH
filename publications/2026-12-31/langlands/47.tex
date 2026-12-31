@@ -1,0 +1,877 @@
+% Research snapshot, 31 December 2026.
+% Prepared primarily using generative AI for independent inspection.
+% Not human-peer-reviewed. No priority or human authorship attestation claim.
+% See INDEX.md for assumptions, overlap, and supersession status.
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=26mm,top=26mm,bottom=26mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr}
+\definecolor{ink}{RGB}{25,62,80}
+\definecolor{linkblue}{RGB}{13,83,111}
+\usepackage[colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue,
+ pdftitle={Conditional geometric independence of disconnected monodromy},pdfauthor={}]{hyperref}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\parskip}{1.5pt}
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Geometric independence of monodromy}}
+\fancyhead[R]{\small\color{ink}Working paper \enspace / \enspace \thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\qbar}{\overline{\Q}}
+\newcommand{\QCM}{\Q^{\mathrm{CM}}}
+\newcommand{\Fr}{\mathrm{Fr}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Gal}{\mathrm{Gal}}
+\newcommand{\Nm}{\mathrm N}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\HT}{\mathrm{HT}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\Rep}{\operatorname{Rep}}
+\newcommand{\RR}{\mathsf R}
+\newcommand{\Arch}{\mathsf H}
+\newcommand{\MT}{\mathsf T}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\A}{\mathcal A}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Coind}{\operatorname{Coind}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\HH}{\mathsf{H}}
+\newcommand{\CC}{\mathsf{C}}
+\newcommand{\TT}{\mathsf{T}}
+\newcommand{\CM}{\mathrm{CM}}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\small\color{ink}\textsc{Arithmetic geometry}\hfill Working manuscript}
+\par\smallskip\noindent{\color{ink}\rule{\linewidth}{0.6pt}}
+\begin{center}
+{\LARGE\bfseries\color{ink}
+Conditional geometric independence\\[3pt]
+of disconnected monodromy\par}
+\vspace{6pt}
+{\large Character orbits, auxiliary lifts and a disjoint quadratic field\par}
+\end{center}
+\begin{abstract}
+We give a conditional reduction of full geometric monodromy
+independence over a number field to original-field reciprocal
+comparisons, auxiliary geometric companions, and a symmetry of
+labelled adjoint Hodge residues. There is no restriction on the
+component action or the central isogeny type. We embed the full
+finite center of the simply connected cover into a permutation
+torus using its characters. Hecke characters over stabilizer
+fields correct the local lifting residues. A disjoint imaginary
+quadratic change removes a parity restriction without losing any
+component, so realization of the prescribed comparison reflects
+back even at the prime two. We also identify a necessary condition
+for separated lifts over the original field itself. The result
+concerns conjugacy over algebraically closed comparison fields,
+not a common rational model.
+\end{abstract}
+
+\section{Inputs and main result}
+Let $K$ be a number field, $\Pi=G_K$, and $V$ an actual finite
+tuple of semisimple geometric compatible systems over $K$.
+Each member is pure of an integral weight, not necessarily the
+same for all members. We use the same notation for their direct
+sum. Assume common algebraic good polynomials over a number field,
+with the usual fixed finite bad support, and work at supplied
+coefficient comparisons using designated embeddings. Geometric
+here means continuous, finitely ramified and de Rham at the
+coefficient characteristic. Purity is absolute, over every complex
+embedding. We use the convention in which a cyclotomic character
+has Hodge exponent one and weight two.
+
+Let $G_\lambda$ be the algebraic monodromy of $V_\lambda$,
+$H_\lambda=G_\lambda^\circ$, and $L/K$ the common connectedness
+field, with $\Gamma=\Gal(L/K)$, using the usual connectedness
+theorem or taking the common component identification as input.
+At one reference comparison write $H=H_\lambda$, let
+$S\to H_{\rm ad}$ be the simply connected semisimple cover, and
+$A=Z(S)$. Component actions on the adjoint root datum act on $A$.
+Throughout we use algebraically closed comparison fields of
+characteristic zero, identifying abstract representation classes
+and finite Artin data consistently. We pass between diagonalizable
+groups and their geometric points in finite extension calculations.
+
+For a labelled Hodge cocharacter over $L$, project to $H_{\rm ad}$
+and choose a representative $\mu_\sigma$ in an adjoint maximal
+torus. The label is an embedding $\sigma:L\hookrightarrow\qbar$
+transported to the reference local field. Fix compatible primitive
+roots of unity. If $N$ annihilates $A$, let $\widetilde\mu_\sigma$
+be the unique lift to the covering torus of $N\mu_\sigma$ and set
+\[
+                  r_\sigma=\widetilde\mu_\sigma(\zeta_N)\in A .
+\]
+A multiple of $N$ gives the same answer. The Weyl group acts
+trivially on the residue, so it is well defined and equivariant
+for the actual labelled component action. We use the usual
+tensor-compatible Hodge cocharacter on the connected group,
+not a choice of independent cocharacters for different rows.
+
+\paragraph{Hodge input $(\HH)$.}
+For every complex conjugation $c$ of $\qbar$ and every label,
+\[
+                       r_{c\sigma}=r_\sigma^{-1}.
+\]
+Section~\ref{sec:sym} gives sufficient hypotheses. In particular
+one may assume pure weight-zero labelled weak compatibility of
+all irreducible algebraic representations of $H_{\rm ad}$ on
+$G_L$. The Hodge multisets of the original tuple alone are
+not the assertion.
+
+\paragraph{Comparison inputs.}
+A pure word is a tensor product in the indicated systems,
+their duals, and arbitrary genuine finite Artin factors,
+allowing direct sums within a weight. We require:
+\begin{itemize}
+\item[$(\TT)$] For every needed pure word over the original $K$,
+every actual absolutely irreducible constituent at each supplied
+comparison has a unitary cuspidal counterpart over $K$ whose
+unramified spectra agree after multiplying by the common weight
+factor $(\Nm v)^{w/2}$ at all but finitely many places.
+This is required both for the original tuple and for the enlarged
+tuple below. Exceptions may depend on the word and comparison.
+\item[$(\CC)$] For the specific reference induction $W$ constructed
+in Section~\ref{sec:lift}, actual semisimple geometric pure
+weight-zero companions exist at the supplied comparisons,
+with the same algebraic good polynomials outside a finite
+comparison-dependent set. It suffices to have companions of the
+whole induction.
+\end{itemize}
+We prove that the reference $W$ exists under $(\HH)$, without
+these two extra inputs. Its existence does not prove $(\CC)$.
+A classical inverse direction supplying the required geometric
+companions for its actual cuspidal matches would suffice together
+with $(\TT)$. Merely forward reciprocity for the original tuple
+would not. No automorphic base change or global reciprocity over
+an auxiliary number field is assumed. If a proposed reciprocity
+statement covers only specified motivic or regular objects, the
+membership of these new rows must be established separately.
+
+\begin{theorem}\label{th:main}
+Under $(\HH),(\TT),(\CC)$ the full $G_\lambda$ are conjugate
+in the tracked original representation after algebraically
+closed comparison. More precisely, the augmented groups
+\[
+                   P_\lambda=G_\lambda\times_\Gamma\Pi
+\]
+admit isomorphisms over $\Pi$ realizing the prescribed comparisons
+of representation classes at all open subgroups, including the
+original tuple and the finite component marking. Neither a
+restriction on the finite action on the center nor a lift of each
+$\mu_\sigma$ to $S$ is required.
+\end{theorem}
+
+Long \cite[Theorem 1]{Long} also treats arbitrary components
+and obtains stronger simultaneous local models under his GLN
+hypothesis. We present an alternative argument with different
+inputs and a converse for same-base separated enlargements,
+not a priority claim for the general conclusion.
+
+The claim is existence, not uniqueness of the isomorphism, a
+model over a common number field, identification of the integral
+images, or equality of the Galois representations at individual
+elements. These distinctions are pertinent to the independence
+problem. For example Amadio Guidi \cite{AG} treats connected
+monodromy in specific automorphic settings. Drinfeld's
+function-field comparison \cite{Dr} provides a model for the
+representation-theoretic part. The method here uses his framework
+along with genuine geometric lifts; it does not transfer a
+function-field reciprocity theorem to number fields.
+
+\section{Three comparison tools}\label{sec:tools}
+We specify the companion results used in the reduction so that
+their inputs can be checked independently of the new construction.
+
+\subsection{Marked comparison}
+For each open subgroup $U\subseteq\Pi$ use the preimage $P(U)$
+and its positive semiring of actual finite-dimensional algebraic
+representation classes. A comparison includes exterior powers,
+all restrictions, conjugations and the marked finite Artin classes
+of $U$, as in \cite[\S4.3]{Dr}. We use the all-open theorem of
+\cite{Open,Cofinite} in its finite-list version:
+for two actual semisimple tuples with pairwise cofinite common
+algebraic good polynomials, bounded splitting-field degrees at
+each good prime uniformly for a fixed list, and input $(\TT)$,
+there is a coherent comparison. For each finite list of rows over
+a finite extension the matching polynomials agree at all places
+over a density-one set of $K$-primes. The conclusion is not
+matching at every specified place.
+
+Here one may form each augmentation using its own actual component
+map. Its graph is dense at each finite stage: a finite-index
+subgroup of the preimage of the neutral group is dense there,
+and translates supply the other fibers. At any open subgroup the
+tracked representation together with finite Artin representations
+tensor-generates that category, by faithfulness at a sufficiently
+large finite stage. To recall the comparison mechanism,
+a finite-order character on $U$ tags the constituents before
+induction to $\Pi$. At a split witness pairwise distinct phases
+force the nonidentity Mackey intertwiners to vanish. A second split
+witness gives a coordinate vector and hence the full diagonal
+permutation module in the monomial image of the marker. Isobaric
+uniqueness on the tagged mother words matches the induced rows.
+For a marker of large prime order $r$, the phase sums divided by
+cycle lengths are independent uniform variables conditional on
+the permutation. Distinct averages separate the spectral sectors:
+a collision of marked roots would place a nontrivial $r$-th root
+of unity in the bounded-degree unmarked splitting field after
+raising to a common multiple of the cycle lengths. The exceptional
+density is at most $\binom{[\Pi:U]}2/r$. One pairing recurs along
+an unbounded subsequence, hence its fixed discrepancy set has
+density zero. Same-side Chebotarev gives uniqueness and all the
+finite-operation identities. This proof uses no common coefficient
+field for all auxiliary roots; see also \cite[\S4]{Selected}.
+
+A designated direct summand, including its multiplicities, and
+the subdiagram generated by it and given other rows with the
+Artin classes, are therefore transported. A finite-stage quotient
+defined by tracked rows has exactly this generated subdiagram:
+the sum of those rows is faithful on its image, and one includes
+all Artin classes for the augmentation. In particular the
+comparison restricted back to $V$ is the previously prescribed
+one, by uniqueness. A row trivial on the neutral group becomes
+trivial on some smaller open, so finite labels and the neutral
+restriction are recognized by this procedure.
+
+\subsection{The finite obstruction}
+We use the fixed-action theorem of \cite{Real}, not a general
+assertion of full faithfulness for arbitrary disconnected groups.
+All opens of a number-field absolute Galois group satisfy the
+scalar Tate hypothesis there. After identifying the neutral groups
+by connected reconstruction \cite{KLV}, let $Z$ be the common
+center and $\Delta$ its finite action image. A comparison has an
+obstruction in $\OO(\Delta,Z)$; vanishing is equivalent to realization.
+Recall its finite presentation. Put $A_g=(g-1)Z$ additively. For a
+normalized $2$-cocycle $d$ use lifts $s_g$ in its extension. Require
+\begin{enumerate}
+\item $d(g,h)\in A_g+A_h$;
+\item conjugation carries the prescribed $Z$-orbits of lifts into
+the prescribed orbits;
+\item powers do the same.
+\end{enumerate}
+Divide by coboundaries of cochains $u(g)\in A_g$. This is
+$\OO(\Delta,Z)$, functorial in $Z$. Inflation across an action
+kernel is an isomorphism. If a connected semisimple group is a
+product of almost-simple factors its center has zero obstruction
+group for the given action. Indeed each orbit of factors contributes
+a coinduced module from a stabilizer acting on a single center
+through a subgroup of a diagram group, cyclic or a subgroup of
+$S_3$. Apply induction and the cyclic-Sylow criterion of
+\cite{Real}; compare \cite[Appendix C]{Dr}.
+
+For clarity recall how the class arises. In the difference of the
+two pinning-preserving extensions, the subgroup
+$B=\ker(\Pi\to\Delta)$ has a unique neutral-fixing realizing
+splitting $b_B$. All characters of $Z$ are available there and
+the ratios of the matched highest-line characters specify that
+splitting uniquely. Divide the difference extension by $b_B(B)$.
+The realizing splittings on preimages of cyclic subgroups of
+$\Delta$ determine a prescribed $Z$-orbit in every fiber.
+Choosing representatives produces the above cocycle. The power
+condition uses exterior powers, and the product condition uses
+highest-line ratios for invariant characters. See \cite[\S3]{Real}.
+
+\begin{lemma}[Reflection without an index factor]\label{lem:reflect}
+If an open subgroup $U$ maps onto $\Delta$, restriction leaves
+the obstruction unchanged. A realization over $U$ therefore implies
+existence of a realization over $\Pi$.
+\end{lemma}
+\begin{proof}
+Let $\mathcal D$ denote the difference extension over $\Pi$.
+Over $B\cap U$ the unique splitting is the restriction of $b_B$.
+The map
+\[
+ \mathcal D(U)/b_B(B\cap U)\longrightarrow\mathcal D/b_B(B)
+\]
+is an isomorphism: the kernel is trivial and $\Pi=UB$.
+The original realizing splitting over each cyclic preimage
+restricts to one on its intersection with $U$, which still maps
+onto that cyclic subgroup. Thus the prescribed orbits agree.
+This compares obstruction classes, not a particular choice of
+realizing isomorphism. No multiplication by $[\Pi:U]$ occurs.
+\end{proof}
+
+\subsection{The torus quotient and a relative criterion}
+For a joint neutral group $J$ write
+\[
+ A_0=Z(J_{\rm der}),\quad T=Z(J)^\circ,\quad Z=Z(J)=A_0+T,\quad
+ B_0=Z/A_0=J/J_{\rm der}.
+\]
+Take the finite component action through a common finite quotient
+$G$ on these modules. We use a fact about the \emph{arithmetic}
+comparison, rather than claiming that every abstract torus diagram
+is realizable. Its projection to the augmented potentially abelian
+quotient is realized by a common CM model. Here are the details of
+this input, following \cite[\S5]{BH} and \cite[\S5]{Selected}.
+
+Choose a faithful representation of the reference finite-stage
+quotient by $J_{\rm der}$. Its transported class is faithful on
+the corresponding quotient: the neutral condition of being trivial
+on $J_{\rm der}$ is preserved, and all finite-stage quotient rows
+are generated by the faithful class. For this argument one must
+identify the finite stage rather than add arbitrary Artin factors
+to it. At the top open subgroup the finite-stage rows are precisely
+the ones generated by the marked original joint tuple. The reference
+representation is potentially abelian and de Rham by tensor
+generation. After finite restriction its rank-one constituents
+are locally algebraic. By B\"ockle--Hui
+\cite[Theorems 5.1--5.2, Lemma 5.5 and Proposition 5.6]{BH}
+it factors through the common CM motivic group, with a number-field
+model after enlargement, and has common realizations via the
+dense local sections. At the reference place the good polynomials
+agree with the chosen row. Using the compatible coefficient embeddings,
+density-one matching and same-characteristic Chebotarev identify
+these realizations with the transported representations.
+
+Density identifies the algebraic images. The connected kernel
+of the map from the CM group to the absolute Galois group ensures
+that the component map is the actual one. On every open subgroup
+the corresponding CM section is still dense in its preimage.
+Adding its finite representations realizes the augmented quotient
+and identifies all the labels there by the same comparison of
+characters. This is an application of the CM theory, not a new
+construction of the CM group.
+
+The obstruction for a quotient by $J_{\rm der}$ is the pushforward
+of the original one along $Z\to B_0$. Indeed the pinning-preserving
+extensions map onto their counterparts: any two pinned lifts over
+a component differ by a central point and the map on centers is
+surjective. A highest-line ratio for the quotient pulls back to the
+same ratio upstairs, by inflating the corresponding extension of a
+neutral type. Thus the sections over the action kernel and the
+prescribed cyclic orbits map to those of the quotient; if the action
+shrinks, use inflation across the new kernel. The same proof works
+for the projections to marked subtuples used below, or one may take
+the quotient of an already realizing group isomorphism by the
+kernel of the tracked representation together with the component
+projection.
+
+\begin{lemma}[Relative separation]\label{lem:sep}
+If for every subgroup $U\leq G$,
+\begin{equation}\label{eq:sep}
+       A_0\cap (U-1)T\ \subseteq\ (U-1)A_0 ,
+\end{equation}
+then the kernel of $\OO(G,Z)\to\OO(G,B_0)$ is the image of
+$\OO(G,A_0)$. In particular if $J_{\rm der}$ is a product of
+almost-simple groups, the arithmetic comparison is realized.
+\end{lemma}
+\begin{proof}
+Here $(U-1)T$ denotes the sum of the $(u-1)T$ for $u\in U$.
+An allowed correcting cochain on $B_0$ lifts value by value
+from $(g-1)B_0$ to $(g-1)Z$. Subtracting its coboundary leaves
+an $A_0$-valued cocycle. Its three admissibility conditions hold
+inside $A_0$ because
+$A_0\cap(U-1)Z=(U-1)A_0$ by \eqref{eq:sep}, applied to a
+two-generator subgroup or a cyclic subgroup. The reverse inclusion
+of the image in the kernel is immediate. Apply the CM quotient
+comparison and product-center vanishing above.
+\end{proof}
+
+A useful sufficient test is a pair of equivariant homomorphisms
+$A_0\to D$, $T\to D$ agreeing up to inversion on $A_0\cap T$,
+such that $ (A_0)_U\to D_U$ is injective on coinvariants for
+every subgroup $U$. Indeed every element on the left of
+\eqref{eq:sep} then dies in $D_U$. The torus $T$ need not surject
+onto $D$. Enlarging the finite action quotient to include the
+action on $D$ is harmless.
+
+\section{The Hodge input}\label{sec:sym}
+The adjoint Lie representation is faithful on $H_{\rm ad}$
+and embeds on $G_L$ in the sum of $\End(V_i)$ of the original
+pure blocks. Its tensor powers and duals thus contain every simple
+adjoint type in pure weight zero. If these types form labelled
+pure weakly compatible systems, Patrikis--Taylor
+\cite[Lemma 1.2(3)]{PT} give negation of their Hodge multisets
+under every complex conjugation. Applying this to all irreducible
+characters identifies the two adjoint cocharacters up to Weyl
+conjugacy after inversion. Indeed characters separate semisimple
+conjugacy classes and a finite union of proper closed equalizers
+cannot cover $\Gm$. Taking the central residue gives $(\HH)$.
+
+There is a version not requiring exact good places. Assume for
+these individual adjoint rows that we have common labelled Hodge
+data at all comparisons and the density-one algebraic polynomial
+matching in Section~\ref{sec:tools}. The labelled conclusion is
+additional; for one set of sufficient archimedean hypotheses see
+\cite{Hodge}. For each $c$ take comparisons $j$ and $j\circ c$
+into the same algebraic local closure, with both coefficient
+places available. On a density-one set of places the second
+row has the good polynomials of the dual of the first, because
+complex conjugation inverts the weight-zero eigenvalues. Thus
+the two are dual by same-characteristic Chebotarev. Reading
+the Hodge multiset at $j\sigma=(j\circ c)(c\sigma)$ proves the
+same negation. No discontinuous automorphism is applied to
+local representation matrices. This does not deduce Hodge
+compatibility from cofinite matching alone.
+
+The use of individual labels is substantive. On $\mathrm{PGL}_3$
+the class of $\operatorname{diag}(z,1,1)$ and its inverse have
+identical spectra on the adjoint Lie representation, hence on
+its whole tensor words, yet are not Weyl conjugate as
+cocharacters. Their simply connected residues have order three
+and are inverse to one another.
+
+\section{A disjoint field and a permutation torus}
+Choose an imaginary quadratic field $E$ not contained in $L$.
+There are infinitely many choices since $L$ has finitely many
+subfields. Put
+\[
+                  K'=KE,\qquad L'=LE .
+\]
+Then $\Gal(L'/K')=\Gamma$ by restriction. The original connected
+group is unchanged by finite restriction, and every component is
+still reached. Thus even the full original monodromy group is
+unchanged, and $L'$ is the connectedness field over $K'$.
+By Lemma~\ref{lem:reflect} it suffices to realize the original
+comparison over $K'$. This is the step that avoids a loss at
+two. We do not assume that a lift constructed over $K'$ itself
+descends to $K$. Hodge cocharacters over $L'$ are pulled back
+from those over $L$, so $(\HH)$ persists.
+
+Let $X=X^*(A)\setminus\{0\}$ and set
+\[
+ D=\Gm^X,\qquad
+ \iota:A\longrightarrow D,\qquad
+          z\longmapsto(\chi(z))_{\chi\in X}.
+\]
+The component action permutes the coordinates by its action
+on the characters. If $U$ is any subgroup, then
+$A_U\to D_U$ is injective: each nonzero $U$-invariant character
+is itself a singleton coordinate, and these characters separate
+the points of $A_U$. This is the elementary all-character version
+of a permutation resolution surjecting on subgroup invariants;
+compare Colliot-Th\'el\`ene--Sansuc \cite[Lemma 0.6]{CTS}.
+We use this property to test \eqref{eq:sep}. There is no
+requirement that $A$ itself be a permutation module.
+
+\subsection{A character over each stabilizer field}
+Write $n_\chi=\ord(\chi)$. For one representative of each
+$\Gamma$-orbit let $F_\chi=(L')^{\Gamma_\chi}$, where
+$\Gamma_\chi$ fixes $\chi$. Hodge equivariance implies that the
+value $\chi(r_\sigma)$ depends only on the restriction of the
+label $\sigma$ to $F_\chi$. Denote the exponent modulo $n_\chi$
+by $a_\chi(\tau)$, so that
+\[
+         \chi(r_\sigma)=\zeta_{n_\chi}^{a_\chi(\tau)},
+         \qquad \tau=\sigma|_{F_\chi}.
+\]
+For every complex conjugation $c$ we have
+$a_\chi(c\tau)=-a_\chi(\tau)$. Hence the function is invariant
+under products of two complex conjugations. In a finite normal
+closure the subgroup generated by those products is normal.
+Its fixed field is totally real or CM, since all complex
+conjugations coincide there and are central. The orbits of
+that subgroup on embeddings of $F_\chi$ are the fibers of
+restriction to the intersection with this fixed field:
+in coset notation this is the orbit description for a normal
+subgroup. The intersection contains $E$ and is the maximal
+CM subfield of $F_\chi$. Thus the exponents factor through that
+CM field. No invariance of $r_\sigma$ under $\Gamma$ was used.
+
+Choose integer representatives on one embedding of every
+conjugate pair there and exact negatives on the conjugates.
+These are the exponents of an algebraic Hecke character of
+weight zero. Here preserving the exponents rather than multiplying
+them by an unspecified integer is important. On units the signed
+product of embeddings is a root of unity by the CM unit-ratio
+property and Kronecker's theorem. In a normal closure choose
+a rational prime separating these finitely many roots of unity
+from one. On units congruent to one modulo that prime the
+product is exactly one. This defines the character on principal
+ray ideals; extend across the finite ray class group by taking
+finitely many algebraic roots. Its values are in a number field
+and all their conjugates have absolute value one since suitable
+positive powers are principal ray values. Pull back by the norm
+to $F_\chi$, with the reciprocity convention giving the chosen
+Hodge exponents. This uses only the classical rank-one dictionary.
+
+Restrict to $G_{L'}$ and take the translates for the entire
+character orbit. Explicitly, for $t\in G_{K'}$ set
+$\eta_{t\chi}(u)=\eta_\chi(t^{-1}ut)$, $u\in G_{L'}$.
+The stabilizer character is defined on $G_{F_\chi}$, so the
+formula is independent of the representative. With this
+convention the labelled type at $\sigma$ transforms to that at
+$\sigma\circ t$, exactly the rule for evaluating $t\chi$ on
+the corresponding residue. We obtain a $D$-valued character
+tuple $\eta$ on $G_{L'}$ satisfying
+\begin{equation}\label{eq:equiv}
+           \eta(tut^{-1})=t\cdot\eta(u),\qquad
+           (t\cdot d)_\chi=d_{t^{-1}\chi}.
+\end{equation}
+
+\section{The geometric reference lift}\label{sec:lift}
+Consider the quotient and map
+\[
+ Q=(S\times D)/\operatorname{graph}(\iota)
+       \longrightarrow H_{\rm ad}\times D,\qquad
+ [s,d]\longmapsto
+       \big(s_{\rm ad},(d_\chi^{n_\chi})_\chi\big).
+\]
+The graph consists of $(z,\iota(z))$, $z\in A$.
+The map is a finite central isogeny: before division its kernel
+is $A\times\prod_\chi\mu_{n_\chi}$, and the graph lies in this
+kernel. Surjectivity onto the target follows from that of the
+two factor maps before division. In particular $\iota(A)$ need
+not be the entire product of the root groups. Both $S$ and $D$
+embed in $Q$ and the scalar image of an element $z\in A$ in
+their intersection is $\iota(z)^{-1}$. Empty character sets
+present no difficulty.
+
+Pair the reference adjoint projection on $G_{L'}$ with $\eta$.
+Each labelled cocharacter lifts to $Q$. To check this, lift the
+$N$-fold multiple to $S\times D$ and evaluate at $\zeta_N$.
+The result is
+\[
+       (r_\sigma,(\zeta_{n_\chi}^{a_\chi(\sigma|_{F_\chi})})_\chi)
+                        =(r_\sigma,\iota(r_\sigma)),
+\]
+using conjugate stabilizer fields for translated coordinates.
+This is in the graph. A cocharacter whose multiple kills
+$\mu_N$ after projection factors through the $N$th power map
+on $\Gm$, which proves the lifting criterion.
+
+Over a finite local coefficient extension the isogeny has an
+analytic inverse on sufficiently small identity neighborhoods;
+shrink to open subgroups on which it is an isomorphism. Taking
+a normal core gives a finite extension $N_0/K$ Galois containing
+$L'$ on which the reference pair admits a continuous lift
+$\rho:G_{N_0}\to Q$. It is unramified away from finitely many
+places since trivial inertia has trivial lift in this small
+subgroup. By the local theorem of Wintenberger in Conrad's
+formulation \cite[Theorem 6.2(1), Corollary 6.7]{Conrad},
+the existing lift is de Rham: apply the isogeny test with
+the labelled cocharacters just checked, after coefficient
+restriction of scalars if necessary. This standard local step
+does not provide global companions.
+
+Choose a faithful finite sum $R$ of irreducible algebraic
+representations of $Q$ and set
+\[
+                   W=\Ind_{G_{N_0}}^{G_K}(R\circ\rho).
+\]
+The reference row is semisimple. Indeed the adjoint image is dense
+in $H_{\rm ad}$, so the unipotent radical of the connected closure
+lies in the scalar torus and is trivial. Restriction to $G_{N_0}$
+of the induction is a finite sum of conjugates, and finite
+averaging gives semisimplicity. Induction is finitely ramified
+and de Rham, by finite restriction and descent.
+
+All eigenvalues at good primes have weight zero. A fixed power
+of every semisimple weight is in the root lattice, whose values
+are products of adjoint eigenvalues in the original
+$\End(V_i)$. A fixed power of each scalar coordinate is a Hecke
+value of weight zero. This also proves a uniform bound on the
+individual splitting-field degrees: for a fixed finite word list,
+start with the original splitting fields of bounded degree, add
+the finitely many Hecke value fields, and take a bounded number
+of roots of bounded orders. Induction adds roots of bounded
+cycle lengths. Thus the marked comparison of
+Section~\ref{sec:tools} applies to $V\oplus W$ under
+$(\CC),(\TT)$, without postulating a common number field for
+the new lift before comparison.
+
+\section{The joint group and descent}
+Over the open subgroup $G_{K'}$, retain the summand
+\[
+                 W'=\Ind_{G_{N_0}}^{G_{K'}}(R\circ\rho)
+\]
+of $W|_{G_{K'}}$. This is the summand on the cosets inside
+$G_{K'}$. We need its class, with actual multiplicities, not a
+canonical splitting map. The enlarged marked diagram on $K$
+supplies the comparison of $V|_{G_{K'}}\oplus W'$ and all its
+rows over further open subgroups, by the tensor-subdiagram
+argument of Section~\ref{sec:tools}. The transported rows are
+geometric as actual summands. Their restriction back to the
+original subdiagram gives its prescribed comparison.
+
+Let $J$ be the connected joint monodromy of this tuple at the
+reference place. Work on $G_{N_0}$ and pass to a smaller
+finite-index subgroup if necessary to have connected closure.
+The group $J$ sits inside $H$ times copies of $Q$ indexed by
+$tG_{N_0}$ in $G_{K'}$, with the $t$-block given by
+$u\mapsto\rho(t^{-1}ut)$. Its first lift projection means the
+block of the identity coset.
+
+\begin{lemma}\label{lem:joint}
+The first lift projection identifies $J_{\rm der}$ with $S$.
+For $T=Z(J)^\circ$ it gives a homomorphism $\nu:T\to D$,
+equivariant for the actual components via the action on $X$.
+On $A\cap T$, under the first identification, $\nu$ is the
+pointwise inverse of $\iota$.
+\end{lemma}
+\begin{proof}
+The projections to every adjoint factor are determined by the
+original adjoint projection up to automorphisms: conjugation by
+$t$ in the original group acts on $H$ by the corresponding
+component automorphism. These are algebraic identities on the
+dense subgroup and hence on $J$. The image on the original
+adjoint group is full. Thus $J_{\rm der}$ surjects onto
+$H_{\rm ad}$, with kernel contained in the product of the
+centers of all target factors. This kernel is finite since
+$J_{\rm der}$ is semisimple. The projection to the first
+copy of $S=Q_{\rm der}$ is onto (its adjoint image is full
+and its dimension is that of $S$), with finite central kernel.
+It is an isomorphism by simple connectedness of $S$. This
+does not require the lift to be dense in all of $Q$.
+
+In particular $T$ projects in each lift copy into $D$, because
+it centralizes $S$ and the centralizer of $S$ in $Q$ is $D$:
+the entire center $A$ of $S$ was used in forming the graph.
+Write $d_t$ for this homomorphism on the $t$-block. By
+\eqref{eq:equiv}, the maps $t\cdot d_t$ and $d_1$ have the same
+coordinatewise $n_\chi$-th powers. To see the identity before
+restriction to $T$, use the power coordinates of $Q\to D$
+on the dense Galois image. The raw scalar coordinates need
+not be characters of $Q$. On the connected torus $T$, finite
+ambiguities disappear, giving $t\cdot d_t=d_1$.
+
+For $v\in G_{K'}$, conjugation carries block $t$ to $vt$ by
+a block operator from the lift on $G_{N_0}$, after choosing the
+representatives. This inner operation fixes scalars. Thus
+$d_{vt}(v z v^{-1})=d_t(z)$ on $T$, and the reindexing identity
+gives $d_1(v z v^{-1})=v\cdot d_1(z)$. The corresponding
+action on $A$ is the one used to define $X$: on the adjoint
+group it is the original one, and its lift to the simply
+connected group is unique. These assertions may be checked
+on a common finite action quotient, even if the enlarged
+component group has additional kernel. Finally a point of
+$A\cap T$ projects in the first block both to the indicated
+central element of $S$ and to $d_1(z)$. The graph relation
+identifies them via inversion of $\iota$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+The coinvariant injection and Lemma~\ref{lem:joint} imply
+\eqref{eq:sep} for the joint center. The derived group $S$ is
+a product of simply connected almost-simple groups. Thus
+Lemma~\ref{lem:sep}, using the actual CM quotient comparison,
+produces a realizing augmented isomorphism over $G_{K'}$.
+Taking its quotient by the matched kernels of the original
+representation together with the component projection realizes
+the comparison for the original tuple over $G_{K'}$. This
+argument allows an extra positive-dimensional central torus
+in the joint group; the projection to $H$ need not be an
+isogeny.
+
+The original $G_{K'}$ still maps onto $\Gamma$ and thus onto
+the original center-action image. Lemma~\ref{lem:reflect}
+applies to this original diagram, not the enlarged one.
+It provides a realizing isomorphism over $\Pi$. The kernel
+of the marked original faithful representation in the
+augmentation gives the desired finite-stage quotient. An
+intertwiner for the matched representation gives conjugacy
+of the algebraic images. No assertion about matching individual
+Galois elements is needed.
+\end{proof}
+
+\section{What is necessary if one stays over the original field?}
+The quadratic step avoids a genuine constraint on a class of
+methods. Here is an intrinsic converse for that class. Return
+to $K,L,\Gamma$ without adjoining $E$ and write
+$F_\chi=L^{\Gamma_\chi}$. Use the convention for $a_\chi$
+of Section 4. The tuple of exponents is well defined on the
+embeddings of $F_\chi$ by equivariance.
+
+\begin{theorem}[Same-base separation test]\label{th:necessary}
+At the reference place consider arbitrary finite auxiliary
+geometric tuples over $K$, each block semisimple and absolutely
+pure of integral weight. Require that the joint neutral group
+$J$ have derived group identified with $S$ over $H_{\rm ad}$
+via the projection to the original tuple, and require
+\eqref{eq:sep} for every subgroup of the joint component group.
+Such a tuple exists if and only if the following test holds
+for every $\chi\ne0$.
+\begin{enumerate}
+\item If $F_\chi$ contains a CM field, $a_\chi$ factors through
+its maximal CM subfield and negates under conjugation.
+\item Otherwise $a_\chi$ is constant of order at most two
+in $\Z/n_\chi\Z$.
+\end{enumerate}
+This is a reference-place assertion. It does not require or
+supply companion systems for the auxiliary tuple.
+\end{theorem}
+
+\begin{proof}
+Assume such a tuple exists. Put $T=Z(J)^\circ$, $C=A\cap T$.
+The joint component group maps onto $\Gamma$ and the action
+on $A$ factors through it, by the adjoint identification. Let
+$U$ be the preimage of $\Gamma_\chi$ in this finite group, so
+its preimage in $\Pi$ is $G_{F_\chi}$. By \eqref{eq:sep},
+$\chi$ kills $C\cap(U-1)T$. Hence $\chi|_C$ extends to a
+$U$-invariant character $\theta$ of $T$: descend to the image
+of $C$ in $T_U$ and use surjectivity of character restriction
+for a diagonalizable subgroup. Put $n=n_\chi$. The character
+$n\theta$ kills $C$, so defines a character $\eta$ of $J$
+trivial on $S$.
+
+It extends to the augmented group over $G_{F_\chi}$ because
+its neutral type is invariant and scalar degree-two cohomology
+vanishes there. Indeed a finite-stage component section gives
+a scalar factor set; a continuous trivializing cochain with
+discrete coefficients factors through a finite stage by
+compactness. Evaluation on the actual graph gives a geometric
+rank-one character: finite-stage tensor generation uses the
+given geometric tuple and finite Artin factors. Thus it comes
+from an algebraic Hecke character by the rank-one dictionary.
+
+Its pure weight is divisible by $n$, a point not following from
+the de Rham property alone. Choose a simple $S$-representation
+of central character $\chi$ and combine it with $\theta$ on $T$.
+They agree on $C$, so the result is a representation $R_0$ of
+$J$, of dimension $d_0$. Over the joint connectedness field
+it occurs in a pure tensor word of some integral weight $w$:
+tensor generation supplies a summand and a simple type in a
+sum occurs in one of the words. We have
+\[
+                    (\det R_0)^n=\eta^{d_0}
+\]
+on $J$ since both sides agree on $T$ and $S$. Thus the weight
+of $\eta$ is $nw$ by comparison at good primes. Finite
+restriction does not change this weight.
+
+For a joint Hodge cocharacter lift its $N$-fold multiple to
+$(\mu,\nu)$ in $S\times T$, where $N$ kills $A$.
+The kernel of $S\times T\to J$ consists of $(z,z^{-1})$,
+$z\in C$. Accordingly
+\[
+ \mu(\zeta_N)=r_\sigma,\qquad
+ \nu(\zeta_N)=r_\sigma^{-1}.
+\]
+Here labels are pulled up to the joint connectedness field.
+If $b$ is the Hodge exponent of $\eta$, then
+$Nb=n\langle\theta,\nu\rangle$, hence
+$\zeta_n^b=\chi(r_\sigma)^{-1}$. Inverting $\eta$ gives the
+desired sign. Algebraic Hecke infinity types factor through the
+maximal CM subfield when present and have constant conjugate
+sum equal to the weight; in the absence of a CM subfield they
+are parallel \cite[\S4]{MP}. Reduction modulo $n$ now gives
+the two tests.
+
+Conversely, over each CM-containing $F_\chi$ make the exact
+weight-zero choice as above. In the other case take a parallel
+cyclotomic power with exponent representing the common residue;
+its weight is divisible by $n_\chi$. Use their translates and
+the same finite isogeny, now over $L$, and induce the actual
+reference lift to $K$. For an irreducible representation of
+$Q$ with scalar exponents $j_\chi$, the pure weight is
+$\sum_\chi j_\chi w_\chi/n_\chi$ where $w_\chi$ are the
+chosen scalar weights. This is integral. Choose a faithful
+sum and keep the pure blocks separately. The joint group proof
+gives the required separation, without invoking companion
+existence. This proves the converse.
+\end{proof}
+
+Even when $(\HH)$ holds, a field without CM subfield may
+initially give pointwise residues of order two rather than a
+single constant residue. Theorem~\ref{th:necessary} concerns
+separated integral-weight enlargements over $K$ itself. The
+main theorem constructs one over $K'$ and reflects only the
+comparison of the original tuple. There is no assertion that
+the separated enlargement descends. In particular the
+same-base test is not a necessary condition for arithmetic
+monodromy independence.
+
+\section{Prior work and limits}
+The closest overlap is the same-day preprint of C.\ D.\ Long
+\cite{Long}. Under his stated companion and arithmetic-twist
+assumptions, Theorem 1 covers arbitrary components and gives
+a stronger coefficient-field conclusion, including a simultaneous
+finite extension and local models with constituent recovery.
+His Lemmas 4--8 use a simply connected enlargement, auxiliary
+quadratic fields, coarse extension data and gluing. In particular Lemma 6 also
+uses highest-line characters and the positive-coroot trace test;
+these techniques are not claimed here as distinguishing features. We therefore
+do not present the general target of disconnected independence,
+or even recovery of subgroup labels, as a new conclusion relative
+to that work. Our result is an alternative reduction. It uses
+a single disjoint quadratic restriction of the original
+comparison and a character-indexed scalar torus. The hypotheses
+are localized to the stated Hodge symmetry and actual
+original-base probes and their companions. They are not claimed
+to be logically weaker in every respect. We do not obtain
+Long's simultaneous local models. The separate converse in
+Theorem~\ref{th:necessary} tests a specified class of geometric
+enlargements rather than general independence.
+
+Torus lifting and its parity restrictions have substantial
+precedents in Patrikis \cite{Pat,Pat2}; see in particular
+the totally imaginary case in \cite[Theorem 3.2.10]{Pat}.
+The local lift criterion, the permutation resolution and the
+CM comparison are existing tools. The point here is their
+combination with subgroup coinvariant detection for the actual
+overlap, retaining the marked comparison through the quadratic
+step. We make no assertion of priority, formal verification,
+or unconditional reciprocity.
+
+{\small
+
+\par\medskip
+\noindent\textbf{Research snapshot and disclosure.}
+This research manuscript was prepared primarily using generative AI.
+It is provided for inspection and independent verification. It has not
+received human peer review. No priority claim, human authorship
+attestation, or unrestricted validity beyond the stated hypotheses
+is made. See the collection index for scope and related snapshots.
+\par\medskip
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+\bibitem{AG} F. Amadio Guidi, \emph{Independence of algebraic
+monodromy groups in compatible systems},
+\href{https://arxiv.org/abs/1905.05028}{arXiv:1905.05028}.
+\bibitem{BH} G. B\"ockle and C.-Y. Hui, \emph{On coefficients,
+potentially abelian quotients, and residual irreducibility of
+compatible systems}, \href{https://arxiv.org/abs/2602.16452}{arXiv:2602.16452}.
+\bibitem{Open} \emph{Disconnected monodromy from reciprocity
+over the original field}, companion working manuscript.
+\bibitem{Cofinite} \emph{Cofinite comparison and dihedral
+descent}, companion supplement.
+\bibitem{Real} \emph{When do all-open representation diagrams
+lift?}, companion working manuscript.
+\bibitem{Selected} \emph{Selected adjoint lifts and full
+disconnected monodromy}, companion working manuscript.
+\bibitem{Hodge} \emph{Hodge cocharacters from reciprocity over
+the original field}, companion working manuscript.
+\bibitem{CTS} J.-L. Colliot-Th\'el\`ene and J.-J. Sansuc,
+\emph{Principal homogeneous spaces under flasque tori: applications},
+J. Algebra 106 (1987), Lemma 0.6.
+\bibitem{Conrad} B. Conrad, \href{https://math.stanford.edu/~conrad/papers/locchar.pdf}{Lifting global representations with local properties}, \S6.
+\bibitem{Dr} V. Drinfeld, \emph{On the pro-semisimple completion
+of the fundamental group of a smooth variety over a finite field},
+\href{https://arxiv.org/abs/1509.06059}{arXiv:1509.06059}.
+\bibitem{KLV} D. Kazhdan, M. Larsen and Y. Varshavsky,
+\emph{The Tannakian formalism and the Langlands conjectures},
+\href{https://arxiv.org/abs/1006.3864}{arXiv:1006.3864}.
+\bibitem{Long} C. D. Long, \emph{Independence of $\ell$ for
+disconnected monodromy groups and recovery of constituents},
+\href{https://hexagonmath.org/2612.13187v1}{Hexagon 2612.13187v1},
+31 December 2026.
+\bibitem{MP} P. Molin and A. Page, \emph{Computing groups of
+Hecke characters}, \href{https://arxiv.org/abs/2210.02716}{arXiv:2210.02716}.
+\bibitem{Pat} S. Patrikis, \emph{Variations on a theorem of Tate},
+\href{https://arxiv.org/abs/1207.6724}{arXiv:1207.6724}.
+\bibitem{Pat2} S. Patrikis, \emph{Generalized Kuga--Satake theory
+and good reduction properties of Galois representations},
+\href{https://arxiv.org/abs/1604.05821}{arXiv:1604.05821}.
+\bibitem{PT} S. Patrikis and R. Taylor, \emph{Automorphy and
+irreducibility of some $l$-adic representations},
+\href{https://arxiv.org/abs/1307.1640}{arXiv:1307.1640}.
+\end{thebibliography}}
+\end{document}

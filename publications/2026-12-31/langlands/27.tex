@@ -1,0 +1,295 @@
+% Research snapshot, 31 December 2026.
+% Prepared primarily using generative AI for independent inspection.
+% Not human-peer-reviewed. No priority or human authorship attestation claim.
+% See INDEX.md for assumptions, overlap, and supersession status.
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=29mm]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Gm}{\mathbb G_m}
+\title{Anonymous Frobenius pools and dimension-data\ collisions for products of elliptic twists}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We distinguish two questions about unlabelled Frobenius information.
+For a finite pool of genuine arithmetic representations of the same rank, suppose that at each good place the complete individual polynomials are given as an unordered multiset, with no identification across places. When the identity monodromy groups act absolutely irreducibly, Yu's linear independence of dimension data, combined with a finite-layer conditional integer pole-order detector, gives the multiplicity of every geometric connected embedded monodromy type. The representations need not be independent and may have different connectedness fields. Separately, we construct unbounded families of actual abelian varieties over $\Q$ whose full unconditioned ambient dimension data and full joint limiting distributions of normalized Frobenius polynomials coincide, but whose disconnected geometric monodromy groups are pairwise nonconjugate. For each fixed family the varieties have the same dimension, conductor, bad primes, and actual connectedness and endomorphism fields; these parameters need not be bounded as the families grow. For every fixed $\varepsilon>0$, there are $2^{\Omega_\varepsilon(n^2)}$ pairwise nonconjugate types in abelian dimension $n$ agreeing placewise at the same set of good primes of density at least $1-\varepsilon$. Agreement density tending to one is possible with $2^{\Omega(n^2/\log^2 n)}$ types, but a quadratic logarithmic rate is then impossible in the common marked sign model, by an entropy bound. No distinct pair agrees at density one. This second result is unconditional, using the elliptic Sato--Tate theorem over totally real fields. The positive result assumes the specified finite layers of reciprocity and conductor bounds. Neither conclusion is a general reconstruction from a single concatenated polynomial, or a new invariant-theoretic uniqueness or coding theorem.
+\end{abstract}
+
+\section{Two information models}
+
+Let $K$ be a number field, $G_K$ its absolute Galois group, and $V$ a continuous semisimple $\ell$-adic representation with geometric algebraic monodromy group $G\subseteq\GL(V)$ over an algebraically closed characteristic-zero coefficient field. Write $A=G^\circ$ for its identity component. The ambient dimension datum of a subgroup $H\subseteq\GL(V)$ is the function
+\[
+                  R\longmapsto\dim R(V)^H
+\]
+on algebraic representations $R$ of the ambient general linear group. This datum does not mean that actual invariant vectors are supplied. Nor does a polynomial of a tensor construction identify actual constituent polynomials separately. We study two distinct questions.
+
+In the first, an unordered bag of complete polynomials is supplied at each place. All global representations in the bag are genuine, but the ordering of the bag may change with the place. A nonlinear functor can be applied to each intact member before pooling its output. In the second, one studies only the ambient dimension datum of a single original semisimple representation, including its disconnected algebraic group. We give a positive conditional result for the first information model and a negative unconditional result for the second.
+
+Larsen--Pink \cite{LP} recover a semisimple irreducible pair from dimension data and exhibit reducible ambiguities. Yu \cite[Theorem 11.7]{Yu} proves linear independence for the dimension data of distinct conjugacy classes of connected irreducible compact subgroups of $\mathrm U(n)$, including central tori. Our positive argument is a finite arithmetic application of this stronger, already established theorem. In the other direction, the work of Fit\'e--Kedlaya--Sutherland \cite[Proposition 6.16, Remark 6.19]{FKS} supplies an especially close geometric precedent: two actual threefold Sato--Tate groups, $J(C(3,3))$ and $J_s(C(3,3))$, have identical joint coefficient distributions, but nonisomorphic component groups. We will obtain families of quadratic logarithmic size where even the actual component field and the abstract and marked quotient are common, together with a common-agreement upper bound for this sign model. The result is not a first example of a distribution collision.
+
+\section{Finite recovery from anonymous intact pools}
+
+Fix $n,s\ge1$. Let $V_1,\ldots,V_s$ be genuine rank-$n$ semisimple representations of $G_K$, with respective actual connected monodromy groups $A_i$ reductive and acting absolutely irreducibly. A fixed finite set $S$ contains the places of ramification and the places above $\ell$. At every good place $v\notin S$ the observations are
+\[
+       \left\{P_{i,v}(T)=\det(1-T\rho_i(\Fr_v)):\ 1\le i\le s\right\},                     \tag{1}
+\]
+with multiplicities and exact algebraic coefficients in a compatible complex embedding. The identities $i$ are not part of these data. We use either of two alternatives:
+\begin{itemize}
+\item all the $V_i$ are pure of weight zero and the degree over $\Q$ of each good polynomial's coefficient field is at most $d$;
+\item all $A_i$ contain the scalar torus of their natural representation, and every $V_i$ is pure. In this alternative only scalar-neutral algebraic representations of $\GL_n$ are used, so every tested representation has weight zero, even if the individual weights differ. No coefficient-degree bound is needed here.
+\end{itemize}
+The purity conditions serve to make the analytic normalization literal; they are not used to establish the algebraic classification of connected irreducible groups.
+
+\subsection{A finite connected-field bound for this range}
+
+Let
+\[
+       m(d)=\max\{m\ge1:\varphi(m)\le d\}.
+\]
+This is a computable finite integer, since Euler's totient tends to infinity. Let $K_i$ be the actual connectedness field of $V_i$, the field fixed by the inverse image of $A_i$. We use the following bound, whose scalar branch requires no coefficient degree.
+
+\begin{lemma}\label{lem:field} In the weight-zero alternative, $[K_i:K]\le n!\,n\,m(d)$. In the scalar-containing alternative, $[K_i:K]\le n!$.
+\end{lemma}
+\begin{proof}
+Write $G$ for the entire actual algebraic group of this representation, and $A=G^\circ$. The image of $G/A$ in $\operatorname{Out}(A)$ has order at most $n!$. Indeed, after an inner adjustment, its automorphisms preserve a fixed torus and Borel. They then permute the multiset of natural-representation weights, which generates the full character lattice by faithfulness. The induced lattice map determines the outer automorphism by the based root datum. Thus there are at most $n!$ possibilities, without assuming that the components lift to a finite subgroup of $G$.
+
+By irreducibility, the centralizer of $A$ is $\Gm$. The kernel of the outer map injects into $\Gm/Z(A)$, since an element acting by an inner automorphism on $A$ is the product of an element of $A$ and an element of the centralizer. If $A$ contains scalars this kernel is trivial. Otherwise Schur's lemma gives $Z(A)^\circ=1$, so $A$ is semisimple and the determinant is trivial on it. The finite determinant image of $G$ is cyclic of order $b$, and some good Frobenius attains a generator by Chebotarev on the actual finite quotient. Its determinant has degree $\varphi(b)\le d$, since the determinant is a coefficient of the original polynomial. The determinant-one part of the outer-map kernel has order at most $n$: its scalar representatives satisfy $z^n=1$. The full kernel has order at most $nb\le n m(d)$. Combining the two bounds proves the result.
+\end{proof}
+
+The compositum $K_* =\bigvee_i K_i$ is therefore finite Galois, unramified outside $S$, of degree at most $L^s$, where $L=n!\,n\,m(d)$ or $n!$ respectively. We do not know $K_*$, but the set $\mathcal L$ of all finite Galois extensions of this degree bound and ramification support is effectively enumerable by Hermite--Minkowski (bounded local degree bounds the local discriminant exponents). For $L'\in\mathcal L$ let $\operatorname{Reg}_{L'}$ be the regular Artin representation of $\Gal(L'/K)$, inflated to $G_K$.
+
+\subsection{The analytic input and its precise scope}
+
+For completeness we state the finite integer detector used here, as in the pole-order comparison method of the companion note \cite{FC}. It uses the effective nonvanishing at $1$ and residue bounds of Brumley \cite[Theorem 5 and (21)]{Bru}. Suppose $U$ is a specified genuine semisimple representation of rank at most a fixed $b$, and all its actual irreducible constituents have normalized unitary cuspidal $\GL_j$ counterparts with central characters trivial on diagonal positive reals, matching the full good Frobenius spectra. Suppose that their analytic conductors are bounded by a specified common $Q\ge2$ and $|S|\le c\log Q$. Constants below may depend on $K,b,c$ and fixed analytic controls, not on $Q$. The actual standard local inverse roots at omitted places satisfy a uniform bound $|\beta|\le (Nv)^{1-\eta}$ with a fixed $\eta>0$ and bounded local degree. This last bound can, in fact, be deduced for the stipulated unitary cuspidal counterparts from the all-place Langlands-exponent bound of M\"uller--Speh \cite[Proposition 3.3]{MS} and local Langlands: the tempered blocks, including their monodromy, have standard inverse roots of absolute value at most one prior to twisting, and the exponents are at most $1/2-1/(j^2+1)$ in absolute value. Thus this particular control requires no separate ramified Galois--automorphic matching. We retain all the finite-layer reciprocity and conductor assumptions themselves.
+
+Under these hypotheses the integer $\dim U^{G_K}$ is effectively determined by the good polynomials at places of norm at most $C Q^B$. Here is the short argument. The standard incomplete Euler product $L^S(z,U)$ has a pole at $z=1$ of order $m=\dim U^{G_K}$, since exactly the trivial actual constituents correspond to the trivial cuspidal factors. Nontrivial constituents are nonzero at $1$ with effective lower bounds inverse polynomial in $Q$, and the trivial factors have simple poles. Removing the finitely many local factors changes the top Laurent coefficient by a product of nonzero factors whose absolute values are bounded below by $(1-2^{-\eta})^{O_b(|S|)}$; in particular for $m>0$ the coefficient of $(z-1)^{-m}$ has absolute value $\ge c_0Q^{-B_0}$. On a fixed line $\Re z=1-\theta$ with $0<\theta<\min(\eta,1/2)$ the product and its pole-removed version obey the requisite preconvex polynomial conductor and height bounds. These are the usual standard/Rankin--Selberg functional-equation estimates (pair with trivial $\GL_1$ here); no zero-free region without exceptional zeros is used.
+
+Take a compactly supported weight $w_0$ in $(0,1)$ of integral $1$, with sufficiently many derivatives, and use $w_j=(-x\,d/dx-1)^j w_0$ for $0\le j<b$. Its Mellin transform is $(z-1)^j\widehat{w}_0(z)$. For the coefficients of the incomplete Euler product, the weighted sum with $w_j(N\mathfrak a/Y)$ is obtained from the good polynomials of norm $\le Y$. Shifting the Mellin contour gives error $O(Q^{B_1}Y^{1-\theta})$, uniformly in this finite range of indices. For $j\ge m$ there is no residue, and for $j=m-1$ with $m>0$ the only residue is the top Laurent coefficient times $Y$. Taking an effective integer $Y\le C Q^B$ large enough separates these two cases by a strict gap. Scan $j$ in descending order and stop at the first threshold crossing; this gives $m=j+1$, or zero if none. A piecewise polynomial rational weight on a fixed subinterval of $(0,1)$ with sufficiently high endpoint vanishing gives exact finite coefficient sums and rational thresholds. Every comparison reached has a strict gap, so certified arithmetic suffices. This is a finite integer detector, not an uncontrolled average of traces.
+
+For any algebraic irreducible Schur--Laurent representation $R$ of $\GL_n$, put
+\[
+                   W_R=\bigoplus_{i=1}^s R(V_i).
+\]
+In the scalar alternative use only scalar-neutral $R$. The pooling hypothesis is exactly what is needed to compute the true local polynomial of this representation: apply $R$ separately to the roots of each intact polynomial in (1), then multiply all the results. No ordering at $v$ or between places is needed. For $W_R\otimes\operatorname{Reg}_{L'}$ likewise use the roots of unity of order the residue degree $f_v(L'/K)$, each repeated $[L':K]/f_v(L'/K)$. These are actual tensor products and direct sums. The analytic hypothesis is the preceding integer-detector interface for the actual irreducible constituents of these finitely many genuine representations, with a common specified $Q$. We do not assert that automorphy of $V_i$ alone automatically gives this finite tensor reciprocity or its conductor bound.
+
+\begin{theorem}[Anonymous connected monodromy multiplicities]\label{thm:pool}
+Under the stated hypotheses, the number of occurrences of every geometric conjugacy class of the connected pair $(A_i,V_i)$ is effectively determined by the anonymous observed bags through a prime norm bounded polynomially in the given common conductor parameter $Q$. The required list of functors $R$ can be computed from $n$ alone. It does not depend on persistent labels, the unknown connectedness fields, or independence of the systems.
+\end{theorem}
+\begin{proof}
+For every $R$ in the tests, the actual direct sum of invariants satisfies
+\begin{equation}\label{eq:max}
+         \sum_i\dim R(V_i)^{A_i}
+        =\max_{L'\in\mathcal L}\dim(W_R\otimes\operatorname{Reg}_{L'})^{G_K}.
+\end{equation}
+Indeed, Frobenius reciprocity makes the right-hand invariant dimension at $L'$ equal to $\dim W_R^{G_{L'}}$. Restriction to finite index leaves a Zariski closure containing each $A_i$, and equality for all the summands at once holds at $L'=K_*$. The use of the common compositum is important. The finite integer detector measures the right-hand side from (1) without knowing which $L'$ is the common connectedness field.
+
+There are effectively finitely many possibilities for the connected irreducible pair of dimension $n$. Schur's lemma gives either a connected semisimple group, or its scalar extension. In fixed dimension the semisimple types have bounded rank and dimension; a highest-weight simple-root coefficient is at most $n-1$ by the corresponding root $\mathfrak{sl}_2$ string. Enumerate these types and weights, with the actual central representation kernel in the simply connected cover. This yields a finite list of faithful embedded connected group types, up to conjugation. In the scalar alternative take only the scalar-containing groups. All their ambient invariant dimensions are computable by Weyl character theory.
+
+After taking compact forms, the dimension-data vectors of the pairwise nonconjugate entries are linearly independent by Yu \cite[Theorem 11.7]{Yu}. In the scalar alternative all nonneutral entries of these vectors vanish, so independence survives the restriction to neutral entries. Enumerate Schur--Laurent characters until the finite matrix of invariant dimensions has full column rank. This terminates, and depends only on $n$. The observed left sides of \eqref{eq:max} form this matrix times the vector of actual nonnegative integer multiplicities. Linear algebra recovers that vector exactly. The finite number of actual regular Artin test fields need not be small, but their degrees and all probed ranks are bounded in the fixed inputs. This gives a polynomial bound on the largest prime norm inspected, not a polynomial running time for the enumeration.
+\end{proof}
+
+\begin{remark}[Not a claim about arbitrary local partitions]
+The intact bags, not only their single concatenated degree-$ns$ product, are needed for this direct nonlinear-functor construction. For example a symmetric square of a concatenation has cross-block contributions. Conversely, if one is given true concatenated polynomials at \emph{all} good places, Chebotarev and Brauer--Nesbitt give the genuine total semisimple representation up to isomorphism, and hence its irreducible classes and multiplicities. This does not canonically group the irreducibles into the original blocks. Comparing two proposed actual totals $W,W'$ is already a finite test under suitable quantitative reciprocity (or use the identity
+\[
+ \dim\End(W)^{G_K}+\dim\End(W')^{G_K}
+  -2\dim\Hom(W,W')^{G_K}=\sum_U(m_U(W)-m_U(W'))^2
+\]
+with the integer detector for the three genuine Hom-type representations). Local repartition ambiguity must not be interpreted as a counterexample to arithmetic semisimple comparison. Theorem~\ref{thm:pool} recovers group-type multiplicities and does not assign block labels or give a general enumeration of all actual arithmetic representations.
+\end{remark}
+
+\section{Quadratic logarithmic scale of actual dimension-data collisions}
+
+We now study the unconditioned ambient dimension datum of a single original representation. The geometric group will come from an actual product of elliptic quadratic twists. The growing-size construction uses a random binary generator matrix and pigeonholing of the weight enumerator together with marked inertia weights. The coding ingredients are elementary and classical; we use them to obtain the arithmetic count and preserve the exact marked field.
+
+\subsection{A common histogram and marked weights}
+
+Let $m$ be a large positive integer, put $r=\lfloor m/100\rfloor$, and let $G$ be a uniformly random binary $r\times m$ matrix (independent columns). For each nonzero $x\in\F_2^r$, the weight $w_G(x)=\operatorname{wt}(xG)$ is binomial with parameters $m,1/2$. Hoeffding's inequality and a union bound give
+\[
+  \Pr\big(\text{some nonzero $x$ has }w_G(x)\notin[0.4m,0.6m]\big)
+      \le 2^{r+1}e^{-m/50}=o(1).
+\]
+In particular, the successful matrices have full row rank, and there are at least $2^{rm-1}$ such matrices for sufficiently large $m$.
+
+The histogram of nonzero-input weights has at most $(2^r+1)^{m/5+2}$ possibilities, since the interval contains at most $m/5+2$ distinct integer weights, and each count is an integer between zero and $2^r$. The ordered tuple of weights on the $r$ fixed basis elements has at most $(m+1)^r$ possibilities. Pigeonhole these two data jointly, and forget column order, which loses a factor of at most $m!$. The result is a family of at least
+\begin{equation}\label{eq:count}
+     \frac{2^{rm-1}}{(2^r+1)^{m/5+2}(m+1)^r m!}
+\end{equation}
+distinct column multisets in the same \emph{marked} dual vector space with a common weight histogram and common ordered basis weights. The latter condition is crucial for fixing the arithmetic conductor below. This argument does not claim to classify arbitrary prescribed weight enumerators.
+
+\subsection{Enlargement and actual varieties}
+
+Take an auxiliary integer $h\ge0$ with $h\le\log_2m$ and enlarge the component space to
+\[
+   \Gamma=\F_2^r\oplus\F_2^h,\qquad R=r+h.
+\]
+For each original column $\alpha$ introduce all columns $(\alpha,\beta)$ with $\beta\in\F_2^h$. Then add exactly $m2^h+1$ zero columns. The resulting multiset in $\Gamma^*$ has size $n=2m2^h+1$. It is an injective enlargement of the original column multisets in the fixed marked dual space: in the $\beta=0$ slice subtract the known padding at zero and read off the original multiplicities. For an enlarged multiset $\mathcal C$ let $w_{\mathcal C}(x,y)$ denote the number of its columns pairing to one with $(x,y)$. The exact formula is
+\begin{equation}\label{eq:weights}
+ w_{\mathcal C}(x,y)=
+ \begin{cases}
+      2^h w_G(x), & y=0,\\
+      m 2^{h-1}, & y\ne0.
+ \end{cases}
+\end{equation}
+In the case $h=0$ the second branch is empty. Indeed any nonzero $y$ pairs to one with exactly half the auxiliary columns, independently of $x$. All nonzero group elements have positive weight and every weight is strictly less than $n/2$. Thus the enlarged columns span $\Gamma^*$, and no nonidentity element acts by a scalar sign on the full column multiset. The histogram of weights remains common, and the weights on the marked basis elements are common (the first $r$ weights scaled by $2^h$, the last $h$ weights equal to $m2^{h-1}$).
+
+Choose one non-CM elliptic curve $E/\Q$, and distinct positive odd primes $p_1,\ldots,p_R$ congruent to $1$ modulo $8$, all of good reduction for $E$. Let
+\[
+ K=\Q(\sqrt{p_1},\ldots,\sqrt{p_R}),\qquad \Gamma=\Gal(K/\Q)
+\]
+with its basis defined by the independent signs on the square roots. This is a totally real marked extension, with finite inertia generated by the basis element $e_j$ at $p_j$ and no other finite ramification. Denote the quadratic character of $G_{\Q}$ for $\gamma\in\Gamma^*$ by $\chi_\gamma$. If the enlarged column multiset $\mathcal C$ has multiplicities $m_{\mathcal C}(\gamma)$, define the actual product of ordinary elliptic quadratic twists
+\begin{equation}\label{eq:var}
+                  X_{\mathcal C}=\prod_{\gamma\in\Gamma^*}(E^{\chi_\gamma})^{m_{\mathcal C}(\gamma)}.
+\end{equation}
+These are abelian varieties of dimension $n$ over $\Q$ with their product principal polarizations. All varieties in one constructed family are over the same base and use the same fixed extension $K$ and elliptic curve $E$. They are geometrically isogenous to $E^n$, and their good Frobenius polynomials have rational integer coefficients.
+
+\begin{theorem}[Quadratic-scale actual collisions]\label{thm:collisions}
+For each fixed $(m,h)$, the constructed varieties have common dimension, original global conductor, bad-prime set, Hodge--Tate numbers, actual connectedness and endomorphism fields $K$, and the same marked component quotient. Their entire unconditioned ambient dimension data as $2n$-dimensional representations agree. The geometric disconnected algebraic monodromy groups are conjugate if and only if their enlarged column multisets belong to the same $\GL_R(\F_2)$ orbit. The family contains at least
+\begin{equation}\label{eq:lower}
+   \frac{2^{rm-1}}{(2^r+1)^{m/5+2}(m+1)^r m!\,2^{(r+h)^2}}
+             =2^{\Omega(m^2)}
+\end{equation}
+pairwise nonconjugate types, uniformly for $0\le h\le\log_2m$ as $m\to\infty$. In particular fixed $h$ gives $2^{\Omega_h(n^2)}$ types. The common arithmetic parameters are not claimed to stay constant as the dimensions grow.
+\end{theorem}
+\begin{proof}
+Define $D_{\mathcal C}(z)$ to be the diagonal $n\times n$ sign matrix with $(-1)^{\langle\gamma,z\rangle}$ of multiplicity $m_{\mathcal C}(\gamma)$ for $z\in\Gamma$. Let $\chi:G_{\Q}\to\Gamma$ be the common quotient. The rational Tate representation of \eqref{eq:var} is
+\[
+                \rho_{\mathcal C,\ell}(g)=D_{\mathcal C}(\chi(g))\otimes\rho_{E,\ell}(g).
+\]
+Serre's open-image theorem \cite{Ser} gives Zariski closure $\GL_2$ for $E$ at every $\ell$. Restriction to $G_K$ stays Zariski dense. Hence the full algebraic group over an algebraic closure of the coefficient field is
+\begin{equation}\label{eq:G}
+        G_{\mathcal C}=\bigcup_{z\in\Gamma}D_{\mathcal C}(z)\otimes\GL_2,
+        \qquad G_{\mathcal C}^\circ=I_n\otimes\GL_2.
+\end{equation}
+The cosets are genuinely distinct: coincidence would imply $D_{\mathcal C}(z-z')$ scalar for some $z\ne z'$, impossible by \eqref{eq:weights}. The actual connectedness field is $K$. The geometric endomorphism algebra is $M_n(\Q)$ since $E$ has no CM and the copies are geometrically isogenous. Using the actual isomorphisms of the twists over $K$, the Galois action on this algebra is conjugation by $D_{\mathcal C}(\chi(g))$, so its kernel is also exactly $G_K$. The arithmetic outer action on the connected group in \eqref{eq:G} is trivial.
+
+At $p_j$, the original $E$ has good reduction and the quadratic twist is tamely ramified precisely when $\langle\gamma,e_j\rangle=1$. The conductor exponent of that two-dimensional Tate representation is then $2$, and otherwise zero. At every other finite place all characters are unramified, preserving the inertia and Swan conductor data of $E$. The actual conductor of the product is therefore
+\begin{equation}\label{eq:conductor}
+           N(X_{\mathcal C})=N(E)^n\prod_{j=1}^R p_j^{2w_{\mathcal C}(e_j)},
+\end{equation}
+common for the fixed family by the marked basis weights. Good reduction is detected by absence of inertia, so the bad-prime sets agree. All characters are even; the archimedean factors and Hodge--Tate types agree as well. Equation \eqref{eq:conductor} concerns the original conductor, not those of every conceivable probe.
+
+A compact form of \eqref{eq:G} is $D_{\mathcal C}(\Gamma)\otimes\mathrm U(2)$, isomorphic to $\Gamma\times\mathrm U(2)$. Its Haar measure is the product of uniform $\Gamma$ and Haar $\mathrm U(2)$. For fixed $u\in\mathrm U(2)$ the ambient conjugacy class of $D_{\mathcal C}(z)\otimes u$ depends only on $w_{\mathcal C}(z)$. Because the entire histogram is common, so are the pushforward Haar measures to ambient conjugacy classes, and therefore all ambient invariant dimensions by integration of algebraic characters. This is an assertion about the full datum, not a trace-moment comparison alone.
+
+Conversely a geometric ambient conjugacy between $G_{\mathcal C}$ and $G_{\mathcal C'}$ normalizes their common connected group $I_n\otimes\GL_2$ and thus the matrix algebra $I_n\otimes M_2$ spanned by it. By Skolem--Noether, composing with an inner element of $I_n\otimes\GL_2$ makes the conjugating matrix centralize the algebra, so it is $P\otimes I_2$. The induced automorphism of the component quotient is some $\psi\in\GL_R(\F_2)$, and
+\[
+            PD_{\mathcal C}(z)P^{-1}=\lambda(z)D_{\mathcal C'}(\psi z)
+\]
+with a scalar $\lambda(z)$. Squaring gives $\lambda(z)=\pm1$. But $n-2w_{\mathcal C}(z)$ and $n-2w_{\mathcal C'}(\psi z)$ are strictly positive, so trace equality forces $\lambda(z)=1$. Consequently $w_{\mathcal C}(z)=w_{\mathcal C'}(\psi z)$. The Walsh transform of the multiplicities is\footnote{The Walsh characters here are the ordinary characters of a finite elementary abelian $2$-group.} $n-2w_{\mathcal C}(z)$, so inversion identifies the column multisets under the dual action of $\psi$ (including zero columns). Conversely a linear equivalence of columns gives ambient conjugacy by a suitable block permutation. Hence the geometric types are exactly the indicated orbits; in particular adding a common scalar quadratic twist cannot silently identify distinct types.
+
+The injection of enlarged multisets, count \eqref{eq:count}, and $|\GL_R(\F_2)|<2^{R^2}$ now give the lower bound in \eqref{eq:lower}. Its base-two logarithm is bounded below by
+\[
+       (0.8/100-1/10000)m^2-O(m\log m),
+\]
+uniformly for $h\le\log_2m$, using $r=\lfloor m/100\rfloor$. This proves the stated quadratic logarithmic growth.
+\end{proof}
+
+\section{Full normalized Frobenius laws and a common-agreement dichotomy}
+
+The lower bound concerns actual unconditioned ambient dimension data, but also has an unconditional consequence for normalized Frobenius distributions at the very same rational primes. Only the elliptic Sato--Tate theorem over totally real fields is required.
+
+\begin{theorem}[Actual laws and common good-prime agreement]\label{thm:distribution}
+All the varieties of one family in Theorem~\ref{thm:collisions} have the same joint limiting distribution of normalized Frobenius polynomials over rational primes. Moreover their original (unnormalized) good polynomials agree at the \emph{same} primes on a set of natural density at least $1-2^{-h}$. Each pair of distinct marked multisets has agreement density strictly less than one.
+
+In particular, for every fixed $\varepsilon>0$ there is a sequence of families with $2^{\Omega_\varepsilon(n^2)}$ pairwise nonconjugate geometric monodromy types and a common agreement set of density at least $1-\varepsilon$. Taking $h=\lceil\log_2\log_2m\rceil$ instead gives $2^{\Omega(n^2/(\log n)^2)}$ types with common agreement density tending to one.
+\end{theorem}
+\begin{proof}
+Let $u_p=a_p(E)/(2\sqrt p)$ and $\mu$ be the semicircular Sato--Tate probability measure on $[-1,1]$. The Sato--Tate theorem for non-CM elliptic curves over any totally real field \cite[Corollary 8.9]{ST} applies over every intermediate field of $K/\Q$. Over $K$, it gives the conditional law $\mu$ at the rational primes splitting completely: the degree-one prime ideals correspond to such primes with multiplicity $[K:\Q]$, while the number of higher absolute-degree prime ideals of norm at most $X$ is $O_K(\sqrt X)$, negligible compared with $X/\log X$. The ramified and bad primes are finite.
+
+For each nonzero $z\in\Gamma$, apply the same argument over $K^{\langle z\rangle}$, which gives the law $\mu$ on rational primes whose Frobenius in $\Gamma$ lies in $\{0,z\}$. Chebotarev gives equal densities $1/|\Gamma|$ for both singletons. Subtract the completely split contribution from the union contribution, using bounded continuous test functions, to conclude that the conditional law of $u_p$ on $\Fr_p=z$ is also $\mu$. This gives the needed conditional independence from the finite sign quotient without invoking a general higher-dimensional equidistribution conjecture.
+
+At a simultaneous good prime with Frobenius $z$ in $\Gamma$ the actual normalized polynomial is
+\begin{equation}\label{eq:frob}
+     (1-2u_pT+T^2)^{n-w_{\mathcal C}(z)}(1+2u_pT+T^2)^{w_{\mathcal C}(z)}.
+\end{equation}
+The conditional law just proved, uniform distribution of $z$ by Chebotarev, and common full histogram imply equality of the joint coefficient laws. For $z=(x,y)$ with $y\ne0$, \eqref{eq:weights} gives the same weight throughout the entire family, so \eqref{eq:frob} and its unnormalized counterpart coincide at each such prime. This set has density $1-2^{-h}$.
+
+For a pair of distinct enlarged marked multisets, the weight functions differ somewhere by Walsh inversion. At good primes with different weights the original polynomials coincide only if $a_p(E)=0$: otherwise the two degree-two factors are distinct and relatively prime, since their difference is proportional to $T$ and neither has zero constant term. Sato--Tate gives density zero to $a_p(E)=0$. Thus the exact pairwise density is
+\begin{equation}\label{eq:density}
+    1-\frac{|\{z\in\Gamma:w_{\mathcal C}(z)\ne w_{\mathcal C'}(z)\}|}{|\Gamma|}<1,
+\end{equation}
+whereas the common agreement set above holds for every member at once. Choose fixed $h$ with $2^{-h}\le\varepsilon$ for the first asymptotic assertion. For the second, $2^h\asymp\log m$ and hence $n\asymp m\log m$, so \eqref{eq:lower} gives the asserted rate. In both cases $h\le\log_2 m$ eventually. More generally the auxiliary $h$ can tend to infinity arbitrarily slowly.
+\end{proof}
+
+We next give an upper bound which applies to this marked sign-product model, including choices of columns not arising from the random construction. It is an upper bound for the simultaneous common agreement criterion, not for separately high pairwise agreement, and not a bound for arbitrary abelian varieties.
+
+\begin{proposition}[Marked sign-model upper bound]\label{prop:upper}
+Fix a marked $\Gamma=\F_2^R$, let $N=2^R$, and fix $E$. Let $\mathcal M$ be any family of distinct column-multiplicity vectors of total $n$ defining sign products as in \eqref{eq:var}. Suppose that all the actual good polynomials agree on one common prime set of lower natural density at least $1-\varepsilon$. Then, with logarithms to base two,
+\begin{equation}\label{eq:upper}
+             \log_2|\mathcal M|\le \varepsilon n\log_2\!\big(e(1+N/n)\big).
+\end{equation}
+This does not require a common histogram or conductor. For spanning multisets $R\le n$, so any such marked sign families whose common agreement density tends to one have $o(n^2)$ logarithmic size.
+\end{proposition}
+\begin{proof}
+Let $S$ be the subset of $\Gamma$ where the weights are not identical across the entire family. By the same factor comparison used for \eqref{eq:density}, at every prime of class in $S$ with nonzero elliptic trace, at least two of the family polynomials differ. Chebotarev and the trace-zero density-zero property show $|S|/N\le\varepsilon$, even if the stated common prime set is only given a lower density bound.
+
+Differences between any two multiplicity vectors lie in the real linear space $V$ of functions on $\Gamma^*$ whose Walsh transform is supported in $S$, since the transform of a multiplicity vector is $n-2w$. Orthogonality implies $\dim V=|S|$. Translation in $\Gamma^*$ multiplies Fourier coordinates by characters and hence preserves $V$. Choose $|S|$ pivot coordinates $J$ on which evaluation on $V$ is injective, by selecting independent rows of a basis matrix. The evaluation on every translate of $J$ is similarly injective. Therefore each such restriction determines a multiplicity vector uniquely inside the family, which lies in one affine translate of $V$. This does not require the family itself to be translation invariant.
+
+Let $X$ be a uniform random multiplicity vector from the family. Its entropy is $\log_2|\mathcal M|$, unchanged under each injective coordinate restriction. Subadditivity followed by averaging over all translates of $J$ yields
+\[
+              H(X)\le\frac{|S|}{N}\sum_{\alpha\in\Gamma^*}H(X_\alpha).
+\]
+Every coordinate occurs in exactly $|S|$ translated restrictions. For a nonnegative integer random variable with mean $u$, cross entropy with the geometric law of mean $u$ gives the entropy bound
+\[
+              g(u)=(1+u)\log_2(1+u)-u\log_2u,
+\]
+where $g(0)=0$. The function is concave. Since the total mean is $n$, Jensen gives $\sum_\alpha H(X_\alpha)\le N g(n/N)$. Finally
+\[
+ N g(n/N)=n\log_2(1+N/n)+N\log_2(1+n/N)
+           \le n\log_2\big(e(1+N/n)\big).
+\]
+This proves \eqref{eq:upper}. When the columns span, $R\le n$ and the right side is $O(\varepsilon n^2)$, giving the stated limiting conclusion. If $S$ is empty then the family has size one and the bound is automatic.
+\end{proof}
+
+Together Theorem~\ref{thm:distribution} and Proposition~\ref{prop:upper} show a qualitative dichotomy within the sign model: for every fixed positive common-agreement deficit one can have quadratic logarithmic size, whereas deficit tending to zero excludes a fixed positive quadratic rate. The lower and upper bounds do not claim matching quantitative dependence on a variable deficit.
+
+\section{Scope and comparisons}
+
+Inequivalent binary codes with the same full weight enumerator are classical; the column-projective-system approach and examples are already in Cheon \cite[Example 3.6]{Cheon}. The formal-equivalence count question itself is stated in \cite[Section 2.2, Problem 1]{Sh}. Small-bias sets \cite{NN} and the weight distribution of random linear codes \cite{LMo} are familiar subjects. Our elementary random-code count and Walsh entropy computation are used to produce growing actual arithmetic families with preserved marked inertia and very large common agreement sets, not claimed as a new general coding-theoretic technique.
+
+Yu \cite[Proposition 11.2]{Yu} gives disconnected finite-group examples of dimension-data ambiguity. The particularly relevant arithmetic precedent of Fit\'e--Kedlaya--Sutherland \cite[Theorem 6.22]{FKS} is that the $410$ occurring groups for abelian threefolds give $409$ distributions; the colliding pair has different component groups and is realized by two base changes of an actual threefold. In their dimension-three result component-group type and suitable statistics together distinguish the realizable groups. Our obstruction shows that for higher and growing dimensions even the same actual connectedness and endomorphism fields, original conductor, marked and abstract component quotient, and all unconditioned ambient invariant dimensions need not recover full geometric monodromy. Those common parameters refer to each fixed family, not a single fixed conductor or field across the unbounded dimension sequence.
+
+Local-global twist and isogeny problems are also nearby: Fit\'e \cite[Section 2.3]{Fite} relates local quadratic twists to Sato--Tate groups in low dimension, and Fit\'e--Perucca \cite[Section 4.1]{FP} explicitly discuss $E\times E$ versus $E\times E^\chi$ with different Sato--Tate groups. Our examples are geometrically isogenous over their common field but not $\Q$-isogenous across distinct marked multiplicities. They have identical full limiting distributions, but not identical true placewise data everywhere: \eqref{eq:density} is strictly less than one. This does not refute any density-one isogeny criterion or local-global twist principle.
+
+Nor do the examples show indistinguishability of every field-conditioned statistic. Restricting to the actual field $K^{\langle z\rangle}$ isolates the two-element component subgroup $\{0,z\}$, and may distinguish differing $w(z)$. They do not contradict Theorem~\ref{thm:pool}: their connected group acts on the original $2n$-dimensional representation as $n$ copies of the same irreducible elliptic factor, not absolutely irreducibly. The entropy upper bound is specific to common marked multiquadratic fields and sign products, and cannot be interpreted as a universal bound for all arithmetic monodromy forms. Our results delimit reconstructing general disconnected monodromy from just unconditioned invariant dimensions and original conductor; they do not preclude fully indexed Frobenius comparison or reconstruction with genuine additional labelled information. We make no priority assertion beyond these exact stated differences from the cited results.
+
+
+\par\medskip
+\noindent\textbf{Research snapshot and disclosure.}
+This research manuscript was prepared primarily using generative AI.
+It is provided for inspection and independent verification. It has not
+received human peer review. No priority claim, human authorship
+attestation, or unrestricted validity beyond the stated hypotheses
+is made. See the collection index for scope and related snapshots.
+\par\medskip
+\begin{thebibliography}{99}
+\bibitem{FC} \emph{Effective Frobenius certification of tensor relations and connected monodromy invariants}, accompanying unpublished note, version 4. The integer pole-order argument needed in this article is recalled in Section 2.2.
+\bibitem{ST} T. Barnet-Lamb, D. Geraghty, M. Harris and R. Taylor, A family of Calabi--Yau varieties and potential automorphy II, Publ. Res. Inst. Math. Sci. \textbf{47} (2011), 29--98. \href{https://doi.org/10.2977/PRIMS/31}{doi:10.2977/PRIMS/31}.
+\bibitem{Bru} F. Brumley, Effective multiplicity one on $\GL_N$ and narrow zero-free regions for Rankin--Selberg $L$-functions, Amer. J. Math. \textbf{128} (2006), 1455--1474. \href{https://webusers.imj-prg.fr/~farrell.brumley/Research_files/EffMult1.pdf}{Author's text}.
+\bibitem{Cheon} E. J. Cheon, Equivalence of linear codes with the same weight enumerator, Scientiae Mathematicae Japonicae Online (2006), 567--576. \href{https://www.jams.jp/scm/contents/e-2006-6/2006-52.pdf}{Article}.
+\bibitem{Fite} F. Fit\'e, On a local-global principle for quadratic twists of abelian varieties, \href{https://arxiv.org/abs/2108.11555}{arXiv:2108.11555}.
+\bibitem{FKS} F. Fit\'e, K. S. Kedlaya and A. V. Sutherland, Sato--Tate groups of abelian threefolds, \href{https://arxiv.org/abs/2106.13759}{arXiv:2106.13759}.
+\bibitem{FP} F. Fit\'e and A. Perucca, A local-global principle for polyquadratic twists of abelian surfaces, \href{https://arxiv.org/abs/2210.06317}{arXiv:2210.06317}.
+\bibitem{LMo} N. Linial and J. Mosheiff, On the weight distribution of random binary linear codes, \href{https://arxiv.org/abs/1806.08392}{arXiv:1806.08392}.
+\bibitem{LP} M. Larsen and R. Pink, Determining representations from invariant dimensions, Invent. Math. \textbf{102} (1990), 377--398. \href{https://people.math.ethz.ch/~pink/ftp/LP1.pdf}{Author's text}.
+\bibitem{MS} W. M\"uller and B. Speh, On the absolute convergence of the spectral side of the Arthur trace formula for $\GL(n)$, \href{https://arxiv.org/abs/math/0211030}{arXiv:math/0211030}.
+\bibitem{NN} J. Naor and M. Naor, Small-bias probability spaces: efficient constructions and applications, SIAM J. Comput. \textbf{22} (1993), 838--856. \href{https://doi.org/10.1137/0222053}{doi:10.1137/0222053}.
+\bibitem{Sh} A. Elezi and T. Shaska, Weight distributions, zeta functions and Riemann hypothesis for linear and algebraic geometry codes, \href{https://arxiv.org/abs/1807.05294}{arXiv:1807.05294}.
+\bibitem{Ser} J.-P. Serre, Propri\'et\'es galoisiennes des points d'ordre fini des courbes elliptiques, Invent. Math. \textbf{15} (1972), 259--331.
+\bibitem{Yu} J. Yu, On the dimension datum problem and the linear dependence problem, \href{https://arxiv.org/abs/1303.0811}{arXiv:1303.0811}.
+\end{thebibliography}
+\end{document}

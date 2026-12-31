@@ -1,0 +1,568 @@
+% Research snapshot, 31 December 2026.
+% Prepared primarily using generative AI for independent inspection.
+% Not human-peer-reviewed. No priority or human authorship attestation claim.
+% See INDEX.md for assumptions, overlap, and supersession status.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=28mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Nrd}{\operatorname{Nrd}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\SO}{\operatorname{SO}}
+\newcommand{\GSO}{\operatorname{GSO}}
+\newcommand{\GSp}{\operatorname{GSp}}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\lie}{\operatorname{Lie}}
+\title{Individual rationality does not imply simultaneous rationality\\
+       for pure compatible Galois systems}
+\author{}
+\date{31 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct, unconditionally, two pure rational compatible systems of
+geometric Galois representations which each have a common faithful
+rational algebraic monodromy representation. At every coefficient
+prime their monodromy groups and their joint monodromy group are the
+same connected group, with a common abstract rational form. Nevertheless
+their direct sum has no common rational group with representation, even
+if the identifications at finite places need not respect any labels.
+More precisely, over a number field $E$ the direct sum of $a$ copies
+of the first system and $b$ copies of the second admits a common
+represented model precisely when $ab[E:\Q]$ is even.
+The proof combines actual quaternionic and real-multiplication
+Jacobians with an elliptic curve. One packet's admissible real forms
+are incompatible with those of the other; this is detected by
+associative envelopes of intrinsic Lie ideals and Brauer reciprocity.
+\end{abstract}
+
+\section{Statement and scope}
+
+Let $K$ be a number field. By a rational compatible system we mean
+continuous semisimple $\Q_\ell$-representations of $G_K$ of fixed rank,
+for every rational prime $\ell$, unramified outside a fixed finite
+set of places of $K$ and the places above $\ell$, with a common
+rational characteristic polynomial of geometric Frobenius at all
+remaining places. In our examples the members are de Rham and pure
+at these good places. We use geometric Frobenius, so that
+$\Q_\ell(-1)$ has weight two.
+
+For such a system $M_\ell$, denote its algebraic monodromy group by
+$G(M_\ell)$. A \emph{common represented model over $E$} is a
+reductive algebraic group $G/E$ with a faithful representation $M/E$
+such that, at every finite place $\lambda\mid\ell$ of $E$,
+\[
+ (G_{E_\lambda},M_{E_\lambda})
+ \simeq
+ (G(M_\ell)_{E_\lambda}, M_\ell\otimes_{\Q_\ell}E_\lambda).
+ \tag{1}
+\]
+The isomorphisms in (1) are isomorphisms of groups with representation.
+No compatibility of these isomorphisms with one another, nor any
+marking of simple factors, is required. This notion concerns algebraic
+monodromy, not a common $E$-valued Galois representation.
+
+\begin{theorem}\label{thm:main}
+For every even integer $g\geq6$, there are pure weight-two rational
+compatible systems $\mathcal P_\ell,\mathcal Q_\ell$ over
+$K=\Q(\zeta_8)$ of ranks $4g+9$ and $8g+1$ respectively, with
+the following properties.
+\begin{enumerate}
+\item Both have a common represented $\Q$-model.
+\item The actual groups on $\mathcal P_\ell$, on $\mathcal Q_\ell$,
+and on $\mathcal P_\ell\oplus\mathcal Q_\ell$ are naturally the same
+connected algebraic group, obtained by scalar extension from a
+common abstract $\Q$-form.
+\item For every number field $E$ and every $a,b\in\mathbb Z_{\geq0}$
+with $a+b>0$, a common represented $E$-model of
+\[
+ \mathcal P_\ell^{\oplus a}\oplus\mathcal Q_\ell^{\oplus b}
+\]
+exists if and only if
+\[
+                     ab[E:\Q]\equiv0\pmod 2.
+                     \tag{2}
+\]
+\end{enumerate}
+All assertions remain true after any finite extension of the
+Galois ground field $K$.
+\end{theorem}
+
+In particular the set of admissible multiplicities over $\Q$ is
+not closed under addition: $(1,0)$ and $(0,1)$ are admissible but
+$(1,1)$ is not. The obstruction is not the failure of an
+individual packet to have a rational represented model, and cannot
+be resolved by forgetting the decomposition of the combined packet.
+
+The direct antecedent is Long \cite{Long}, Theorem 1, which constructs
+an individual pure rational system lacking a common represented
+model in odd multiplicity and odd coefficient degree. We use his
+quaternionic and real-multiplication ingredients and his method of
+recovering the quaternionic envelope intrinsically (loc.\ cit.,
+Lemmas 2--5). There the RM factor is an even symmetric power of a
+standard plane, with odd dimension. Here we use the standard plane
+itself and a twist of the RM group: the resulting half is
+individually rational as a represented group. The new issue is its
+simultaneous rationality with a second, individually rational packet
+of the same monodromy group. The additional elliptic factor marks
+the necessary relative real-form constraints intrinsically.
+
+Our result is unconditional. It is an obstruction at the original
+rational coefficient field, not to the finite-coefficient descent of local representations
+in B\"ockle--Hui \cite{BH}. The
+representations occur as $\ell$-adic summands of degree-two
+cohomology of products of abelian varieties. A choice of half
+summand is made at each prime; we make no assertion about a common
+rational projector, the full cohomology of one variety, or systems
+whose individual members are absolutely irreducible.
+
+\section{The common geometric group}
+
+Write $D=(-1,-1)_{\Q}$ for the quaternion algebra ramified exactly at
+$2$ and $\infty$. By Cantoral-Farf\'an, Lombardo and Voight
+\cite[Theorem 1.2.4]{CLV}, for each such $g$ one can choose a
+hyperelliptic Jacobian $A/\Q$ of dimension $g$ with
+$\End^0_{\overline{\Q}}(A)=D$, connectedness field $K=\Q(\zeta_8)$,
+and Mumford--Tate equality. Let $V=H^1(A(\mathbb C),\Q)$.
+Use quaternion conjugation to identify the opposite algebra acting
+on cohomology with $D$. The generators are induced by curve
+automorphisms, and their Rosati involution is quaternion conjugation.
+Put
+\[
+  A_0=\End_D(V)=M_{g/2}(D^{\mathrm{op}}),
+  \qquad C_A=Z_{\GSp(V)}(D)^\circ .
+\]
+The symplectic form, after splitting $D$, factors as a symmetric
+form on a $g$-dimensional space $U$ and an alternating form on
+the two-dimensional quaternionic multiplicity space. Consequently
+$C_A$ is a form of $\GSO_g$; the theorem of \cite{CLV} gives
+$C_A\otimes\Q_\ell$ as the actual monodromy of $V_\ell$ over $K$,
+using Betti--\'etale comparison for the endomorphisms and
+polarization. Over an algebraic closure, $V=U^{\oplus2}$ as a
+$C_A$-representation. We call the unital associative algebra
+generated by the operators from a Lie ideal its \emph{envelope}.
+The envelope of $\mathfrak{so}_g$ on $V$ is $A_0$: after
+algebraic closure it generates $\End(U)$ by irreducibility and
+acts the same way on both copies. The span of products defining the
+envelope commutes with extension of fields. The ideal is simple
+and has dimension greater than three.
+
+Take also $B=J_0(23)/\Q$ and $F=\Q(\sqrt{5})$. Doi
+\cite[\S3, pp.\ 254--255]{Doi} computes
+$\End^0_{\overline{\Q}}(B)=F$ by specialization at 7 and 17.
+Moreover the rational Hecke correspondence $T_7$ has eigenvalues
+$1\pm\sqrt5$ on the two-dimensional cusp-form space, so this full
+endomorphism algebra is defined over $\Q$. This is the same input
+as \cite[Lemma 3]{Long}. Let $P=H^1(B(\mathbb C),\Q)$; it is
+a free $F$-space of dimension two. Rosati is the identity on
+$F$ by positivity. The two embedding spaces $P_1,P_2$ of $P$ after
+algebraic closure are two-dimensional, symplectically orthogonal
+and have equal determinants. Define
+\[
+ C_B=\{b\in\Res_{F/\Q}\GL_2:
+              \det_F b\in\Gm\},
+\]
+where $\Gm$ means diagonal scalars under restriction of scalars.
+The actual monodromy is $C_B\otimes\Q_\ell$ over $\Q$, hence over
+$K$ as well. Indeed, over a connectedness field Faltings's
+endomorphism theorem and semisimplicity \cite{Faltings} imply
+that the two planes are irreducible and inequivalent for connected
+monodromy. The derived Lie algebra projects onto each
+$\mathfrak{sl}_2$. A graph between these factors would identify
+the standard representations on the derived group; their
+connected-center characters coincide since their determinants
+coincide. This would make the two full representations
+equivalent, a contradiction. Thus both factors are independent,
+and the common determinant has dense image. Equality follows
+by dimension, and the entire image already lies inside the
+displayed connected group.
+
+Finally let $C$ be a non-CM elliptic curve over $\Q$, for example
+$y^2=x^3+x+1$ (its $j$-invariant $6912/31$ is not an algebraic
+integer). Put $R=H^1(C(\mathbb C),\Q)$. By Serre's open-image
+theorem \cite{Serre}, its monodromy is $\GL_2$ over any finite
+extension. The variety $B$ is geometrically simple, since its
+geometric endomorphism algebra is a field. In particular it has no
+nonzero geometric homomorphism to or from $C$.
+
+Subscripts $\ell$ denote the corresponding first \'etale
+cohomologies. All three similitude or determinant characters on
+these representations are the character $\mu_\ell$ on
+$\Q_\ell(-1)$. Write $\mu$ for the corresponding algebraic
+character of the following fiber product.
+\begin{lemma}\label{lem:J}
+Over $K$ the actual joint monodromy of $(V_\ell,P_\ell,R_\ell)$
+is the scalar extension of the connected group
+\[
+         J=C_A\times_{\Gm}C_B\times_{\Gm}\GL_2 ,
+         \tag{3}
+\]
+where the maps to $\Gm$ are similitude, common determinant,
+and determinant respectively.
+\end{lemma}
+\begin{proof}
+The displayed group is connected: projection to $C_A$ is
+surjective with connected kernel
+$\Res_{F/\Q}\SL_2\times\SL_2$. The actual joint connected
+monodromy projects onto all three connected factor groups.
+By the Lie-algebra subdirect product lemma the large simple
+$\mathfrak{so}_g$ cannot link with any $\mathfrak{sl}_2$ factor.
+The three small factors must also be independent. The two from
+$B$ were shown independent above; a graph between either of them
+and the elliptic factor would identify their two-dimensional
+standard modules on the derived group. The connected center
+acts by the same scalar on these modules because their
+determinants coincide. Hence a nonzero homomorphism between the
+representations over a connectedness field would exist,
+contradicting Faltings and geometric simplicity of $B$.
+The full derived Lie algebra, together with the dense common
+multiplier, has the dimension of (3).
+All the image lies in (3), so equality holds.
+\end{proof}
+
+\section{The compatible half and the two packets}
+
+The commuting algebra on $X_\ell=V_\ell\otimes P_\ell$ contains
+$D_\ell\otimes_{\Q_\ell}F_\ell$, where this means scalar extension
+from $D$ and $F$ respectively. For every finite prime,
+\[
+            D_\ell\otimes_{\Q_\ell}F_\ell
+                       \simeq M_2(F_\ell).
+            \tag{4}
+\]
+At odd primes $D_\ell$ is split, and at 2 the polynomial
+$x^2+x-1$ is irreducible modulo 2. Thus $F_2/\Q_2$ is unramified
+quadratic, killing the local invariant $1/2$ of $D_2$.
+Choose a rank-one idempotent in (4) over each field factor of
+$F_\ell$, and let its image be $W_\ell$. Matrix units give
+\[
+                         X_\ell\simeq W_\ell^{\oplus2}.
+                         \tag{5}
+\]
+The rank of $W_\ell$ is $4g$. It is a genuine semisimple
+summand of $H^2(A\times B)$, by K\"unneth and the commuting
+idempotent. In particular it is de Rham. At a common good
+place its Frobenius polynomial is the unique monic square root
+of that of $X_\ell$. Comparison of successive coefficients
+of a monic square in characteristic zero makes this root
+rational and independent of $\ell$. Unramifiedness and purity
+of weight two follow from the corresponding properties of
+degree-two cohomology. Over an algebraic closure the two
+constituents are $U\otimes P_1$ and $U\otimes P_2$, each of
+dimension $2g$, each occurring once.
+
+Consider now
+\begin{equation}
+ \begin{split}
+ \mathcal P_\ell
+     &=(V_\ell\otimes R_\ell)\oplus(P_\ell\otimes R_\ell)
+                        \oplus\Q_\ell(-1),\\
+ \mathcal Q_\ell
+     &=(V_\ell\otimes R_\ell)\oplus W_\ell
+                        \oplus\Q_\ell(-1).
+ \end{split}                                      \tag{6}
+\end{equation}
+These are the claimed ranks, pure rational-compatible geometric
+families. Each has the same kernel as the other, namely the
+diagonal $\boldsymbol\mu_2$ in $J_{\Q_\ell}$. To see this, work
+over an algebraic closure. Triviality on $V\otimes R$ forces
+the two factors to be mutually inverse scalars. In the first
+packet $P\otimes R$ then forces both RM planes to be corresponding
+scalars, and in the second packet the two $U\otimes P_i$
+do so. The character $\mu$ forces the squares of these
+scalars to be one. Conversely simultaneous sign acts
+trivially. Thus
+\[
+ G(\mathcal P_\ell)=G(\mathcal Q_\ell)
+       =G(\mathcal P_\ell\oplus\mathcal Q_\ell)
+       \simeq (J/\boldsymbol\mu_2)_{\Q_\ell},
+       \tag{7}
+\]
+where equality denotes the natural identification of quotients of
+the joint group on the first cohomologies. In particular there
+is a common abstract group model.
+
+\section{Construction of common represented models}
+
+Let $D_F=D\otimes_\Q F$. This quaternion algebra is split at every
+finite place of $F$ by (4), and is Hamiltonian at both real places.
+Define
+\[
+ C'_B=\{b\in\Res_{F/\Q}(D_F^\times):
+                       \Nrd_{D_F/F} b\in\Gm\}.
+\]
+The group $J'=C_A\times_{\Gm}C'_B\times_{\Gm}\GL_2$ matches $J$
+at every finite prime, preserving multipliers, and
+\begin{equation}
+ (A_0\otimes_\Q F)\otimes_F D_F \simeq M_{2g}(F).
+ \tag{8}
+\end{equation}
+The two Brauer classes in (8) cancel. Take the simple module of
+(8), of $F$-dimension $2g$, and restrict scalars to $\Q$. The
+action of $(c,b)$ is that of $c\otimes b$ via inclusion in the
+two algebras, with $c\in C_A,b\in C'_B$. Denote the resulting
+module by $W'$. Over each finite local factor of $F_\ell$, it is
+exactly the simple module that occurs once in $W_\ell$:
+the original $X_\ell$ is two copies of that simple module,
+as is seen after splitting the algebras or by (5).
+Its dimension over $\Q$ is $4g$.
+This proves that $\mathcal Q_\ell$ has a common $\Q$-model
+on $J'/\boldsymbol\mu_2$, with $V\otimes R$, $W'$ and $\mu$.
+The usual Betti modules give a common model for $\mathcal P_\ell$
+on $J/\boldsymbol\mu_2$.
+
+If $b$ is even, any $a,b$ in (2) is realized using $J$:
+replace each pair of $W_\ell$ copies by $V\otimes P$ using
+(5). If $a$ is even, use $J'$ instead. The left regular module
+$D_F$ of $C'_B$, over $F$, becomes two copies of the standard
+RM module at finite places. Tensor with $R$ (after scalar
+extension to $F$), and restrict back to $\Q$, to model each
+pair of $P_\ell\otimes R_\ell$ copies.
+The other blocks on $J'$ are $V\otimes R$, $W'$ and $\mu$.
+These models also work over every coefficient extension of $\Q$;
+faithfulness after division by the diagonal sign follows exactly
+as in (7).
+
+It remains to give existence for arbitrary $a,b$ when
+$[E:\Q]$ is even. The number of real places of $E$ is then even.
+By Albert--Brauer--Hasse--Noether reciprocity, choose a
+degree-two central simple $E$-algebra $D_C$ which ramifies
+at all the real places and nowhere else (choose $M_2(E)$
+if there are no real places). Replace the elliptic $\GL_2$
+by $D_C^\times$ with its reduced norm, and retain the $C'_B$
+form for the RM factor:
+\[
+           J''=(C_A)_E\times_{\Gm}(C'_B)_E
+                                 \times_{\Gm}D_C^\times .
+\]
+At every finite $\lambda$ there are norm-preserving
+identifications with the original factors. Set $F_E=F\otimes E$,
+a quadratic \'etale algebra. The following constructions over
+$F_E$ are performed on each field factor separately.
+\begin{itemize}
+\item $W'$ simply base changes from (8).
+\item For $P_\ell\otimes R_\ell$ take a simple module of the
+degree-four algebra
+\[
+    (D_F\otimes_{\Q}E)\otimes_{F_E}(D_C\otimes_E F_E).
+\]
+It is split at all finite places, at all real places (two
+quaternion classes cancel), and at all complex places.
+It is therefore split globally, and the module has dimension
+four over each factor of $F_E$. With restriction of scalars
+its $E$-dimension is eight.
+\item For $V_\ell\otimes R_\ell$ use a module for the degree-$2g$
+central simple algebra
+\[
+                      (A_0\otimes E)\otimes_E D_C.
+                      \tag{9}
+\]
+Its Brauer exponent divides two, so by index equals exponent
+over number fields its index is one or two.
+Choose a module of geometric multiplicity two:
+two simple modules if it is split, one simple module if its
+index is two. Its $E$-dimension is $4g$.
+\end{itemize}
+The group actions in the last two cases are through the two
+original unit groups inside the corresponding tensor-product
+algebra. At every finite place the simple modules and their
+multiplicities are as required: even in (9) a possibly division
+local algebra of index two has a unique simple module, and all
+modules with the prescribed geometric multiplicity are
+isomorphic. This uses the same norm-preserving identification
+of each group factor on all the modules. In particular this
+construction remains valid if $F_E$ is split. Together with
+$\mu$ it gives both packets over the same group
+$J''/\boldsymbol\mu_2$, with the stated ranks and kernel.
+This proves sufficiency in (2).
+
+\section{The intrinsic incompatibility}
+
+We prove necessity of (2) allowing arbitrary unmarked local
+isomorphisms in (1). Suppose $a,b$ and $[E:\Q]$ are all odd,
+and there is such a pair $(G,M)$. Since connectedness and
+reductivity can be checked after field extension, $G$ is
+connected reductive. Write $R_0$ for the two-dimensional
+standard module of the elliptic factor over an algebraic
+closure. The geometric types in $M$ have the following invariants:
+\[
+\begin{array}{c|c|c}
+\text{type}&\text{dimension}&\text{multiplicity}\\ \hline
+\mu &1&a+b\\
+U\otimes R_0 &2g&2(a+b)\\
+P_1\otimes R_0,\ P_2\otimes R_0 &4&a\text{ each}\\
+U\otimes P_1,\ U\otimes P_2&2g&b\text{ each}.
+\end{array}                                             \tag{10}
+\]
+All six types are distinct. The derived Lie algebra geometrically
+is $\mathfrak{so}_g\oplus\mathfrak{sl}_2^{\oplus3}$. Its
+large simple ideal $\mathfrak s$ is intrinsic by dimension.
+The $U\otimes R_0$ isotypic block, denoted $Z$, is intrinsic
+by dimension and multiplicity, since $g\geq6$ and $2(a+b)>b$.
+The unique small ideal $\mathfrak c$ acting nontrivially on
+$Z$ is thus intrinsic as well.
+Let $Y$ be the sum of the dimension-four isotypic blocks
+and $W$ the sum of the two remaining dimension-$2g$ blocks
+of smaller multiplicity. The three blocks and the two
+intrinsic ideals descend to $E$: their descriptions are
+invariant under the coefficient Galois action. The two other
+small ideals, from $B$, may be interchanged.
+
+The envelope $D_*$ of $\mathfrak c$ on $Z$ is a degree-two
+central simple algebra over $E$: geometrically it is the
+matrix algebra on the standard plane repeated many times.
+By the finite local identifications it is $M_2(E_\lambda)$
+at every finite $\lambda$. Brauer reciprocity forces
+\begin{equation}
+       \#\{w\text{ real} : D_{*,w}\simeq\HH\}
+                       \equiv0\pmod2.
+                       \tag{11}
+\end{equation}
+The envelope $A_*$ of $\mathfrak s$ on $W$ is a degree-$g$
+central simple algebra. At finite $\lambda$ it is
+$A_0\otimes E_\lambda$: the envelope on $X_\ell$ is $A_0$
+tensored with the identity, and restriction to a half
+$W_\ell$ is faithful since the two halves are isomorphic
+as Lie modules. Its local invariants at finite places
+therefore sum to $[E:\Q]/2$ modulo 1, on summing the local
+degrees at 2. Reciprocity now forces
+\begin{equation}
+       \#\{w\text{ real} : A_{*,w}\simeq M_{g/2}(\HH)\}
+                       \equiv1\pmod2.
+                       \tag{12}
+\end{equation}
+Neither assertion chooses real forms independently at the
+individual real places of $E$.
+
+The center of the full Lie commutant on $Y$ is a quadratic
+\'etale algebra over $E$; at every finite $\lambda$ it is
+$F_E\otimes_E E_\lambda$. In fact the two geometric constituents
+on $Y$, with multiplicity $a$ each, have precisely the actual
+RM embeddings, and the center commutes with extension of
+fields by its definition by linear equations. Since $[E:\Q]$
+is odd, $F_E$ is a field; equality of local splitting data
+at all finite places of quadratic \'etale algebras gives
+isomorphism by Chebotarev. This center therefore splits at
+every real place of $E$.
+
+Fix any such real place $w$. The two idempotents of the center
+on $Y_w$ cut out real spaces $Y_{1,w},Y_{2,w}$ of dimension
+$4a$ each. Each has the elliptic ideal $\mathfrak c_w$ and
+exactly one other small ideal acting nontrivially. This identifies
+the two other small ideals $\mathfrak b_1,\mathfrak b_2$ separately
+over $\R$, independently of any marking at the finite places.
+The two geometric types on $W_w$ are thus likewise defined in
+separate real blocks $W_{i,w}$ of dimension $2gb$:
+each is the subspace killed by the complementary $\mathfrak b_j$,
+$j\ne i$.
+
+We record the elementary local fact used to compare these
+blocks. A real Lie algebra of type $A_1$ acting with repeated
+standard planes after complexification has a degree-two
+central simple envelope. Its image in the algebra is the
+trace-zero subspace, by dimension three and vanishing traces.
+Thus its real Lie algebra is $\mathfrak{sl}_2(\R)$ when the
+envelope is $M_2(\R)$ and $\mathfrak{sl}_1(\HH)$
+when the envelope is $\HH$. These two real Lie algebras
+are nonisomorphic. The Brauer class of the envelope
+is consequently determined by the real Lie ideal and is
+the same on every block where this ideal acts as repeated
+standard planes. For the large ideal, the envelope $A_{*,w}$
+restricts isomorphically to its envelope on $W_{i,w}$:
+the restriction is unital and the algebra is simple.
+
+Let $B_{i,w}$ be the degree-two envelope of $\mathfrak b_i$
+on either block where it acts, in the preceding Brauer-class
+sense. On $Y_{i,w}$ the two degree-two envelopes commute.
+The unital tensor-product action is faithful by simplicity of the
+tensor-product algebra. If the real Brauer classes of
+$D_{*,w}$ and $B_{i,w}$ were different, their tensor product
+would be $M_2(\HH)$, whose real modules have dimensions
+divisible by eight. This is impossible for $4a$ with $a$ odd.
+Hence their classes are equal. Likewise the commuting envelopes
+on $W_{i,w}$ would give $M_g(\HH)$ if the classes of
+$A_{*,w}$ and $B_{i,w}$ were different. Its real module dimensions
+are divisible by $4g$, impossible for $2gb$ with $b$ odd.
+We have proved at \emph{every} real place of $E$ that
+\[
+                      [D_{*,w}]=[B_{i,w}]=[A_{*,w}]
+                                      \quad\text{in }\operatorname{Br}(\R).
+\]
+This contradicts the opposite parities (11) and (12).
+Thus necessity holds even for independently chosen local
+isomorphisms (1).
+
+Finally under finite extension of the Galois base $K$ the
+joint image remains Zariski dense in (3), since a connected
+algebraic group has no proper closed finite-index subgroup.
+All represented pairs remain the same, including the obstruction.
+This proves Theorem~\ref{thm:main}.
+
+\section{Conclusion}
+
+The finite pairs in (7) have a common abstract rational group
+and individually admit faithful rational representations.
+Nevertheless rational represented models of the two cannot
+always be chosen on the same rational group. For a single
+packet, the real Brauer constraints can be met by choosing a
+suitable group at infinity; for the two packets together
+the same choices must satisfy both sets of constraints.
+This is a structural limitation of recovering a simultaneous
+rational tensor diagram from individual rational represented
+models, even for genuine geometric compatible systems of
+one pure weight. It is separate from the existence of compatible
+systems over larger coefficient fields, and from rationality of
+a specified motivic fiber functor. No unproved reciprocity or
+Mumford--Tate conjecture is required for the example.
+
+
+\par\medskip
+\noindent\textbf{Research snapshot and disclosure.}
+This research manuscript was prepared primarily using generative AI.
+It is provided for inspection and independent verification. It has not
+received human peer review. No priority claim, human authorship
+attestation, or unrestricted validity beyond the stated hypotheses
+is made. See the collection index for scope and related snapshots.
+\par\medskip
+\begin{thebibliography}{9}
+\bibitem{CLV}
+V.~Cantoral-Farf\'an, D.~Lombardo, J.~Voight,
+\emph{Monodromy groups of Jacobians with definite quaternionic
+multiplication}, arXiv:2303.00804v3 (2026), Theorem 1.2.4.
+\href{https://arxiv.org/pdf/2303.00804v3}{Preprint}.
+\bibitem{Doi}
+K.~Doi, \emph{On the Jacobian varieties of the fields of
+elliptic modular functions}, Osaka Math.\ J.\ \textbf{15}
+(1963), 249--256.
+\href{https://ir.library.osaka-u.ac.jp/repo/ouka/all/4226/omj15_02_05.pdf}{Article}.
+\bibitem{Long}
+C.~D.~Long, \emph{Connected monodromy without a common
+rational representation}, Hexagon preprint 2612.13014v1
+(31 December 2026), Theorem 1 and Lemmas 2--5.
+\href{https://hexagonmath.org/2612.13014v1}{Preprint record}.
+\bibitem{BH}
+G.~B\"ockle, C.-Y.~Hui,
+\emph{On coefficients, potentially abelian quotients, and residual
+irreducibility of compatible systems}, arXiv:2602.16452 (2026), Theorem 1.3.
+\href{https://arxiv.org/abs/2602.16452}{Preprint}.
+\bibitem{Faltings}
+G.~Faltings, \emph{Endlichkeitss\"atze f\"ur abelsche
+Variet\"aten \"uber Zahlk\"orpern}, Invent.\ Math.\
+\textbf{73} (1983), 349--366; corrigendum \textbf{75} (1984), 381.
+\bibitem{Serre}
+J.-P.~Serre, \emph{Propri\'et\'es galoisiennes des points
+d'ordre fini des courbes elliptiques}, Invent.\ Math.\
+\textbf{15} (1972), 259--331.
+\end{thebibliography}
+\end{document}
+

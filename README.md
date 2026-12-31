@@ -8,6 +8,8 @@ This repository develops arithmetic rank rigidity and rank-saving constructions,
 
 **License:** [MITNC-1.1 (MIT + No Capture)](LICENSE), source-available, not standard MIT. [License scope and upstream notices](LICENSE-SCOPE.md).
 
+**[31 December manuscript archive](publications/2026-12-31/README.md)** · [Reciprocity and geometric monodromy](publications/2026-12-31/langlands/INDEX.md) · [Tensor manuscripts](publications/2026-12-31/tensors/INDEX.md). The archive includes five submitted manuscripts and working papers. Several papers overlap or make conditional statements. AI generated most of the proofs and text. Submission is not publication or peer review.
+
 ## Selected results and their evidence
 
 | Research result | Scope and verification |

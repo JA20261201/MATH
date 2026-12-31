@@ -1,0 +1,833 @@
+% Research snapshot, 31 December 2026.
+% Prepared primarily using generative AI for independent inspection.
+% Not human-peer-reviewed. No priority or human authorship attestation claim.
+% See INDEX.md for assumptions, overlap, and supersession status.
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=26mm,top=26mm,bottom=26mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr}
+\definecolor{ink}{RGB}{25,62,80}
+\definecolor{linkblue}{RGB}{13,83,111}
+\usepackage[colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue,
+ pdftitle={Prime rectangles and division fields},pdfauthor={}]{hyperref}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\parskip}{1.5pt}
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Prime rectangles and division fields}}
+\fancyhead[R]{\small\color{ink}Working paper \enspace / \enspace \thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Fr}{\mathrm{Fr}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\OO}{\mathcal O}
+
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\Qp}{\Q_\ell}
+\newcommand{\Zp}{\Z_\ell}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\kt}{k_{\mathrm c}}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\gQ}{G_{\Q}}
+\newcommand{\dell}{\mathcal D_\ell}
+\newcommand{\kn}{k_{\rm n}}
+\newcommand{\Fbar}{\overline{\mathbb F}}
+\newcommand{\rr}{\operatorname{ord}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Sub}{\operatorname{Sub}}
+\newcommand{\Nzero}{\mathbb N_0}
+\newcommand{\ann}{\operatorname{ann}}
+\newcommand{\ct}{\mathsf C}
+\newcommand{\tp}{\mathcal A}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\Em}{\mathcal E}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\small\color{ink}\textsc{Number theory}\hfill Working manuscript}
+\par\smallskip\noindent{\color{ink}\rule{\linewidth}{0.6pt}}
+\begin{center}
+{\LARGE\bfseries\color{ink} Prime rectangles and division fields\par}
+\vspace{5pt}
+{\large Which levels can give the same field?\par}
+\end{center}
+
+\begin{abstract}
+At integers with a fixed prime support, the levels at which one
+abelian variety's division field contains another's form a Cartesian
+product of sets of prime-power depths. The same holds for equality.
+We prove a converse for increasing rules on any prescribed finite
+set of primes, including $2$ and $3$. Our main construction
+classifies all tables of intersections with a fixed finite abelian
+target, as several varieties and torsion depths vary simultaneously.
+Monotonicity and a sharp exponent bound at each support suffice.
+We realize every admissible table over a single everywhere unramified
+extension by principally polarized CM abelian varieties with everywhere
+good reduction. The construction allows arbitrary other torsion
+primes at arbitrary depths.
+\end{abstract}
+
+\section{The rectangle obstruction}
+
+For an abelian variety $X$ over a number field $k$, let
+$k(X[m])$ be its $m$-division field. All fields will lie in
+one algebraic closure. Suppose, for distinct primes $p,q$, that
+two abelian varieties have the same division fields at both
+$p^2q$ and $pq^2$. Must the fields at $pq$ also agree?
+They must. In particular, no pair can have equality at $m\ge2$
+exactly when $p^2\mid m$ \emph{or} $q^2\mid m$. In contrast, for
+\emph{every} positive integer $n$ there is a pair with equality
+exactly when $n\mid m$, among $m\ge2$.
+
+Both statements follow from a restriction on the prime exponents
+and a converse under monotonicity. We first give the restriction
+in a form that allows several varieties at the same prime.
+Fix a finite nonempty index set $I$ and a finite set $S$ of
+rational primes. For a list $X=(X_i)_{i\in I}$ put
+\[
+ E_X(x)=\bigvee_{i\in I,\,s\in S} k(X_i[s^{x_{i,s}}]),
+ \qquad x\in\Nzero^{I\times S}.
+\]
+Here $\Nzero=\{0,1,\dots\}$ and an exponent zero contributes $k$.
+The support of $x$ consists of its positive coordinates. Write
+$x_s=(x_{i,s})_{i\in I}$ for the entire block at $s$.
+
+\begin{theorem}[Prime rectangles]\label{th:rect}
+Let $A,B$ be arbitrary lists of abelian varieties over $k$.
+At any fixed support the set of $x$ satisfying
+\[
+                        E_B(x)\subseteq E_A(x)
+\]
+is empty or a Cartesian product over $s\in S$ of sets of
+allowed $x_s$. The same holds for equality. Neither monotonicity
+nor any assumption on the Galois images is needed.
+\end{theorem}
+
+In particular, for a single pair at a fixed nonempty prime support
+we can mix the valuations of any successful levels independently
+at different primes. There is no such assertion about mixing
+different varieties at the same prime.
+
+\begin{proof}
+Let $a$ be the vector of ones on the support, zero elsewhere.
+Set $F_A=E_A(a)$, $F_B=E_B(a)$ and $D=F_AF_B$. Write
+$E_{X,s}(x_s)$ for the field at prime $s$ alone. For each $x$
+on the support the extension $F_A E_{A,s}(x_s)/F_A$ is Galois
+of $s$-power degree by the principal congruence filtration.
+These extensions are jointly independent over $F_A$ by coprime
+orders.
+
+If inclusion holds anywhere on the support, fix one such $x^0$.
+Then $D\subseteq E_A(x^0)$, so $\Gal(D/F_A)$ is a quotient
+of a direct product of finite $s$-groups for different $s$.
+It is nilpotent. For each $s$ let $D_s/F_A$ be its maximal
+$s$-power subextension, fixed by the product of the other
+Sylow subgroups. These fields are intrinsic to $D/F_A$, not
+to the chosen $x^0$, and their compositum is $D$.
+Consequently, at any $x$ on the support,
+\[
+ D\subseteq E_A(x)
+   \quad\Longleftrightarrow\quad
+ D_s\subseteq F_AE_{A,s}(x_s)\quad\text{for every }s\in S.
+\]
+Indeed a Galois $s$-group quotient kills all other prime factors;
+the reverse implication follows by taking composita.
+
+The desired inclusion is equivalent to $D\subseteq E_A(x)$
+together with $D E_B(x)\subseteq D E_A(x)$. By the same
+coprime-order argument over $D$, the latter is equivalent to
+\[
+                 D E_{B,s}(x_s)\subseteq D E_{A,s}(x_s)
+                                  \quad(s\in S).
+\]
+All tests are now on separate prime blocks. Equality is the
+intersection of the two inclusion tests. At empty support both
+fields are $k$.
+\end{proof}
+
+\subsection{Converse for increasing rules}
+
+Call $f:\Nzero^{I\times S}\to\{0,1\}$ increasing if
+$x\le y$ implies $f(x)\le f(y)$ coordinatewise. We allow
+constant predicates. For arbitrary positive integers
+$\mathbf m=(m_i)_{i\in I}$ write
+\[
+        x(\mathbf m)_{i,s}=v_s(m_i),\qquad
+        \Em_X(\mathbf m)=\bigvee_i k(X_i[m_i]).
+\]
+In particular, the levels may contain primes \emph{outside} $S$.
+
+\begin{theorem}[Monotone converse]\label{th:converse}
+Let $f$ be increasing. The following are equivalent.
+\begin{enumerate}
+\item On each support the true set of $f$ is empty or a Cartesian
+product of sets of prime blocks.
+\item There are lists $A,B$ over some number field for which,
+at every $\mathbf m\ne(1,\ldots,1)$,
+\[
+          \Em_B(\mathbf m)\subseteq\Em_A(\mathbf m)
+                         \quad\Longleftrightarrow\quad
+          f(x(\mathbf m))=1.
+\]
+\item The same assertion holds with equality in place of inclusion.
+\end{enumerate}
+One may realize both tests on the same lists, with
+$\Em_A(\mathbf m)\subseteq\Em_B(\mathbf m)$ always.
+The varieties can be principally polarized with everywhere good
+reduction and each pair geometrically isomorphic as polarized
+varieties.
+\end{theorem}
+
+For necessity apply Theorem~\ref{th:rect} to levels supported
+on $S$; the empty support contains just the zero vector.
+The converse is proved in Section~\ref{sec:boolean}. The
+exclusion of the all-one tuple is essential: there all fields
+are $k$. If $f(0)=1$, monotonicity makes $f$ constant true.
+No converse for arbitrary nonmonotone predicates is asserted.
+
+For one pair the criterion has a simple form. On each support
+the accepted vectors must be empty or given by \emph{one lower
+threshold per present prime}, all to be met together. The rule
+as a whole must be increasing for the converse. Thus the initial
+two-prime obstruction is sharp in this class. Taking $S$ to be the
+prime divisors of $n$ and requiring $x_s\ge v_s(n)$ proves the
+assertion about multiples of $n$. For $n=1$ take an identical pair.
+
+\section{Intersection tables with a fixed target}
+\label{sec:table}
+
+The construction works for a stronger problem in which every
+intermediate field inside one target extension is specified.
+For a finite abelian group $W$, written additively, put
+$W^\vee=\Hom(W,\Q/\Z)$ and
+$U^\perp=\{w\in W:\phi(w)=0\ \text{for all }\phi\in U\}$
+for $U\subseteq W^\vee$. For $x\le y$ put
+\[
+             d(x,y)=\prod_{s\in S}s^{\,\max_{i\in I}(y_{i,s}-x_{i,s})}.
+\]
+
+\begin{theorem}[All depths at prescribed primes]\label{th:tables}
+For a table $L:\Nzero^{I\times S}\to\Sub(W^\vee)$ the following
+conditions are necessary and sufficient:
+\[
+\begin{array}{ll}
+ {\rm (a)} & L(0)=0,\qquad x\le y\ \Longrightarrow\ L(x)\subseteq L(y),\\
+ {\rm (b)} & x\le y,\ \supp x=\supp y
+                  \ \Longrightarrow\ d(x,y)L(y)\subseteq L(x).
+\end{array}                                                     \tag{1}
+\]
+The realization sought is a number field $k$, a finite Galois
+extension $K/k$ with specified group $W$, and abelian varieties
+$X_i/k$ such that
+\[
+                       K\cap E_X(x)=K^{L(x)^\perp}
+                          \qquad\text{for every }x.              \tag{2}
+\]
+Under (1) one can in addition require all of the following.
+\begin{enumerate}
+\item The field $k$ is totally imaginary and $K/k$ is everywhere
+unramified. All $X_i$ are positive-dimensional principally
+polarized CM abelian varieties with everywhere good reduction.
+\item Arbitrary additional torsion primes outside $S$, even at
+all infinite depths simultaneously, may be adjoined for each
+$X_i$ without changing (2).
+\item Each nonempty product $X$ of the $X_i$ has connected
+algebraic monodromy at every prime and $T(X)=k$, where
+\[
+        T(X)=\bigcap_{P\ {\rm finite}}
+                    \bigvee_{\ell\notin P}k(X[\ell^\infty]).
+\]
+\end{enumerate}
+\end{theorem}
+
+Infinite depths within $S$ are allowed by taking the union over
+finite subvectors. This extension is forced: a finite subextension
+inside a directed compositum lies at a finite stage. All increasing
+tables in (a) already factor through a finite truncation, by
+Section~\ref{sec:entries}. For fixed $I,S,W$ and given truncation
+bounds all admissible tables can use the same $k,K$, with
+different lists. Indeed there are finitely many tables. Take
+disjoint copies of the index lists and sum the subgroups on
+the respective parts. Condition (1) holds for the combined table
+since its multiplier is a multiple of each constituent multiplier.
+There is no assertion with $k,K$ prescribed in advance or with
+a fixed dimension bound.
+
+\subsection{Necessity and a simultaneous obstruction}
+
+Let $K_x=K\cap E_X(x)$. Its group over $k$ has character group
+$L(x)$ inside $W^\vee$, giving (a). For $x\le y$ with the same
+support, $\Gal(E_X(y)/E_X(x))$ injects into the product over
+positive coordinates of
+\[
+   \ker\big(\operatorname{GL}_{2g_i}(\Z/s^{y_{i,s}}\Z)
+               \to\operatorname{GL}_{2g_i}(\Z/s^{x_{i,s}}\Z)\big),
+                  \quad g_i=\dim X_i .
+\]
+Every factor has exponent dividing $s^{y_{i,s}-x_{i,s}}$.
+Taking an $s$-th power of a matrix congruent to $1$ modulo
+$s^b$, $b\ge1$, gives $1$ modulo $s^{b+1}$, also at $2$.
+Thus $d(x,y)$ kills the whole group and its restriction quotient
+$\Gal(K_y/K_x)$, since $K_y\cap E_X(x)=K_x$. Duality gives (b).
+No arithmetic assumptions beyond the indicated torsion fields
+are used for necessity.
+
+The maximum over $i$ is essential. For two indices, one prime $p$
+and $W=\ct_{p^2}$ cyclic of order $p^2$, prescribe the subgroup of
+order one when an index is absent, and otherwise the subgroup of
+order $p^{\min(2,x_1+x_2-2)}$. This is monotone and obeys the
+one-coordinate bound at every positive step. But the increase
+from $(1,1)$ to $(2,2)$ gains exponent $p^2$ instead of at
+most $p$. It is impossible. In contrast, \emph{every} monotone
+table depending only on the support and zero at the empty set
+satisfies (1).
+
+\subsection{Context and strategy}
+
+The coincidences of different division levels of a single elliptic
+curve are studied by Daniels--Lozano-Robledo \cite{DL} and Yvon
+\cite{Yv}. For same-level comparisons across varieties, Lombardo
+\cite{Lom} constructs geometrically nonisogenous examples
+sharing all division fields. Our pairs are deliberately isomorphic
+after a finite extension; here the question is which level sets
+can occur on the original base.
+
+Daniels--Morrow \cite{DM} study division-field entanglements
+group-theoretically. Campagna--Stevenhagen
+\cite[proof of Theorem 5.1 and Remark 5.2]{CS} give a three-prime
+relation by base change. Day--Gajek-Leonard
+\cite[Theorem 4.3]{DG} realize cyclic prime-order entanglements
+between two primes under divisibility conditions.
+Campagna--Pengo \cite[Theorem 1.1]{CP} isolate a finite
+exceptional block for a CM elliptic curve with CM field in
+the base. Here we prescribe a whole finite-target intersection
+table, with several indices, independently varying depths and
+no restriction on additional primes.
+
+Our construction assigns a cyclic group to each of a finite
+list of entries. Their relations are elementary finite abelian
+group calculations. The arithmetic issue is to obtain the
+required orders on the \emph{actual} Tate modules, including
+the first two rational primes. We use a common primitive
+CM type on distinct fields. A companion field for each entry
+matches its inertia at individual places but not its global
+Galois action. This permits the final extension to be
+everywhere unramified.
+
+\section{Encoding the table by cyclic groups}
+\label{sec:entries}
+
+We prove sufficiency in Theorem~\ref{th:tables}. Assume (1).
+For trivial $W$ use the baseline elliptic curve over the field
+$k_0$ of Section~\ref{sec:cm} alone, with $k=K=k_0$; its towers
+are independent by (7) below. Suppose henceforth $W\ne0$.
+
+For each nonzero \(\phi\in W^\vee\) of order \(p^a\) consider the upward-closed
+set of vectors $y$ with \(\phi\in L(y)\). It has finitely many minimal vectors by
+Dickson's lemma: every infinite sequence of nonnegative integers has an infinite
+nondecreasing subsequence, hence so does every infinite sequence of vectors by
+finitely many successive extractions, excluding an infinite antichain. Every
+vector in the set dominates a minimal one by finite descent. Since there are only
+finitely many characters and each subgroup is generated by its primary
+characters, the coordinatewise maxima of the resulting finite list suffice as
+truncation bounds, with 0 for empty lists.
+
+For each pair \((\phi,y)\) obtained above let \(C=\operatorname{supp}y\ne\varnothing\). In fact
+\[
+                       y_{i,s}\le1\quad(s\ne p),                 \tag{3}
+\]
+because decreasing an entry greater than 1 by one there preserves support and by
+(b) leaves \(s\phi\) in the smaller subgroup, hence also \(\phi\), contrary to
+minimality.
+
+\subsection{The entry conditions}
+Order the $t$ elements of $C$. Make $t$ separate entries $h$, one at each such
+coordinate \((i_h,s_h)\), with cyclic values of order \(p^a\) and assigned
+threshold \(c_h=y_{i_h,s_h}\). The entry homomorphisms are
+\[
+ z_1,\ldots,z_{t-1},\qquad
+             \phi_{p^a}(w)-\sum_{\nu=1}^{t-1}z_\nu ,             \tag{4}
+\]
+where $w$ runs in $W$, \(\phi_{p^a}\) uses \((1/p^a)\Z/\Z\simeq\Z/p^a\Z\), and
+\(z_\nu\) are private independent variables in \(\Z/p^a\Z\). At a tested depth
+\(j_h=x_{i_h,s_h}\) we require divisibility of the entry by \(p^{e_h(j_h)}\),
+with
+\[
+ e_h(j)=
+ \begin{cases}
+ 0,&j=0,\\
+ a,&j\ge1,\ s_h\ne p,\\
+ \min(a,\max(0,a+j-c_h)),&j\ge1,\ s_h=p .
+ \end{cases}                                                      \tag{5}
+\]
+For this block, existence of suitable $z$ is equivalent to divisibility of
+\(\phi_{p^a}(w)\) by \(p^{\min_h e_h(j_h)}\). Indeed the allowed row values sum
+to the largest of the listed ideals; any such decomposition is obtained in (4) by
+choosing its first \(t-1\) values.
+
+If a coordinate of $C$ is absent in $x$, this gives no condition. Otherwise put
+\(u=\min(x,y)\) coordinatewise. It has the same support as $y$. By (3),
+\[
+             d(u,y)=p^b,\qquad \min_h e_h(j_h)=\max(0,a-b).
+\]
+Here \(b=\max_i(y_{i,p}-u_{i,p})\) if \(p\in S\), and \(b=0\) otherwise. The
+condition is precisely that \(p^b\phi\) vanish on $w$; it is automatic if \(b\ge
+a\). This character belongs to \(L(u)\subseteq L(x)\) by (1)(b). In the reverse
+direction every nonzero primary \(\phi\in L(x)\) has a minimal $y$ below $x$,
+whose entire block requires \(\phi(w)=0\). Variables in different blocks are
+independent. We conclude that the possible $w$ for all row conditions at $x$ are
+exactly \(L(x)^\perp\).
+
+Add extra entries separating $W$ by primary cyclic projections, at an arbitrary
+prime of \(S'=S\) if nonempty and otherwise at one auxiliary prime forming
+\(S'\). They belong to no $i$ and have \(c_h=1\). Thus the product $Y$ of $W$ and
+all variable groups injects into the product of the cyclic entry groups by the
+entry homomorphisms. These last separating entries are never observed.
+
+In what follows the order $p^a$ may vary with the entry $h$.
+We will arrange that vanishing at the queried torsion level
+imposes precisely the divisibility in (5) on that entry.
+
+\section{A common CM type and its actual Tate images}
+\label{sec:cm}
+
+\subsection{The fields}
+Let $N$ be divisible by \(\prod_{p\mid |W|}p^{v_p(\exp W)+3}\) and choose $N$
+also divisible by 8. Choose a real quadratic field $R$ and an imaginary quadratic
+field $J$ split at every prime of \(S'\), independent over \(\Q(\mu_N)\). For
+instance use \(\Q(\sqrt{q_0})\) and \(\Q(\sqrt{-q_-})\) with distinct fresh
+primes \(q_0,q_-\) respectively \(1,-1\bmod 8\prod_{s\in S'}s\); private
+ramification proves independence. Put
+\[
+       F_0=\Q(\mu_N)R J,\qquad G=\Gal(F_0/\Q),
+       \qquad H=\Gal(F_0/J).
+\]
+Complex conjugation $c$ lies outside $H$. Every \(s\in S'\) has decomposition
+group \(D_s\) properly inside $H$: it acts trivially on both $J$ and $R$. As
+\(G=H\times\langle c\rangle\), the subset
+\[
+                            \mathcal A=(H\setminus\{1\})\cup\{c\}          \tag{6}
+\]
+meets each conjugate pair once. Its translation stabilizer is trivial: the
+cardinalities in the two $H$-cosets are different since \(|H|>2\), and the
+singleton must then be fixed.
+
+For each $h$ and its companion \(h'\) choose private real quadratic fields
+\(R_b=\Q(\sqrt{q_b})\) with different new primes \(q_b\equiv1\bmod8\prod_{s\in
+S'}s\), away from all preceding data. Define \(P_0=F_0\prod_bR_b\), and
+\[
+           M_b=(F_0R_b)^{\langle(c,\tau_b)\rangle},
+\]
+where \(\tau_b\) flips that one private field. The abelian CM field \(M_b\) has
+group $G$ via the first factor. Indeed the new quadratic fields are jointly
+independent over $F_0$ by their private ramification, and the image of complex
+conjugation in the quotient remains nontrivial. The sets \(\mathcal A^{-1}\) are
+primitive CM types by (6), with full reflex fields \(M_b\) and common reflex type
+\(\mathcal A\). At every selected $s$ and every $w$ above it the completion of
+\(P_0\) equals that of \(F_0\) and that of each \(M_b\) inside it; the
+decomposition group is \(D_s\) in the first factor. The conjugate completions are
+labelled by \(G/D_s\).
+
+Indeed the extra quadratic fields split at each selected prime,
+and projection from the first factor gives an isomorphism on
+the decomposition subgroups. In particular $\tau_b$ fixes every
+other label field and restricts to $c$ on $M_b$. These properties
+will separate global actions although paired labels have the same
+local data.
+
+\subsection{Marked CM models}
+
+For each label $b$ take a CM variety \(Z_b\) with this original type, period
+lattice \(\mathcal O_{M_b}\) and a compatible polarization. The primitive type
+guarantees absolute simplicity and the geometric endomorphism ring is the full
+order. Include a common baseline elliptic curve \(Z_0\) with CM by
+\(\Q(i)\subseteq F_0\). We recall explicitly the field of definition and the
+all-prime image; this is important at 2 and 3.
+
+\begin{lemma}\label{lem:ray}
+Choose two distinct odd rational primes $u$,$v$ outside \(S'\) and away from the
+fixed conductors. Let $F$ be the ray class field of \(P_0\) for modulus
+\(uv\mathcal O_{P_0}\); let \(k_0\) be the Hilbert class field of $F$. These
+fields are totally imaginary, and \(F/P_0\) is unramified at every prime over
+\(S'\). The polarized factors with marked CM action and an ordered basis of
+\(uv\)-torsion descend to $F$ and have everywhere good reduction there.
+\end{lemma}
+\begin{proof}
+We give the argument, following the marked descent strategy of Chen \cite[Lemmas
+8.3--8.4]{Chen}. The polarized full-order CM data exist over \(\overline{\Q}\)
+\cite[Sections 3 and 7]{Milne}. For an automorphism over $F$, its restriction to
+the maximal abelian extension of \(P_0\) is represented by a unit id\`ele
+congruent to 1 modulo \(uv\) (ray reciprocity and compactness). Its norm to the
+reflex field represents the corresponding restriction. The reflex norm $f$ is
+again a finite unit congruent to 1 modulo \(uv\). By Milne's fundamental theorem
+of CM \cite[Theorem 3.13]{MilneFT}, the transported lattice is \(f\mathcal
+O=\mathcal O\) and the polarization parameter changes by the ratio of the
+cyclotomic character to \(f\bar f\). This ratio is diagonal in the CM field since
+both parameters are, and rational at every finite completion in the sense of the
+scalar subalgebra, since \(f\bar f\) is the full norm to the rationals. It is
+therefore a rational number and a unit at every rational prime, hence \(\pm1\);
+positivity gives \(+1\). The torsion diagram preserves the marking. The resulting
+normalized isomorphism is unique, since polarized automorphisms form a finite
+group and the level-$u$ congruence kernel is torsion-free for odd $u$. This gives
+the cocycle, defined over a finite extension by algebraicity of the comparison
+maps and the finitely many conjugate data. Effective polarized descent applies.
+Potential good reduction and rational torsion at an odd prime among $u$,$v$
+different from the residue characteristic put finite inertia in a torsion-free
+congruence kernel; N\'eron--Ogg--Shafarevich gives good reduction.
+\end{proof}
+
+\subsection{Unit images and inertia}
+
+Let \(Z_{\rm all}\) be the product of all these factors. On the actual Tate
+lattices over \(k_0\) the joint adelic image is
+\[
+ \prod_\ell \nu_F((\mathcal O_F\otimes\Z_\ell)^\times),    \tag{7}
+\]
+where \(\nu_F\) denotes the simultaneous reflex norms with one common input,
+norming from $F$ first to each reflex field. Each Tate module is rank one over
+its full local CM ring. Indeed the representations over $F$ are abelian, and the
+idelic formula of Lombardo \cite[Theorem 2.4 and Remark 2.6]{Lom} has finite
+correction trivial on units by good reduction and at infinite places since $F$ is
+totally imaginary. Restriction to the Hilbert class field allows exactly unit
+id\`eles and archimedean components modulo principal id\`eles, by the ideal class
+description and compactness of the unit image. The common inversion of the reflex
+norms has no effect on the image. This proves (7) on all primes simultaneously,
+not just away from a finite set. In particular the algebraic monodromy at every
+prime is a connected torus: the local units are Zariski dense in the restriction
+of scalars torus and \(\nu_F\) is algebraic. This remains true on restriction to
+any finite extension, and on passage to any subproduct.
+
+At each \(s\in S'\) the norms from $F$ onto \(P_0\) are onto on local units by
+unramifiedness, so in (7) we may use an arbitrary \(P_0\)-unit input at $s$. At a
+\emph{single} place above $s$ the inertia action on the $s$-adic Tate modules of
+\(Z_h\) and \(Z_{h'}\) is identified on the respective CM rings under the
+completion identifications above and all their $G$-translates. In fact inertia
+over \(k_0\) maps inside that over $F$. The abelianized local action there comes
+from a unit at one place of $F$; its norm to \(P_0\) is supported at one $w$. The
+next norm sends it to the same unit in each of \((M_h)_{w_h}\) and
+\((M_{h'})_{w_{h'}}\), all other components being 1. The two reflex types
+coincide under $G$, hence their outputs match under the indicated local
+identifications. This is an equality for a single local inertia group, not an
+equality for arbitrary elements of the global image.
+
+\section{Elements with prescribed orders on the actual lattices}
+\label{sec:local}
+
+Fix an entry $h$ of order \(p^a\), assigned rational prime \(s=s_h\), threshold
+\(c_h\). Choose one $w$ of \(P_0\) above $s$. Use the \(P_0\)-unit input
+\(x/\tau_h x\), where $x$ is supported at $w$ with local value \(v\in
+(P_0)_w^\times\) a unit. Every other label, the companion and baseline receive 1
+since \(\tau_h\) fixes their CM fields. On \(M_h\) the norm of $x$ alone is the
+unit id\`ele $y$ with value $v$ at \(w_h\), 1 elsewhere; that of \(\tau_h x\) is
+$cy$. Formula (6) gives up to inversion
+\[
+          \prod_{g\in\mathcal A}g(y/cy)=
+           \frac{\prod_{g\in H}g(y)}{c\prod_{g\in H}g(y)}
+                                  \left(\frac{cy}{y}\right)^2.     \tag{8}
+\]
+Write \(n(v)=N_{(P_0)_w/\Q_s}(v)\). The component at \(w_h\) is \(n(v)/v^2\); at
+any translate by \(H\setminus D_s\) it is the rational scalar \(n(v)\). Both
+kinds occur, since \(D_s\subsetneq H\). The other $H$-coset gives transported
+inverses. Thus \emph{at every depth $j$} the order of the tuple modulo \(s^j\) is
+the least common multiple of the orders of \(n(v)\) and \(v^2\) there.
+
+\subsection{Two order calculations}
+
+If \(s\ne p\), take $v$ a primitive \(p^a\)-th root for odd $p$ and a primitive
+\(2^{a+1}\)-th root for \(p=2\). Then \(v^2\) has order \(p^a\), unchanged modulo
+every positive power of $s$. Also \(n(v)\) is a root of unity of $p$-power order,
+unchanged modulo $s$. Taking a power of the tuple if necessary gives order
+exactly \(p^a\) at every positive depth.
+
+If \(s=p\), normalize valuations by \(v_p(p)=1\). We construct $v$ so that the
+order of (8) modulo \(p^j\) is
+\[
+                              p^{a+j-1}\quad(j\ge1).               \tag{9}
+\]
+For odd $p$ put
+\[
+       v=1+(\zeta_{p^{a+1}}-1)^{p(p-1)-1},
+                          \qquad t=1-\frac1{p(p-1)}.
+\]
+Then \(v_p(v-1)=t/p^{a-1}\), with \(1/(p-1)<t<1\). In taking successive $p$-th
+powers of \(1+z\) with \(v_p(z)>0\), the valuation of the difference from 1
+becomes \(p v_p(z)\) below \(1/(p-1)\), and \(1+v_p(z)\) above that threshold, by
+the binomial expansion with strict minimal term. Squaring initially does not
+change the valuation for odd $p$. Thus
+\[
+ v_p((v^2)^{p^{a-1}}-1)=t,\qquad v_p((v^2)^{p^a}-1)=1+t.
+\]
+Each subsequent $p$-th power adds one. For \(p=2\) put
+\[
+                        v=1+(\zeta_{2^{a+3}}-1)^3 .
+\]
+Now \(v_2(v-1)=3/2^{a+2}\), so the valuation after \(2^a\) and \(2^{a+1}\) powers
+of $v$ is \(3/4\) and \(3/2\), respectively. The further squares add one. In both
+cases the order of \(v^2\) is exactly (9) because the adjacent valuations
+straddle each positive integer $j$ and none of the exceptional equal-valuation
+steps are used. The scalar \(n(v)\) is in \(1+p\Z_p\): the local conjugates of
+$v$ all reduce to 1 in the residue field. Its order mod \(p^j\) divides
+\(p^{j-1}\), also at 2, proving (9) for the full tuple.
+
+In the latter case raise the actual element to \(p^{c_h-1}\). Denote the
+resulting element in both cases by \(z_h\). It is a true adelic image element,
+acting only at the prime \(s_h\) on its own label $h$. Its order at depth \(c_h\)
+is \(p^a\); at every nonnegative depth \(j\le c_h\) it has order \(p^{e_h(j)}\)
+as in (5). It may have larger order at deeper levels. This is why the following
+finite field uses \emph{different depths for different labels}.
+
+\section{Exactness at every queried depth}
+\label{sec:fields}
+
+Set
+\[
+ P=\bigvee_h k_0\big(Z_h[s_h^{c_h}],\, Z_{h'}[s_h^{c_h}]\big).
+\]
+On $P$ the elements \(z_h\) have exact orders \(p^a\) as assigned, on disjoint
+entries. They thus exhibit the direct product of all cyclic entry groups inside
+\(\Gal(P/k_0)\). Embed $Y$ by (4) and the additional separating entries. Define
+\[
+                        k=P^Y,\qquad K=P^{\ker(Y\to W)} .
+\]
+The field \(P/k\) is everywhere unramified: away from \(S'\) by good reduction,
+at any place above $s$ because the inertia image in $Y$ fixes all companions;
+each entry at $s$ has the same inertia action as its companion \emph{at its own
+depth}. Other primes are unramified there. Therefore $K$/$k$ is unramified as
+asserted.
+
+For each $i$ take $U_i$ to be the product of the baseline
+$Z_0$, all companion factors and all original entries assigned
+to $i$, omitting the separating entries. Over $k$ set
+\[
+                       X_i=(U_i\times U_i^\vee)^4 .
+\]
+The quaternion trick gives a principal polarization over $k$
+\cite[Theorem 1.1]{Zar} by applying it to the product
+polarization on $U_i$. This does not change any division field:
+the elliptic factor $Z_0$ is principally polarized, so its
+$m$-division field contains $\mu_m$ by the Weil pairing.
+Perfect duality then gives the level of $U_i^\vee$ over the
+same field as the level of $U_i$. Good reduction and connected
+algebraic monodromy persist, the latter also because $U_i^\vee$
+is isogenous to $U_i$ over $k$.
+
+Let an element of \(G_k\) fixing the specified torsion restrict to \(y\in Y\) on
+$P$. At each tested coordinate of depth $j$, its action on \(Z_h\) up to depth
+\(\min(j,c_h)\) forces exactly the required divisibility (5) of that entry, by
+the order calculation. Its projection in $W$ therefore lies in \(L(x)^\perp\).
+Conversely for any $w$ there choose $y$ satisfying all conditions as in
+Section~3. Use the adelic elements \(z_h\) raised to integer representatives of
+the entries, always exponent zero for a zero entry. At depths \(j<c_h\)
+divisibility is sufficient, and at every depth \(j\ge c_h\) the row is zero so
+the chosen element is the actual identity there, also at infinite depth. At
+unrelated primes, all companions and the baseline, the actions are the identity.
+A Galois lift over \(k_0\) restricts to $y$ on $P$, hence is over $k$, acts by
+$w$ on $K$ and fixes the entire required field. This proves (2) and the claim
+concerning arbitrary additional primes. The argument handles infinite depths
+either directly by truncation or by the forced union property. It does not
+presume a homomorphic lift from the finite cyclic entries into the infinite-order
+elements in (9).
+
+Outside \(S'\) the adelic image of \(Z_{\rm all}\) over $k$, and over $K$,
+remains the entire corresponding product in (7): both fields are inside $P$ and
+one may prescribe the identity throughout \(S'\). Projecting to the products
+\(U_i\) gives joint independence across all outside primes; the same holds for
+the identical division fields of \(X_i\). To conclude \(T=k\) one uses the
+product directly: a finite subextension contained in all cofinite composita lies
+in a finite subcompositum of the outside primes, independent of its cofinite
+complement. This proves the asserted $T$ for the \(X_i\) over $k$ and gives the
+same assertion over $K$.
+
+This proves Theorem~\ref{th:tables}.
+
+\subsection{Geometrically isomorphic pairs}
+
+Form
+\[
+                 A_i=X_i^{|W|},\qquad
+                 B_i=\Res_{K/k}((X_i)_K).
+\]
+After base change to the algebraic closure, \(B_i\) is the product of \(|W|\)
+copies of \(X_i\) with the action permuting the factors regularly through $W$ in
+addition to the common action on \(X_i\). The product principal polarization
+descends by permutation invariance. Everywhere good reduction follows either by
+unramified base change locally and descent or by N\'eron--Ogg--Shafarevich since
+every inertia group acts trivially in $W$. At every nonzero depth, including
+level 2, a nonidentity permutation is detected on the direct sum by the image of
+a vector supported in one nonzero summand. When the permutation is trivial the
+action is just that on the repeated \(X_i\). Hence
+\[
+                      k(B_i[m])=K\,k(X_i[m])\qquad(m\ge2),
+\]
+and the same holds at every infinite prime-power level. This gives the desired
+relative groups: for any tuple $\mathbf m$ other than the all-one tuple, letting
+$x=x(\mathbf m)$, we have
+\[
+ \Em_A(\mathbf m)=\Em_X(\mathbf m),\qquad
+ \Em_B(\mathbf m)=K\Em_X(\mathbf m),\qquad
+ \Gal(\Em_B(\mathbf m)/\Em_A(\mathbf m))\simeq L(x)^\perp
+                                                                    \tag{10}
+\]
+by (2), with the isomorphism given by restriction to $K$. At the all-one tuple
+the group is trivial. Over $K$ the image closure is connected, while different
+permutations lie in distinct cosets of the closed block-diagonal subgroup. Hence
+the connectedness field \(k_c(B_i)\), the smallest extension with connected
+algebraic monodromy, is $K$. Every tower contains $K$ and the preceding tail
+argument over $K$ proves \(T(B_i)=K\). For \(A_i\) one has \(k_c(A_i)=T(A_i)=k\)
+by construction. Over $K$ the polarized pairs actually become isomorphic; no such
+assertion over $k$ is required.
+
+\section{Proof of the monotone converse}\label{sec:boolean}
+
+We complete the proof of Theorem~\ref{th:converse}.
+Assume the condition on rectangles, and let $f$ be increasing.
+If $f(0)=1$ take an identical pair for every index, for instance
+the baseline CM elliptic curve of Section~\ref{sec:cm} over
+$k_0$. Suppose $f(0)=0$.
+
+For nonempty $S$ take $W=\bigoplus_{s\in S}\ct_s$, with
+$\ct_s$ cyclic of order $s$. Include the entire $s$-summand
+of $W^\vee$ in $L(x)$ precisely when there is some $y$ with
+\[
+       \supp y=\supp x,\qquad f(y)=1,\qquad y_s=x_s,
+\]
+and define $L(x)$ to be the sum of these summands. This is
+monotone: for $x'\ge x$ increase a witness $y$ to
+$\max(y,x')$, which has support that of $x'$ and $s$-block
+$x'_s$. At fixed support a gain of the $s$-summand requires an
+increase in some $s$-coordinate. Thus (1)(b) holds. We have
+$L(0)=0$, and the rectangle hypothesis gives
+\[
+                       L(x)=W^\vee\quad\Longleftrightarrow\quad f(x)=1 .
+\]
+Indeed all the individual witnesses can be mixed block by block
+on that support. Now (10) realizes inclusion and equality with
+the same lists. For empty $S$ and constant false, take any
+nontrivial $W$ and the zero table. This proves the theorem.
+
+\subsection{Examples and limits}
+
+\begin{enumerate}
+\item For one index take $S=\{2,3\}$ and require both primes
+to be present. One can take $W=\ct_2$ and set $L$ equal to
+$W^\vee$ precisely when both primes occur. The fields agree at
+$m=1$ and exactly the positive multiples of $6$ thereafter.
+Nevertheless $T(A)=k$ and $T(B)=K\ne k$. A comparison of the
+persistent fields alone would miss the positive density of
+equal integer levels.
+\item Take two indices, $S=\{2,3\}$ and $W=\ct_{2}\oplus\ct_{3}$.
+Include the first dual summand when $x_{1,2}\ge2$ and
+$x_{2,3}\ge1$; include the second when $x_{1,3}\ge2$ and
+$x_{2,2}\ge1$. These requirements satisfy (1): at fixed
+support a newly acquired summand requires an increase at its
+own prime. Neither index alone reveals any part of $K$ through
+its $X_i$, even at all depths, but the two levels
+$m_1=36$, $m_2=6$ together recover $K$.
+\item For the support-only problem with $W$ elementary abelian
+of exponent $3$, products of CM elliptic curves suffice. Use
+$F_0=\Q(\mu_3)$, the same private real quadratic fields, and
+this time the single-element reflex type $\{1\}$. Use an
+elliptic curve with CM by $F_0$ as baseline. Each private twist
+is imaginary quadratic. With a primitive cube root as local
+input the output $y/cy$ has order $3$ modulo the rational
+prime at every selected place: it gives a pair of inverse
+roots at split primes and a primitive square at nonsplit primes.
+At $2$ the root reduces in $\F_4^\times$; at $3$ one uses
+$v_3(\zeta_3-1)=1/2<1$, not reduction modulo the maximal ideal.
+All thresholds are $1$, and the rest of the field and companion
+argument is unchanged. The products already have principal
+polarizations. The elliptic factors within each $X_i$ have
+distinct imaginary quadratic endomorphism fields.
+\end{enumerate}
+
+Theorem~\ref{th:tables} classifies the intersections with the
+specified target. It does not prescribe independent division
+towers inside the selected finite block. The necessity in
+Theorem~\ref{th:rect} holds for all pairs; the construction
+answers its converse only for the stated class of increasing
+predicates.
+
+
+\par\medskip
+\noindent\textbf{Research snapshot and disclosure.}
+This research manuscript was prepared primarily using generative AI.
+It is provided for inspection and independent verification. It has not
+received human peer review. No priority claim, human authorship
+attestation, or unrestricted validity beyond the stated hypotheses
+is made. See the collection index for scope and related snapshots.
+\par\medskip
+\begin{thebibliography}{99}
+\footnotesize\raggedright\setlength{\itemsep}{2pt}
+
+\bibitem{CP}
+F.~Campagna and R.~Pengo,
+\href{https://arxiv.org/abs/2006.00883}{Entanglement in the family
+of division fields of elliptic curves with complex multiplication},
+arXiv:2006.00883, Theorem 1.1.
+
+\bibitem{CS}
+F.~Campagna and P.~Stevenhagen,
+\href{https://arxiv.org/abs/2001.00028}{Cyclic reduction densities
+for elliptic curves}, arXiv:2001.00028, Theorem 5.1 and Remark 5.2.
+
+\bibitem{Chen}
+W.~Chen,
+\href{https://hexagonmath.org/pdf/2612.04878v1}{Point counts,
+Frobenius powers and isogenies of abelian varieties},
+Hexagon 2612.04878v1, Lemmas 8.3--8.4.
+
+\bibitem{DL}
+H.~B.~Daniels and \'{A}.~Lozano-Robledo,
+\href{https://arxiv.org/abs/1912.05618}{Coincidences of division fields},
+arXiv:1912.05618.
+
+\bibitem{DM}
+H.~B.~Daniels and J.~S.~Morrow,
+\href{https://arxiv.org/abs/2008.09886}{A group theoretic perspective
+on entanglements of division fields}, arXiv:2008.09886.
+
+\bibitem{DG}
+T.~Day and R.~Gajek-Leonard,
+\href{https://arxiv.org/abs/2403.03073}{Entanglement of elliptic
+curves upon base extension}, arXiv:2403.03073, Theorem 4.3.
+
+\bibitem{Lom}
+D.~Lombardo, \href{https://doi.org/10.1090/tran/8767}{Non-isogenous
+abelian varieties sharing the same division fields},
+\emph{Trans. Amer. Math. Soc.} \textbf{376} (2023), 2615--2640;
+\href{https://arxiv.org/abs/2108.04270}{arXiv:2108.04270}.
+
+\bibitem{Milne}
+J.~S.~Milne, \href{https://www.jmilne.org/math/CourseNotes/CM.pdf}{Complex Multiplication},
+course notes, Sections 3, 7 and 8.
+
+\bibitem{MilneFT}
+J.~S.~Milne,
+\href{https://www.jmilne.org/math/articles/2007c.pdf}{The fundamental
+theorem of complex multiplication}, Theorem 3.13.
+
+\bibitem{Yv}
+Z.~Yvon, \href{https://arxiv.org/abs/2407.14370}{Coincidences of division
+fields of an elliptic curve defined over a number field},
+arXiv:2407.14370.
+
+\bibitem{Zar}
+Y.~G.~Zarhin, \href{https://arxiv.org/abs/2010.07995}{Abelian
+varieties, quaternion trick and endomorphisms},
+arXiv:2010.07995, Theorem 1.1.
+
+\end{thebibliography}
+\end{document}

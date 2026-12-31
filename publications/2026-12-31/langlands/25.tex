@@ -1,0 +1,297 @@
+% Research snapshot, 31 December 2026.
+% Prepared primarily using generative AI for independent inspection.
+% Not human-peer-reviewed. No priority or human authorship attestation claim.
+% See INDEX.md for assumptions, overlap, and supersession status.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\GSO}{\mathrm{GSO}}
+\newcommand{\GO}{\mathrm{GO}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\im}{\operatorname{im}}
+\title{Joint Weil--Deligne conjugacy in even orthogonal groups and sharp rational tame cover costs}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Motivated by the ramified boundary of the Kisin--Zhou comparison criterion, we study abstract Frobenius-semisimple Weil--Deligne pairs in even special orthogonal and general special orthogonal groups. Joint conjugacy of every positive-degree Frobenius--inertia element with its monodromy operator determines the parameter up to an enlarged-group isometry. After fixing the compatible \(\SL_2\), we identify the residual orientation obstruction exactly: every such element must have a self-paired eigenvalue on some odd \(\SL_2\) multiplicity space, yet the common global parameter has no odd-dimensional orthogonal irreducible constituent there. For an abelian tame cyclic-inertia quotient this is a projective-line covering problem, yielding a sharp coefficient-sensitive dimension bound. Under raw rational weight-one characteristic polynomials the bound changes when the residue size is nonsquare, due to an even-ramification constraint in the actual eigenvalue fields. The obstruction survives nonzero square-zero monodromy and abstract weight-one purity. A classical norm-kernel construction realizes the doubled standard module in genuine abelian Tate modules over a number field; this forgets orthogonal orientation and is not a counterexample to motivic compatibility.
+\end{abstract}
+
+\section{The local question}
+
+Kisin and Zhou~\cite[pp.~2, 23--25]{KZ} prove a strong compatibility theorem for semistable abelian varieties. Their Proposition 4.1.9 determines an unipotently ramified, Frobenius-semisimple \(G\)-valued Weil--Deligne representation using all of its composed linear representations. They explain the difficulty of extending the base-change argument beyond semistable reduction and, in Remark 4.1.11, explicitly give an even orthogonal obstruction from Weidner. The general local/global conjugacy problem is classical~\cite{Larsen,Weidner,Yu}; the local Langlands one-or-two even orthogonal parameter classes are also well known~\cite{GGP}. The present question isolates what is lost by comparing each positive-degree Frobenius element \emph{jointly} with the actual monodromy operator. We then ask for the cost of the obstruction in the abelian tame quotient, where coefficient-field and raw weight-one constraints matter.
+
+Let \(F\) be a non-archimedean local field with residue size \(q>1\). Its Weil group \(W\) has degree map \(\nu:W\to\Z\) with inertia \(I\); fix an arithmetic Frobenius lift \(T\) of degree one. Let \(V\) be a complex quadratic space of dimension \(2m\), and let \(G=\SO(V)\) or \(\GSO(V)\), with enlarged group \(G^+=\mathrm O(V)\) or \(\GO(V)\). These are split complex algebraic groups; no additional \(L\)-group action is imposed here. On \(\GO(V)\) the orientation character is
+\[
+ \delta(g)=\det(g)/\operatorname{mult}(g)^m\in\{1,-1\};
+\]
+on \(\mathrm O(V)\) it is determinant. Its kernel is the indicated \(G\). Multiplying a similitude by a scalar square root of the inverse of its multiplier converts it to an isometry without changing its conjugation action or orientation.
+
+Consider Frobenius-semisimple pairs \((r_i,N_i)\) in \(G\) with finite inertia image and
+\[
+ \mathrm{Ad}(r_i(w))N_i=q^{\nu(w)}N_i .
+\]
+Fix \(\sqrt q>0\). The compatible \(\SL_2\) correspondence~\cite[Lemma 1.12, Prop.\ 1.13]{Imai} gives
+\begin{equation}\label{eq:SL}
+ r_i(w)=s_i(w)\xi_i
+   \begin{pmatrix}q^{\nu(w)/2}&0\\0&q^{-\nu(w)/2}\end{pmatrix},
+ \qquad N_i=d\xi_i\begin{pmatrix}0&1\\0&0\end{pmatrix},
+\end{equation}
+where \(s_i:W\to G\) centralizes \(\xi_i(\SL_2)\). We use the exact uniqueness statement of that result: a compatible homomorphism for a fixed semisimple \(a\) and unipotent \(u\) with \(aua^{-1}=u^Q\) is unique up to the joint centralizer of \(a,u\).
+
+Our hypothesis on the two parameters is the actual joint positive-degree test
+\begin{equation}\label{eq:J}
+ \forall w,\ \nu(w)>0,\quad \exists g_w\in G:\quad
+ g_w r_1(w)g_w^{-1}=r_2(w),\quad
+ \mathrm{Ad}(g_w)N_1=N_2 .
+\end{equation}
+Every \(r_i(w)\) and \(s_i(w)\) is semisimple: some power of \(T\) centralizes the finite inertia image, after which a further power of \(T^n\tau\) is a power of \(T\) times a commuting finite-order element. A matrix with semisimple positive power is semisimple. The normalized Weil modules are themselves semisimple: on each eigenspace of a semisimple Frobenius power centralizing inertia, rescale Frobenius so that it has finite order, then apply Maschke. This argument applies to the actual \(\SL_2\) multiplicity spaces as well.
+
+For one positive \(w\), adjust \(g_w\) by the joint centralizer of \(r_2(w),\exp N_2\) to intertwine the two compatible \(\xi_i\), using Imai's uniqueness with \(Q=q^{\nu(w)}>1\). After one global \(G\)-conjugacy fix \(\xi_1=\xi_2=\xi\). For each remaining positive \(w\) the same argument adjusts its conjugator to commute with \(\xi\), and cancels the common diagonal factor in \eqref{eq:SL}. Thus \eqref{eq:J} is equivalent in this normalization to
+\begin{equation}\label{eq:CJ}
+ s_1(w)\sim_{C_G(\xi)}s_2(w)\qquad(\nu(w)>0).
+\end{equation}
+For \(\GSO\) the multipliers of \(r_i\) coincide (test \(T,T\tau\)), and \(\xi\) has trivial multiplier; write \(\mu(w)\) for the common multiplier of \(s_i(w)\). In \(\SO\) use \(\mu=1\).
+
+\begin{lemma}[Positive trace determination]\label{lem:positive}
+Equal traces on all positive-degree elements determine an entire semisimple Weil module.
+\end{lemma}
+\begin{proof}
+For each inertia element \(\tau\), the sequences
+\(n\mapsto\Tr(T_i^n\tau_i)\), for the two representing matrices, satisfy the linear recurrence given by the characteristic polynomial of the direct sum of the two Frobenius matrices. Its constant term is a unit. Equality for \(n>0\) therefore propagates backwards to every integer \(n\). The two characters agree on all of \(W\), whence the semisimple modules are isomorphic by the usual character theorem.
+\end{proof}
+
+In fact \eqref{eq:J} and the all-composed-linear-WD test of Kisin--Zhou are equivalent as information here. In the forward direction apply any algebraic representation \(R_0:G\to\GL(D)\). On its fixed \(R_0\circ\xi\) multiplicity spaces \eqref{eq:CJ} gives equal positive normalized traces. Lemma~\ref{lem:positive} gives simultaneous Weil intertwiners on all the spaces, and hence an intertwiner for the full composed WD pairs. Conversely, if all composed pairs are linearly isomorphic, for each positive \(w\) view \((r_i(w),N_i)\) as an unramified Frobenius-semisimple pair with residue size \(q^{\nu(w)}\) (for instance on the unramified extension of the appropriate degree). Apply their Proposition 4.1.9 to that cyclic pair to obtain \eqref{eq:J}. This use does not apply the URFS theorem to the original ramified representation.
+
+\section{Exact orientation criterion}
+
+Write the actual quadratic \(\SL_2\)-module as
+\[
+ V=\bigoplus_{d\ge1} S_d\otimes M_d,\qquad
+ S_d=\mathrm{Sym}^{d-1}\C^2 .
+\]
+Its canonical \(S_d\)-form is symmetric for odd \(d\) and alternating for even \(d\), so the multiplicity \(M_d\)-form has the same symmetry. Different isotypic parts are orthogonal. Thus
+\[
+ C_{\mathrm O(V)}(\xi)=
+ \prod_{d\ {\rm odd}}\mathrm O(M_d)\ \times\
+ \prod_{d\ {\rm even}}\Sp(M_d),\qquad
+ \det(g)=\prod_{d\ {\rm odd}}\det(g_d).
+\]
+The \(\GO\)-centralizer has the analogous common-multiplier condition; scalar normalization gives the same orientation sign.
+
+By \eqref{eq:CJ} the Weil modules on each \(M_d\) are isomorphic by Lemma~\ref{lem:positive}. The isomorphism can be made isometric: pull the target form back to the source, giving two forms of the same symmetry and common \(W\)-similitude \(\mu\). Their ratio \(A\) is invertible, self-adjoint for the source form, and \(W\)-equivariant. A polynomial square root of \(A\) exists over \(\C\), by the finite square-root series on each generalized eigenspace and polynomial CRT. It is self-adjoint and \(W\)-equivariant. Correct the isomorphism by its inverse to obtain an isometry. Combining the multiplicity intertwiners gives one global isometry in the enlarged centralizer, taking the full parameter to the other. Only its orientation remains unresolved.
+
+A \(\mu\)-orthogonal irreducible Weil constituent means an irreducible with a nondegenerate symmetric pairing transforming by \(\mu\), i.e.\ a symmetric twisted self-duality \(\sigma\simeq\mu\otimes\sigma^\vee\).
+
+\begin{theorem}[Orientation obstruction]\label{thm:orientation}
+Assume \eqref{eq:J}. In the common \(\xi\)-normalization there is a single enlarged-group isometry conjugating the two full parameters. Its orientation can be corrected to positive if and only if the common parameter has some odd-dimensional \(\mu\)-orthogonal irreducible constituent in an odd \(d\) multiplicity \(M_d\), or the chosen isometry already has positive orientation.
+
+More intrinsically an enlarged-group parameter class splits into two distinct \(G\)-classes precisely when no such odd-dimensional constituent occurs in any odd \(d\). These two classes satisfy \eqref{eq:J} with each other if and only if
+\begin{equation}\label{eq:coverEigen}
+ \forall w,\ \nu(w)>0,\quad
+ \exists\,d\ {\rm odd},\quad
+ \exists\,\lambda\in\Spec(s(w)|M_d):\quad \lambda^2=\mu(w).
+\end{equation}
+If there are no odd \(d\) blocks, there is no failure of global \(G\)-conjugacy under \eqref{eq:J}.
+\end{theorem}
+\begin{proof}
+The possible full conjugating isometries form one chosen isometry times the common centralizer of \(s(W),\xi\). On a symmetric odd-\(d\) multiplicity space, decompose the semisimple Weil representation into twisted self-dual isotypic constituents and pairs of non-self-dual irreducibles. For a \(\mu\)-orthogonal irreducible \(\sigma\), the actual isometric multiplicity group is orthogonal; its contribution to determinant on that part is the multiplicity determinant raised to \(\dim\sigma\). It can be negative exactly when \(\dim\sigma\) is odd. For a \(\mu\)-symplectic irreducible the multiplicity group is symplectic, hence determinant one. On the non-self-dual pairs the centralizer matrices are inverse-transpose linked, hence total determinant one. Even \(d\) blocks contribute determinant one on \(V\). This proves the sign criterion for the full centralizer and the one-or-two class assertion.
+
+For an individual semisimple \(s(w)\) the form pairs the \(\lambda\) eigenspace with the \(\mu(w)/\lambda\) eigenspace. If distinct, the paired centralizers contribute determinant one. In a self-paired eigenspace on an odd \(d\), the restricted form is nondegenerate symmetric and an orthogonal reflection gives negative orientation. Therefore a negative global conjugator can be corrected at this particular positive \(w\) exactly by \eqref{eq:coverEigen}. For the intrinsic assertion about the two orientations, a negative outer conjugation might change the \(G\)-class of \(\xi\) itself. The individual correction can be made before assuming any alignment: a negative element of the enlarged centralizer of \(r(w),N\) conjugates \(\xi\) to another compatible \(\SL_2\) in \(G\). Imai's uniqueness within \(G\) then adjusts it by a positive element of that same joint centralizer to commute with \(\xi\), hence also with \(s(w)\). Conversely such a negative centralizer of \(\xi,s(w)\) immediately corrects this individual pair. This proves the intrinsic equivalence with \eqref{eq:coverEigen}, even if the outer conjugate initially changes the \(G\)-class of \(\xi\). In particular with exclusively even \(d\) the opposite orientation cannot satisfy the joint test. Scalar normalization of a similitude does not change these orientation arguments.
+\end{proof}
+
+The global orthogonal one-or-two class criterion in this proof is the classical one (cf.\ Gan--Gross--Prasad~\cite[Thm.\ 8.1(ii)]{GGP}). Here the local negative correction is required for the \emph{joint} positive-degree pairs, and precisely the odd \(\SL_2\) spaces matter.
+
+\section{Finite obstruction and tame cyclic quotients}
+
+When \(G=\SO\), or in \(\GSO\) when \(\mu\) has a supplied character square root, divide the normalized Weil action by this scalar character. This leaves the conjugacy and orientation problem unchanged and replaces \eqref{eq:coverEigen} by the eigenvalue condition \(\lambda=\pm1\). The usual weight multiplier \(\mu(w)=q^{\nu(w)}\) has the required unramified square root. The following results use this normalization, not an assumed square root for every possible ramified multiplier.
+
+Put \(M_{\rm odd}=\bigoplus_{d\,\mathrm{odd}}M_d\) with its sum quadratic form. Its dimension is even and its determinant as a Weil module is one. The no-odd-constituent condition and the existence of a self-paired eigenvalue are exactly the corresponding conditions on this direct sum (we do not mix these spaces in the actual \(\SL_2\) intertwiners).
+
+Only a finite-image part of this normalized orthogonal representation can obstruct. Indeed on an irreducible Weil constituent a positive power \(T^a\) centralizing inertia acts by a scalar \(\alpha\). If a positive \(T^n\tau\) has eigenvalue \(1\) or \(-1\), take a power whose Frobenius exponent is divisible by \(a\). Its action is a power of \(\alpha\) times finite-order inertia, forcing \(\alpha\) to be a root of unity. Conversely a root-of-unity \(\alpha\) makes the entire constituent finite-image. A self-dual constituent is also finite-image since \(\alpha=\alpha^{-1}\). Thus the non-finite-image part of the normalized odd orthogonal spaces consists of dual pairs, contributes determinant one and no odd-dimensional orthogonal irreducible, and cannot help the eigenvalue cover at any positive element. The finite-image orthogonal submodule receives every image element from some positive-degree element, by periodicity of Frobenius. This supplies an exact finite-image reduction, without a weight or global automorphic assumption.
+
+For tame cyclic inertia use the allowed quotient
+\[
+ \Gamma_h=\langle T,\tau\mid \tau^h=1,\ T\tau T^{-1}=\tau^q\rangle,\qquad
+ (h,q)=1.
+\]
+An irreducible is described by an orbit of an inertia character \(\theta\) under \(q\) of length \(a\), and the scalar action \(\alpha\) of \(T^a\). This follows from decomposing into inertia eigenspaces and diagonalizing \(T^a\) on one of them. An odd-dimensional self-dual irreducible must have \(\theta^{-1}\) in the same odd-length orbit. The inverting shift has order dividing two in that orbit, hence is trivial. So \(\theta=\theta^{-1}\), the orbit has length one, and self-duality makes the Frobenius value \(1\) or \(-1\). Thus the obstruction condition here is exactly the absence of all trivial and quadratic characters of the normalized Weil group from \(M_{\rm odd}\).
+
+For general tame inertia this gives a finite cover test: keep the finite-image orbit modules just identified. For \(T^n\tau^j\) the monomial matrix on such an orbit has cycles of length \(a/\gcd(a,n)\); the product of the scalar entries around each cycle is the action of the corresponding power on one eigenline. Its eigenvalues are precisely the roots of that product of degree the cycle length. There is a \(1\) or \(-1\) eigenvalue exactly when the product is one, or also minus one for odd cycle length. Test \(n\) modulo a common finite Frobenius period and \(j\) modulo \(h\). This is an exact finite test, not a uniform bound on ramification conductors.
+
+As a positive class, if \(\dim M_{\rm odd}\le4\) the obstruction is impossible: the remaining finite-image orthogonal representation of determinant one has even dimension at most four. An obstruction would be a finite SO2 or SO4 representation and its negative outer twist that were element-conjugate without global conjugacy, contrary to their acceptability~\cite{Weidner,Yu}. For H1-type \(\SL_2\) dimensions at most two, only \(M_1\) matters; the size-two monodromy contribution is orientation-neutral.
+
+\section{Abelian tame covers and coefficient-sensitive cost}
+
+Assume \(q\equiv1\bmod h\), so \(\Gamma_h=\Z\times C_h\). We first treat the normalized orthogonal representation on \(M_{\rm odd}\). In the obstructing case every constituent belongs to an inverse pair \(\eta\oplus\eta^{-1}\), with \(\eta^2\ne1\). The \(\pm1\) condition for every positive element is exactly a cover by the kernels of the \(\eta^2\). Only finite-image characters contribute. Their squares factor through \(\Z\times C_{h'}\), where \(h'=h/\gcd(h,2)\), because squaring kills the possible element of order two in inertia. Thus the cover is equivalent to covering \(C_L\times C_{h'}\) by proper character kernels, for a common period \(L\) of the squared Frobenius values; every residue of the first coordinate is reached by a positive integer.
+
+\begin{lemma}[Projective-line cover]\label{lem:cover}
+A family of these proper kernels covering the group requires, after enlarging each kernel to a maximal subgroup of prime index, some prime \(p\mid h'\) for which all \(p+1\) lines of the two-dimensional \(\F_p\)-quotient occur. Conversely all those line kernels are attainable by squares of nonquadratic characters of the allowed quotient.
+\end{lemma}
+\begin{proof}
+A maximal subgroup of prime index depends only on the corresponding primary component modulo that prime. If for each prime the chosen maximal hyperplanes failed to cover its primary quotient, the primary product decomposition would give a point outside their union. A one-dimensional vector space has only one proper hyperplane and cannot be covered. A two-dimensional space has precisely \(p+1\) lines, all necessary since a nonzero point of a missing line belongs to no other line. Such a two-dimensional quotient requires \(p\mid h'\). Conversely take one character determining each kernel on \(C_p^2\). For odd \(p\) it is the square of an order-\(p\) character. For \(p=2\), \(4\mid h\) and it is the square of an order-four character on the Frobenius and inertia coordinates. All these square roots are nonquadratic.
+\end{proof}
+
+For normalized polynomials in a number field \(E\), put
+\[
+ a_E(p)=
+ \left|\left\langle
+  \im(\mathrm{Gal}(E(\zeta_p)/E)\to(\Z/p)^\times),-1
+ \right\rangle\right|\quad(p\text{ odd}),\qquad a_E(2)=2 .
+\]
+Without a field constraint use \(a_{\C}(p)=2\) (inverse pairing alone).
+
+\begin{theorem}[Sharp normalized coefficient cost]\label{thm:normalized}
+An abelian tame orientation obstruction exists exactly when \(h'>1\). Its minimum normalized orthogonal multiplicity dimension with characteristic polynomials in \(E\) is
+\begin{equation}\label{eq:cost}
+ \min_{p\mid h'} (p+1)a_E(p).
+\end{equation}
+For rational coefficients this cost is \(p^2-1\) at an odd prime \(p\) and \(6\) at \(p=2\), minimized over the allowed primes. These are costs for representations \emph{factoring through} the allowed quotient; faithfulness on the entire inertia of order \(h\) is not required.
+\end{theorem}
+\begin{proof}
+The finite-image characters are closed as a multiset under coefficient-field Galois conjugation and inversion. The squared-character kernel is constant on such an orbit. Choose one maximal enlargement per orbit. By Lemma~\ref{lem:cover}, for some prime \(p\mid h'\) all \(p+1\) line kernels appear, and each requires a distinct orbit. If \(p\) is odd, the squared character for such an orbit has order divisible by \(p\), hence so does its original character. Raising to the appropriate power projects its Galois/inversion orbit onto the corresponding primitive \(p\)-character orbit, of size \(a_E(p)\) (cyclotomic Galois restriction is surjective). At \(p=2\) the original character has order divisible by four, so needs at least its distinct inverse. The lower bound follows. Conversely use the primitive \(p\)-character roots in the cover lemma, or primitive fourth-order roots for \(p=2\), and take their entire Galois/inversion orbits. They have exactly these cardinalities, remain disjoint for distinct line kernels, and paired with their inverses are orthogonal of determinant one. Every characteristic polynomial has coefficients in \(E\), and the cover is full. Theorem~\ref{thm:orientation} gives the distinct globally oriented classes.
+\end{proof}
+
+At \(p=2\) this is the classical \(\Z/4\Z\times\Z/4\Z\) example of Weidner, used by Matringe and Kisin--Zhou~\cite{Weidner,Matringe,KZ}; the projective-line argument identifies the sharp cost including odd primes and field-dependent Galois closures. In particular allowed tame inertia of order at most two gives a positive result in this normalization.
+
+For context, allowed cyclic inertia \(h>2\) always admits some abstract obstruction even when the tame quotient is not abelian. If any odd \(p\mid h\) satisfies \(q\equiv1\bmod p\) or \(4\mid h\) with \(q\equiv1\bmod4\), use the preceding abelian subquotient. Otherwise take an odd \(p\mid h\) with \(a=\ord_{(\Z/p)^\times}(q)>1\). Let \(\rho\) be the orbit module of a primitive \(p\)-th inertia character with \(T^a=1\). When \(a\nmid n\), each cycle of \(T^n\tau^j\) has scalar product one (the geometric sum of powers of \(q^n\) vanishes modulo \(p\)), hence eigenvalue one. When \(a\mid n\), an unramified character \(\psi\) of order \(2a\) has value \(\pm1\). Thus \(\rho\oplus\rho^\vee\oplus\psi\oplus\psi^{-1}\) has determinant one, no trivial or quadratic character, and gives the requisite cover. If only a power of two is available with \(h\ge4,\ q\equiv3\bmod4\), take the order-four inertia orbit with \(a=2\), using \(1+3=0\bmod4\). This establishes existence for any allowed quotient \(h>2\), not a sharp nonabelian cost or minimal faithful inertia realization. Related unacceptability results for the two residue-size congruence classes are already proved by Matringe~\cite{Matringe} and Adrian--Stevens~\cite{AdrianStevens}.
+
+\section{The raw rational weight-one cost}
+
+The sharp normalized coefficient cost is not always the cost of rational \emph{raw} characteristic polynomials before dividing by a square root of the norm. Suppose the multiplier is \(q^\nu\), the \(\SL_2\) dimensions are one or two, and the parameter has abstract algebraic weight-one purity, meaning that the eigenvalues in each weight and all their algebraic conjugates have the designated absolute value. At positive degree \(n\) the \(d=1\) block has absolute weight \(q^{n/2}\) and the \(d=2\) block has absolute weights \(1,q^n\). If all raw standard characteristic polynomials are rational, the middle-weight multiset is therefore separately Galois-invariant. We impose this precise pure H1-type hypothesis here, not merely rationality of an unordered mixed multiset.
+
+Let \(q=p_0^{f_0}\) be the residue size and keep the allowed abelian tame quotient of Section 4. Define the two minima (an empty minimum means impossible)
+\begin{align*}
+ D_{\rm sq}(h)&=\min\big(\{6:4\mid h\}\cup
+                  \{p^2-1:p\mid h,\ p\text{ odd prime}\}\big),\\
+ D_{\rm ns}(h)&=\min\big(\{10:4\mid h\}\cup
+                  \{2(p^2-1):p\mid h,\ p\text{ odd prime}\}\big).
+\end{align*}
+
+\begin{theorem}[Sharp raw rational cost]\label{thm:raw}
+Under the specified raw-rational weight-one conditions the minimal dimension of an obstructing \(M_1\) is \(D_{\rm sq}(h)\) when \(f_0\) is even, and \(D_{\rm ns}(h)\) when \(f_0\) is odd. All candidates are attained at the specified residue size by abstract Frobenius-semisimple tame GSO parameters; the conditional absence of a trivial or quadratic normalized character is the obstruction condition of Theorem~\ref{thm:orientation}.
+\end{theorem}
+\begin{proof}
+If \(f_0\) is even, \(\sqrt q\in\Q\), and the preceding rational normalized theorem applies exactly.
+
+Suppose \(f_0\) is odd. A normalized character has \(\alpha=\eta(T)\), \(\theta=\eta(\tau)\) and raw generator values
+\[
+ \beta=\sqrt q\,\alpha,\qquad\theta.
+\]
+Equality of raw traces and Lemma~\ref{lem:positive} give Galois invariance of the raw character multiset. For a finite-image normalized character its raw orbit has size \([L_\eta:\Q]\), where \(L_\eta=\Q(\beta,\theta)\) is contained in a finite cyclotomic extension together with a quadratic field. Inversion of the normalized character corresponds to complex conjugation of the raw values. A Galois sign of \(\sqrt q\) disappears under squaring, so the kernel of \(\eta^2\) is constant on a whole raw orbit; nonquadratic characters stay nonquadratic. Non-finite-image characters do not contribute to the positive cover and their Galois conjugates likewise do not. Thus, as in Lemma~\ref{lem:cover}, distinct raw orbits must supply all the selected maximal line kernels for some prime \(p\mid h'\).
+
+The actual raw character field has a ramification constraint. Since \(\beta^2/q=\alpha^2\) is a root of unity, at every place \(\mathfrak p\) of \(L_\eta\) above \(p_0\), with absolute ramification index \(e_{\mathfrak p}\) and integer-valued valuation,
+\begin{equation}\label{eq:ram}
+ 2v_{\mathfrak p}(\beta)=v_{\mathfrak p}(q)=f_0e_{\mathfrak p}.
+\end{equation}
+Because \(f_0\) is odd, this forces \(e_{\mathfrak p}\) even. Normalizing by \(\sqrt q\) would have erased this restriction in the character field.
+
+For a maximal kernel of odd-prime index \(p\) the order of \(\eta^2\) is divisible by \(p\). Its generator values \(\beta^2/q,\theta^2\) put a primitive \(p\)-th root of unity in \(L_\eta\). The field \(\Q(\zeta_p)\) is unramified at \(p_0\), since \(p\mid h\), \(p_0\nmid h\). Hence \eqref{eq:ram} gives
+\[
+ [L_\eta:\Q(\zeta_p)]\ge2,\qquad [L_\eta:\Q]\ge2(p-1).
+\]
+The \(p+1\) distinct lines therefore require total dimension at least \(2(p^2-1)\). This argument applies even to characters of higher order.
+
+For index two we must have \(4\mid h\), so \(p_0\) is odd. Among the three lines, one has a defining character trivial on inertia (the pure Frobenius line) and the other two do not. If the finite character \(\eta^2\), of order \(m_\eta\), contributes to an inertia-involving line, then \((\eta^2)^{m_\eta/2}(\tau)=-1\). Thus \(\eta^2(\tau)\) has even order and \(\theta\) has order divisible by four. Its field contains \(i\), unramified at the odd \(p_0\); \eqref{eq:ram} gives \([L_\eta:\Q]\ge4\) for each of those two lines. On the pure Frobenius line \(\eta^2(T)=\beta^2/q\ne1\), so \(\beta\) cannot be rational: a positive rational root of unity is one. That orbit has size at least two. The three distinct orbits therefore cost at least \(2+4+4=10\). This proves the minimum lower bound.
+
+Each of the candidate costs is attained. For odd \(p\), use the \(p+1\) primitive line characters of order \(p\) as above. Since \(p\ne p_0\), their raw fields are exactly \(\Q(\zeta_p,\sqrt q)\) of degree \(2(p-1)\): the generator squares recover \(\zeta_p\), and dividing the generator by its normalized root of unity recovers \(\sqrt q\); the quadratic field \(\Q(\sqrt q)=\Q(\sqrt{p_0})\) is ramified at \(p_0\) unlike \(\Q(\zeta_p)\). Take all raw Galois conjugates and normalize them by the fixed positive square root. None of the resulting characters is quadratic because it retains the odd prime division; the squared kernels remain the same lines. The resulting normalized orbit is inverse-paired and the raw multiset is rational.
+
+For \(p=2\) choose the three normalized characters
+\[
+ \begin{array}{c|cc|cc}
+ &\eta(T)&\eta(\tau)&\beta&\theta\\ \hline
+ \text{Frobenius}&i&1&i\sqrt q&1\\
+ \text{inertia}&1&i&\sqrt q&i\\
+ \text{mixed}&i&i&i\sqrt q&i
+ \end{array}
+\]
+with raw fields respectively \(\Q(\sqrt{-p_0})\), \(\Q(i,\sqrt{p_0})\), and \(\Q(i,\sqrt{p_0})\), of degrees \(2,4,4\). Their complete raw Galois orbits have exactly these sizes, remain nonquadratic and inverse-paired, and provide the three line kernels. In either case choosing the minimizing prime yields rational raw polynomials, a normalized orthogonal determinant-one module and the orientation obstruction. This completes the sharp proof.
+\end{proof}
+
+In parallel one can impose genuine nonzero square-zero monodromy on these abstract parameters. Put the constructed module in \(M_1\) and add \(S_2\otimes M_2\), where \(M_2\) is a trivial Weil space of dimension two with its alternating form. The tensor with the standard \(\SL_2\) alternating form is symmetric. The resulting block is orientation-neutral. With the common Weil scaling \(q^{\nu/2}\) its raw weights are \(1,q^n\), rational. Thus both orientations of the parameter have nonzero \(N\), \(\SL_2\) sizes only one and two, algebraic weight-one purity and the raw rational polynomials; only their even orthogonal global orientation differs. This is an abstract local result, not a proof that the implied oriented multiplicity representation is an actual Mumford--Tate group representation of an abelian variety. Over a general specified field containing \(\sqrt q\), the normalized cost formula \eqref{eq:cost} also gives the raw cost; beyond that our sharp nonsquare assertion is for \(\Q\).
+
+\section{A limited actual geometric realization after doubling}
+
+A concrete geometric check on the abstract weight-one examples can be made after forgetting the even orthogonal target and doubling the standard module. We give it for square residue size and any odd cover prime \(p\). This is an application of classical Artin twists and norm kernels (Mazur--Rubin--Silverberg~\cite{MRS}, Theorem 2.2, \S\S4--5, crediting Diem--Naumann), not a new general twisting theorem.
+
+Let
+\[
+ M=\ker\big(\Q[C_p^2]\xrightarrow{\rm sum}\Q\big)
+\]
+be the augmentation module, with its invariant symmetric dot product. This is exactly the rational \(p+1\)-line cover from Theorem~\ref{thm:normalized}: all nontrivial characters once, dimension \(p^2-1\), no quadratic or trivial constituent, and every element has an eigenvalue one. Pair it with the size-two monodromy block just described. Denote the resulting abstract weight-one orthogonal-similitude parameter by \(\Phi\). Let \(D\) be a constant two-dimensional space with an alternating form, trivial as a WD module. We will realize \(\Phi\otimes D\), with its symplectic pairing, by the rational covariant Tate module of an actual abelian variety at one place of a number field. Using the usual opposite convention for geometric \(H^1\) gives the corresponding dual.
+
+Choose an odd rational prime \(p_0\ne p\) with \(p_0\equiv3\bmod4\) (take 3 unless \(p=3\), then 7). Choose \(n\) divisible by four and by the multiplicative order of \(p_0\bmod p\). Set \(q=p_0^n,\ m_0=q-1,\ K=\Q(\zeta_{m_0})\), and a place \(v\mid p_0\). Its completion \(F=K_v\) is unramified of residue degree exactly \(n\): the order of \(p_0\bmod m_0\) is \(n\), as \(p_0^d-1<m_0\) for \(0<d<n\). The residue field has size \(q\), \(p_0\) is a uniformizer, and \(\zeta_{m_0}\) reduces to a primitive generator of the residue multiplicative group. The actual global Kummer extension
+\[
+ L=K(\sqrt[p]{p_0},\sqrt[p]{\zeta_{m_0}})
+\]
+has degree \(p^2\) and at \(v\) gives a full tame Galois quotient \(C_p^2\): \(K\) contains \(\mu_p\), and locally the uniformizer and the primitive residue unit are independent modulo \(p\)-th powers by valuation and reduction. The local root of the uniformizer gives the totally ramified tame cyclic degree \(p\) extension, the residue-unit root the unramified cyclic degree \(p\) extension. The local degree already equals the maximum possible global degree.
+
+Take \(C:y^2=x^3-x\) over \(\Q\), good at every odd prime. Its trace over \(\F_{p_0}\) is zero by cancellation of the quadratic-character sum under \(x\mapsto-x\), since the character of \(-1\) is \(-1\). Arithmetic Frobenius on its covariant Tate module satisfies \(X^2+p_0=0\), so at \(v\) it acts by \(+p_0^{n/2}I=\sqrt q\,I\) since \(4\mid n\). The true local WD module is therefore the trivial normalized two-dimensional symplectic space scaled by \(q^{\nu/2}\).
+
+Let \(A_{\rm good}\) be the actual kernel of the norm
+\[
+ \mathrm{Res}_{L/K}(C_L)\longrightarrow C_K .
+\]
+Over an algebraic closure the restriction is \(C^{p^2}\) and the norm is addition, so the kernel is connected and an abelian variety geometrically isomorphic to \(C^{p^2-1}\). The product polarization on the restriction descends and restricts to a polarization on the kernel, not necessarily principal. The rational covariant Tate module is the augmentation part of the permutation tensor:
+\[
+ V_\ell(A_{\rm good})\simeq M_{\Q_\ell}\otimes V_\ell(C),
+ \quad \ell\ne p_0 .
+\]
+Indeed the tuples whose sum is zero are exactly the Tate vectors of the actual geometric norm kernel. The restricted pairing is the augmentation dot product tensored with the true alternating pairing of \(C\). At \(v\) this gives the full rational line cover times the constant auxiliary space \(D\), with the required scalar Frobenius, tame inertia and zero monodromy. This realizes the entire rational cover by a single norm kernel rather than a formal collection of local spectra.
+
+Now take the elliptic curve \(C_{\rm mult}: y^2=x(x-1)(x-p_0)\). It has multiplicative reduction at \(p_0\), since its discriminant \(16p_0^2(1-p_0)^2\) has positive valuation and \(c_4=16(1-p_0+p_0^2)\) is a unit. Its nodal tangent directions become split over \(F\), where \(-1\) is a square in the residue field. Standard split Tate-curve uniformization gives its covariant rational Tate module an extension of \(\Q_\ell\) by \(\Q_\ell(1)\), with nonzero monodromy from the nonzero valuation of the Tate parameter; its Frobenius-semisimple WD block is \(q^{\nu/2}S_2\). We use the actual Tate-curve result, not just the two Frobenius eigenvalues.
+
+The global abelian variety
+\[
+ A=A_{\rm good}\times (C_{\rm mult})_K^{\,4}
+\]
+has dimension \(p^2+3\) and an actual product polarization. Its standard WD symplectic module at \(v\) is
+\[
+ (q^{\nu/2}M\otimes D)\ \oplus\
+ (q^{\nu/2}S_2\otimes M_2\otimes D)
+ \simeq \Phi\otimes D.
+\]
+The symmetric form on the four-dimensional multiplicative-copy space is isometric over \(\C\) to the tensor of the two alternating multiplicity forms on \(M_2,D\), and their actions are trivial. Thus this identification respects the actual forms and monodromy. This is a genuine arithmetic Tate-module realization of the \emph{doubled standard} parameter at a finite place with nonzero monodromy. It is not an orientation realization: the negative outer conjugate of \(\Phi\) gives the very same symplectic module after doubling, and the actual Mumford--Tate group of this abelian variety is not asserted to be the auxiliary large GSO. No geometric \(G\)-valued compatibility failure follows.
+
+\section*{Scope and attribution}
+The global even-orthogonal orientation criterion, existing SO unacceptability examples, and the Artin/Weil restriction twist constructions are classical and explicitly credited. The focus here is joint positive-degree Frobenius--monodromy information, its exact orientation and finite-image obstruction, the sharp abelian cyclic-inertia cover with field-dependent costs, and the additional raw rational ramification obstruction in weight one. The nonsquare sharp statement is proved for raw rational coefficients, not for every field lacking \(\sqrt q\). No general nonabelian tame minimal cost, faithful prescribed full inertia image, or actual geometric GSO nonconjugacy is asserted. The standard geometric doubling construction is only a check on the insufficiency of raw numerical and size/purity constraints. The non-semistable motivic compatibility question of Kisin--Zhou remains open here.
+
+\clearpage
+
+\par\medskip
+\noindent\textbf{Research snapshot and disclosure.}
+This research manuscript was prepared primarily using generative AI.
+It is provided for inspection and independent verification. It has not
+received human peer review. No priority claim, human authorship
+attestation, or unrestricted validity beyond the stated hypotheses
+is made. See the collection index for scope and related snapshots.
+\par\medskip
+\begin{thebibliography}{9}
+\bibitem{KZ} M. Kisin and R. Zhou, \emph{Strongly compatible systems associated to semistable abelian varieties}, arXiv:2505.02165, especially Prop.\ 4.1.9 and Remark 4.1.11.
+\bibitem{Imai} N. Imai, Local Langlands correspondences in \(\ell\)-adic coefficients, Manuscripta Math. \textbf{175} (2024), 345--364, Lemma 1.12 and Prop.\ 1.13, arXiv:2003.14154.
+\bibitem{GGP} W. T. Gan, B. H. Gross and D. Prasad, Symplectic local root numbers, central critical \(L\)-values, and restriction problems in the representation theory of classical groups, arXiv:0909.2999, \S8.
+\bibitem{Larsen} M. Larsen, On the conjugacy of element-conjugate homomorphisms, Israel J. Math. \textbf{88} (1994), 253--277.
+\bibitem{Weidner} M. Weidner, Pseudocharacters of homomorphisms into classical groups, Transformation Groups, DOI 10.1007/s00031-020-09603-2, especially Lemma 23 and Thm.\ 24.
+\bibitem{Yu} J. Yu, Acceptable compact Lie groups, arXiv:1806.06316, Thm.\ 1.1.
+\bibitem{Matringe} N. Matringe, Local converse theorems and Langlands parameters, arXiv:2409.20240, Prop.\ 7.3 and Remark 7.4.
+\bibitem{AdrianStevens} M. Adrian and S. Stevens, On sharpness in Local Converse Theorems for classical groups and \(G_2\), arXiv:2509.22390, Ex.\ 3.17 and Cor.\ 3.18.
+\bibitem{MRS} B. Mazur, K. Rubin and A. Silverberg, Twisting commutative algebraic groups, J. Algebra (2007), arXiv:math/0609066, Thm.\ 2.2, 4.5, 5.2.
+\end{thebibliography}
+\end{document}

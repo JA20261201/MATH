@@ -1,0 +1,847 @@
+% Research snapshot, 31 December 2026.
+% Prepared primarily using generative AI for independent inspection.
+% Not human-peer-reviewed. No priority or human authorship attestation claim.
+% See INDEX.md for assumptions, overlap, and supersession status.
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=26mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr}
+\definecolor{ink}{RGB}{25,62,80}
+\definecolor{linkblue}{RGB}{13,83,111}
+\usepackage[colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue,pdftitle={Odd cyclic division-field entanglement},pdfauthor={}]{hyperref}
+\setlength{\parskip}{1.5pt}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2.5em}
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Odd cyclic division-field entanglement}}
+\fancyhead[R]{\small\color{ink}Working paper \enspace / \enspace \thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fr}{\mathrm{Fr}}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\GU}{\operatorname{GU}}
+\newcommand{\SU}{\operatorname{SU}}
+\newcommand{\shao}{\mathrm{Sha}^1_\omega}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\small\color{ink}\textsc{Number theory}\hfill Working manuscript}
+\par\smallskip\noindent{\color{ink}\rule{\linewidth}{0.6pt}}
+\begin{center}
+{\LARGE\bfseries\color{ink} Odd cyclic division-field entanglement\par}
+\vspace{5pt}
+{\large Geometrically simple non-CM varieties at every odd cyclic order\par}
+\end{center}
+\begin{abstract}
+Every cyclic group of odd order occurs as the Galois group
+of both the full independence field and the persistent
+division-field intersection of a geometrically simple
+non-CM abelian variety with connected algebraic monodromy.
+The variety is obtained from a primitive cyclotomic factor
+of a cyclic cover, using classical arithmetic monodromy and
+specialization. An integral determinant criterion and a
+twist placed inside a single independent division tower
+yield the full intersection law on sufficiently large
+completely split torsion primes. In prime-power order we give
+the law on all sufficiently large primes, at every positive
+depth. For odd prime order $p$ the full persistent extension
+occurs with natural density $1-1/p$. The result does not
+require the Mumford--Tate conjecture.
+\end{abstract}
+
+\section{Statement of the results}
+
+For an abelian variety $A/F$, write
+\[
+ E_{\ell,j}(A/F)=F(A[\ell^j]),\qquad
+ E_\ell=\bigcup_{j\geq1}E_{\ell,j},\qquad
+ E_{\ell,\infty}=E_\ell .
+\]
+The indices $\ell$ are rational primes. If $S$ is a finite set
+of primes, let $C_S=\bigvee_{\ell\notin S}E_\ell$, with
+all composita taken in one algebraic closure. Define
+\[
+ I(A/F)=\bigcap_\ell C_{\{\ell\}},\qquad
+ T(A/F)=\bigcap_{S\ \mathrm{finite}}C_S .
+\]
+The first is the field that measures full independence of the
+division towers, and the second is the field retained after
+every finite deletion. Both are finite Galois over $F$, by
+Serre's independence theorem \cite{Serre}. We distinguish
+these fields throughout.
+
+\begin{theorem}\label{thm:main}
+For every odd integer $m\geq3$ there are a number field $F$,
+a cyclic extension $L/F$ of degree $m$, and a polarized
+geometrically simple non-CM abelian variety $B/F$ of dimension
+\[
+ g=\frac{(m^2-2)\varphi(m)}2
+\]
+such that $\End^0(B_{\overline F})=\Q(\zeta_m)$, every geometric
+endomorphism is defined over $F$, and the algebraic $\ell$-adic
+monodromy groups are connected for all $\ell$. Moreover
+\[
+ I(B/F)=T(B/F)=L .
+\]
+In particular all full division towers are jointly independent
+over $L$. At every sufficiently large completely split
+prime $\ell\equiv1\pmod m$ and every $1\leq j\leq\infty$,
+the field $E_{\ell,j}(B/F)\cap L$ is the unique subfield of
+$L/F$ of degree
+\begin{equation}\label{eq:split-degree}
+ D_\ell=\prod_{p^a\parallel m}p^{\max(0,2a-v_p(\ell-1))}.
+\end{equation}
+Every subfield occurs on a positive-density set of completely
+split rational primes. More precisely, among such primes
+the relative natural density of the subfield of degree
+$\prod_{p^a\parallel m}p^b$, with $0\leq b\leq a$ in each
+factor, is the product over $p$ of
+\begin{equation}\label{eq:split-density}
+ \begin{cases}
+ p^{-a}, & b=0,\\
+ (p-1)/p^{a-b+1},&1\leq b\leq a.
+ \end{cases}
+\end{equation}
+\end{theorem}
+
+When the order is primary, the law extends to all sufficiently
+large rational primes, not just the completely split ones.
+
+\begin{theorem}\label{thm:primary}
+Suppose $m=p^a$ for an odd prime $p$ and $a\geq1$.
+The same variety as in Theorem~\ref{thm:main} can be used,
+and for every sufficiently large $\ell$, with
+$w_\ell=v_p(\ell^{p-1}-1)$, one has
+\begin{equation}\label{eq:primary-degree}
+ [E_{\ell,j}(B/F)\cap L:F]
+   =p^{\max(0,2a-\max(a,w_\ell))}\qquad(1\leq j\leq\infty).
+\end{equation}
+The unique subfield of degree $p^b$ has absolute natural density
+\begin{equation}\label{eq:primary-density}
+ \begin{cases}
+ 1-p^{-a},&b=a,\\
+ (p-1)/p^{2a-b},&0<b<a,\\
+ p^{-(2a-1)},&b=0.
+ \end{cases}
+\end{equation}
+\end{theorem}
+
+The construction is existential over number fields. It is not
+an assertion of arbitrary even or noncyclic realization in the
+geometrically simple class. Formula~\eqref{eq:split-degree} is
+not asserted at nonsplit primes for arbitrary composite $m$.
+
+\section{Independence and the integral quotient}
+
+We recall the precise independence and integral-image inputs.
+The distinction between the actual integral image and its
+algebraic closure will be essential.
+
+\begin{lemma}\label{lem:ind}
+Suppose the division towers of $A/k$ become jointly independent
+over a finite Galois extension $J/k$. Then $I(A/k)\subseteq J$
+and, for every collection of subfields $D_\ell\subseteq E_\ell$
+Galois over $k$,
+\begin{equation}\label{eq:join}
+ J\cap\bigvee_\ell D_\ell=\bigvee_\ell(J\cap D_\ell).
+\end{equation}
+For $J=I(A/k)$ the fields $E_\ell\cap T(A/k)$ generate $T(A/k)$
+even after further finite deletion; outside a finite set
+$E_\ell\cap I=E_\ell\cap T$. If $T(A/k)=k$, then passage to $I$
+leaves every sufficiently large individual Tate image unchanged.
+\end{lemma}
+\begin{proof}
+Over $J$ the image is the full product of its local images.
+An element of $I$ is fixed by every individual factor, hence
+by their product, proving the first containment. A tuple on
+the $D_\ell$ is induced by the global Galois group exactly
+when its restrictions to $J\cap D_\ell$ arise from one
+automorphism of $J/k$: first lift that automorphism and then
+correct independently over $J$. This gives \eqref{eq:join},
+also for infinite families by compactness.
+
+The fields $I\cap C_S$ decrease to $T$ in the finite lattice
+of subfields of $I$. Hence a finite deletion gives
+$E_\ell\cap I=E_\ell\cap T$ for all remaining $\ell$.
+For every cofinite set, \eqref{eq:join} shows that these
+remaining intersections generate $T$. Over $T$ one can lift
+an action on the combined exceptional block, then independently
+correct the remaining factors over $I$ with identity on that
+block. In particular, if $T=k$, restriction to $I$ has not
+changed the cofinite local images.
+\end{proof}
+
+For the next lemma suppose all geometric endomorphisms of a
+polarized abelian variety $A/k$ are defined and
+$\End^0(A_{\bar k})=E$ is a CM field. Let $G_\ell$ denote the
+connected generic algebraic monodromy group, and let $b_\ell$
+be the joint determinant and multiplier
+\[
+ b_\ell=(\det_{E\otimes\Q_\ell}\rho_\ell,\chi_\ell):
+ G_\ell\longrightarrow P_{\Q_\ell},\qquad
+ P=\Res_{E/\Q}\Gm\times\Gm .
+\]
+The Weil-pairing multiplier $\chi_\ell$ is cyclotomic. In
+the covariant convention the two components of $b_\ell$
+are evaluated with the same Artin convention.
+
+\begin{lemma}[Integral normalization]\label{lem:norm}
+Suppose at all sufficiently large $\ell$ the exact algebraic
+conditions
+\begin{equation}\label{eq:exact}
+ G_\ell^{\mathrm{der}}\text{ simply connected},\qquad
+ \ker b_\ell=G_\ell^{\mathrm{der}}
+\end{equation}
+hold. Choose a finite preliminary extension $k_0/k$ containing
+$E$ and the connectedness field, totally imaginary and Galois
+over $E$, over which $A$ is everywhere semistable. Let $K$
+be its Hilbert class field. Then there is a common algebraic
+local-unit map $\phi_0:\Res_{k_0/\Q}\Gm\to P$ and for all
+sufficiently large $\ell$
+\begin{equation}\label{eq:unit-image}
+ b_\ell(\Gamma_\ell(K))
+     =\phi_0((\mathcal O_{k_0}\otimes\Z_\ell)^*),
+\end{equation}
+where $\Gamma_\ell(K)$ is the actual Tate image. The abelian
+images in \eqref{eq:unit-image} are jointly independent;
+$T(A/K)=K$. On passing to $F=I(A/K)$ every original tower is
+independent and the individual images in \eqref{eq:unit-image}
+are unchanged at every sufficiently large $\ell$. Moreover
+for any integral point of $G_\ell$ on the actual lattice,
+membership in $\Gamma_\ell(F)$ is equivalent to membership
+of its $b_\ell$-value in \eqref{eq:unit-image}.
+\end{lemma}
+\begin{proof}
+We give the needed integral argument. Potential semistable
+reduction allows the indicated $k_0$ (see also Zywina
+\cite[Lemma 5.1]{Zywina}). His common Serre-torus morphism
+for the determinant system (Lemma 5.6 and Proposition 5.7),
+together with the multiplier norm, is $\phi_0$. At all large
+$\ell$ it describes the abelian images on local units,
+up to simultaneous inversion. Away from $\ell$,
+semistable inertia is unipotent and has trivial determinant
+and multiplier. The Artin image of the product of all
+finite local unit groups in $G_{k_0}^{\mathrm{ab}}$ is
+the subgroup fixing the Hilbert class field $K$: after
+quotienting by principal ideles, the quotient is the ideal
+class group; complex infinite places contribute trivially.
+Compactness gives equality of the images. Hence the local
+inputs at different $\ell$ are independent, proving
+\eqref{eq:unit-image} and the abelian product assertion.
+
+Let $\mathcal G_\ell$ be the schematic monodromy group on
+the actual Tate lattice over $K$. At sufficiently large
+$\ell$ it is reductive by Zywina's Theorem 1.2. The same
+theorem, part (d), identifies the closed commutator of
+$\Gamma_\ell(K)$ with that of $\mathcal G_\ell(\Z_\ell)$.
+By his Remark 4.26 this is the image of the simply connected
+integral cover of the derived group. Condition \eqref{eq:exact}
+and constancy of the reductive root datum therefore give
+\begin{equation}\label{eq:kernel}
+ \ker b_\ell\cap\mathcal G_\ell(\Z_\ell)
+   =\mathcal G_\ell^{\mathrm{der}}(\Z_\ell)
+   \subseteq\Gamma_\ell(K).
+\end{equation}
+Here the equality uses the flat closed derived subgroup,
+which is the schematic closure of its generic fiber.
+This is actual integral commutator containment, not just a
+residual or Lie-algebra assertion. The full-rank place
+needed in Theorem 1.2 is supplied by Zywina's Lemma 2.7(ii)
+and Proposition 2.8. Formula \eqref{eq:kernel} applies over
+any fixed finite extension of $K$, since the connected
+generic monodromy remains the same.
+
+Put $T_K=T(A/K)$. Apply \eqref{eq:kernel} over $T_K$:
+the field $E_\ell(A/K)\cap T_K$ is contained in the
+abelian field cut out by $b_\ell$, for all large $\ell$,
+because the kernel of $b_\ell$ in the original image
+lies in the image over $T_K$. These abelian fields are
+jointly independent by \eqref{eq:unit-image}. By
+Lemma~\ref{lem:ind} the intersections with $T_K$ generate
+$T_K$ after every finite deletion. Each belongs both to its
+own abelian field and to the compositum of all the others.
+Thus each equals $K$, and generation gives $T_K=K$.
+Serre's theorem and Lemma~\ref{lem:ind} now give the
+assertions for $F=I(A/K)$. Finally \eqref{eq:kernel} gives
+the membership criterion by correcting a chosen lift of
+the required abelian value in the derived kernel.
+\end{proof}
+
+\section{A simple cyclotomic factor with full derived monodromy}
+
+Fix an odd $m\geq3$. Write
+\[
+ D=m^2,\qquad h=D/m=m,\qquad n=D-2,\qquad
+ E=\Q(\zeta_m),\qquad E^+=\Q(\zeta_m+\zeta_m^{-1}).
+\]
+Let $X/E$ be the configuration space of $D$ ordered distinct
+scalars $t_1,\ldots,t_D$, open in affine $D$-space. Consider
+the smooth projective family
+\begin{equation}\label{eq:cover}
+ C_t:\quad y^m=\prod_{s=1}^D(x-t_s).
+\end{equation}
+The finite branch points are totally ramified. Infinity is
+unramified because $m$ divides $D$: with $u=1/x$ and
+$w=y/x^h$, the equation becomes
+$w^m=\prod_s(1-t_su)$, with distinct solutions at $u=0$.
+The deck automorphism $\delta:(x,y)\mapsto(x,\zeta_m y)$
+is defined over $E$.
+
+On the generic Jacobian take the image of an integer
+multiple of the rational idempotent of $\Q[C_m]$ corresponding
+to the primitive factor $\Q(\zeta_m)$. Its rational homology
+is exactly the primitive summand. After shrinking $X$ it
+extends to an abelian scheme $A_X$. The restricted deck
+transformation is an actual automorphism of exact order $m$,
+not merely a rational action. The restriction of the
+Jacobian polarization is a polarization on the image,
+invariant under $\delta$, with conjugation as Rosati
+on $E$.
+
+For $1\leq b<m$, the forms
+\[
+ \frac{x^s\,dx}{y^b},\qquad 0\leq s\leq hb-2
+\]
+are holomorphic. At a branch point their order is at least
+$m-1-b$; at infinity their order is $hb-s-2$.
+Distinct $b$ have distinct deck eigenvalues, and within
+each $b$ the powers of $x$ are independent. Their total
+number is $(D-2)(m-1)/2$, the genus by Riemann--Hurwitz,
+so they form a basis. Label the embeddings of $E$ by
+$G=(\Z/m)^*$ and let $[i]$ denote the representative of
+$i\in G$ between $1$ and $m-1$. The eigenvalue on the
+forms displayed is $\zeta_m^{-b}$. Consequently the
+signature on the primitive part is
+\begin{equation}\label{eq:signature}
+ r_i=h(m-[i])-1,\qquad r_i+r_{-i}=n .
+\end{equation}
+In particular every $r_i\geq m-1$. The primitive rational
+homology is free of $E$-rank $n$, giving the indicated
+dimension $n\varphi(m)/2$.
+
+\begin{proposition}\label{prop:mono}
+There is a number-field fiber $A=A_t$ of this primitive
+abelian scheme whose geometric endomorphism algebra is $E$
+and whose connected algebraic monodromy, for every $\ell$,
+lies between the full special unitary group of its polarized
+$E$-space and its Hermitian similitude centralizer.
+Its derived group is simply connected, and
+\eqref{eq:exact} holds.
+\end{proposition}
+\begin{proof}
+We first use actual geometric monodromy, not a Hodge-group
+dimension argument. Venkataramana \cite[Proposition 3,
+Theorem 16, Corollaries 3--4 and Section 7]{Venk}
+proves arithmetic monodromy of compact cyclic covers in
+the range where his number of branch parameters minus one
+is at least twice the cover degree and all finite branch
+exponents are coprime to that degree. Here $D-1\geq2m$,
+and those exponents are all one. His Proposition 3 identifies
+the actual compact-curve homology at the primitive
+cyclotomic factor, including the quotient by an invariant
+line of the degenerate Gassner representation when the product
+of its local roots of unity is one. This is essential because
+$m$ divides $D$. Theorem 16 and Corollary 4 give finite index
+in the integral unitary group of the nondegenerate Hermitian
+form on that quotient.
+
+The determinant of an integral unitary element is a norm-one
+algebraic unit of $E$, hence a root of unity. Intersecting with
+the special unitary group thus preserves finite index.
+Borel density gives Zariski density in the special unitary
+group, since its real factors are noncompact by
+\eqref{eq:signature}; the arithmeticity proof also supplies
+higher rational rank. The polarizing form gives the same
+special unitary group: the full special unitary subgroup
+of the monodromy form preserves the polarization, and the
+two special unitary groups have the same dimension.
+Write this full special unitary group over $\Q$ as
+$H=\Res_{E^+/\Q}\SU_n$, where the notation refers to the
+actual Hermitian form. Comparison of topological and
+\'{e}tale monodromy on Tate modules yields
+$H_{\Q_\ell}$ in the geometric Zariski closure at every
+$\ell$. Indeed the rational monodromy matrices remain dense
+after scalar extension. Shrinking the base has not reduced
+this containment: a connected finite \'etale cover of the
+smooth original base stays connected over its dense open,
+giving surjectivity on geometric \'etale fundamental groups.
+
+Next choose a single rational specialization with the
+generic Lie algebra at a fixed auxiliary prime $\ell_0$.
+Here is an existence argument. The compact $\ell_0$-adic
+linear image of the fundamental group has an open normal
+finitely generated pro-$\ell_0$ subgroup $P_0$ and its
+Frattini subgroup $\Phi(P_0)$ is characteristic and open.
+The quotient of the full image by $\Phi(P_0)$ is realized
+by a finite connected \'etale Galois cover. Hilbert
+irreducibility over $E$ for the open affine base gives a
+rational point whose image surjects this finite quotient.
+Its closed specialized image intersects $P_0$ in a subgroup
+surjecting $P_0/\Phi(P_0)$, hence contains $P_0$ by the
+Frattini property. Thus the specialized Lie algebra is the
+generic one. Hui's specialization theorem
+\cite[Theorem 2.5]{Hui} makes equality of these Lie algebras
+at a given closed point independent of $\ell$.
+It applies to our abelian scheme over a smooth geometrically
+connected base over the number field $E$. The chosen
+single number-field fiber therefore has connected
+monodromy containing $H_{\Q_\ell}$ for every $\ell$.
+
+All arithmetic actions commute with $\delta$ and preserve
+the polarization up to the common multiplier. Hence
+\[
+ H_{\Q_\ell}\subseteq G_\ell\subseteq P_\ell^{\rm herm},
+\]
+where the last group is the Hermitian similitude centralizer
+of $E$, with the same multiplier at all $E^+$ factors.
+Over an algebraic closure it has one $\mathrm{GL}_n$ factor
+per conjugate pair of embeddings and a common multiplier
+coordinate. The exact kernel of determinant over $E$
+and multiplier is $H_{\Q_\ell}$. As the quotient
+$G_\ell/H_{\Q_\ell}$ is commutative and $H$ is semisimple
+simply connected, the equality
+$G_\ell^{\rm der}=H_{\Q_\ell}$ follows. No assertion of maximal
+central torus is needed.
+
+On the primitive Tate space over an algebraic closure of
+$\Q_\ell$, the standard and dual $\mathrm{SL}_n$ representations
+at a conjugate embedding pair are nonisomorphic
+($n\geq7$), and different pairs belong to distinct simple
+factors. Thus the commutant of $H$ has dimension
+$\varphi(m)$, attained by $E$. Every geometric
+endomorphism is defined over some finite extension, so its
+faithful action on the rational Tate module, after tensoring
+with $\Q_\ell$, commutes with connected monodromy.
+This gives $\End^0(A_{\bar E})=E$ exactly. A field has no
+nontrivial idempotents, hence $A$ is geometrically simple;
+$[E:\Q]<2\dim A$ proves that it is not CM.
+\end{proof}
+
+\section{The determinant map and central scalars}
+
+Use Proposition~\ref{prop:mono} and Lemma~\ref{lem:norm}
+to normalize this fiber over $K$, then over $F=I(A/K)$.
+We determine its common local-unit map completely.
+At a rational prime totally split in the preliminary $k_0$,
+Fité's Proposition 14 \cite[Section 7]{Fite} gives the
+inverse infinity type of the determinant from the
+complex-conjugate differential signature. Its assumptions
+$E\subseteq k_0$, $E/\Q$ Galois, and $k_0/E$ Galois
+have been arranged. This determines the algebraic
+map over $\Q$: the $E$-valued determinant Hecke character
+has that infinity type composed with the norm from
+$k_0$ to $E$, and Galois conjugation determines each output
+embedding. Explicitly with our signature
+\eqref{eq:signature}, the exponent at the embedding
+$\sigma$ is $r_{-\sigma^{-1}}=h[\sigma^{-1}]-1$,
+up to simultaneous Artin inversion. Thus the exponent
+at $x_k$ for output $i$ is $h[ik^{-1}]-1$, not
+$h[i^{-1}k]-1$. Together with the multiplier norm the
+map after norm to $E$ is
+\begin{equation}\label{eq:beta}
+ \begin{split}
+ \beta:\Res_{E/\Q}\Gm&\longrightarrow
+                 \Res_{E/\Q}\Gm\times\Gm,\\
+ (x_k)_{k\in G}&\longmapsto
+ \left(\left(\prod_{k\in G}x_k^{\,m[ik^{-1}]-1}\right)_{i\in G},
+           \ \prod_{k\in G}x_k\right).
+ \end{split}
+\end{equation}
+The relation $r_i+r_{-i}=n$ agrees with the simultaneous
+determinant/multiplier convention. Simultaneous inversion
+does not change the image. At every sufficiently large
+$\ell$ the local extension from $k_0$ to $E$ is unramified
+and its norm on units is surjective at each completion.
+Consequently the actual common image over $F$ is
+\begin{equation}\label{eq:beta-unit}
+ b_\ell(\Gamma_\ell(F))=\beta((\OO_E\otimes\Z_\ell)^*).
+\end{equation}
+The algebraic image of $\beta$ is $b_\ell(G_\ell)$,
+since those integral unit inputs are Zariski dense in the
+input torus. This does not require the full ambient
+central torus.
+
+\begin{lemma}\label{lem:connected}
+The scalar $\delta$ belongs to the connected algebraic
+$G_\ell$ at every sufficiently large $\ell$.
+A twist by a finite character into $\langle\delta\rangle$
+therefore preserves connected monodromy at every prime.
+\end{lemma}
+\begin{proof}
+Being central in the ambient group alone would not suffice.
+Over an algebraic closure choose a primitive $m^2$th root
+$\xi$ with $\xi^m=\zeta_m$. Choose an integer $c$
+with $2c\equiv n\pmod m$, possible since $m$ is odd.
+In the input of \eqref{eq:beta} set
+$x_1=\xi^c$, $x_{-1}=\xi^{-c}$ and the other $x_k=1$.
+The multiplier is one. Its $i$th determinant is
+\[
+ \xi^{cm(2[i]-m)}=\zeta_m^{2ic}=\zeta_m^{in},
+\]
+exactly the determinant of the scalar $\delta$ on the
+rank-$n$ $E$-space. Thus $b_\ell(\delta)$ lies in the
+algebraic image of $\beta$. The exact kernel
+$H_{\Q_\ell}\subseteq G_\ell$ gives $\delta\in G_\ell$,
+hence in its $\Q_\ell$-points as $\delta$ is an actual
+Tate endomorphism. In a twist by this scalar group,
+restriction to a finite splitting field recovers the
+same connected Zariski closure; every twisted action at
+large $\ell$ lies in it. Finally the connectedness field
+of an abelian variety is independent of $\ell$
+(Serre, as recalled in \cite[Section 2]{Zywina}).
+\end{proof}
+
+\section{Integral scalar membership}
+
+Let $\ell$ be sufficiently large and put
+\[
+ U_\ell=\{b\bmod m:\ \delta^b\in\Gamma_\ell(F)\}
+             \subseteq \Z/m.
+\]
+By Lemma~\ref{lem:connected}, an integral scalar $\delta^b$
+is in the actual image exactly when its determinant and
+multiplier belong to \eqref{eq:beta-unit}, using
+Lemma~\ref{lem:norm}. The target multiplier is one.
+
+\begin{proposition}\label{prop:split}
+For $\ell\equiv1\pmod m$ the subgroup $U_\ell$ has
+index $D_\ell$ of \eqref{eq:split-degree}.
+\end{proposition}
+\begin{proof}
+At these primes $\OO_E\otimes\Z_\ell$ is a product of copies
+of $\Z_\ell$. Fix $p^a\parallel m$ and write
+$v=v_p(\ell-1)\geq a$. For any possible input in
+\eqref{eq:beta-unit} project its residue coordinates onto
+their $p$-primary cyclic subgroups of order $p^v$. Their
+product is one by the multiplier condition. Since every
+determinant exponent in \eqref{eq:beta} is $-1$ modulo $p^a$,
+all projected determinant coordinates are $p^a$th powers.
+As $n=m^2-2$ is prime to $p$, the order of the target
+$p$-primary determinant is the order of its scalar.
+This proves the necessary condition
+\begin{equation}\label{eq:membership-split}
+ v_p(b)\geq\max(0,2a-v),
+\end{equation}
+with $v_p(0)=\infty$.
+
+For sufficiency consider the $p$-primary scalar component
+$\eta$ of $\delta^b$, of order $p^s$. If $s=0$ use the
+identity input. Otherwise \eqref{eq:membership-split} gives
+$s\leq v-a$, and $s\leq a$ already. Thus $\Q_\ell$
+contains roots of unity of order $p^{a+s}$. Choose an
+actual unit $\xi$ of that order with $\xi^m=\eta$ in the
+reference split embedding (possible since $m/p^a$ is a
+$p$-unit). With $2c\equiv n\pmod {p^s}$ use the tuple
+$x_1=\xi^c$, $x_{-1}=\xi^{-c}$, other $x_k=1$. Its
+determinant coordinates from \eqref{eq:beta} are
+\[
+ \eta^{c(2[i]-m)}=\eta^{in},
+\]
+with multiplier one, exactly the $p$-primary target at
+each embedding. Multiplying the inputs for all $p\mid m$
+gives the precise target integral abelian value, not
+just a congruence class modulo $\ell$. Lemma~\ref{lem:norm}
+now supplies membership in the actual Tate group.
+The combined conditions \eqref{eq:membership-split}
+give the claimed index.
+\end{proof}
+
+\begin{proposition}\label{prop:primary}
+For $m=p^a$ with $p$ odd and $a\geq1$, the subgroup $U_\ell$
+at every sufficiently large $\ell$ has index
+\[
+ p^{\max(0,2a-\max(a,w_\ell))},
+ \qquad w_\ell=v_p(\ell^{p-1}-1).
+\]
+\end{proposition}
+\begin{proof}
+We must now enforce actual local descent, since the
+embeddings need not be split over $\Q_\ell$. Write
+$f=\operatorname{ord}_{p^a}(\ell)$ and
+$v=v_p(\ell^f-1)$. Over the unramified degree-$f$ extension
+of $\Q_\ell$ all $E$ embeddings split. The Frobenius
+acts on the labels by $i\mapsto \ell i$ and the actual
+integral inputs are precisely the tuples with
+$x_{\ell i}=\mathrm{Frob}(x_i)$; this is ordinary descent
+of the product of unramified completions.
+Let $f_0=\operatorname{ord}_p(\ell)$. Lifting the exponent
+for odd $p$ gives
+\begin{equation}\label{eq:lte}
+ f=f_0p^{\max(0,a-w_\ell)},\qquad v=\max(a,w_\ell).
+\end{equation}
+Indeed $f_0\mid p-1$ and $v_p(\ell^{f_0}-1)=w_\ell$.
+Thus $v\geq a$, and if $v>a$ then $p\nmid f$.
+
+All residue coordinates now lie in $\F_{\ell^f}^*$,
+so their $p$-primary projections have order dividing $p^v$.
+The same argument using norm one and the exponent
+$-1$ modulo $p^a$ shows that a scalar of order $p^s$
+can occur only if $s\leq v-a$.
+
+Conversely assume $1\leq s\leq\min(a,v-a)$ and
+let $\eta$ be the reference scalar of order $p^s$.
+Since $v>a$ we have $p\nmid f$. Choose a Teichmüller root
+$\xi$ of order $p^{a+s}$ in the unramified degree-$f$
+field with $\xi^m=\eta$. Frobenius sends $\xi$ to $\xi^\ell$.
+Let $O=\{1,\ell,\ldots,\ell^{f-1}\}\subset G$.
+
+If $f$ is odd, $O$ and $-O$ are disjoint. Choose
+\[
+ x_{\ell^r}=\xi^{c\ell^r},\qquad
+ x_{-\ell^r}=\xi^{-c\ell^r}\quad(0\leq r<f),
+\]
+all other inputs one. These are equivariant integral units,
+including wrap-around of each orbit because
+$\ell^f\equiv1\pmod {p^{a+s}}$. Their product is exactly
+one. Cancelling the $-1$ in each exponent of
+\eqref{eq:beta}, the $i$th determinant is
+\[
+ \eta^{c\sum_{r=0}^{f-1}
+        ([i\ell^{-r}]-[-i\ell^{-r}])\ell^r}
+   =\eta^{2fic}.
+\]
+The latter equality holds because the displayed exponent
+modulo $p^s$ is $2fic$, as $p^s\mid p^a=m$.
+Choose $2fc\equiv n\pmod {p^s}$.
+
+If $f$ is even, the cyclic group $(\Z/p^a)^*$ has a
+unique element of order two, so
+$\ell^{f/2}\equiv-1\pmod {p^a}$. In
+$\ell^f-1=(\ell^{f/2}-1)(\ell^{f/2}+1)$
+the first factor is a $p$-unit. Therefore the same
+congruence holds modulo $p^v$, in particular modulo
+$p^{a+s}$. Use the tuple on $O$ alone,
+$x_{\ell^r}=\xi^{c\ell^r}$, others one.
+The second half of the orbit cancels the first, so the
+product is one and descent remains valid. The $i$th
+determinant is
+\[
+ \eta^{c\sum_{r=0}^{f-1}[i\ell^{-r}]\ell^r}=\eta^{fic}.
+\]
+Choose $fc\equiv n\pmod {p^s}$. Either choice of $c$
+exists since $p\nmid 2f$. In both cases the target is
+exactly $(\eta^{in})_i$ with multiplier one, and the
+tuple is in the actual integral unit algebra by descent.
+Thus Lemma~\ref{lem:norm} proves membership, giving
+the necessary and sufficient subgroup index by
+\eqref{eq:lte}. The trivial scalar is always in the image.
+\end{proof}
+
+\section{Twisting inside one independent tower}
+
+We have now calculated scalar membership on the original
+variety over $F$ and all its division towers over $F$
+are independent.
+
+Choose a sufficiently large auxiliary prime $q\equiv1\pmod m$,
+unramified in $F$ and not dividing the polarization degree
+or $m$. Let $Q_m$ be the unique degree-$m$ subfield
+of $\Q(\zeta_q)$ and take $L=FQ_m$. Every nontrivial subfield
+of $Q_m$ is ramified at $q$ by total ramification;
+hence $F\cap Q_m=\Q$ and $L/F$ is cyclic of degree $m$.
+The Weil pairing at $q$ embeds $F(\zeta_q)$ in
+$E_{q,1}(A/F)$, so $L$ lies in this single original tower.
+
+Choose an isomorphism $\eta:\Gal(L/F)\to\langle\delta\rangle$
+and form the polarized twist $B/F$ by the resulting finite
+character. Geometric simplicity and the geometric
+endomorphism algebra are unchanged. The twist is central
+and the original endomorphisms are defined over $F$,
+so all geometric endomorphisms of the twist are defined
+over $F$ as well. Lemma~\ref{lem:connected} gives
+connected monodromy at every prime.
+
+For $\ell\ne q$, the original Tate image and the character
+have independent images, because $L$ is in the $q$-tower
+and the original family is independent. Therefore
+\begin{equation}\label{eq:intersection}
+ E_{\ell,\infty}(B/F)\cap L=L^{U_\ell}.
+\end{equation}
+Indeed the projection to $\Gal(L/F)$ of the kernel of the
+twisted action consists precisely of those character
+values whose inverses can be cancelled by the independent
+original image. This is the subgroup $U_\ell$.
+For all sufficiently large $\ell$ prime to $m$, the kernel
+of reduction modulo $\ell$ in the Tate image is pro-$\ell$.
+Its image on a field of degree dividing $m$ is trivial,
+so \eqref{eq:intersection} holds at every positive level
+as well as the full tower. Propositions~\ref{prop:split}
+and \ref{prop:primary} now give
+\eqref{eq:split-degree} and \eqref{eq:primary-degree}.
+
+At $q$, the twisting character factors through the
+mod-$q$ cyclotomic multiplier, since $L\subset F(\zeta_q)$.
+The central scalar twist leaves the multiplier unchanged.
+An element in the original full $q$-tower kernel has
+trivial character and thus belongs to the twisted kernel;
+conversely, an element in the twisted kernel has trivial
+multiplier, hence trivial character and trivial original
+action. So the two full $q$-towers coincide and contain
+$L$. Restricting the original independent product to $L$
+only restricts that one coordinate. Over $L$ the twist
+is trivial, so the full twisted family is jointly independent
+there, including the exceptional primes. Lemma~\ref{lem:ind}
+gives $I(B/F)\subseteq L$.
+
+On the other hand, Dirichlet's theorem and the Chinese
+remainder theorem give infinitely many split primes
+$\ell\equiv1\pmod m$ with $v_p(\ell-1)=a$ simultaneously
+for every $p^a\parallel m$. At every sufficiently large such
+prime, \eqref{eq:split-degree} is $m$, hence the first
+division field of the twist contains $L$.
+Every cofinite compositum contains $L$. We conclude
+\[
+ L\subseteq T(B/F)\subseteq I(B/F)\subseteq L.
+\]
+This proves both independence-field equalities.
+In particular it addresses the whole family, not merely
+the cofinite images of an arbitrary central twist.
+
+\section{Densities and scope of the arithmetic distinction}
+
+The formulas for natural density follow from finite
+congruence classes. Among primes $\ell\equiv1\pmod m$,
+the conditional density of
+$v_p(\ell-1)\geq a+k$ is $p^{-k}$, and of equality to
+$a+k$ is $(p-1)/p^{k+1}$, for each $p^a\parallel m$.
+The conditions are independent across $p$ by the Chinese
+remainder theorem. In \eqref{eq:split-degree}, the exponent
+$b=0$ means valuation at least $2a$, whereas $b>0$ means
+valuation $2a-b$. This gives \eqref{eq:split-density}.
+For example, the set of completely split primes for which
+the whole field $L$ occurs has absolute density
+\[
+ \frac{1}{\varphi(m)}\prod_{p\mid m}(1-1/p)=\frac1m;
+\]
+the completely split primes with trivial intersection
+have absolute density $1/\varphi(m^2)$. These statements
+count the completely split primes only.
+
+For primary $m=p^a$, the condition $w_\ell\geq k$ for
+$k\geq1$ selects the $p-1$ Teichmüller classes modulo
+$p^k$, since $X^{p-1}-1$ has $p-1$ simple roots modulo $p$
+and Hensel lifts them uniquely. Its natural density among
+all rational primes is $p^{-(k-1)}$; equality $w_\ell=k$
+has density $(p-1)/p^k$. In
+\eqref{eq:primary-degree}, the exponent equals $a$ for
+$w_\ell\leq a$, zero for $w_\ell\geq2a$, and $2a-w_\ell$
+otherwise. This proves \eqref{eq:primary-density}
+and completes Theorems~\ref{thm:main} and \ref{thm:primary}.
+
+Serre's independence theorem is the foundational input.
+Explicit finite exceptional blocks of CM elliptic division
+fields were studied by Campagna--Pengo \cite{CP};
+CM norm-torus descriptions and division images have a
+much longer history \cite{Ribet,LomCM}. We use the
+classical arithmetic monodromy theorem of Venkataramana
+and specialization theorem of Hui rather than claiming
+a new monodromy theorem for cyclic covers. Goodman
+\cite{Goodman} supplies explicit small-prime-degree
+superelliptic examples with large residual images; our
+construction is existential by a family method and does
+not improve those curves or their effective image bounds.
+The determinant infinity type is Fité's, and the integral
+kernel follows from Zywina's theorem. The connectedness of
+twists by algebraic monodromy elements is also consistent
+with Silverberg--Zarhin \cite{SZ}.
+
+Our arithmetic conclusion is the joint realization, in a
+geometrically simple non-CM variety, of every odd cyclic
+persistent and full independence field, and its exact
+field-valued visibility law at all positive depths on the
+stated sets of rational primes. The proof allows a smaller
+central torus, but needs the exact simply connected derived
+kernel and an actual cyclotomic automorphism. No assertion
+is made for arbitrary connected monodromy, for all
+nonsplit primes of a composite cyclotomic order, for even
+groups, or for smallest possible dimension. The calculation
+does not rely on generalized prime-distribution hypotheses.
+We make no priority claim for the classical geometric,
+monodromy, character or twisting constructions.
+
+
+\par\medskip
+\noindent\textbf{Research snapshot and disclosure.}
+This research manuscript was prepared primarily using generative AI.
+It is provided for inspection and independent verification. It has not
+received human peer review. No priority claim, human authorship
+attestation, or unrestricted validity beyond the stated hypotheses
+is made. See the collection index for scope and related snapshots.
+\par\medskip
+\begin{thebibliography}{99}
+\small\raggedright
+\bibitem{CP}
+F.~Campagna and R.~Pengo,
+\href{https://arxiv.org/abs/2006.00883}{Entanglement in the family
+of division fields of elliptic curves with complex multiplication},
+arXiv:2006.00883.
+
+\bibitem{Fite}
+F.~Fité, \href{https://arxiv.org/abs/2005.10185}{Ordinary primes
+for some varieties with extra endomorphisms},
+\emph{Publ. Mat.} \textbf{68} (2024), 27--40,
+Section 7, Proposition 14.
+
+\bibitem{Goodman}
+P.~Goodman, \href{https://arxiv.org/abs/2011.14461v2}{Superelliptic
+curves with large Galois images}, arXiv:2011.14461v2,
+Sections 6--7.
+
+\bibitem{Hui}
+C.~Y.~Hui,
+\href{https://www.numdam.org/item/CRMATH_2012__350_1-2_5_0.pdf}
+{Specialization of monodromy group and $\ell$-independence},
+\emph{C. R. Math. Acad. Sci. Paris} \textbf{350} (2012), 5--7,
+Theorem 2.5.
+
+\bibitem{LomCM}
+D.~Lombardo,
+\href{https://arxiv.org/abs/1506.04734}{Galois representations
+attached to abelian varieties of CM type},
+\emph{Bull. Soc. Math. France} \textbf{145} (2017), 469--501.
+
+\bibitem{Ribet}
+K.~A.~Ribet,
+\href{https://www.numdam.org/article/MSMF_1980_2_2__75_0.pdf}
+{Division fields of abelian varieties with complex multiplication},
+\emph{Mém. Soc. Math. France} (N.S.) \textbf{2} (1980), 75--94.
+
+\bibitem{Serre}
+J.-P.~Serre,
+\href{https://arxiv.org/abs/1006.2442}{Un critère d'indépendance
+pour une famille de représentations $\ell$-adiques},
+arXiv:1006.2442, Theorems 1 and $1'$ and Section 3.1.
+
+\bibitem{SZ}
+A.~Silverberg and Yu.~G.~Zarhin,
+\href{https://arxiv.org/abs/alg-geom/9603002}{Connectedness
+extensions for abelian varieties}, arXiv:alg-geom/9603002,
+Theorem 3.1.
+
+\bibitem{Venk}
+T.~N.~Venkataramana,
+\href{https://arxiv.org/abs/1204.4778v3}{Monodromy of cyclic
+coverings of the projective line},
+\emph{Invent. Math.} \textbf{197} (2014), 1--45.
+Proposition 3, Theorem 16, Corollaries 3--4 and Section 7.
+
+\bibitem{Zywina}
+D.~Zywina,
+\href{https://arxiv.org/abs/1910.14171}{An effective open image
+theorem for abelian varieties}, arXiv:1910.14171,
+Theorem 1.2, Remark 4.26 and Section 5.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,1038 @@
+% Research snapshot, 31 December 2026.
+% Prepared primarily using generative AI for independent inspection.
+% Not human-peer-reviewed. No priority or human authorship attestation claim.
+% See INDEX.md for assumptions, overlap, and supersession status.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr}
+\definecolor{ink}{RGB}{25,62,80}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+  pdftitle={Finite descent for continuous coarse extensions},pdfauthor={}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Continuous coarse extensions}}
+\fancyhead[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\raggedbottom
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{1pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\Ex}{Ex}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\kerop}{ker}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\ct}{\mathrm{ct}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\bbF}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\D}{\mathcal D}
+\title{\bfseries\color{ink}Finite descent for continuous coarse extensions\\[4pt]
+\large Intrinsic data, finite witnesses and a sharp profinite criterion}
+\author{}
+\date{31 December 2026}
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+\begin{abstract}
+We study a continuous version of Drinfeld's coarse extension category
+for a profinite group acting continuously on a profinite abelian group.
+The intrinsic data consist of torsor fibres, conjugation, powers and
+central-extension laws over open subgroups. We prove that every
+finite-coefficient object descends to a finite base quotient. The key
+step is to choose a split open normal subgroup uniformly compatible
+with power maps, including powers for which the target coinvariants
+are smaller.
+The resulting finite categories of framed lifts give a finite
+obstruction principle for objects and prescribed arrows, without a
+countability assumption or a full-faithfulness hypothesis. As a
+consequence, if all Sylow pro-\(p\) subgroups of the continuous action
+image are procyclic, the genuine-to-coarse functor is an equivalence.
+Universally this criterion is sharp even for essential surjectivity
+alone. We also give a continuous finite-index transfer construction.
+The results are statements about profinite groups, not arithmetic
+realization theorems.
+\end{abstract}
+
+\section{Statements and scope}
+
+Let \(G\) be a profinite group and \(A\) a profinite abelian group with
+a jointly continuous \(G\)-action. For a subgroup \(U\) and an element
+\(g\), write
+\[
+ D_U=\overline{\sum_{u\in U}(u-1)A},\qquad
+ A(U)=A/D_U,\qquad A(g)=A/(g-1)A .
+\]
+The overline is important for infinite modules. The group
+\((g-1)A\) is compact and therefore closed.
+Write \(\Ex_\ct(G,A)\) for the groupoid of profinite group extensions,
+with the specified action and continuous extension isomorphisms
+inducing the identity on both endpoints, modulo conjugation by \(A\).
+
+Drinfeld's abstract coarse category \cite[Appendix C.2]{drinfeld}
+records conjugacy fibres of an extension modulo its kernel, positive
+powers, conjugation and compatible central extensions after passing
+to subgroup coinvariants. In Section~\ref{sec:intrinsic} we define
+a continuous analogue \(\Ex'_\ct(G,A)\) using only the topology of
+these data and the central group laws over open subgroups. It does
+not require an ambient genuine extension.
+The natural functor is denoted by
+\(\F_\ct:\Ex_\ct(G,A)\longrightarrow\Ex'_\ct(G,A)\).
+
+\begin{theorem}[Finite descent]\label{th:cut}
+Suppose that \(M\) is a finite continuous \(G\)-module. Every object
+\(S\) of \(\Ex'_\ct(G,M)\) descends to a finite abstract coarse object
+over \(G/K\), for some open normal subgroup \(K\) acting trivially on
+\(M\). The descent and its identification on pullback can be chosen
+from \(S\) alone.
+For this choice, framed genuine realizations of \(S\) and framed
+genuine realizations of the finite object form equivalent groupoids
+with actual extension isomorphisms as arrows. In particular there
+are only finitely many isomorphism classes of framed lifts, and all
+sets of framed arrows are finite.
+\end{theorem}
+
+Here a \emph{frame} of an extension is a specified isomorphism of its
+coarse object with \(S\); an arrow between framed lifts is an actual
+extension isomorphism commuting with the frames, not a class modulo
+kernel conjugation. The distinction is essential for compatibility
+at infinitely many levels.
+
+For general \(A\) choose any cofinal directed family of \(G\)-stable
+open subgroups \(I_i\) of \(A\), ordered by reverse inclusion.
+The object \(S_i=S/I_i\) has finite coefficients \(A/I_i\);
+choose a finite descent \(\bar S_i\) for each \(S_i\) by
+Theorem~\ref{th:cut}. These cuts need not be compatible.
+
+\begin{theorem}[Finite obstruction principle]\label{th:finite}
+The following hold without a restriction on the action image.
+\begin{enumerate}
+\item \(S\) admits a continuous genuine realization if and only if
+every finite \(\bar S_i\) admits a genuine realization. No
+compatibility of the chosen finite realizations or cuts is required.
+\item Given two genuine profinite extensions and a specified
+continuous isomorphism of their coarse objects, its realization by
+an actual continuous extension isomorphism is likewise equivalent
+to the corresponding simultaneous finite framed-arrow tests, using
+a common cut for the two reduced extensions at each \(i\).
+\item If two actual continuous isomorphisms differ at every finite
+coefficient level by conjugation by a kernel element, they differ
+by conjugation by one element of \(A\).
+\end{enumerate}
+\end{theorem}
+
+Thus both object-realization failure and failure of a prescribed
+arrow have a finite witness. This is not a claim that finite cuts
+can be computed from an arbitrary presentation of a profinite group.
+
+Let \(\Delta\) be the continuous action image, with the quotient
+topology of \(G/\ker(G\to\Aut A)\).
+
+\begin{theorem}[Sharp continuous criterion]\label{th:sharp}
+If every Sylow pro-\(p\) subgroup of \(\Delta\) is procyclic, then
+\(\F_\ct\) is an equivalence.
+Conversely, for a fixed profinite group \(\Delta\), the following
+are equivalent:
+\begin{enumerate}
+\item every Sylow pro-\(p\) subgroup of \(\Delta\) is procyclic;
+\item the continuous coarse functor for base \(\Delta\) is an
+equivalence for every continuous profinite abelian coefficient
+module;
+\item it is essentially surjective for every such module;
+\item it is essentially surjective for every faithful such module.
+\end{enumerate}
+The negative direction also holds after pulling back through any
+specified continuous profinite quotient onto \(\Delta\).
+\end{theorem}
+
+The last statement is universal with respect to coefficient modules;
+we do not assert failure for every particular module with a bad
+action image. No arithmetic origin of these modules is assumed.
+
+A further result is recorded in Section~\ref{sec:transfer}.
+
+\begin{theorem}[Continuous finite-index transfer]\label{th:transfer}
+Let \(H\leq G\) be open of index \(n\), with no hypothesis on the
+action image of \(G\). If the restriction of \(S\) to \(H\) has a
+continuous genuine realization, then the \(n\)-fold Baer sum of \(S\)
+has a continuous genuine realization over \(G\).
+\end{theorem}
+
+The discrete essential-image transfer and the construction of finite
+missing objects are proved in the accompanying manuscript
+\cite{discrete}. We use those results with explicit statements and
+explain the new topological issues here. The central point of
+Theorem~\ref{th:finite} is that the actual finite cuts and coherent
+framed choices are constructed from intrinsic data, rather than
+postulated as part of the definition.
+
+\section{Intrinsic continuous data}\label{sec:intrinsic}
+
+\begin{definition}\label{def:coarse}
+An object \(S\) of \(\Ex'_\ct(G,A)\) consists of a profinite space
+with a continuous surjection to \(G\), together with the following
+structures.
+\begin{enumerate}
+\item There are continuous actions of \(G\) and \(A\), jointly
+continuous in the acting element and the point. The base actions
+are conjugation and the trivial action respectively, and the two
+actions satisfy the semidirect product compatibility.
+The \(A\)-action on each fibre \(S_g\) factors through \(A(g)\)
+and makes that fibre a torsor.
+\item For each positive integer \(n\) there is a globally continuous power
+map \(P_n:S\to S\) sending \(S_g\) to \(S_{g^n}\), collectively
+defining an action of the positive-integer multiplicative monoid and
+commuting with conjugation. Its affine rule on the torsors is the norm
+\[
+ P_n(s+a)=P_n(s)+(1+g+\cdots+g^{n-1})a .
+\]
+\item For every open \(U\leq G\), the quotient
+\(S(U)=S|_U/D_U\), by coefficient translations, is equipped
+with the law of a profinite central group extension of \(U\)
+by \(A(U)\), whose identified kernel acts by the specified
+coefficient translations. Its powers and internal conjugations are
+induced by the specified operations. If \(gUg^{-1}\leq V\) are open,
+the given conjugation and quotient projection induce a continuous
+group homomorphism \(S(U)\to S(V)\).
+\end{enumerate}
+Morphisms are continuous isomorphisms over the base and coefficient
+group respecting these structures.
+\end{definition}
+
+All the quotients in Definition~\ref{def:coarse} are topological
+orbit quotients by compact groups. Such a quotient of a profinite
+space is a profinite space. Indeed its distinct compact orbits
+can be separated by clopen saturated sets: first cover one orbit
+by finitely many clopen sets avoiding the other, then saturate
+their union. The saturation is open and is also compact, as
+the image of the product of the acting compact group and the
+chosen clopen set. The quotient is compact Hausdorff and
+totally disconnected. In particular the torsor topologies on
+the fibres are the ones induced by the continuous bijections
+from their compact coefficient groups after choosing a point.
+
+The natural functor \(\F_\ct\) takes a genuine extension \(E\)
+to the space \(E/(A\text{-conjugation})\). Conjugation by any
+lift of \(g\) gives the base \(G\)-action, independent of the
+lift on this quotient. These actions descend from continuous
+maps on compact spaces; the quotient maps, and their products
+with compact spaces, are quotient maps. Powers and translations
+have the affine rule in the definition. Over \(U\) the resulting
+central extension is \(E|_U/D_U\): conjugation by a kernel
+element acts on a fibre by a translation already in \(D_U\).
+This identification is a homeomorphism. We have not chosen a
+continuous section of \(E\to G\).
+
+\subsection{Closed subgroup laws are forced}
+
+There is a cofinal family of \(G\)-stable open subgroups \(I\subset A\).
+For an open subgroup \(I_0\), continuity and compactness of \(I_0\)
+give a neighborhood of the identity in \(G\) sending \(I_0\)
+into itself (uniformly for all elements of \(I_0\)); intersect
+with the inverse neighborhood. The stabilizer is therefore
+open and its orbit of \(I_0\) finite. Intersect the orbit to
+obtain an invariant open subgroup inside \(I_0\).
+
+\begin{lemma}\label{lem:closed}
+If \(C\leq G\) is closed, the open subgroup laws uniquely
+determine a profinite central extension law on \(S(C)\).
+The same conjugation and projection axioms hold for all
+closed subgroups.
+\end{lemma}
+\begin{proof}
+First,
+\[
+ D_C=\bigcap_{\substack{V\supset C\\ V\text{ open}}}D_V .
+\]
+Indeed, detect any \(a\notin D_C\) modulo an invariant open
+\(I\subset A\), using closedness of \(D_C\). With
+\(B_I=\ker(G\to\Aut(A/I))\), the subgroup \(V=CB_I\) is open
+and has the same action image on \(A/I\) as \(C\). Consequently
+\(D_V\) and \(D_C\) have the same image modulo \(I\), which
+excludes \(a\) from \(D_V\).
+There is a canonical homeomorphism
+\[
+ S|_C/D_C\ \longrightarrow\
+ \varprojlim_{V\supset C,\ V\text{ open}} S(V)|_C .
+\]
+Injectivity follows from the intersection identity, on a fixed
+fibre torsor. For a compatible family on the right, any finite
+set of quotient requirements has a solution in \(S|_C\) by
+choosing one smaller open \(V\) contained in those involved.
+Compactness supplies a simultaneous point. This proves
+surjectivity and hence the homeomorphism. The right side is
+a limit of genuine central profinite extensions, so transports
+a group law to \(S(C)\). The subgroup compatibility, powers
+and conjugation identities hold by testing in all open
+quotients. For instance, for \(C\subset D\) closed, any open
+supergroup of \(D\) can also be used to test the map from
+\(S(C)\). External conjugation transports the family of opens.
+The identity on \(S(1)\) is consequently fixed, and is the
+unique point on its \(A\)-torsor fixed by squaring.
+\end{proof}
+
+\subsection{Coefficient reductions}
+
+For \(I\subset A\) invariant and open, put \(M=A/I\) and
+\(S_I=S/I\). The actions and powers descend because \(I\) is
+invariant. On every open or closed \(U\),
+\[
+ S_I(U)= S|_U/(D_U+I)=S(U)/\im(I).
+\]
+Here the image of \(D_U\) in \(M\) is exactly
+\(\sum_{u\in U}(u-1)M\), because \(M\) is finite.
+Thus \(S_I\) has the same axioms, with genuine central laws
+given by quotient of the known ones. Reduction is transitive.
+For a genuine extension \(E\), taking its coarse object and
+passing to the coefficient quotient by \(I\) commute: on
+fibres this is passage to orbits under the same conjugation
+and coefficient translations, and on subgroups it is just
+the indicated group quotient. All these identifications are
+topological by compactness.
+
+For later use, along any cofinal directed family of invariant
+\(I_i\) there are canonical homeomorphisms
+\begin{equation}\label{eq:coarse-limit}
+ S=\varprojlim_i S_{I_i},\qquad
+ S(U)=\varprojlim_i S_{I_i}(U).
+\end{equation}
+For the first, if two points lie in the same \(I_i\)-orbit
+for every \(i\), the compact sets of elements of \(I_i\)
+taking one to the other have the finite intersection property,
+so a single element of \(\bigcap I_i=0\) does so. Surjectivity
+is the finite intersection property for the preimages of a
+compatible quotient family. The second homeomorphism is the
+same argument on the central extension \(S(U)\), for the
+images of \(I_i\) in its kernel, whose intersection is zero.
+Equivalently \(\bigcap_i(D_U+I_i)=D_U\).
+The second is an isomorphism of topological groups.
+
+If the action image is finite, every abstract subgroup \(U\)
+of \(G\), possibly nonclosed, has the same action image as
+its closure. Its algebraic sum \(\sum_{u\in U}(u-1)A\)
+is a finite sum of compact subgroups and hence is already
+closed and equals \(D_{\bar U}\).
+Restrict the law of \(S(\bar U)\) to the preimage of \(U\);
+this supplies a literal Drinfeld abstract coarse object over
+\emph{all} subgroups. This observation applies in particular
+at every finite coefficient level. We do not assert that
+arbitrary algebraic coinvariants are closed under an infinite
+action image.
+
+\section{Finite base descent}\label{sec:cut}
+
+We prove Theorem~\ref{th:cut} in detail. The crucial issue is
+not ordinary descent of an already genuine extension;
+we must choose a cut from the intrinsic data, including
+its power maps.
+
+\subsection{An initial split subgroup}
+
+Throughout this section the coefficient \(M\) is finite.
+Put \(B=\ker(G\to\Aut M)\), open normal in \(G\).
+Then \(D_B=0\), so \(S(B)=S|_B\) is a known profinite
+central extension of \(B\) by \(M\). The prescribed
+conjugation action of \(G\) acts continuously by group
+automorphisms on \(S(B)\). Choose an open normal subgroup
+\(T_0\) of \(S(B)\) meeting \(M\) trivially: separate the
+finitely many nonidentity elements of \(M\) by open
+normal subgroups and intersect. We may require \(T_0\)
+to be stable under \(G\), by intersecting its finitely many
+translates under the continuous compact action, as in the
+argument for invariant open submodules above.
+
+Its projection \(K_0\) to \(B\) is open (a surjective map
+of compact groups is a quotient and open), stable under
+\(G\), and isomorphic to \(T_0\) by projection. Write
+\(\sigma:K_0\to S(B)\) for the resulting continuous,
+equivariant splitting onto \(T_0\). We are free to shrink
+\(K_0\) to any open normal \(K\) of \(G\) contained in it
+and to restrict \(\sigma\).
+
+For any open \(U\) containing such a \(K\), there is a
+homomorphism
+\[
+ \sigma_U:K\longrightarrow S(U).
+\]
+Use the restriction of \(\sigma\) in \(S(B\cap U)\)
+and the given projection homomorphism to \(S(U)\).
+The former group law is the restriction from \(S(B)\):
+both have coefficient group \(M\) (there is no further
+quotient) and the inclusion is a homomorphism. The
+image of \(\sigma_U\) is normal in \(S(U)\) by \(G\)-equivariance
+and the compatibility of internal conjugation with the central
+law. Its projection is exactly \(K\), with no kernel.
+
+For \(g\in G\) let \(U_g=\langle g,K\rangle\), a subgroup
+containing the open normal \(K\), hence open and closed.
+Since \(K\) acts trivially, \(D_{U_g}=(g-1)M\).
+On the entire coset \(gK\), therefore, the fibres
+of \(S\) identify homeomorphically with those of \(S(U_g)\).
+For \(s\in S_g,\ k\in K\), define a right \(K\)-translation by
+\[
+ s\cdot k=s\,\sigma_{U_g}(k)\quad\text{over }gk,
+\]
+computed via this fibre identification. This is a genuine
+right action, because \(U_{gk}=U_g\) and \(\sigma_{U_g}\)
+is a group homomorphism. It is continuous, as follows
+on the finitely many clopen cosets \(gK\) from the
+continuous group laws. The quotient \(S/K\) by this
+translation is a finite set over \(G/K\) with coefficient
+translations and conjugation: on each coset it identifies
+with the corresponding part of \(S(U_g)/\sigma_{U_g}(K)\).
+The latter quotient is a finite profinite group, since
+\(\sigma_{U_g}(K)\) has finite index and is compact closed.
+The projection \(S\to S/K\) is continuous with discrete
+target. Conjugation by \(G\) descends by equivariance,
+and the conjugation action of \(K\) is trivial on the
+quotient, since in \(S(U_g)\) it is conjugation by
+\(\sigma_{U_g}(k)\).
+For every fixed \(g\), the projection on the fibre \(S_g\)
+is a bijection onto the quotient fibre over \(gK\).
+
+At this point powers need not descend merely by checking them
+in \(S(U_g)\). At the target \(g^n\), \((g^n-1)M\) may be
+strictly smaller than \((g-1)M\).
+
+\subsection{A cut uniform for all powers}
+
+Let \(q_0:S\to S/K_0\) be the preliminary finite-set projection.
+For every \(1\le m\le |G/B|\), the two maps
+\[
+ (s,k)\longmapsto q_0(P_m(s\cdot k)),\qquad
+ (s,k)\longmapsto q_0(P_m(s))
+ \qquad(s\in S,\ k\in K_0)
+\]
+are continuous to a finite discrete set. They coincide on
+\(S\times\{1\}\). By compactness of \(S\), there is a single
+identity neighborhood in \(K_0\) on which they coincide
+for every \(s\) and every such \(m\): their equalizers are
+open, and finitely many product neighborhoods suffice to
+cover \(S\times\{1\}\). Choose \(K\subset K_0\) open normal
+in \(G\) inside this neighborhood, and restrict \(\sigma\)
+to it. This is our final cut.
+
+The new right translations are exactly the old ones restricted
+to \(K\). Indeed inclusion of the smaller subgroup
+\(\langle g,K\rangle\subseteq\langle g,K_0\rangle\) induces
+a homomorphism on the central extensions with the same
+coefficient quotient \(M/(g-1)M\). It identifies fibres
+over this subgroup and respects \(\sigma\).
+For \(k\in K\), equality of the two displayed values in \(q_0\)
+means \(P_m(s\cdot k)\) and \(P_m(s)\) belong to the same
+right \(K_0\)-orbit. Within this orbit the unique translator
+from the base \(g^m\) to the base \((gk)^m\) is
+\((g^m)^{-1}(gk)^m\). It belongs to \(K\), since \(K\)
+is normal. Hence those two powers already agree modulo
+the smaller cut. Thus the maps \(P_m\) for the indicated
+finite range respect the new quotient.
+
+Now take any positive exponent \(n\).
+Let \(d\) be the order of the action of \(g\) on \(M\);
+it divides \(|G/B|\). Put
+\[
+ m=\gcd(n,d),\qquad a=n/m .
+\]
+The \(m\)-th power descends by the preceding finite check
+(\(m\le |G/B|\)). After that power, the remaining exponent
+\(a\) is coprime to \(d/m\), the order of the action of
+\(g^m\) on \(M\). Consequently
+\begin{equation}\label{eq:power-coinv}
+ (g^m-1)M=(g^n-1)M .
+\end{equation}
+Indeed the automorphisms \(g^m\) and \((g^m)^a\) generate
+the same finite cyclic group. We can compute the remaining
+power in the quotient of
+\(S(\langle g^m,K\rangle)\) by its normal split \(K\).
+By \eqref{eq:power-coinv}, the target fibre also has exactly
+the coefficient quotient of this subgroup, so this calculation
+loses no information at the target. It follows that \(P_a\)
+respects the right \(K\)-identifications on these fibres.
+Power composition \(P_a P_m=P_n\) proves descent for every
+positive \(n\). This argument uses the order of the action,
+not the possibly infinite order of \(g\) in \(G\).
+
+\subsection{The finite coarse object and the complete laws}
+
+Let \(\bar S=S/K\) for this final cut.
+It has fibres that are torsors for the correct finite
+coinvariant groups \(M/(g-1)M\) above \(gK\), conjugation
+action of \(G/K\), and all descended powers with their norm
+rule. For a subgroup of \(G/K\) with preimage \(U\),
+give its subgroup law by the actual central extension
+\[
+ S(U)/\sigma_U(K).
+\]
+This is a central extension of \(U/K\) by \(M/D_U\),
+and identifies with the further coinvariants of the
+prescribed \(\bar S\)-fibres. To check this precisely,
+over a fixed \(g\in U\) the map
+\(S(U_g)\to S(U)\) has the coefficient quotient
+\(M/(g-1)M\to M/D_U\); it respects the split \(K\).
+For two lifts over the same element of \(G/K\), align their
+bases by a unique split-\(K\) translation. Their images
+in the indicated central extension now coincide exactly
+when their difference lies in \(D_U\).
+The \(K\)-splittings are compatible with all inclusions and
+conjugations, so the quotient central group laws inherit
+all axioms, including their relation to powers and internal
+conjugation. This proves that \(\bar S\) is an actual abstract
+coarse object for the finite group \(G/K\), not just a
+collection of individually descended torsors.
+
+Inflate it by the quotient map \(G\to G/K\).
+The map
+\[
+ S\longrightarrow G\times_{G/K}\bar S,\qquad
+ s\longmapsto(\pi(s),[s])
+\]
+is a continuous bijection on compact Hausdorff spaces,
+by the fibre description, and respects actions and powers.
+For an arbitrary open subgroup \(W\leq G\), not necessarily
+containing \(K\), \(D_W=D_{WK}\) because \(K\) acts
+trivially. The inclusion \(W\subset WK\) therefore
+identifies \(S(W)\) with the restriction of \(S(WK)\)
+above \(W\). The group \(S(WK)\) maps onto the
+finite central extension \(S(WK)/\sigma_{WK}(K)\);
+the map from \(S(W)\) to the pullback of that finite
+extension over \(W\) is an isomorphism:
+it has the identical coefficient group and quotient base,
+and it is compatible with the displayed fibre bijections.
+Equivalently use the quotient by the normal split \(K\)
+after aligning bases. Hence all subgroup laws, not merely
+those for subgroups containing \(K\), agree with inflation.
+
+\subsection{Framed realizations and arrows are finite}
+
+Let \(E\) be an actual continuous extension with a specified
+frame \(\F_\ct(E)\simeq S\). Since \(B\) acts trivially,
+\(E|_B\) identifies canonically with \(S(B)\) as a profinite
+group, via the frame. Under this identification
+\(T=\sigma(K)\) is a closed normal subgroup of \(E\):
+conjugation on \(E|_B\) by any lift of \(g\) is the
+prescribed \(G\)-action there. Its intersection with \(M\)
+is trivial. The quotient \(E/T\) is a finite group extension
+of \(G/K\) by \(M\); it realizes \(\bar S\) with its frame.
+Indeed in the fibres over \(gK\) quotienting by \(T\)
+is exactly the chosen right split-\(K\) translation.
+For every subgroup law use the same identification
+modulo \(D_U\) from the preceding subsection.
+
+Conversely let a genuine finite extension realize
+\(\bar S\) with a frame. Its pullback to \(G\) is a
+profinite extension realizing \(S\), with the inflated frame.
+The map
+\[
+ E\longrightarrow G\times_{G/K}(E/T)
+\]
+is an isomorphism of genuine extensions: it is the identity
+on the kernel and the quotient base, or check by the split
+description over \(K\). It respects the frames. In the
+converse direction, the chosen \(\sigma(k)\) in the inflated
+coarse object has finite quotient the identity point over
+\(1\), so taking the cut quotient returns the finite source.
+
+A framed arrow between genuine extensions restricts on the
+part over \(B\) to the forced identification induced by the
+frames, hence preserves the selected \(T\). It descends
+to a framed arrow between finite objects; conversely the
+pullback of that arrow is the original one. These constructions
+are inverse on the framed groupoids, including actual arrows.
+There are finitely many genuine extensions of a fixed finite
+group by a fixed finite module up to isomorphism, since
+their underlying finite group order is fixed; the sets of
+frames and actual arrows are finite. This proves
+Theorem~\ref{th:cut}. No action-image condition, countability,
+or generating bound on \(G\) has been used.
+
+\section{Finite witnesses and simultaneous compactness}
+
+We prove Theorem~\ref{th:finite}. It is important that a
+finite coefficient level now has a finite collection of
+framed lifts, despite its possibly infinite base.
+
+Write \(I_j\subseteq I_i\) when \(j\ge i\).
+For every \(i\), choose a finite list of representatives
+\(E_i\) of the isomorphism classes of framed genuine lifts of
+\(S_i=S/I_i\), using Theorem~\ref{th:cut}. The list is
+nonempty by the finite hypothesis. Reduction of a genuine
+lift at \(j\) by \(I_i/I_j\) gives a framed genuine lift
+of \(S_i\), by coefficient compatibility. For any pair of
+selected representatives at levels \(j\ge i\), let the
+possible arrows be the actual continuous framed
+isomorphisms
+\[
+ E_j/(I_i/I_j)\ \simeq\ E_i
+\]
+viewed as quotient maps \(E_j\to E_i\).
+These form a finite (possibly empty) set by
+Theorem~\ref{th:cut} applied to \(S_i\).
+
+We require simultaneous choices of representatives and
+arrows, with consistent endpoints, identities and composition.
+Take the product of the finite discrete vertex-choice sets
+and edge-choice sets (for each edge, use the disjoint union
+over representatives of its endpoints). Impose these
+conditions as closed conditions in this compact product.
+Every finite subsystem can be solved:
+take a common deeper index \(k\) dominating all involved
+indices, choose one framed lift at \(k\), and quotient it
+to each of the finitely many levels. Identify these quotients
+with the listed representatives by actual framed isomorphisms.
+The resulting arrows are the natural quotient arrows
+transported through these isomorphisms; their composition
+is exact. This also shows that the unrestricted edge-choice
+sets are nonempty. Compactness (finite intersection
+property) gives a solution of all conditions. This argument
+is needed when the directed system has no countable
+cofinal subset. In the countable case one could choose
+adjacent lifts and maps along a cofinal sequence, but
+there is no assertion of surjectivity of transition maps on
+arbitrary prescribed lift choices here.
+
+Set \(E=\varprojlim_i E_i\) with this compatible system
+of actual maps. It is profinite, has kernel \(A=\varprojlim_i A/I_i\)
+and maps onto \(G\), as each compatible nonempty fibre
+over a point of \(G\) has a point by compactness.
+All its projections are onto and their kernels are \(I_i\).
+Its conjugacy quotient satisfies
+\[
+ E/(A\text{-conjugation})\ \simeq\
+ \varprojlim_i E_i/((A/I_i)\text{-conjugation}).
+\]
+For surjectivity, finite compatible orbit requirements lift
+at a common deeper level and hence simultaneously
+by compactness in \(E\). For injectivity, if two elements
+have conjugate images at every level, the set of
+\(a\in A\) conjugating their images at a given level is
+nonempty (lift a conjugator from \(A/I_i\)) and closed.
+These sets have the finite intersection property, hence
+one \(a\) conjugates the original elements. Compactness
+and Hausdorffness make the resulting bijection a homeomorphism.
+This identifies the coarse fibres, actions and powers
+with those of \(S\), by \eqref{eq:coarse-limit}.
+
+We must also identify the subgroup laws. For any open
+(or closed) \(U\), the natural map
+\[
+ E|_U/D_U\ \longrightarrow\
+ \varprojlim_i (E_i)|_U/\im(D_U)
+\]
+is a homeomorphism of topological groups: compatible
+quotient requirements have lifts at each finite family
+of levels and compactness gives a simultaneous lift;
+the kernel is \(D_U\) since it is closed in \(A\).
+At each level the known frame identifies this central
+extension with \(S_i(U)\). Then the second isomorphism in
+\eqref{eq:coarse-limit} identifies the limiting group law
+with the given one on \(S(U)\). Thus the complete
+continuous coarse object of \(E\) is \(S\).
+Necessity follows by reducing a genuine realization, and
+the same argument proves that any cofinal set of successful
+tests suffices. Pushing down also recovers success at
+every omitted coefficient level. Different choices of
+finite cuts at a level yield the same existence test
+by the framed equivalence of Theorem~\ref{th:cut}.
+
+For the arrow assertion, let \(E,F\) be fixed actual
+profinite extensions and use the specified continuous
+coarse isomorphism to frame both by the same \(S\).
+At each finite coefficient level form the common cut
+from \(S_i\). The finite test is the existence of an actual
+framed isomorphism between the finite extensions obtained
+from \(E/I_i,F/I_i\); by Theorem~\ref{th:cut} this is
+equivalent to an actual framed isomorphism at that
+coefficient level. If all tests pass, the finite sets of
+these isomorphisms have an inverse system by quotient
+(the transition maps need not be onto). The finite
+intersection argument, using any common deeper index for
+a finite set of conditions, supplies a compatible family.
+Taking inverse limits gives a continuous isomorphism
+\(E\simeq F\), since both fixed extensions are the limits
+of their coefficient quotients. Its coarse isomorphism
+is the prescribed one by \eqref{eq:coarse-limit}.
+Conversely an actual arrow induces all finite tests.
+Finally, if two actual maps differ at every level by
+kernel conjugation, the corresponding nonempty closed
+sets of witnesses in \(A\) have a simultaneous element
+by compactness, and the maps differ upstairs by that
+one inner conjugation. This proves the theorem.
+
+\section{The procyclic criterion and its sharpness}
+
+The action image \(\Delta=G/\ker(G\to\Aut A)\) is profinite.
+Its finite continuous images \(\Delta_i\) on \(A/I_i\)
+are cofinal among its finite quotients. Indeed the
+corresponding open normal kernels in \(\Delta\) have
+intersection \(1\). If none of them were contained in
+an open normal subgroup \(N\), the compact sets consisting
+of their points outside \(N\) would have the finite
+intersection property, contradicting their intersection
+being \(1\). Thus they form a neighborhood basis.
+By profinite Sylow theory, every Sylow pro-\(p\) subgroup
+of \(\Delta\) is procyclic if and only if all its finite
+quotients have cyclic Sylows. One way to see the latter
+characterization is to choose compatible finite Sylows
+by compactness, and to note that a pro-\(p\) group whose
+finite quotients are cyclic has a topological generator:
+the conditions that an element generate each finite
+quotient are nonempty closed sets with the finite
+intersection property.
+
+Suppose this criterion holds. At coefficient level \(i\),
+apply Theorem~\ref{th:cut}; the finite quotient \(G/K_i\)
+has exactly the finite action image \(\Delta_i\), because
+\(K_i\) acts trivially. The discrete theorem
+\cite{discrete} gives an equivalence of its abstract
+genuine and coarse groupoids under cyclic Sylows of
+\(\Delta_i\); it removes the additional nested-normalizer
+assumption in Drinfeld's Proposition C.2.3(b).
+In particular all finite object tests pass, and
+Theorem~\ref{th:finite} gives actual continuous realization.
+
+For a specified continuous coarse isomorphism of two
+genuine extensions, the same discrete result gives an
+actual framed arrow at every finite cut of the coefficient
+reductions (Drinfeld's original full faithfulness in
+C.2.3(a) would already suffice for this arrow step).
+Theorem~\ref{th:finite} gives an actual continuous arrow
+upstairs. If two arrows induce the same continuous coarse
+isomorphism, their finite cut arrows differ by inner
+conjugation by \(A/I_i\), by discrete faithfulness.
+Pulling back to the fixed finite-coefficient extensions
+preserves that inner conjugation, and
+Theorem~\ref{th:finite} gives one simultaneous conjugator
+in \(A\). This proves equivalence, including full faithfulness
+with the stipulated morphisms.
+
+The statement genuinely permits infinite action image.
+For example, for odd \(p\), the profinite group
+\(\Z_p\) acts on additive \(\Z_p\) by multiplication
+by \((1+p)^g\), for \(g\in\Z_p\).
+This is continuous and faithful with infinite procyclic
+image (use \(1+4\) at \(p=2\)).
+The theorem applies directly to intrinsic coarse objects
+for this action.
+
+\subsection{A missing object survives continuous inflation}
+
+We recall the precise negative input of \cite{discrete}.
+For every finite group \(Q\) with a noncyclic Sylow, there
+is a finite \(Q\)-module \(M\) and a genuine abstract
+coarse object \(S_Q\) for which no ordinary extension
+realization exists. The counterexample for an elementary
+abelian plane \(V=\bbF_p x\oplus\bbF_p y\) uses the
+faithful module \(\bbF_p f\oplus V\) on which \(g\) sends
+\(f\) to \(f+g\) and fixes \(V\). For each line choose
+a genuine cyclic extension with generator-lift \(p\)-th
+power zero, except for the line generated by \(z=x+y\),
+where the chosen power is \(x\) in additive kernel
+notation. The central law over \(V\), after passing to
+coinvariants by \(V\), is split, and all these line
+laws project compatibly. This is an abstract coarse
+object with actual line powers. In a putative extension,
+the chosen lifts of \(x,y\) have order \(p\) and their
+commutator lies in both \(\bbF_p x\) and \(\bbF_p y\),
+since the specified conjugations fix those fibre classes.
+They therefore commute. The \(p\)-th power of any lift of
+\(z\) then lies in the image of \(1+z+\cdots+z^{p-1}\),
+which is zero at odd \(p\) and \(\bbF_2 z\) when \(p=2\);
+it cannot equal the prescribed \(x\).
+The companion result propagates the seed to noncyclic
+finite \(p\)-groups by inflation from the Frattini quotient,
+and to all \(Q\) with a bad Sylow by coarse induction
+and evaluation on the original subgroup. In particular
+this is failure of essential surjectivity itself, not
+merely the classical failure of faithfulness.
+
+Now if a profinite \(\Delta\) has a non-procyclic Sylow
+pro-\(p\) subgroup it has a finite quotient \(Q\) with a
+noncyclic Sylow. Given a continuous surjection
+\(\pi:G\to\Delta\to Q\), inflate \(S_Q\) to
+\[
+ S^G=G\times_Q S_Q
+\]
+with coefficient \(M\) inflated along \(\pi\).
+This is intrinsically continuous: all actions and powers
+are continuous on the finite-label pullback, and for open
+\(U\) the group law is the genuine central extension
+\[
+ S^G(U)=U\times_{\pi(U)} S_Q(\pi(U)).
+\]
+Suppose it had a continuous extension realization.
+Let \(N=\ker\pi\). Over \(N\), the action on \(M\)
+is trivial and the specified central law is the split
+law \(N\times M\). Thus the prescribed origins define
+an actual continuous section of \(N\) into the extension,
+because over \(N\) the kernel-conjugacy quotient is just
+the extension itself. Its image is normal by the prescribed
+conjugation action and compact closed. Quotient it out.
+The result is a genuine profinite extension of \(Q\) by \(M\)
+realizing \(S_Q\): multiplication by these origins implements
+the prescribed identification along \(N\), since the
+central law over \(\langle b,n\rangle\), for \(n\in N\),
+uses just the coinvariants at \(\pi(b)\). The laws
+over every subgroup of \(Q\) are obtained from their full
+preimages; powers and conjugations agree by inflation.
+This is the discrete inflation reflection of \cite{discrete},
+with the continuity and closedness of the subgroup checked.
+It contradicts the finite missing object. Alternatively,
+since the inflated module has finite action image,
+the abstract subgroup laws given at the end of
+Section~\ref{sec:intrinsic} immediately yield the same
+contradiction to the discrete reflection.
+
+One can retain the entire prescribed action image
+\(\Delta\). Adjoin the profinite module
+\[
+ C=\prod_{N\triangleleft_o\Delta} \bbF_{\ell}[\Delta/N]
+\]
+for a fixed prime \(\ell\), with its product topology and
+coordinatewise regular finite permutation action.
+It is jointly continuous and faithful, since every
+nonidentity element has a nontrivial image in some
+finite quotient. On \(A=M\times C\) use the fibre product,
+over \(G\), of \(S^G\) and the genuine split coarse object
+of \(C\rtimes G\). Torsor and subgroup laws are products
+with the same base; this is a continuous coarse object.
+The actual action image on this new module is precisely
+\(\Delta\). Any genuine profinite realization would give
+one of \(S^G\) by quotienting its closed normal coefficient
+subgroup \(C\), impossible.
+This proves the negative assertion even when faithfulness
+on the prescribed action image is required. Taking
+\(G=\Delta\) proves the reverse implications of
+Theorem~\ref{th:sharp}.
+
+\section{Finite-index transfer with topology}\label{sec:transfer}
+
+The finite-obstruction theorem used finite coefficient cuts.
+There is also a direct continuous version of the
+arbitrary-object transfer construction of \cite{discrete}.
+We include it to distinguish the transfer of coarse data
+from ordinary cohomological transfer of a class of genuine
+extensions. In this section \(H\leq G\) is open of finite
+index \(n\), and \(E_H\) is a profinite extension realizing
+the restriction of the given continuous coarse \(S\) to \(H\).
+
+Put \(X=G/H\) and choose representatives \(t_b\) for
+\(b\in X\), with \(t_H=1\), and write
+\[
+ h(g,b)=t_{gb}^{-1}g t_b\in H .
+\]
+The permutation \(b\mapsto gb\) is locally constant in \(g\).
+The ordinary array extension \(E^\uparrow\) has fibre over
+\(g\) consisting of all arrays \((v_b)_{b\in X}\) of
+elements of \(E_H\) lying over \(h(g,b)\). Products
+of arrays \(v,w\) over \(g,u\) have entries \(v_{ub}w_b\)
+over \(gu\). The space of these arrays together with their base
+point is closed in \(G\times E_H^X\): all coordinate
+conditions are continuous. This makes \(E^\uparrow\)
+a profinite group, since its operations are continuous
+on the finitely many permutation pieces. Its kernel is the
+coinduced product \(C=\prod_{b\in X}A\), and the norm
+\[
+ N:C\longrightarrow A,\qquad (c_b)\longmapsto\sum_b t_b c_b
+\]
+is a continuous equivariant surjection.
+The ordinary transfer \(E^{\rm tr}=E^\uparrow/\ker N\)
+is therefore a profinite extension of \(G\) by \(A\).
+
+For \(s\in S_g\), choose an array as follows. For each
+cycle of \(g\) on \(X\), of length \(l\) and starting at
+\(b\), require its loop product
+\[
+ v_{g^{l-1}b}\cdots v_b
+\]
+to belong to the \(A\)-conjugacy class of \(E_H\)
+corresponding to \(t_b^{-1}P_l(s)\).
+Here this class is identified via the given realization
+over \(H\), since \(t_b^{-1}g^l t_b\in H\).
+The algebraic transfer proof in \cite{discrete} checks
+that choices exist (choose all but the last edge of each
+loop), are independent of cycle base by transport, and
+form a single \(C\)-conjugacy orbit: once the initial
+conjugator solving the loop equation is chosen, the remaining
+edge equations determine the other conjugators on that loop.
+Thus the pushed array class defines a map
+\(\Phi:S\to\F_\ct(E^{\rm tr})\), affine on fibres with
+multiplier \(n\). This multiplier follows by translating
+the array by the diagonal kernel element
+\(c_b=t_b^{-1}a\) for a coefficient translation \(a\);
+the norm of the diagonal is \(na\), and collecting its
+contributions along a loop gives the norm for \(P_l\).
+
+The map \(\Phi\) is continuous without any continuous choice
+of arrays. The relation of prescribed pairs \((s,v)\) in
+\(S\times E^\uparrow\) is closed: on each of the finitely
+many clopen permutation pieces the cycle lengths and
+bases are fixed, and the finitely many requirements are
+equalities of continuous maps into the Hausdorff coarse
+space of \(E_H\). Its image in
+\(S\times\F_\ct(E^{\rm tr})\) is compact and is the graph
+of \(\Phi\). The projection of that graph to \(S\) is
+a compact-to-Hausdorff bijection, hence a homeomorphism;
+this proves continuity.
+
+The topological \(n\)-fold coarse Baer sum \(nS\) is the
+fibre product \(S\times_G\cdots\times_G S\) modulo
+the action of \(\ker(A^n\to A)\), with the sum of torsors
+and corresponding central Baer sums. These operations
+are continuous on compact quotients. The map
+\[
+ S\times A\longrightarrow nS,\qquad (s,a)\longmapsto
+      (s,\ldots,s)+a
+\]
+is continuous and onto: relative to one chosen point
+of a fibre, translate the \(n\) factors and add the
+translations. Thus it is a quotient map. By the affine
+multiplier property the continuous map
+\((s,a)\mapsto\Phi(s)+a\) factors through it and induces
+a continuous bijection of the two spaces of coarse
+fibres, hence a homeomorphism. Notice that using only the
+untwisted diagonal \(S\to nS\) would not in general
+give a surjective map.
+
+We explain why all group-law identities from the discrete
+transfer remain valid, in particular where closure of
+coinvariant subgroups is involved. Reduce by an invariant
+open \(I\subset A\). The array extension for \(E_H/I\)
+is the quotient of \(E^\uparrow\) by the product of
+the copies of \(I\), and the norm sends this product
+onto \(I\). Hence its transfer is exactly \(E^{\rm tr}/I\).
+The prescribed array relations project to the corresponding
+loop relations for \(S_I\), and by the algebraic independence
+of the pushed array class the map is the coefficient
+quotient of \(\Phi\). For these finite coefficients all
+action images are finite and the abstract subgroup laws
+are available, as observed in Section~\ref{sec:intrinsic}.
+The discrete transfer proof identifies the \emph{entire}
+coarse object there, including the central group law
+over each subgroup after the norm pushout
+\cite[Sections 2--3]{discrete}.
+We do not assume a pre-norm equality of arrays or their
+classes in smaller coefficient quotients.
+As the reductions identify all operations, so do their
+limits by \eqref{eq:coarse-limit}, including every
+central subgroup extension. This proves
+\[
+ nS\simeq\F_\ct(E^{\rm tr})
+\]
+as continuous coarse objects, and establishes
+Theorem~\ref{th:transfer} without an action-image restriction.
+
+\section{Relation to existing results}
+
+Drinfeld's Appendix C \cite{drinfeld} defines the abstract
+coarse categories and assumes a finite action image
+in Proposition C.2.3; it proves full faithfulness with
+cyclic Sylows and gives the additional nested-normalizer
+condition in the equivalence assertion. Its Appendix D
+also uses profinite spaces of coarse data in the
+function-field setting, and its genuine group-scheme
+limit results concern coarse maps between already
+genuine objects.
+The companion discrete transfer theorem \cite{discrete}
+removes that extra normalizer assumption and proves
+sharpness for essential surjectivity. The continuous
+category considered here allows an infinite action image.
+Its finite-coefficient intrinsic descent theorem is
+needed before finite-level reconstruction can be applied.
+
+Ordinary continuous cohomological methods already supply
+substantial prior tools. Continuous stable-element results
+for pro-fusion systems are proved in
+\cite[Theorems 1.1--1.2]{profusion};
+see also the continuous Mackey-functor framework in
+\cite[Theorem 3.1]{symonds}.
+Stancu and Symonds \cite{stancu} develop fusion systems
+for profinite groups. Transfer and splitting results
+for actual continuous extensions are established in
+\cite{schirokauer}; relative cohomology classifies
+genuine extensions with specified subgroup splittings
+in \cite[Theorems 4.2 and 5.5]{wilkes}.
+The pro-discrete and ind-profinite coefficient theories
+and their standard homological constructions are
+developed in \cite{boggi}. We do not claim new ordinary
+stable-element, Sylow or cohomology theorems.
+The issue addressed here is the existence of a genuine
+ambient group from arbitrary intrinsic coarse data,
+rather than splitting or classifying an already genuine
+extension. A genuine profinite extension by a finite
+kernel descends to a fine enough finite base quotient
+by separating the finitely many nonidentity kernel
+elements in its \emph{actual} total group; that argument
+cannot be invoked before realization of an arbitrary
+coarse object. Our finite cut comes instead from the
+given central law over the action kernel and uniform
+descent of the power maps.
+
+The results require compact profinite coefficient groups,
+continuous actions and at least the compatible continuous
+central laws over open subgroups stated in
+Definition~\ref{def:coarse}.
+No finite generation, metrizability, continuous
+global section, strong completeness or arithmetic hypothesis
+is used. We make no claim about topologizing an arbitrary
+discrete coarse object, about discontinuous morphisms,
+or about noncompact locally profinite coefficients.
+Nor do we claim that one fixed coefficient action
+with a non-procyclic Sylow must fail to lift every
+object. The criterion is sharp universally in the
+stated category.
+
+{\small
+\raggedright
+
+\par\medskip
+\noindent\textbf{Research snapshot and disclosure.}
+This research manuscript was prepared primarily using generative AI.
+It is provided for inspection and independent verification. It has not
+received human peer review. No priority claim, human authorship
+attestation, or unrestricted validity beyond the stated hypotheses
+is made. See the collection index for scope and related snapshots.
+\par\medskip
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1.5pt}
+\bibitem{drinfeld}
+V.~Drinfeld, \emph{On the pro-semisimple completion of the
+fundamental group of a smooth variety over a finite field},
+Adv.\ Math.\ 327 (2018), 708--788.
+\href{https://arxiv.org/pdf/1509.06059}{arXiv:1509.06059}.
+\bibitem{discrete}
+\emph{Finite-index transfer and a sharp criterion for realizing
+coarse extensions}, companion working manuscript, 31 December 2026.
+\bibitem{profusion}
+A.~D\'iaz Ramos, O.~Garaialde Oca\~na, N.~Mazza and S.~Park,
+\emph{On the cohomology of pro-fusion systems}.
+\href{https://arxiv.org/abs/2003.01626}{arXiv:2003.01626}.
+\bibitem{symonds}
+P.~Symonds, \emph{Cohomology of profinite groups of bounded rank},
+\href{https://personalpages.manchester.ac.uk/staff/peter.symonds/preprints/prof-rank.pdf}{author's text}.
+\bibitem{stancu}
+R.~Stancu and P.~Symonds, \emph{Fusion systems for profinite groups}.
+\href{https://arxiv.org/abs/1204.2582}{arXiv:1204.2582}.
+\bibitem{schirokauer}
+O.~Schirokauer, \emph{A cohomological transfer map for profinite
+groups}, J.\ Algebra 195 (1997), 74--92.
+\href{https://doi.org/10.1006/jabr.1997.7076}{DOI:10.1006/jabr.1997.7076}.
+\bibitem{wilkes}
+G.~Wilkes, \emph{Relative extensions and cohomology of profinite groups}.
+\href{https://arxiv.org/abs/2209.06492}{arXiv:2209.06492}.
+\bibitem{boggi}
+M.~Boggi and G.~Corob Cook, \emph{Continuous cohomology and
+homology of profinite groups}.
+\href{https://arxiv.org/abs/math/0306381}{arXiv:math/0306381}.
+\end{thebibliography}
+}
+\end{document}
+

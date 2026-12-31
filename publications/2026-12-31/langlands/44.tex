@@ -1,0 +1,1382 @@
+% Research snapshot, 31 December 2026.
+% Prepared primarily using generative AI for independent inspection.
+% Not human-peer-reviewed. No priority or human authorship attestation claim.
+% See INDEX.md for assumptions, overlap, and supersession status.
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=26mm,top=26mm,bottom=26mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr}
+\definecolor{ink}{RGB}{25,62,80}
+\definecolor{linkblue}{RGB}{13,83,111}
+\usepackage[colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue,
+ pdftitle={Arithmetic annihilation of marked monodromy obstructions},pdfauthor={}]{hyperref}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\parskip}{1.5pt}
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Arithmetic monodromy obstructions}}
+\fancyhead[R]{\small\color{ink}Working paper \enspace / \enspace \thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\qbar}{\overline{\Q}}
+\newcommand{\Fr}{\mathrm{Fr}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Gal}{\mathrm{Gal}}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\Nm}{\mathrm N}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\Rep}{\operatorname{Rep}}
+\newcommand{\Out}{\operatorname{Out}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\Tp}{\mathsf T^+}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cZ}{\mathcal Z}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\small\color{ink}\textsc{Arithmetic geometry}\hfill Working manuscript}
+\par\smallskip\noindent{\color{ink}\rule{\linewidth}{0.6pt}}
+\begin{center}
+{\LARGE\bfseries\color{ink} Arithmetic annihilation of\\[3pt]
+marked monodromy obstructions\par}
+\vspace{5pt}
+{\large A canonical central quotient and primary lifting criteria\par}
+\end{center}
+\begin{abstract}
+A specified all-open representation comparison need not be
+realized by an isomorphism of disconnected reductive groups.
+Under actual cuspidal reciprocity over the original number
+field for pure words with finite Artin factors, however,
+its finite center obstruction is subject to an additional
+arithmetic restriction. The potentially abelian quotient of
+the augmented monodromy is realized by the classical CM-motive
+theorem with every marked open-subgroup label. We prove the
+naturality of the obstruction under these actual central
+quotients and construct a canonical minimal finite central
+subgroup whose quotient has neutral group a true product
+of a torus and almost-simple groups. Its exponent annihilates
+the original marked obstruction. This leaves only specified
+primary central linkage at bad Sylow primes to be resolved.
+For each such prime a separate one-reference adjoint lift
+through primary intermediate axis covers, together with actual
+companions and original-base enlarged-word reciprocity,
+can kill that primary obstruction. The exact residual and
+labelled cocharacter tests determine which axes need lifting;
+selection does not rescue failed full intermediate integrality.
+We exhibit genuine geometric systems with nonzero abstract
+obstruction groups on their actual centers and with distinct
+routes to conditional realization. We do not assert an
+arithmetic counterexample, a general companion existence theorem,
+or a common rational group form.
+\end{abstract}
+
+\section{Main results}
+Let $K$ be a number field, $\Pi=G_K$, and consider a
+tuple $V$ of actual pure semisimple geometric compatible
+systems over $K$, with algebraic good polynomials and fixed
+finite coefficient field. Geometric here means continuous,
+finitely ramified and de Rham, not proven motivic.
+At each supplied comparison let $G_i$ be its full algebraic
+monodromy group and
+\[
+                  \mathcal P_i=G_i\times_{\pi_0(G_i)}\Pi
+\]
+its augmentation by the actual component quotient,
+with $\Pi$ regarded as proconstant. We use the following
+explicit original-field comparison input (the weaker,
+cofinite input of \cite{Cofinite}).
+\begin{itemize}
+\item[(T)] Every actual absolute irreducible constituent
+of each required pure mixed word in the $V$ blocks, their
+duals, same-weight sums and arbitrary actual finite Artin
+factors has an actual unitary cuspidal counterpart over $K$;
+the normalized good spectra match after their common
+pure-weight normalization at all but finitely many places,
+for each supplied comparison.
+\end{itemize}
+The cofinite all-open comparison theorem
+\cite{Main,Cofinite,Lifts} supplies a coherent comparison
+of the positive $\lambda$-semirings over \emph{every} open
+$U\leq\Pi$, with actual irreducible labels, duals, exterior
+powers, restriction and conjugation, fixing all Artin labels
+and the designated representation $V$. It gives density-one
+agreement for transferred rows, not necessarily cofinite
+local agreement of every row. Its proof uses actual
+finite-order markers on arbitrary finite extensions and
+cuspidal isobaric uniqueness over $K$. We do not assume
+reciprocity over those extensions. The results below also
+apply whenever such an actual marked all-open comparison
+with density-one Frobenius-row transfer is already supplied.
+No validity of a formal or announced GL-n theorem is inferred.
+
+Identify the neutral connected reductive group $H$ and
+its pinned outer action by the connected representation
+comparison. Write
+\[
+  T=Z(H)^\circ,\quad S_d=H_{\rm der},\quad C=T\cap S_d,
+  \quad Z=Z(H).
+\]
+Let $\Delta$ be the finite image of $\Pi$ acting on $Z$, and
+let $o$ be the finite marked obstruction to realizing the
+specified comparison, as in \cite{Realization}.
+Its definition and properties needed here are recalled in
+Section~\ref{sec:finite}. The class is zero exactly when
+the prescribed comparison is induced by an isomorphism
+over $\Pi$ after neutral inner adjustment. The tracked
+faithful row then yields geometric conjugacy of $G_i$.
+
+For the simply connected cover of the derived group write
+\[
+ S=\prod_{a\in I}S_a\longrightarrow S_d,\quad
+ Z_a=Z(S_a),\quad K_0=\ker(S\to S_d),\quad K_a=K_0\cap Z_a ,
+\]
+where $Z_a$ is embedded as one axis. Let
+$K_C=\ker(S\to H/T)$, the preimage of $C$ in $Z(S)$.
+Define the following component-stable finite central groups:
+\[
+       K_{\rm box}=\prod_{a\in I}\operatorname{pr}_a(K_C),
+       \qquad D_{\rm box}=K_{\rm box}/K_0\subset Z(S_d).
+                                                               \tag{1}
+\]
+\begin{theorem}[No-lift arithmetic annihilator]\label{thm:box}
+Under the above actual comparison input, the prescribed class
+is annihilated by
+\[
+                         \gcd(|\Delta|,\exp D_{\rm box}) .
+                                                               \tag{2}
+\]
+The subgroup $D_{\rm box}$ is the minimal finite central
+subgroup of $H$ whose quotient has neutral group a true
+direct product of its connected center and a product of
+almost-simple derived groups.
+Neither cocharacter liftability nor new reverse companions
+are required for (2).
+
+If $H/T$ is already a product of almost-simple groups,
+then $D_{\rm box}=C$. More generally, if the specified
+quotient diagram of $\mathcal P_i/T$ is realized, the exponent
+of $C$ also annihilates $o$.
+The exponent of $D_{\rm box}$ always divides $\exp Z(S_d)$.
+\end{theorem}
+In particular a prime $q$ can only contribute to the
+prescribed obstruction if it divides $\exp D_{\rm box}$
+and $|\Delta|$, and if the relevant Sylow restriction
+can be obstructed. The group-uniform existence criterion
+of \cite{Realization} gives zero on cyclic Sylow subgroups
+and dihedral $2$-Sylow subgroups. A specific action may
+allow further vanishing. A prime occurring in this bound
+need not actually occur in $o$.
+
+We next address each remaining prime separately. Subscripts
+$(q)$ and $(q')$ on finite diagonalizable groups mean their
+primary and prime-to-$q$ parts. The group prime $q$ is not
+necessarily the coefficient characteristic $\ell$ used for
+a reference lift. Let $P\leq\Delta$ be a Sylow $q$-subgroup,
+let $U\leq\Pi$ be its preimage, and write $K_q$ for its
+fixed field. Choose a union $I_1$ of simple-factor orbits
+under the \emph{restricted} component action of $U$.
+Set $I_2=I\setminus I_1$, $S_2=\prod_{a\in I_2}S_a$,
+$H_2=\operatorname{im}(S_2\to S_d)$ and $K_2=K_0\cap S_2$.
+The selected covers are
+\[
+                 A_{a,q}=S_a/(K_a\,(Z_a)_{(q')}),
+                         \qquad a\in I_1.                     \tag{3}
+\]
+These finite central covers of their adjoint forms do not
+require lifting the prime-to-$q$ central directions.
+Impose three reference conditions:
+\begin{itemize}
+\item[(L$_q$)] All actual labelled reference Hodge--Tate
+cocharacters on the selected adjoint factors lift to their
+product of covers (3).
+\item[(R1$_q$)] $(K_2)_{(q)}=\prod_{a\in I_2}(K_a)_{(q)}$.
+\item[(R2$_q$)] $(C\cap H_2)_{(q)}=1$.
+\end{itemize}
+
+\begin{theorem}[Primary reconstruction]\label{thm:local}
+Under these three tests there is a reference geometric pure
+weight-zero lift of the selected adjoint projection over a
+finite Galois $F/K$ containing the reference connectedness
+field and $K_q$. Take a faithful algebraic representation
+$R$ of the product of (3), let $r$ denote this lift, and set
+$W^{\rm big}_q=\Ind_{G_F}^{G_K}(R\circ r)$.
+Suppose additionally:
+\begin{itemize}
+\item[(A$_q$)] $W^{\rm big}_q$ has actual semisimple geometric
+pure companions at the desired comparison places, with
+the same algebraic good Frobenius polynomials off a finite
+set for each pair. These can be obtained if actual forward
+and reverse classical cuspidal reciprocity holds for the
+new reference constituents in its stipulated geometric domain.
+No reverse existence is asserted from (T).
+\item[(B$_q$)] The actual cofinite word reciprocity (T) holds
+over the original $K$ for enlarged pure words in $V$,
+$W^{\rm big}_q$ and their duals, including the actual finite
+Artin factors.
+\end{itemize}
+Then the $q$-primary part of $o$ is zero.
+
+Different remaining primes may be treated by different
+selections and lifts, with separate instances of these
+arithmetic assumptions. There is no need to assume reciprocity
+over $K_q$ or $F$, or a common enlarged tuple for all $q$.
+If every remaining prime is eliminated, the original
+marked comparison is realized and the full original
+monodromy groups are geometrically conjugate.
+\end{theorem}
+Section~\ref{sec:selection} gives the exact feasibility
+and rank test for choosing the auxiliary axes. It permits
+intermediate quotients but also proves a limitation:
+selection cannot rescue actual Hodge--Tate cocharacters
+which fail the full \emph{intermediate} primary liftability
+test. Full simply connected liftability is strictly
+stronger. The ability to choose fewer genuine auxiliary
+companions is valuable in itself and is separate from
+integral feasibility.
+
+\section{The finite obstruction and actual quotient maps}
+\label{sec:finite}
+Here are the structures of \cite{Realization} needed
+for the arithmetic argument. All centers are regarded as
+groups of points of finite-type diagonalizable groups over
+an algebraically closed characteristic-zero field $k$.
+We use additive notation for them. Pinning-preserving
+subgroups of the two augmented groups give extensions
+$E_i\to\Pi$ by $Z$. Their difference
+\[
+              D=(E_1\times_\Pi E_2)/\operatorname{diag}Z
+\]
+has kernel $Z$, identified by first minus second.
+For each open $U\leq\Pi$ and
+$\chi\in X^*(Z)^U$, the highest-weight bridge
+\cite{Main} gives an actual ratio character $q_U(\chi)$
+on $D(U)$ extending $\chi$, natural under restriction
+and conjugation. It is obtained by extending a
+stabilizer-invariant neutral highest-weight representation
+with central character $\chi$ and comparing its pinned
+highest-line scalar. The character is independent of
+the chosen invariant highest weight in the central coset
+(using Cartan comparison via root-lattice weights).
+The scalar Tate condition, $H^2(U,k^\times_{\rm disc})=0$
+for all $U$, suffices for the invariant scalar extensions:
+$U$ is an absolute number-field group and the torsion
+part is $\Q/\Z$ with trivial action; the quotient
+is uniquely divisible, acyclic by averaging.
+A continuous finite-stage section realizes the full specified
+diagram exactly when it kills all $q_U(\chi)$
+on their domains. See also Drinfeld's coarse-extension
+framework \cite[Sections~4.8, Appendix~C]{Drinfeld}.
+
+Write $B=\ker(\Pi\to\Delta)$. The realizing section
+$b_B$ over $B$ is unique among sections fixing $H$
+pointwise since all central characters are invariant
+there and separate $Z$. Its image is normal in $D$
+by conjugation naturality. The quotient by that image
+is an extension of $\Delta$ by $Z$.
+For every $g\in\Delta$ the local cyclic theorem of
+\cite{Main} realizes the diagram over its cyclic preimage.
+It specifies a coset of lifts $R_g$ modulo
+$A_g=(g-1)Z$. Indeed two choices differ by an element
+annihilated by every $g$-invariant character, precisely
+$A_g$ by character duality including torsion. Such
+translations are exactly $Z$-conjugations. Choosing one
+$s_g\in R_g$ gives an admissible cocycle
+$c(g,h)=s_gs_hs_{gh}^{-1}$ (using the kernel's additive
+coordinates). The finite obstruction group
+$\mathcal O(\Delta,Z)$ consists of normalized cocycles
+with
+\[
+\begin{array}{ll}
+{\rm (M)}&c(g,h)\in A_g+A_h,\\
+{\rm (C)}&c(h,g)-c(hgh^{-1},h)\in A_{hgh^{-1}},\\
+{\rm (P)}&\sum_{j=0}^{n-1}c(g^j,g)\in A_{g^n}
+                         \quad(1\leq n\leq\operatorname{ord}(g)),
+\end{array}
+\]
+modulo $\delta u$ with each $u(g)\in A_g$.
+These encode multiplication tested by joint invariant
+central characters, conjugation and powers of prescribed
+orbits. By the obstruction theorem the class $o=[c]$
+vanishes exactly when a realizing section exists.
+Every abstract admissible class occurs for an abstract
+comparison in this framework; this fact does not assert
+geometric Galois realizability.
+
+The presentation is functorial in equivariant homomorphisms
+of kernels: such maps carry $A_g$ into the corresponding
+target group, hence preserve the conditions and allowed
+corrections. It is additive for direct products.
+It gives a finite group killed by $|\Delta|$.
+For example summing the cocycle identity gives
+$\delta S_0(g,h)=|\Delta|c(g,h)$ with
+$S_0(g)=\sum_t c(g,t)$. Partition the group into left
+$g$-cycles. Expanding $s_g^{\operatorname{ord}(g)}s_t$
+shows that each cycle contribution to $S_0(g)$ is zero
+modulo $A_g$ by (P), at the identity target; hence
+$S_0(g)\in A_g$ is an allowed correcting cochain.
+The groups in the presentation are kernels and images
+of maps between finite-type diagonalizable groups, so
+the quotient killed by $|\Delta|$ is finite.
+
+We will also use action-kernel removal and restriction
+with transfer, as in \cite{Realization}. Inflation
+across a normal subgroup acting trivially is an isomorphism:
+the prescribed lifts of its elements are singletons by
+$A_n=0$, form a subgroup by (M), and are normal by (C);
+divide by it and pull back. In particular inflation
+is injective: an allowed correction cochain for an
+inflated cocycle vanishes on that kernel and the equation
+$\delta u(g,n)=0$ forces $u(gn)=u(g)$, so it descends.
+For the restriction to a subgroup $P\leq\Delta$ the
+coinduction theorem gives
+\[
+        \mathcal O(\Delta,\operatorname{Coind}_P^\Delta Z)
+                                \simeq\mathcal O(P,Z).
+\]
+In its coset coordinates with representatives $t_a$,
+evaluation at the identity coset after restriction
+is the indicated isomorphism. The equivariant maps
+$j:Z\to Z^{\Delta/P}$ and $n:Z^{\Delta/P}\to Z$ given
+by
+\[
+                  j(z)_a=t_a^{-1}z,\qquad
+                  n((z_a))=\sum_a t_a z_a
+\]
+satisfy $n\circ j=[\Delta:P]$. Under coinduction $j_*$
+becomes restriction; $n_*$ gives transfer. Thus
+restriction followed by transfer is multiplication
+by the index. In particular restriction to a Sylow
+$q$-subgroup is injective on the $q$-primary part.
+The cyclic/dihedral vanishing assertion is the
+existence statement of the preceding obstruction
+theorem, not uniqueness or essential surjectivity
+onto arbitrary coarse objects.
+
+\subsection{Naturality for actual central quotients}
+Consider matching neutral quotient maps $H\to H'$
+with normal kernel in the actual augmented groups,
+giving matched quotient subdiagrams (by requiring
+trivial neutral action on the kernel). Suppose
+$f:Z(H)\to Z(H')$ is onto and pins descend compatibly.
+We use only quotient by the derived or connected central
+group, quotient by a finite central subgroup, and a
+central isogeny from the enlarged neutral group
+back to the original.
+
+The corresponding pinning-preserving maps $E_i\to E_i'$
+are surjective: over a component choose a pin-preserving
+lift. Its quotient acts by the induced pinned automorphism,
+and every other such lift differs by a target central
+element, hit by the source center. Thus the difference
+extensions map $D\to D'$ over $\Pi$ and restrict to
+$f$ on neutral centers. For an invariant target central
+character, choose an invariant dominant highest-weight
+row in the target with that central character and a
+multiplicity-one extension. Pull it back under the
+neutral quotient and actual augmented quotient.
+The highest-line scalar computed with the descended
+pinning is unchanged. The independence of highest-line
+transport from the chosen invariant dominant weight
+therefore gives precisely the equality
+\[
+             q_U(f^*\chi')=q'_U(\chi')\circ(D\to D').            \tag{4}
+\]
+This uses the actual matched quotient row, not merely
+its abstract neutral character.
+
+Write $B'$ for the kernel of the action on $Z(H')$;
+surjectivity gives $B\subset B'$. Formula (4) sends
+$b_B$ to the target unique realizing section on $B$
+(restriction of $b'_{B'}$). Thus the finite descended
+extension over $\Delta$ maps into the pullback of
+the target one along $\Delta\to\Pi/B'$. The
+source realizing lift over each cyclic preimage
+maps to a lift killing the corresponding target ratios,
+so lies in the pulled-back target prescribed orbit.
+This is precisely the pushforward of the prescribed
+cocycle up to allowed corrections; hence $f_*(o)$
+is the inflation of the target obstruction.
+In particular if the \emph{actual prescribed quotient
+diagram} is realized, $f_*(o)=0$.
+
+Suppose this surjective $f$ has finite kernel $D_0$
+of exponent $d$. Multiplication by $d$ on the center
+descends back along $f$: $v(f(z))=d z$ is
+well-defined, algebraic by quotient duality, and
+equivariant. Hence $v\circ f=[d]$, and functoriality gives
+\[
+                         d\,o=v_* f_*(o)=0                     \tag{5}
+\]
+for a realized quotient. This does not assert that
+$o$ lifts from an obstruction on $\ker f$, or any
+general exactness of the obstruction functor.
+
+The same applies to the projection from an actual
+enlarged augmented group back to the original. Its
+surjective neutral map and the actual graph lift
+over each $\Pi$ component prove full surjectivity.
+Under a connected central isogeny the map on
+centers is onto: every preimage of a central element
+is central, since commuting with a fixed lift gives
+a morphism of the connected group to the finite
+kernel, trivial at the identity. Pins align and
+the actual projection matches because the original
+tracked row is matched. Thus the pushforward
+identifies the respective obstruction classes after
+action-kernel inflation even if the enlarged and
+original action images differ.
+\section{Arithmetic quotient realization and the canonical box}
+\subsection{CM quotient}
+The quotient $\mathcal P_i/S_d$ has neutral torus $H/S_d$.
+Its full marked diagram is realized by the classical CM
+motivic theorem, using the argument of
+\cite[Section~5.2]{Lifts}. We recall the details important
+for this use. Choose a faithful actual algebraic row $Q$
+of the finite-type quotient $G_1/S_d$, a summand of
+mixed words in the original faithful $V$. Its matched
+row is faithful on the other quotient: every row of
+the reference finite-type quotient is a subquotient of
+words in $Q$, and the actual quotient subdiagram with
+its tensor-generation identities transports.
+The reference $Q$ is de Rham and potentially abelian,
+hence potentially locally algebraic by algebraic
+rank-one character theory \cite[Section~4]{BH}.
+Apply B\"ockle--Hui Proposition~5.6 and Lemma~5.5 at
+reference to obtain an algebraic representation $a$
+of the CM-motivic Galois group $\mathcal M_K$ with a
+finite number-field model. Their Theorem~5.2 gives common
+potentially abelian compatible realizations of that
+model; choose the corresponding coefficient embeddings
+at other comparisons. Its polynomials agree with the
+actual other matched $Q$ on a density-one set, by the
+reference realization and the actual all-open comparison.
+Same-characteristic Chebotarev identifies the rows.
+The realization sections have dense image
+(B\"ockle--Hui Theorem~5.1), so the image $G^t$ of $a$
+is a common finite-type algebraic quotient.
+
+Write $e:\mathcal M_K\to G_K$ for the quotient with
+connected kernel in CM-motive theory. The pair $(a,e)$
+has the correct actual component map (test on the dense
+realization sections) and its image is the full augmentation
+$G^t\times_{\pi_0(G^t)}\Pi$, since every finite-stage
+actual graph is dense by finite-index connectedness.
+On each open $U=G_M$ take the inverse image
+$\mathcal M_M=e^{-1}(U)$ and its actual dense sections.
+Every actual reference row of that augmented quotient
+factors through this common CM quotient. After finite
+coefficient descent by Lemma~5.5, Theorem~5.2 over $M$
+gives its common compatible realizations. Their same-side
+characters identify the original matched row via the
+density-one comparison. This proves realization of
+\emph{all} prescribed quotient labels, including the
+marked Artin representations through $e$.
+There is no need to classify arbitrary abstract torus
+extensions from their diagrams. Indeed B\"ockle--Hui
+Theorems~1.1 and 5.7 already establish common models for
+potentially abelian quotients or systems; the application
+here is the marked augmented quotient in (4).
+
+The center map $Z(H)\to H/S_d$ has kernel $Z(S_d)$ and
+is onto, since the connected center surjects to that quotient.
+Equations (4)--(5) therefore give
+\[
+                             (\exp Z(S_d))o=0.               \tag{6}
+\]
+If $\mathcal P_i/T$ also has a realized quotient
+comparison, combine the map to its center with the map
+to $H/S_d$. The joint map
+\[
+                     Z(H)\longrightarrow
+                       (H/S_d)\times Z(H/T)
+\]
+is onto: lift a given target center element to $Z(H)$
+and adjust by the connected center $T$, which maps onto
+$H/S_d$. Its kernel is $C$. Both projected obstructions
+vanish, and the obstruction functor is additive on this
+product. By (5) we obtain $(\exp C)o=0$.
+One sufficient condition for the semisimple quotient
+diagram to be realized is that $H/T$ is a product of
+almost-simple groups. Drinfeld's Theorem~4.3.7(ii)
+\cite{Drinfeld} applies to its actual full open
+augmentation with scalar Tate on every open subgroup
+as above.
+
+\subsection{Minimal central quotient with true product}
+Return to (1), which uses projections rather than axis intersections. The group $K_{\rm box}$ is the minimal
+product of axis subgroups containing $K_C$, and it is
+stable under the full original component action:
+automorphisms of the derived group lift uniquely to
+its simply connected cover and permute the axes and
+preserve $K_C$. Thus $D_{\rm box}\subset Z(S_d)$
+is a normal finite subgroup of the actual augmented
+groups, compatible with the identified neutral root
+data, and the quotient diagrams match. It contains $C$
+because $K_C$ contains the preimage of $C$.
+
+In $H/D_{\rm box}$ the derived group is $S/K_{\rm box}$,
+a genuine product of the axis quotients
+$S_a/\operatorname{pr}_a(K_C)$. The connected center
+is the image of $T$, and meets that derived group
+trivially: if $t\in T$ has the same quotient value
+as an element of $S_d$, their ratio is in
+$D_{\rm box}\subset S_d$. Thus $t\in C\subset D_{\rm box}$.
+Consequently this quotient is a true product of its
+torus and a product of almost-simple groups.
+Moreover if any finite central $D'$ has that property,
+the image of $C$ must be trivial, since it lies in both
+neutral factors. The preimage of $D'\cap S_d$ in $S$
+is a product of axis subgroups: the almost-simple
+normal factors in the derived quotient are exactly the
+images of the axes; their multiplication must be an
+isomorphism. This product contains $K_C$ and hence
+$K_{\rm box}$. Thus $D_{\rm box}\subset D'$, even if
+$D'$ is not contained in $S_d$. This proves the claimed
+minimality among all such central finite quotients.
+
+For this realized-neutral-product case use the direct-product
+reconstruction of \cite[Section~5]{Lifts}. To recall why
+it preserves the entire diagram, for an augmented group
+$\mathcal A$ with neutral $T_1\times S_1$, both factors
+are characteristic, and
+\[
+              \mathcal A\simeq
+                 (\mathcal A/T_1)\times_\Pi(\mathcal A/S_1).
+\]
+This is checked by translating each component to the
+neutral product; the kernel is trivial. Drinfeld applies
+to the first factor if $S_1$ is a product of almost-simple
+groups. The CM quotient proof above applies to the second.
+For any actual simple over an open $U$, take a neutral
+torus weight $\chi$ in its finite transitive weight orbit,
+and its open stabilizer. The torus weight extends as an
+actual rank-one row $\psi$ on the potentially abelian
+quotient there: push its scalar extension cocycle to
+$k^\times_{\rm disc}$ and use Tate vanishing, with a
+continuous finite-stage cochain. Tensoring the
+$\chi$-isotypic simple block by $\psi^{-1}$ makes
+it trivial on $T_1$, hence a row of the semisimple
+quotient. The two quotient isomorphisms match both
+rows, and induction back to the open subgroup matches
+the prescribed full row by Clifford theory and the
+actual restriction multiplicities. Thus their product
+isomorphism realizes every open-subgroup label.
+No arbitrary torus-action reconstruction or divisible
+geometric rank-one root is invoked.
+
+Apply this to the quotient by $D_{\rm box}$. Its diagram
+is realized; its center is a surjective finite central
+quotient of $Z(H)$ with kernel $D_{\rm box}$. By (5)
+we obtain $(\exp D_{\rm box})o=0$. Combining with the
+order bound proves (2). If $H/T$ is already a product
+of almost-simple groups, its simply connected kernel
+$K_C$ is itself an axis product, hence $D_{\rm box}=C$.
+This also proves Theorem~\ref{thm:box} in the empty
+derived-group case.
+
+There is a useful exact primary equivalence:
+\[
+ \begin{split}
+ q\nmid |D_{\rm box}|\quad \Longleftrightarrow \quad
+     C_{(q)}=1,\qquad (K_0)_{(q)}=\prod_a(K_a)_{(q)} .
+ \end{split}                                                    \tag{7}
+\]
+Indeed the left side means equality of the $q$-parts
+of $K_{\rm box}$ and $K_0$. Since
+$K_0\subset K_C\subset K_{\rm box}$, this kills $C_{(q)}$,
+and the remaining $q$-part is an axis product, therefore
+the product of its axis intersections. Conversely
+those two conditions make these $q$-parts equal.
+Formula (7) says that only central gluing and center overlap,
+not every prime in the full derived-center exponent,
+are relevant to the annihilator. Restricting $o$ to
+a Sylow subgroup then using transfer as in
+Section~\ref{sec:finite} eliminates every prime for which
+that restricted comparison is universally realizable.
+This proves the stated support restriction.
+
+\section{Lifting only the surviving primary linkage}
+Consider the prime $q$ and open $U$ of Theorem~\ref{thm:local}.
+The connected group of the original system on $U$ is still
+$H$, its component action is the restricted one, and the
+obstruction of its comparison is exactly $\operatorname{res}_P(o)$:
+the same kernel $B$ of the center action and its unique
+section are used, and the cyclic-preimage orbits are the
+ones already prescribed on $P$. We construct an enlargement
+at this open, but its companion transport will be over the
+original $K$.
+
+\subsection{Reference lift and original-field matching}
+The product of the selected covers (3) is a finite central
+isogeny to the corresponding adjoint factors. Over a
+finite extension of the reference local coefficient field,
+choose a small open subgroup on which the isogeny is
+injective with open image. Pull its image back in
+the connectedness subgroup and take the normal core in
+$\Pi$. This is $G_F$ for a finite Galois extension of $K$,
+containing the original reference connectedness field and
+$K_q$ (enlarge further if required). The inverse defines
+an actual dense continuous lift into the selected cover.
+At a good unramified place lift inertia is trivial by
+injectivity. Wintenberger--Conrad
+\cite[Theorem~6.2(1), Corollary~6.7]{Conrad} applied
+to this already existing lift gives its geometricity
+precisely under (L$_q$). The same proof as
+\cite[Section~2]{Lifts} proves purity and algebraicity
+of a faithful representation of it: the adjoint root
+eigenvalues are ratios in endomorphism words of the
+same pure block of $V$, and a common multiple $N$ of
+each lift weight lies in the root lattice; hence the
+$N$th powers of the lift's actual eigenvalues are
+algebraic of absolute value one under every embedding.
+Finite induction preserves geometricity, purity
+and semisimplicity. For $d=[F:K]$, eigenvalues of
+$W^{\rm big}_q$ have their
+$N\operatorname{lcm}(1,\dots,d)$th powers in the
+original mother splitting field at a good $K$-prime.
+Adjoining this finite list gives a uniform per-prime
+splitting-degree bound, not an asserted finite
+compositum over all primes.
+
+By (A$_q$),(B$_q$), the cofinite all-open comparison
+applies to $V\oplus W^{\rm big}_q$ over $K$. For its
+separate coefficient comparisons we can form the
+augmentations using each actual component map:
+the all-open comparison requires only their common
+good polynomials off a pair-dependent finite set
+and the above per-prime splitting-degree bound
+for the enclosing word (see \cite[Section~4]{Lifts}).
+No common enlarged connectedness field is assumed
+in advance. In the restriction of $W^{\rm big}_q$
+to $U$, the actual row
+\[
+                     W_q=\Ind_{G_F}^{U}(Rr)
+\]
+is a summand by ordinary restriction of a finite
+induction (in particular $F/K$ is Galois).
+Select its multiplicity-sensitive actual class at
+reference; it matches an actual class, hence a
+semisimple summand over $U$, in the other comparison.
+For every open of $U$, retain the tensor subdiagram
+generated by the original restricted representation,
+this selected row, and the actual finite Artin marks.
+It is the augmented diagram of the joint group of
+those selected rows, by faithful tensor generation
+at every finite stage. Since all restriction,
+conjugation and tensor maps are transported, this
+subdiagram is matched, with density-one Frobenius
+comparison. Thus the construction does not assume
+cuspidal reciprocity or automorphic induction
+over $K_q$. It allows selecting orbits stable under
+$U$ rather than all of $\Pi$, since the original-induction
+companions carry the desired restricted subdiagram.
+
+\subsection{The exact primary kernel and overlap}
+At reference write $J$ for the joint neutral group of
+$V|_U\oplus W_q$; its conjugate selected lifts occur
+after restriction to $G_F$, as $F/K_q$ is Galois.
+It embeds in $H\times A_{1,q}^{[F:K_q]}$ with
+surjective projections, where $A_{1,q}=\prod_{a\in I_1} A_{a,q}$.
+All selected adjoint maps arise by transforming the
+original selected adjoint projection by the actual
+$U$-component action. The restricted orbit stability
+lifts its automorphisms to the chosen axis covers.
+After undoing them, all maps from the connected
+$J$ to the selected lift group have the same
+adjoint projection, hence coincide (their ratio is a
+morphism to a finite center, trivial at the identity).
+So no conjugate coordinate imposes additional constraints
+on the neutral group. The map $J\to H$ is a central
+isogeny with kernel in the product of lift centers.
+The simply connected cover of $J_{\rm der}$ is $S$,
+and the map from it to the selected cover is the
+evident one, by the same finite-center argument.
+The new derived kernel is exactly
+\[
+ K_n=K_0\cap
+        \left[\left(\prod_{a\in I_1} K_a(Z_a)_{(q')}\right)
+                     \times S_2\right],
+\]
+hence its primary part is
+\[
+              (K_n)_{(q)}
+                =\left(\prod_{a\in I_1}(K_a)_{(q)}\right)
+                      \times(K_2)_{(q)}.                      \tag{8}
+\]
+Indeed every selected axis kernel belongs individually
+to $K_0$, so divide out these selected coordinates
+as in \cite[Section~3]{Lifts}. The remaining coordinates
+at $q$ are exactly the residual intersection $K_2$.
+This is not a claim that the derived group as a whole
+has already become an axis product: prime-to-$q$
+gluing can remain.
+
+The connected center $T'$ of $J$ maps isomorphically
+to $T$, with exact graph $(t,1,\ldots,1)$ in the
+joint product, since all lift targets are semisimple.
+For greater precision allow any component-stable axis
+subgroups $D_a$ with
+$K_a(Z_a)_{(q')}\subset D_a\subset Z_a$, take the
+cover $S_a/D_a$ on a selected axis, and put $D_a=Z_a$
+on an omitted axis. Write $D_*=\prod_aD_a$.
+Here $K_n=K_0\cap D_*$, since $K_0$ is central.
+The preimage in $S$ of $C'=T'\cap J_{\rm der}$
+is exactly $K_C\cap D_*$: its $H$-coordinate must
+lie in $C$ and all selected lift coordinates be
+trivial; conversely these conditions put its image
+in the actual torus graph. The preimage is central
+under the finite central isogeny, and
+\[
+                  C'\simeq(K_C\cap D_*)/(K_0\cap D_*).        \tag{9}
+\]
+In the full primary-cover case (3) the $q$-part of this
+overlap identifies in $H$ with $(C\cap H_2)_{(q)}$:
+lift a $q$-primary central element of the overlap
+to a $q$-primary element of $Z(S)$, divide the
+selected $(K_a)_{(q)}$ coordinates separately in
+$K_0$, and obtain a lift in the residual $S_2$.
+Conversely a central element of $(C\cap H_2)_{(q)}$
+lifts through the center of $S_2$, with trivial selected
+coordinates, and (9) gives the actual overlap element.
+The prime-to-$q$ overlap is unchanged because all
+prime-to-$q$ lift-center directions are killed.
+
+Thus under (R1$_q$),(R2$_q$), the new central group
+$D_{\rm box}(J)$ has prime-to-$q$ order by (7).
+In the general tuple the same conclusion holds under
+the exact combined test
+\[
+                 (K_C\cap D_*)_{(q)}=\prod_a(K_a)_{(q)} .
+                                                               \tag{10}
+\]
+Indeed the right side is contained in $(K_n)_{(q)}$,
+which is contained in the left side; the new axis
+intersections are the original $K_a$ since $D_a$
+contains them. Thus (10) says precisely that primary
+inter-axis gluing and primary connected-center overlap
+both vanish in the new group. Alternatively in the
+full-cover case quotient by the prime-to-$q$ subgroup
+of $Z(J_{\rm der})$; this kills all remaining
+prime-to-$q$ central linkage and gives a true neutral
+product. Both constructions concern actual normal
+central subgroups.
+
+Theorem~\ref{thm:box} applied to the enlarged comparison
+over $U$ now kills its marked class $o_J$ by an
+integer prime to $q$. Its all-open diagram has the
+required density-one row matching, so the quotient
+reconstruction is applicable without a reciprocal
+theorem over $K_q$. By quotient naturality (4),
+the center-surjective neutral isogeny $J\to H$ maps
+$o_J$ to the inflation of the restricted original class
+$\operatorname{res}_P(o)$ along the surjection from
+the center action image on $Z(J)$ onto $P$.
+The induced neutral identification is the original
+one because the tracked row $V|_U$ and its kernel
+in the neutral group are preserved. Inflation is
+injective by the action-kernel argument, so
+$\operatorname{res}_P(o)$ is annihilated by the
+same prime-to-$q$ integer. Restriction to the Sylow
+is injective on the $q$-primary part, hence that part
+of the original $o$ is zero. This proves
+Theorem~\ref{thm:local}. Each prime requires only its
+own enlarged comparison and the named companion
+hypotheses, not one common auxiliary enlargement.
+\section{Exact cocharacter feasibility and axis selection}
+\label{sec:selection}
+
+Write $A=\prod_a K_a\subset K_0\subset K_C$ and
+$F_c=K_C/A$. This group, which controls axis selection,
+is distinct from $D_{\rm box}$, which annihilates
+the obstruction. The natural map
+\[
+                   F_c\ \hookrightarrow\ \prod_a Z_a/K_a
+\]
+is injective by definition of $A$. We first prove that
+selection cannot improve the full intermediate integral
+feasibility range, although it can change greatly which
+genuine arithmetic companions are required.
+
+For an actual cocharacter of $H$, project to $H_{\rm ad}$,
+choose a maximal torus and the simply connected
+cocharacter lattice. With a compatible system of roots
+of unity, take an integer $N$ annihilating the quotient
+of the adjoint lattice by the simply connected lattice.
+Lift $N$ times the projected cocharacter to $S$ and
+evaluate it at the chosen primitive $N$th root. This
+defines a residue
+\[
+                              r\in Z(S)=\prod_a Z_a .
+\]
+It is independent of replacing $N$ by a multiple:
+the lifted multiple and the compatible root give the
+same point. Weyl action fixes the central residue.
+Changing the compatible roots changes it by a unit
+power and preserves every subgroup test. The original
+projected cocharacter lifts to $S/D_*$ exactly when
+$r\in D_*$: its lifted multiple in the quotient kills
+$\mu_N$ precisely in this case, so factors through the
+$N$th power map, and the quotient cocharacter projects
+to the original one by torsion-freeness of the
+cocharacter lattice. Crucially the residue of any
+\emph{actual} $H$-cocharacter automatically satisfies
+\[
+                              r\in K_C ,
+\]
+since it already lifts through $H/T=S/K_C$.
+
+For any permitted tuple of subgroups $D_a$ in the
+previous section, all actual cocharacters lifting
+through $S_a/D_a$ means that every $r$ lies in $D_*$.
+Then all residues already lie in $K_C\cap D_*$.
+Under the combined residual-product test (10) this
+forces $r_{(q)}\in A_{(q)}$.
+Conversely, if every actual reference residue has its
+$q$-part in $A_{(q)}$, take
+$D_a=K_a(Z_a)_{(q')}$ on every axis. These subgroups
+are component-stable, all cocharacters lift and (10)
+holds. Therefore the existence of a tuple satisfying
+the local integral and residual tests is equivalent to
+\[
+        \text{every relevant actual }r_{(q)}\in A_{(q)}.        \tag{11}
+\]
+This is the full \emph{intermediate} primary-axis
+liftability test, not full simply connected liftability.
+Coarser covers or omission of axes cannot fix its
+failure within this separate-axis product method.
+A different lifting or reconstruction method
+outside this strategy is not ruled out.
+
+Assume (11). The combined condition (10) is equivalent
+to injectivity of the explicit homomorphism
+\[
+                  (F_c)_{(q)}
+                  \longrightarrow\prod_a (Z_a/D_a)_{(q)}.     \tag{12}
+\]
+Its kernel is $(K_C\cap D_*)_{(q)}/A_{(q)}$.
+It suffices to test on the elementary abelian subgroup
+$(F_c)_{(q)}[q]$, because any nonzero subgroup of a finite
+abelian $q$-group contains a nonzero element of
+order $q$. In the full-or-omitted cover choice
+$D_a=K_a(Z_a)_{(q')}$ or $Z_a$, (12) says the
+selected coordinate projections jointly separate
+this vector space. Equivalently their dual images
+span its dual. For orbit stability take the sum of
+coordinate dual images for each allowed orbit as a
+block. If the relevant axis quotients have cyclic
+$q$-parts and there are no orbit constraints, each
+axis contributes at most one independent functional,
+and all axes span; the smallest possible number to
+select is
+\[
+                              \dim_{\mathbb F_q}(F_c)_{(q)}[q].
+\]
+The optimization concerns the stated separate-axis
+construction only. It is not a necessary number of
+auxiliary representations for arithmetic independence,
+and the genuine availability of their companions must
+still be verified. In particular adding selected
+axes shrinks the unselected residual linkage
+monotonically, but the additional arithmetic
+hypotheses may change with the selected tuple.
+
+\section{Actual scope examples}
+We give two examples of genuine geometric systems
+whose actual centers have nonzero abstract marked
+obstruction groups. Neither example is a pair of
+geometric compatible systems with a nonrealizing
+arithmetic comparison. Their point is to distinguish
+sufficient criteria at the level of actual monodromy
+data, not claim independence for previously unknown
+classical systems.
+
+\subsection{No-lift example even when the integral gate fails}
+Put $K=\Q(i)$ and let $M/K$ be the compositum over
+$K$ of the three real cyclic cubic subfields of
+cyclotomic fields of conductors $7,13,19$.
+The three degree-three quotients are independent
+by coprime-conductor cyclotomic disjointness;
+the real compositum is disjoint from $K$.
+Thus $\Delta=\Gal(M/K)\simeq C_3^3$, and $M$ is
+normal CM over $\Q$.
+
+As in \cite[Section~6.1]{Lifts}, take an algebraic
+weight-zero Hecke character $\psi$ of $M$ with
+infinity weights $m,-m$ at a single chosen complex
+conjugate pair and zero elsewhere. Existence follows
+explicitly: choose $m>0$ killing all unit ratios
+$u/c(u)$, which are roots of unity in the CM field.
+The ratio of the chosen embedding of $a$ and of
+$c(a)$ raised to $m$ gives well-defined principal-ideal
+values of absolute modulus one under all conjugates.
+Extend this character across the finite ideal class
+group by choosing finitely many algebraic roots of
+principal powers. The values generate a finite number
+field; algebraic character theory supplies its pure
+geometric realizations. The 27 conjugates of $\psi$
+under $\Delta$ have distinct disjoint labelled nonzero
+Hodge--Tate pairs. Therefore no nonzero integral
+product of them has finite image, and their joint
+neutral monodromy over $M$ is the full split torus
+$\Gm^\Delta$.
+
+Choose a basis $h_j$ of $\Delta$, $1\leq j\leq 3$.
+The actual induced systems
+\[
+                 U_j=\Ind_{G_M}^{G_K}(\psi/\psi^{h_j})
+\]
+have neutral weights the oriented basis-edge
+differences $e_g-e_{g+h_j}$, which span the
+augmentation lattice integrally by paths in a connected
+graph. Their joint neutral torus is exactly
+\[
+ T_0=\Gm^\Delta/\Gm,\qquad
+ I=X^*(T_0)=\ker(\Z[\Delta]\to\Z).
+\]
+The component action is the faithful regular action
+on $I$. The augmentation sequence and Shapiro give
+$H^1(\Delta,I)=\Z/27$, since the invariant orbit sum
+maps to 27. Thus $I$ is not an integral permutation
+direct summand, including after passage from cyclic
+permutation modules to their free quotients.
+Also $\mathcal O(\Delta,T_0)\ne0$ on this very torus:
+we recall the specific odd-prime rank-three example of
+\cite{Realization,Invisible}. With a primitive cube
+root $\zeta$, write torus points as classes of
+functions on $\mathbb F_3^3$ modulo constant scalars.
+The subgroup of classes $w_t(x)=\zeta^{t x_1}$ is
+pointwise fixed, and lies in $(g-1)T_0$ for every
+nonidentity translation $g$: the products of $w_t$
+around each orbit of length three equal one, so the
+cyclic quotient equations have a solution. The
+alternating cocycle
+\[
+             c(d,e)(x)=
+                    [\,\zeta^{\,x_1(d_2e_3-d_3e_2)}\,]
+\]
+has values in that subgroup and satisfies (M),(C),(P).
+Lifting it to the full split torus gives scalar
+three-coboundary $\zeta^{-d_1(e_2f_3-e_3f_2)}$.
+Its alternating product over $(e_1,e_2,e_3)$ is
+$\zeta^{-2}\ne1$, whereas the alternating product
+for any scalar three-coboundary of a two-cochain in
+an abelian group with trivial scalar action is one
+(the six terms cancel by symmetry in pairs).
+Thus $c$ is not even an ordinary coboundary in $T_0$.
+This establishes nonvanishing of the \emph{abstract}
+obstruction group on the indicated actual torus,
+not an arithmetic pair with a nonzero class.
+
+Consider two non-CM elliptic curves over $\Q$,
+\[
+                E_1:y^2=x^3+x+7,\qquad
+                E_2:y^2=x^3+7x+1 .
+\]
+Their respective $j$-invariants $6912/1327$ and
+$2370816/1399$ are nonintegral, excluding CM.
+Both have good reduction at 7. They reduce to
+$y^2=x^3+x$ and $y^2=x^3+1$, with 8 and 12 points
+including infinity by direct enumeration: the first
+has trace 0 and the second trace $-4$, hence
+supersingular and ordinary respectively.
+Geometric isogeny specializes after common finite good
+reduction and cannot interchange those types, so
+they are geometrically nonisogenous. Their
+two-dimensional systems $V_1,V_2$ restricted to $K$
+have full neutral $\mathrm{GL}_2$ by Serre's theorem \cite{Serre}
+and the common determinant $\varepsilon_\ell$
+in a common arithmetic convention.
+Their joint connected derived subgroup is
+$\mathrm{SL}_2^2$: otherwise connected Goursat
+on the simple adjoint projections gives a projective
+identification after finite restriction. Since
+$\operatorname{Aut}(\mathrm{PGL}_2)$ is inner, the
+actual linear representations then differ by a
+scalar character whose square is trivial by the common
+determinant. Further finite restriction identifies
+the linear systems, contradicting geometric
+nonisogeny by Faltings \cite{Faltings}. The connected joint
+group is therefore the full equal-determinant fiber
+product (the determinant is also dense).
+Its weight-zero tensor $V_1\otimes V_2\otimes
+\varepsilon_\ell^{-1}$ has neutral group
+$(\mathrm{SL}_2^2)/\operatorname{diag}\mu_2$:
+divide the matrices by the same square root of
+their common determinant over algebraically closed
+coefficients, cancel the twist, and note the exact
+diagonal-sign tensor kernel.
+
+Take original $V$ to be this tensor plus all $U_j$.
+Since the semisimple image and the torus have no
+common connected quotient, connected Goursat gives
+the actual neutral group
+\[
+                H=(\mathrm{SL}_2^2/\operatorname{diag}\mu_2)
+                                                     \times T_0.
+\]
+Its center is $\mu_2\times T_0$ with actual
+center action $\Delta=C_3^3$. By additivity
+$\mathcal O(\Delta,Z(H))$ contains the nonzero
+$\mathcal O(\Delta,T_0)$ summand.
+The permutation-center action test fails, and the
+odd Sylow is noncyclic. The derived group is not
+an axis product. The intermediate selected covers
+of the two axes are both $\mathrm{SL}_2$ because
+$K_a=1$. The primitive projective Hodge--Tate
+cocharacters from the two elliptic systems have
+gap one and do not lift through $\mathrm{SL}_2$.
+Equivalently their simultaneous residue $(-1,-1)$
+belongs to $K_0$ but not to $A=1$. Thus the local
+integral feasibility gate of the full-product lift
+method fails. However $C=1$, $K_C=K_0$ is
+the diagonal $\mu_2$, $K_{\rm box}=\mu_2^2$ and
+$D_{\rm box}=\mu_2$. The arithmetic class is killed
+by $\gcd(2,27)=1$ by Theorem~\ref{thm:box}, with
+no lifts or extra companions.
+
+This is a strict separation from the listed sufficient
+tests. In this particular product example the
+$\mathrm{SO}_4$ factor also has trivial center action
+and can be handled by the marked-center result of
+\cite{Main}, while the separate potentially abelian
+quotient can be handled by CM theory. That is an
+alternative factorwise proof: their augmented product
+over $\Pi$ reconstructs the full group (trivial kernel
+intersection and surjectivity by translation by a
+component lift). We do not claim this example needs
+the new method exclusively.
+
+\subsection{A quaternion center and a primary-lift escape}
+Here a nonzero abstract obstruction on the actual
+center is supported at the same prime as the
+canonical central bound, but a selected lift applies.
+
+First obtain a totally real Galois field $F_0/\Q$
+with group $S_8$. One elementary construction uses
+CRT on the nonleading coefficients of a degree-eight
+monic polynomial. Prescribe squarefree factorization
+types $(8),(7,1),(2,1,1,1,1,1,1)$ at three distinct
+primes greater than 8. Choose those coefficients
+by bounded perturbations of the polynomial with
+roots $R a_j$, where the $a_j$ are eight distinct
+integers and $R$ a large integer. At
+$R(a_j\pm1/3)$, divide values by $R^8$: the perturbation
+is $O(1/R)$ and the original signs at the endpoints
+are opposite. For sufficiently large $R$ all eight
+intervals contain distinct real roots. The irreducible
+finite-field reduction forces irreducibility over
+$\Q$. The Galois group is transitive and contains
+a 7-cycle and a transposition by the squarefree
+unramified factorizations. The stabilizer of the
+7-cycle's fixed point is transitive on the other
+seven, hence the group is 2-transitive. It contains
+all transpositions by conjugation, so is $S_8$.
+The splitting field is totally real. Embed $Q_8$
+as the regular quaternion group in $S_8$, let
+$K_0^{\rm fld}=F_0^{Q_8}$, $K=K_0^{\rm fld}(i)$,
+and $M=F_0(i)$. Both fields are CM, $M/\Q$ is
+Galois, and $\Delta=\Gal(M/K)=Q_8$.
+
+Use the quaternion Hurwitz lattice
+$\Lambda$ with integral basis $(1,i,j,t)$,
+$t=(1+i+j+k)/2$ (here $i,j,k$ are quaternion
+units). Left multiplication by $Q_8$ acts
+integrally. Let $M_\Lambda=\Hom_{\Z}(\Lambda,\Z)$.
+The map
+\[
+    M_\Lambda\longrightarrow\Z^\Delta,\qquad
+           m\longmapsto(m(g\cdot1))_{g\in\Delta}
+\]
+is an equivariant integral injection: the orbit
+of 1 spans the quaternion space rationally.
+No saturation in the target is claimed or needed.
+If $f_1,\ldots,f_4$ is the dual basis, put
+$m_1=f_1$, $m_2=f_2$, $m_3=f_3+f_1$,
+$m_4=f_4+f_1$, an integral basis. In the torus
+$T_0$ with cocharacter lattice $\Lambda$ let
+$z$ be the order-two point represented by
+$w=(1+i)/2$ modulo $\Lambda$, using a compatible
+root-of-unity identification of torsion with
+$\Lambda\otimes\Q/\Z$. The point is nonzero and
+invariant under $Q_8$. For instance $(i-1)w=-1$,
+$(j-1)w$ and $(-1-1)w$ lie in $\Lambda$;
+these generators suffice. Each $m_j$ pairs
+with $w$ as $1/2$, hence takes value $-1$
+on $z$, as do its translates.
+
+Choose the single conjugate-pair Hecke character
+$\psi$ over this CM $M$, as in the preceding
+example. Its eight conjugates $\psi_g$ have
+disjoint labelled nonzero HT pairs and independent
+neutral torus characters. Use the displayed
+integral injection and define
+\[
+            U_j=\Ind_{G_M}^{G_K}
+                       \left(\prod_{g\in\Delta}
+                             \psi_g^{\,m_j(g)}\right),
+                          \qquad 1\leq j\leq4 .
+\]
+These are actual compatible geometric pure weight-zero
+systems. Their actual weights on the source split torus
+are the translates of $m_j$, hence generate precisely
+the embedded lattice $M_\Lambda$ integrally.
+The image torus thus has exact character lattice
+$M_\Lambda$ and faithful component action $Q_8$,
+not just an isogenous rational representation.
+Nonsaturation of that lattice in the source is harmless:
+the character group of the image is exactly the subgroup
+generated by the actual weights. Every weight has
+value $-1$ on $z$.
+
+We recall why the fixed-action obstruction is nonzero
+for this actual $T_0$ (the Hurwitz torus case of
+\cite{Realization}). Put $\alpha,\beta$ for the
+coordinates on $Q_8/\{\pm1\}$, with
+$\alpha(i)=1,\beta(j)=1,\alpha(j)=\beta(i)=0$.
+The cocycle $c(g,h)=\beta(g)\alpha(h)w$ takes values
+in the invariant order-two subgroup. Every
+nonidentity $g$ has $g-1$ invertible rationally
+on the quaternion space, hence surjective on $T_0$.
+The admissibility conditions (M),(C),(P) at
+nonidentity targets therefore hold; a power to the
+identity has cocycle sum zero (for order four the
+nonzero diagonal summands occur twice, and $-1$
+has trivial $\alpha,\beta$).
+A splitting would adjust the two chosen generator
+lifts by points $x,y\in T_0$ satisfying the square
+and commutation relations
+\[
+          (1+i)x=(1+j)y,\qquad
+          (j-i)x+(1+i)y+w=0 .
+\]
+Here left quaternion multiplication acts as
+integral endomorphisms of the torus. The Hurwitz
+unit $u=(1+i-j-k)/2$ satisfies $u(1+j)=1+i$ and
+$u(1+i)=i-j$. Applying it to the first equation
+makes the second force $w=0$, contradiction.
+Thus the ordinary extension class, and hence the
+marked obstruction, is nonzero for this exact $T_0$.
+
+Over $K$ containing $i$, take the same two non-CM
+weight-19 and weight-23 level-4 modular systems and
+non-CM elliptic adjoint as \cite[Section~6.2]{Lifts}.
+For clarity the modular forms exist since
+$\vartheta^2\Delta_{\rm mod}E_6$ and
+$\vartheta^2\Delta_{\rm mod}E_{10}$ are nonzero
+weight-19 and -23 cusp forms with primitive
+nebentypus $\chi_{-4}$. All eigenforms are new;
+CM would require the field $\Q(i)$, conductor-one
+Hecke character with exponent 18 or 22, forbidden
+by the unit $i$ (Hecke--Shimura level formula
+and Ribet converse \cite[Theorems~1.1,1.4]{Schuett}; theta law
+and cusp constructions as in \cite{Varma}). Their determinant-one
+Tate-normalized geometric systems $W_1,W_2$
+have neutral $\mathrm{SL}_2$ at a reference place
+outside a finite set by Momose--Ribet \cite[Section~3]{Ribet}.
+Take $U_0$ to be the trace-zero endomorphism
+system of $y^2=x^3-x+1$, which is non-CM
+($j=-6912/23$); it has neutral $\mathrm{PGL}_2$.
+The adjoint HT gaps 18, 22 and 1 distinguish
+the three actual adjoint simple factors, so
+connected Goursat gives joint connected group
+$\mathrm{SL}_2^2\times\mathrm{PGL}_2\times T_0$:
+an adjoint simple diagonal relation would preserve
+the actual labelled HT data, and semisimple
+and torus have no common connected quotient.
+
+Track instead the actual pure system
+\[
+     V^{\rm ex}=
+       \bigoplus_{j=1}^4(W_1\otimes W_2\otimes U_j)\ \oplus U_0 .
+\]
+Its exact kernel on this connected source product is
+\[
+ \{(\epsilon_1 I_2,\epsilon_2 I_2,1,z^b):
+           \epsilon_1,\epsilon_2=\pm1,\ (-1)^b=\epsilon_1\epsilon_2\}.
+\]
+Tensor identity requires scalar matrices and the
+specified product one; the $U_j$ weights jointly
+generate the exact lattice and force the unique
+torus point with that scalar, either $1$ or $z$.
+Conversely all those elements act trivially.
+The resulting neutral center is exactly $T_0$:
+the original central signs are absorbed into the
+injective image of the torus. The derived group
+is $(\mathrm{SL}_2^2/\operatorname{diag}\mu_2)
+\times\mathrm{PGL}_2$ and its intersection with the
+torus is the order-two group generated by $z$.
+The actual center action is still faithful $Q_8$.
+Thus $\mathcal O(\Delta,Z(H))$ is nonzero, and
+the prime $2$ survives the canonical bound (both
+$D_{\rm box}$ and $\Delta$ have nontrivial
+2-parts). This does not imply that an actual
+arithmetic class has order two.
+
+At $q=2$ select the two $\mathrm{SL}_2$ axes.
+Their actual cocharacters lift through those
+covers via $W_1,W_2$, and the residual
+$\mathrm{PGL}_2$ is almost simple and disjoint
+from the torus overlap. The full simply connected
+gate fails on the residual primitive elliptic
+coweight, but the intermediate gate (11) holds.
+Actual selected lift companions can here be
+supplied by the original normalized $W_i$ after
+finite Galois restriction and induction.
+The arithmetic word reciprocity assumptions
+remain conditional. This gives a further scope
+separation of selected lifting from universal
+vanishing on the actual center.
+
+A one-axis variant uses
+\[
+     (W_1\otimes W_2)\oplus
+            \bigoplus_j(W_1\otimes U_j)\oplus U_0 .
+\]
+Its connected kernel is
+$\langle(-I_2,-I_2,1,z)\rangle$; the center
+identifies equivariantly with $\mu_2\times T_0$
+by retaining the product of signs and absorbing
+one sign into $T_0$ by the invariant $z$.
+The derived group is $\mathrm{SL}_2^2\times
+\mathrm{PGL}_2$, but its intersection with the torus
+is the diagonal $\mu_2$ in the two $\mathrm{SL}_2$
+axes. Selecting only the first removes the
+residual primary overlap; the second factor and
+elliptic $\mathrm{PGL}_2$ remain. The abstract
+obstruction remains nonzero by additivity.
+This variant also makes precise why the residual
+intersection, rather than the mere presence of a
+large center group, controls the particular
+auxiliary-product strategy.
+
+\section{Boundaries and antecedents}
+Drinfeld's coarse-extension data (Appendix~C) and
+all-open reconstruction are direct predecessors of
+the finite obstruction construction; the latter's
+universal existence and uniqueness criteria are
+distinct, and we use only existence. The cocycle
+operations, elementary axis product, scalar Tate
+vanishing and classical CM-motive theory are not
+new arithmetic reciprocity theorems. The new
+arithmetic conclusion is the annihilation of the
+\emph{prescribed actual marked obstruction} by the
+canonical smallest product-making central quotient,
+and the separate primary lift reduction with explicit
+companion requirements. Existing potentially abelian
+independence, particularly B\"ockle--Hui Theorems~1.1
+and 5.7, is crucial positive input beyond abstract
+diagram information. Wintenberger--Conrad, Patrikis
+and Noot give the classical geometric lifting context;
+uniform ramification-compatible lifts and actual
+Frobenius-compatible companions are different kinds
+of results. Our use of actual companions from one
+reference construction does not identify them.
+
+The result does not establish unconditional general
+geometric monodromy independence, an effective global
+algorithm for producing companions, or a common
+rational or integral form; it does not prove
+Mumford--Tate or Tate-cycle assertions. The group
+obstruction alone is an abstract information
+criterion and can be nonzero on an actual geometric
+center even if the particular arithmetic class is
+zero. The arithmetic annihilator is a restriction on
+that class, not a proof that every abstract class
+occurs arithmetically. We do not claim priority
+against all possible approaches or verify an announced
+proof of general reciprocity.
+
+\clearpage
+{\small\raggedright
+
+\par\medskip
+\noindent\textbf{Research snapshot and disclosure.}
+This research manuscript was prepared primarily using generative AI.
+It is provided for inspection and independent verification. It has not
+received human peer review. No priority claim, human authorship
+attestation, or unrestricted validity beyond the stated hypotheses
+is made. See the collection index for scope and related snapshots.
+\par\medskip
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1pt}
+\bibitem{BH}
+G.~B\"ockle and C.-Y.~Hui, On coefficients, potentially abelian
+quotients, and residual irreducibility of compatible systems,
+\href{https://arxiv.org/pdf/2602.16452}{arXiv:2602.16452}. Sections~4--5.
+\bibitem{Conrad}
+B.~Conrad, Lifting global representations with local properties,
+Theorem~6.2, Corollary~6.7.
+\href{https://math.stanford.edu/~conrad/papers/locchar.pdf}{Author's text}.
+\bibitem{Cofinite}
+Cofinite comparison and dihedral descent.
+Companion working manuscript. Not published.
+\bibitem{Main}
+Disconnected monodromy from reciprocity over the original field:
+All-open representation diagrams and central reconstruction.
+Companion working manuscript, version 4. Not published.
+\bibitem{Drinfeld}
+V.~Drinfeld, On the pro-semisimple completion of the fundamental
+group of a smooth variety over a finite field,
+\emph{Advances in Mathematics} 327 (2018), 708--788.
+\href{https://arxiv.org/pdf/1509.06059}{arXiv:1509.06059}.
+\bibitem{Faltings}
+G.~Faltings, Endlichkeitss\"atze f\"ur abelsche Variet\"aten \"uber
+Zahlk\"orpern, \emph{Invent. Math.} 73 (1983), 349--366;
+erratum 75 (1984), 381.
+\bibitem{Invisible}
+Invisible extension classes in all-open representation diagrams:
+Semisimple and toric examples with the same marked data.
+Companion working manuscript, version 5. Not published.
+\bibitem{Lifts}
+Selected adjoint lifts and full disconnected monodromy:
+Removing central gluing by a single reference realization.
+Companion working manuscript, version 2. Not published.
+\bibitem{Realization}
+When do all-open representation diagrams lift?
+A finite obstruction and two Sylow criteria.
+Companion working manuscript, version 3. Not published.
+\bibitem{Noot}
+R.~Noot, Lifting systems of Galois representations associated
+to abelian varieties,
+\href{https://arxiv.org/abs/math/0407360}{arXiv:math/0407360}.
+\href{https://irma.math.unistra.fr/~noot/publications/pp-jrms.pdf}{Author's text}.
+\bibitem{Patrikis}
+S.~Patrikis, Variations on a theorem of Tate,
+\emph{Memoirs Amer. Math. Soc.} 258 (2019), no.~1238.
+\href{https://arxiv.org/pdf/1207.6724}{arXiv:1207.6724}.
+\bibitem{Ribet}
+K.~A.~Ribet, On $\ell$-adic representations attached to modular forms II,
+\emph{Glasgow Math. J.} 27 (1985), 185--194.
+\href{https://math.berkeley.edu/~ribet/Articles/rankin.pdf}{Author's text}.
+\bibitem{Schuett}
+M.~Sch\"utt, CM newforms with rational coefficients,
+\href{https://arxiv.org/pdf/math/0511228}{arXiv:math/0511228},
+Theorems~1.1, 1.4.
+\bibitem{Serre}
+J.-P.~Serre, Propri\'et\'es galoisiennes des points d'ordre fini
+des courbes elliptiques, \emph{Invent. Math.} 15 (1972), 259--331.
+\bibitem{Varma}
+I.~Varma, Finding elementary formulas for theta functions associated
+to even sums of squares,
+\href{https://arxiv.org/pdf/1111.0572}{arXiv:1111.0572}.
+\bibitem{Wintenberger}
+J.-P.~Wintenberger, Rel\`evement selon une isog\'enie de syst\`emes
+$\ell$-adiques de repr\'esentations galoisiennes associ\'es aux
+motifs, \emph{Invent. Math.} 120 (1995), 215--240.
+\end{thebibliography}}
+\end{document}
