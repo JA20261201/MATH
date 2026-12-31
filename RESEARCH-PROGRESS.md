@@ -10,6 +10,8 @@
 
 ### 已复核 · Checked
 
+- [跨张量层的偏迹 / A missing tensor arrow](publications/2027-01-01/monodromy/tensor-arrows.pdf)：用阿贝尔簇的一阶上同调给出两组例子。即使逐层保留所有指定代数结构，补上第二层到第一层的一条完整偏迹仍能看出差异。不是对所有张量系统的最小次数断言。
+
 - [统一的有限维检验 / Uniform finite witnesses](publications/2027-01-01/geometry/UniformFiniteWitnesses.pdf)：固定有限群与目标维数上界后，一个光滑、单连通的仿射源可同时检验任意有限标签集。检验的是连续相容构型，不是代数变形的充分条件。采用经典[表示球面障碍](https://ir.library.osaka-u.ac.jp/repo/ouka/all/67005/ojm54_04_647.pdf)，不动点比较应用 [Miller 定理](https://math.mit.edu/~hrm/papers/miller-sullivan-conjecture.pdf)。
 
 - [因子标记与联合单值群 / Factor marks](publications/2027-01-01/monodromy/factor-gluing.pdf)：已识别各个因子并满足标记条件时，不必另给混合张量伴随系统。联合群连通时可用同一正上密度集合上的比较；中性分量的推广保留密度一前提。这是有限伴随数据论文的技术补充。
@@ -41,11 +43,11 @@
 
 ### 复核中 · In review
 
+- 张量不变量：正在核查只比较维数与同时保留收缩映射时，分别能辨认哪些根系信息。导出群的结论不自动确定整个约化群。
 - 不变量数据：正在核查只保留维数、同时保留置换和收缩映射，分别能恢复哪些根系信息。导出群与完整约化群必须分开讨论。
-- 张量之间的映射：一个一阶上同调例子已通过独立 AI 数学初审。即使各层的代数结构分别匹配，要求它们同时保持指定的跨层偏迹仍会识别出差异。七页整稿已重编，正在核对全文。
 - 正则标记的推广：几何例子的初查未发现反例。单个辛群因子的大像结论已有 [Weiss 等相关工作](https://arxiv.org/abs/1802.08537)，不另计为发现。重点核查不同几何来源的标记怎样联合区分各因子。
-- 多余维变形：已找到固定覆盖的候选例。[扭线丛的已有构造](https://webusers.imj-prg.fr/~mathieu.florence/Versal_Torsors.pdf#page=16)覆盖部分存在性问题。在固定目标上把代数障碍传回特殊纤维的证明已通过首轮数学检查。正在核对这能否给出连续与代数所需坐标数相差任意大的例族。
-- 伴随表示：[Boxer–Calegari–Gee–Pilloni 定理 2.7.3](https://www.ma.imperial.ac.uk/~gboxer/abeliansurfacesmodular.pdf#page=35) 已覆盖平行权二、平凡中心特征的二次扩域情形，不计为新结果。不预设来源表示的候选推导已通过首轮数学检查，正核查能否通过有限特征扭曲满足中心条件。这个判据只针对特定方法。另有利用二次基变换移除该限制的候选证明，尚在独立审查。二次扭曲分离已有 [Berger–Harcos](https://arxiv.org/abs/0707.1338) 和 [Mok](https://arxiv.org/abs/1109.5392) 的先例。
+- 多余维变形：已找到固定覆盖的候选例。[扭线丛的已有构造](https://webusers.imj-prg.fr/~mathieu.florence/Versal_Torsors.pdf#page=16)覆盖部分存在性问题。在固定目标上把代数障碍传回特殊纤维的证明已通过首轮数学检查。所需附加坐标数的差距可任意大的推论也通过了独立初审，整稿待核。
+- 伴随表示：[Boxer–Calegari–Gee–Pilloni 定理 2.7.3](https://www.ma.imperial.ac.uk/~gboxer/abeliansurfacesmodular.pdf#page=35) 已覆盖平行权二、平凡中心特征的二次扩域情形，不计为新结果。不预设来源表示的候选推导已通过首轮数学检查，正核查能否通过有限特征扭曲满足中心条件。这个判据只针对特定方法。利用二次基变换移除该限制的候选证明已通过首轮独立数学检查，整稿及直接先例待核。二次扭曲分离已有 [Berger–Harcos](https://arxiv.org/abs/0707.1338) 和 [Mok](https://arxiv.org/abs/1109.5392) 的先例。
 - 跨系数比较：附加条件下排除稀疏例外的论证已通过初审。所构造的歧义只出现在逐个素位选择数据时，不是两个真实全局表示的反例。潜在阿贝尔情形已有 [Johansson 的结果](https://arxiv.org/abs/1307.6478)。
 - 迹匹配密度：对照 Rajan 的强重数一定理，分别检查原基域和扩域后同构的条件。
 - 局部表示：已检查两类几何实现。指定地点的逐元素共轭不等于整体共轭，也不构成同一相容系在不同素数处失配的证明。

@@ -36,6 +36,7 @@ These are working manuscripts, not journal publications. Read the hypotheses in 
 | [相异群的等张量不变量计数](monodromy/equal-tensor-moments.pdf) | Equal tensor moments · [TeX](monodromy/equal-tensor-moments.tex) | 7 | 只比较各阶不变量维数，不等于保留置换作用的完整维数数据。 |
 | [一阶上同调的带标记下降障碍](monodromy/marked-arithmetic-descent.pdf) | Marked arithmetic descent · [TeX](monodromy/marked-arithmetic-descent.tex) | 10 | 同一扩域上的表示与标记相同，原群仍可不同。仅逐一比较特征标，不假设完整张量图相同。 |
 | [非正则系统的正则标记组](monodromy/regular-marker-packets.pdf) | Regular Hodge markers · [TeX](monodromy/regular-marker-packets.tex) | 7 | 在指定椭圆曲线张量例族中，区分最高权正则和 Hodge–Tate 权重互异。标记须保留顺序。 |
+| [跨张量层的偏迹](monodromy/tensor-arrows.pdf) | A missing tensor arrow · [TeX](monodromy/tensor-arrows.tex) | 7 | 两个扩张均分裂。每层的代数匹配，不代表层与层之间的指定映射也匹配。 |
 
 ### 补录的早期手稿 · Earlier companion manuscripts
 
