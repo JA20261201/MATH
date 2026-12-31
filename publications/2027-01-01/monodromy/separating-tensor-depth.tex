@@ -1,0 +1,941 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\Vertices}{\operatorname{Vert}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\title{Sharp tensor depths for one\\ separating irreducible character}
+\author{}
+\date{1 January 2027}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let \(H\) be a connected reductive group in characteristic
+zero, \(V\) a faithful representation, \(W\) its Weyl group,
+and \(\Gamma\) the finite group of lattice symmetries of the
+weight multiset of \(V\), or any subgroup containing \(W\).
+We prove that one actual irreducible constituent of a
+positive tensor power of degree at most \(r(r+1)/2\),
+where \(r\) is the rank of \(H\), has character stabilizer
+exactly \(W\). This universal bound is sharp even if dual
+factors are allowed. If the vertices of the weight
+polytope form a single Weyl orbit, in particular if \(V\)
+is irreducible, the sharp bound is \(\max(0,2s-2)\),
+where \(s\) is the semisimple rank. The rank bound uses
+dominant greedy prefixes; the linear bound uses the
+root system of the edge reflections, local diagram
+separation and padding all components to one common
+positive tensor degree. There is no splitting assumption
+on the central quotient lattice or normality assumption
+on \(W\) in \(\Gamma\). We give geometric realizations
+and the precise finite-depth interface to the conditional
+single-marker Frobenius-field method. The conclusions
+concern actual absolute irreducible constituents and
+their formal characters, not descent of those constituents
+over the mother coefficient field.
+\end{abstract}
+
+\section{The extremal problems}
+
+Work over an algebraically closed field of characteristic
+zero. All representations are algebraic. Let \(H\) be
+connected reductive with maximal torus \(T\), actual
+character lattice \(X=X^*(T)\), root system \(\Phi\),
+Weyl group \(W\) and a choice of positive roots.
+Let \(V\ne0\) be faithful, possibly reducible.
+The multiset of its weights is denoted \(M\).
+Let
+\[
+ E=X\otimes_{\Z}\R,\quad r=\dim E,\quad
+ s=\operatorname{rank}\Phi,\quad
+ S=\Vertices\conv(M),\quad m=|S|.
+\]
+In rank zero the conclusion below is trivial.
+Assume
+\[
+  W\ \leq\ \Gamma\ \leq\operatorname{Aut}(X,M).
+\]
+Faithfulness implies that the weights generate \(X\)
+as an abelian group: their common kernel in \(T\)
+is diagonalizable with character group equal to the
+quotient of \(X\) by their span. Hence \(\Gamma\) is
+finite, acting faithfully on \(M\); also \(S\) spans
+\(E\). The action is monomial substitution on \(\Z[X]\).
+We do not assume that \(W\) is normal in \(\Gamma\).
+
+An irreducible constituent \(L(\lambda)\) with dominant
+highest weight \(\lambda\) is separating if
+\[
+                 \Stab_\Gamma\ch L(\lambda)=W .
+\]
+Write \(\delta_+\) for the least degree \(d\ge0\) of
+a positive tensor power \(V^{\otimes d}\) containing a
+separating constituent. Write \(\delta\) for the least
+\(a+b\) permitting such a constituent in
+\(V^{\otimes a}\otimes(V^\vee)^{\otimes b}\).
+Here the tensor unit has degree zero; we require an
+actual summand, not an arbitrary weight of the tensor,
+nor a virtual character. Set \(T_j=j(j+1)/2\).
+
+\begin{theorem}[Rank bound]\label{thm:rank}
+One has
+\[
+ \delta\le \delta_+\le T_r.
+\]
+The bound \(T_r\) is the exact worst case for each
+rank \(r\), even for mixed tensors. If \(m\ge1\),
+one also has the independently sharp bounds
+\[
+ \delta\le \lfloor m^2/4\rfloor,\qquad
+ \delta_+\le T_{m-1}.
+\]
+\end{theorem}
+
+\begin{theorem}[One vertex orbit]\label{thm:orbit}
+Suppose \(S\) is a single \(W\)-orbit. In that case
+\[
+                  \delta\le\delta_+\le \max(0,2s-2).
+\]
+For each \(s\ge1\) this is sharp even for faithful
+irreducible, self-dual \(V\). For \(s=0\) the
+single-orbit hypothesis forces \(\Gamma=W=1\).
+\end{theorem}
+
+These are worst-case assertions separately in the given
+parameters, not a joint optimization. If \(\Gamma=W\),
+the tensor unit already separates; if positive degree
+is required, any constituent of nonzero \(V\) works.
+For \(\Gamma\ne W\) the unit does not separate.
+No multiplicity-one occurrence is asserted: doubling
+the mother multiplies all multiplicities in positive
+degree \(d\) by \(2^d\). The theorem chooses the target
+weight and gives no bound of this kind for a prescribed
+target. For instance the character \(e\) of a rank-one
+torus has arbitrarily large mixed word length in mothers
+with weights \(N e,(N+2)e\) for odd \(N\).
+Indeed \(1=Na+(N+2)b\) requires \(2b\equiv1\bmod N\).
+
+\paragraph{Relation to known results.}
+The qualitative existence of separating highest
+weights follows from classical weight polytopes and
+tensor generation, or directly from the PRV theorem.
+Kaveh \cite[Thm.~3.2 and Cor.~3.5]{Kaveh}
+describes the cone of actual tensor highest weights
+and the additive Weyl-saturated semigroup. The arbitrary
+extremal-sum occurrence needed below is the established
+PRV--Kumar--Mathieu theorem; see also the precise
+multiple-factor form in \cite[Thm.~6.1]{Haines}.
+These results already ensure actual positive-tensor
+occurrence of generic extremal sums; we do not claim
+that qualitative occurrence as new.
+The specific issue here is the worst depth cost of
+one constituent with the specified stabilizer, measured
+on the actual lattice, not an asymptotic cone, a
+faithful tensor generator of all representations, or
+a free choice of a dominant integral weight. The
+proofs below are explicit and give matching lower
+families.
+
+\section{Two occurrence and separation facts}
+
+Choose a \(\Gamma\)-invariant Euclidean form on \(E\).
+Extremal weights of \(L(\mu)\) have multiplicity one,
+and
+\[
+ \conv\wt L(\mu)=\conv(W\mu),\qquad
+ \Vertices\conv\wt L(\mu)=W\mu .
+\]
+For clarity, move a maximizing linear form to the
+closed dominant chamber; the nonnegative simple-root
+expansions of \(\mu-\nu\) for weights \(\nu\) show
+that \(\mu\) is a maximizer there. This gives equality
+of support functions. A strictly dominant linear form
+exposes \(\mu\), and translating exposes the other
+orbit points. By decomposing the mother into
+irreducibles, every \(b\in S\) is therefore an
+extremal weight of an actual constituent of \(V\).
+The same applies to the negative vertices and \(V^\vee\).
+
+For \(x\in X\) write \(x^+\) for its dominant
+Weyl representative. Since any character symmetry
+permutes the vertices \(Wx\),
+\begin{equation}\label{eq:stab}
+ W\subseteq \Stab_\Gamma\ch L(x^+)
+                         \subseteq W\,\Gamma_x,\qquad
+ \Gamma_x=\{\gamma\in\Gamma:\gamma x=x\}.
+\end{equation}
+The right-hand side is a set product: if
+\(\gamma x=w x\) then \(w^{-1}\gamma\in\Gamma_x\).
+In particular \(\Gamma_x\subseteq W\) suffices,
+even if the highest weight is singular. We will not
+use any converse.
+
+\begin{lemma}[Dominant extremal steps]\label{lem:step}
+Let \(\eta,\mu\) be dominant, \(u\in W\mu\), and
+\(\xi=\eta+u\) be dominant. Then the multiplicity
+of \(L(\xi)\) in \(L(\eta)\otimes L(\mu)\) is one.
+\end{lemma}
+\begin{proof}
+Let \(\rho\) denote half the sum of the positive
+roots and \(m_\mu\) the weight-multiplicity function.
+Multiply by the Weyl denominator and compare the
+coefficient of \(e^{\xi+\rho}\). The multiplicity
+is the Racah--Speiser sum
+\[
+ \sum_{w\in W}\det(w)\,
+ m_\mu(\xi+\rho-w(\eta+\rho)).
+\]
+The identity contributes one. For \(w\ne1\), the
+squared norm of its weight argument exceeds that
+of \(u\) by
+\[
+ 2(\xi+\rho,\eta+\rho-w(\eta+\rho))>0.
+\]
+Both shifted weights are strictly dominant on the
+root span, and the second vector in the pairing
+is a nonzero nonnegative combination of simple
+roots. No weight of \(L(\mu)\) has norm exceeding
+\(\|\mu\|=\|u\|\), by its weight polytope.
+The other terms vanish. The use of \(\rho\) in
+\(X\otimes\Q\) is legitimate since \(\rho-w\rho\)
+is in the root lattice.
+\end{proof}
+
+The Cartan component \(L(\eta+\mu)\) also occurs
+for any two dominant highest weights. We will use
+the following stronger classical occurrence only
+where the intermediate sums may be nondominant:
+\begin{equation}\label{eq:prv}
+ L\big(({\textstyle\sum_i}u_i)^+\big)
+       \ \subseteq\ \bigotimes_i L(\mu_i),
+                 \qquad u_i\in W\mu_i.
+\end{equation}
+This is the PRV--Kumar--Mathieu theorem \cite{PRV,Kumar},
+in its multiple-factor form \cite[Thm.~6.1]{Haines}. The two-factor theorem implies
+the displayed form also by induction, moving a partial
+sum and the next term by the same Weyl element.
+It applies to our actual reductive group: on
+\(Z(H)^0\times H_{\rm der}^{\rm sc}\) the central
+characters add, the semisimple theorem applies, and
+the finite central kernel acts trivially on the
+whole tensor, hence on the selected summand.
+In particular no weight outside \(X\) is inserted by
+using the cover.
+
+\section{Greedy prefixes and the sharp quadratic bound}
+
+Choose a linear form \(f\) distinct on the finite
+set \(S\), nonzero on all roots. Take positive roots
+according to \(f(\alpha)>0\). This choice of chamber
+does not affect character stabilizers or occurrence.
+
+Read the vertices in decreasing \(f\)-order, and
+retain a vertex precisely when it increases the
+linear span of those retained. Write the resulting
+basis as \(b_1,\ldots,b_r\). For \(1\le j\le r\)
+put \(B_j=\{b_1,\ldots,b_j\}\) and
+\(\Lambda_j=\sum_{b\in B_j}b\).
+By the greedy order (the classical matroid argument \cite{Edmonds}),
+the set \(B_j\) uniquely maximizes the sum
+of \(f\) among independent \(j\)-element subsets
+of \(S\). Indeed the \(i\)-th retained position
+is the first index in the ordered list at which
+rank reaches \(i\). The \(i\)-th member of any other
+independent \(j\)-set comes no earlier. One
+inequality is strict if the sets differ.
+
+Each \(\Lambda_j\) is dominant. Every Weyl translate
+of \(B_j\) is feasible; reflection in a simple
+root at a negative simple label would strictly
+increase \(f(\Lambda_j)\). Since every increment
+\(b_j\) is extremal for some actual constituent
+of \(V\), Lemma~\ref{lem:step} and induction give
+\(L(\Lambda_j)\subseteq V^{\otimes j}\).
+By repeated Cartan products the weight
+\[
+ x=\sum_{j=1}^r\Lambda_j
+     =\sum_{i=1}^r(r+1-i)b_i
+\]
+gives a constituent of \(V^{\otimes T_r}\).
+If \(\gamma x=x\), then
+\(f(\gamma\Lambda_j)\le f(\Lambda_j)\) termwise,
+since \(\gamma B_j\) is independent. Equality of
+the total forces equality for each prefix.
+Uniqueness gives \(\gamma B_j=B_j\) for all \(j\).
+Thus every basis vector is fixed and \(\gamma=1\).
+Equation \eqref{eq:stab} proves the rank bound.
+Only a real basis was needed; no index or height
+of the integral basis occurs.
+
+The same score argument proves the vertex-count
+bounds. Order all vertices \(u_1,\ldots,u_m\)
+by \(f\). Without any independence constraint,
+each prefix uniquely maximizes the score among sets
+of its size, is dominant after summing, and occurs
+as above at its prefix length. Using the first
+\(m-1\) prefix sums fixes \(m-1\) vertices, then the
+last by permutation. This costs \(T_{m-1}\).
+For mixed powers take \(p=\lfloor m/2\rfloor\),
+\(q=m-1-p\). Use the first \(p\) prefix sums of this
+list and the first \(q\) prefix sums of the dual list
+\(-u_m,\ldots,-u_1\). The resulting Cartan component
+uses \(T_p\) direct and \(T_q\) dual letters, with
+coefficients \(p,p-1,\ldots,1,0,-1,\ldots,-q\)
+on the \(u_i\). Equality in the prefix score
+comparison fixes the first \(p\) and last \(q\)
+vertices separately and then the remaining vertex.
+Their span is \(E\), giving separation.
+The cost is \(T_p+T_q=\lfloor m^2/4\rfloor\).
+
+\paragraph{Sharpness.}
+For the rank bound take \(H=\Gm^r\) and
+\(M=\{e_i,-e_i:1\le i\le r\}\) with \(\Gamma\)
+the full signed permutation group. Here \(W=1\),
+each row is \(e^x\), and its least mixed or positive
+depth is \(\sum_i |x_i|\). Its stabilizer is trivial
+precisely when the absolute coordinates are
+positive and distinct, so the minimum is \(T_r\).
+For \(M=\{e_1,\ldots,e_m\}\) in rank \(m\),
+\(\Gamma=\mathfrak S_m\), the coordinates must
+be distinct integers. The \(m\) integers closest
+to zero give the exact mixed depth
+\(\lfloor m^2/4\rfloor\); the \(m\) smallest
+nonnegative integers give \(T_{m-1}\) in positive
+powers. These mothers have height-one weights.
+Even without a central torus, taking
+\(H=\mathrm{SL}_2^r\), \(V\) the direct sum of
+the \(r\) standard modules, gives an exact
+minimum \(T_{r-1}\). The Weyl group changes the
+coordinate signs; additional permutations must
+be distinguished by distinct nonnegative
+highest labels. Their sum lower bounds depth, and
+Cartan products attain \(0+1+\cdots+(r-1)\).
+Thus quadratic growth already occurs semisimply.
+
+\section{One vertex orbit: sharp linear depth}
+
+Now assume \(S=W\eta\). The following reduction
+avoids supposing that every multiset symmetry
+normalizes the original Weyl group.
+
+\subsection{The edge reflection group}
+
+Set
+\(z=|S|^{-1}\sum_{u\in S}u\) and
+\(U=\operatorname{span}(S-S)\).
+Then \(U\) is the real root span, of dimension \(s\).
+Indeed Weyl differences lie in the root span;
+every root reflection moves some vertex since
+\(S\) spans \(E\), and that difference spans the
+root line. Also \(E=U+\R z\), and \(\Gamma\) fixes
+\(z\). Its action on \(U\) is faithful. If \(s=0\)
+this already proves the desired assertion.
+
+Every edge of the orbit polytope has its two
+endpoints exchanged by a Weyl reflection.
+To see this, move a linear form exposing the edge
+into the closed dominant chamber. The dominant
+orbit vertex maximizes it. Starting at the nondominant
+maximizing vertex, reflect at negative simple
+labels until dominant. This terminates by
+strict increase of an auxiliary strictly
+dominant form on the finite orbit. Each step
+weakly increases the exposing form and hence
+preserves its maximum; only simple roots
+annihilated by that form are used. Their
+reflections preserve the face. A moving step
+on this two-vertex face exchanges the endpoints.
+Conjugating back proves the assertion, including
+the segment case.
+
+Let \(R\) be generated by the edge reflections.
+The line of each edge determines the corresponding
+orthogonal reflection. Since \(\Gamma\) preserves
+the polytope and the invariant metric, it normalizes
+\(R\). Connectedness of the vertex-edge graph
+implies transitivity on \(S\):
+\begin{equation}\label{eq:edge}
+                   R\triangleleft\Gamma,\qquad
+                   R\subseteq W,\qquad RS=S
+                   \text{ transitively}.
+\end{equation}
+On all reflection lines of \(R\), take the two
+primitive lattice vectors of \(X\). They form a
+reduced crystallographic root system \(\Psi\)
+spanning \(U\), with Weyl group \(R\):
+reflection invariance is immediate, and if
+\(\beta\) is primitive then
+\(x-s_\beta x\in X\cap\R\beta=\Z\beta\)
+for \(x\in X\). These are precisely the
+integrality and reflection axioms. Edge directions
+span \(U\); the root system is finite and
+\(\Gamma\)-invariant. It need not be the actual
+root system of \(H\).
+
+Decompose \(\Psi\) into irreducible components
+on orthogonal spaces \(U_j\), of ranks \(q_j\),
+with Weyl groups \(R_j\). The orbit property and
+\(R=\prod_j R_j\) give a literal Cartesian
+description of the vertex set:
+\begin{equation}\label{eq:cartesian}
+  S=z+\Big\{\sum_j u_j: u_j\in S_j
+                  \text{ independently}\Big\},\qquad
+             S_j=R_j\lambda_j ,
+\end{equation}
+where each \(\lambda_j\) is a nonzero dominant
+point of its local orbit. These projections need
+not themselves be elements of \(X\). We will
+assemble genuine vertices using
+\eqref{eq:cartesian}. The group \(\Gamma\)
+permutes the components and their projected
+orbits.
+
+\subsection{Separating local diagram symmetries}
+
+Fix a component of rank \(q\), Weyl group \(R_0\)
+and orbit \(A=R_0\lambda\), where \(\lambda\ne0\)
+is dominant. Let \(\Theta\) be the subgroup of
+diagram automorphisms fixing \(\lambda\).
+All root system isometries preserving \(A\) are
+\(R_0\rtimes\Theta\): after moving the positive
+chamber back, a symmetry fixes its unique
+dominant orbit vertex. For a dominant \(v\),
+it is enough that no nonidentity element of
+\(\Theta\) fix \(v\), since two dominant members
+of the same Weyl orbit coincide.
+
+We construct \(T_0\le2q-2\) and for every
+integer \(t\ge T_0\) a dominant sum
+\(v(t)\) of \(t\) points of \(A\) such that
+\[
+ \Stab_{R_0\rtimes\Theta}v(t)\subseteq R_0,\qquad
+                     \|v(t+1)\|>\|v(t)\|.
+ \tag{10}
+\]
+All constructions satisfy \(v(t+1)=v(t)+\lambda\).
+The norm inequality then follows from
+\((v(t),\lambda)\ge0\): the dominant pairing
+with \(v(t)\) is maximal at \(\lambda\) on
+the orbit, whose average is zero.
+
+If \(\Theta=1\), choose \(T_0=0\) and
+\(v(t)=t\lambda\). Otherwise by the classification
+of reduced irreducible root systems \cite[Ch.~VI]{Bourbaki} the only
+possibilities are in simply laced \(A_q,D_q,E_6\).
+Except for \(D_4\) the nontrivial group is an
+involution; the subgroup fixing the \(D_4\) labels
+is trivial, of order two, or the full
+permutation group of the three leaves.
+
+Let the involution be \(\theta\). Write
+\(a_i=\langle\lambda,\beta_i^\vee\rangle\) for
+the simple labels and choose a shortest diagram
+path \(i_0,\ldots,i_h\) from the positive-label
+set to a node moved by \(\theta\).
+One has \(a=a_{i_0}>0\), all later labels
+on the path zero, and all nodes before the last
+are fixed by \(\theta\). For a path of length
+zero these statements retain their meaning.
+Successively reflecting along this path in the
+simply laced tree gives the orbit points
+\[
+ y_j=s_{i_j}\cdots s_{i_0}\lambda
+       =\lambda-a\sum_{u=0}^j\beta_{i_u},
+                          \quad 0\le j\le h .
+\]
+At each new node its current positive label
+is \(a\), contributed by its one preceding
+neighbor. Set
+\[
+ \begin{split}
+ v(t)&=(t-h-1)\lambda+\sum_{j=0}^h y_j\\
+     &=t\lambda-a\sum_{u=0}^h(h+1-u)\beta_{i_u},
+                           \quad t\ge h+2 .
+ \end{split}
+\]
+The first path label is \((t-h-2)a\), and
+subsequent path labels are zero by second
+differences; off the path labels only increase
+relative to \(t\lambda\). Thus it is dominant.
+The last correction root is moved to a node
+outside the path, so the correction is not
+fixed by \(\theta\). This gives (10) with
+\(T_0=h+2\le q+1\le2q-2\) for \(q\ge3\);
+in \(A_2\), both nodes are moved, so \(h=0\).
+
+For full \(D_4\) leaf permutations write \(o\)
+for the central node and \(i,j,k\) for the
+leaves. Their common label at \(\lambda\)
+is \(a\).
+If \(a>0\), take
+\(v(t)=t\lambda-a\beta_i-2a\beta_j\) for
+\(t\ge4\). Replace three of the \(t\) copies
+by one \(s_i\lambda\) and two
+\(s_j\lambda\). The leaf labels
+\((t-2)a,(t-4)a,ta\) are distinct and
+nonnegative, and the central label increases.
+If \(a=0\), the central label \(c\) is positive.
+Take
+\[
+ v(t)=t\lambda-4c\beta_o-c\beta_i-2c\beta_j
+                                       \quad(t\ge5).
+\]
+Use \(t-4\) copies of \(\lambda\), one
+\(s_o\lambda\), one \(s_i s_o\lambda\) and
+two \(s_j s_o\lambda\). The central label
+is \((t-5)c\) and the three leaf labels are
+\(2c,0,4c\). This gives dominance and breaks
+all leaf permutations. Both thresholds are
+at most \(2q-2=6\). The construction of (10)
+is complete.
+
+\subsection{Padding to one actual tensor degree}
+
+Every local orbit has a zero sum of some
+positive length \(p_0\le2q\), repetitions
+allowed. Here are the cases, including those
+where the orbit is not self-opposite.
+If the full diagram group is trivial, negation
+lies in \(R_0\) and an opposite pair works.
+In \(A_q\) use the \(q+1\) cyclic shifts in
+the coordinate space of sum zero. In \(D_q\)
+for even \(q\) use opposite pairs; for odd
+\(q\), the even signed permutation
+\[
+ (x_1,x_2,x_3,\ldots,x_q)\longmapsto
+                       (-x_2,x_1,-x_3,\ldots,-x_q)
+\]
+has \(1+g+g^2+g^3=0\).
+For \(E_6\) the bipartite Coxeter element \(C\)
+satisfies \(1+C^4+C^8=0\).
+Explicitly the incidence matrix between the two
+parts of the diagram (the branch point and
+two distant tips on one side) may be taken as
+\(B=\left(\begin{smallmatrix}1&1&1\\1&0&0\\0&1&0\end{smallmatrix}\right)\).
+The two products of commuting reflections in
+simple-root coordinates act by
+\((x,y)\mapsto(-x+By,y)\) and
+\((x,y)\mapsto(x,-y+B^{\mathsf T}x)\).
+Their product in one order has blocks
+\[
+ C=\begin{pmatrix}
+ BB^{\mathsf T}-I&-B\\B^{\mathsf T}&-I
+ \end{pmatrix}.
+\]
+Its characteristic polynomial is
+\((T^2+T+1)(T^4-T^2+1)\), dividing
+\(T^8+T^4+1\); hence the stated identity.
+Use \(\lambda,C^4\lambda,C^8\lambda\).
+Each listed length obeys the required bound.
+
+Consider one orbit of \(b\) components under
+\(\Gamma\), each of rank \(q\). Transport the
+same construction, norm and local model to
+these components. Set \(d=2s-2\), for \(s\ge1\).
+Since
+\[
+ T_0+(b-1)p_0\le 2q-2+2q(b-1)
+                    =2bq-2\le d ,
+\]
+assign the local counts
+\(t=d,d-p_0,\ldots,d-(b-1)p_0\) to the
+components. Their (10) vectors have distinct
+norms. Pad each chosen local list to exactly
+\(d\) entries with copies of its zero sum.
+Do this for every component orbit.
+
+Line up all lists of length \(d\); at each
+position add the local entries and \(z\).
+Equation \eqref{eq:cartesian} makes each of
+these positions one actual vertex of the
+mother. Let \(x\) be their total (the empty
+sum if \(d=0\)). A \(\gamma\) fixing \(x\)
+preserves each component: within each
+permutation orbit the projected vectors
+have pairwise different norms. Its action
+locally belongs to \(R_j\) by (10), and it
+fixes \(z\). Hence \(\Gamma_x\subseteq
+R\subseteq W\). By \eqref{eq:prv} the
+actual constituent \(L(x^+)\) occurs in
+\(V^{\otimes d}\), and \eqref{eq:stab}
+establishes separation. The crucial common
+degree is obtained by summing genuine mother
+vertices; neither projected weights nor
+barycenters are adjoined as artificial factors.
+
+\subsection{Exact irreducible lower family}
+
+Let \(s\ge1\), and let \(H\) be the image of
+\(\mathrm{SL}_2^s\) on
+\(V=U_1\boxtimes\cdots\boxtimes U_s\), the
+external tensor of the standards. The kernel
+of the covering group action consists of the
+central signs with product one: if a tensor
+of invertible matrices is the identity, each
+matrix is scalar. Thus \(V\) is faithful
+and irreducible on \(H\). In covering coordinates
+\[
+ X=\{(x_1,\ldots,x_s)\in\Z^s:
+                  x_i\equiv x_j\bmod 2\ \text{for all }i,j\}.
+\]
+The signed permutations preserve the actual
+lattice and the weight multiset of all sign
+vectors. Take them for \(\Gamma\), with
+\(W\) the independent signs.
+In mixed degree \(d\), self-duality makes
+the tensor equivalent to the positive power.
+By the \(\mathrm{SL}_2\) tensor rule, the
+available labels in each factor are
+\(d,d-2,\ldots,d\bmod2\). Their choices
+are independent, all with the correct common
+parity and hence descending through the
+kernel. Separation requires distinct labels,
+and this condition suffices because the
+coordinate maxima of the character determine
+the labels. Thus their number of available
+values, \(\lfloor d/2\rfloor+1\), must be
+at least \(s\). The first possible degree
+is \(2s-2\), attained by the label tuple
+\(0,2,\ldots,2s-2\). This proves exact
+sharpness and explains the importance of
+the central quotient and common positive degree.
+
+\section{Geometric and coefficient-field boundaries}
+
+There is a genuine weight-zero arithmetic
+realization of the sharp rank example. Choose
+elliptic curves \(A_i\) with CM by pairwise
+distinct imaginary quadratic fields \(K_i\).
+Over one finite normal number field \(L/\Q\)
+take all these curves and endomorphisms
+defined and \(K_i\subset L\). Such curves
+exist by classical complex multiplication \cite{CM}.
+In \(U_{i,\ell}=H^1_{\rm et}(A_{i,\bar L},\Q_\ell)\),
+choose a nonzero trace-zero CM endomorphism
+\(\alpha_i\) in the rational endomorphism
+algebra. Its square is a nonzero rational
+scalar. On \(\operatorname{End}(U_{i,\ell})\)
+the operator
+\[
+             \frac{1-\operatorname{Ad}(\alpha_i)}2
+\]
+is an idempotent over \(\Q_\ell\), given by
+the same algebraic correspondences at all
+coefficient primes. After splitting the
+CM action, let the two one-dimensional
+constituents of \(U_{i,\ell}\) be
+\(a_i,b_i\). The idempotent image \(V_i\)
+has precisely the characters
+\(\chi_i=a_i/b_i\) and \(\chi_i^{-1}\).
+It is a genuine rational compatible pure
+weight-zero submodule of the Tate-twisted
+\(H^2\) of \(A_i\times A_i\), using the
+Künneth piece and the polarization.
+The trace of the two ratios at a good
+place is
+\((a_i+b_i)^2/(a_i b_i)-2\in\Q\)
+and their product is one, so their common
+polynomial is rational. The construction
+is not effective weight-one.
+
+We verify the joint monodromy, not just
+the individual rank-one characters.
+Fix one embedding into \(\overline\Q_\ell\).
+At every labelled embedding of \(L\), the
+Hodge--Tate weight of \(\chi_i\) is \(1\)
+or \(-1\), according to which embedding of
+\(K_i\) acts on the Hodge-filtration line.
+Indeed the CM eigenspaces and the differential
+of the endomorphism on the elliptic curve
+identify that line in de Rham cohomology;
+labelled de Rham comparison gives the same
+two labelled Hodge--Tate weights. Thus the
+resulting function on \(\Gal(L/\Q)\) is,
+up to a fixed sign, the quadratic character
+of the subfield \(K_i\). These functions
+are linearly independent over \(\Q\):
+distinct characters of a finite group are
+orthogonal. If any nonzero integral product
+\(\prod_i\chi_i^{n_i}\) had finite image,
+its Hodge--Tate weight at all these embeddings
+would be zero. Linear independence forces
+all \(n_i=0\). Therefore the algebraic
+monodromy of \(\bigoplus_i V_i\) over an
+algebraic closure of the coefficient field
+is the full product \(\Gm^r\), connected,
+on the indicated reciprocal coordinate weights.
+This applies at each coefficient prime.
+The signed permutation group is the full
+formal multiset symmetry, not claimed to be
+the arithmetic Galois image of this family.
+It proves sharpness of the algebraic
+stabilizer problem already in fixed pure
+geometric rational subquotients. It does
+not prove sharpness for a smaller, specified
+arithmetic quotient action.
+
+There is also a geometric-variation
+realization of the semisimple lower families.
+Over the ordered configuration space of \(s\)
+distinct points of a fine complex modular curve \cite{KatzMazur}
+of full level \(N\ge3\), pull back the universal
+elliptic family and take the product.
+The connected \(H^1\) monodromy is
+\(\mathrm{SL}_2^s\): the principal congruence
+group of each elliptic factor contains powers
+of both upper and lower unipotents, and one
+can move one point while fixing the others
+(removing finitely many points of a surface
+does not prevent representing its unpunctured
+fundamental-group loops).
+The free permutation action descends the
+product over the unordered configuration
+space, and the ordered cover is connected,
+so the full closure on the sum of the standards
+is the block product extended by all factor
+permutations. The Künneth piece in degree \(s\)
+with degree one from every factor is their
+external tensor. This permutation-stable
+piece descends as a local system; the grading
+sign of a permutation is scalar and does not
+affect the action on the torus. The connected
+weight lattice and common-degree constraint
+are exactly those of the lower family in
+Section~4. The irreducible rows under discussion
+are for the connected group, not their
+automatic extensions to the disconnected group.
+This variation argument is not a statement
+that every fixed number-field fiber realizes
+the full disconnected closure.
+
+In particular the bounds concern absolute
+constituents. A field-of-definition requirement
+can make separation impossible at every
+depth. For example a nonsplit norm-one
+quadratic torus over \(\Q\) has inversion
+as its coefficient Galois action on its lattice.
+Every rational representation has invariant
+character under inversion, while a geometric
+one-dimensional nonzero character does not.
+Thus it is not justified to demand a
+separating constituent rational over the
+original coefficient field. Multiplicity
+one of the constituent as a tensor summand
+and a rational projector require separate
+conditions as well.
+
+\section{The finite-depth interface to marked arithmetic}
+
+For reference, here is the exact transfer gate
+to the single-marker Frobenius-field application
+\cite{Marker}. Suppose a rational compatible
+geometric family on a connected number-field
+base has common actual marked connected
+groups \(H,V\) at its specified coefficient
+comparisons. For this arithmetic application
+take the \emph{full} symmetry group
+\(\Gamma=\operatorname{Aut}(X,M)\), not a
+chosen proper subgroup: an arbitrary
+same-spectrum torus comparison can induce
+any symmetry of the mother multiset.
+At a good place \(v\), let
+\(P_v\) be its rational mother polynomial
+and \(\Phi_v\) the group generated by its
+roots. Assume the pure geometric conditions
+giving a density-one set where evaluation
+of the common lattice on the reference
+Frobenius torus point \(t_v\) is an isomorphism
+\(X\longrightarrow\Phi_v\).
+Choose a separating \(U=L(\lambda)\) from
+a positive degree \(d\) as above, before
+choosing any Frobenius place.
+
+Then any other torus point with the same
+mother polynomial has its full lattice
+evaluation similarly isomorphic to
+\(\Phi_v\); composing evaluations gives
+an element \(\gamma\in\Gamma\). The finitely
+many equations
+\[
+             \ch U(\gamma t)=\ch U(t),
+                        \qquad\gamma\notin W,
+\]
+cut out proper closed sets on the torus
+by separation. Their Weyl-saturated image
+is a proper closed set in the conjugacy
+quotient, excluded by algebraic Chebotarev
+on the connected reference group.
+Outside this density-zero set, if the
+actual marker traces agree at another
+specified comparison, the two actual
+points are Weyl conjugate. Consequently
+all formal tensor characters and
+characteristic polynomials at these
+points agree simultaneously, for each
+fixed finite set of comparisons after
+their marker exceptions. There is no
+uniform claim over infinitely many
+coefficient primes and no assertion
+about every exceptional good place.
+
+For the weak-coefficient-field descent
+step of \cite{Marker}, assume additionally
+that the marker's cofinite reference traces
+lie in a finite field, as required there.
+The based datum and its identification
+with the true local \(H,V\) must already
+be available. The local coefficient
+actions preserving \(V\) permute the
+actual constituents of this \emph{one}
+positive word \(V^{\otimes d}\), so it
+suffices to impose the cofinite matched
+traces on this finite list for that step.
+Indeed the proof in \cite{Marker} iterates
+only the orbit of the marker under
+finitely many local comparison
+automorphisms, applying the same
+cofinite trace transport at each step;
+it never needs a trace-field assumption
+on arbitrary deeper rows. The finite
+normal closure argument there identifies
+the resulting minimal cofinite field and
+its faithful based action, and the
+relative Weyl-law hypotheses there
+remain necessary. If the finite-field input is instead obtained
+by all comparison embeddings plus strong
+cofinite reciprocity at the reference place,
+it is also enough to use this finite list.
+Indeed all the actual constituents of the
+one word have the same pure weight. Under
+reciprocity for each of these constituents
+at every comparison embedding at the
+reference prime, their normalized cuspidal
+labels with multiplicities form an
+isobaric sum with the same good mother-word
+polynomial. Isobaric strong multiplicity
+one \cite[Thm.~4.4]{JS}, then character
+uniqueness within this fixed pure weight,
+give simultaneous permutations of the
+algebraic cofinite trace profiles under
+each coefficient conjugation. To obtain
+one finite reference exceptional set,
+consider the closed subgroups of
+\(\Gal(\overline\Q/\Q)\) whose elements
+permute that finite list of profiles away
+from a specified finite set of places.
+Closedness follows from finitely many
+permutation alternatives and closed
+algebraic-number equality conditions.
+Their countable union covers the group
+by cofinite reciprocity. Baire gives one
+open subgroup. Choose finitely many coset
+representatives and enlarge the finite
+exception set for their profile
+equalities as well. On this common tail
+every Galois element permutes the profiles;
+the subgroup fixing all individual profile
+values is closed of finite index, hence
+open. Its finite fixed field contains
+all retained marker values. This is the
+finite-list coefficient argument, not
+a construction of a common marked group
+by bounded-depth reciprocity. This reduces the depth of
+the additional required trace marker to
+\(T_r\), or \(\max(0,2s-2)\) in the one-orbit
+case, not the hypothesis of a common
+actual marked group itself.
+
+In particular the present theorem does
+not prove that reciprocity for tensors
+through this depth alone constructs the
+common marked \(H,V\). It is not a
+substitute for the independent group
+identification, full character-algebra
+inputs used for the full regular intrinsic
+field, or all-place WD or Hodge--Tate
+comparisons. Nor is it a claim of a
+lowest arithmetic depth for every family:
+the full weight symmetry group can be
+strictly larger than the actual image
+of arithmetic comparison.
+
+\section{Conclusion}
+
+The rank and one-orbit estimates have
+matching examples on the actual character
+lattices. Their mechanism takes finite
+sums of genuine extremal weights and
+ensures the correct stabilizer of one
+irreducible character. They make no use
+of uncharged duals in the upper bounds,
+of artificial central weights, or of a
+permutation group on repeated occurrences
+instead of its effective lattice action.
+The depth problem is different in positive
+characteristic, where existence of a
+composition factor need not mean a
+direct summand. We have used characteristic
+zero throughout. The geometric and
+conditional comparison applications
+above keep the actual marked and
+coefficient hypotheses explicit.
+
+\begin{thebibliography}{9}
+\bibitem{Haines}
+T.~J. Haines, Structure constants for Hecke and
+representation rings,
+\emph{Int. Math. Res. Not.} 2003 (39), 2103--2119;
+Thm.~6.1
+in \href{https://arxiv.org/pdf/math/0304176}{arXiv:math/0304176v1}.
+\bibitem{Kaveh}
+K.~Kaveh, A remark on asymptotic enumeration of
+highest weights in tensor powers of a representation,
+\emph{Bull. Iranian Math. Soc.} 41 (2015), 639--646;
+\href{https://arxiv.org/pdf/1002.1984}{arXiv:1002.1984v2},
+Thm.~3.2, Cor.~3.5.
+\bibitem{Kumar}
+S.~Kumar, Proof of the Parthasarathy--Ranga Rao--Varadarajan
+conjecture, \emph{Invent. Math.} 93 (1988), 117--130.
+\bibitem{PRV}
+K.~R. Parthasarathy, R.~Ranga Rao and V.~S. Varadarajan,
+Representations of complex semi-simple Lie groups and Lie
+algebras, \emph{Ann. of Math.} 85 (1967), 383--429.
+\bibitem{Bourbaki}
+N.~Bourbaki, \emph{Lie Groups and Lie Algebras},
+Chapters IV--VI.
+\bibitem{Edmonds}
+J.~Edmonds, Matroids and the greedy algorithm,
+\emph{Math. Programming} 1 (1971), 127--136.
+\bibitem{CM}
+G.~Shimura and Y.~Taniyama, \emph{Complex Multiplication of
+Abelian Varieties and its Applications to Number Theory},
+Mathematical Society of Japan, 1961.
+\bibitem{KatzMazur}
+N.~M. Katz and B.~Mazur, \emph{Arithmetic Moduli of
+Elliptic Curves}, Princeton University Press, 1985.
+\bibitem{JS}
+H.~Jacquet and J.~A. Shalika, On Euler products and the
+classification of automorphic forms II,
+\emph{Amer. J. Math.} 103 (1981), 777--815, Thm.~4.4.
+\bibitem{Marker}
+\emph{A single irreducible trace marker for Frobenius
+splitting fields}, accompanying conditional working
+manuscript, 2027.
+\end{thebibliography}
+\end{document}

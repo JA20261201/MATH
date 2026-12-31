@@ -1,0 +1,1386 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=26mm]{geometry}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\C}{\mathbf C}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\F}{\mathbf F}
+\newcommand{\Gm}{\mathbf G_m}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\WD}{\mathrm{WD}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Frac}{\operatorname{Frac}}
+\newcommand{\rep}{\mathrm R}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tr}{\operatorname{tr}}
+\title{Marked probes and exact local transfer\\
+for connected monodromy representations}
+\author{}
+\date{1 January 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+Cofinite automorphic transfer can identify the absolute representation
+semirings of connected algebraic monodromy groups without identifying
+their actual ramified local parameters. We give conditions on a finite
+set of genuinely compatible marked probes which remove this additional
+local hypothesis. Their rational character subring gives one such
+condition, using the split Weil--Deligne Grothendieck ring rather than
+ordinary exact-sequence classes. Geometric spectral separation
+gives the exact universal all-depth local criterion, strictly
+weaker than ring generation: finite integral lattice tests
+detect exceptional torsion collisions, and an effective
+CM example separates the two tests. We then study effective weight-two edge
+tensor probes on a quotient of a product of type \(A_1\) groups. The
+individual adjoint classes belong to the rational probe ring exactly when
+the connected graph is nonbipartite, and all classes belong exactly
+when it is complete. Nonetheless, exact individual Weil--Deligne
+representations can be recovered outside this ring by a componentwise
+sum-and-product test. Once they have been recovered, a finite linear
+system of local quadratic self-twists characterizes all-depth
+determination for group-valued local parameters. Labelled Hodge
+cocharacters require no analogous finite central ambiguity. At a
+single unramified semisimple point we give an exact graph criterion
+without a generic denominator. The rank-one examples have genuine
+geometric effective probes; the sharp negative examples are local
+parameters, not failures of global geometric compatibility.
+\end{abstract}
+
+\section{Hypotheses and the cofinite interface}
+
+Let \(K\) be a number field. We work with finitely many distinct
+\emph{marked} probe rows \(V_j\) at a collection of coefficient
+comparisons. Each comparison has an algebraically closed
+characteristic-zero coefficient field, identified with a subfield of
+\(\C\) for the local data; in particular one may use embeddings of
+algebraically closed \(\ell\)-adic fields into \(\C\). The probes are
+actual semisimple Galois representations; their joint algebraic
+monodromy is connected reductive. They have common good Frobenius
+polynomials in a coefficient number field \(E\), at all the indicated
+good places away from the residue characteristics of the comparisons
+and the fixed bad support. We assume that the probes and the other
+actual rows under study are identified by a common connected reductive
+group \(H\) over an algebraically closed field of characteristic zero.
+Thus their true absolute representation labels, tensor products,
+duals and direct sums correspond. Being identified here means
+identified as algebraic representations of the group, not that the
+Galois maps or their local parameters have already been identified.
+
+At a target nonarchimedean place the additional strict-probe input,
+when invoked, is equality of the actual Frobenius-semisimplified
+Weil--Deligne representations of the given probes, including the
+nilpotent operator \(N\). At a labelled Hodge embedding the input is
+equality of the actual Hodge--Tate gradings of these probes. These are
+separate hypotheses. The statements concern targets at which the
+appropriate tensor functor is defined, including the genuinely
+potentially semistable setting if the residue and coefficient
+characteristics coincide. If only the good Frobenius polynomials are
+given, we claim only the corresponding good-place conclusions.
+
+Here is one precise conditional way to obtain the common group
+and label input, without supposing exact local reciprocity for the
+unknown constituents.
+
+\begin{proposition}[A cofinite reciprocity interface]\label{p:cofinite}
+Suppose the probes are pure, with fixed integral weights. Assume the
+following conditional transfer at each supplied coefficient
+comparison: every actual irreducible constituent of every tensor word
+in the probes and their duals has an associated unitary cuspidal
+automorphic representation of the relevant general linear group over
+\(K\), with its good local polynomial matching the constituent
+cofinitely, after the same positive real normalization by its pure
+weight. Assume the good polynomials of the marked probes agree
+cofinitely at all comparisons. Then the connected group and label
+identification required above exists.
+\end{proposition}
+
+\begin{proof}
+Label each constituent by its cuspidal representation and its pure
+weight. At a fixed comparison distinct actual irreducibles cannot have
+the same label: cofinite good polynomial equality and Chebotarev
+identify semisimple Galois representations. A tensor word and its
+dual are pure, with fixed weight, and their cofinite good polynomials
+are common by the marked probe hypothesis. Compare the isobaric sums of
+their attached cuspidal representations using the same weight
+normalization. Uniqueness of an isobaric sum from cofinite unramified
+data (Jacquet--Shalika \cite[Part II, Theorem 4.4]{JS}) identifies the
+actual multiset of labels, including repetitions. Every irreducible
+algebraic representation of the connected joint monodromy occurs in
+a tensor word in the probes and duals, since the direct sum of the
+probes is faithful. Thus for each comparison the union of word labels
+is the same set. For two constituents, tensoring their common
+cofinite Frobenius polynomials and applying the same isobaric
+uniqueness identifies the decomposition of their tensor product
+into labelled constituents. The dual operation is similarly
+identified. The resulting based representation-semirings
+isomorphism is induced by an isomorphism of connected reductive
+groups by Kazhdan--Larsen--Varshavsky
+\cite[Theorem 1.2]{KLV}, preserving each labelled probe.
+\end{proof}
+
+This is a strong, expressly conditional cofinite form of
+\(\GL_n\) reciprocity on \emph{true} constituents; it is not just
+potential automorphy, an assertion for regular constituents only,
+or reciprocity of an abstract formal motive. We never deduce
+actual ramified local parameters from the automorphic functional
+equation of an unverified local Euler factor. Nor do we need a
+common number field of definition for a Galois representation. If
+the group identification is known geometrically without this
+conditional input, the subsequent results are independent of
+reciprocity.
+
+\section{The rational character algebra of marked probes}
+
+Write \(T\) for a maximal torus of \(H\), \(X=X^*(T)\) for its
+character lattice, and \(W\) for the Weyl group. In the split
+group algebra let
+\[
+ B=\Q[X]^W=\rep(H)\otimes_\Z\Q.
+\]
+For the individually marked probes with weight multisets \(X_j\),
+assume their direct sum is faithful. Let \(A\subset B\) be the
+\(\Q\)-algebra generated by the coefficients of each probe's
+characteristic polynomial on \(T\), and by the inverses of their
+determinants. Thus
+\begin{equation}
+ A=\Q\big[\ch\Lambda^k V_j,\ (\det V_j)^{-1}:j,k\big].
+ \label{eq:A}
+\end{equation}
+The weights of the probes together generate \(X\) integrally:
+otherwise a nontrivial subgroup of \(T\) is in the joint kernel.
+The marking matters, since the single aggregate polynomial may
+have additional symmetries.
+
+\begin{theorem}[The marked quotient]\label{t:quotient}
+Set
+\[
+ \Gamma=\{u\in\operatorname{Aut}_{\Z} X:
+                 u(X_j)=X_j\text{ as multisets for every }j\},
+ \quad C=\Q[X]^\Gamma,\quad L=\Frac\Q[X].
+\]
+Then \(W\subseteq\Gamma\) is a finite inclusion, and
+\begin{equation}
+\begin{gathered}
+ \Q[X]\ \text{is finite over }A,\qquad
+ \operatorname{Gal}(L/\Frac A)=\Gamma,\\
+ \Frac B=L^W,\quad\Frac A=L^\Gamma,\quad
+ [\Frac B:\Frac A]=[\Gamma:W],\\
+ \overline A^{\,\Frac B}=B,\qquad
+ \overline A^{\,\Frac A}=C .
+\end{gathered}                                                    \label{eq:norm}
+\end{equation}
+Here the overlines denote integral closures in the specified
+fields. There exists \(a\in A\setminus\{0\}\) such that
+\(A[1/a]=C[1/a]\). Also \(A\) is the rational \(\lambda\)-subring
+generated by the marked probes and their duals. It is closed under
+Schur operations, but is not defined to be closed under taking
+arbitrary direct summands.
+\end{theorem}
+
+\begin{proof}
+Each weight monomial is integral over \(A\) by its probe polynomial,
+and its inverse is integral by the reverse polynomial using the
+invertible determinant. These monomials and inverses generate
+\(\Q[X]\). The field \(L\) is the splitting field of the marked
+probe polynomials over \(\Frac A\). An automorphism must permute their
+roots within each multiset; since those monomials generate \(X\)
+and all multiplicative relations are preserved, this is a lattice
+automorphism. Conversely any such lattice automorphism fixes \(A\).
+Characteristic zero gives separability, and the assertions about
+fixed fields follow. Both invariant rings are normal, finite over
+\(A\), and an element of their fraction fields integral over \(A\)
+is integral over those invariant rings. This gives the integral
+closure assertions. Choose \(a\) by clearing the denominators of
+a finite system of \(A\)-module generators for \(C\), inside
+\(\Frac A\). No normality of \(W\) in \(\Gamma\) is needed.
+
+The Adams operation \(\psi^m\) acts on a weight monomial by raising
+it to its \(m\)-th power. Applied to an exterior character of a
+probe it gives a symmetric polynomial in that probe's monomials,
+hence a polynomial in its exterior characters. It also preserves
+the inverse determinant subalgebra. As \(\psi^m\) is multiplicative
+and additive, it preserves \(A\); the Newton and Schur identities
+over \(\Q\) establish closure under the stated operations.
+Conversely exterior operations and duality supply all the displayed
+generators.
+\end{proof}
+
+The formal cover in this theorem is a marked version of the
+classical construction of Larsen--Pink \cite[\S\S4.1--4.7, 10.9]{LP}.
+In particular their single-probe torus automorphisms, the bad
+closed locus, the comparison of regular pairs and the Galois
+cover of semisimple-class varieties are established antecedents.
+We use the \emph{ring}, rather than just the function field or
+generic cover, to specify an exact local compatibility condition.
+
+\begin{theorem}[Two transfer gates]\label{t:transfer}
+Under the common label and exact good probe hypotheses of \S1:
+\begin{enumerate}
+\item If the full formal polynomial of a row has coefficients in
+\(C\), its good polynomial is common at all supplied comparisons
+where \(a\ne0\) on the common marked probe polynomials. One such
+\(a\) works simultaneously for \emph{all} these rows. In particular
+when \(\Gamma=W\), this holds at every tensor depth. The resulting
+common good locus has natural density one.
+\item A row with character in \(A\) has common polynomial at
+\emph{every} indicated good place. If the probes have the stated
+actual strict local Weil--Deligne data, so does that row. If they
+have common labelled Hodge data, the row has the corresponding
+common labelled Hodge grading. In particular if \(A=B\), these
+exact conclusions hold at all depths wherever the indicated
+probe hypotheses hold.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For the first assertion, each eligible coefficient is an element
+of \(C[1/a]=A[1/a]\), evaluated by the same rational expression
+in the probe coefficients. The denominator condition depends
+only on the probes. The proper conjugation-invariant closed
+locus \(a=0\) in a single reference monodromy has zero prime
+density by algebraic Chebotarev, since that monodromy is connected
+(cf.\ \cite[Lemma 1.1]{KS}). The conclusion is density one,
+not necessarily cofinite.
+
+For the second assertion, if \(\ch(U)\in A\), clear rational
+denominators in an expression for it in exterior generators.
+Then in the integral representation ring of \(H\)
+\begin{equation}
+          m[U]=\sum_b n_b[P_b],\qquad m>0,\quad n_b\in\Z,
+                                                              \label{eq:virtual}
+\end{equation}
+where \(P_b\) are actual tensor words in probe exterior powers
+and duals. Moving negative terms to the other side gives an
+actual direct-sum isomorphism, by semisimplicity, and the true
+group labels transport it to every comparison. For unramified
+polynomials, equality of multisets of eigenvalues on the two
+sides permits cancellation of \(m\) copies. Equivalently use
+the Newton identities and closure of \(A\) under Adams
+operations.
+
+For a strict local target, apply the tensor functor
+\(\WD^{\mathrm{F\text{-}ss}}\).
+It respects direct sums, tensor products, duals and exterior
+powers. Its \emph{split} Grothendieck group, which is free
+abelian on indecomposable isomorphism classes, is torsionfree.
+The common local data of each \(P_b\) permit cancellation
+of \(m\) in this group, giving the whole actual local
+representation including \(N\). The ordinary exact-sequence
+Grothendieck group would be inadequate, since a special
+Weil--Deligne string and the sum of its graded pieces can
+have the same ordinary class. For labelled Hodge gradings
+use the torsionfree free abelian group of graded dimensions
+separately at each embedding.
+
+If algebraic local probe models are given, their words have
+such models; a direct summand of a word over an algebraically
+closed extension has an algebraic model as well. Indeed all
+endomorphism equations base change, and any indecomposable
+of the finite-dimensional endomorphism category over an
+algebraically closed field stays indecomposable after extension:
+its endomorphism algebra has local quotient the base field and
+nilpotent radical. Krull--Schmidt then identifies the possible
+summands of the base-changed word. This does not require a
+common rational projector for the global constituent.
+\end{proof}
+
+\begin{remark}
+If \(\Gamma=W\), equality of fraction fields need not give
+\(A=B\). Take \(H=\Gm\) with one probe of weights \(2,3\).
+The lattice is generated, \(\Gamma=W=1\), and
+\(A=\Q[t^2+t^3,t^5,t^{-5}]\) is a proper subring of
+\(B=\Q[t^{\pm1}]\): \(t=\zeta\) and \(t=\zeta^{-1}\) for a
+primitive fifth root have identical probe spectra. Thus the
+density-one statement cannot in general be replaced by exact
+all-point recovery by birationality alone.
+For \(\Gamma>W\), the cover degree is a function-field degree,
+not an assertion of an actual incompatible Galois row.
+\end{remark}
+
+
+\subsection{Geometric separation and a universal local criterion}
+
+There is a sharper universal local criterion than equality \(A=B\):
+the marked quotient map
+\[
+                     T/W=\operatorname{Spec}B
+                  \longrightarrow\operatorname{Spec}A
+\]
+may separate all geometric points even when its coordinate
+subring is proper. In invariant theory this is the established
+notion of a geometric separating algebra
+(Dufresne \cite[Definition 2.1, Theorems 2.1--2.2]{Dufresne};
+Dufresne--Kraft \cite[Section 4]{DK}).
+We will say that the marked probes \emph{separate semisimple
+classes} if two distinct geometric points of \(T/W\) never
+have the same marked spectra.
+
+\begin{theorem}[Universal exact local separation]\label{t:separate}
+For a connected reductive group with jointly faithful marked
+algebraic probes, the following are equivalent.
+\begin{enumerate}
+\item The probes separate semisimple classes.
+\item For every pair of actual group-valued Frobenius-semisimple
+WD parameters at a fixed nonarchimedean characteristic-zero local field, equality
+of each full marked local WD representation implies equality
+of every algebraic row as a full WD representation.
+\item The same universal implication holds for the spectra
+of unramified semisimple parameters.
+\end{enumerate}
+If the first condition holds, under the hypotheses of
+\(\S1\) all good row polynomials are common at every supplied
+good place, not only on the generic open locus. With actual
+group-valued Hodge cocharacters and common labelled Hodge
+probe gradings, every row's labelled grading is also common.
+\end{theorem}
+
+\begin{proof}
+Use the standard product description of an actual
+group-valued WD parameter by \(W_v\times\SL_2(\C)\)
+as in \cite[\S1, p.~10]{KS} and \cite[\S3]{GGP}.
+Suppose the marked representations of two parameters
+\(P,P'\) are isomorphic. For every \(x\) in the product
+group their probe spectra agree. Pass to the semisimple
+parts of \(P(x),P'(x)\) in \(H\); an algebraic representation
+preserves multiplicative Jordan decomposition, hence
+each of the probe spectra is unchanged. Separation implies
+that these two semisimple parts are conjugate in \(H\).
+Consequently the character functions of every algebraic
+row on the \emph{whole} product group agree.
+
+The WD product description has finite Weil inertia,
+semisimple Frobenius and algebraic \(\SL_2\)-action.
+The resulting product representations are semisimple:
+decompose into the irreducible \(\SL_2\)-types with
+semisimple Weil coefficients. Equality of the whole
+characters identifies these coefficient representations
+and multiplicities, by ordinary character theory for
+semisimple modules. This is equality of the full actual
+WD rows, including inertia and the nilpotent operator.
+No implication of simultaneous conjugacy of the original
+group-valued parameters is asserted. Algebraic models of
+local rows, when the marked probes have algebraic models,
+are supplied by the direct-summand argument in
+Theorem \ref{t:transfer}.
+
+The implication from the second condition to the third
+is immediate. Conversely if separation fails, choose
+two semisimple elements from a collision. They are
+genuine unramified parameters upon assigning their
+values to the Weil Frobenius generator and taking
+trivial inertia and \(\SL_2\)-action. They have the same
+marked spectra, hence isomorphic marked WD rows, but a
+different true row character since \(B\) is spanned by
+full irreducible characters. This is a local counterexample,
+not a pair of globally geometric incompatible families.
+
+At a good place separation likewise determines the
+geometric semisimple class from the common probe values.
+Since these lie in \(E\), the unique quotient point is
+fixed by \(\operatorname{Gal}(\overline E/E)\), so evaluation of
+each full row character, including all exterior powers,
+lies in \(E\). For Hodge cocharacters, equality of the
+marked labelled gradings implies equality of the spectra
+at each scalar of their source \(\Gm\). Separation gives
+pointwise conjugacy of their semisimple values, hence
+equality of every row's full Laurent graded character.
+\end{proof}
+
+Thus geometric separation lies between exact ring
+generation and the purely generic condition
+\(\Gamma=W\). By the cited classical separating-algebra
+criterion the finite quotient map is radicial, i.e.\
+it is injective on geometric points. As it is finite
+and surjective it is a universal homeomorphism;
+in characteristic zero the residue fields do not
+extend. In this case \(B\) is the normalization of
+\(A\), and the normalization is subintegral.
+For instance if \(A\) is seminormal, separation
+forces \(A=B\). The theorem uses these notions
+only for their pointwise meaning, not a new
+normalization theorem.
+
+\subsection{A finite lattice test including exceptional torsion}
+
+Separation can be tested integrally from the full lists
+\[
+           X_j=(\chi_{j,1},\ldots,\chi_{j,n_j}),
+\]
+including repetitions. For each tuple of list
+permutations \(\pi=(\pi_j)\), define
+\[
+ M=X\oplus X,\qquad
+ L_\pi=\langle(\chi_{j,a},-\chi_{j,\pi_j(a)}):j,a\rangle
+                      \ \subset M.
+\]
+A pair of torus points has the same marked spectra
+precisely if it lies in some diagonalizable subgroup
+\(S_\pi=\operatorname{Hom}(M/L_\pi,\C^\times)\)
+of \(T\times T\). Indeed equality of the marked
+multisets is exactly equality under one such tuple
+of permutations, with these monomial relations.
+Let \(L_\pi^{\mathrm{sat}}\) be the saturation
+of the sublattice of \(M\). Each connected
+component corresponds to a character
+\[
+       \tau:L_\pi^{\mathrm{sat}}/L_\pi\longrightarrow
+                   \C^\times.
+\]
+The monomials in the saturated sublattice are
+constant with these prescribed values on that
+component, and every other monomial is
+nonconstant on its neutral torus.
+
+The convention \(w(t)(\chi)=t(w^{-1}\chi)\)
+gives the graph of \(w\) in \(T\times T\)
+the defining lattice
+\[
+          D_w=\{(-w^{-1}\chi,\chi):\chi\in X\}.
+\]
+The component labelled \(\tau\) is contained in
+that graph if and only if
+\begin{equation}
+ D_w\subseteq L_\pi^{\mathrm{sat}}
+ \quad\text{and}\quad
+ \tau\bigl((D_w+L_\pi)/L_\pi\bigr)=1.             \label{eq:smith}
+\end{equation}
+Here the image in the quotient on the left is
+taken only under the indicated inclusion. Each
+component is irreducible, so is contained in the
+finite union of Weyl graphs if and only if it
+is contained in one graph. We obtain a finite
+test for Theorem \ref{t:separate}: for every
+tuple of weight permutations and every component
+character \(\tau\), some \(w\in W\) must satisfy
+\eqref{eq:smith}. The saturations, finite torsion
+quotients and inclusions are calculated by
+integer Smith normal forms. This checks all
+lower-dimensional collision components, which
+the generic cover alone can miss. It is a
+specialization of the separating-variety problem
+to the marked weight-multiset equations, not a
+new theory of geometric separating invariants.
+
+\paragraph{Pure effective local sharpness.}
+If separation fails, a component of some
+\(S_\pi\) is not contained in any Weyl graph.
+It is a torsion translate of a torus: choose a
+splitting of the finitely generated abelian
+character group into its free and torsion
+parts. Its torsion points are Zariski dense.
+There is therefore a collision outside the
+Weyl graphs already consisting of torsion
+points.
+
+Suppose in addition that a central weight
+cocharacter \(\nu:\Gm\to Z(H)\) acts scalarly
+on each pure probe with weight \(w_j\ge0\)
+and a marked Tate character satisfies
+\(\mu(\nu(u))=u^2\). For a torsion collision
+the shared Tate value is a root of unity.
+Multiply both elements by the same central
+\(\nu(\zeta)\) with \(\zeta^2\) its inverse,
+then by \(\nu(\sqrt{q_v})\), where \(q_v\)
+is the residue cardinality. The resulting
+Frobenii have exact Tate value \(q_v\); their
+marked spectra are \(q_v^{w_j/2}\) times
+roots of unity, hence integral and pure in
+every embedding. Central translation
+preserves equality of the marked spectra and
+distinctness of the conjugacy classes.
+They have trivial inertia and \(\SL_2\)-factor.
+Every irreducible row of nonnegative central
+weight has the corresponding effective-pure
+spectra. Any separating row of negative
+weight can be multiplied by a sufficiently
+large positive Tate power without removing
+the discrepancy. This proves the sharp
+universal local separation criterion even
+under the given pure effective unramified
+spectral restriction. It does not construct
+globally geometric incompatible systems,
+or claim that every pure local parameter
+has a geometric realization.
+
+\paragraph{A strict effective-geometric improvement over the ring test.}
+For a torus coordinate \(t\), the probe
+\(2t\oplus t^{-2}\), meaning two copies of
+the first character, separates every pair
+of points: the spectrum
+\(\{t,t,t^{-2}\}\) determines \(t\) by its
+repeated root (also when all three coincide).
+But its exterior-character algebra and the
+whole torus ring are
+\[
+    A=\Q[2t+t^{-2},\,t^2+2t^{-1}],\qquad
+    B=\Q[t^{\pm1}].
+\]
+At \(t^3=1\) the derivatives of both
+generators vanish, hence so does the
+derivative of every member of \(A\).
+The function \(t\) has nonzero derivative.
+Thus \(A\ne B\) despite geometric separation.
+
+This configuration has actual effective
+geometric probes. Take a CM elliptic curve
+over a number field containing its CM field
+and endomorphisms, for example
+\(y^2=x^3-x\) over \(\Q(\sqrt{-1})\).
+Over split coefficient comparisons the
+\(H^1\)-characters \(a,b\) have opposite
+Hodge exponents on the two CM embeddings,
+and \(\mu=ab\) is the Tate character.
+Their joint neutral torus has rank two:
+any character relation \(a^m b^n\) of finite
+image would have all Hodge weights zero,
+forcing \(m=n=0\) by the two embeddings.
+These CM character systems have the
+usual known strict compatibility
+(cf.\ Milne \cite[Theorem 6.8]{Milne}).
+Use \(t=a/b\) as a coordinate, and the
+actual effective probes
+\[
+         \mu,\qquad
+         V=2a^3b\oplus b^4=\mu^2(2t\oplus t^{-2}).
+\]
+The second probe has ordinary effective
+weight four: \(a^3b,b^4\) are actual
+CM tensor summands of \(H^1{}^{\otimes4}\),
+obtained with the CM endomorphism
+projectors, and multiplicity two is
+formed by a direct sum. The first probe
+has ordinary effective weight two.
+The quotient torus's character lattice
+is freely generated by \(t,\mu\) (the
+corresponding sublattice of the
+\(a,b\) lattice has index two).
+Its marked and full rings are
+\[
+ \begin{split}
+ A_*&=\Q[\mu^{\pm1},2t+t^{-2},t^2+2t^{-1}],\\
+ B_*&=\Q[\mu^{\pm1},t^{\pm1}].
+ \end{split}
+\]
+Fixing the marked Tate coordinate,
+the repeated-root test separates the entire
+torus, and differentiation in \(t\) at
+fixed \(\mu\), \(t^3=1\), still proves
+properness. The genuine effective row
+\(a^2=\mu t\) does not belong to \(A_*\),
+yet the separation theorem recovers it
+at every indicated local target. The
+CM character compatibility is of course
+classical; this example distinguishes
+the two sufficient tests using actual
+effective geometry, not a new
+compatibility theorem for CM curves.
+
+\section{A few classical ring computations}
+
+For completeness, the standard probes of \(\GL_n\), \(\SL_n\),
+\(\mathrm{Sp}_{2g}\) and \(\SO_{2g+1}\) have \(A=B\).
+For \(\GL_n\) this is the symmetric Laurent polynomial theorem,
+and for \(\SL_n\) specialize the determinant to one, using
+exactness of finite-group invariants in characteristic zero.
+For the latter two classical groups write the nontrivial
+eigenvalues in pairs \(x_i,x_i^{-1}\), and let
+\(y_i=x_i+x_i^{-1}\). Their invariant ring is
+\(\Q[y_1,\ldots,y_g]^{S_g}\); the elementary coefficients of
+\(\prod_i(t^2-y_it+1)\) give the elementary polynomials in the
+\(y_i\) by a triangular recurrence. In odd orthogonal dimension
+first remove the known factor \(t-1\).
+
+For \(\mathrm{GSp}_{2g}\) with standard and separately marked
+multiplier \(\mu\), use the pairs \(x_i,\mu/x_i\) and
+\(y_i=x_i+\mu/x_i\) instead. The ring is
+\(\Q[\mu^{\pm1},y_1,\ldots,y_g]^{S_g}\), and the same recurrence
+applies to \(\prod_i(t^2-y_it+\mu)\).
+
+For \(\SO_{2g}\) (\(g\ge3\)) with only the vector probe,
+\(\Gamma\) is the signed permutation group whereas \(W\) allows
+only an even number of sign inversions. Here \(A=C\) and
+\[
+ B=C\oplus\Delta C,\qquad
+ \Delta=\prod_{i=1}^g(x_i-x_i^{-1}).
+\]
+Indeed the anti-invariant part under a single inversion
+is anti-invariant under every individual inversion, so is
+divisible by each \(x_i-x_i^{-1}\); after division the quotient
+is invariant. The two middle exterior characters have difference
+\(\pm\Delta\): in a split isotropic basis their alternating
+weight contributions are the difference of the choices of one
+weight from each reciprocal pair. Thus one additional strictly
+compatible middle constituent generates the whole ring in this
+case. With only the standard vector, exact transfer of the sum
+of an orientation pair is possible, without implying transfer
+of the two separate labelled constituents. These computations
+concern the indicated actual groups, not their covers with
+unfaithful standard representations.
+
+\section{Effective marked graph probes}
+
+Let \(G\) be a connected simple graph on \(r\ge3\) vertices.
+The effective group is
+\[
+ H_*=\big((\SL_2)^r/\diag\mu_2\big)\times\Gm .
+\]
+Write \(\mu\) for the second character and \(s_i\) for a
+covering \(\SL_2\) coordinate. Let \(U_i\) be its two-dimensional
+standard on the cover, \(y_i=\ch(U_i)\). Neither \(U_i\)
+nor \(y_i\) is by itself a representation of the quotient.
+The true labelled effective rows are
+\[
+ E_{ij}=\mu\otimes U_i\otimes U_j,\qquad
+ B_i=\mu\otimes\operatorname{Sym}^2 U_i .
+\]
+The supplied probes are \(\mu\) and \(E_{ij}\) for \(ij\in G\),
+each separate. In arithmetic, \(\mu=\Q_\ell(-1)\);
+their weights are two. The character algebra of \(H_*\) is
+\[
+ B_*=\Q[\mu^{\pm1}]\otimes
+                  \Q[y_1,\ldots,y_r]^{y\mapsto-y}.
+\]
+Indeed the irreducible characters of the covering factors
+are Chebyshev polynomials of the indicated degree and parity;
+precisely the product characters of even total degree descend.
+The even-parity ring is generated by the squares and all
+pair products.
+
+The marked edge character and its exterior square are
+\[
+ \ch E_{ij}=\mu y_i y_j,\qquad
+ \ch\Lambda^2 E_{ij}=\mu^2(y_i^2+y_j^2-2);
+\]
+its exterior cube character is \(\mu^3 y_i y_j\) and its
+determinant is \(\mu^4\). Thus the actual marked subring is
+\begin{equation}
+ A_*=\Q[\mu^{\pm1}]\otimes
+             \Q[y_i y_j,\ y_i^2+y_j^2:ij\in G].                 \label{eq:graph}
+\end{equation}
+The separate genuine Tate probe is not a negative Tate
+normalization of the supplied geometric tensors.
+
+\begin{theorem}[Three distinct graph gates]\label{t:graph}
+For the effective marked graph:
+\begin{enumerate}
+\item \(\Gamma=W\) in Theorem \ref{t:quotient}, so the generic
+good-place transfer is all-depth.
+\item The individual \(B_i\) all belong to \(A_*\) if \(G\)
+is nonbipartite, and none belongs to \(A_*\) if \(G\) is bipartite.
+One additional actual compatible \(B_i\) generates all
+individual \(B_j\).
+\item \(A_*=B_*\) if and only if the graph is complete.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For the first assertion use the torus lattice
+\[
+ X=\{(a_i)\in\Z^r:\ \sum_i a_i\text{ even}\}
+                   \oplus\Z\mu.
+\]
+The edge weights after subtracting \(\mu\) are
+\(\{\pm e_i\pm e_j\}\).
+Together these generate the even-sum lattice:
+the edge differences generate the sum-zero lattice by graph
+connectivity, and one edge sum has total sum two. As the
+separate Tate weight is fixed, a multiset automorphism preserves
+every edge plane in the rational span of the \(e_i\).
+At a vertex of degree at least two, intersect two incident
+edge planes to recover its coordinate line. Every leaf is
+adjacent to a nonleaf (as \(r\ge3\)). On its incident plane,
+an automorphism preserving the four square weights is a signed
+coordinate permutation; fixing the nonleaf line then fixes
+the leaf line too. Thus the group is exactly the independent
+inversions \(e_i\mapsto\pm e_i\), the Weyl group.
+
+In the second assertion, divide out the independent Laurent
+Tate variable. The degree-two part of the homogeneous
+subalgebra in \eqref{eq:graph} is spanned by edge products
+and the edge sums of squares. The square part is the span
+of the unoriented incidence vectors \(e_i+e_j\).
+Its orthogonal complement consists of vectors satisfying
+\(v_i+v_j=0\) along all edges. By connectivity this is zero
+in the presence of an odd cycle, and in the bipartite case
+is the line of opposite signs on the two shores, with no
+coordinate zero. Consequently all squares, or none, belong
+as claimed. Since \(\ch B_i=\mu(y_i^2-1)\), the condition
+is the same for the individual \(B_i\). With one known
+square, subtraction from the incident sums along paths
+supplies all others. In a complete graph all squares and
+all pair products are supplied, while for a missing edge its
+pair monomial cannot lie in this homogeneous degree-two
+space. This gives the last assertion.
+\end{proof}
+
+\paragraph{Actual geometric examples.}
+Choose \(r\) pairwise geometrically nonisogenous non-CM elliptic
+curves over \(\Q\).
+For instance choose rational nonintegral \(j\)-invariants
+with denominators at distinct sole rational primes. A CM
+\(j\) is integral, and geometric isogeny preserves potential
+good reduction versus potential multiplicative reduction.
+Serre's open image theorem \cite{Serre}, Faltings'
+isogeny theorem \cite{Faltings}, and simple-ideal Goursat
+give the joint algebraic group
+\[
+ J=\{(g_i)\in\GL_2^r:\det g_i=\mu \text{ for all }i\}.
+\]
+Indeed the neutral derived group projects onto each \(\SL_2\);
+a diagonal tie between any two factors would make their
+standards equivalent up to a finite twist after finite
+restriction, since their squared scalar characters are
+the same common determinant. This contradicts geometric
+nonisogeny by Faltings. The center projects onto the
+common determinant and the resulting group \(J\) is
+connected. The faithful marked edge-plus-Tate quotient of
+\(J\) is \(J/\diag\mu_2\): an invertible tensor product
+equal to the identity forces both factors scalar, and
+determinant one and edge connectivity force a common sign.
+Under \(g_i=t s_i\), \(\mu=t^2\), the covering
+\((\SL_2)^r\times\Gm\) has kernel generated by
+\(((-I)_i,-1)\) for \(J\); quotienting by the common sign
+then gives exactly \(H_*\). Thus the actual untwisted
+\(H^1_i\otimes H^1_j\), the effective Tate row and
+\(\operatorname{Sym}^2 H^1_i\) realize the representations
+above. Their local probe compatibilities may be taken
+where the usual \(H^1\) strict data hold. These curves
+already have known individual compatible \(H^1\), so this
+illustrates the geometric group and effective probes,
+not a new failure or a new proof of strict compatibility
+for elliptic curves.
+
+\section{Bipartite graphs: exact local rows beyond the ring}
+
+At a fixed target place compare actual
+Frobenius-semisimplified WD rows of the reference and
+comparison systems, using the same labelled group and
+Tate character \(\mu\). Assume the genuine edge WD
+representations agree. The proof uses the two actual
+algebraic isomorphisms
+\begin{align}
+ \Lambda^2 E_{ij}&\simeq\mu\otimes(B_i\oplus B_j),\\
+ E_{ij}\otimes E_{ij}&\simeq (B_i\otimes B_j)
+           \oplus \mu\otimes(B_i\oplus B_j)\oplus\mu^2.
+\end{align}
+Thus in the split WD ring at the target, putting \(b_i=[B_i]\)
+and \(b_i'=[B_i']\), we have for every edge
+\begin{equation}
+       b_i+b_j=b_i'+b_j',\qquad b_i b_j=b_i'b_j'.                \label{eq:sumprod}
+\end{equation}
+These are full split-class equations, not equations only
+for Frobenius traces. A nonbipartite graph gives every
+individual row by the first equations, as before.
+For a bipartition \(G=L\sqcup R\), those same equations
+give one common virtual class \(d\) with
+\[
+       b_i'=b_i+d\ (i\in L),\qquad b_j'=b_j-d\ (j\in R).
+\]
+The product identities become
+\begin{equation}
+            d(b_j-b_i-d)=0 \quad (ij\in G,\ i\in L).           \label{eq:zero}
+\end{equation}
+The split local ring can have zero divisors, so global
+cancellation of the displayed factor is not justified.
+
+\begin{proposition}[Positive local classes]\label{p:positivity}
+Write \(d=d_+-d_-\) in the free basis of indecomposable
+WD isomorphism classes, with disjoint positive supports.
+Then \(d_-\) is a direct summand common to every reference
+row on \(L\), and \(d_+\) common to every reference row on
+\(R\). Their dimensions agree. In particular if either
+shore's common indecomposable intersection is zero, all
+individual WD rows agree. The same conclusion holds when
+the two intersections are each supported only on the same
+single indecomposable class.
+\end{proposition}
+
+\begin{proof}
+Positivity of actual WD classes on each shore gives the
+inequalities on the corresponding indecomposable
+multiplicities. Equality of the fixed ranks gives the
+dimension equality. If one summand is zero, both are zero.
+In the last case disjoint support of \(d_+\) and \(d_-\)
+forces the same conclusion.
+\end{proof}
+
+All candidate positive rank-three classes satisfying
+\eqref{eq:sumprod} can in fact be listed finitely:
+choose a rank-three summand of one known edge sum,
+propagate by the first equations, then test positivity
+and product equations. This does not assert every
+candidate arises from a genuine global Galois system.
+It is a useful local test even if the rational ring
+lacks every individual \(b_i\).
+
+\begin{theorem}[A componentwise full WD gate]\label{t:components}
+Use the product description of Frobenius-semisimple
+WD parameters by \(W_v\times\SL_2(\C)\), where \(W_v\)
+is the local Weil group. Let \(M_0\) be the Zariski closure
+of the combined reference \(W_v\)-image, using the
+restrictions of the reference \(B_i\) to \(W_v\times\{1\}\).
+Write \(f_i\) for the full character functions of the
+reference rows on \(M_0\times\SL_2\).
+
+Call a component of \(M_0\times\SL_2\) ambiguous if
+all \(f_i\) on \(L\) are identical on it, all \(f_j\) on
+\(R\) are identical on it, and these two common functions
+are different there. If there is no ambiguous reference
+component, every individual actual full WD row agrees
+with the reference. In general the only possible
+character discrepancies are componentwise exchanges of
+the two shore functions above an ambiguous component.
+\end{theorem}
+
+\begin{proof}
+Recall the standard product description of WD
+\cite[\S3, p.~8]{GGP}: it has finite inertia and
+semisimple Frobenius on \(W_v\), and algebraic
+\(\SL_2\)-action. The passage to ordinary \((r,N)\)
+uses
+\[
+ r(w)=P\big(w,\diag(|w|^{1/2},|w|^{-1/2})\big),
+ \qquad N=dP(e_+),
+\]
+with \(e_+\) the raising operator in the second factor.
+Thus the product description is tensor-compatible and
+remembers the nilpotent operator. Equivalently, every
+indecomposable special string is the tensor product
+of an irreducible Weil representation with an algebraic
+\(\SL_2\) symmetric power in this normalization.
+The full characters distinguish these semisimple
+product representations, and hence their WD classes,
+by character theory on \(W_v\) on each \(\SL_2\)-type.
+
+Let \(M\) be the joint \(W_v\)-image closure of both
+tuples of representations. Its projection to \(M_0\)
+is onto. Both groups have neutral tori: the joint
+inertia image is finite and a fixed positive power
+of the semisimple Frobenius centralizes it, with
+diagonalizable cyclic closure of finite index.
+The projection induces a surjection on neutral
+components, since its image is closed and the
+total map is surjective with finite component groups.
+Every component of \(M\times\SL_2\) therefore maps
+onto a component of \(M_0\times\SL_2\).
+
+Write \(g_i\) for comparison characters on \(M\times\SL_2\),
+and still \(f_i\) for pullbacks. The split-class equations
+\eqref{eq:zero} imply equations of regular functions
+on every component of this group. Such a component is
+an irreducible variety and its coordinate algebra is
+a domain. On a component the character of \(d\)
+either vanishes identically, giving equality of all
+the rows there, or can be cancelled in \eqref{eq:zero}.
+In the latter event \(f_j-f_i=d\) on every incident edge.
+Connectivity then makes the reference characters
+constant within each shore as functions on this
+component, and \(g_i=f_R\) for \(i\in L\),
+\(g_j=f_L\) for \(j\in R\). The nonzero \(d\) means
+\(f_L\ne f_R\). Surjectivity onto its reference
+component ensures this comes from an ambiguous reference
+component. If none exists, equality holds on every
+component, hence on the full product group of WD
+characters. This is equality of actual WD types including
+inertia and \(N\).
+\end{proof}
+
+This is not a claim that each choice of exchanging
+functions independently across components is a positive
+character of the entire group. The test is sufficient,
+even if further arithmetic or positivity conditions
+would eliminate some of the potential exchanges.
+
+\paragraph{Two inspectable certificates.}
+If a shore contains a single length-three special
+string with a one-dimensional Weil coefficient and
+another reference row on that same shore has \(N=0\), their characters
+differ on every component: the highest
+\(\SL_2\)-character has a nonvanishing one-dimensional
+Weil coefficient in the former and is absent in the
+latter. This happens for a multiplicative versus
+good elliptic symmetric square. Positivity also
+detects this example directly.
+At an unramified good place, suppose one reference
+row on a shore has one eigenvalue whose class modulo
+roots of unity occurs just once in that row and is
+absent from the other reference row on the same
+shore. The corresponding weight of the joint cyclic
+neutral torus is then present only in the former:
+two eigenvalues give the same neutral-torus
+character precisely when their ratio is a root
+of unity. Its multiplicity one ensures a nonzero
+coefficient on every component. Again no component
+is ambiguous. This is a per-place sufficient
+condition in terms of reference local data, not an
+assertion that it holds at all primes.
+
+\paragraph{Potential and Hodge comparisons.}
+After a common finite local extension killing the
+finite Weil inertia of both tuples, enlarge the residue
+degree so the torsion of the finitely generated group
+of their remaining Frobenius eigenvalues is killed by
+taking powers. The resulting joint Weil closure is
+a connected torus. The same domain argument gives
+equality or a single whole-shore exchange on that
+extension. It does not recover original inertia;
+Theorem \ref{t:components} is a different sufficient
+test without base extension.
+
+At a labelled Hodge embedding the same equalities
+\eqref{eq:sumprod} hold for graded characters in the
+domain \(\Z[t^{\pm1}]\). It follows that all individual
+Hodge characters agree, except possibly for a whole-shore
+exchange when all the reference Hodge characters are
+constant on each of the two shores and these constants
+are different. Any within-shore heterogeneity or one
+known individual grading therefore gives the exact
+individual result. This uses actual labelled Hodge
+probe data, not just bounds on Hodge weights.
+
+\section{Central self-twists and all-depth local transfer}
+
+Even with all individual adjoints recovered, the
+incomplete graph need not generate the full ring.
+We now give a local all-depth criterion in terms of
+genuine group-valued parameters, not merely their
+formal eigenvalue multisets.
+
+Let \(P,P'\) be two actual local
+\(H_*\)-valued Frobenius-semisimple WD parameters,
+in the form
+\[
+            P,P': W_v\times\SL_2(\C)\longrightarrow H_*(\C).
+\]
+Their restrictions to each true row are the given
+local WD objects. Group-valued parameters are supplied
+by the usual local tensor formalism for true
+Galois representations
+(cf.\ Kret--Shin \cite[\S1, p.~10]{KS}, citing
+Gross--Reeder \cite[\S2, Proposition 2.2]{GR}).
+Alternatively this is an explicit hypothesis on the
+actual local parameters; our subsequent algebraic
+criterion applies to any such pair. It is not
+asserted that arbitrary incompatible geometric
+global systems admit a common group or comparison.
+
+Suppose \(\mu\) agrees and each effective \(B_i(P)\)
+and \(B_i(P')\) agree as full WD types. This holds, for
+example, under the hypotheses of Theorem
+\ref{t:components} or for nonbipartite marked graphs.
+Dividing \(B_i\) by the shared Tate character gives
+the determinant-one adjoint representation identifying
+\(\PGL_2\) with \(\SO_3\).
+
+\begin{lemma}[Finite central ambiguity]\label{l:align}
+After conjugating \(P'\) by an element of \(H_*\),
+\[
+          P'(x)=z(x) P(x),\qquad
+          z:W_v\longrightarrow
+                   Z=(\mu_2)^r/\diag\mu_2
+\]
+is a continuous homomorphism. It is trivial on the
+algebraic \(\SL_2\) factor, and may be represented by
+a tuple of quadratic characters \((z_i)\) modulo
+simultaneous addition of one quadratic character.
+\end{lemma}
+
+\begin{proof}
+First, a \(\GL_3\) intertwiner \(A\) between two maps
+into \(\SO_3\) may be taken orthogonal: \(A^{\mathsf T}A\)
+is invertible, symmetric and commutes with the source
+image. Its polynomial square root exists over \(\C\)
+by the truncated Taylor series at each nonzero
+eigenvalue, combined by interpolation. This square
+root \(B\) is symmetric and commutes with the source
+image. Therefore \(AB^{-1}\) is an orthogonal
+intertwiner. Its determinant can be changed to
+one by multiplying by the central \(-I\) in
+dimension three. This argument does not require
+irreducibility of the local rows.
+
+Lift the tuple of resulting \(\SO_3\)-conjugacies
+through the complex surjection
+\[
+        (\SL_2)^r/\diag\mu_2\longrightarrow(\PGL_2)^r
+\]
+and conjugate \(P'\). The projections and the common \(\mu\) then
+agree pointwise. Thus the ratio belongs to the finite
+central kernel \(Z\), and centrality makes it a
+homomorphism. Connectedness of the algebraic
+\(\SL_2\) makes it trivial there. The finite binary
+quotient has a section identifying it with tuples of
+signs having last coordinate one. This section is a
+group homomorphism, giving the claimed quadratic
+tuple without any lifting obstruction.
+\end{proof}
+
+Let \(D_v=\Hom_{\mathrm{cont}}(W_v,\mu_2)\), written
+additively as an \(\F_2\)-vector space. Here \(K_v\) is a finite extension of a \(p\)-adic field
+of characteristic zero. Local class field theory makes
+\(D_v\) finite dimensional, including in residue
+characteristic two: it is the dual of
+the finite square-class group \(K_v^\times/K_v^{\times2}\).
+For every pair of vertices, including missing edges,
+define a subspace from the \emph{reference} parameter,
+\[
+ S_{ij}=\{\xi\in D_v:
+         E_{ij}(P)\otimes\xi\simeq E_{ij}(P)\}.
+\]
+The isomorphism here is full WD isomorphism, not just
+equality of its Euler factor. These are subspaces
+because self-twists form a subgroup. They may be
+tested on the actual reference pair rows, even
+when those extra pairs are not supplied as globally
+compatible probes. In the finite space
+\(D_v^r/\diag D_v\) let
+\begin{align*}
+ U_G&=\{z:z_i+z_j\in S_{ij}\text{ for }ij\in G\},\\
+ U_{\mathrm{all}}&=\{z:z_i+z_j\in S_{ij}
+                                      \text{ for every }i<j\}.
+\end{align*}
+
+\begin{theorem}[Exact local all-depth criterion]\label{t:central}
+Fix the reference group-valued WD parameter \(P\).
+Among all such local parameters having the same
+multiplier, the same individual adjoint WD rows,
+and the same marked edge WD rows, all algebraic
+\(H_*\)-rows are determined if and only if
+\begin{equation}
+                       U_G=U_{\mathrm{all}}.                  \label{eq:linear}
+\end{equation}
+In particular a spanning tree of supplied edges with
+trivial quadratic self-twist spaces suffices; in this
+case the entire group-valued parameters are conjugate.
+\end{theorem}
+
+\begin{proof}
+By Lemma \ref{l:align} any comparison satisfying the
+stated input differs after conjugacy by a central
+character tuple \(z\). Its edge row is precisely the
+reference row twisted by \(z_i+z_j\), so \(z\in U_G\).
+If \eqref{eq:linear} holds, all pair rows agree.
+For the complete graph we have \(A_*=B_*\).
+The split tensor identities of Theorem \ref{t:transfer}
+then give equality of every true row as a full local
+WD representation.
+
+Conversely if \eqref{eq:linear} fails, take
+\(z\in U_G\setminus U_{\mathrm{all}}\). The central
+product \(P^z=zP\) is a genuine local parameter:
+multiplication by this finite character preserves
+Frobenius semisimplicity, finite inertia and the
+algebraic \(\SL_2\)-factor. It preserves all the
+adjoints and the Tate character, as well as each
+marked edge by the defining constraints. Some
+missing pair has a different WD representation.
+Thus not every true row is determined.
+In the spanning tree case the edge equations force
+all \(z_i\) equal, which is zero in the quotient, so
+the aligned parameters themselves are equal.
+\end{proof}
+
+This is a finite linear-algebra criterion at the
+actual reference local parameter. It may give
+all-depth strict transfer at that local target
+despite a proper rational probe ring. Recovery up to a character from adjoint data has classical
+global modular-form precedents; see Ramakrishnan
+\cite[Theorems A and B]{Ram}. The new issue here is which
+central twists can remain under a whole marked graph of
+\emph{actual full local} probes. The necessity in our
+criterion is for local parameters, not for other possible
+global geometric compatible systems. Also the more
+general equality \eqref{eq:linear} says that all row
+types agree; we do not infer conjugacy of the full
+parameters from arbitrary rowwise equality in
+a reductive group.
+
+A nonsemisimple certificate for trivial \(S_{ij}\)
+is a highest \(\SL_2\)-type with a single
+one-dimensional Weil coefficient. A quadratic
+self-twist would have to preserve that unique
+character and so is trivial. For example, two
+multiplicative two-dimensional factors give
+length-three and length-one special strings in
+their tensor, with the top coefficient
+one-dimensional. This works with the full
+nilpotent operator, not just its semisimplified
+Euler factor.
+
+\section{A pointwise unramified criterion and sharpness}
+
+At an unramified good target of both parameters,
+\(N=0\) and inertia is trivial, so compare
+semisimple Frobenius elements in \(H_*\). The
+common positive Tate value is \(\mu\) and covering
+traces \(y_i\) are defined up to a simultaneous sign.
+Let \(K_0=\{i:y_i\ne0\}\). The marked spectra give
+exactly \(y_i y_j\) and \(y_i^2+y_j^2\) along every
+edge by the exterior identities.
+
+\begin{theorem}[Exact pointwise graph law]\label{t:point}
+The supplied marked spectra of an unramified
+semisimple element determine every true row
+spectrum at that point precisely when:
+\begin{enumerate}
+\item There is no bipartition of \(G\) with the
+squares \(y_i^2\) constant on each shore and the
+two constants different.
+\item The induced graph on \(K_0\) has at most
+one connected component (including \(K_0\) empty).
+\end{enumerate}
+For every noncomplete connected graph there are
+pure effective weight-two local parameters with
+the same indicated probe spectra and all
+individual adjoint spectra, but a different
+missing-edge spectrum.
+\end{theorem}
+
+\begin{proof}
+In a nonbipartite graph the squares are recovered
+by the incidence test. In a bipartite graph write
+\(b_i=y_i^2\) and \(b'_i=b_i+d\) on \(L\),
+\(b'_j=b_j-d\) on \(R\). Equality of the squared
+edge products gives \(d(b_j-b_i-d)=0\) on every
+edge. As these are numbers, if \(d\ne0\) the two
+reference shores are constant in square value,
+say \(a,c\), with \(a\ne c\), and must be
+exchanged. Conversely if this occurs and both
+\(a,c\ne0\), multiply the \(y_i\) on \(L\) by
+\(r\) with \(r^2=c/a\), and the values on \(R\)
+by \(r^{-1}\). This realizes the swap while
+preserving all supplied edge products. If exactly
+one constant is zero, all supplied edge products
+are zero; choose the new nonzero trace values
+on the other shore, obtaining the swap. Every
+resulting trace tuple is realized by semisimple
+elements of the covering factors over \(\C\),
+using reciprocal eigenvalues. A distinct square
+swap changes an actual adjoint.
+
+Once squares are fixed, all nonzero traces are
+individually determined up to sign. Edge products
+force equal signs in each connected component
+of the nonzero induced graph, and impose no
+constraints between its components. If there
+are two such components, changing the sign on
+one alters the pair product between vertices in
+different components. If there is at most one,
+the whole tuple is unique up to the common
+sign. Equivalently all squares and all pair
+products are fixed, which by the full character
+algebra computation supplies all spectra.
+This proves both directions of the pointwise
+criterion.
+
+For the last assertion choose any missing pair
+\(i,j\). Put \(y_i=y_j=2\) and \(y_k=0\) for
+every other vertex; change only \(y_i\) to \(-2\).
+The traces are realized by \(I\), \(-I\) and
+\(\diag(\sqrt{-1},-\sqrt{-1})\) in the covering
+factors. Define two genuine unramified local
+parameters by these Frobenius elements, trivial
+\(\SL_2\) and inertia, and the positive Tate
+value \(q\) at a place of residue size \(q\)
+(geometric Frobenius convention). The marked
+edge eigenvalues and the effective individual
+adjoint eigenvalues are \(q\) times roots of
+unity, algebraic integral and pure of weight
+two. Edge sums and products agree, all
+individual squares agree, and the missing pair
+product differs. Thus the parameters exhibit
+failure with the effective weight condition,
+not just a formal subtraction in the character
+ring.
+\end{proof}
+
+The last examples are genuinely local algebraic
+parameters. Although the reference group and effective
+edge tensors have global geometric realizations as
+above, this is not an assertion that the two local
+parameters extend to two globally geometric
+compatible families having those same marked probes.
+Nor can one infer global noncompatibility from a
+failure of a ring-generation test.
+
+For comparison with Theorem \ref{t:central}, if both
+parameters are unramified, one can restrict the
+central character space to the unramified binary
+line. A nonzero edge trace excludes its nontrivial
+self-twist. Conversely trace zero gives both
+odd-degree polynomial coefficients zero, since
+\(\ch\Lambda^3 E_{ij}=\mu^2\ch E_{ij}\), and hence
+the unramified quadratic self-twist. This is a
+pointwise unramified test only; it cannot replace
+the full WD self-twist spaces at a ramified target.
+
+\section{All-depth labelled Hodge recovery}
+
+\begin{theorem}
+At an actual supplied Hodge embedding, suppose the
+true group-valued Hodge cocharacters of \(H_*\)
+exist, and the multiplier and all individual
+\(B_i\) Hodge graded dimensions agree. Then the
+entire Hodge cocharacters at that embedding are
+conjugate. Consequently every true algebraic row
+has the same labelled Hodge graded dimensions.
+There is no residual quadratic self-twist
+condition in this assertion.
+\end{theorem}
+
+\begin{proof}
+After dividing by the common Tate character, an
+individual adjoint grading has weights of the
+form \(0,m,-m\), which determine the
+\(\PGL_2\)-cocharacter up to Weyl conjugacy.
+Lift the resulting tuple of conjugacies to \(H_*\)
+as in Lemma \ref{l:align}. The projected
+cocharacters agree pointwise, and their
+multipliers are the same. Their ratio is
+a homomorphism from the connected algebraic
+\(\Gm\) into the finite central group \(Z\).
+It must be trivial. This gives equality
+of the aligned full cocharacters and hence
+of all row gradings.
+\end{proof}
+
+Actual group-valued Hodge cocharacters are the
+usual tensor objects of the Hodge--Tate
+formalism (see \cite[\S1, pp.~10--11]{KS}).
+The theorem applies also when the individual
+gradings were recovered by the bipartite
+Laurent-ring domain test, without generating
+the whole representation ring. It gives
+labelled comparison at each available embedding
+from its actual probe labels, without resolving
+any separate question of whether labels are
+intrinsically common across embeddings.
+
+\section{Scope and relation to prior work}
+
+The single faithful-probe regular-locus cover
+is classical Larsen--Pink. The representation
+semiring reconstruction is the theorem of
+Kazhdan--Larsen--Varshavsky; the
+Weil--Deligne special-string description and
+group-valued local parameters are established
+local theory. Geometric separating algebras and their radicial
+quotient characterization are classical invariant theory
+\cite{Dufresne,DK}. The emphasis here is on the
+following combination: actual common connected
+labels from a cofinite interface, an exact
+rational \(\lambda\)-subring test with split
+WD cancellation, the sharp universal local
+separation test and its pure-effective witnesses, and explicit marked graph
+tests outside this subring, culminating in a
+finite central self-twist criterion with a
+sharp local converse. The cofinite reciprocity
+assumption used in Proposition
+\ref{p:cofinite} is strong and not claimed
+to be proved here. The later algebraic
+criteria only use the supplied true group
+and labels together with the stated strict
+probe data.
+
+The arithmetic use is to reduce the exact-local
+inputs needed to transport specified collections
+of genuine constituents. It does not yield
+universal automatic strict compatibility merely
+from cofinite automorphy, integral model
+identification, all disconnected comparison
+diagrams, or a global \(E\)-valued Galois
+representation. Local sharpness does not
+establish an arithmetic counterexample to
+any of these stronger assertions.
+
+\begin{thebibliography}{99}
+\bibitem{Dufresne}
+E.~Dufresne, Separating invariants and finite reflection groups,
+\href{https://arxiv.org/abs/0805.2605}{arXiv:0805.2605},
+Definition 2.1 and Theorems 2.1--2.2.
+
+\bibitem{DK}
+E.~Dufresne, H.~Kraft, Invariants and separating morphisms
+for algebraic group actions,
+\href{https://arxiv.org/abs/1402.4299}{arXiv:1402.4299},
+Section 4 and Remark 4.2.
+
+\bibitem{Milne}
+J.~S.~Milne, Canonical models of (mixed) Shimura varieties
+and automorphic vector bundles, in \emph{Automorphic Forms,
+Shimura Varieties, and \(L\)-Functions}, 1990,
+Theorem 6.8.
+\href{https://www.jmilne.org/math/articles/1990aT.pdf}{Author's version}.
+
+\bibitem{Faltings}
+G.~Faltings, Endlichkeitss\"atze f\"ur abelsche Variet\"aten
+\"uber Zahlk\"orpern,
+\emph{Invent. Math.} 73 (1983), 349--366;
+erratum, 75 (1984), 381.
+
+\bibitem{GGP}
+W.~T.~Gan, B.~H.~Gross, D.~Prasad,
+Symplectic local root numbers, central critical \(L\)-values,
+and restriction problems in the representation theory of
+classical groups, \emph{Ast\'erisque} 346 (2012), 1--109.
+\href{https://abel.math.harvard.edu/~gross/preprints/ggp8.pdf}{Author's preprint}.
+
+\bibitem{GR}
+B.~H.~Gross, M.~Reeder,
+Arithmetic invariants of discrete Langlands parameters,
+\emph{Duke Math. J.} 154 (2010), 431--508.
+
+\bibitem{JS}
+H.~Jacquet, J.~A.~Shalika,
+On Euler products and the classification of automorphic
+forms II, \emph{Amer. J. Math.} 103 (1981),
+777--815, Theorem 4.4.
+\href{https://www.math.columbia.edu/~hj/On%20Euler%20products%20II.pdf}{Author's scan}.
+
+\bibitem{KLV}
+D.~Kazhdan, M.~Larsen, Y.~Varshavsky,
+The Tannakian formalism and the Langlands conjectures,
+\emph{Algebra Number Theory} 8 (2014), 243--256.
+\href{https://arxiv.org/abs/1006.3864}{arXiv:1006.3864}.
+
+\bibitem{KS}
+A.~Kret, S.~W.~Shin,
+Galois representations for even general special
+orthogonal groups, \emph{J. Inst. Math. Jussieu}
+23 (2024), 1959--2050.
+\href{https://arxiv.org/pdf/2010.08408}{arXiv:2010.08408}.
+
+\bibitem{LP}
+M.~Larsen, R.~Pink,
+On \(\ell\)-independence of algebraic monodromy groups
+in compatible systems of representations,
+\emph{Invent. Math.} 107 (1992), 603--636.
+\href{https://people.math.ethz.ch/~pink/ftp/LP2.pdf}{Author's scan}.
+
+\bibitem{Ram}
+D.~Ramakrishnan, Recovering modular forms from squares,
+Appendix to W.~Duke and E.~Kowalski, A problem of Linnik for elliptic
+curves and mean-value estimates for automorphic representations,
+\emph{Invent. Math.} 139 (2000), 29--39.
+\href{https://www.its.caltech.edu/~dinakar/papers/sq.pdf}{Author's scan}.
+
+\bibitem{Serre}
+J.-P.~Serre, Propri\'et\'es galoisiennes des points d'ordre
+fini des courbes elliptiques,
+\emph{Invent. Math.} 15 (1972), 259--331.
+
+\end{thebibliography}
+\end{document}
+
