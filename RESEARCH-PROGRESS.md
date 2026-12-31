@@ -14,7 +14,7 @@
 
 - [极化几何表示半单性的有限判据 / Polarized determinants](publications/2027-01-01/monodromy/polarized-determinants.pdf)：若非半单性迫使出现的各向同性子空间，在所选好位找不到任何共同可行的带标记 Hodge–Tate 型，则实际表示半单。若同时满足文中的晶体比较和多项式相容条件，同一份证书可用于所有系数素数。文中给出逐位检验不够、联合检验奏效的几何例子。例子本身的半单性早已知道，也不保证一般情况下总能找到证书。该判据不以一般互反律为前提。
 
-- [融合相容性与连续分离 / Fusion and separation](publications/2027-01-01/geometry/FusionCompatibleSeparators.pdf)：在充分高维的 Godeaux–Serre 模型上，各 Sylow 子群用于分离标签的表示必须在共轭和限制下相容。若每个 Sylow 子群与其不同共轭的交都平凡，该条件也充分。给出一族正则覆盖，各 Sylow 单独只需一维，而整体连续最小秩无界。文中区分了[既有的向量丛分类](https://doi.org/10.4153/CMB-1988-066-1)与完整标签分离，一般有限群的充分性仍待解决。
+- [融合相容性与连续分离 / Fusion and separation](publications/2027-01-01/geometry/FusionCompatibleSeparators.pdf)：在充分高维的 Godeaux–Serre 模型上，各 Sylow 子群用于分离标签的表示必须在共轭和限制下相容。若每个 Sylow 子群与其不同共轭的交都平凡，该条件也充分。给出一族正则覆盖，各 Sylow 单独只需一维，而整体连续最小秩无界。同类仿射群在 [Mundet i Riera–Turull 第 5 页](https://arxiv.org/pdf/1310.6518#page=5) 已用于说明逐个素数的群论条件不足。文中区分了[既有的向量丛分类](https://doi.org/10.4153/CMB-1988-066-1)与完整标签分离，一般有限群的充分性仍待解决。
 
 - [代数与连续分离秩的无界差距 / Algebraic vs. continuous separation](publications/2027-01-01/geometry/AlgebraicContinuousSeparators.pdf)：对同一个连通覆盖，分别自由选择代数向量丛和连续复向量丛，最小秩之比可以任意大。在充分高维的 Godeaux–Serre 模型上，取不同奇素数对应的三阶上三角幺幂群的直积及其正则覆盖，代数与全纯最小秩是这些素数之和，连续最小秩是其中的最大值。要求行列式平凡也成立。代数一侧的显式维数界不替代连续一侧的充分高维条件。
 
@@ -82,6 +82,8 @@
 - [四次环复验证书](publications/2026-12-31/quartic-parity-certificates/README.md)：补齐两篇张量稿的五个 Python 文件和三项入口的复验记录。前一批稿件见 [2026-12-31](publications/2026-12-31/README.md)。
 
 ### 复核中 · In review
+
+- 有界性问题：若连续分离的最小秩一致有界，正在核查代数最小秩的一致有界性与不同轨道类型数之间的关系。只讨论各群所需的充分高维模型，不假定跨群统一的维数门槛。
 
 - 权与有限证书：在完整单值群连通等条件下，检验极化配对的选择限制能否准确判断多处好位的行列式证书何时存在。普通弱阿贝尔整除已有 [Böckle–Hui 的直接先例](https://link.springer.com/article/10.1007/s00208-025-03252-0)。
 
