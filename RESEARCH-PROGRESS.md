@@ -57,10 +57,10 @@
 
 ### 复核中 · In review
 
-- 单处晶体比较：关于实际 Hodge–Tate 余特征能否生成连通单值群的条件判据已通过独立数学初审。需要满秩 Frobenius 环面、真实直和分量的自守匹配、带标号的零权传递及系数素数处的精确晶体比较。仅在几乎处处匹配并不提供后两项输入。此处采用所有带标号嵌入，不能直接换成每个素位只选一个共轭类。参见 [Pink §3.17–18](https://people.math.ethz.ch/~pink/ftp/AMT-v3.pdf#page=24) 和 [Kisin–Mocz 推论 2.4.7](https://people.math.harvard.edu/~kisin/dvifiles/northcott.pdf#page=13) 的 Mumford–Tate 路线。正在核查不预设零权有限像结论的推导。
+- 单处晶体比较：关于实际 Hodge–Tate 余特征能否生成连通单值群的条件判据已通过独立数学初审。需要满秩 Frobenius 环面、真实直和分量的自守匹配、带标号的零权传递及系数素数处的精确晶体比较。仅在几乎处处匹配并不提供后两项输入。此处采用所有带标号嵌入，不能直接换成每个素位只选一个共轭类。参见 [Pink §3.17–18](https://people.math.ethz.ch/~pink/ftp/AMT-v3.pdf#page=24) 和 [Kisin–Mocz 推论 2.4.7](https://people.math.harvard.edu/~kisin/dvifiles/northcott.pdf#page=13) 的 Mumford–Tate 路线。非连通情形的推导已通过初审：比较在原基域进行，在连通化扩域完全分裂的素位中选取辅助位，结论针对单位连通分支。不预设零权表示必有有限像。
 
 - 环面覆盖的附加条件：从[现有手稿第五节](publications/2027-01-01/geometry/FormalLaurentMovingWidths.tex)的三角方程消去基底坐标，可见该例的源对参数线光滑，投影对整个目标有限自由。这些条件仍不足以让移动宽度等于静态生成数。若整个投影在含零的参数开集上有限 étale，经典基本群论证则恢复静态生成数。一般覆盖的最小宽度能否用有限平坦投影实现，仍在核查。
-- 二重覆盖：在整个目标上要求投影有限平坦时，所需坐标数等于迹零线丛的静态生成数。用 [Beauville–Laszlo 粘合](https://stacks.math.columbia.edu/tag/0BNI) 和 Bass–Quillen 排除了形式 Laurent 生成数至多二时的下降，已通过独立初审。[Schäppi 命题 2.5](https://arxiv.org/pdf/2204.06303#page=8) 说明不能任意延拓高秩补丛，但并不提供生成数下降的反例。
+- 二重覆盖：在整个目标上要求投影有限平坦时，所需坐标数等于迹零线丛的静态生成数。用 [Beauville–Laszlo 粘合](https://stacks.math.columbia.edu/tag/0BNI) 和 Bass–Quillen 排除了形式 Laurent 生成数至多二时的下降，已通过独立初审。[Schäppi 命题 2.5](https://arxiv.org/pdf/2204.06303#page=8) 说明不能任意延拓高秩补丛，但并不提供生成数下降的反例。正在核查与首一多项式局部化后幺模元存在性问题的联系。
 
 
 - 正则标记的推广：联合几何例子已通过首轮数学复核。单个辛群因子的大像结论已有 [Weiss 等相关工作](https://arxiv.org/abs/1802.08537)，不另计为发现。当前保留不同几何来源的标记如何联合区分各因子这一问题。
