@@ -1,0 +1,672 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.82in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\dep}{\operatorname{dep}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\OO}{\mathcal O}
+\title{Inseparable tensor rank gaps, intrinsic pole depth,\\and the cost of separable approximation}
+\author{}
+\date{Research note (2026) --- not peer reviewed}
+\begin{document}
+\maketitle
+\begin{abstract}
+Over an equal-characteristic local field of $p$-rank one, a
+fixed tensor may have ordinary rank at most $r$ over the
+algebraic closure but not over the separable closure.
+We show that its minimal inseparability level $h$ forces
+the actual purely inseparable field of degree $p^h$ into
+\emph{every} field of exact rank-$r$ realization, including
+transcendental extensions. A finite rational-root cover of the
+actual decomposition variety transfers this exact obstruction
+to arbitrary finite-precision pure decompositions:
+precision $N$, maximum intrinsic term depth $M$, and
+the power-approximation height
+$\eta_h(D)=\max_{b\in D}v(b^{p^h}-\pi)$ of a finite separable
+witness field satisfy $\eta_h(D)+C_1 M\ge cN-C_2$.
+In particular the normalized different is subject to a
+linear precision--depth tradeoff, and at sufficiently high
+precision relative to depth the ramification index is divisible
+by $p^h$. Matching linear-order normalized different
+is obtained with bounded term depths in bounded-degree
+separable fields. We prove the exact Laurent-support formula
+for the marked power height and its distinction from the
+different: at $h\ge2$ the latter can diverge in fixed-degree
+fields with bounded $\eta_h$. With a fixed reference
+separable coefficient field present, large $\eta_h$ is also
+sufficient, up to fixed precision constants, for actual
+decompositions preserving the chosen depth labels.
+The results concern ordinary pure terms and a fixed exact-rank
+gap, not geometric border rank or a new ramification-break formula.
+\end{abstract}
+
+\section{Local fields and actual terms}
+Fix a finite field $k$ of characteristic $p$, the true local
+field $K=k((\pi))$, and its valuation $v(\pi)=1$, extended
+to a fixed algebraic closure $F$. For $j\ge0$ let
+\[
+ K_j=K(\pi^{1/p^j})=k((\pi^{1/p^j})),\qquad S_j=K_j^{\rm sep}\subset F.
+\]
+Grouping Laurent exponents modulo $p^j$ and using the
+perfection of $k$ gives $K_j=K^{1/p^j}$ and
+$[K_j:K]=p^j$. The fields $S_j$ are nested.
+
+Fix tensor dimensions $n_i\ge1$ ($1\le i\le d$, $d\ge1$),
+cell set $J=\prod_i[1,n_i]$, target $T\in K^J$, and rank
+budget $r\ge0$. A pure term is an actual rank-one tensor
+or zero; use zero padding to make $r$ terms. For a pure term
+$U$ define its intrinsic depth by
+\[
+ \dep(U)=\max\bigl(0,\max_{I:U_I\ne0}[-v(U_I)]\bigr),
+ \qquad \dep(0)=0.
+\]
+It depends only on the original cells, not a factorization
+gauge. An actual $N$-precision witness over a finite field
+extension $D/K$ consists of pure terms $U_1,\dots,U_r$ with
+\[
+ v\left(\sum_jU_{j,I}-T_I\right)\ge N\quad(I\in J),\qquad
+ M=\max_j\dep(U_j).
+\]
+Take $M=0$ for $r=0$. We use integer precision $N\ge1$;
+depths need not be integers. The tuple of all depths is
+the labelled profile. It is not a bound on separate factor values.
+
+Suppose $\rank_F(T)\le r$. Define the inseparability level
+\[
+ h=\min\{j\ge0:\rank_{S_j}(T)\le r\}.
+\]
+This is finite: every algebraic coordinate in one exact
+decomposition has some $p$-power separable over $K$.
+Taking the corresponding roots of the coefficients
+of a separable polynomial gives a separable polynomial
+over some $K_j$. Increase $j$ for all coordinates.
+If the exact rank over $F$ exceeds $r$, our theorem makes
+no claim.
+
+For finite \emph{separable} $D/K$ let $e=e(D/K)$ be its
+ramification index and $d_D=d(D/K)$ its different exponent
+in its own integer valuation $w=ev$. Put
+\[
+ \delta(D)=d_D/e=\frac{v(\operatorname{Disc}(D/K))}{[D:K]},
+ \qquad
+ \eta_j(D)=\max_{b\in D}v(b^{p^j}-\pi)\quad(j\ge1).
+\]
+The maximum is finite and attained (proved below).
+The normalization always uses the original $K$-valuation.
+
+\begin{theorem}[Exact obstruction and quantitative approximation]\label{main}
+Assume $h\ge1$, and write $q=p^h$.
+\begin{enumerate}
+\item Any field extension $A/K$ with $\rank_A(T)\le r$
+contains a root of $X^q-\pi$ and hence $K_h$. The minimum
+inseparable degree of a finite exact witness field is $q$;
+the total degree may be greater.
+\item There are fixed $c>0,C_1,C_2\ge0$ such that every
+actual finite-separable-field witness, of arbitrary degree and
+arbitrary intrinsic depth, satisfies
+\begin{equation}\label{trade}
+ \eta_h(D)+C_1M\ge cN-C_2,\qquad
+ \delta(D)+C_1M\ge cN-C_2.
+\end{equation}
+Here constants can be enlarged to work simultaneously.
+If $cN-C_1M-C_2>1$, then $q\mid e(D/K)$.
+\item There is a fixed finite separable coefficient field
+$S/K$ and a fixed exact reference over $SK_h$ such that
+every integer $N\ge1$ has an actual separable witness
+with the reference's same labelled depths,
+\[
+ [D_N:K]\le q[S:K],\qquad \delta(D_N)\le qN+O_{T,r,K,S}(1).
+\]
+In any bounded-$M$ class containing these witnesses,
+the infimum of $\delta$ at precision $N$ is $\Theta(N)$.
+If an exact witness exists over $K_h$ itself, the eventual
+minimum separating degree within this bounded-depth tuple
+is exactly $q$. No attainment of all-degree infima is asserted.
+\item Any finite separable $D/K$ containing the chosen
+$S$ realizes the reference tuple at precision $N$ whenever
+$\eta_h(D)\ge qN+C_3$, for a fixed $C_3$. Conversely,
+\eqref{trade} bounds the possible $N$ of this bounded
+tuple by $O(1+\eta_h(D))$ in every field.
+\end{enumerate}
+A single fixed scalar scaling of $T$ and of a reference
+decomposition makes its chosen tuple all zero. For that
+scaled target the minimum inseparable degree of a common
+finite field realizing the chosen zero tuple at arbitrary
+precisions is $q$.
+\end{theorem}
+
+\begin{theorem}[Higher power height]\label{power}
+Write $D=k'((\rho))$ with coefficient field $k'$ finite,
+$w(\rho)=1$, and $\pi=\sum_{i\ge e}a_i\rho^i$, $a_e\ne0$.
+For finite separable $D/K$,
+\[
+ \eta_j(D)=\frac1e\min\{i:a_i\ne0,\ p^j\nmid i\},\qquad
+ \eta_1(D)=\delta(D)+1/e.
+\]
+The heights are nonincreasing in $j$; $\eta_j=1$ if
+$p^j\nmid e$. For each $h\ge2$ there are totally ramified
+separable fields of degree $q=p^h$ with arbitrarily large
+$\delta$ but $\eta_h=1+1/p$. Large different alone is
+therefore insufficient for high precision at bounded depth
+for any fixed target with this inseparability level.
+\end{theorem}
+
+The companion boundary $h=0$ is exact: an exact finite
+separable witness then exists and its fixed depth tuple can
+be retained at arbitrary precision in the same field.
+Conversely, realizability at arbitrary precision over a
+single finite separable field with uniformly bounded depths
+implies $h=0$. These statements do not claim the same for
+every arbitrary prescribed tuple of an $h=0$ target.
+
+\section{Forcing the purely inseparable tower}
+
+We use the classical separability criterion: for any field
+extension $L/B$ in characteristic $p$, the reducedness of
+$L\otimes_B B^{1/p}$ is equivalent to separability
+\cite[Tag 030W]{stacks}. A finitely generated such extension
+is separably generated (Tags 030O and 030Q). We spell out
+the exact specialization needed here.
+
+\begin{lemma}\label{spec}
+Over an infinite field $B$, a finite polynomial system
+having a solution in a finitely generated separably
+generated field extension also has a solution over $B^{\rm sep}$.
+\end{lemma}
+\begin{proof}
+Choose a separating transcendence basis $t$ and a primitive
+element $z$ over $B(t)$ with monic separable minimal polynomial
+$g(Y)$. Write each of the finitely many solution coordinates
+as a polynomial in $z$ with coefficients in $B(t)$.
+Substitution of these expressions into the equations gives
+zero remainders modulo $g$. Specialize $t$ to values in
+$B$ avoiding the zeros of all denominator polynomials
+in the expressions, the coefficients of $g$, and the
+finite remainder identities, as well as the numerator of
+the nonzero discriminant of $g$. Such a specialization
+exists because $B$ is infinite. The specialized $g$
+is monic separable; take a root in $B^{\rm sep}$.
+The remainder identities show that the specialized
+coordinates solve every original equation. The empty
+transcendence basis and degree-one minimal polynomial
+are included.
+\end{proof}
+
+Every actual rank-one or zero cell array is described
+over any field by the vanishing of all $2$ by $2$
+single-mode flattening minors. Conversely these equations
+imply purity: factor off a nonzero first-mode slice
+and induct, with zero array handled separately.
+Thus the exact rank condition is a polynomial system in
+the $r$ actual cell arrays, with the purity minors and
+the sum equations.
+
+Suppose a field $A/K$ admits an exact decomposition.
+Let $L$ be the field generated by the finitely many
+cells over $K$. The minor criterion gives an exact
+decomposition over $L$, even if one first chose factors
+over $A$. Assume inductively that $K_j\subset L$ for
+$j<h$. Uniqueness of the pure roots fixes this embedding.
+Then $L$ is finitely generated over $K_j$. If
+$\pi_j=\pi^{1/p^j}$ has no $p$th root in $L$, then
+\[
+ L\otimes_{K_j}K_j^{1/p}
+   =L[X]/(X^p-\pi_j)
+\]
+is a field: the purely inseparable polynomial of prime
+degree is irreducible when it has no root. By the
+separability criterion and Lemma~\ref{spec}, the exact
+cell system has a solution over $K_j^{\rm sep}$. This
+contradicts minimality of $h$. Hence $K_{j+1}\subset L$.
+Induction proves $K_h\subset A$ for all exact witness fields.
+Equivalently, one can use the classical nonempty smooth
+locus and finite separable residue point argument
+\cite[Section 33.25, Lemmas 6--7]{stacks}; the explicit
+specialization above avoids that extra step.
+
+By definition of $h$, a finite separable extension
+$E/K_h$ contains an exact decomposition. Its inseparable
+degree over $K$ is $q$; any finite exact field contains
+$K_h$, so its inseparable degree is a multiple of $q$.
+Scale all terms once by $\pi^s$, with $s\ge0$ large,
+so all actual cells are integral. This preserves exact
+rank over each field. If a finite field $D/K$ realizes
+the scaled target with all-zero labels at arbitrary
+precision, compactness of bounded cell arrays over the finite local extension gives a convergent subsequence.
+The polynomial minor equations and actual sum equations
+pass to the limit, giving exact rank at most $r$ in $D$.
+Thus the minimum inseparable degree of a common finite
+field for that tuple is $q$, attained by $E$.
+For any uniformly bounded depths the actual cells similarly
+lie in a fixed compact ball $\pi^{-m}\OO_D$.
+This proves the converse at $h=0$ and the claimed
+common-field obstruction at $h\ge1$.
+
+\section{A finite rational-root certificate}
+
+Let $I=(F_1,\dots,F_m)$ be the exact cell ideal over
+$K$. Fix $q=p^h$. Every prime fraction field of its
+coordinate algebra is a field of exact solutions and
+therefore contains a root of $X^q-\pi$, by Section~2.
+The following argument transfers this root condition
+to arbitrary actual depths.
+
+\begin{lemma}[Finite chart cover]\label{charts}
+There are finitely many polynomial pairs $(u_l,v_l)$
+over $K$, $1\le l\le\ell$, $\ell\ge1$, such that
+every point of $V(I)$ is covered by a pair with
+$v_l\ne0$ and $g_l=u_l^q-\pi v_l^q=0$.
+For each subset $B\subseteq[\ell]$ there exist an
+integer $m_B\ge1$ and polynomial multipliers over $K$
+with the identity
+\begin{equation}\label{rad}
+ \left(\prod_{l\notin B}g_l\right)^{m_B}
+ =\sum_i P_{B,i}F_i+\sum_{l\in B}Q_{B,l}v_l.
+\end{equation}
+The empty product is 1.
+\end{lemma}
+\begin{proof}
+At the generic prime of any irreducible component
+over $K$, express its forced root in the prime fraction
+field as a ratio $u_l/v_l$ of polynomial classes.
+Its denominator is nonzero at that generic prime and
+$g_l$ vanishes on the whole component. Recurse on the
+proper closed subsets where the corresponding denominator
+vanishes, using their irreducible components. Noetherian
+dimension descent gives a finite cover by such pairs;
+this includes all primes, hence all geometric points.
+There is no exact point with all $v_l=0$ for $l\in B$
+and all $g_l\ne0$ outside $B$. The Nullstellensatz gives
+\eqref{rad} over an algebraic closure. All generators and
+the left side have coefficients in $K$, so a
+$K$-linear coefficient projection fixing $K$ on the
+finite extension generated by the coefficients descends
+the identity to $K$. No separable trace projection
+is required.
+\end{proof}
+
+Let $m_*\ge1$ bound the exponents $m_B$, $D_*\ge0$
+bound the total degrees of every nonzero multiplier
+and $C_*\ge0$ bound the negative coefficient
+valuations of these multipliers in the finite family.
+For an actual witness $x$ at precision $N$ with
+maximum intrinsic depth $M$, every nonzero cell
+has valuation at least $-M$. Hence each multiplier
+at $x$ has valuation at least $-C_*-D_*M$:
+each monomial has the stated lower bound and
+summing cannot lower it. All $F_i(x)$ have value
+at least $N$, with the purity minors vanishing
+exactly. Put $C_0=C_*+D_*M$. Evaluation of
+\eqref{rad} gives
+\begin{equation}\label{est}
+ m_B v\left(\prod_{l\notin B}g_l(x)\right)
+ \ge\min\left(N,\min_{l\in B} v(v_l(x))\right)-C_0.
+\end{equation}
+We use $+\infty$ for zero values and empty minima.
+
+Choose an integer $\Lambda\ge\max(2,2q m_*\ell)$.
+Among the $\ell+1$ disjoint half-open intervals
+\[
+ [N/\Lambda^{j+1},N/\Lambda^j),\qquad 0\le j\le\ell ,
+\]
+at least one contains none of the $\ell$ denominator
+valuations. Write $\tau=N/\Lambda^j$ for that interval
+and $B=\{l:v(v_l(x))\ge\tau\}$. Outside $B$ the
+denominator is nonzero and has value strictly less
+than $\tau/\Lambda$. Also $N/\Lambda^\ell\le\tau\le N$.
+If $\tau\le C_0$, then already $N\le\Lambda^\ell C_0$.
+Otherwise, by \eqref{est}, $B$ is proper.
+A finite separable $D/K$ cannot contain a root of
+$X^q-\pi$, so all $g_l(x)$ outside $B$ are nonzero.
+Product valuations in \eqref{est} add, and some
+$l\notin B$ satisfies
+\[
+ v(g_l(x))\ge(\tau-C_0)/(m_*\ell).
+\]
+Thus the actual $b=u_l(x)/v_l(x)\in D$ satisfies
+\begin{align}
+ v(b^q-\pi)
+ &=v(g_l(x))-q v(v_l(x))\notag\\
+ &\ge \frac{\tau-C_0}{m_*\ell}-\frac{q\tau}{\Lambda}
+ \ge \frac{N}{2m_*\ell\Lambda^\ell}-\frac{C_0}{m_*\ell}.
+ \label{extract}
+\end{align}
+Both the bound and its coefficient-degree charge are
+independent of the field $D$ and the particular witness.
+No bounded factor gauge or fixed extension degree is used.
+In fact the argument through this point applies to any fixed
+finite polynomial system over $K$ having positive minimal
+separable-closure solvability level in the tower $K_j$.
+Its exact points force the pure root by Lemma~\ref{spec},
+and the same proof charges $M$ by the nonnegative
+negative part of the least actual coordinate valuation.
+For tensors we subsequently use the stronger actual-term
+upper construction, where replacing factor coordinates
+retains the purity equations exactly; no analogous exact
+constraint-preserving upper is asserted for general
+polynomial systems.
+If the final bound exceeds 1 then the active branch
+necessarily occurs, since in the other branch the bound
+is nonpositive. Strict unequal-valuation exclusion
+then gives $qv(b)=v(\pi)=1$, so $q\mid e(D/K)$.
+
+This mechanism is simply a finite algebraic cover and
+radical certificate argument with a valuation gap to charge
+rational denominators. It uses classical Hilbert
+Nullstellensatz, not a new effective radical theorem.
+The constants exist for arbitrary local target coefficients.
+For computable polynomial-system data over $k(\pi)$ one
+may enumerate candidate finite pairs, exponents, and
+multipliers and check the exact finite identities,
+when the forced-root condition has been proved there.
+We do not claim a general rank decision algorithm or
+effective constants for arbitrary $K$-coefficients.
+
+\section{The higher height and the actual different}
+
+Take a finite separable $D/K$, $D=k'((\rho))$,
+and its maximal unramified subfield $K'=k'((\pi))$.
+Let $e=[D:K']$ and $w=ev$. A uniformizer $\rho$
+generates $D$ over $K'$ by its value group. Its
+minimal polynomial
+\[
+ F(X)=X^e+\sum_{i=0}^{e-1}a_i(\pi)X^i
+\]
+is Eisenstein, and its powers form an integral basis:
+the values of nonzero terms $c_i\rho^i$ with $c_i\in K'$
+are distinct modulo $e$ in $w$. Thus such a sum
+is integral precisely when every $c_i$ is integral.
+The monogenic different formula gives
+$d(D/K')=w(F'(\rho))$. For clarity, the underlying
+trace-dual fact for a monic separable minimal polynomial
+$f$ and its integral root $\theta$ is
+\[
+ (\OO_B[\theta])^\vee=f'(\theta)^{-1}\OO_B[\theta].
+\]
+Indeed Lagrange interpolation at the distinct roots
+gives $\operatorname{Tr}(\theta^j/f'(\theta))=0$
+for $0\le j<s-1$ and $1$ for $j=s-1$ when $s=\deg f$.
+The trace pairings between $\theta^i$ and
+$\theta^j/f'(\theta)$ for $0\le i,j<s$ are integral:
+higher powers reduce by the monic integral polynomial.
+Their matrix is triangular after reversing columns,
+with unit diagonal by the interpolation identities.
+It follows that the displayed power lattice is exactly
+the trace dual. This works also for a nonmaximal order.
+The different is the inverse trace-dual ideal of the
+maximal order; see the classical references
+\cite[Sections 49.7--8, 49.12]{stacks}.
+
+The trace pairing for $K'/K$ is perfect over
+the integer rings by finite-field separability, so
+its different is the unit ideal. For a tower the
+different ideals multiply after extension:
+if $\OO_B^\vee=u\OO_B$ over the first base, then
+integral trace-pairing of $y$ over that base with
+all $z\in\OO_D$ is equivalent, testing also $a z$
+for every $a\in\OO_B$, to
+$\operatorname{Tr}_{D/B}(yz)\in u\OO_B$.
+Hence the relative trace dual is multiplied by $u$ and
+inversion gives the tower product. In particular
+$d(D/K)=d(D/K')$.
+The trace-dual quotient over $\OO_K$ has length
+$[k':k]d_D$, which is the discriminant exponent;
+dividing by $[D:K]=e[k':k]$ proves the stated
+normalization.
+
+Differentiate the exact relation $F(\rho)=0$
+in the Laurent variable $\rho$, using constant field $k'$:
+\[
+ F'(\rho)+
+ \left(\sum_i a_i'(\pi)\rho^i\right)\frac{d\pi}{d\rho}=0 .
+\]
+The parenthetical coefficient is a unit: the Eisenstein
+constant coefficient is $\pi$ times a unit, so its
+derivative is a unit; all other derivatives are integral
+and multiplied by positive powers of $\rho$.
+The chain rule follows termwise from convergent
+series with positive-order substitution.
+Thus $w(d\pi/d\rho)=d_D$ exactly.
+
+Now write $\pi=\sum_{i\ge e}a_i\rho^i$, $a_e\ne0$.
+A $p^j$th power in $D$ contains only exponents
+divisible by $p^j$; conversely any Laurent series
+with these exponents has a root in $D$ by extracting
+coefficient roots in the perfect field $k'$.
+The first nonzero term of $\pi$ whose exponent
+is not divisible by $p^j$ cannot be canceled by such
+a power. Matching all divisible-exponent terms
+before that term attains the bound. Such a nondivisible
+exponent exists because a separable $D/K$ contains
+no $p$th root of $\pi$.
+Consequently
+\[
+ \eta_j(D)=\frac1e\min\{i:a_i\ne0,\ p^j\nmid i\}.
+\]
+For $j=1$, the same first term gives the derivative's
+order after subtracting 1, by characteristic $p$;
+hence $\eta_1=(d_D+1)/e=\delta+1/e$.
+Monotonicity and $\eta_j=1$ when $p^j\nmid e$ follow
+from the formula. The height is independent of the
+extension uniformizer because its definition uses the
+maximum over $D$ itself.
+
+For $h\ge2$ put $q=p^h$ and take any large integer
+$L>q+p^{h-1}$ prime to $p$. Embed $K$ in $k((\rho))$
+by
+\[
+ \pi=\rho^q+\rho^{q+p^{h-1}}+\rho^L.
+\]
+The embedding is injective by its positive leading
+order, with ramification index $q$ and residue $k$.
+The displayed relation for $\rho$ is a monic polynomial
+with derivative $L X^{L-1}$ and nonzero constant term,
+so it is separable. The finite field $K(\rho)$ is
+complete and contains $k$ and $\rho$, hence equals
+$k((\rho))$. The local degree is therefore $q$ by
+ramification times residue degree, \emph{not} the
+degree $L$ of the displaying polynomial.
+The height formula gives
+\[
+ \eta_h=1+1/p,\qquad \eta_1=L/q,\qquad
+ \delta=(L-1)/q .
+\]
+This proves Theorem~\ref{power}, and separates the
+higher Frobenius constraint from an ordinary derivative.
+
+Finally put $c=(2m_*\ell\Lambda^\ell)^{-1}$,
+$C_1=D_* /(m_*\ell)$ and
+$C_2=C_* /(m_*\ell)+1$.
+In the active branch \eqref{extract} gives the first
+inequality of \eqref{trade} even without the final $1$
+in $C_2$. In the inactive branch $N\le\Lambda^\ell C_0$
+gives $cN-C_1M-C_2\le0$. Together with
+$\eta_h\le\eta_1=\delta+1/e$, both inequalities hold.
+The divisibility condition of the theorem follows from
+\eqref{extract}. The example above gives strictly
+more information than a large-different requirement.
+
+\section{Actual separable witnesses at bounded depth}
+
+Take the finite separable $E/K_h$ containing a fixed
+exact reference. Let $\alpha=\pi^{1/q}$ and $S=E^q$.
+Frobenius is an isomorphism $E\to S$ mapping
+$K_h\to K$, hence $S/K$ is finite separable.
+We have $E=S^{1/q}=S(\alpha)$: a finite local field
+of characteristic $p$ has $p$-rank one by grouping
+Laurent exponents, and $S$ cannot contain a nontrivial
+purely inseparable root over $K$. In particular
+$X^q-\pi$ has degree $q$ as the minimal polynomial
+of $\alpha$ over $S$.
+
+Write all reference factor coordinates as finite
+polynomial representatives $f_l(\alpha)$, $\deg f_l<q$,
+over $S$. With integer $A\ge1$, take a root $\beta$
+of the separable Eisenstein polynomial
+\[
+ X^q+\pi^A X-\pi.
+\]
+The field $F_A=K(\beta)$ has degree $q$,
+$v(\beta)=1/q$, and different of original valuation $A$,
+by the true uniformizer power basis and derivative $\pi^A$.
+Also
+\[
+ v(\beta-\alpha)=(A+1/q)/q .
+\]
+Put $D_A=SF_A$, finite separable of degree at most
+$q[S:K]$. Replace each factor coordinate by $f_l(\beta)$,
+not by a purported homomorphism. Let $B_1\le0$ bound
+the valuations of all fixed nonzero polynomial
+coefficients below, and $B_0\le0$ bound those of the
+original nonzero factor coordinates below.
+The finite power-difference identity gives
+\[
+ v(f_l(\beta)-f_l(\alpha))\ge (A+1/q)/q+B_1 .
+\]
+At large $A$ all replacement factors have value at
+least $B_0$. Telescoping the actual product of
+$d$ coordinates in every original cell gives error
+valuation at least $(A+1/q)/q+B_1+(d-1)B_0$.
+Choose $A=qN+A_0$ for a fixed sufficiently large
+integer $A_0$: the cell error has valuation at least
+$N$ and strictly positive, and factor changes
+preserve the required lower bounds.
+Every negative-valuation cell marker is preserved,
+as is integrality of every originally integral cell,
+including zeros; all labelled intrinsic depths
+therefore agree exactly. The summed residual also
+has value at least $N$.
+
+We bound the field different of $D_A$ without assuming
+a compositum power basis is maximal. Choose an integral
+primitive element $\sigma$ for $S/K$ with monic minimal
+polynomial $g$ over $K$. Its monic minimal polynomial
+$h_A$ over $F_A$ divides $g$; both $h_A$ and
+the complementary factor $k_A$ are integral because
+the roots of $g$ are integral. At $\sigma$,
+\[
+ g'(\sigma)=h_A'(\sigma)k_A(\sigma),\qquad
+ v(h_A'(\sigma))\le v(g'(\sigma)).
+\]
+Here $k_A(\sigma)\ne0$ since $g$ is separable.
+The order $R=\OO_{F_A}[\sigma]$ sits in the maximal
+order $C=\OO_{D_A}$. The trace-dual identity of
+Section~4 yields
+\[
+ C^\vee\subseteq R^\vee=h_A'(\sigma)^{-1}R
+ \subseteq h_A'(\sigma)^{-1}C .
+\]
+Inverting fractional ideals, the value of the
+relative different in original normalization is at
+most $v(h_A'(\sigma))$. By the tower product,
+\[
+ \delta(D_A)\le A+v(g'(\sigma)).
+\]
+This is $qN+O(1)$, while the lower bound at fixed $M$
+is $cN-O(1)$. Together they prove the matching order
+without an all-degree minimizer claim.
+If the original reference exists over $K_h$, then
+$S=K$ and the construction has exact degree $q$.
+The divisibility obstruction at high precision
+proves eventual minimality in that selected
+bounded-depth tuple. Otherwise the upper factor
+$[S:K]$ is retained.
+
+For the power-height sufficiency in a field $D$
+containing the same reference coefficient field $S$,
+take an actual $b\in D$ attaining $\eta_h(D)$.
+Then $v(b-\alpha)=\eta_h(D)/q$. If $\eta_h>1$ then
+$v(b)=1/q$. Use precisely the same polynomial
+representatives $f_l(b)$, and the same estimates just
+proved, replacing $(A+1/q)/q$ by $\eta_h(D)/q$.
+For a sufficiently large constant $C_3$ the condition
+$\eta_h\ge qN+C_3$ preserves all original depth labels
+and gives the actual required precision.
+Necessity follows from \eqref{trade} at fixed $M$.
+This is a sufficient criterion with $S$ present,
+not a criterion from the normalized different alone
+or an unconditional sufficiency in fields lacking $S$.
+Theorem~\ref{main} follows.
+
+\section{Realization of arbitrary gap levels and scope}
+
+The phenomenon is nonempty for every prime and every
+positive $h$. Shitov's classical universality theorem
+\cite[Theorem 2]{shitov} applies to polynomial systems
+over an integral domain and extension domains, with
+one order-three tensor and rank budget independent
+of the extension. Over the computable field
+$K_0=\F_p(\pi)$ apply it to $X^{p^h}-\pi=0$.
+After embedding $K_0$ in $K=\F_p((\pi))$,
+the resulting exact rank test is equivalent in
+\emph{every} extension field to having this root.
+In $K_j^{\rm sep}$ with $j<h$ the root is still
+nontrivially purely inseparable over $K_j$, so absent;
+in $K_h$ it exists. Thus the minimal level is exactly
+$h$ and the reference can be chosen over $K_h$.
+Scale once to make every original cell of its reference
+integral. The theorem proves that the all-zero tuple
+of this one fixed scaled target has bounded-degree
+separable witnesses at all precisions, eventual
+minimum separating degree exactly $p^h$, and
+infimal normalized different of order $N$.
+A finite common field for all such precision
+witnesses cannot be separable; its smallest possible
+degree is $p^h$, attained by $K_h$ itself.
+The certificate search over $K_0$ is in principle
+effective for this fixed example because all exact
+pairs and radical identities exist over that
+computable base. For the general theorem no
+computability of target coefficients is assumed.
+
+The rank-universality encoding is Shitov's result,
+not a new hardness theorem. The separability,
+smoothness, radical identity and local trace-duality
+tools are classical. The point of the present argument
+is that a minimal exact-rank inseparability level forces
+a pure root in \emph{all} generic exact witness fields,
+and that a finite collection of actual rational
+formulas for that root yields a quantitative
+precision--depth constraint without fixing a factor
+gauge, residue degree or ramification bound.
+The higher-power height formula is an elementary
+Laurent-support fact for the marked base uniformizer;
+its application here detects an obstruction missed
+by the ordinary different. Neither this formula nor
+the normalized different estimates identify new
+individual ramification breaks.
+
+All bounds are for fixed format, target and budget
+over a local field with finite residue in equal
+characteristic $p$ and $p$-rank one. The upper
+coefficient field depends on the selected exact
+reference. Nothing here computes every possible
+profile of the same target, classifies arbitrary
+imperfect higher-$p$-rank bases, gives mixed
+characteristic results, or concerns geometric
+border rank when the exact rank hypothesis fails.
+No global priority or human-peer-review claim is made.
+
+\section*{Research provenance}
+These mathematical research notes were prepared primarily with generative AI.
+They have not undergone human peer review. No claim of human proof
+verification, formal certification, or priority is made.
+
+\begin{thebibliography}{9}
+\bibitem{shitov} Y. Shitov, \emph{How hard is the tensor rank?},
+arXiv:1611.01559, Theorem 2, pp. 2--3.
+\url{https://arxiv.org/abs/1611.01559}.
+\bibitem{stacks} The Stacks Project,
+\emph{Separable extensions}, Tags 030O, 030Q, 030W;
+Section 33.25, Lemmas 33.25.6--7 (056U, 04QM);
+\emph{The different}, Sections 49.7, 49.8, 49.12
+(Tags 0BVZ, 0BW2, 0BWB).
+\url{https://stacks.math.columbia.edu}.
+\end{thebibliography}
+\end{document}

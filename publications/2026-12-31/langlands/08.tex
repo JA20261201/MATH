@@ -1,0 +1,256 @@
+% Research snapshot, 31 December 2026.
+% Prepared primarily using generative AI for independent inspection.
+% Not human-peer-reviewed. No priority or human authorship attestation claim.
+% See INDEX.md for assumptions, overlap, and supersession status.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,xcolor}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue!50!black]{hyperref}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\A}{\mathbb A}
+\newcommand{\N}{\mathrm N}
+\newcommand{\Frob}{\operatorname{Fr}}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\PGL}{PGL}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Out}{Out}
+\DeclareMathOperator{\lcm}{lcm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\title{Uniform tensor witnesses for connectedness fields\\
+and labelled monodromy reconstruction}
+\author{}
+\date{}
+\hypersetup{pdftitle={Uniform tensor witnesses for connectedness fields and labelled monodromy reconstruction},pdfauthor={}}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a connected reductive subgroup of \(\GL_n\) with a bounded-cocharacter complexity condition, we give a uniform effective mixed-tensor depth at which its invariant vectors have exactly that subgroup as pointwise stabilizer. A degree argument with a reductive projector gives an explicit, coarse depth bound. Combined with a conditional finite Frobenius test for integer invariant dimensions, this determines the actual connectedness extension of a semisimple Galois representation: a least-degree candidate field maximizing one specified invariant dimension is the true field. We also give a uniform finite family of genuine irreducible tensor probes whose individually labelled weight multisets cut the ambient weight-permutation group down to the true Weyl group, leading to the full integral connected root datum. An equivalent algebraic input is a finite integer invariant-dimension table on the actual labelled objects. The original unlabelled polynomials do not automatically provide these additional labels. A final conditional statement recovers the coefficient-field outer action from one supplied full-rank Frobenius with matching probe spectra, not the actual inner twist. We give a pure-weight-zero arithmetic obstruction to a rank-only tensor-depth bound and distinguish the new conditional finite-input mechanisms from classical stabilizer, dimension-data and connectedness-field results.
+\end{abstract}
+
+\section{Introduction and analytic input}
+Let \(V\) be a faithful representation of an algebraic group, or a Galois representation with actual algebraic monodromy \(G\) so that it is faithful as a representation of \(G\). A pointwise tensor stabilizer detects a connected subgroup more precisely than the eigenvalue multisets alone. Two difficulties for finite arithmetic reconstruction are a uniform bound on the necessary tensors and the treatment of distinct irreducible objects whose eigenvalues can be fused by permutations of the ambient coordinates.
+
+The first result below supplies a bounded depth for a pointwise stabilizer, with an explicit degree-based alternative. The second uses its invariant vectors to recover the actual connectedness field from a finite candidate search using the earlier integer pole filter. The third, with supplementary genuine irreducible-object data, reconstructs a full connected root datum via its Weyl group and integral root lattice. We emphasize that identifying irreducible constituents from a single unlabelled Frobenius polynomial is not part of the hypotheses-free method.
+
+The underlying fixed-tensor principle is due to Chevalley and Deligne (see \cite[Prop.~3.1(a),(c)]{Deligne}). Cantoral-Farf\'an--Lombardo--Voight already use a finite mixed-tensor space whose connected invariants represent the component quotient faithfully \cite[proof of Cor.~2.4.4, eq.~(2.4.5)]{CFLV}. Gallese--Goodson--Lombardo give a constructive connectedness-field computation for their CM Fermat Jacobians through explicit Tate tensors \cite[Prop.~4.3.3]{GGL}. We do not claim these principles as new. Our first conditional interface is a uniform tensor-depth bound coupled with the exact finite-Euler-coefficient detector and unlabelled candidate fields. The second is a finite labelled removal of weight fusion, which is a classical obstruction in Larsen--Pink \cite{LP}. Their results and those of Kazhdan--Larsen--Varshavsky \cite{KLV} on full positive semirings do not require the same finite spectral input.
+
+\subsection{The analytic interface used here}
+We recall precisely the imported finite tests from the accompanying proof \cite{Filter}. Fix a number field \(K\), ranks bounded by a fixed constant, and a common effective conductor parameter \(Q\ge2\). For the finitely many actual semisimple Galois representations to be tested, assume that their actual absolutely irreducible constituents have normalized unitary cuspidal counterparts, with central characters trivial on the diagonally embedded positive real numbers, analytic conductors at most \(Q\), and full Frobenius--Satake compatibility at good places outside a specified set \(S\). Require \(|S|\le c\log Q\) and the genuine omitted Rankin--Selberg local inverse-root bound \(|\beta|\le(\N v)^{1-\eta}\) with fixed \(\eta>0\) and bounded local degree for the pairs used in comparison. For an integer standard-pole test this includes the standard-factor controls by pairing with the trivial \(\GL_1\) representation even if it is not among the constituents. These are conditions on actual local factors, not formal consequences of unramified reciprocity.
+
+Under these controls there is an effective cutoff \(\N v\le C Q^a\), with \(C,a\) depending only on the fixed controls, with the following two properties.
+\begin{enumerate}
+\item Equality of full good characteristic polynomials of two such actual semisimple representations through the cutoff is equivalent to their isomorphism.
+\item For any specified true semisimple representation satisfying the integer-test controls, its invariant dimension is determined exactly from these good polynomials with exact algebraic coefficients in a compatible complex embedding.
+\end{enumerate}
+For clarity on the analytic source of effectivity, a discrepancy in a cuspidal multiplicity gives unequal pole orders after pairing with that specific dual constituent. Brumley's effective nonvanishing and simple diagonal residues \cite[Thm.~5 and eq.~(21)]{Brumley} bound the highest Laurent coefficient from below, also after deleting \(S\) under the actual bad-root control. The weight \((-x\frac{d}{dx}-1)^k w_0(x)\) has Mellin transform \((s-1)^k\widehat w_0(s)\); the order-selecting choice of \(k\) kills lower pole terms in the incomplete Euler-coefficient sum. Shifting to \(1-\theta\), with \(0<\theta<\min(\eta,1/2)\), gives a power-saving error controlled by \(Q\). The highest pole contribution cannot cancel at a sufficiently large polynomial scale. For integer detection, test \(k\) in descending order, identifying the largest passing order at a conservative rational threshold. The full proof, including actual local and conductor controls, is in \cite[Thm.~2, Thm.~3 and Prop.~9]{Filter}. This uses no GRH. All applications here import these tests only under their explicit gates. Long gives an earlier finite integer pole-order test under different Hasse--Weil and Riemann hypothesis assumptions \cite[\S4, Thm.~6]{Long}.
+
+\section{A bounded pointwise tensor stabilizer}
+Let \(A\subset\GL(V)\) be connected reductive over an algebraically closed characteristic-zero field, with \(\dim V=n\ge1\). Write \(T\) for a maximal torus conjugated into the diagonal torus, \(X=X^*(T)\) and \(Y=X_*(T)\). We impose the following geometric complexity condition.
+\begin{definition}[Bounded cocharacters]\label{def:box}
+The rational cocharacter space of \(T\) is spanned by integral vectors in \([-B,B]^n\), for some integer \(B\ge0\), in its diagonal embedding in \(\GL(V)\).
+\end{definition}
+For example, the bounded-cocharacter conjugate-generation condition in Pink's framework implies this condition, by taking Weyl conjugates and separating central and coroot summands \cite[Thms.~3.18, 5.10]{Pink}. It is not a consequence of rank alone.
+
+For \(p,q\ge0\), let
+\[
+ U_{p,q}=V^{\otimes p}\otimes(V^\vee)^{\otimes q},
+ \qquad U_{0,0}=F.
+\]
+Define \(H_b\subset\GL(V)\) to fix pointwise every vector of \(U_{p,q}^A\) for all \(p+q\le b\). Deligne's pointwise stabilizer theorem says that the intersection of these groups is \(A\). We establish a uniform effective finite depth, including a degree-based proof that makes the bound independent of a geometric classification search.
+
+\begin{theorem}[Explicit uniform stabilizer depth]\label{thm:stabilizer}
+Under Definition~\ref{def:box}, put
+\[
+ N=n^2,\qquad D=\max\{1,\,2nB+N(n-1)\},\qquad b_0=2D^N.
+\]
+Then \(H_{b_0}=A\). If \(A\) contains the entire scalar torus, the same assertion holds using only \(p=q\).
+\end{theorem}
+
+\begin{proof}
+Write \(r=\operatorname{rank} A\), \(s=\#\{\text{roots of }A\}\) and \(k=r+s=\dim A\le N\). Choose \(r\) linearly independent cocharacters in the box spanning the rational cocharacter space. Their product parametrizes \(T\) by a finite surjective isogeny \((\Gm)^r\to T\). In the actual representation, each torus entry is a Laurent monomial with exponent in \([-B,B]\) in each parameter. Use the open big cell \(U_-TU_+\) of \(A\). Products of the actual root subgroups give affine coordinates on its unipotent parts. The matrix of a root subgroup is a nilpotent exponential, a polynomial of degree at most \(n-1\) in its coordinate. The resulting parametrization on \((\Gm)^r\times\A^s\) is finite surjective onto the big cell, its only extra freedom being the torus isogeny.
+
+Let \(\mathcal X\subset\mathbb P^N\) be the projective closure of \(A\) in the coordinates \([1:\text{matrix entries}]\). Multiplying these homogeneous coordinates in the parameterization by the product of the \(r\) torus coordinates to exponent \(B\) gives polynomial coordinates of total degree at most
+\[
+ 2rB+s(n-1)\le D .
+\]
+They represent the same map on the actual parameter open set. A general \(k\)-fold hyperplane section meets \(\mathcal X\) in \(\deg\mathcal X\) reduced points in the smooth dense big cell. Each point has a nonempty finite inverse image there, and its preimages are isolated zeros of the \(k\) pulled-back affine polynomial equations: a neighborhood in the parameter open set maps finitely to the finite intersection. The affine B\'ezout bound for isolated zeros, allowing components outside that open set, therefore gives
+\[
+ \deg\mathcal X\le D^k\le D^N.
+\]
+For \(k=0\), the degree is one.
+
+We next show that degree at most \(\deg\mathcal X\) equations cut out \(\mathcal X\) set-theoretically. For any \(x\notin\mathcal X\), if \(k<N\), choose a projective linear space of dimension \(N-k-1\) through \(x\) disjoint from \(\mathcal X\); such spaces exist by the incidence dimension count. Project from a hyperplane of this space avoiding \(x\) to \(\mathbb P^{k+1}\), using the identity projection for codimension one. The center misses \(\mathcal X\). The restriction is finite: an arbitrary fiber lies in a linear space in which the center is a hyperplane, and a positive-dimensional closed projective fiber cannot avoid that hyperplane. The image is thus an irreducible hypersurface missing the projection of \(x\), of degree at most \(\deg\mathcal X\) (intersect with general hyperplanes and use the degree of the finite map). Pull back its equation. This separates \(x\) by an equation of the required degree. If \(k=N\), \(\mathcal X=\mathbb P^N\) and no equations are needed. Since \(A\) is closed in \(\GL(V)\), the intersection of \(\mathcal X\) with the open matrix locus \(x_0\ne0,\det\ne0\) is exactly \(A\). Dehomogenize to obtain matrix-entry equations of degree at most \(d_0=D^N\) cutting out \(A\) in \(\GL(V)\) as a set.
+
+Let \(E\) be the space of all matrix-entry polynomials of total degree at most \(d_0\), with right translation \(R_g f(x)=f(xg)\) by \(\GL(V)\). Its subspace \(I\) of polynomials vanishing on \(A\) is stable under \(A\). Reductivity supplies an \(A\)-equivariant projection \(e:E\to I\), considered as a vector of \(\End(E)\). The stabilizer of this actual vector under conjugation is exactly \(A\): if \(g\) fixes \(e\), then \(R_g\) preserves \(I\), hence \(f(g)=(R_g f)(1)=0\) for every \(f\in I\). The preceding equations imply \(g\in A\). Conversely \(A\) fixes \(e\).
+
+Under right translation the \(n\) rows of linear matrix coordinates are copies of \(V\). Symmetrization in characteristic zero realizes the degree-\(\le d_0\) polynomial module as an equivariant direct summand of a finite sum of ordinary tensor powers of degrees at most \(d_0\). Dualizing an equivariant splitting embeds \(E^\vee\) into a finite sum of dual powers. Thus \(\End(E)=E\otimes E^\vee\) embeds equivariantly into a direct sum of \(U_{p,q}\) with \(p+q\le2d_0\). The components of the image of \(e\) are genuine invariant vectors. Fixing all invariant vectors in these tensor spaces fixes \(e\), and hence gives exactly \(A\). This proves the asserted bound.
+
+If the scalar torus is contained in \(A\), it acts on \(U_{p,q}\) by \(z^{p-q}\); therefore its \(A\)-invariant subspace vanishes for \(p\ne q\). Only the balanced list is needed.
+\end{proof}
+The argument is a coarse degree bound for a true vector stabilizer via reductivity; neither a best numerical bound nor a line-stabilizer assertion is intended.
+
+\section{Actual connectedness field by a finite invariant search}
+Let \(K\) be a number field and \(V\) an actual continuous semisimple \(\ell\)-adic rank-\(n\) Galois representation, unramified outside a specified finite set \(S\). Let \(G\) be its Zariski closure and \(A=G^\circ\). Semisimplicity implies reductivity of \(A\). The actual connectedness field \(K_c\) is the finite Galois extension cut out by the inverse image of \(A\), unramified outside \(S\). Assume the good Frobenius polynomials have algebraic coefficients in fields of degree at most \(d\) over \(\Q\) (a different such field at each place suffices).
+
+We use the explicit degree bound from \cite[Prop.~11]{Filter}:
+\begin{equation}\label{eq:fieldbound}
+ [K_c:K]\le L(n,d)=n!\,P^{n^6+n},
+ \qquad P=\lcm\{m\ge1:\varphi(m)\le dn!\}.
+\end{equation}
+Its ingredients can be summarized as follows. A good Frobenius semisimple cyclic closure has torsion characters from roots of unity in a splitting field of degree at most \(dn!\), and its unipotent part belongs to the connected component. Thus every component has exponent dividing \(P\) by Chebotarev. The actual outer-action image permutes the faithful natural weights, with order at most \(n!\). The kernel embeds into the centralizer of \(A\) modulo its center; on actual isotypic multiplicity spaces the centralizer is a product of general linear groups. The remaining torus quotient has rank at most \(n\), and its finite subgroup has order at most \(P^n\). The projective product acts faithfully by conjugation in dimension at most \(n^2\); the elementary bounded-exponent trace-pairing bound \(|B|\le P^{D^3}\) for a finite \(B\subset\GL_D\) follows by choosing a basis from its semisimple group-algebra image and counting traces of group products. This proves \eqref{eq:fieldbound}; no optimized degree is asserted. In the abelian-variety setting Zywina already gives a degree bound via independence of the coefficient prime \cite[Prop.~3.2]{Zywina}.
+
+Assume Definition~\ref{def:box} for \(A\), and either \(V\) has pure weight zero, or \(V\) is pure and \(A\) contains the scalar torus. Let \(U\) be the true direct sum of all \(U_{p,q}\) with \(p+q\le b_0\), using only \(p=q\) in the scalar alternative. All these constructions then have weight zero. Let \(\mathcal L\) denote all Galois fields \(L/K\) of degree at most \(L(n,d)\), unramified outside \(S\), enumerated up to \(K\)-isomorphism. Bounded-degree local discriminant bounds and effective Hermite--Minkowski make this list finite and computable, containing \(K_c\). Write \(R_L=\operatorname{Reg}(\Gal(L/K))\), pulled back to \(G_K\).
+
+\begin{theorem}[Conditional determination of the connectedness field]\label{thm:field}
+For the actual constituents of the finitely many \(U\otimes R_L\), assume the integer-test analytic interface of Section~1.1 with a common effective \(Q\) and exact compatible algebraic Frobenius data. Then the original good polynomials through \(\N v\le C Q^a\), together with the finite candidate field list, determine the actual \(K_c/K\).
+\end{theorem}
+\begin{proof}
+For the actual restriction to \(G_L\), the closure on the original \(V\) contains \(A\) and has reductive identity component \(A\) with finite component quotient. Consequently its algebraic action on \(U\) is completely reducible, with identity component the image of \(A\) (which may have a kernel). Averaging over the finite quotient proves the true \(U\otimes R_L\) is semisimple.
+
+At a good place \(v\notin S\), the actual regular representation of \(\Gal(L/K)\) has each \(f_v\)-th root of unity repeated \([L:K]/f_v\) times, where \(f_v\) is the residue degree at \(v\). Tensoring with the actual \(U\)-spectrum computed from the original polynomial gives all good local data of \(U\otimes R_L\), with no labels for the unknown actual component quotient. By the integer test we compute
+\[
+ m(L):=\dim(U\otimes R_L)^{G_K}=\dim U^{G_L},
+\]
+where equality is Frobenius reciprocity. The actual closure \(G_L^{\rm alg}\subset G\) of the restricted original representation contains \(A\), since finitely many translates cover \(G\). Hence \(U^{G_L}\subset U^A\). For \(L=K_c\) the closure is \(A\), attaining equality. The maximum
+\[
+ m_*=\max_{L\in\mathcal L}m(L)=\dim U^A
+\]
+is therefore known from the candidate list.
+
+For this specific \(U\), unlike an arbitrary low-degree tensor, equality \(m(L)=m_*\) forces the actual nested spaces \(U^{G_L}=U^A\). The direct-sum definition of \(U\) then means that \(G_L^{\rm alg}\) fixes every \(A\)-invariant vector in each listed tensor. Theorem~\ref{thm:stabilizer} implies \(G_L^{\rm alg}\subset A\), equivalently \(L\supset K_c\). Conversely every such overfield attains equality. Thus all maximizing candidates contain the true field, and the unique least-degree maximizing field is \(K_c\) up to \(K\)-isomorphism. The ranks of all actual regular tensors are uniformly bounded by \(\dim U\cdot L(n,d)\); the common effective prime cutoff follows from the fixed analytic controls. No prior identification of the component field is required.
+\end{proof}
+
+The maximum-over-fields principle for a specified potential invariant space is already in Long \cite[\S3, Thm.~4]{Long}. The faithful component invariant-tensor principle is explicit in \cite[eq.~(2.4.5)]{CFLV}, where the Tate conjecture is used for geometric classes, not for the preceding algebraic group step. The new conditional interface here is a uniform effective probe depth and the precise finite integer detector for the field selection, not those maximum or stabilizer principles separately. The field enumeration and the probe dimension are potentially very large. A polynomial cutoff on the largest prime norm with the common effective conductor parameter does not imply polynomial runtime. Conductor bounds in terms of original geometric data require true local and archimedean compatibility as in \cite{Filter}, and are not inferred from bare unramified reciprocity.
+
+\begin{remark}[Necessity of a complexity gate]
+A fixed-rank tensor-depth bound cannot depend merely on \(n\) and even bounded component order. For \(m\ge1\), set
+\[
+ A_m=\{(z,z^m):z\in\Gm\},\qquad
+ G_m'=A_m\cdot\langle\operatorname{diag}(1,-1)\rangle\subset\GL_2.
+\]
+The identity component is \(A_m\) with a component quotient of order two. A coordinate weight \(x^a y^c\) in any mixed tensor of depth \(\le m\) has \(|a|+|c|\le m\). If invariant under \(A_m\), then \(a+mc=0\) forces \(a=c=0\); a nonzero relation has length at least \(m+1\). Thus every such invariant is fixed by the additional involution. Bounded cocharacter complexity fails as \(m\) grows.
+This is also an actual arithmetic obstruction with pure weight-zero Frobenii of bounded coefficient degree. Over \(K=\Q(i)\) the algebraic unitary Hecke character on ideals \(\chi((\alpha))=(\alpha/\bar\alpha)^2\) is well defined since ideals are principal and the four units cancel. Its usual \(\ell\)-adic realization has good values in \(\Q(i)\), absolute value one at every embedding, and infinite image: at \((2+i)\) the value \((-7+24i)/25\) is not torsion (take the coefficient prime away from \(5\)). For a nontrivial quadratic character \(\epsilon\), say of \(K(\sqrt2)/K\), use the actual \(V_m=\chi\oplus\chi^m\epsilon\). The restriction of \(\chi\) to \(\ker\epsilon\) has infinite image; the true closure there is \(A_m\) and the other coset has closure \(\operatorname{diag}(1,-1) A_m\). The connectedness field is \(K(\sqrt2)\), yet all depth-\(\le m\) connected invariants are already fixed over \(K\). Thus these tensor tests cannot have a uniform depth depending only on rank, Frobenius coefficient degree and component order, even in this weight-zero class. This is an obstruction to that particular uniform tensor method, not to every possible field algorithm.
+\end{remark}
+
+\section{Uniform labelled probes for the Weyl group}
+We now return to a geometrically connected reductive \(A\subset\GL(V)\), satisfying Definition~\ref{def:box}. Write \(\Omega_V\) for the multiset of its natural weights and
+\[
+ \Gamma_V=\{\gamma\in\operatorname{Aut}(X):\gamma\Omega_V=\Omega_V\}.
+\]
+It is finite, computable from permutations of the weight occurrences since the faithful weights generate \(X\). The actual Weyl group \(W_A=W(A,T)\) is a subgroup, not necessarily all of \(\Gamma_V\). We use actual irreducible summands of bounded mixed tensors as individual probes, preserving their object identity across tests. No highest-weight label need be supplied. The geometric finiteness argument below enables a uniform depth selection.
+
+\begin{lemma}[Finite geometric candidates]\label{lem:candidates}
+For fixed \(n,B\) there is a computable finite list, up to conjugacy, containing every connected reductive embedding \(A\subset\GL(V)\) of the stated kind.
+\end{lemma}
+\begin{proof}
+The finite box gives finitely many rational spans and saturated cocharacter lattices, hence finitely many embedded maximal tori \(T\). For each, its character and cocharacter lattices and the multiset \(\Omega_V\) are fixed. Every actual root is among nonzero differences of two natural weights, because the actual \(\operatorname{Lie}(A)\) is embedded in \(\End(V)\). For each such possible root \(\alpha\) and possible reflection \(s\in\Gamma_V\), the integral coroot is uniquely constrained by \((1-s)\chi=\langle\chi,\alpha^\vee\rangle\alpha\) for a lattice basis of \(X\). Thus finitely many root/coroot pairs are possible; enumerate subsets satisfying the finite reduced root-datum axioms. This includes every actual root datum. Split root-datum classification and highest-weight theory then determine the possible representations with the given weight multiset: all actual highest weights occur in the multiset, and subtraction of Weyl characters computes their genuine decomposition, rejecting invalid candidates. A genuine representation whose torus weights generate \(X\) is faithful, since a nontrivial connected normal kernel in a reductive group contains a nontrivial torus, while a finite normal kernel is central and belongs to the maximal torus. The resulting root data and representation characters determine the embedded pairs up to conjugacy over the algebraic closure. All these computations are finite integer root/weight calculations, with standard split group models and base change covering any algebraically closed characteristic-zero field.
+\end{proof}
+
+\begin{theorem}[Finite labelled removal of extra weight symmetry]\label{thm:labels}
+There exists an effective \(b_1=b_1(n,B)\) such that the subgroup of \(\operatorname{Aut}(X)\) preserving individually the weight multiset of every actual irreducible summand of \(U_{p,q}\) for \(p+q\le b_1\) is exactly \(W_A\). Include the individual irreducible summands of the original \(V\) with their multiplicities.
+\end{theorem}
+\begin{proof}
+Every irreducible algebraic representation of \(A\) occurs in a mixed tensor of its faithful \(V\). Indeed a nonzero coefficient functional on an irreducible gives an embedding into \(F[A]\) equivariant for right translation. The coordinate ring is generated by restrictions of coefficients of \(V\) and \(V^\vee\), including determinant inverses. Products of coefficients are tensor coefficients; any finite-dimensional subspace in question lies in a finite sum of these coefficient spaces, a quotient of a finite sum of mixed tensors. Reductivity splits the quotient, giving the desired constituent. Thus, over all depths, the probe characters span \(\Z[X]^{W_A}\) by Weyl-character theory.
+
+The only automorphisms of the torus fixing every \(W_A\)-invariant regular function are \(W_A\) itself. Indeed finite orbits are separated by invariant functions (separate the disjoint finite sets by Chinese remainder and average). If \(\gamma\notin W_A\), the finite union of the loci \(\gamma(t)=w(t)\), \(w\in W_A\), is proper by irreducibility of \(T\), so a point outside it gives two distinct finite orbits. This contradicts fixation of all invariant functions. Conversely \(W_A\) preserves each irreducible weight multiset. The intersection over all depths is therefore \(W_A\).
+
+Including the original constituent probes confines the intersection to the finite \(\Gamma_V\). Each member outside \(W_A\) fails some finite-depth test. Use Lemma~\ref{lem:candidates}; for each candidate compute its tensor decompositions by Weyl characters until the intersection equals its explicitly known Weyl group, then take the maximum depth over the finite candidates. The preceding argument guarantees termination; merely seeing two consecutive stationary subgroups would not be a valid stopping rule. This gives the effective uniform \(b_1\).
+\end{proof}
+The claim is a finite labelled test, using genuine objects rather than only ambient characters of \(\GL(V)\). The full positive-semiring reconstruction of connected reductive groups is classical \cite{KLV}; the finite probe interface here is a different, supplementary input.
+
+\begin{proposition}[Full integral root datum]\label{prop:rootdatum}
+The joint weight multisets of the probes of Theorem~\ref{thm:labels}, in the same \(X\), with the original irreducible blocks identified, determine the full geometric root datum and the original faithful representation up to isomorphism.
+\end{proposition}
+\begin{proof}
+They give \(W_A\) acting on \(X\) by Theorem~\ref{thm:labels}. Write \(V=\bigoplus_i V_i\) for the indicated original irreducibles with repetition. Let \(Q_0\) be the lattice generated by differences of two weights \emph{within the same} \(V_i\). Such differences lie in the root lattice \(Q_A\). Conversely every true root \(\alpha\) has a nonzero root operator in the faithful differential on \(V\), so it must move some weight space nontrivially to the weight space a distance \(\alpha\) away in a single \(V_i\). Thus \(\alpha\in Q_0\). Consequently \(Q_0=Q_A\); differences between unrelated irreducible blocks need not have this property.
+
+The rank-one elements \(1-s\), \(s\in W_A\), give exactly the actual root reflection lines over \(\Q\): a Weyl-group reflection has one of the root hyperplanes, since otherwise its fixed hyperplane would meet the complement of the arrangement and stabilize a Weyl chamber nontrivially. Central character directions are fixed. A root on its line is a primitive element of the integral \emph{root lattice}, being Weyl-conjugate to a simple root. Therefore for each reflection recover the signed root pair as the primitive generators of \(Q_A\cap\operatorname{im}_{\Q}(1-s)\). This correctly handles roots not primitive in the full character lattice \(X\). Its actual matching coroot is determined integrally by the reflection identity \((1-s)\chi=\langle\chi,\alpha^\vee\rangle\alpha\). We obtain \((X,\Phi,Y,\Phi^\vee)\) and hence its integral isogeny information, not just the Lie type. The given weight character determines the original representation for this datum.
+\end{proof}
+
+\section{Two finite input interfaces and their limits}
+In Section~5.1 the actual labelled summands can be supplied by their local polynomials; Section~5.2 gives an algebraic numerical alternative. These are additional data. The original \(V\)-polynomial is in general only the product of its constituent polynomials. Neither the formal-character recovery nor the connectedness-field test constructs a canonical irreducible factorization into actual Galois representations.
+
+\subsection{Conditional labelled spectral test}
+Let \(K'\) be a fixed number field over which the representation has connected Zariski closure \(A\), e.g. the true field recovered in Theorem~\ref{thm:field} when its hypotheses hold. Assume that the actual irreducible summands from Theorem~\ref{thm:labels}, restricted to this connected base, are supplied as consistently labelled probes \(W_j\) with their good Frobenius polynomials. Their irreducibility for the Galois image agrees with that for \(A\) by density. The labels index actual objects (each occurring in a genuine mixed tensor with specified \(p_j,q_j\)); they are not orderings of local roots. Original constituents and multiplicities are included. Suppose \(V\) has pure weight zero, or is pure of weight \(w\) and \(A\) contains the whole scalar torus.
+
+Form the true joint embedding into \(L'=\prod_j\GL(W_j)\), faithful through the original constituents. The product-diagonal maximal torus of this embedding has rational cocharacter space spanned by integral vectors of entries in \([-b_1B,b_1B]\): each probe weight is a signed sum of at most \(b_1\) natural weights, and the image of the original spanning cocharacters spans the joint torus. Total coordinates are uniformly bounded by the finite tensor list. Hence the actual joint connected torus is on a finite effective candidate list.
+
+Let \(\Pi=\prod_j S_{\dim W_j}\), permitting permutations inside each actual block only. For a candidate torus \(S'\), its allowed spectral locus is \(\mathcal U_{S'}=\bigcup_{\sigma\in\Pi}\sigma S'\). As in \cite[Sec.~4]{Filter}, this is cut out by finitely many \(\Pi\)-invariant symmetric Laurent integer polynomials: choose one lattice-basis binomial per branch, multiply, and take the positive-degree elementary symmetric coefficients of the finite orbit of each product. If a point misses the union, some such product is nonzero and its orbit cannot have all coefficients zero. If the relation lattice is zero the full torus passes vacuously. These test polynomials are genuine virtual characters of \(L'\) by the product Laurent Schur basis.
+
+In the nonzero-pure-weight alternative \(W_j\) has known scalar grade \(g_j=p_j-q_j\) and pure weight \(g_j w\). Retain only candidate tori containing the common graded scalar \(z\mapsto(z^{g_j}I)_j\), which is faithful since the original blocks have grade one. Every test binomial and the final symmetrized polynomial then have graded scalar degree zero. The product Schur Laurent expansion is multihomogeneous in block scalar weights; hence the degree-zero virtual expression may be taken as genuine positive and negative sums of weight-zero constituents. In the weight-zero alternative all constructions are already weight zero.
+
+\begin{theorem}[Finite labelled spectral reconstruction]\label{thm:labelled}
+Assume the two-representation comparison interface of Section~1.1 for all actual positive and negative constituents of the finite joint-character tests just described, with common effective \(Q\) over \(K'\). Then the supplied labelled good Frobenius polynomials through the effective cutoff \(\N v\le C Q^a\) determine the joint torus up to block permutation and thus the full geometric connected root datum and original representation.
+\end{theorem}
+\begin{proof}
+Test each candidate at every good polynomial through the cutoff. A tuple in \(\mathcal U_{S'}\) belongs to a single subgroup branch; its every common positive power remains in that branch. Hence all virtual test power traces vanish at such a place. The dimension difference is zero (identity is in the union). Newton's identities give equality of full polynomials of the true positive and negative representations. Apply the imported comparison to certify each global virtual equality. Conversely a global virtual equality gives the test vanishing on every actual good Frobenius, hence on the actual joint group by Chebotarev and Zariski density. Restrict to the actual joint torus, irreducible; it is contained in one of the finitely many \(\Pi\)-permuted candidate tori. The true torus is in the list and passes. A passing candidate of least dimension must equal the true torus up to block permutation. Thus all probe weights are known simultaneously in one lattice, with the supplied labels, and Proposition~\ref{prop:rootdatum} applies.
+\end{proof}
+All test ranks have uniform bounds in the fixed \(n,B\) and probe list. The analytic constants are for the fixed base \(K'\); this is not automatically uniform over varying \(K'\). In particular, recovering \(K'\) by the prior field test does not automatically supply the additional labelled local polynomials.
+
+\subsection{A finite table of integers}
+There is an alternative algebraic input consisting solely of integer dimensions, retaining consistent anonymous indices for the actual probes and original constituent blocks. For each algebraic product representation \(R\) of \(\prod_j\GL(W_j)\), consider
+\[
+ d_R=\dim R^A
+\]
+under the true joint embedding.
+
+\begin{theorem}[Numerical labelled input]\label{thm:numeric}
+An effectively selectable finite table of these integers determines the actual joint embedded torus up to block permutation, and hence the full geometric root datum and original representation. The table depends on the fixed bounded-complexity data and the ranks/index structure of the supplied probes.
+\end{theorem}
+\begin{proof}
+Over \(\mathbb C\) (by the split root-datum and weight construction of the finite candidates), choose a maximal compact of \(A\) and simultaneous unitary forms on the probes. Push Haar probability to the product of compact unitary conjugacy-class spaces. The integral of each product Schur Laurent irreducible character is exactly \(d_R\). These characters span a dense algebra of continuous class functions by Peter--Weyl, so all these exact integers determine the measure. Its support is precisely the image of the full maximal compact torus of \(A\) in the product class spaces: Haar on the compact group has full support, every compact conjugacy class meets a maximal torus, and the target is compact Hausdorff. Pull back this support to the product diagonal compact tori; the pullback is exactly the finite union of the block-permuted true compact torus images. Zariski closure gives the corresponding union of algebraic subtori, whose irreducible components recover the true joint torus up to block permutation. This is the labelled product version of the classical measure argument in \cite[\S1]{LP}.
+
+For finiteness and effectivity, enumerate the finite candidates of Lemma~\ref{lem:candidates}, with all finite assignments of their actual bounded-depth irreducible tensor summands to the given probe ranks/indices compatible with the claimed decomposition. Compute each integer \(d_R\) by Weyl-character restriction and trivial multiplicity. Enumerate product irreducibles until each pair of candidates with different joint tori modulo block permutations is distinguished by an entry in the table. Termination follows from the support argument. Candidates with the same joint torus need not be distinguished, by Proposition~\ref{prop:rootdatum}. In the scalar alternative, every irreducible product test of nonzero graded scalar degree has identically zero invariants, so only weight-zero representations need be included.
+\end{proof}
+The table itself, when supplied as true exact integers, requires no analytic hypothesis. Alternatively use the integer-test interface of Section~1.1 on the actual \(R\)-restrictions computed from the supplied labelled good polynomials. This gives a conditional finite Frobenius certification of the table by its exact numerical values. Anonymous consistent indexing is sufficient; an anonymous multiset of numbers without their incidence in products of the actual objects is not this table.
+
+\subsection{What removing the labels would lose}
+The kernel of the ambient character restriction from \(R(\GL(V))\) to \(R(A)\) is the ideal of characters vanishing on the embedded maximal torus, by semisimple density. Therefore all equality tests among these ambient virtual characters, including Adams-related ones, depend only on the unlabelled formal character. For the standard representation of \(\mathrm{SO}_{2r}\), the multiset \(\{\pm e_i\}\) has the full signed-permutation symmetry while the actual Weyl group uses even sign flips. This displays the extra fusion.
+
+There is an exact general limitation to the usual ambient invariant dimensions: Larsen--Pink \cite[Thm.~3 and \S4]{LP} construct nonisomorphic connected semisimple representation pairs with identical complete dimension data, and their \S1 proves those data determine the unlabelled formal character. Thus even the entire ordinary dimension table of ambient constructions of \(V\), together with all ambient virtual equality relations, cannot determine a general embedded semisimple reducible pair. Hom dimensions between those constructions are already covered by invariants of their dual products. In the semisimple irreducible case Larsen--Pink's Theorem~2 already gives a positive result without the additional labels. Our limitation is algebraic and concerns these statistics, not a construction of two Galois representations with identical full labelled Frobenius polynomials, nor a claim that no other arithmetic statistic of the original polynomials can work. In particular we do not infer the supplementary labelled table from the original unlabelled data.
+
+\section{A conditional outer-form consequence}
+Suppose additionally that the actual connected representation is realized over an explicitly given coefficient field \(k\) of characteristic zero (for example a finite extension of \(\Q_\ell\)), with group \(A_k\). The preceding results determine its geometric root datum. For this final consequence, supply one genuine good Frobenius \(g\in A_k(k)\) whose semisimple cyclic closure has rank equal to \(\operatorname{rank}A_k\), along with its spectra on the same probe indices \(W_j\). This is an extra actual witness even in the numerical-table variant; no existence or prime bound is deduced here merely from Zariski density. The semisimple part \(g_s\) is \(k\)-rational and its closure equals a maximal torus \(T_g\). Indeed it is contained in a maximal torus, and its identity component already has full torus dimension. The centralizer of this dense element is the maximal torus itself, hence \(T_g\) is defined over \(k\).
+
+Identify the previously computed joint torus with the actual tuple of eigenvalues by an ordering satisfying the joint torus equations. Such an ordering exists. Any two such orderings differ by a block permutation preserving the joint torus, since both contain the dense tuple after the corresponding permutation. Its induced action on the joint lattice belongs to the actual \(W_A\), by Theorem~\ref{thm:labels}. This is the precise Weyl ambiguity; using only the unlabelled original spectrum could allow larger ambiguities.
+
+Evaluation at \(g_s\) injects \(X^*(T_g)\) into \(\bar k^\times\), because a character that is one there is trivial on a dense subgroup. As the original faithful weights generate the character lattice, the original eigenvalues generate its evaluated image. The evaluation is Galois-equivariant since \(g_s\) is a \(k\)-point of its \(k\)-torus. The splitting field over \(k\) of the original polynomial therefore suffices to compute the actual Galois action on the character lattice: each automorphism permutes the generating eigenvalues, respecting their relations. Repeated eigenvalues give equal characters by injectivity, so cause no ambiguity. With explicit exact coefficient fields and their finite splitting-field algorithms this action is computable. The true roots and coroots are stable under it since \(A_k,T_g\) are \(k\)-defined. Projecting to \(\operatorname{Aut}(\Psi)/W_A\) for the recovered root datum \(\Psi\), equivalently using the unique Weyl adjustment of the positive base, gives the actual outer Galois action including the central lattice.
+
+The consequence is the quasi-split member of the actual inner class, \emph{not} the particular inner twist or a rational fiber-functor obstruction. This final step is classical: Zywina \cite[\S\S2.7--2.9, Prop.~2.5]{Zywina} proves the inner-class characterization and uses full-rank Frobenius multiplicative eigenvalue groups and their Galois actions in his abelian-variety reconstruction (see \cite[Thm.~1.1, \S\S3.3--3.4, 8--9]{Zywina}). The conditional route here supplies a geometric datum from supplementary finite labels and then uses one supplied actual witness. We do not claim a stronger unconditional arithmetic reconstruction or priority for the Galois-action step.
+
+\section{Scope and provenance}
+The ingredients of the depth and probe arguments are standard reductive pointwise stabilizers, degree bounds, root data, highest weights and dimension data. The explicit depth proof above was supplied independently during the review of the accompanying detailed FT4 source and rechecked in its revision; the review and complete proof sources are preserved with this manuscript. The substantive proposed interfaces are the uniform actual field-detecting tensor with the conditional exact finite integer detector, and the bounded labelled probes with a finite numerical or finite spectral input for reconstructing the integral connected datum. No first-publication claim, full rational inner form, algebraic cycles, general Langlands reciprocity, GRH, or polynomial-time implementation follows. The finite-layer conductor and genuine local controls and the supplied supplementary objects remain essential.
+
+
+\par\medskip
+\noindent\textbf{Research snapshot and disclosure.}
+This research manuscript was prepared primarily using generative AI.
+It is provided for inspection and independent verification. It has not
+received human peer review. No priority claim, human authorship
+attestation, or unrestricted validity beyond the stated hypotheses
+is made. See the collection index for scope and related snapshots.
+\par\medskip
+\begin{thebibliography}{99}\small\setlength{\itemsep}{0pt}\raggedright
+\bibitem{Filter} \emph{Effective Frobenius certification of tensor relations and connected monodromy invariants}, accompanying research snapshot (2026), version V4, Theorems 2--3, 7, 12, Propositions 9, 11. The cited source is snapshot 05 in this research collection.
+\bibitem{Brumley} F. Brumley, \emph{Effective multiplicity one on \(\GL_n\) and narrow zero-free regions for Rankin--Selberg \(L\)-functions}, Amer. J. Math. 128 (2006), 1455--1474. \href{https://doi.org/10.1353/ajm.2006.0042}{DOI}.
+\bibitem{CFLV} V. Cantoral-Farf\'an, D. Lombardo and J. Voight, \emph{Monodromy groups of Jacobians with definite quaternionic multiplication}, \href{https://arxiv.org/abs/2303.00804}{arXiv:2303.00804v3}, Cor.~2.4.4 and eq.~(2.4.5).
+\bibitem{Deligne} P. Deligne (notes by J.~S. Milne), \emph{Hodge cycles on abelian varieties}, in Hodge Cycles, Motives, and Shimura Varieties, LNM 900, Springer (1982), pp.~9--100. \href{https://www.jmilne.org/math/Documents/Deligne82_2003.pdf}{Online revised notes}, Prop.~3.1.
+\bibitem{GGL} A. Gallese, H. Goodson and D. Lombardo, \emph{Monodromy groups and exceptional Hodge classes, I: Fermat Jacobians}, \href{https://arxiv.org/abs/2405.20394}{arXiv:2405.20394v5}, Prop.~4.3.3.
+\bibitem{KLV} D. Kazhdan, M. Larsen and Y. Varshavsky, \emph{The Tannakian formalism and the Langlands conjectures}, Algebra Number Theory 8 (2014), 243--256. \href{https://arxiv.org/abs/1006.3864}{arXiv:1006.3864}.
+\bibitem{LP} M. Larsen and R. Pink, \emph{Determining representations from invariant dimensions}, Invent. Math. 102 (1990), 377--398. \href{https://people.math.ethz.ch/~pink/ftp/LP1.pdf}{Author copy}, Theorems 1--3 and \S\S1,4,5.
+\bibitem{Long} C. D. Long, \emph{Counting Artin constituents and certifying algebraic cycles}, preprint (2026), \href{https://hexagonmath.org/pdf/2612.12993v1}{hexagon:2612.12993v1}, \S\S3--4, Theorems 4, 6.
+\bibitem{Pink} R. Pink, \emph{\(\ell\)-adic algebraic monodromy groups, cocharacters, and the Mumford--Tate conjecture}, J. Reine Angew. Math. 495 (1998), 187--237.
+\bibitem{Zywina} D. Zywina, \emph{Determining monodromy groups of abelian varieties}, \href{https://arxiv.org/abs/2009.07441}{arXiv:2009.07441}, Theorem 1.1, Props.~2.5, 3.2, \S\S3.3--3.4, 8--9.
+\end{thebibliography}
+\end{document}

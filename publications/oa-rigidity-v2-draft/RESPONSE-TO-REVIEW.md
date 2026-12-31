@@ -1,0 +1,14 @@
+# Revision v2: response to the AI referee report
+
+Manuscript: *Simultaneous-cut rigidity of high-distance code tensors under sparse arithmetic error*, certxiv:2612.00184 v1.
+
+This revision preserves the two strict-budget minimum-rank results and their frozen Lean proof artifact. It addresses the following six recommendations:
+
+1. **Energy-four endpoint (Section 8).** Added the explicit witness at a=d=2, Q=8, B=0: residual −2 on one codeword produces the indicator of the remaining m−1 words. The coordinate decomposition and an identity minor prove rank exactly m−1, establishing uniform sharpness of the strict threshold in Theorem 2. The four-distinct-unit endpoint and attainment at other fixed denominators are not asserted.
+2. **Flattening wording (Section 6).** Restricted the integer-grid permutation argument to balanced flattenings.
+3. **Formal evidence (Sections 1 and 8, Appendix A).** Incorporated the general divisibility conditions directly in the two numbered theorems and the corresponding matrix lemmas. Mapped both manuscript minima (partial and full cases) to the four OACutChallenge signatures and the one-bit application to OLS3Application.minimum_nine. Reproduced the frozen definitions, proposition definitions and signatures. The existential nonsingular-minor argument is internal to the proof, and the endpoint example remains a written mathematical argument, not a newly claimed Lean theorem. The frozen source commit and the original 23-module archive are identified separately from later research.
+4. **Bibliography (Section 7 and references).** Removed the generic contemporaneous Bronder, Feng and Eto entries; also removed the standalone Palomar comparison because it is not needed for the verified claim about Wang. Added relevant foundational references for orthogonal arrays, CP decompositions and the Plotkin bound. Replaced hand-numbered references with linked citations.
+5. **Pinpoint source comparisons (Section 7).** Yeo v1.1, §1, Theorems A and C and §7, concerns one matrix and signed paths, rather than simultaneous global tensor constraints. Wu–Peng §5, Theorem 3, explicitly gives the same support at q=3, but the fidelity bound has a different objective and its stated exponential decay applies for q≥7. Wang §1, Theorem 1, concerns asymptotic edge-cost preparation at fixed positive fidelity, not one-copy ordinary complex CP rank. The distinct mathematical contributions are stated without a priority claim.
+6. **Classical distance estimate (Lemma 3).** Cited Plotkin for the binary distance bound and distinguished its use from the new sharp pair-incidence count.
+
+The original frozen Lean proof directory and TCB-0 record are not modified. The v2 PDF and self-contained TeX source compile with pdfLaTeX, and the displayed formal interfaces are derived from the original public source. Independent journal replay or a new score must be confirmed separately upon submission. No human peer review is claimed.

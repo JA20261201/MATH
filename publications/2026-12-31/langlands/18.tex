@@ -1,0 +1,891 @@
+% Research snapshot, 31 December 2026.
+% Prepared primarily using generative AI for independent inspection.
+% Not human-peer-reviewed. No priority or human authorship attestation claim.
+% See INDEX.md for assumptions, overlap, and supersession status.
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=26mm,top=26mm,bottom=26mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr}
+\definecolor{ink}{RGB}{25,62,80}
+\definecolor{linkblue}{RGB}{13,83,111}
+\usepackage[colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue,
+ pdftitle={Densities of division-field intersections},pdfauthor={}]{hyperref}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\parskip}{1.5pt}
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Densities of division-field intersections}}
+\fancyhead[R]{\small\color{ink}Working paper \enspace / \enspace \thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Fr}{\mathrm{Fr}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\OO}{\mathcal O}
+
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\Qp}{\Q_\ell}
+\newcommand{\Zp}{\Z_\ell}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\kt}{k_{\mathrm c}}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\gQ}{G_{\Q}}
+\newcommand{\dell}{\mathcal D_\ell}
+\newcommand{\kn}{k_{\rm n}}
+\newcommand{\Fbar}{\overline{\mathbb F}}
+\newcommand{\rr}{\operatorname{ord}}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\small\color{ink}\textsc{Number theory}\hfill Working manuscript}
+\par\smallskip\noindent{\color{ink}\rule{\linewidth}{0.6pt}}
+\begin{center}
+{\LARGE\bfseries\color{ink} Densities of division-field intersections\par}
+\vspace{5pt}
+{\large A finite Frobenius law and independent prime-power towers\par}
+\end{center}
+
+
+\begin{abstract}
+For an abelian variety over a number field, how often does its
+$\ell$-power division field meet a prescribed finite extension
+in a given field? We prove that every answer has rational
+natural density. One finite Frobenius rule describes the actual
+intersections, simultaneously at all positive depths, outside a
+set of torsion primes of density zero. At every sufficiently
+large prime the predicted field is contained in the actual one.
+A separate exponent bound gives equality with the smallest
+possible field on entire Chebotarev classes up to finitely many
+exceptions. Over the connectedness field this makes a
+positive-density family of towers jointly independent of one
+another and of the full complementary block. We give a common
+rule for fixed finite base changes, nonnormal targets and joint
+tests across distinct primes. The proof uses integral roots of
+Frobenius and a bounded-order lemma for unions of profinite
+cylinders. It requires no Mumford--Tate conjecture.
+\end{abstract}
+
+\section{The distribution problem}
+
+Let $A/k$ be an abelian variety of dimension $g\ge1$ over a
+number field. Fix an algebraic closure $\overline\Q$ containing
+$k$. For each rational prime $\ell$ put
+\[
+  E_{\ell,j}=k(A[\ell^j])\quad(1\le j<\infty),\qquad
+  E_\ell=E_{\ell,\infty}=\bigcup_{j\ge1} E_{\ell,j}.
+\]
+We vary the \emph{torsion prime} $\ell$ and ask about the
+fields $E_{\ell,j}\cap D$ for a fixed finite extension $D/k$,
+or the intersection with the compositum of all the other
+prime-power towers. In particular, is there a density for
+\emph{each field}, rather than just for the event that an
+intersection is nontrivial?
+
+Write $\kt$ for the connectedness field of $A/k$: the fixed
+field of the inverse image of the identity component of
+algebraic monodromy on the rational Tate module. It is finite
+Galois over $k$, independent of $\ell$, and contained in every
+$E_\ell$ \cite[Section 2]{Zyw}. We use arithmetic Frobenius
+and natural densities among rational primes, except when
+explicitly working with places of a number field. Write
+$G_K=\Gal(\overline\Q/K)$ and denote composita by $\bigvee$.
+
+\subsection{Finite targets}
+
+\begin{theorem}[Finite target law]\label{thm:target}
+Let $J/k$ be a finite Galois extension containing $\kt$,
+put $B=\Gal(J/\kt)$ and let $d$ be its minimum number of
+generators. Put $D_\ell=E_\ell\cap J$.
+There are finite Galois extensions $R_0\subseteq R$ of $\Q$
+and a conjugacy-invariant map
+\[
+   \Omega=\Gal(R/\Q)\longrightarrow
+   \{M:\kt\subseteq M\subseteq J,\ M/k\text{ Galois}\},
+                    \qquad \sigma\longmapsto M(\sigma),
+\]
+with the following properties.
+\begin{enumerate}
+\item For all sufficiently large $\ell$ and all $1\le j\le\infty$,
+\begin{equation}\label{eq:inclusion}
+ M(\Fr_\ell)\subseteq D_\ell=E_{\ell,j}\cap J .
+\end{equation}
+The inclusion is an equality outside a single set of primes of
+natural density zero. For every intermediate field $D$ the
+density of $D_\ell=D$ is
+\begin{equation}\label{eq:density}
+           \frac{\#\{\sigma\in\Omega:M(\sigma)=D\}}{|\Omega|}.
+\end{equation}
+\item $M(1)=\kt$ and $M(\sigma^b)\subseteq M(\sigma)$ for every
+positive integer $b$. The rule thus factors through conjugacy
+classes of cyclic subgroups. Its pullback to $\gQ$ is unique
+among locally constant class functions agreeing with the actual
+fields outside a set of primes of density zero.
+\item For all sufficiently large $\ell$, $\Gal(D_\ell/\kt)$
+is abelian of order bounded in terms of $g$ alone and
+\begin{equation}\label{eq:exponent}
+      \exp\Gal(D_\ell/\kt)\ \mid\ \rr(\Fr_\ell|_{R_0}).
+\end{equation}
+The same bound holds for $\Gal(M(\sigma)/\kt)$ with
+$\rr(\sigma|_{R_0})$ for every $\sigma$. In particular if the
+Frobenius order in $\Gal(R_0/\Q)$ is prime to $|B|$, then
+$D_\ell=M(\Fr_\ell)=\kt$ with only finitely many exceptions.
+For some positive integer $m$ depending only on $g$ one can take
+\begin{equation}\label{eq:degree}
+           [R_0:\Q]\le\varphi(m)\big((2g)!\,m^{2g}\big)^d ,
+\end{equation}
+and $R_0=\Q$ if $d=0$.
+\end{enumerate}
+\end{theorem}
+
+For an arbitrary finite target $D/k$, choose $J$ to be the
+compositum of its Galois closure and $\kt$. Intersect
+\eqref{eq:inclusion} with $D$ and use the rule
+$\sigma\mapsto M(\sigma)\cap D$. All field frequencies are again
+rational, with positive density for the minimum $\kt\cap D$.
+We do not attach a Galois group to a nonnormal intersection.
+
+The extension in \eqref{eq:degree} controls the exponent, not
+necessarily the whole distribution. We give no bound for $[R:\Q]$
+and no algorithm for the finite class map. In particular
+\eqref{eq:inclusion} is not asserted to be an equality up to
+finitely many exceptions on every class.
+
+\subsection{One rule for the whole family}
+
+For a set of rational primes $S$ put $C_S=\bigvee_{p\notin S}E_p$,
+and define
+\begin{equation}\label{eq:tail}
+        I=\bigcap_\ell C_{\{\ell\}},\qquad
+        T=\bigcap_{S\ {\rm finite}}C_S .
+\end{equation}
+Here $I$ is Serre's independence field. Both fields are finite
+Galois over $k$, with $\kt\subseteq T\subseteq I$.
+In the next theorem take $J=T$ in Theorem~\ref{thm:target},
+write $L_\ell=E_\ell\cap T$, and keep \emph{the same} $R_0,R,M$.
+
+\begin{theorem}[Towers and base change]\label{thm:towers}
+For every fixed finite extension $F/k$ and every fixed finite
+$D/F$, with no normality assumptions, the following hold for
+all sufficiently large $\ell$, uniformly in $1\le j\le\infty$:
+\begin{align}
+ FE_{\ell,j}\cap FC_{\{\ell\}}
+   &=FE_{\ell,j}\cap FI=FE_{\ell,j}\cap FT=F L_\ell,
+              \label{eq:complement}\\
+ FE_{\ell,j}\cap D&=(F L_\ell)\cap D. \label{eq:fixedD}
+\end{align}
+In both formulas, replacing $L_\ell$ by $M(\Fr_\ell)$ gives
+a subfield, and gives equality off the single density-zero
+exceptional set for $T$, apart from finitely many further
+primes depending on the fixed extensions.
+
+Put $F_{\mathrm c}=F\kt$. Let $\mathcal P_F$ consist of the
+primes with $\rr(\Fr_\ell|_{R_0})$ prime to $[T:\kt]$, after
+removing a suitable finite set depending on $F$. Then the
+indexed family
+\begin{equation}\label{eq:joint}
+ \big(F_{\mathrm c}E_\ell\big)_{\ell\in\mathcal P_F},
+ \qquad F_{\mathrm c}\bigvee_{p\notin\mathcal P_F}E_p
+\end{equation}
+is jointly linearly disjoint over $F_{\mathrm c}$. The last
+entry is one block, including all the excluded primes. The set
+$\mathcal P_F$ has natural density at least $1/[R_0:\Q]$.
+\end{theorem}
+
+Thus the same finite rule works for every fixed target after
+every fixed finite base change. The finite exclusions cannot
+in general be uniform in the base change. For several abelian
+varieties we describe the joint images and the resulting
+distributions of cross-prime intersections in
+Section~\ref{sec:joint}.
+
+\subsection{Relation to earlier results}
+
+Serre's independence theorem \cite{Ind} supplies the finite
+field $I$ over which the original towers are jointly disjoint.
+For elliptic curves there are stronger cofinite decompositions
+with explicit exceptional blocks: Campagna--Stevenhagen
+\cite[Theorems 3.2 and 3.4]{CS} in the non-CM case, and
+Campagna--Pengo \cite[Theorem 1.1]{CP} in the CM case when the
+base contains the CM field. The point of \eqref{eq:joint} is
+to select a positive-density family in arbitrary dimension
+without passing beyond the connectedness field.
+
+Hui--Larsen's adelic and maximality results
+\cite{HL,HLmax} concern in particular the simply connected
+derived image. Our intersections involve the original integral
+images, including their abelian quotients. Zywina's large-prime
+index and commutator theorems \cite{Zyw} are decisive inputs.
+Independence of the conjugacy class of Frobenius at a fixed
+good place in the Mumford--Tate group, as in Kisin--Zhou
+\cite[Theorem 1.1]{KZ}, is a different compatibility question.
+We only use compatibility of the usual characteristic polynomial.
+Here $\Fr_\ell$ in \eqref{eq:inclusion} refers to the varying
+rational prime in an auxiliary finite extension of $\Q$, not to
+the fixed place of good reduction.
+
+Our method uses two kinds of Frobenius witnesses. A fixed witness
+gives a sufficient test away from a finite set depending on that
+witness. For the converse we choose a witness anew at each
+torsion prime; the auxiliary splitting field may then be ramified
+at that very prime. An elementary profinite lemma reconciles
+the two orders of quantifiers for densities.
+
+
+\section{Frobenius witnesses for a finite target}\label{sec:witness}
+
+\subsection{The two actual images}
+
+Keep $J,B,D_\ell$ as in Theorem~\ref{thm:target}. Write
+$\rho_\ell$ for the action on the covariant Tate module and
+$\Gamma_\ell(K)=\rho_\ell(G_K)$. Since $\kt\subset E_\ell$,
+we have
+\begin{equation}\label{eq:actual}
+ B_\ell=\Gal(J/D_\ell)\ \triangleleft\ \Gal(J/k),\qquad
+ B/B_\ell\simeq\Gamma_\ell(\kt)/\Gamma_\ell(J).
+\end{equation}
+Indeed $B_\ell$ is exactly the image on $J$ of the kernel of
+$\rho_\ell$ in $G_{\kt}$. For $\ell\nmid[J:k]$,
+$E_{\ell,j}\cap J=D_\ell$ at all positive depths: the kernel
+from the full Tate image to the first level is pro-$\ell$,
+so acts trivially on $D_\ell$.
+
+Let $\cG_\ell$ denote the schematic closure of connected
+algebraic monodromy in the integral general linear group of
+the Tate module. This is the same over $\kt$ and over $J$:
+a finite-index subgroup of a dense group is still Zariski
+dense in a connected algebraic group. By
+\cite[Theorem 1.2(b),(d) and Remark 1.3]{Zyw} applied over
+the fixed field $J$, for all sufficiently large $\ell$,
+\begin{align}
+ [\cG_\ell(\Zp):\Gamma_\ell(J)]&\le C(g),\label{eq:index}\\
+ [\cG_\ell(\Zp),\cG_\ell(\Zp)]
+              &=[\Gamma_\ell(J),\Gamma_\ell(J)] .\label{eq:comm}
+\end{align}
+Here commutators are closed and we exclude ramification in $J$.
+The full-rank place required for this application exists by
+\cite[Lemma 2.7(ii) and Proposition 2.8]{Zyw} over $J$.
+In particular \eqref{eq:actual} is abelian of order at most
+$C(g)$, though $B$ need not be abelian.
+
+Fix an integer bound $C=C(g)\ge1$ and put $m=C!$. The action
+on left cosets in \eqref{eq:index} gives
+\begin{equation}\label{eq:power}
+   w\in\cG_\ell(\Zp)\quad\Longrightarrow\quad
+                     w^m\in\Gamma_\ell(J).
+\end{equation}
+No normality in the ambient integral group is assumed. We will
+take roots in that group, not in the actual Galois image.
+
+\subsection{A finite set of roots for each place}
+
+Fix $a\in B$. Let $\mathcal V_a$ consist of the places $v$ of
+$\kt$ of good reduction, unramified in $J$, with Frobenius
+conjugate to $a$ in $B$, for which the group
+$\Phi_v\subset\overline\Q^\times$ generated by the eigenvalues
+of Frobenius is free abelian of full monodromy rank. This means
+the group of the actual eigenvalues, not its quotient by torsion
+or the group obtained after raising them to powers. A power
+could change the prescribed action on $J$.
+
+At a good $v$, away from its residue characteristic, Frobenius
+is semisimple with a common integral characteristic polynomial
+$P_v$ of degree $2g$. By \cite[Lemma 2.7(ii) and Proposition
+2.8]{Zyw}, over the connected base $\kt$ the freeness and rank
+condition fails only on a set of places of density zero. Thus
+$\mathcal V_a$ is nonempty by Chebotarev. More generally the
+same generic condition can be imposed in any positive-density
+Chebotarev class over $\kt$. Choose prolongations so that a
+Frobenius lift $s_v\in G_{\kt}$ restricts to $a$ itself.
+
+Consider the finite $\gQ$-set
+\begin{equation}\label{eq:roots}
+ \mathcal R_v=\{\psi\in\Hom(\Phi_v,\overline\Q^\times):
+                  \psi(\alpha)^m=\alpha\text{ for all }\alpha\in\Phi_v\}.
+\end{equation}
+It is nonempty by choosing roots on a free basis. Use the action
+$(\gamma\psi)(\alpha)=\gamma(\psi(\gamma^{-1}\alpha))$.
+The roots of $P_v$ form a Galois-stable set generating $\Phi_v$,
+so the action factors through the splitting field $R_v$ of
+$P_v(X^m)$ over $\Q$, with
+\begin{equation}\label{eq:witnessbound}
+                         [R_v:\Q]\le(2gm)! .
+\end{equation}
+Put
+\[
+ X_v=\{\gamma\in\gQ:\mathcal R_v^\gamma\ne\varnothing\},
+        \qquad X_a=\bigcup_{v\in\mathcal V_a}X_v .
+\]
+For every $\ell$ choose an embedding of $\overline\Q$ into a
+local algebraic closure at $\ell$, the corresponding decomposition
+group $\dell\subseteq\gQ$, and any lift $\gamma_\ell\in\dell$
+of arithmetic Frobenius. This choice makes sense even for a
+witness field ramified at $\ell$.
+
+\subsection{The integral root calculation}
+
+Let $v\in\mathcal V_a$, let $\ell$ differ from the residue
+characteristic of $v$, and put $t=\rho_\ell(s_v)$. Write
+$\Lambda_v$ for the set of \emph{distinct} roots of $P_v$.
+The Zariski closure of the cyclic group generated by $t$ is a
+torus whose character lattice identifies with $\Phi_v$ by
+evaluation at $t$, equivariantly for $\dell$. Indeed in the
+diagonal group acting by scalars on each full eigenspace, the
+relations cutting out that closure are precisely the monomials
+$\prod_{\alpha\in\Lambda_v}\alpha^{n_\alpha}=1$. The quotient
+character group is $\Phi_v$ itself, free by hypothesis; see
+also the proof of \cite[Lemma 2.7]{Zyw}. This torus lies in
+the connected algebraic monodromy group.
+
+\begin{lemma}\label{lem:integral}
+For each fixed $v$ as above, outside a finite set of $\ell$
+depending on $v$, the following holds for all integers $b\ge1$.
+If $u:\Phi_v\to\overline\Q^\times$ is a $\dell$-equivariant
+homomorphism with $u(\alpha)^m=\alpha^b$, then
+$t^b\in\Gamma_\ell(J)$, and $a^b\in B_\ell$.
+\end{lemma}
+
+\begin{proof}
+Remove the fixed exceptions to \eqref{eq:power}, the residue
+characteristic of $v$, and the finitely many primes where any
+eigenvalue or difference of distinct eigenvalues fails to be
+a unit at a place over $\ell$. The matrix
+\begin{equation}\label{eq:projectors}
+  w=\sum_{\alpha\in\Lambda_v} u(\alpha)
+       \prod_{\substack{\beta\in\Lambda_v\\ \beta\ne\alpha}}
+              \frac{t-\beta\,\mathrm{Id}}{\alpha-\beta}
+\end{equation}
+belongs to the Frobenius torus by its character description.
+It acts by $u(\alpha)$ on the full $\alpha$-eigenspace, so
+$w^m=t^b$. The projectors are integral, and the coefficients
+are units. Replacing them by their inverses gives the inverse
+matrix. Equivariance descends both to $\Zp$, hence
+$w\in\cG_\ell(\Zp)$ by schematic closure. The projectors
+in \eqref{eq:projectors} use $t$, not $t^b$, so the argument
+does not require separation of the eigenvalues of $t^b$.
+Apply \eqref{eq:power}, then \eqref{eq:actual}.
+\end{proof}
+
+\subsection{Fixed and moving witnesses}
+
+\begin{proposition}\label{prop:quantifiers}
+For each $a\in B$ the following implications hold:
+\begin{align}
+ &\text{for each fixed }v\in\mathcal V_a,\ \text{for all large }\ell
+          \text{ depending on }v:
+     &&\gamma_\ell\in X_v\ \Longrightarrow\ a\in B_\ell;
+                 \label{eq:fixed}\\
+ &\text{for all sufficiently large }\ell:
+     &&a\in B_\ell\ \Longrightarrow\ \gamma_\ell\in X_a .
+                 \label{eq:moving}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+For \eqref{eq:fixed}, also exclude ramification in the fixed
+field $R_v$. A point of $\mathcal R_v$ fixed by $\gamma_\ell$
+is then fixed by $\dell$: inertia acts trivially and Frobenius
+topologically generates the unramified quotient. Apply
+Lemma~\ref{lem:integral} with $b=1$. In terms of lifts, one can
+cancel the entire Tate action of $s_v$ by an element of $G_J$
+without changing its action on $J$.
+
+For \eqref{eq:moving}, take $\ell\nmid m$ and suppose that
+$a\in B_\ell$. By \eqref{eq:actual}, the pair $(a,1)$ on $J$
+and $A[\ell]$ occurs in the Galois group of
+$J\kt(A[\ell])/\kt$. Chebotarev gives a positive-density set
+of places with this conjugacy class. Choose a good such $v$
+away from $\ell$ with $\Phi_v$ free of full rank, and choose
+a prolongation giving the pair itself. Then
+$v\in\mathcal V_a$ and $t=\rho_\ell(s_v)\equiv1\bmod\ell$.
+
+The topological closure of the cyclic group generated by $t$
+is pro-$\ell$ inside the principal congruence group. Taking
+$m$-th powers is an automorphism of this abelian pro-$\ell$
+group. Thus $t$ has a root $w$ there, the limit of $t^{n_i}$
+for integers $n_i\to m^{-1}$ in $\Zp$. In particular $w$ lies
+in the cyclic Zariski closure, whose local points are closed
+in the $\ell$-adic topology.
+
+On each full eigenspace $w$ acts by a scalar. These scalars
+satisfy all multiplicative relations of the eigenvalues and
+are $m$-th roots of the corresponding eigenvalues. Hence they
+lie in the image of the global algebraic closure in the chosen
+local one. Since $w$ is defined over $\Qp$, the scalars are
+equivariant for $\dell$. They give a $\dell$-fixed point of
+$\mathcal R_v$, as required.
+
+This $v$ was chosen separately at $\ell$. Neither unramifiedness
+of $R_v$ at $\ell$ nor separation of residual eigenvalues is
+needed in this direction: the full decomposition group fixes
+the point.
+\end{proof}
+
+\subsection{A uniform exponent bound on actual fields}
+
+Choose $d$ generators of $B$ and one fixed witness $v$ for each.
+Let $R_0$ be the compositum of the corresponding $R_v$, or $\Q$
+if $d=0$. For $d>0$ it is obtained by adjoining $\mu_m$, the
+roots of $d$ polynomials of degree $2g$, and one $m$-th root of
+each of at most $2gd$ eigenvalues. This proves \eqref{eq:degree}.
+
+Outside a fixed finite set, let $n=\rr(\Fr_\ell|_{R_0})$.
+For each chosen $v$, take any $\psi\in\mathcal R_v$ and use the
+pointwise product
+\begin{equation}\label{eq:norm}
+                 u=\prod_{i=0}^{n-1}\gamma_\ell^i\psi .
+\end{equation}
+Inertia is trivial on $R_0$, and $\gamma_\ell^n$ acts trivially
+there. Thus $u$ is $\dell$-equivariant. The inclusion of
+$\Phi_v$ into $\overline\Q^\times$ is equivariant, so
+$u(\alpha)^m=\alpha^n$. Lemma~\ref{lem:integral} shows that
+the image of every chosen generator in $B/B_\ell$ has order
+dividing $n$. Since this quotient is abelian, its exponent
+divides $n$. This proves \eqref{eq:exponent}. It need not
+follow from the argument that the \emph{order} divides $n$.
+
+
+\section{From bounded finite quotients to rational densities}
+
+\subsection{A profinite lemma}
+
+Let $G$ be a profinite group with normalized Haar measure $\mu$.
+By a cylinder we mean the inverse image of a subset of a finite
+quotient under a continuous surjection.
+
+\begin{lemma}[Bounded cylinders]\label{lem:cylinder}
+Let $X$ be a union of cylinders whose defining quotients have
+order at most $c$. Then $\overline X$ is clopen and
+$\mu(\overline X\setminus X)=0$. In particular $\mu(X)$ is
+rational.
+\end{lemma}
+
+\begin{proof}
+Use induction on $c$. Ignore empty cylinders; the claim is clear
+for $c=1$ or when some cylinder is all of $G$. Write the maps
+as $f_i:G\to Q_i$ and the subsets as $S_i\subset Q_i$.
+Greedily select indices so that the map to the product of their
+quotients remains surjective. If this continues indefinitely,
+the probability of avoiding the first $n$ cylinders is at most
+$(1-1/c)^n$ by independence. Then $X$ has full measure and is
+dense since nonempty open sets have positive measure.
+
+Otherwise let $N$ be the kernel of the selected finite product.
+For every unselected index $i$, $f_i(N)$ is a proper subgroup
+of $Q_i$: otherwise one could first lift each selected tuple
+and correct the last coordinate using $N$. On a coset $gN$
+the selected conditions are constant. Identifying $gN$ with
+$N$ by left translation, the other conditions use the quotients
+$f_i(N)$ and subsets $f_i(N)\cap f_i(g)^{-1}S_i$. Their orders
+are smaller, so induction applies on every coset with its
+normalized measure. The finitely many clopen cosets give the
+result. Finally every clopen subset of a profinite group is
+pulled back from a finite quotient, by compactness and the
+basis of cosets of open normal subgroups.
+\end{proof}
+
+\begin{corollary}[Transfer to primes]\label{cor:transfer}
+Suppose $G=\gQ$, the cylinders $X_i$ are conjugacy invariant
+and form a countable family as in Lemma~\ref{lem:cylinder}.
+Let $X=\bigcup_iX_i$ and let $P$ be a set of rational primes.
+Assume that, outside a single finite set, $\ell\in P$ implies
+$\gamma_\ell\in X$, and for every fixed $i$, outside a finite
+set depending on $i$, $\gamma_\ell\in X_i$ implies $\ell\in P$.
+Then $P$ is contained up to finitely many primes in the
+Chebotarev set for $\overline X$, and differs from it by a
+set of natural density zero.
+\end{corollary}
+
+\begin{proof}
+The upper inclusion uses the first implication and excludes
+ramification in the one fixed quotient for $\overline X$.
+For the lower bound take a finite subunion first. Discard
+only the finitely many exceptions and ramified primes for these
+indices. Chebotarev bounds the lower natural density of $P$
+from below by the measure of this finite subunion. Exhaust the
+countable family. The lower bounds approach
+$\mu(X)=\mu(\overline X)$, the density of the upper set.
+The assertion follows from the upper inclusion. In particular,
+we have not removed a countable union of finite exceptional sets.
+\end{proof}
+
+\subsection{Construction of the finite rule}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:target}]
+For each $a\in B$ use Corollary~\ref{cor:transfer} with
+$P=\{\ell:a\in B_\ell\}$ and the family $(X_v)_{v\in\mathcal V_a}$.
+The hypotheses are \eqref{eq:witnessbound} and
+Proposition~\ref{prop:quantifiers}. Take one finite Galois
+extension $R/\Q$ containing $R_0$ through which all the clopen
+sets $\overline X_a$ factor. For $\sigma\in\Omega$ define
+\[
+ U(\sigma)=\{a\in B:\sigma\text{ lies in the image of }
+                                      \overline X_a\}.
+\]
+For every sufficiently large $\ell$,
+$B_\ell\subseteq U(\Fr_\ell)$, with equality off a single
+density-zero set since $B$ is finite. Every conjugacy class
+of $\Omega$ occurs at a positive density of primes. Thus each
+$U(\sigma)$ is an actual $B_\ell$ for some such prime and is
+normal in $\Gal(J/k)$ by \eqref{eq:actual}. The field
+$M(\sigma)=J^{U(\sigma)}$ gives \eqref{eq:inclusion} with the
+indicated direction, and Chebotarev gives \eqref{eq:density}.
+Choosing the prime also outside the finite exceptions to
+\eqref{eq:exponent} proves the asserted exponent and order
+bounds for $M(\sigma)$.
+
+Every $\mathcal R_v$ is nonempty, so $U(1)=B$. Each $X_v$ is
+stable under positive powers, hence so are $X_a$ and, by
+continuity of each power map, $\overline X_a$. Therefore
+$U(\sigma)\subseteq U(\sigma^b)$, proving the reverse inclusion
+of fields. Two generators of a cyclic group are positive powers
+of each other. Finally two locally constant class functions
+as in the theorem factor through a common finite quotient.
+Any discrepancy on it would affect a positive density of
+primes, proving uniqueness.
+\end{proof}
+
+\subsection{Why the transfer alone does not give finite exceptions}
+
+Here is an abstract example, not an example from an abelian
+variety. List the primes as $p_1,p_2,\ldots$ and choose distinct
+primes $q_i\equiv1\bmod 8\prod_{j\le i}p_j$. Take $X_i$ to be
+the cylinder fixing a root of $X^2-q_i$. These quadratic fields
+are jointly independent by square classes. The union has full
+measure and dense closure; moreover each $p_j$ splits in every
+one of the fields with $i\ge j$.
+
+By Chebotarev choose increasing primes $r_n>2^n$ inert in the
+first $n$ fields. Let $P$ be all primes except the $r_n$.
+Every lift $\gamma_\ell$ belongs to the union. For each fixed
+$i$, membership in $X_i$ implies $\ell\in P$ with only finitely
+many exceptions, since $r_n$ is inert there for $n\ge i$.
+Both hypotheses of Corollary~\ref{cor:transfer} hold, but
+$P$ misses infinitely many primes. No finite Chebotarev rule
+can describe $P$ up to finitely many exceptions: such a rule
+of density one would contain every unramified class.
+
+
+\section{The complementary towers and base change}
+
+\subsection{Reduction to a single finite extension}
+
+By Serre's independence theorem \cite[Theorems 1 and $1'$,
+Section 3.1]{Ind}, the field $I$ in \eqref{eq:tail} is finite
+over $k$ and the image of $G_I$ is the full product
+\begin{equation}\label{eq:serre}
+      \prod_{\ell}\Gal(IE_\ell/I).
+\end{equation}
+Here and below infinite joint disjointness means full product
+image, equivalently linear disjointness on every finite
+subfamily of the Galois extensions. Since $\kt$ lies in every
+$E_\ell$, we have $\kt\subseteq T\subseteq I$.
+
+The fields $I\cap C_S$, for $S$ finite, form a decreasing
+directed family in a finite lattice. There is a finite $S_0$
+with $I\cap C_{S_0}=T$. For $\ell\notin S_0$ we have
+$E_\ell\cap I\subseteq T$, hence $E_\ell\cap I=L_\ell$.
+Excluding also prime divisors of $[I:k]$, the pro-$\ell$
+kernel argument gives
+\begin{equation}\label{eq:contracts}
+ E_{\ell,j}\cap C_{\{\ell\}}=E_{\ell,j}\cap I
+         =E_\ell\cap I=L_\ell=E_{\ell,j}\cap T .
+\end{equation}
+Indeed the first equality holds at every prime: an element
+of $E_{\ell,j}$ is already in every compositum omitting one
+prime other than $\ell$.
+
+\begin{lemma}\label{lem:open}
+For every finite extension $D/k$ the image of $G_{DI}$ in
+\eqref{eq:serre} contains all factors outside some finite set,
+simultaneously and with the identity in every other coordinate.
+\end{lemma}
+
+\begin{proof}
+The subgroup has finite index and is closed by compactness, so
+is open. Apply the definition of the product topology at the
+identity.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:towers}]
+Fix $F,D$ as in the statement. Take $\ell$ as in
+\eqref{eq:contracts} and outside the finite set for
+Lemma~\ref{lem:open} with $D$. Let $s\in G_F$ fix $L_\ell$.
+Its restriction to $E_\ell$ acts trivially on $E_\ell\cap I$,
+so its inverse there lifts to $\Gal(IE_\ell/I)$. By the
+lemma we can multiply $s$ by an element of $G_{DI}$ inducing
+this inverse at $\ell$ and the identity at every other prime.
+This gives a lift fixing $FE_\ell$ with unchanged action on
+$DI C_{\{\ell\}}$. Equivalently
+\[
+           FE_{\ell,j}\cap DI C_{\{\ell\}}=F L_\ell:
+\]
+the argument gives containment in $F L_\ell$ by taking fixed
+fields, and the other direction follows from
+\eqref{eq:contracts}. Intersecting with the indicated fields
+proves \eqref{eq:complement} and \eqref{eq:fixedD}. For the
+first formula alone take $D=F$. The assertion about the same
+finite rule follows from \eqref{eq:inclusion} with $J=T$.
+
+For the set $\mathcal P_F$, exclude the exceptions in
+\eqref{eq:contracts}, \eqref{eq:exponent} for $T$, and
+Lemma~\ref{lem:open} for $F$, as well as primes ramified in
+$R_0$. Then $L_\ell=\kt$ for every $\ell\in\mathcal P_F$.
+To realize a prescribed tuple in \eqref{eq:joint}, first lift
+its complementary-block action to $G_{F_{\mathrm c}}$.
+At each selected prime the remaining discrepancy on $E_\ell$
+fixes $\kt=E_\ell\cap I$, so is a permissible element of
+$\Gal(IE_\ell/I)$. Adjust all discrepancies simultaneously by
+an element of $G_{FI}$ leaving the entire complement fixed.
+This proves the full product assertion. The selected set
+contains all completely split primes of $R_0$ up to finitely
+many exclusions, proving the density bound.
+\end{proof}
+
+One can further partition $\mathcal P_F$ into any prescribed
+finite number of sets of equal positive density by distributing
+its increasing enumeration cyclically. The resulting composita
+are jointly disjoint over $F_{\mathrm c}$ and independent of
+the complementary block. No hypothesis of semistable reduction
+at every place, potential CM, or conjectural adelic openness
+enters this argument.
+
+\subsection{Exactly when arbitrary base change preserves independence}
+
+It is important that the finite exclusions above may depend
+on the base. For two-prime entanglements created by base
+change for elliptic curves, see Day--Gajek-Leonard
+\cite[Theorem 4.3 and Corollary 4.4]{DG}. We record the elementary criterion
+for preservation of the full product. In
+this subsection suppose the original towers are already jointly
+disjoint over $K$, write them as $V_\ell/K$, and let
+$V=\bigvee_\ell V_\ell$. Let $L/K$ be any algebraic extension
+in a fixed algebraic closure.
+
+\begin{proposition}\label{prop:base}
+The towers $LV_\ell$ are jointly disjoint over $L$ if and only if
+\begin{equation}\label{eq:diagonal}
+                   L\cap V=\bigvee_\ell(L\cap V_\ell).
+\end{equation}
+In particular this holds if $L$ is a compositum of subfields
+taken separately from the individual $V_\ell$.
+\end{proposition}
+
+\begin{proof}
+In $\Gal(V/K)=\prod_\ell\Gal(V_\ell/K)$ the image of $G_L$
+is the closed group $\Gal(V/(L\cap V))$. Its projections are
+$\Gal(V_\ell/(L\cap V_\ell))$. Their product is precisely the
+subgroup fixing the right side of \eqref{eq:diagonal}. Equality
+of the two groups is equivalent to equality of the fixed fields.
+If $L$ is a compositum as stated, both sides are $L$.
+\end{proof}
+
+For division fields the unrestricted base-change assertion in
+\cite[Lemma 3.1(b)]{ADW}, read literally, fails as follows. Start with
+any positive-dimensional abelian variety over a number field
+$K$ with independent towers, obtainable by Serre's theorem.
+Choose two distinct sufficiently large odd primes $p,q$.
+By the Weil pairing for a polarization over $K$ of degree
+prime to $pq$, $V_p$ contains $K(\mu_p)$ and $V_q$ contains
+$K(\mu_q)$. For $p,q$ unramified in $K$ these cyclotomic
+extensions have degrees $p-1,q-1$, respectively, since each
+rational cyclotomic field here is totally ramified at its prime.
+Thus they have quadratic subfields $K_p,K_q$ over $K$.
+Independence gives a biquadratic compositum. If $L$ is its
+third quadratic subfield, then
+\[
+                LV_p\cap LV_q\supseteq K_pK_q\supsetneq L .
+\]
+In particular even a quadratic base change can couple two
+arbitrarily large coordinates. This does not contradict the
+cofinite conclusion for each \emph{fixed} finite extension.
+
+
+\section{Joint laws for several abelian varieties}\label{sec:joint}
+
+Fix abelian varieties $A_1,\ldots,A_r$ of positive dimension
+over $k$, and in this section let $A=\prod_i A_i$ and
+$I=I(A/k)$. For $\varnothing\ne S\subseteq\{1,\ldots,r\}$
+put $A_S=\prod_{i\in S} A_i$ and
+\[
+ E_{S,\ell}=k(A_S[\ell^\infty]),\qquad
+ N_{S,\ell}=E_{S,\ell}\cap I .
+\]
+The connectedness field of $A_S$ is contained in every
+$E_{S,\ell}$ and hence in $I$. Apply Theorem~\ref{thm:target}
+to $A_S$ with target $I$, and take a common finite Galois
+extension $R/\Q$ and one exceptional set of density zero for
+these finitely many cases. Denote the rules by $M_S$ on
+$\Omega=\Gal(R/\Q)$.
+
+At each prime in any set of distinct rational primes choose a
+nonempty $S_\ell$ and a separate positive or infinite depth
+$j(i,\ell)$ for each $i\in S_\ell$. Put
+\[
+    W_\ell=\bigvee_{i\in S_\ell} k(A_i[\ell^{j(i,\ell)}]),
+                 \qquad N_\ell=N_{S_\ell,\ell}.
+\]
+Thus $W_\ell$ is one block at its prime. We do not assert
+independence of different varieties at the same prime.
+
+\begin{theorem}\label{thm:joint}
+Fix a finite extension $F/k$. After excluding a finite set of
+primes depending only on the varieties and $F$, the following
+hold for every choice of blocks and depths.
+\begin{enumerate}
+\item $FW_\ell\cap FI=FN_\ell$. The joint image on the fields
+$FW_\ell$ over $F$ is the full inverse image under restriction of
+\begin{equation}\label{eq:jointimage}
+         \im\left(\Gal(FI/F)\longrightarrow
+                            \prod_\ell\Gal(FN_\ell/F)\right).
+\end{equation}
+For a finite list of primes its index in the product of the
+individual images is
+\begin{equation}\label{eq:jointindex}
+           \frac{\prod_\ell[FN_\ell:F]}
+                     {[\bigvee_\ell FN_\ell:F]} .
+\end{equation}
+\item For disjoint sets of chosen primes $P,Q$,
+\begin{equation}\label{eq:blocks}
+ \left(\bigvee_{\ell\in P}FW_\ell\right)
+ \cap\left(\bigvee_{\ell\in Q}FW_\ell\right)
+ =
+ \left(\bigvee_{\ell\in P}FN_\ell\right)
+ \cap\left(\bigvee_{\ell\in Q}FN_\ell\right).
+\end{equation}
+\item Outside the common additional density-zero set we may
+replace all $N_\ell$ in these assertions by
+$M_{S_\ell}(\Fr_\ell)$. In particular, for a fixed number of
+ordered distinct primes chosen uniformly up to $x$ and fixed
+choices of subsets at their respective positions, every joint
+pattern of the indices and intersections in
+\eqref{eq:jointindex}--\eqref{eq:blocks} has a rational limiting
+frequency as $x\to\infty$. It is obtained by evaluating the
+rules on independent uniform elements of $\Omega$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Since $k(A_{S_\ell}[\ell])\subseteq W_\ell\subseteq
+E_{S_\ell,\ell}$, the pro-$\ell$ kernel argument gives
+$W_\ell\cap I=N_\ell$ whenever $\ell\nmid[I:k]$.
+Use Lemma~\ref{lem:open} for the product variety and $F$.
+It permits simultaneous adjustments over $FI$ on the chosen
+coordinates after finitely many exclusions. At each such
+coordinate we can prescribe any action on $W_\ell$ fixing
+$N_\ell$, since $\Gal(IE_\ell/I)$ restricts onto
+$\Gal(IW_\ell/I)\simeq\Gal(W_\ell/N_\ell)$.
+
+In particular, any element of $G_F$ fixing $N_\ell$ can be
+adjusted over $FI$ to fix $W_\ell$, proving the first
+intersection. Given a tuple compatible with \eqref{eq:jointimage},
+lift a common action on $FI$ to $G_F$ and adjust the discrepancies
+simultaneously over $FI$. This proves the inverse-image assertion;
+necessity is immediate. The image in \eqref{eq:jointimage}
+on a finite list has order $[\bigvee_\ell FN_\ell:F]$, giving
+\eqref{eq:jointindex}.
+
+Taking the identity tuple in the same argument gives
+\[
+          FI\cap\bigvee_{\ell\in P}FW_\ell
+                      =\bigvee_{\ell\in P}FN_\ell .
+\]
+The two disjoint lists of blocks are jointly disjoint after
+compositum with $FI$ by Lemma~\ref{lem:open}. Thus their
+intersection before that compositum is contained in $FI$,
+which proves \eqref{eq:blocks}.
+
+Finally the finite list of rules has a common exceptional set as
+above. At a fixed number of positions the fraction of tuples
+meeting that set tends to zero. Multiply the individual
+Chebotarev counts and remove repeated primes, whose relative
+frequency is $O(1/\pi(x))$. This gives the asserted product
+law for class functions. No distribution along shifted prime
+tuples is being used.
+\end{proof}
+
+\begin{remark}
+The conclusion on indices concerns the index in the product
+of the actual individual block images, not their sizes.
+The density-zero qualification also matters for infinite
+families: the argument does not show that every field occurring
+at infinitely many primes occurs at positive density. In
+particular, a description of the positive-density values need
+not, by this argument alone, recover every field surviving all
+finite deletions in \eqref{eq:tail}.
+\end{remark}
+
+
+\par\medskip
+\noindent\textbf{Research snapshot and disclosure.}
+This research manuscript was prepared primarily using generative AI.
+It is provided for inspection and independent verification. It has not
+received human peer review. No priority claim, human authorship
+attestation, or unrestricted validity beyond the stated hypotheses
+is made. See the collection index for scope and related snapshots.
+\par\medskip
+\begin{thebibliography}{99}
+\small\raggedright
+
+\bibitem{ADW}
+J.~D.~Achter, L.~Duan and X.~Wang,
+\href{https://doi.org/10.1017/nmj.2023.19}{On the essential torsion
+finiteness of abelian varieties over torsion fields},
+\emph{Nagoya Math. J.}, doi:10.1017/nmj.2023.19;
+\href{https://arxiv.org/abs/2305.19134}{arXiv:2305.19134}.
+
+\bibitem{CP}
+F.~Campagna and R.~Pengo,
+\href{https://arxiv.org/abs/2006.00883}{Entanglement in the family
+of division fields of elliptic curves with complex multiplication},
+arXiv:2006.00883, Theorem 1.1.
+
+\bibitem{CS}
+F.~Campagna and P.~Stevenhagen,
+\href{https://arxiv.org/abs/2001.00028}{Cyclic reduction densities
+for elliptic curves}, arXiv:2001.00028, Theorems 3.2 and 3.4.
+
+\bibitem{DG}
+T.~Day and R.~Gajek-Leonard,
+\href{https://arxiv.org/abs/2403.03073}{Entanglement of elliptic
+curves upon base extension}, arXiv:2403.03073, Theorem 4.3 and Corollary 4.4.
+
+\bibitem{HL}
+C.-Y.~Hui and M.~Larsen,
+\href{https://arxiv.org/abs/1312.3812}{Adelic openness without the
+Mumford--Tate conjecture}, arXiv:1312.3812, Introduction.
+
+\bibitem{HLmax}
+C.-Y.~Hui and M.~Larsen,
+\href{https://arxiv.org/abs/1707.07366}{Maximality of Galois actions
+for abelian and hyperk\"ahler varieties}, arXiv:1707.07366,
+Theorem 1.3(a) and Remark 1.4.
+
+\bibitem{KZ}
+M.~Kisin and R.~Zhou,
+\href{https://arxiv.org/abs/2103.09945}{Independence of $\ell$ for
+Frobenius conjugacy classes attached to abelian varieties},
+arXiv:2103.09945, Theorem 1.1.
+
+\bibitem{Ind}
+J.-P.~Serre, \href{https://arxiv.org/abs/1006.2442}{Un crit\`ere
+d'ind\'ependance pour une famille de repr\'esentations $\ell$-adiques},
+arXiv:1006.2442, Theorems 1 and $1'$ and Section 3.1.
+
+\bibitem{Zyw}
+D.~Zywina, \href{https://arxiv.org/abs/1910.14171}{An effective open
+image theorem for abelian varieties}, arXiv:1910.14171,
+Theorem 1.2, Lemma 2.7 and Proposition 2.8.
+
+\end{thebibliography}
+\end{document}

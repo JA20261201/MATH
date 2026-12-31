@@ -1,0 +1,216 @@
+% Research snapshot, 31 December 2026.
+% Prepared primarily using generative AI for independent inspection.
+% Not human-peer-reviewed. No priority or human authorship attestation claim.
+% See INDEX.md for assumptions, overlap, and supersession status.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\val}{\operatorname{val}}
+\title{The higher-dimensional loss in integral graph-lift depth}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a principally polarized abelian variety obtained by gluing two equal-dimensional principally polarized factors along their \(N\)-torsion, we study actual geometric divisor classes on its square projected onto the first factor's integral \(H^1\) quotient. At \(\ell^e\Vert N\), if the graph-annihilator lifts through geometric Hom to depth \(t\), the determinant-line exponent \(s\) satisfies \(e-t\le s\le\min(e,2(e-t))\). The lower bound also controls approximate alternating targets with nonalternating divisor projections. For two identical factors with geometric endomorphism ring \(\Z\), a single extra invariant, the precision of the inverse graph matrix modulo the saturated scalar-and-graph span, determines the exact lattice and all finite-precision tests. The entire allowable spectrum of \((t,s)\) is realized without gaps, including at \(2\), by actual anti-isometric graph quotients. Over number fields all choices across the coefficient primes can be realized on quotients of one fixed product over one fixed field. Unlike the elliptic graph-depth formula, the higher-dimensional exponent can reach the quadratic upper bound. No Jacobian assertion for the glued higher-dimensional abelian variety is needed.
+\end{abstract}
+
+\section{The true integral quotient and the general bounds}
+An alternating unimodular tensor associated with a principal polarization is primitive in the full tensor lattice. A quotient of that lattice may impose additional divisibility on geometric divisor classes. In the elliptic graph-lift problem~\cite{GraphDepth}, the exact alternating-target exponent is \(e-t\), where \(t\) measures how far the actual residue graph lifts through geometric Hom. The key sufficiency there sets a final diagonal block to an alternating tensor on a two-dimensional space, hence a scalar polarization. In higher dimension that block must satisfy an additional genuine geometric correspondence constraint. We calculate the resulting loss, and in the scalar-endomorphism case give a complete answer.
+
+Work over an algebraically closed field of characteristic prime to \(N\ge2\), with principally polarized abelian varieties \(B_1,B_2\) of a common dimension \(g\ge1\). Let \(\phi:B_1[N]\to B_2[N]\) be an anti-isometry for their finite Weil pairings. Its graph is maximal isotropic for the product pairing; classical polarization descent~\cite{Mumford,FreyKani,Laga} gives the actual quotient
+\[
+ B_1\times B_2\xrightarrow{u} A=(B_1\times B_2)/\operatorname{graph}(\phi),
+ \qquad u^*\lambda_A=N(\lambda_1\oplus\lambda_2),
+\]
+with its induced principal polarization. We work with this polarized abelian variety, not a presumed Jacobian. Fix \(\ell^e\Vert N\), put \(R=\Z_\ell\) and \(V_i=H^1_{\rm et}(B_i,R)\). The principal polarization gives the unimodular alternating tensor \(\omega_i\) on \(V_i\) (the polarization form on the dual Tate lattice). Suppress a geometric Tate generator.
+
+The covariant isogeny lattice is obtained by adjoining the \(\ell^e\)-divided actual torsion graph; dualizing identifies
+\[
+ u^*H^1(A,R)=\Lambda=
+ \{(x,y):y\equiv h x\pmod{\ell^e}\}\subset V_1\oplus V_2,
+ \qquad h=-(\phi^*)^{-1}
+\]
+on the residue modules. The actual free quotient \(q:\ H^1(A,R)\twoheadrightarrow V_1\) is the first projection after \(u^*\). Let \(P\subset V_1^{\otimes2}\) be the image under \(q\otimes q\) of the \(R\)-span of the genuine geometric divisor classes on \(A^2\), after integral middle K\"unneth projection. All tensor lattices in this abelian setting are torsion free.
+
+Let \(M\subset\Hom_R(V_1,V_2)\) be the pullback image of \(\Hom(B_2,B_1)\otimes R\). Define \(t\), the graph-lift depth, as the largest \(0\le t\le e\) such that \(h\) modulo \(\ell^t\) comes from \(M\). Let \(s\) be the exponent satisfying
+\[
+ P\cap R\omega_1=\ell^sR\omega_1.
+\]
+This is well defined with \(s\le e\): the actual Poincar\'e bundle for \(\lambda_A\) has middle tensor whose pullback is \(N\) times the product polarization tensor, hence its first projection is a unit times \(\ell^e\omega_1\).
+
+\begin{theorem}[General graph-depth loss]\label{thm:general}
+For any such graph quotient,
+\[
+ e-t\le s\le \min\{e,2(e-t)\}.
+\]
+For all \(b\ge1\) and \(a\in R\), more generally,
+\begin{align*}
+ \ell^{\min(b,\min(e,2(e-t)))}\mid a
+ &\quad\Longrightarrow\quad a\omega_1\in P+\ell^b V_1^{\otimes2}\\
+ &\quad\Longrightarrow\quad \ell^{\min(b,e-t)}\mid a .
+\end{align*}
+The latter implication allows genuinely nonalternating projected divisors. The two bounds agree when \(t=0\) or \(t=e\).
+\end{theorem}
+
+We recall the integral ingredients. The geometric Hom image (and each End image) is \(\ell\)-saturated: a genuine homomorphism killing \(\ell\)-torsion factors through the separable quotient \([\ell]\), and an \(R\)-combination is handled by integral representatives modulo \(\ell\) in the finite free Hom lattice. The geometric divisor image in integral \(H^2(1)\) is also saturated: inverse limits of the Kummer exact sequences put its quotient inside the torsion-free Tate module of the Brauer group, since the Picard transition maps are surjective. On \(A^2\) the pure K\"unneth parts are removed by subtracting pullbacks of the restrictions to its two point axes. Thus an integral middle tensor in the rational geometric divisor image is realized by integral-coefficient geometric divisors. The classical normalized line-bundle correspondence on an abelian product identifies its middle divisor tensors with actual rational Hom via the Poincar\'e bundle and the principal polarization; an integral block gives an integral Hom element by unimodularity and saturation. Transport through the rational inverse of the genuine isogeny gives exactly the rational middle arrays on \(A^2\) by four independent rational geometric blocks on \(B_i\times B_j\). These facts use no algebraicity conjecture for general cohomology.
+
+\begin{proof}[Proof of Theorem~\ref{thm:general}]
+Choose integral bases aligned by a lift of \(h\), so \(\Lambda\) is \(y\equiv x\pmod{\ell^e}\). Write blocks \(A_0,B,C',D\) for positions \(11,12,21,22\). By the integral shear \((x,y)\mapsto(x,y-x)\), an integral array lies in \(\Lambda^{\otimes2}\) exactly when
+\begin{equation}\label{eq:block}
+ B\equiv A_0,\quad C'\equiv A_0\pmod{\ell^e},
+ \qquad D-B-C'+A_0\equiv0\pmod{\ell^{2e}}.
+\end{equation}
+
+For the lower bound write a true projected divisor block \(A_0=(1\otimes z)\omega_1\) with \(z\) in the actual completed End order of \(B_1\), and \(B=(1\otimes m)\omega_1\), \(m\in M\), in the original bases. If \(A_0\equiv a\omega_1\pmod{\ell^b}\) and \(j=v_\ell(a)<\min(b,e)\), then \(z\equiv aI\pmod{\ell^b}\) and \(m\equiv hz\pmod{\ell^e}\). Saturation implies \(z=\ell^j z_0\) in the actual End order and \(m=\ell^j m_0\) in \(M\). The element \(z_0\) is scalar unit modulo \(\ell\) in the order itself; a convergent inverse series remains there. Thus \(m_0 z_0^{-1}\in M\) lifts \(h\) modulo \(\ell^{e-j}\). This proves \(j\ge e-t\), without taking a skew part or dividing by two. The other valuations give the asserted truncated necessity automatically. Exact membership gives the same lower bound.
+
+For sufficiency choose \(n\in M\) lifting \(h\) modulo \(\ell^t\) (take zero at \(t=0\)). In the aligned bases \(n-I\) has valuation at least \(t\). For \(a\) divisible by \(\ell^{2(e-t)}\) use the genuine rational divisor array
+\[
+ A_0=a\omega_1,\quad B=a(1\otimes n)\omega_1,\quad
+ C'=a(n\otimes1)\omega_1,\quad D=a(n\otimes n)\omega_1 .
+\]
+The last block is algebraic by pullback of the true polarization correspondence, bilinearly extended to \(R\)-coefficients. The first two differences in \eqref{eq:block} have valuation at least \(v(a)+t\ge e\), and the last difference equals \(a((n-I)\otimes(n-I))\omega_1\) of valuation at least \(v(a)+2t\ge2e\). Thus the array lies integrally in the genuine lattice; Kummer saturation gives an actual integral divisor. Independently the quotient polarization realizes a unit times \(\ell^e\omega_1\). These two upper bounds, and zero for coefficients divisible by \(\ell^b\), prove the claims.
+\end{proof}
+
+\section{An exact inverse-line invariant}
+Now suppose the two factors are identified copies of one principally polarized \(B\), with geometric \(\End(B)=\Z\). Thus \(M=RI\) and every genuine middle \(11\) block is scalar; in fact \(P\subset R\omega_1\). We calculate its exact index, rather than just the bounds above.
+
+Write \(V=H^1(B,R)\), with polarization tensor matrix \(\Omega\) in a symplectic basis. The residue map \(h\) is anti-symplectic and admits an exact anti-symplectic integral lift \(H\) with \(H\Omega H^T=-\Omega\). To see this even at \(2\), compose with a fixed anti-symplectic matrix and lift the resulting symplectic basis a pair at a time: scale a pair whose pairing is congruent to one to exact pairing one, project the remaining vectors to the orthogonal complement by the exact pairings, which changes them only by multiples of \(\ell^e\), and repeat. Compose back with the fixed anti-map. The result is an actual invertible integral lift, not assumed to lift through geometric Hom.
+
+In coordinates aligned by \(H\), the rational divisor blocks of the two identical factors are
+\[
+ A_0=a\Omega,\quad B=\alpha H\Omega,\quad
+ C'=\beta H^{-1}\Omega,\quad D=d_0\Omega .
+\]
+Indeed before alignment all four blocks are arbitrary scalar multiples of the correspondence tensor; changing the second basis by \(H^{-1}\) gives \(\Omega H^{-T}=-H\Omega\) and \(H^{-1}\Omega H^{-T}=-\Omega\), absorbing the signs into the scalars. Unimodularity makes each scalar integral for any array in the product lattice. Conversely every such rational array is genuinely algebraic rationally. Consequently \eqref{eq:block} and saturation give the following exact criterion for a line coefficient \(a\):
+\begin{equation}\label{eq:two}
+ \alpha H\equiv aI,\quad \beta H^{-1}\equiv aI\pmod{\ell^e},
+ \qquad
+ \alpha H+\beta H^{-1}\in RI+\ell^{2e}\End_R(V),
+\end{equation}
+for some integral scalars \(\alpha,\beta\). The last scalar is absorbed by choosing \(d_0\).
+
+Put \(Q=\End_R(V)/RI\), a free \(R\)-module, and indicate images by bars. If \(0<t<e\), the element \(x=\overline H/\ell^t\) is primitive in \(Q\), by the definition of scalar depth. The quotient \(Q'=Q/Rx\) is free. Equivalently this is the integral quotient by the saturated scalar-and-graph span. Let \(d\) denote the divisibility valuation of the image of \(\overline{H^{-1}}\) in \(Q'\), with \(d=\infty\) for zero. This is one actual inverse-matrix linear-relation precision, not a count of characteristic polynomial coefficients.
+
+\begin{theorem}[Exact inverse-line criterion]\label{thm:inverse}
+In the identical-factor scalar-endomorphism case with \(0<t<e\), always \(d\ge2t\), and the exact exponent is
+\[
+ \boxed{\ s=\max(e-t,\min(e,2e-d))\ },\qquad
+ d_{\rm eff}=\min(e+t,\max(e,d)),\quad s=2e-d_{\rm eff}.
+\]
+For \(t=0,e\) the exponents are \(e,0\), respectively. The entire projected image is \(P=\ell^sR\omega_1\), and
+\[
+ a\omega_1\in P+\ell^bV^{\otimes2}
+ \quad\Longleftrightarrow\quad \ell^{\min(b,s)}\mid a .
+\]
+The clipped \(d_{\rm eff}\), hence \(s\), is independent of the chosen anti-symplectic lift; the raw \(d\) need not be.
+\end{theorem}
+
+\begin{proof}
+Choose an integral linear scalar extraction \(\pi\) with \(\pi(I)=1\), for example a diagonal entry, and set \(u=\pi(H)\), \(v=\pi(H^{-1})\). Both are units since \(t>0\). Scalar-congruence depth is the same for \(H\) and its inverse. The first two congruences of \eqref{eq:two} therefore require \(\ell^{e-t}\mid a\); subject to that, they are exactly
+\[
+ \alpha=a/u+\ell^e c,\qquad \beta=a/v+\ell^e c',\qquad c,c'\in R .
+\]
+Put
+\[
+ W=\overline H/u+\overline{H^{-1}}/v,\qquad
+ L=\ell^e\langle\overline H,\overline{H^{-1}}\rangle_R+\ell^{2e}Q .
+\]
+The last congruence is solvable iff \(aW\in L\). This already gives a finite two-column Smith computation of the exact exponent.
+
+In fact \(W\in\ell^{2t}Q\). To see this write \(H/u=I+J\), where \(J\in\ell^t\End_R(V)\) and \(\pi(J)=0\). Its normalized inverse is
+\[
+ \frac{(I+J)^{-1}}{\pi((I+J)^{-1})}\equiv I-J\pmod{\ell^{2t}} .
+\]
+Since this is \(H^{-1}/v\), the linear terms cancel in \(W\). Its image in \(Q'\) is exactly the image of \(\overline{H^{-1}}/v\), giving \(d\ge2t\).
+
+The span in \(L\) equals \(\langle\overline H,W\rangle_R\). For \(j=v_\ell(a)<e\) we can drop a unit factor of \(a\). Then
+\[
+ \ell^jW\in L\quad\Longleftrightarrow\quad
+ \ell^jW\in \ell^eR\overline H+\ell^{2e}Q .
+\]
+Indeed a term \(\ell^e c W\) on the right can be absorbed by multiplying by the inverse scalar unit \(1-\ell^{e-j}c\); the reverse implication is immediate. Decompose \(Q=Rx\oplus Q''\) using primitivity. The longitudinal part of \(W\) has valuation at least \(2t\), so for \(j\ge e-t\) its multiplied valuation is at least \(e+t\), sufficient for \(\ell^eR\overline H\). The transverse part, in \(Q'\), requires exactly \(j+d\ge2e\). Thus for \(e-t\le j<e\) membership is equivalent to this last inequality, while all \(j\ge e\) pass. This gives the boxed formula. It is the exact genuine block-divisor membership test, so the resulting clipped invariant is independent of the lift, even though we used a lift to compute it. Since \(P\) has only the primitive scalar direction the all-precision assertion follows. The endpoints follow Theorem~\ref{thm:general}.
+\end{proof}
+
+In particular \(d\ge e+t\) recovers the elliptic-style exponent \(e-t\); an exact inverse relation \(H^{-1}\in\Q_\ell I+\Q_\ell H\) forces it. In rank two this relation always holds by Cayley--Hamilton. The additional constraint is real in higher dimensions, as the next construction shows. Our finite invariant uses only a selected anti-symplectic lift and finite module operations modulo \(\ell^{2e}\); because of the exact lattice criterion the answer depends on the actual residue graph, not on any extra lift information.
+
+\section{Gapless sharp realizations}
+\begin{theorem}[Complete scalar-endomorphism spectrum]\label{thm:spectrum}
+For two identical copies of a principally polarized abelian variety of dimension \(g\ge2\) with geometric \(\End(B)=\Z\), the following list of possible \((t,s)\) is exact at every coefficient prime:
+\begin{itemize}
+\item If \(\ell\equiv1\pmod4\), every \(0\le t\le e\) occurs, and for each such \(t\) every integer
+\[
+                   e-t\le s\le\min(e,2(e-t))
+\]
+occurs.
+\item If \(\ell\equiv3\pmod4\), only \((t,s)=(0,e)\) occurs.
+\item At \(\ell=2\), depth zero occurs with exponent \(e\). Depth one also occurs: if \(e=1\), it has exponent zero, and if \(e\ge2\) it gives both exponents \(e-1\) and \(e\). No depth at least two is possible.
+\end{itemize}
+Every selected pair has the actual integral projected image and every modular test given by Theorem~\ref{thm:inverse}. Choices at the different prime powers of \(N\) are simultaneously realizable by genuine graph quotients.
+\end{theorem}
+\begin{proof}
+Positive scalar depth requires a scalar unit whose square is \(-1\) modulo \(\ell^t\), by the perfect pairing and the anti-symplectic condition. This is impossible modulo an odd nonsplit prime and modulo \(4\). The other necessary bounds follow from Theorem~\ref{thm:general}.
+
+For an odd split prime take an actual \(\ell\)-adic unit \(u\) with \(u^2=-1\). Fix \(0<t<e\), \(r\ge0\), and put \(a_0=\ell^t\), \(b_0=\ell^{t+r}\). On one symplectic pair use
+\[
+ S_0=\begin{pmatrix}1+a_0b_0&a_0\\b_0&1\end{pmatrix},
+\]
+and identity on every other pair. Its determinant is one, so the resulting \(S\) is symplectic and \(H=uS\) is anti-symplectic. Depth \(t\) is exact by the active off-diagonal entry. Let \(P_{\rm act}\) be the matrix projector onto the active pair. By the rank-two characteristic identity,
+\[
+                 S+S^{-1}=2I+a_0b_0P_{\rm act}.
+\]
+The inverse class in the saturated quotient by \(I,H\) is a unit times \(a_0b_0\) times the image of \(P_{\rm act}\). This latter image is primitive: \(\overline H/\ell^t\) has a unit off-diagonal coordinate modulo \(\ell\), whereas the projector is diagonal and nonscalar modulo \(\ell\) because there is an untouched pair. They are independent in \(Q/\ell Q\). This is a statement in the matrix quotient, not a claim that the projector is a geometric endomorphism. Thus \(d=2t+r\) exactly, and with \(b_0=0\) one has \(d=\infty\) at the same depth. As \(r\) varies over nonnegative integers, \(\min(e+t,\max(e,2t+r))\) takes every integer from \(\max(e,2t)\) up to \(e+t\). Theorem~\ref{thm:inverse} gives every claimed exponent, including when the upper bound is already \(e\). At \(t=e\) use \(H=uI\), and at \(t=0\) use any nonscalar anti-symplectic matrix modulo \(\ell\), for example diagonal \(1,-1\) on every pair. The latter construction also gives the sole nonsplit-prime pair.
+
+At \(2\), let \(e\ge2\), \(a_0=2\), \(b_0=2^{1+r}\), and use the exact anti-symplectic block
+\[
+ H_0=\begin{pmatrix}1+a_0b_0&a_0\\-b_0&-1\end{pmatrix}
+\]
+on one pair and \(\operatorname{diag}(1,-1)\) on each untouched pair. Each determinant is \(-1\); depth one is exact from the entry 2. Direct inversion gives
+\[
+                       H-H^{-1}=a_0b_0P_{\rm act}.
+\]
+The projector image is primitive in the same saturated quotient, since the primitive \(\overline H/2\) has a unit off-diagonal coordinate. Thus \(d=2+r\). Take \(r=0\) for \(s=e\), and \(r\ge e-1\) for \(s=e-1\); one may also set \(b_0=0\) for the latter. No square root of \(-1\) or division by two is used. If \(e=1\), the diagonal \(1,-1\) on every pair reduces to the identity, giving depth \(t=e=1\) and exponent zero. For depth zero compose that diagonal anti-map with an integral transvection \(\left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)\) on an active pair, which is nonscalar modulo two.
+
+Every displayed \(H\) is a genuine anti-symplectic integral lift. Reduce it modulo \(\ell^e\) and take the inverse-dual negative to obtain an actual torsion anti-isometry. As proved in the preceding sections the index depends on this residue graph; using a particular lift to compute its clipped invariant asserts no extra graph data. Primary decomposition combines all such local maps independently into an actual anti-isometry on \(B[N]\), giving one genuine graph quotient for each selected vector. The claimed images and all tests are those already proved for the actual geometric divisor image. This proves the theorem.
+\end{proof}
+
+\section{Arithmetic realizations and scope}
+For each \(g\ge2\) one may use one explicit principally polarized factor over \(\Q\):
+\[
+ B=\operatorname{Jac}(y^2=x^{2g+1}-x-1) .
+\]
+Its geometric End is exactly \(\Z\), by Zarhin's theorem and his explicit Examples 2.2(1) \cite{Zarhin}; the smooth projective hyperelliptic curve and its End ring are known inputs, not new results. Thus for any \(N\ge2\) fix the single finite number field \(K=\Q(B[N])\). The actual finite torsion group scheme is constant there. All the anti-isometries of Theorem~\ref{thm:spectrum} are therefore defined over \(K\); their graphs give genuine principally polarized quotients of \(B\times B\) over this same field. The label refers to a principal polarization \emph{morphism}; no representative line bundle over the original field is needed for the geometric-cycle assertions. At each prime of \(N\) the corresponding \(q\) is a free \(G_K\)-equivariant quotient, and construction of the other prime-power portions of the graph does not change its integral lattice. All allowable depth-index vectors are therefore realized over one fixed field using the same fixed factor, by varying actual graphs.
+
+For example, for \(\ell\equiv1\pmod4\) and \(0<t<e\), the upper-bound exponent \(\min(e,2(e-t))\) is strictly greater than the elliptic formula \(e-t\). Already \(e=2,t=1\) gives actual exponent two instead of one. The additional constraint is precisely the inverse matrix's relation to the saturated scalar-and-graph span: it has no transverse component in rank two, but the active and untouched pairs above exhibit a genuine higher-rank transverse component. This is not a defect of the rational divisor space, since after tensoring with \(\Q_\ell\) the same polarization direction is obtained.
+
+The results use classical principal-polarization descent for maximal isotropic subgroups \cite{Mumford}, the normalized Poincar\'e correspondence, Kummer saturation, and integral symplectic algebra. They concern actual prime-to-characteristic integral quotients and projection of divisor cycles, not a conjectural algebraicity criterion for arbitrary cohomology classes. For larger geometric End orders and general equal-dimensional pairs only the bounds of Theorem~\ref{thm:general} are asserted; the exact spectrum uses the scalar End hypothesis and two identical factors. We make no assertion of indecomposability or Jacobian realization of the glued higher-dimensional quotient, no specified finite-field reduction profile, no simultaneous differing indices on a fixed quotient, and no counterexample to whole-middle integral Tate or rational cycle recovery. No global priority claim is needed.
+
+
+\par\medskip
+\noindent\textbf{Research snapshot and disclosure.}
+This research manuscript was prepared primarily using generative AI.
+It is provided for inspection and independent verification. It has not
+received human peer review. No priority claim, human authorship
+attestation, or unrestricted validity beyond the stated hypotheses
+is made. See the collection index for scope and related snapshots.
+\par\medskip
+\begin{thebibliography}{99}
+\bibitem{Mumford} D. Mumford, \emph{Abelian Varieties}, Tata Institute of Fundamental Research, Oxford University Press, 1970; polarization descent and the Poincar\'e correspondence.
+\bibitem{FreyKani} G. Frey and E. Kani, Curves of genus 2 covering elliptic curves and an arithmetical application, in \emph{Arithmetic Algebraic Geometry}, Progress in Mathematics 89, Birkh\"auser, 1991, 153--176.
+\bibitem{Zarhin} Yu. G. Zarhin, Hyperelliptic Jacobians without complex multiplication, \emph{Math. Res. Lett.} 7 (2000), 123--132, Theorem 2.1 and Examples 2.2(1).
+\href{https://arxiv.org/abs/math/9909052v2}{arXiv:math/9909052v2}.
+\bibitem{Laga} J. Laga, Polarizations, torsors and theta groups, preprint \href{https://arxiv.org/abs/2510.24678v2}{arXiv:2510.24678v2}.
+\bibitem{GraphDepth} \emph{Graph-lift depth and integral projected cycle images on glued genus-two curves}, accompanying AI-reviewed research snapshot (2026), not a journal publication. The present proofs include the necessary lattice and correspondence arguments rather than assuming that its elliptic sufficiency holds in higher rank.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,34 @@
+2026-12-26 UTC: targeted clean-source replay by the coordinating agent,
+separate from each author's initial check. Sources copied into a fresh
+TemporaryDirectory. verify_lean.verify_toolchain checked the exact pins;
+verify_lean.scan and audit enforced the repository's forbidden token and
+named-axiom policy. For each module:
+  lean --json --root=<fresh> -DwarningAsError=true -o <fresh>/<module>.olean <fresh>/<module>.lean
+  leanchecker -v <module>
+Run through lake env in the pinned Mathlib checkout, LEAN_PATH and LEAN_SRC_PATH
+prefixed with the fresh directory.
+
+SHA256:
+6de4efd03c09f5ba1fc5382b9b3993af4def6aeca9a2109f68dd3363c6421e37  lean/OA9ThirdLossKernel.lean
+28aac13a64d744924b0894e0ecb5cd9a0d3ded03269a4e355e1e6ff0d1f1455d  lean/OA9ThirdLossSafeProjection.lean
+
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Mathlib checked at 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+'OA9Third.KernelBridge.reverse_entry_of_rank_le_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OA9Third.KernelBridge.swappedKernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OA9Third.KernelBridge.reverse_block_of_saturated_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying OA9ThirdLossKernel
+'OA9Third.SafeProjection.normalized_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OA9Third.SafeProjection.norm_le_one_of_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OA9Third.SafeProjection.unsafe_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OA9Third.SafeProjection.exists_safe_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OA9Third.SafeProjection.restrict_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OA9Third.SafeProjection.restrict_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying OA9ThirdLossSafeProjection
+Targeted clean-source compile and kernel replay for both bridges passed.
+Exit status 0.
+
+Scope: the proofs are for the stated linear-map update and rational graph
+subspace hypotheses. Not a proof of rank-to-support from the actual tensor,
+the complete unit-energy matrix classification, the final modular
+contradiction, or border-rank closure. Full-repository CI is separate.

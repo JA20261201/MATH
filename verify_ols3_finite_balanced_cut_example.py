@@ -3,6 +3,9 @@
 from fractions import Fraction as F
 from itertools import product
 
+if not __debug__:
+    raise SystemExit("Verification requires Python without -O/-OO; assertions are disabled.")
+
 resid = {(0,0,0,1),(0,0,0,2),(0,1,2,0),(0,2,1,1),(2,0,1,1),(2,2,0,2)}
 code = [(i,j,(i+j)%3,(i+2*j)%3) for i,j in product(range(3), repeat=2)]
 P = [(i,j) for i,j in product(range(9), repeat=2)]

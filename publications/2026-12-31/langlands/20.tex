@@ -1,0 +1,1445 @@
+% Research snapshot, 31 December 2026.
+% Prepared primarily using generative AI for independent inspection.
+% Not human-peer-reviewed. No priority or human authorship attestation claim.
+% See INDEX.md for assumptions, overlap, and supersession status.
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=26mm,top=26mm,bottom=26mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr}
+\definecolor{ink}{RGB}{25,62,80}
+\definecolor{linkblue}{RGB}{13,83,111}
+\usepackage[colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue,
+ pdftitle={Marked extensions in CM division towers},pdfauthor={}]{hyperref}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\parskip}{1.5pt}
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Marked extensions in CM division towers}}
+\fancyhead[R]{\small\color{ink}Working paper \enspace / \enspace \thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Fr}{\mathrm{Fr}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\OO}{\mathcal O}
+
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\Qp}{\Q_\ell}
+\newcommand{\Zp}{\Z_\ell}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\kt}{k_{\mathrm c}}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\gQ}{G_{\Q}}
+\newcommand{\dell}{\mathcal D_\ell}
+\newcommand{\kn}{k_{\rm n}}
+\newcommand{\Fbar}{\overline{\mathbb F}}
+\newcommand{\rr}{\operatorname{ord}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\SSS}{\mathcal S}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\shao}{\mathrm{Sha}^1_\omega}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\Ct}{\mathsf C}
+\newcommand{\bas}{\langle c\rangle}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\small\color{ink}\textsc{Number theory}\hfill Working manuscript}
+\par\smallskip\noindent{\color{ink}\rule{\linewidth}{0.6pt}}
+\begin{center}
+{\LARGE\bfseries\color{ink} Marked extensions in CM division towers\par}
+\vspace{5pt}
+{\large A realization criterion and an exact Frobenius law\par}
+\end{center}
+
+\begin{abstract}
+For an abelian variety over a number field, let $T$ be the field
+common to the composita of the prime-power division towers after
+all finite deletions. We classify the finite group extensions
+that can occur between $T$ and the connectedness field when
+every intermediate field must be detected by a single tower.
+The kernel must be abelian and the action by scalars. These
+conditions suffice even with everywhere good reduction and
+joint independence of all towers over $T$. The construction
+uses CM types whose conjugates have a prescribed average:
+this makes inertia lifts commute on the independence field
+without assuming a split extension. For all potentially CM
+abelian varieties we also give a finite Frobenius rule for the
+intersections, valid at every depth and outside finitely many
+torsion primes.
+\end{abstract}
+
+\section{Intersections and marked extensions}
+
+Let $A/k$ be a positive-dimensional abelian variety over a number
+field. Fix an algebraic closure $\overline{\Q}$ containing $k$ and
+write $G_F=\Gal(\overline{\Q}/F)$. Put
+\[
+   E_{\ell,j}=k(A[\ell^j])\quad(1\le j<\infty),\qquad
+   E_\ell=E_{\ell,\infty}=\bigcup_{j\ge1}E_{\ell,j}.
+\]
+The prime $\ell$ always denotes a rational torsion prime. Write
+$\bigvee$ for compositum. Two fields describe different forms of
+dependence:
+\begin{equation}\label{eq:IandT}
+ C_S=\bigvee_{\ell\notin S}E_\ell,\qquad
+ I=\bigcap_\ell C_{\{\ell\}},\qquad
+ T=\bigcap_{S\ {\rm finite}}C_S .
+\end{equation}
+Serre's independence field $I$ accounts for the entire family.
+We call $T$ the \emph{persistent field}: it survives deletion
+of any finite set of towers. Let $\kt$ be the connectedness
+field, the fixed field of the inverse image of the identity
+component of algebraic monodromy on a rational Tate module.
+It is independent of $\ell$ \cite[Section 2]{Zyw}. All three
+fields are finite Galois over $k$ and $\kt\subseteq T\subseteq I$.
+
+Which finite group extensions
+$\Gal(T/k)\to\Gal(\kt/k)$ can occur if all the intermediate
+fields must be visible as $E_\ell\cap T$? We allow a choice
+of $k$ and $A$ but require them to be the same for every
+intermediate field.
+
+\subsection{Realization with all intermediate fields}
+
+Call a finite exact sequence
+\begin{equation}\label{eq:sequence}
+         1\longrightarrow B\longrightarrow\Gamma
+                 \longrightarrow H\longrightarrow1
+\end{equation}
+\emph{fully realized} if it is isomorphic as an exact sequence to
+\[
+  1\longrightarrow\Gal(T/\kt)\longrightarrow\Gal(T/k)
+                     \longrightarrow\Gal(\kt/k)\longrightarrow1
+\]
+for some $A/k$, and for each $U\le B$ there is a positive-density
+set of $\ell$ with $E_{\ell,j}\cap T=T^U$ simultaneously at
+every positive or infinite depth. In particular the requirement
+is about actual subfields, not just isomorphism classes of groups.
+
+\begin{theorem}[Marked-extension classification]\label{thm:real}
+The sequence \eqref{eq:sequence} is fully realized if and only if
+$B$ is abelian and $H$ acts on $B$ by scalars. Put $m=\exp B$, with $m=1$ for the trivial group.
+For $m>1$ the action condition means that some homomorphism
+$\chi:H\to(\Z/m\Z)^\times$ satisfies
+\begin{equation}\label{eq:conjugation}
+             \gamma b\gamma^{-1}=\chi(\gamma B)b
+                    \qquad(\gamma\in\Gamma,\ b\in B),
+\end{equation}
+using additive notation in $B$. For $B=1$ the condition is void.
+Necessity holds even for arbitrary abelian varieties and if
+each subgroup is required to occur only once.
+
+In the converse one can take $k$ totally imaginary, $A$ potentially
+CM with everywhere good reduction, and $T/k$ everywhere
+unramified. The connectedness field $\kt$ is also the field
+of definition of all geometric endomorphisms. For these choices
+$I=T$, and all the towers $TE_\ell$ are jointly linearly
+disjoint over $T$, with no prime omitted.
+\end{theorem}
+
+Both the base field and dimension may depend on the sequence.
+The sequence need not split. For example, take
+\[
+  1\longrightarrow C_4\times C_3
+     \longrightarrow Q_8\times S_3
+     \longrightarrow C_2\times C_2\longrightarrow1 ,
+\]
+with kernel a cyclic subgroup of order four in the quaternion
+group times the alternating subgroup of $S_3$.
+The two quotient generators act by $7$ and $5$ modulo $12$.
+There is no section: every preimage of the first generator
+has order divisible by four. Thus the theorem includes nonsplit,
+noncentral extensions with action not confined to signs.
+Without the requirement on every subgroup, the necessity of
+a scalar action is not asserted.
+
+\subsection{An exact law at the torsion primes}
+
+We say that $A$ is potentially CM if it is geometrically isogenous
+to a product of simple CM abelian varieties. We impose no
+normality on their endomorphism fields, no multiplicity constraint,
+no full-order assumption on $A$, and no descent assumption on
+its geometric endomorphisms.
+
+\begin{theorem}[Field-valued Frobenius law]\label{thm:law}
+Suppose $A/k$ is potentially CM. There are a finite Galois
+extension $R/\Q$ and a conjugacy-invariant rule on
+$\Omega=\Gal(R/\Q)$
+\[
+                  \sigma\longmapsto L(\sigma),\qquad
+    \kt\subseteq L(\sigma)\subseteq T,\qquad L(1)=\kt,
+\]
+with each $L(\sigma)$ Galois over $k$, such that for all
+sufficiently large $\ell$ and every $1\le j\le\infty$,
+\begin{equation}\label{eq:exact}
+  E_{\ell,j}\cap C_{\{\ell\}}
+     = E_{\ell,j}\cap T=L(\Fr_\ell),\qquad
+                         T=\bigvee_{\sigma\in\Omega}L(\sigma).
+\end{equation}
+Here $\Fr_\ell$ is arithmetic Frobenius in $R/\Q$.
+Each field in the rule occurs with positive natural density,
+given for a field $D$ by
+\[
+              \frac{\#\{\sigma\in\Omega:L(\sigma)=D\}}{|\Omega|}.
+\]
+For every fixed finite base extension $F/k$, the same $R$ works
+with $FT$ and $F L(\sigma)$, up to finitely many further exceptions
+depending on $F$.
+
+The rule is decreasing under positive powers:
+$L(\sigma^b)\subseteq L(\sigma)$. If $\sigma_p$ is the $p$-primary
+part of $\sigma$ in its cyclic subgroup, then
+\begin{equation}\label{eq:primary}
+          L(\sigma)=\bigvee_{p\mid\rr(\sigma)}L(\sigma_p),
+       \quad L(\sigma_p)/\kt\ \text{is a $p$-extension}.
+\end{equation}
+An empty compositum here means $\kt$.
+\end{theorem}
+
+In Section~\ref{sec:law} we identify the rule using the finite
+component group of the kernel of a simultaneous CM norm. The
+result is a finite-exception statement, not a statement up to
+an unspecified set of density zero.
+
+\subsection{Context}
+
+Serre's theorem \cite{Ind} supplies the independence field,
+and Zywina's large-prime commutator theorem \cite{Zyw} gives
+the abelian obstruction in arbitrary dimension. For Hodge-maximal
+varieties satisfying Mumford--Tate, Cadoret--Moonen
+\cite[Section 2.5 and Theorem 5.3]{CM} already give adelic
+openness over the connectedness field. A compact open image
+contains the full product of the integral factors outside a
+finite set, with identity on that set, and is integral there
+after enlarging the set. This gives cofinite independence and
+$T=\kt$ in that case. In particular the connected-kernel
+situation for CM norms is classical; compare \cite[Section 3.9]{CM}.
+
+For CM elliptic curves with the CM field in the base,
+Campagna--Pengo \cite[Theorem 1.1]{CP} give independence
+outside an explicit finite block, implying $T=k$.
+Campagna--Stevenhagen \cite[proof of Theorem 5.1 and
+Remark 5.2]{CS} construct a three-prime dependence after
+base change; Day--Gajek-Leonard \cite[Theorem 4.3]{DG}
+study two-prime entanglement under base extension.
+The condition here concerns recurring intersections for a single
+fixed variety and field, not one list chosen before base change.
+
+For CM images we use the torus and local-unit methods of Ribet
+\cite{Rib} and Lombardo \cite{LomCM,Lom}. The role of components
+of the reflex-norm kernel in index bounds is explicit in
+\cite[Theorems 1.3 and 5.5]{LomCM}. Silverberg--Zarhin
+\cite[Theorem 3.1(ii)]{SZ} characterize connectedness for twists
+when the starting variety has connected monodromy and all
+endomorphisms defined. Our realization uses that setting over
+an intermediate field. Chen \cite[Lemmas 8.3--8.4]{Chen}
+gives the marked descent method and uses separated conductor
+primes and inertia to obtain independent cyclic component actions
+on CM families. We need genuine sections on the normalizing
+fields and use isogenies, rather than a chosen cyclic descent
+isomorphism, to compare all conjugate blocks. The issue here
+is the simultaneous control of a prescribed extension, its component quotient and
+all the intermediate fields detected by division towers.
+
+\section{Preliminaries on the persistent field}\label{sec:persistent}
+
+\begin{lemma}\label{lem:product}
+Suppose $J/k$ is finite Galois and the fields $JE_\ell$ are
+jointly linearly disjoint over $J$. Then $I\subseteq J$.
+For any distinct primes and corresponding choices
+$W_\ell=E_{\ell,j(\ell)}$, put $N_\ell=W_\ell\cap J$. Then
+\begin{equation}\label{eq:join}
+                  J\cap\bigvee_\ell W_\ell=\bigvee_\ell N_\ell
+\end{equation}
+and the joint Galois image is the full inverse image of
+\[
+         \im\left(\Gal(J/k)\longrightarrow
+                                     \prod_\ell\Gal(N_\ell/k)\right)
+\]
+under restriction from the product of the individual images.
+\end{lemma}
+
+\begin{proof}
+An element of $I$ is fixed over $J$ by each individual coordinate
+group in the product on the $JE_\ell$. Those groups generate a
+dense subgroup, so $I\subseteq J$. For the image assertion lift
+one compatible automorphism of $J$ to $G_k$. The remaining
+discrepancy on each $W_\ell$ fixes $N_\ell$, hence is available
+in $\Gal(JW_\ell/J)$. Correct all discrepancies simultaneously
+in $G_J$. Applying this argument to the identity tuple proves
+\eqref{eq:join}.
+\end{proof}
+
+Serre \cite[Theorems 1 and $1'$, Section 3.1]{Ind} gives such
+a $J$, namely $I$ itself. More generally for any $J$ as in the
+lemma, $J\cap C_S$ for finite $S$ decreases in a finite lattice
+to $T$. Thus for some finite $S_0$ and all $\ell\notin S_0$,
+after excluding prime divisors of $[J:k]$,
+\begin{equation}\label{eq:stable}
+ E_{\ell,j}\cap C_{\{\ell\}}
+     = E_{\ell,j}\cap I=E_{\ell,j}\cap J=E_\ell\cap J
+     =E_\ell\cap T=:L_\ell.
+\end{equation}
+Indeed $E_\ell\cap J\subseteq C_{S_0}\cap J=T$, and the
+pro-$\ell$ kernel from the full image to the first level acts
+trivially on this finite intersection. The first equality follows
+since $E_\ell$ lies in every compositum omitting a prime other
+than $\ell$. By \eqref{eq:join}, for every finite $S\supseteq S_0$
+we have
+\begin{equation}\label{eq:generate}
+                      T=\bigvee_{\ell\notin S}L_\ell .
+\end{equation}
+
+For a fixed finite $F/k$, $G_F$ is open and closed, so
+\[
+  \overline{\bigcup_{S\ {\rm finite}}G_{FC_S}}
+    =G_F\cap\overline{\bigcup_{S\ {\rm finite}}G_{C_S}}
+    =G_F\cap G_T=G_{FT}
+\]
+by directedness. Hence $T(A_F/F)=FT$. Further,
+\begin{equation}\label{eq:change}
+             FE_{\ell,j}\cap FJ=FE_{\ell,j}\cap FT=F L_\ell
+\end{equation}
+for all sufficiently large $\ell$. Indeed the image of $G_{FJ}$
+in the product over $J$ is open, being closed of finite index.
+It contains all factors outside a finite set with identity
+everywhere else. An element of $G_F$ fixing $L_\ell$ can thus
+be adjusted by $G_{FJ}$ to fix $E_\ell$ by \eqref{eq:stable}.
+This proves the first contraction to $F L_\ell$, and the other
+follows by inclusion. The same adjustment keeps the entire
+complementary block fixed. No assertion of full independence
+after arbitrary base change is needed.
+
+\begin{proof}[Necessity in Theorem~\ref{thm:real}]
+For arbitrary $A$ use $J=I$. The actual Tate images
+$\Gamma_\ell(\kt)$ and $\Gamma_\ell(I)$ have the same connected
+algebraic monodromy, because restriction to a finite extension
+preserves Zariski density in a connected group. Write $\cG_\ell$
+for its schematic closure on the integral Tate module.
+By \cite[Theorem 1.2(d), Remark 1.3]{Zyw}, applied over $I$,
+for all large $\ell$ the closed commutator groups satisfy
+\[
+ [\Gamma_\ell(\kt),\Gamma_\ell(\kt)]\ \subseteq\
+ [\cG_\ell(\Zp),\cG_\ell(\Zp)]
+                  =[\Gamma_\ell(I),\Gamma_\ell(I)] .
+\]
+The full-rank place needed there exists by
+\cite[Lemma 2.7(ii), Proposition 2.8]{Zyw}. Thus
+$\Gal(L_\ell/\kt)\simeq\Gamma_\ell(\kt)/\Gamma_\ell(I)$ is
+abelian. By \eqref{eq:generate}, $B=\Gal(T/\kt)$ is abelian.
+
+Every intersection $E_{\ell,j}\cap T$ is Galois over $k$.
+If every $T^U$ occurs, conjugation preserves each subgroup $U$
+of $B$. On a primary component choose cyclic generators
+$e_1,\ldots,e_s$ of orders $p^{a_1}\ge\cdots\ge p^{a_s}$ in a
+direct decomposition. An automorphism preserving each cyclic
+subgroup sends $e_i$ to $u_i e_i$ for units $u_i$. Preservation
+of $\langle e_1+e_i\rangle$ forces
+$u_i\equiv u_1\bmod p^{a_i}$. It therefore acts by one scalar on
+that component. Apply the Chinese remainder theorem. The scalar
+is unique modulo $\exp B$ and the action factors through $H$,
+giving \eqref{eq:conjugation}.
+\end{proof}
+
+\section{The CM norm and the exact law}\label{sec:law}
+
+\subsection{Normalized integral images}
+
+Write the geometric isogeny decomposition and endomorphism
+algebra as
+\[
+ A_{\bar k}\sim\prod_i X_i^{a_i},\qquad
+ \EE=\End_{\bar k}^0(A)\simeq\prod_i M_{a_i}(E_i),\qquad
+ \CC=Z(\EE)=\prod_i E_i ,
+\]
+with pairwise nonisogenous simple CM factors, CM endomorphism
+fields $E_i$ and Lie types $\Phi_i$. Choose a Galois CM field
+$L/\Q$ containing the normal closures of all $E_i$. The
+simultaneous reflex norm is
+\begin{equation}\label{eq:nu}
+ \nu:\SSS=\Res_{L/\Q}\Gm\longrightarrow
+      \TT\lhook\joinrel\longrightarrow
+         \prod_i\Res_{E_i/\Q}\Gm,\qquad \TT=\im\nu ,
+\end{equation}
+where the $i$-th norm includes the norm from $L$ to the reflex
+field for $\Phi_i$. Here $\TT$ denotes the algebraic image;
+its integral points need not all be in the actual image.
+Multiplicity gives a repeated scalar block, not independent inputs.
+
+\begin{lemma}\label{lem:norm}
+One can choose a finite Galois $J/\Q$ containing $k,L$ and
+defining all geometric endomorphisms, such that the full adelic
+image over $J$ is the product of its local images, and in CM
+coordinates
+\begin{equation}\label{eq:units}
+ \Gamma_\ell(J)=\nu((\OO_L\otimes\Zp)^\times)
+                      \qquad\text{for all large }\ell .
+\end{equation}
+At every prime the algebraic monodromy over $J$ is $\TT_{\Qp}$.
+\end{lemma}
+
+\begin{proof}
+Choose models with full $\OO_{E_i}$-action up to isogeny, for
+instance by replacing a period lattice by its full-order span.
+Take a Galois field $k_0/\Q$ containing $k,L$ over which the
+models, endomorphisms and a chosen product isogeny are defined,
+with everywhere good reduction of the models by potential good
+reduction for CM varieties. Let $J$ be its Hilbert class field,
+Galois over $\Q$ by invariance under conjugation.
+
+We recall the unit-id\`ele normalization of
+\cite[Theorem 2.4, Corollary 2.5, Remark 2.6 and proofs of
+Lemma 4.1 and Theorem 5.1]{Lom}; compare \cite[Section 5.1.2]{ADW}.
+The full-order models have simultaneous abelian image over
+$k_0$. Restricted to $J$ it comes from id\`eles represented by
+units at all finite places and arbitrary infinite entries: the
+quotient by these and principal id\`eles is the ideal class
+group. The infinite places are complex and the unit image is
+compact. Good reduction makes the correction characters of CM
+reciprocity trivial on these units. Thus the simultaneous image
+over $J$ is the product over $\ell$ of
+\begin{equation}\label{eq:allunits}
+      (\nu\circ\Nm_{k_0/L})((\OO_{k_0}\otimes\Zp)^\times).
+\end{equation}
+Simultaneous inversion of inputs does not affect the image.
+At unramified primes the local norms to $L$ are onto units.
+The full-order Tate modules have rank one over the corresponding
+$\OO_{E_i}\otimes\Zp$, and the isogeny identifies the original
+integral modules away from its degree. This gives \eqref{eq:units}.
+
+At every prime the rational identification preserves the kernel
+on the entire Tate module, hence the full product statement.
+The unit inputs in \eqref{eq:allunits} are Zariski dense, and
+the algebraic norm to $L$ is onto, giving the claim about
+monodromy even at ramified primes.
+\end{proof}
+
+\subsection{Rational representatives}
+
+Write $\mathcal H=\Gal(J/k)$ and $\mathcal H_{\mathrm c}=\Gal(J/\kt)$.
+The latter is defined by Lemma~\ref{lem:norm} since $\kt\subseteq J$.
+For $h\in\mathcal H_{\mathrm c}$ choose a good place $v$ of $k$
+unramified in $J$ and a prolongation with arithmetic Frobenius
+$h$ by Chebotarev. Fix an arithmetic Frobenius lift $s_h$ in the decomposition group at the chosen prolongation.
+For the identity we may use the identity lift instead.
+
+\begin{lemma}\label{lem:rational}
+For each $h\in\mathcal H_{\mathrm c}$ there is $z_h\in\TT(\Q)$
+whose scalar action equals that of $s_h$ on every rational
+Tate module away from the chosen residue characteristic.
+\end{lemma}
+
+\begin{proof}
+The connected monodromy acts by central scalars, so $s_h$ fixes
+$\EE$ by faithfulness of the Tate action. Specialize $\EE$ into
+$\End^0_{\overline{\kappa(v)}}(A_v)$ along the prolongation using
+the extension defining the endomorphisms. Specialization is
+injective by compatibility on prime-to-residue-characteristic
+Tate modules. The residue-field power Frobenius endomorphism
+$\pi_v$ acts there as arithmetic Frobenius on the covariant
+Tate module and commutes with the specialized $\EE$.
+
+The centralizer in the geometric rational endomorphism algebra
+of $A_v$ is precisely the specialized $\CC$. Indeed, tensor the
+endomorphism algebra with $\Qp$ at one auxiliary prime away
+from $v$; it injects into Tate-module endomorphisms
+\cite[Theorem 10.15]{MilneAV}. On
+$\bigoplus_i(E_i\otimes\Qp)^{a_i}$ the centralizer of
+$\EE\otimes\Qp$ is $\CC\otimes\Qp$ by matrix algebra. Thus the
+rational centralizer has dimension at most $\sum_i[E_i:\Q]$,
+already attained by the specialized center. Consequently
+$\pi_v$ is the specialization of one $z_h\in\CC^\times$, since
+Frobenius is an isogeny. Compatibility gives its action at all
+other indicated primes. It belongs to $\TT(\Q)$ because the
+subtorus is defined over $\Q$ and the action belongs to its
+local points at one such prime.
+\end{proof}
+
+\subsection{A finite torsor test}
+
+Factor \eqref{eq:nu} as
+\[
+    \SSS\xrightarrow{p_0}\widetilde\TT
+      =\SSS/(\ker\nu)^\circ\xrightarrow{f}\TT,\qquad
+                       Z=\ker f=\pi_0(\ker\nu).
+\]
+We also write $Z$ for the finite Galois module of geometric
+points. For $h\in\mathcal H_{\mathrm c}$ let
+\[
+       Y_h=f^{-1}(z_h^{-1})
+\]
+be the corresponding finite \'etale torsor. Take a finite
+Galois extension $R/\Q$ splitting $Z$ and all $Y_h$, and set
+\begin{equation}\label{eq:U}
+ U_\sigma=\{h\in\mathcal H_{\mathrm c}:
+              Y_h(\overline\Q)^\sigma\ne\varnothing\}
+                    \qquad(\sigma\in\Omega=\Gal(R/\Q)).
+\end{equation}
+
+\begin{proposition}\label{prop:test}
+For all sufficiently large $\ell$,
+\begin{equation}\label{eq:test}
+      E_{\ell,j}\cap J=J^{U_{\Fr_\ell}}
+                         \qquad (1\le j\le\infty).
+\end{equation}
+Each $U_\sigma$ is normal in $\mathcal H$.
+\end{proposition}
+
+\begin{proof}
+Work away from the finitely many excluded primes above,
+the prime divisors of $[J:k]$ and ramification in $R$.
+Spread out the tori, rational points, maps and closed inclusions
+after deleting finitely many more primes. We can assume that
+$p_0$ is smooth surjective with connected torus kernel, $f$ is
+finite \'etale and each $Y_h$ is finite \'etale over $\Zp$.
+This follows, for instance, from split character lattices
+after inverting the ramified primes and the degree of $f$.
+
+For $h\in\mathcal H_{\mathrm c}$ there are equivalences
+\begin{equation}\label{eq:hensel}
+ z_h^{-1}\in\nu(\SSS(\Zp))
+  \ \Longleftrightarrow\
+ \overline{z_h^{-1}}\in\nu(\SSS(\F_\ell))
+  \ \Longleftrightarrow\
+ Y_h(\overline\Q)^{\Fr_\ell}\ne\varnothing .
+\end{equation}
+The first condition gives the second, which gives a point of
+the reduced finite fiber, hence the third. Conversely a fixed
+point gives a residue point, lifting by \'etaleness to a point
+over the \emph{fixed} integral target $z_h^{-1}$. Its fiber
+under $p_0$ has a residue point by Lang's theorem for the
+connected kernel and then an integral point by smooth lifting.
+For a finite-field torus the Lang assertion follows since
+$y\mapsto\Fr(y)/y$ on geometric points is onto: its character
+matrix is $\ell$ times a finite-order automorphism minus the
+identity, of nonzero determinant.
+
+By \eqref{eq:stable} the image in $\mathcal H$ of the kernel
+on $A[\ell^j]$ lies in $\mathcal H_{\mathrm c}$, even at the
+first level. An element in the coset $s_hG_J$ acts trivially
+exactly when the $J$-image can cancel the action of $z_h$ at
+that level. By \eqref{eq:units} and faithful scalar action on
+the full-order integral blocks, first-level cancellation forces
+the middle condition in \eqref{eq:hensel}. The first condition
+suffices already on the full Tate module. This proves
+\eqref{eq:test} by restriction to $J$. Since every conjugacy
+class of $\Omega$ occurs at infinitely many unexcluded primes,
+each $U_\sigma$ is an actual kernel image, normal in $\mathcal H$.
+\end{proof}
+
+Set $L(\sigma)=J^{U_\sigma}$. Equations
+\eqref{eq:stable}--\eqref{eq:generate} and \eqref{eq:test}
+give \eqref{eq:exact}: each value occurs infinitely often and
+hence lies in $T$, and together the values generate $T$.
+Chebotarev gives the asserted densities. All torsors are
+geometrically nonempty, so $L(1)=\kt$. A fixed point stays
+fixed under powers. The base-change assertion follows from
+\eqref{eq:change} and the accompanying complement adjustment.
+
+\subsection{Connecting classes and the integral index}
+
+Let $\shao(\Q,Z)$ denote the subgroup of $H^1(\Q,Z)$ of
+classes locally trivial at all but finitely many rational primes.
+
+\begin{proposition}\label{prop:cohom}
+There are injections
+\begin{align}
+ \Gal(T/\kt)&\lhook\joinrel\longrightarrow
+               H^1(\Q,Z)/\shao(\Q,Z),\label{eq:cohom}\\
+ \Gal(L(\sigma)/\kt)&\lhook\joinrel\longrightarrow
+              H^1(\langle\sigma\rangle,Z)
+                   \lhook\joinrel\longrightarrow Z/(\sigma-1)Z .
+                \label{eq:eval}
+\end{align}
+In particular $\exp\Gal(T/\kt)$ divides $\exp Z$ and a connected
+norm kernel forces $T=\kt$. For all sufficiently large $\ell$,
+\begin{equation}\label{eq:index}
+      [\TT(\Zp):\Gamma_\ell(\kt)]
+          =\frac{|Z/(\Fr_\ell-1)Z|}{[L(\Fr_\ell):\kt]} .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The connecting map $\partial:\TT(\Q)\to H^1(\Q,Z)$ sends
+$z_h^{-1}$ to $[Y_h]$. We do not assume that this assignment
+is additive in $h$ before taking a quotient. The discrepancy
+$s_hs_{h'}s_{hh'}^{-1}$ lies in $G_J$, so
+\[
+          z_h z_{h'} z_{hh'}^{-1}
+                     \in\nu(\SSS(\Zp))\qquad\text{for almost all }\ell .
+\]
+Its connecting class is locally trivial there. The same argument
+compares any two choices in Lemma~\ref{lem:rational}. Thus
+$h\mapsto[Y_h]\bmod\shao$ defines a homomorphism. Its kernel
+is $\bigcap_\sigma U_\sigma=\Gal(J/T)$ by \eqref{eq:hensel}
+and Chebotarev: a local point of the finite fiber is integral
+at the good primes by properness. This gives \eqref{eq:cohom}.
+
+The chosen torsors have cocycles on $\Omega$. A class split by
+$R$ that is locally trivial almost everywhere restricts trivially
+to every cyclic subgroup of $\Omega$, again by Chebotarev and
+the fixed-point criterion. Thus the same discrepancies vanish
+on restriction to $\langle\sigma\rangle$. We get a homomorphism
+from $\Gal(T/\kt)$ to $H^1(\langle\sigma\rangle,Z)$ whose kernel
+is $\Gal(T/L(\sigma))$. A cyclic cocycle is determined by its
+value at a generator, and changing the basepoint adds a
+coboundary in $(\sigma-1)Z$. This proves \eqref{eq:eval}.
+
+For \eqref{eq:index}, the connected-kernel lifting above gives
+$\Gamma_\ell(J)=f(\widetilde\TT(\Zp))$. Its index in $\TT(\Zp)$
+is the corresponding residue index since reduction is onto and
+$f$ lifts in the identity residue class by \'etaleness. The
+finite-field exact sequence for $f$, with Lang's theorem on
+$\widetilde\TT$, gives residue cokernel
+$H^1(\F_\ell,Z)=Z/(\Fr_\ell-1)Z$. Finally
+$[\Gamma_\ell(\kt):\Gamma_\ell(J)]=[L(\Fr_\ell):\kt]$
+by \eqref{eq:test}. Divide the two indices.
+\end{proof}
+
+To finish Theorem~\ref{thm:law}, restrict the cyclic classes
+in \eqref{eq:eval} to $\langle\sigma_p\rangle$. Such a
+restriction is injective on the $p$-primary part by
+restriction--corestriction, since the index is prime to $p$.
+Moreover $H^1$ of a finite group is killed by its order.
+Consequently each $L(\sigma_p)/\kt$ is a $p$-extension, and
+a class vanishes on $\langle\sigma\rangle$ if and only if it
+vanishes on each primary cyclic subgroup. Intersect the
+corresponding kernels to obtain \eqref{eq:primary}.
+
+\section{A balanced family of CM types}\label{sec:select}
+
+For the converse in Theorem~\ref{thm:real} write $B=\prod_p B_p$
+as the product of its nontrivial primary components.
+We build one CM product $X_p$ per component. The design has two
+requirements. At large primes we must be able to prescribe exactly
+which scalars belong to the integral norm image. At \emph{all}
+primes we need an averaging identity that will kill cross-prime
+commutators in Section~\ref{sec:sections}.
+
+Fix one component and abbreviate $m_p=\exp B_p$ to $m$ in
+this section. Put $d=m^2$, $\Ct_a=\Z/a\Z$ and
+$\mathcal J=\Hom(B_p,\Ct_m)\setminus\{0\}$.
+If $B=1$ use one auxiliary block at $p=2$, with $B_2=1$,
+$m_2=2$, the trivial character for the scalar action and
+$\mathcal J=\varnothing$.
+
+\subsection{Norm coordinates}
+
+Use a common abelian CM input $L/\Q$ with group $G$. For a CM
+factor of type $\Phi$ on $E\subseteq L$ put
+$f(g)=\one_\Phi(g|_E)$. Index the split input array $u(g)$
+by the embedding $g^{-1}$. For the output embedding $h|_E$
+the norm row is
+\begin{equation}\label{eq:row}
+                         \prod_{g\in G}u(g)^{f(gh)} .
+\end{equation}
+Indeed the inverse of the lifted type gives the row at the
+inclusion embedding: the norm from $L$ to the reflex field
+supplies every embedding in that lift once. Applying $h$ to
+the output gives $h\psi^{-1}$ for each $\psi$ in the lifted
+type, i.e.\ $g=\psi h^{-1}$ in inverse indexing; compare
+\cite[Section 2.3.1, (2)]{Lom}. For a type factoring through
+a quotient we may first multiply entries over each fiber.
+Call this array the corresponding marginal.
+
+At unramified $\ell$ choose a residue embedding and let
+$\gamma\in G$ denote arithmetic Frobenius. A geometric
+residue array with values in $\Fbar_\ell^\times$ is defined
+over $\F_\ell$ precisely when
+\begin{equation}\label{eq:frob}
+                    u(g\gamma^{-1})=u(g)^\ell .
+\end{equation}
+Such arrays lift by Teichm\"uller representatives to integral
+units, preserving monomials and prescribed roots of unity of
+order prime to $\ell$.
+
+\subsection{Two opposite modifications}
+
+Use $q=m$ for $m>2$, and $q=4$ for $m=2$. Choose an imaginary
+quadratic field $F_p$ of fresh odd prime conductor and a totally
+real cyclic field $V_p$ of degree $d$ of another fresh prime
+conductor. Put
+\[
+   \Delta=\Gal(F_p/\Q)\times\Gal(\Q(\zeta_q)/\Q),
+       \qquad W_p=\Gal(V_p/\Q)=\Ct_d .
+\]
+Write $c\in\Delta$ for complex conjugation and
+$\tau:\Delta\to(\Z/m\Z)^\times$ for the action on $\zeta_m$.
+Call the identity on $F_p$ the positive sign.
+
+For each $\phi\in\mathcal J$ choose two more private totally real
+cyclic fields of degrees $2m,m+1$. Use fresh prime conductors
+throughout, avoiding all prime divisors of $\exp B$ and any
+further specified finite set. For a real cyclic field of degree
+$a$ take a prime congruent to $1\bmod 2a$, and for $F_p$ one
+congruent to $3\bmod4$. Dirichlet's theorem permits these choices.
+The fields are totally ramified at their own conductors, where
+the others are unramified. The common compositum $L_p$ therefore
+has group
+\[
+ G_p=\Delta\times W_p\times
+                  \prod_{\phi\in\mathcal J}(\Ct_{2m}\times\Ct_{m+1}).
+\]
+
+On $F_pV_p$ take the CM half choosing the positive sign except
+at $w=1$ in $W_p$, where it chooses the negative sign. Use its
+factor $X_*$. For each $\phi$ lift this baseline type to the
+field with coordinates $(i,w,t,z)$ in
+$\Delta\times W_p\times\Ct_{2m}\times\Ct_{m+1}$
+using the two private fields of $\phi$.
+For a set $S$ of positions $(t,z)$, at those positions only
+replace
+\[
+     (1,0,t,z)\ \text{by}\ (c,0,t,z),
+           \qquad (c,1,t,z)\ \text{by}\ (1,1,t,z).
+\]
+Use respectively the sets
+\begin{equation}\label{eq:masks}
+   S_P=\{(0,z):0\le z<m\},\qquad
+   S_R=\{(0,z):0\le z<m-1\}\cup\{(1,0)\}
+\end{equation}
+to obtain factors $P_\phi,R_\phi$. Put
+\[
+             X_p=X_*\times\prod_{\phi\in\mathcal J}
+                                  (P_\phi\times R_\phi).
+\]
+
+All factors may be taken full-order, geometrically simple and
+pairwise nonisogenous. On an abelian CM field primitivity is
+triviality of the translation stabilizer and equivalence of
+primitive types is translation \cite[Propositions 3.12--3.13]{Milne}.
+Summing any type indicator over $w$ gives $d-1$ or $1$
+according to the $F_p$ sign, independently of the other indices:
+the opposite changes cancel. Since $d\ge4$, any stabilizer or
+translation between modified types fixes the sign. Among the
+positive slices only $i=1$ depends on
+$(t,z)$, pinning all of $\Delta$. There is another positive
+slice since $q\ge3$, and this unmodified slice fixes $w$.
+The same sign and exceptional position argument proves
+primitivity for the baseline.
+
+In $S_P$ the occupied row and its missing entry now fix $t,z$.
+In $S_R$ the two adjacent rows have trivial translation stabilizer
+in $\Ct_{2m}$ even for $m=2$, and the singleton in row $1$
+fixes $z$. The sets cannot be translates since they project
+onto different numbers of rows. Other factors have distinct
+normal CM fields; two different normal subfields cannot be
+isomorphic over $\Q$. Existence with period lattice $\OO_E$
+follows by CM theory \cite[Sections 3 and 7]{Milne},
+\cite[Remark 2.2 and Theorem 2.3]{Lom}.
+
+\begin{lemma}[Averaging identity]\label{lem:average}
+Let $\TT_p$ be the algebraic simultaneous norm image for $X_p$.
+For a scalar tuple $y\in\TT_p$ and $s\in G_p$ fixing $F_p$,
+with the group acting by restriction on the CM fields,
+\begin{equation}\label{eq:average}
+           \prod_{w\in W_p}w\big(s(y)y^{-1}\big)=1 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Multiplying the output rows \eqref{eq:row} along $W_p$ makes
+their exponents depend only on the $F_p$ sign. Thus
+$\prod_{w\in W_p}w(y)$ is fixed by $s$ since $y$ belongs to
+the algebraic image. The actions commute. This proof is an
+identity of torus morphisms over a splitting field, so applies
+to rational Tate scalars even at ramified primes.
+\end{proof}
+
+\subsection{A recurrence with zero cycle total}
+
+For $\ell$ unramified in $L_p$ and prime to $2m$, write
+\[
+ \gamma=\Fr_\ell=(\delta,\omega,
+          (\epsilon_\phi,\sigma_\phi)_{\phi\in\mathcal J})\in G_p ,
+ \qquad r=\rr_{(\Delta/\bas)\times W_p}(\bar\delta,\omega).
+\]
+Use reduction modulo $m$ for the $\epsilon_\phi\in\Ct_{2m}$
+when multiplying elements of $\Ct_m$.
+
+\begin{lemma}\label{lem:cycle}
+For $e\in\Ct_m$ there exists an array $D_{i,w}\in\Ct_m$
+satisfying
+\begin{equation}\label{eq:recurrence}
+  D_{ci,w}=D_{i,w},\quad
+  D_{i\delta^{-1},w-\omega}=D_{i,w}+e,\quad
+                         \sum_{w\in W_p}D_{i,w}=0
+\end{equation}
+if and only if $re=0$.
+\end{lemma}
+
+\begin{proof}
+The translation on $(\Delta/\bas)\times W_p$ has all cycles
+of length $r$, giving necessity. Put $r_0=\rr(\bar\delta)$
+in $\Delta/\bas$ and $a=\rr(r_0\omega)$ in $W_p$; then
+$r=r_0a$. Choose an initial $i$ in each $\bar\delta$-orbit.
+At that $i$, on each cycle of $w\mapsto w-r_0\omega$, start
+at zero and increase by $r_0e$ at each step. The cycle closes
+since $re=0$. The total at $i$ is
+\[
+               \frac{d(a-1)}{2}\,r_0e=0\quad\text{in }\Ct_m:
+\]
+indeed $d=m^2$, and if $m$ is odd then $a$ is odd.
+Transport to the other $i$ by the recurrence. This returns
+consistently to the chosen array and preserves the zero total
+since $m\mid d$. This explains the squared length of the
+auxiliary cyclic coordinate.
+\end{proof}
+
+\subsection{The integral scalar criterion}
+
+\begin{proposition}\label{prop:local}
+Prescribe identity on $X_*$ and each $P_\phi$, and the scalar
+$\zeta_m^{b_\phi}$ on $R_\phi$. This tuple is in the common
+norm image on integral units if and only if
+\begin{equation}\label{eq:selector}
+              r\epsilon_\phi b_\phi=0\text{ in }\Ct_m
+                               \qquad(\phi\in\mathcal J).
+\end{equation}
+Necessity holds already on residue units.
+\end{proposition}
+
+\begin{proof}
+Work over $\Fbar_\ell$, where $\zeta_m$ still has order $m$.
+Fix $\phi$ and abbreviate its coordinates by $b,\epsilon,\sigma$.
+Take the marginal $u(i,w,t,z)$ for this character and form
+\[
+ v(i,w,t,z)=\frac{u(ci,w,t,z)}{u(i,w,t,z)},\qquad
+ \theta(i,w,t,z)=\frac{v(i,w,t,z)}{v(i,w+1,t,z)} .
+\]
+The baseline forces every unmodified row to have value $1$.
+In \eqref{eq:row} the opposite changes for row $h$ contribute
+exactly the ratios $\theta$ at $i=h_\Delta^{-1}$, $w=-h_W$ with
+positions translated by $-h_t,-h_z$ from \eqref{eq:masks}.
+Every shift occurs. For $P_\phi$ the product of all but any
+one of the $m+1$ ratios at $i,w,t$ is $1$. Dividing the
+equalities makes $\theta$ independent of $z$ and $\theta(i,w,t)^m=1$.
+The $R_\phi$ target gives
+\[
+ \theta(i,w,t)^{m-1}\theta(i,w,t+1)
+     =\theta(i,w,t+1)/\theta(i,w,t)=\zeta_m^{\tau(i^{-1})b}.
+\]
+Consequently
+\begin{equation}\label{eq:slope}
+       \theta(i,w,t)=\zeta_m^{\tau(i^{-1})(D_{i,w}+bt)}
+                    \quad\text{with } D_{ci,w}=D_{i,w}
+\end{equation}
+by inverse pairing under $c$. The product over $w$ is $1$ by
+telescoping. Equation~\eqref{eq:frob} gives
+\[
+ \theta(i\delta^{-1},w-\omega,t-\epsilon)=\theta(i,w,t)^\ell ,
+\]
+so $\tau(\delta)=\ell\bmod m$ gives \eqref{eq:recurrence} with
+$e=b\epsilon$. Lemma~\ref{lem:cycle} gives necessity.
+
+Conversely choose $D$ by that lemma. The array \eqref{eq:slope}
+is equivariant and has product one along each of $w,t$: use the
+zero total and $m\mid d$ for $w$, and
+$\sum_{t=0}^{2m-1} t=m(2m-1)$ for $t$.
+We make three lifts, each through an equivariant surjection of
+tori with connected kernel, so Lang's theorem gives rational
+residue lifts.
+
+\smallskip\noindent
+\emph{First}, lift $\theta$ to $v$ by $v(w)/v(w+1)$, imposing
+inverse pairing under $c$ and product one over $t$ on $v$.
+Over the splitting field start $v(i,0,t)=1$ for one $i$ of each
+$c$-pair, solve successively around $W_p$ and set the partner
+by inversion. The $w$ product gives consistency and the $t$
+product is preserved at every step. The kernel consists of
+$w$-constant arrays with the pairing and $t$ product conditions,
+a torus. This also proves that the target with both products
+one is a torus, by the same monomial section.
+
+\smallskip\noindent
+\emph{Second}, repeat $v$ for all $z$ and lift to the marginal
+$u(i,w,t,z)$, imposing product one over $t$ at each $i,w,z$.
+For each $c$-pair and each $w,z$ this is geometrically the ratio
+of two copies of a product-one torus, with diagonal kernel.
+Both lifts remain equivariant even if Frobenius exchanges the
+sides of a pair.
+
+\smallskip\noindent
+\emph{Third}, lift the marginal to the full input with product
+one over this private $t$ at every fixed choice of the remaining
+indices. The marginal map multiplies copies of a product-one
+torus on each fiber and all but one copy can be freely chosen.
+Every other factor ignores this $t$, so all other rows and the
+baseline are unchanged. Multiply the lifts for the different
+$\phi$ and take Teichm\"uller lifts. This realizes the integral
+tuple, with no condition on any $\sigma_\phi$.
+\end{proof}
+
+For $b_\phi=\phi(b)$ define the subgroup
+\begin{equation}\label{eq:cuts}
+       U_p(\gamma)=\bigcap_{\phi\in\mathcal J}
+                           \ker(r\epsilon_\phi\phi)\le B_p .
+\end{equation}
+Every $U\le B_p$ occurs: set $\delta=1$, $\omega=0$
+and $\epsilon_\phi=1$ for characters annihilating $U$, with
+all other $\epsilon_\phi=0$. Characters of $B_p/U$ into
+$\Ct_m$ separate points. Also every twisting tuple for $b\in B_p$
+lies in $\TT_p(\Q)$: it is a rational tuple and belongs to the
+norm image at a large totally split prime by \eqref{eq:selector},
+so satisfies the rational torus equations.
+
+\section{Good models and an independence field}\label{sec:models}
+
+\subsection{Models with controlled ramification}
+
+Return to the list of all blocks. For each $p$ choose two
+distinct odd marking primes $u,v$, fresh even across different
+blocks and away from all conductors and the prime divisors of
+$\exp B$. Put $M=uv$ within this block. Let $P_p/L_p$ be the
+ray class field of modulus $M\OO_{L_p}$. It is Galois over
+$\Q$ and unramified over $L_p$ away from $u,v$.
+
+\begin{lemma}\label{lem:models}
+There are models over $P_p$ of all the factors $C$ of $X_p$ with
+their CM actions, polarizations, rational $M$-torsion and everywhere
+good reduction. Write $i:E\to\End^0 C$ for the CM marking.
+For every $\eta\in\Gal(P_p/\Q)$ there is a $P_p$-isogeny
+\begin{equation}\label{eq:isog}
+ d_{C,\eta}:{}^\eta C\longrightarrow C,\qquad
+ d_{C,\eta}\,{}^\eta i(a)\,d_{C,\eta}^{-1}=i(\eta|_E(a)).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We spell out the ray-field variant of the marked descent in
+\cite[Lemma 8.3]{Chen}. Use a compatible polarization on the
+lattice $\OO_E$ and mark the action and an ordered basis of
+$C[M]$. These objects exist over $\overline\Q$ by CM theory.
+For $s\in G_{P_p}$ extend $s$ to $\mathbb C$. On the maximal
+abelian extension of $L_p$ it is represented by a finite id\`ele
+of units congruent to $1$ modulo $M$, by ray class reciprocity
+and compactness. Norming to the reflex field represents the
+corresponding restriction. The resulting reflex norm $f$ is
+again a unit id\`ele congruent to $1$ modulo $M$, being a
+product of conjugates of the input.
+
+By \cite[Theorem 3.13]{MilneFT}, the transported lattice is
+$f\OO_E=\OO_E$ and the polarization parameter is multiplied
+by $\chi_{\rm cyc}(s)/(f\bar f)$. This ratio is diagonal in
+$E^\times$ since both parameters are, and is a rational local
+unit at each finite place since $f\bar f$ is the full norm of
+the input. It belongs to $\Q^\times\cap\widehat\Z^\times
+=\{\pm1\}$, and positivity gives $+1$. The torsion diagram
+preserves the basis. We therefore have an isomorphism of marked
+objects, defined over $\overline\Q$ by invariance of Hom under
+algebraically closed extension in characteristic zero.
+
+The marked isomorphism is unique: polarized automorphisms form
+a finite group and the level-$u$ principal congruence kernel
+in $\mathrm{GL}_d(\Z_u)$ is torsion-free for odd $u$. Uniqueness
+gives the descent cocycle; the data are continuous by taking a
+finite field of definition of the object, its finitely many
+conjugates and the comparison maps. Effective polarized descent
+gives the required models. At any finite place choose one of
+$u,v$ different from the residue characteristic. Potential good
+reduction gives finite inertia on that Tate module; rational
+torsion puts it in a torsion-free congruence kernel. Good
+reduction follows by N\'eron--Ogg--Shafarevich.
+
+Since $E/\Q$ is abelian, the left translated Lie type on
+$ {}^\eta C$ with conjugate marking is the right translated
+type on $C$ with marking $i\circ(\eta|_E)$. The classification
+of marked CM pairs \cite[Proposition 3.12]{Milne} gives
+\eqref{eq:isog} geometrically. Both varieties have rational
+$u$-torsion over $P_p$ by normality. The geometric Hom lattice
+between them injects modulo $u$ into the Hom of their $u$-torsion:
+a map killing the source $u$-torsion factors through $[u]$.
+The finite Galois action on that lattice is thus trivial modulo
+$u$, hence trivial by the same congruence argument. The isogenies
+require no additional field.
+\end{proof}
+
+Let $N_p$ be the Hilbert class field of $P_p$, and put
+\[
+       N=\bigvee_p N_p,\qquad L=\bigvee_p L_p,\qquad
+                                  X=\prod_p X_p .
+\]
+Each $N_p/\Q$ is Galois, unramified outside $p$ and the auxiliary
+primes for its block. These sets are pairwise disjoint. Thus the
+$N_p$ are jointly disjoint: the intersection of any one with the
+compositum of the others is unramified at all finite primes over
+$\Q$, hence trivial by Minkowski. In particular the Galois
+groups for $N$ and $L$ over $\Q$ are the respective direct products.
+Distinct blocks again have nonisogenous geometric simple factors
+since their normal CM fields are distinct.
+
+\subsection{An auxiliary permutation field}
+
+We give a convenient supply of unramified relative extensions.
+Choose $n\ge5$ sufficiently large to embed $\Gamma$ in $A_n$
+by doubling its regular action and adding at least three fixed
+letters. Denote the embedding by $\rho$. Require $n!/2>[N:\Q]$ and $n$ divisible by every
+index prime $p$ of the construction.
+
+Let $D/\Q$ be the splitting field of $x^n-x-1$. The polynomial
+is irreducible by \cite[Theorem 1]{Selmer}. At a prime dividing
+$n$ its derivative is $-1$; at a prime dividing $n-1$ a common
+root with the derivative would have $x^{n-1}=1$, impossible.
+At any remaining prime, necessarily odd, a common root must
+equal $-n/(n-1)$ and has nonvanishing second derivative.
+Thus finite inertia preserves the root residues and is trivial
+or generated by one transposition. The normal subgroup generated
+by all finite inertia fixes an extension of $\Q$ unramified
+at all finite places, hence $\Q$ by Minkowski. A transitive
+permutation group generated by transpositions is the full
+symmetric group, by the connected transposition graph. Therefore
+$\Gal(D/\Q)=S_n$ and $D/D^{A_n}$ is unramified at finite places.
+
+The polynomial has at most two real roots. For even $n$ the
+derivative has one real zero. For odd $n$ there is just one
+real root: at $x=-y\le0$ we have $-y^n+y-1<0$, on $[0,1]$
+the polynomial is negative and on $[1,\infty)$ it increases to
+infinity. In particular no conjugate of complex conjugation on
+$D$ lies in $\rho(\Gamma)$. By the derivative calculation $D$ is unramified at each index prime $p$.
+
+Put $Q_D=D^{A_n}$ and $N_0=NQ_D$. Since $N/\Q$ is normal, the
+size choice and the normal subgroups of $S_n$ give
+$D\cap N\subseteq Q_D$. Therefore $\Gal(DN_0/N_0)=A_n$.
+We include the quadratic field \emph{before} making the product
+independent: adjoining it afterwards could create a new relation.
+
+\subsection{The independence field of the untwisted product}
+
+Write
+\[
+ M_\infty=N_0(X[\mathrm{tors}]),\quad
+ \mathcal D=\Gal(M_\infty/N_0)\subseteq\prod_\ell\mathcal D_\ell,
+ \quad\mathcal D_\ell=\Gamma_\ell(X/N_0),
+\]
+where the last symbol denotes the actual Tate image on $X$.
+Define
+\begin{equation}\label{eq:lambda}
+   \Lambda_\ell=\mathcal D\cap\mathcal D_\ell,\qquad
+   \Lambda=\prod_\ell\Lambda_\ell,\qquad
+   N^*=M_\infty^\Lambda ,
+\end{equation}
+embedding each factor with identity at every other coordinate.
+Here $\mathcal D$ is abelian by CM, and $\Lambda$ lies in it
+by compactness. The Hilbert class field of $N_0$ gives a
+finite-index product subimage by Lemma~\ref{lem:norm} with
+$k_0=N_0$. This subimage lies in $\Lambda$, so $N^*/N_0$ is
+finite abelian. It is unramified at every finite place: by good
+reduction each inertia group acts only on the tower at the
+residue characteristic and hence has image in $\Lambda$.
+This is precisely Serre's independence field over $N_0$,
+since $\Lambda_\ell$ fixes the compositum omitting $\ell$.
+The actual full image over $N^*$ is the product $\Lambda$.
+
+\begin{lemma}[Conjugation at every prime]\label{lem:conjugate}
+For $s\in G_\Q$ and $x\in G_{N_p}$, the scalar action of
+$sxs^{-1}$ on any factor of $X_p$ is obtained from that of
+$x$ by applying $s|_E$ on the CM field. Furthermore $M_\infty$
+and $N^*$ are Galois over $\Q$.
+\end{lemma}
+
+\begin{proof}
+Transport a rational Tate module by $s$ to the conjugate
+variety, then use \eqref{eq:isog} over $P_p$ with
+$\eta=s|_{P_p}$. This composite transports the scalar action
+of $x$ by $s|_E$ and intertwines it with the action of
+$sxs^{-1}$, since the latter fixes $P_p$. This proves the
+first assertion. Identity on the full integral lattice is
+equivalent to identity on the rational module, even at primes
+dividing the isogeny degree. Thus for $x\in G_{N_0}$ the
+kernel at each entire tower is preserved by conjugation,
+as is the property of being supported at a single prime.
+Normality of $N_0$ now gives both Galois assertions.
+\end{proof}
+
+\subsection{The common integral image}
+
+Let $\nu_p$ be the norm for $X_p$ with input $L_p$ and $\nu$
+the one for $X$ with input $L$.
+
+\begin{lemma}\label{lem:mixed}
+For all sufficiently large $\ell$, $\Lambda_\ell$ equals
+\begin{align}
+ \nu((\OO_L\otimes\Zp)^\times)
+  =\{(z_p)_p:\ &z_p\in\nu_p((\OO_{L_p}\otimes\Zp)^\times),\nonumber\\
+               &z_p\bar z_p\text{ is the same scalar for every }p\}.
+                                                \label{eq:common}
+\end{align}
+At every prime the algebraic monodromy over $N^*$ is the common
+norm torus.
+\end{lemma}
+
+\begin{proof}
+The $p$-block is already normalized over $N_p\subseteq N^*$,
+so each individual upper bound follows from
+Lemma~\ref{lem:norm}. The Weil pairing supplies the same
+cyclotomic multiplier on every block. For any input $u_p$
+realizing $z_p$, the full product of its coordinates equals
+this multiplier since the norm row and its conjugate together
+use each coordinate once.
+
+Consider the map of tori taking one common input to the $u_p$
+by norms to the $L_p$, with target the tuples having equal
+full norms to $\Q$. Over a splitting field this is the map
+from arrays on $\prod_p\Gal(L_p/\Q)$ to their one-variable
+multiplicative marginals with common total. It is onto with
+connected kernel. Indeed choose a base index for each direction.
+Write $a$ for the common total. Place each nonbase marginal
+entry at the position with just that coordinate nonbase, put
+$a$ divided by the product of these entries at the all-base
+position, and put $1$ elsewhere. This is a monomial section
+over the splitting field, so the kernel is a torus.
+
+Away from finitely many primes the map is a smooth surjection
+with connected torus kernel on integral models. Lang's theorem
+and smooth lifting realize all compatible tuples on integral
+units. Composing with the individual norms gives
+\eqref{eq:common}. This explains why independent choices of
+block images without the multiplier condition would be incorrect.
+
+For the lower bound use the product subimage from the Hilbert
+class field of $N_0$ contained in $\Lambda$. It gives the left
+side of \eqref{eq:common} at large primes and the full algebraic
+lower bound at every prime. For the upper bound at exceptional
+primes each block still lies in its norm torus by
+\eqref{eq:allunits} over $N_p$, with common multiplier.
+The geometric marginal map is onto, giving precisely the common
+torus. We do not require surjectivity on ramified integral units.
+\end{proof}
+
+\section{Commuting inertia on the independence field}
+\label{sec:sections}
+
+The scalar character $\chi$ prescribes how $H$ should act on
+roots of unity. We need lifts to $N^*$ giving an actual action
+of $H$, not merely one automorphism per element. We now prove
+that the primary lifts commute there. We make no such assertion
+for the Hilbert class field of the compositum.
+
+\begin{proposition}\label{prop:comm}
+For each index prime $p$ choose an inertia subgroup $J_p$
+in $\Gal(N^*/\Q)$ at $p$. It maps isomorphically onto the
+cyclotomic coordinate $\Gal(\Q(\zeta_q)/\Q)$ of $L_p$ and
+fixes $Q_D$. For any two distinct index primes $p,s$ the
+groups $J_p,J_s$ commute elementwise.
+\end{proposition}
+
+\begin{proof}
+At $p$ the cyclotomic factor of $L_p$ is totally ramified.
+The imaginary quadratic field, all private fields and $V_p$
+are unramified there. So are $D$ and all $N_i$ with $i\ne p$.
+The ray modulus avoids $p$ and the Hilbert and independence
+extensions are relatively unramified. This proves the first
+assertion, including $q=4$ when $m_p=2$.
+
+Choose arbitrary elements in $J_p,J_s$ and lift them to
+absolute inertia elements $g_p,g_s$. Their restrictions to
+$N_0$ commute since they act in separate coordinates on $N$
+and fix $Q_D$. Write
+\[
+             b=g_pg_sg_p^{-1}g_s^{-1}\in G_{N_0} .
+\]
+The image of $b$ in $\mathcal D$ has at most two nontrivial
+coordinates. Indeed on each block other than $p,s$ both
+elements fix the defining $N_i$, so act by commuting scalars.
+On $X_p$, the element $g_s$ belongs to $G_{N_p}$ and is in
+inertia at $s$ there. Thus it acts only at the Tate prime $s$
+by good reduction. Write $z_p$ for this action, a point of
+$\TT_p$ by \eqref{eq:allunits}, and put $r_p=g_p|_{L_p}$.
+Lemma~\ref{lem:conjugate} shows that the $p$-block of $b$
+is supported only at $s$, with value
+\[
+        y_p=r_p(z_p)z_p^{-1},\qquad \prod_{w\in W_p}w(y_p)=1.
+\]
+Here $r_p$ fixes $F_p$, so Lemma~\ref{lem:average} applies.
+Likewise, on $X_s$ the element $b$ acts only at the Tate prime
+$p$ by the reverse ratio $y_s=z_s r_s(z_s)^{-1}$, of
+$W_s$-norm one.
+
+For each $w\in W_p$ take $h_w\in G_\Q$ acting by $w$ on $L_p$
+and trivially on every $N_i$ for $i\ne p$. This is possible by
+disjointness of the $N_i$; the lifts need not form a group or
+fix $Q_D$. By Lemma~\ref{lem:conjugate} the images in $\mathcal D$
+of $h_w b h_w^{-1}$ and $b$ differ only at the Tate prime $s$,
+so coincide modulo $\Lambda$. But the product of the conjugates
+over $w$ has trivial $p$-block by the norm identity and hence
+is supported only at the Tate prime $p$. It too belongs to
+$\Lambda$. Therefore
+\[
+                          b^{|W_p|}=1\quad\text{on }N^* .
+\]
+Interchanging $p,s$ gives the same with $|W_s|$. These two
+orders are coprime, so $b$ is trivial on $N^*$.
+\end{proof}
+
+Let $\chi_p$ be the reduction of $\chi$ modulo $m_p$. Apply
+the inverse of each cyclotomic restriction to $\chi_p$,
+using the trivial homomorphism for $m_p=2$. The product
+defines a homomorphism
+\[
+             \alpha:H\longrightarrow\Gal(N^*/\Q)
+\]
+fixing $Q_D$ and inducing $\chi_p$ on each $\zeta_{m_p}$.
+
+Put $K=DN^*$. Since $N^*/N_0$ is abelian and $A_n$ is perfect,
+\[
+          \Gal(K/N^*)=A_n,\qquad D\cap N^*=Q_D .
+\]
+In the resulting fiber product embed
+\begin{equation}\label{eq:embedding}
+       \Gamma\longrightarrow\Gal(K/\Q),\qquad
+       \gamma\longmapsto\big(\rho(\gamma),\alpha(\gamma B)\big).
+\end{equation}
+Define $k=K^\Gamma$ and $k'=K^B$, so $N^*\subseteq k'$.
+A real embedding of $k$ would put a conjugate of complex
+conjugation into the marked $\Gamma$, contrary to the fixed
+letters in the permutation construction. At finite places
+inertia in $K/k$ projects into inertia in $D/\Q$; the projection
+on $\Gamma$ is injective and even. Thus $k$ is totally imaginary
+and $K/k$ everywhere unramified.
+
+The abelian extension $M_\infty/N^*$ meets $K$ only in $N^*$
+by perfectness. Consequently the adelic images on $X$ over
+$K,k',N^*$ all equal $\Lambda$, a direct product at \emph{all}
+primes. This is the reason for using the independence field
+before adjoining the alternating extension.
+
+\section{The twist and the prescribed extension}\label{sec:twist}
+
+\subsection{Cancellation on the conjugate copies}
+
+Use $\Gal(K/k')=B$ and write $b=(b_p)_p\in B$.
+Twist $X$ over $k'$ by the following automorphisms indexed by
+$b$: on each $R_\phi$ in the $p$-block use the scalar
+\[
+                          \zeta_{m_p}^{\phi(b_p)};
+\]
+on all $P_\phi$ and all baseline factors use the identity.
+These are genuine automorphisms over $k'$ by the full orders.
+Finite descent is effective, for example by tensoring the
+translates of an ample bundle. Denote the twist by $Y/k'$,
+with the convention that the twisting tuple multiplies the
+untwisted Tate action, and set
+\[
+                        A=\Res_{k'/k}Y .
+\]
+This is an abelian variety. Over $K$ it is a product of conjugates
+of $X$, so has good reduction there and hence over $k$ by
+unramifiedness and N\'eron--Ogg--Shafarevich.
+
+The conjugate summands are indexed by $H=\Gamma/B$. For
+$h\in H$ choose a lift $\gamma\in\Gamma$; in each product let
+$\eta$ be the restriction of $\alpha(h)$ to its model field.
+Use the isogenies \eqref{eq:isog}, which are over $k'$, to
+identify the untwisted conjugate blocks with the original ones.
+If $s\in G_{k'}$ has $B$-value $b$, then the twisting value on
+the $h$-summand before identifying markings is the conjugate
+of the tuple evaluated at $\gamma^{-1}b\gamma$. After the
+isogeny the exponent on $R_\phi$ is
+\begin{equation}\label{eq:cancel}
+ \chi_p(h)\phi((\gamma^{-1}b\gamma)_p)
+      =\chi_p(h)\phi(\chi_p(h)^{-1}b_p)=\phi(b_p) .
+\end{equation}
+The first factor is exactly the action on the scalar via
+\eqref{eq:isog}. In particular conjugation of the marking
+enters once, not twice. The same isogeny intertwines the
+untwisted actions on \emph{all} of $G_{k'}$. Therefore
+\begin{equation}\label{eq:replicate}
+    V_\ell(A)|_{G_{k'}}\simeq V_\ell(Y)^{\oplus |H|}
+\end{equation}
+at every prime and integrally away from the finitely many
+isogeny-degree primes. No section of $\Gamma\to H$ is used.
+
+\subsection{Component and endomorphism fields}
+
+Every twisting tuple is a rational point of the common norm
+torus. Indeed each block belongs to the algebraic norm image
+by \eqref{eq:cuts} and the argument following it, and all
+multipliers equal one, so \eqref{eq:common} at a large
+completely split prime gives the assertion. Thus $Y$ has connected monodromy over $k'$,
+as in the criterion \cite[Theorem 3.1(ii)]{SZ}: the untwisted
+$X$ has connected monodromy and all endomorphisms over $k'$,
+and the twisting image is contained in its algebraic group.
+Directly, the twisted image lies in the torus and the image of
+$G_K$ is already dense in it.
+
+By \eqref{eq:replicate}, the connected algebraic monodromy
+of $A$ is this torus acting diagonally on the conjugate copies.
+An element of $G_k$ outside $G_{k'}$ permutes the summands
+nontrivially in the regular action of $H$. It is not in that
+torus. Even before making rational identifications its action
+is nontrivial on first-level torsion for every $\ell$, since
+it permutes nonzero direct summands by invertible maps.
+It follows that $\kt=k'$.
+
+The diagonal scalar action centralizes the full geometric
+endomorphism algebra, a product of matrix algebras over the
+CM fields by geometric nonisogeny of distinct factors and
+the isogeny identifications. Every element outside $G_{k'}$
+moves a projector onto a conjugate summand. Thus $k'$ is
+also the field of definition of the geometric endomorphisms.
+
+\subsection{The intersections}
+
+For each sufficiently large $\ell$ write $\gamma_{p,\ell}$
+for its Frobenius in $L_p$, and use \eqref{eq:cuts}. We claim
+\begin{equation}\label{eq:final}
+   E_{\ell,j}\cap K=K^{U(\ell)},\qquad
+      U(\ell)=\prod_p U_p(\gamma_{p,\ell})
+                       \qquad (1\le j\le\infty).
+\end{equation}
+To prove the formula,
+the block permutation first forces the restriction to $K$ into
+$B$. For each prescribed $b\in B$, any desired untwisted local
+action over $k'$ can be obtained together with $b$: take one
+lift of $b$ and correct it by $G_K$, since the two untwisted
+local images coincide. Triviality on the twist asks for the
+inverse scalar tuple. By \eqref{eq:cancel},
+Proposition~\ref{prop:local} is necessary modulo $\ell$ for
+each product and sufficient at full depth, using
+\eqref{eq:common} since all multipliers are one.
+This computes the image of the level kernel on $K$ and proves
+\eqref{eq:final}.
+
+Each subgroup $U\le B$ is normal in $\Gamma$ by the scalar
+action, and is the product of its primary parts.
+By the choices after \eqref{eq:cuts} every such $U$ occurs on
+a nonempty Frobenius condition since the $L_p$ are disjoint
+over $\Q$. Its density is the product of the fractions of
+elements giving its corresponding parts.
+
+Taking $U=1$ puts $K$ in infinitely many first levels, hence in
+$T$. Conversely, over $K$ the full Tate kernels of $A$ are those
+of $X$: rational isogenies suffice at every prime, because
+identity on a Tate lattice is equivalent to identity on the
+rational module. The product image over $K$ gives $I\subseteq K$
+by Lemma~\ref{lem:product}. Consequently
+\[
+                          I=T=K ,
+\]
+with independence over $K$ including every exceptional prime.
+This proves Theorem~\ref{thm:real}.
+
+For any family of distinct sufficiently large primes at any
+chosen depths the joint image is thus the full inverse image
+of the common image of $\Gamma$ on the quotients
+$\Gamma/U(\ell)$, by Lemma~\ref{lem:product}. The same
+compatibility description holds even at the exceptional primes
+with their actual intersection fields; no formula
+\eqref{eq:final} at those primes is asserted.
+
+\clearpage
+
+\par\medskip
+\noindent\textbf{Research snapshot and disclosure.}
+This research manuscript was prepared primarily using generative AI.
+It is provided for inspection and independent verification. It has not
+received human peer review. No priority claim, human authorship
+attestation, or unrestricted validity beyond the stated hypotheses
+is made. See the collection index for scope and related snapshots.
+\par\medskip
+\begin{thebibliography}{99}
+\small\raggedright
+
+\bibitem{ADW}
+J.~D.~Achter, L.~Duan and X.~Wang,
+\href{https://doi.org/10.1017/nmj.2023.19}{On the essential torsion
+finiteness of abelian varieties over torsion fields},
+\emph{Nagoya Math. J.}, doi:10.1017/nmj.2023.19;
+\href{https://arxiv.org/abs/2305.19134}{arXiv:2305.19134}.
+
+\bibitem{CM}
+A.~Cadoret and B.~Moonen,
+\href{https://arxiv.org/abs/1508.06426}{Integral and adelic aspects
+of the Mumford--Tate conjecture}, arXiv:1508.06426, Sections 2.5 and 3.9, Theorem 5.3.
+
+\bibitem{CP}
+F.~Campagna and R.~Pengo,
+\href{https://arxiv.org/abs/2006.00883}{Entanglement in the family
+of division fields of elliptic curves with complex multiplication},
+arXiv:2006.00883, Theorem 1.1.
+
+\bibitem{CS}
+F.~Campagna and P.~Stevenhagen,
+\href{https://arxiv.org/abs/2001.00028}{Cyclic reduction densities
+for elliptic curves}, arXiv:2001.00028, Theorem 5.1 and Remark 5.2.
+
+\bibitem{Chen}
+W.~Chen,
+\href{https://hexagonmath.org/pdf/2612.04878v1}{Point counts,
+Frobenius powers and isogenies of abelian varieties},
+Hexagon 2612.04878v1, Lemmas 8.3--8.4.
+
+\bibitem{DG}
+T.~Day and R.~Gajek-Leonard,
+\href{https://arxiv.org/abs/2403.03073}{Entanglement of elliptic
+curves upon base extension}, arXiv:2403.03073, Theorem 4.3.
+
+\bibitem{LomCM}
+D.~Lombardo,
+\href{https://doi.org/10.24033/bsmf.2745}{Galois representations attached
+to abelian varieties of CM type}, \emph{Bull. Soc. Math. France}
+\textbf{145} (2017), 469--501;
+\href{https://arxiv.org/abs/1506.04734}{arXiv:1506.04734}.
+
+\bibitem{Lom}
+D.~Lombardo, \href{https://doi.org/10.1090/tran/8767}{Non-isogenous
+abelian varieties sharing the same division fields},
+\emph{Trans. Amer. Math. Soc.} \textbf{376} (2023), 2615--2640;
+\href{https://arxiv.org/abs/2108.04270}{arXiv:2108.04270}.
+
+\bibitem{Milne}
+J.~S.~Milne, \href{https://www.jmilne.org/math/CourseNotes/CM.pdf}{Complex Multiplication},
+course notes, Sections 3, 7 and 8.
+
+\bibitem{MilneAV}
+J.~S.~Milne,
+\href{https://www.jmilne.org/math/CourseNotes/AV.pdf}{Abelian Varieties},
+course notes, Theorem 10.15.
+
+\bibitem{MilneFT}
+J.~S.~Milne,
+\href{https://www.jmilne.org/math/articles/2007c.pdf}{The fundamental
+theorem of complex multiplication}, Theorem 3.13.
+
+\bibitem{Rib}
+K.~A.~Ribet,
+\href{https://www.numdam.org/article/MSMF_1980_2_2__75_0.pdf}{Division
+fields of abelian varieties with complex multiplication},
+\emph{M\'em. Soc. Math. France} (N.S.) \textbf{2} (1980), 75--94.
+
+\bibitem{Selmer}
+E.~S.~Selmer,
+\href{https://gdz.sub.uni-goettingen.de/download/pdf/PPN35397434X_0004/LOG_0050.pdf}{On the irreducibility of certain trinomials},
+\emph{Math. Scand.} \textbf{4} (1956), 287--302, Theorem 1.
+
+\bibitem{Ind}
+J.-P.~Serre, \href{https://arxiv.org/abs/1006.2442}{Un crit\`ere
+d'ind\'ependance pour une famille de repr\'esentations $\ell$-adiques},
+arXiv:1006.2442, Theorems 1 and $1'$ and Section 3.1.
+
+\bibitem{SZ}
+A.~Silverberg and Yu.~G.~Zarhin,
+\href{https://arxiv.org/abs/alg-geom/9603002}{Connectedness extensions
+for abelian varieties}, arXiv:alg-geom/9603002, Theorem 3.1.
+
+\bibitem{Zyw}
+D.~Zywina, \href{https://arxiv.org/abs/1910.14171}{An effective open
+image theorem for abelian varieties}, arXiv:1910.14171,
+Theorem 1.2, Lemma 2.7 and Proposition 2.8.
+
+\end{thebibliography}
+\end{document}

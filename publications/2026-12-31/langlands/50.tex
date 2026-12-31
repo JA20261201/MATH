@@ -1,0 +1,523 @@
+% Research snapshot, 31 December 2026.
+% Prepared primarily using generative AI for independent inspection.
+% Not human-peer-reviewed. No priority or human authorship attestation claim.
+% See INDEX.md for assumptions, overlap, and supersession status.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\Ex}{Ex}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Coind}{Coind}
+\newcommand{\F}{\mathcal F}
+\newcommand{\bbF}{\mathbb F}
+\newcommand{\bbZ}{\mathbb Z}
+\title{Regular permutation centres and a prime-by-prime\\
+criterion for coarse pinned realization}
+\author{}
+\date{31 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a finite group \(G\) and a finite abelian group \(D\) of exponent
+\(m\), consider the regular permutation module \(D^G\).
+Every genuine extension of \(G\) by this module is split, and
+Drinfeld's coarse extension functor is fully faithful on these
+extensions. We prove a different statement: it is essentially
+surjective if and only if the Sylow \(p\)-subgroups of \(G\) are cyclic
+for every prime \(p\mid m\). The positive proof uses canonical
+order-compatible fibre origins and ordinary transfer. The negative
+proof constructs entire coarse objects with incompatible subgroup
+laws, explicitly propagating them from elementary abelian planes and
+the quaternion group within the regular coefficient family.
+Consequently even regular permutation of simply connected
+almost-simple factors can give nonrealizable abstract coarse pinning
+data, despite full faithfulness for genuine pinned groups.
+The criterion separates genuine comparison from object realization at a
+fixed neutral root datum.
+\end{abstract}
+
+\section{Statement}
+
+Let \(\Ex(G,C)\) be Drinfeld's extension groupoid for a discrete
+abelian \(G\)-module \(C\), with morphisms isomorphisms fixing
+the kernel and quotient modulo conjugation by \(C\).
+Write \(\Ex'(G,C)\) for the coarse groupoid of
+\cite[\S C.2]{drinfeld}, retaining coefficient torsors over components,
+conjugation, powers, and subgroup central-extension operations, and
+\(\F:\Ex(G,C)\to\Ex'(G,C)\) for the canonical functor.
+
+\begin{theorem}\label{thm:main}
+Let \(G\) be finite, \(D\) a finite abelian group of exponent \(m\),
+and \(C=D^G\) with the left regular permutation action. Then:
+\begin{enumerate}
+\item \(\Ex(G,C)\) is equivalent to the one-object trivial groupoid,
+and \(\F\) is fully faithful.
+\item \(\F\) is essentially surjective if and only if every Sylow
+\(p\)-subgroup of \(G\) is cyclic for each \(p\mid m\).
+\end{enumerate}
+In particular, for \(D=\bbZ/p^r\bbZ\), \(r\geq1\), the exact
+criterion on this single coefficient module is cyclicity of a Sylow
+\(p\)-subgroup.
+\end{theorem}
+
+For general bounded-exponent modules there is the following sufficient
+criterion, not a necessary one for every fixed action.
+
+\begin{theorem}\label{thm:bounded}
+Let \(A\) be an abelian \(G\)-module of finite exponent \(m\), with
+finite action image \(\Delta\).
+If every Sylow \(p\)-subgroup of \(\Delta\) is cyclic for \(p\mid m\),
+then \(\Ex(G,A)\to\Ex'(G,A)\) is essentially surjective.
+\end{theorem}
+
+Theorem~\ref{thm:bounded} follows from the finite-index transfer
+principle of the accompanying manuscript \cite{transfer}.
+We give independent direct proofs of both directions in
+Theorem~\ref{thm:main}, including the propagation of the
+regular-coefficient counterexample. They use only the original coarse
+category, ordinary transfer and elementary extension theory.
+
+\section{Coarse data and canonical origins}
+
+For a \(G\)-module \(A\), put
+\[
+ A(g)=A/(g-1)A,\qquad
+ A(U)=A/\sum_{u\in U}(u-1)A .
+\]
+Recall from Drinfeld \cite[\S C.2.2, conditions (i)--(vi)]{drinfeld}
+that an object \(S\) of \(\Ex'(G,A)\) has fibres \(S_g\) which are
+torsors under \(A(g)\), with compatible conjugation action and power
+maps \(P_n:S_g\to S_{g^n}\).
+The conjugation action transports the coefficient action; powers
+are affine for the norms \(a\mapsto\sum_{j=0}^{n-1}g^ja\).
+They commute with conjugation and compose as powers. The further
+coinvariant fibres over \(U\leq G\) form an actual central extension
+\(S(U)\) of \(U\) by \(A(U)\).
+Their conjugation and power maps are the actual group operations in
+that central extension. For \(kUk^{-1}\subset V\), conjugation followed
+by projection induces a group homomorphism \(S(U)\to S(V)\)
+with coefficient map induced by \(k\).
+A genuine extension gives such data via the kernel conjugacy
+orbits of lifts, then the actual central quotient over each subgroup.
+Notice that the identity fibre is \(A\) with a distinguished zero
+from \(S(1)\), and that \(g\) fixes \(S_g\) (apply its cyclic
+subgroup law). We will use all the subgroup laws, not just the
+conjugacy and power operations.
+
+Take \(C=D^G\), with coordinates indexed by the elements of \(G\),
+where \(g\) transports index \(b\) to \(gb\). For any \(g\) of order \(l\),
+the permutation cycles all have length \(l\).
+The quotient \(C(g)\) records one coefficient sum in \(D\) on each
+cycle, and the invariants \(C^g\) record one constant value in \(D\)
+on each cycle. Hence the norm
+\begin{equation}\label{eq:norm}
+ C(g)\longrightarrow C^g,\qquad a\longmapsto\sum_{j=0}^{l-1}g^j a
+\end{equation}
+is an isomorphism, including when \(l\) is not invertible in \(D\).
+
+\begin{lemma}\label{lem:origins}
+In every abstract coarse object for \(C\), there exists a unique
+point \(s_g\) of each fibre such that \(P_{\operatorname{ord}(g)}(s_g)=0\).
+These origins are compatible with conjugation and all positive powers.
+\end{lemma}
+\begin{proof}
+For any \(x\in S_g\), its \(l\)-th power is in \(C^g\) since \(g\)
+fixes the fibre and powers commute with conjugation.
+Norm-affinity and \eqref{eq:norm} give a unique translate with zero
+\(l\)-th power.
+Conjugation preserves this property. For \(r>0\), write
+\(l'=\operatorname{ord}(g^r)\); \(rl'\) is a multiple of \(l\), so
+\(P_{l'}P_r(s_g)=0\). By uniqueness, \(P_r(s_g)=s_{g^r}\).
+\end{proof}
+
+We call the points of Lemma~\ref{lem:origins} the canonical origins.
+They identify the torsors with those of the split coarse object,
+preserving conjugation and powers. All remaining information lies in
+the subgroup central laws.
+
+\begin{lemma}\label{lem:splittrue}
+Every genuine extension of \(G\) by \(C\) is split, and there is no
+nontrivial coarse automorphism of its coarse object.
+\end{lemma}
+\begin{proof}
+The first assertion is the ordinary Shapiro computation:
+\(H^2(G,\Coind_1^G D)=H^2(1,D)=0\).
+Here is also a direct extension description.
+Given an extension \(E\), choose lifts \(T_b\) of \(b\in G\).
+For \(V\in E\) above \(g\), the element \(T_{gb}^{-1}VT_b\)
+is in \(C\). Let \(v_b\in D\) be its coordinate at the identity.
+For a product \(VW\), with \(W\) above \(h\), telescope the intervening
+lift \(T_{hb}\); the resulting arrays obey
+\((vw)_b=v_{hb}+w_b\). On the kernel the map is \(c\mapsto(c_b)_b\),
+since conjugation by \(T_b^{-1}\) transports the \(b\)-coordinate to
+the identity. Thus this is an isomorphism of extensions to the
+standard split array extension with the regular kernel (equivalently
+reindex the coefficients by their destinations).
+In the split extension the canonical origins are the zero-kernel
+lifts. A coarse automorphism fixes them by uniqueness in
+Lemma~\ref{lem:origins} and fixes all coefficient translations,
+so is the identity. The ordinary automorphism ambiguity also vanishes
+by \(H^1(G,\Coind_1^G D)=0\), or directly: an invisible automorphism
+is represented by a locally inner crossed homomorphism, and the
+ordinary induction calculation makes every crossed homomorphism
+inner. This proves the single genuine isomorphism class with
+trivial automorphism group modulo the kernel.
+\end{proof}
+
+In particular the coarse functor is fully faithful for \(C\),
+regardless of any Sylow condition. We next determine essential
+surjectivity.
+
+\section{Direct positive proof at the relevant primes}
+
+Assume that the Sylows of \(G\) at primes dividing \(m\) are cyclic.
+Then the same is true in every subgroup \(U\). The actual central
+extension \(S(U)\) has kernel \(B=C(U)\), a product of copies of \(D\),
+one per left \(U\)-orbit in the regular indexing set.
+The images of the canonical origins give cyclic-subgroup splittings:
+the rule \(g^i\mapsto s_{g^i}\) agrees with powers of \(s_g\),
+including its order. Thus the ordinary class of \(S(U)\) in
+\(H^2(U,B)\) restricts trivially to every cyclic subgroup.
+On each primary part of \(B\), restrict to a cyclic Sylow at the
+corresponding prime. Restriction on that primary part is injective,
+by ordinary corestriction-index \cite[Ch. XII, \S\S9--10]{ce}.
+All parts are supported at primes dividing \(m\).
+So this ordinary class is zero.
+
+Choose an actual homomorphic splitting \(q:U\to S(U)\).
+Writing the prescribed origin in this quotient as \(v(g)q(g)\),
+\(v(g)\in B\), gives
+\[
+ v(hgh^{-1})=v(g),\qquad v(g^r)=r\,v(g).
+\]
+This follows from the central kernel, conjugation/power compatibility
+and the fact that \(q\) is a homomorphism.
+We claim \(v\) itself is a homomorphism, which is what is needed
+for the prescribed, rather than arbitrary, splitting.
+
+Project to a \(p\)-primary coefficient part. On the cyclic Sylow
+\(P\leq U\), the restriction of \(v\) is a homomorphism by the second
+identity. Its ordinary transfer, a homomorphism \(U\to B_p\), has
+at \(g\) the cycle formula
+\begin{equation}\label{eq:transferhom}
+ \sum_{\substack{\text{cycles of }g\\\text{on }U/P}}
+ v(t_b^{-1}g^l t_b),
+\end{equation}
+where \(t_b\) represents a starting coset of a length-\(l\) cycle.
+For clarity the formula follows from the sum of the edge values
+\(v(t_{gb}^{-1}gt_b)\) over all cosets: edge composition proves
+additivity, and telescoping within a cycle gives
+\eqref{eq:transferhom} since \(v|_P\) is a homomorphism.
+The two identities for \(v\) make \eqref{eq:transferhom}
+exactly \([U:P]v(g)\). This index is invertible on \(B_p\);
+thus \(v\) is a homomorphism there. Summing the primary parts
+proves the claim. Therefore the prescribed origins give an actual
+homomorphic splitting of each \(S(U)\).
+They identify every central subgroup law with the split one.
+By Lemma~\ref{lem:origins}, the entire coarse object is split.
+This proves the positive direction of Theorem~\ref{thm:main}
+without invoking a theorem on abstract coarse transfer.
+
+\section{Small missing objects}
+
+Let \(L=C_p^2\), and choose \(w\in D\) of order \(p\).
+There exists a conjugation-invariant function
+\(u:L\to D\) whose restriction to each proper subgroup is a
+homomorphism but which is not globally additive. With basis \(x,y\)
+and \(z=x+y\), set \(u(iz)=iw\) on the \(z\)-line and zero elsewhere.
+All proper subgroups are cyclic; \(u(x)=u(y)=0\), \(u(z)=w\)
+prevents additivity.
+
+We shall also need \(L=Q_8\) when \(p=2\). For an order-two \(w\)
+set
+\[
+ u(\pm k)=w,\qquad u(\pm i)=u(\pm j)=u(\pm1)=0
+\]
+in the standard quaternion notation.
+It is conjugation invariant and is a homomorphism on every
+proper subgroup (all cyclic), but \(ij=k\) precludes a global
+homomorphism. In both cases \(u\) is homogeneous on every cyclic
+subgroup, including on identity, and \(u(1)=0\).
+
+\begin{lemma}\label{lem:small}
+For either of these pairs \(L,D\), the regular coefficient module
+\(D^L\) admits an abstract coarse object which is not the coarse
+object of any genuine extension.
+\end{lemma}
+\begin{proof}
+Use the standard split torsors with their zero origins, their split
+conjugation and power maps, and the split central extension law over
+each proper subgroup of \(L\). At \(L\) itself identify
+\(D^L(L)=D\) by the coordinate sum, and give \(D\times L\) the
+central group law
+\begin{equation}\label{eq:cob}
+ (a,g)(b,h)=(a+b+\delta u(g,h),gh),\quad
+ \delta u(g,h)=u(g)+u(h)-u(gh).
+\end{equation}
+This is a genuine central extension, even abstractly split through
+\((a,g)\mapsto(a+u(g),g)\).
+Its conjugation and powers are exactly the standard ones, because
+\(u\) is conjugation invariant and \(u(g^n)=n u(g)\).
+Projection from any proper subgroup law is a homomorphism since
+\(\delta u\) vanishes on pairs in that subgroup.
+The quotient coefficient maps are sums, so all conjugated
+inclusions also respect the laws. This verifies every required
+coarse structure. The zero origins are the canonical origins by
+Lemma~\ref{lem:origins}. They fail multiplication in the central
+law over \(L\), since \(\delta u\ne0\).
+By Lemma~\ref{lem:splittrue} any genuine extension
+would be split with canonical origins multiplying in every
+subgroup law. Thus no genuine extension gives this object.
+\end{proof}
+
+The argument does not rely on a nonsplit class in ordinary \(H^2\):
+all ordinary extensions for the regular coefficient module are split.
+Its obstruction is an actual inconsistent realization of the chosen
+fibre origins and subgroup laws. It persists for \(D=\bbZ/p^r\bbZ\)
+by choosing \(w=p^{r-1}\).
+
+\section{Propagation within the regular family}
+
+We prove a direct propagation construction that keeps the regular
+coefficient module. This avoids any assumption about a Shapiro
+equivalence on arbitrary abstract coarse objects.
+
+Let \(L\leq G\) be a subgroup with a function \(u:L\to D\)
+as in the previous section (class invariant, homogeneous,
+homomorphic on each proper subgroup, but not globally).
+Take \(C=D^G\) with regular action and use standard split fibres
+with zero origins, conjugation and powers. For each \(U\leq G\)
+identify its coinvariant group with
+\[
+ C(U)=D^{U\backslash G},\qquad
+ (c_b)_{b\in G}\longmapsto
+ \left(\sum_{b\in Ut}c_b\right)_{Ut\in U\backslash G}.
+\]
+Call a left orbit \(Ut\) distinguished for the construction if
+\(K=tLt^{-1}\subset U\). This condition is independent of
+the representative \(t\).
+
+Define a function \(v_U:U\to C(U)\).
+At nondistinguished coordinates set it to zero.
+At a distinguished coordinate \(Ut\) set
+\begin{equation}\label{eq:vu}
+ (v_U(g))_{Ut}=
+ \sum_{\substack{\text{cycles of }g\\\text{on }U/K}}
+ u\big(t^{-1}r_b^{-1}g^l r_b t\big).
+\end{equation}
+Here \(r_b\in U\) is a representative of a starting left coset
+in a length-\(l\) cycle, and the argument of \(u\) lies in \(L\).
+Changing the representative or start only conjugates this loop
+element within \(L\), so the sum is well-defined.
+Also \(t\mapsto a t\) for \(a\in U\) replaces \(K\) by
+\(aKa^{-1}\), and the identification of the two coset spaces
+by \(rK\mapsto ra^{-1}(aKa^{-1})\) leaves each loop argument unchanged.
+
+The function \(v_U\) is invariant under conjugation in \(U\)
+by transport of cycles and representatives. It is homogeneous
+on positive powers: an old cycle of length \(l\) under \(g\)
+subdivides under \(g^n\) into \(d=\gcd(l,n)\) cycles, each
+giving the old loop element raised to \(n/d\) up to conjugacy.
+Homogeneity of \(u\) makes the sum \(n\) times the earlier value.
+External conjugation by \(k\in G\) transports \(Ut\) to
+\((kUk^{-1})kt\), with representatives \(kr_bk^{-1}\);
+all inner loop elements in \eqref{eq:vu} are unchanged.
+Thus \(v_U\) has the corresponding conjugation compatibility.
+
+Give the further coinvariant fibre group on \(C(U)\times U\)
+the central law with coboundary \(\delta v_U\), as in
+\eqref{eq:cob}. Its conjugation and powers are standard by the
+properties just proved, and external conjugation transports
+these laws. It remains to verify the subgroup projections, not
+just conjugation and powers.
+
+\begin{lemma}\label{lem:compat}
+For \(W\leq U\), let \(\rho:C(W)\to C(U)\) be the projection
+summing the left \(W\)-orbit coordinates inside each left \(U\)-orbit.
+Then
+\[
+             v_U|_W-\rho v_W\in\operatorname{Hom}(W,C(U)).
+\]
+\end{lemma}
+\begin{proof}
+Check one \(Ut\) coordinate. If it is nondistinguished then none
+of the left \(W\)-orbits inside it is distinguished, since
+\(W\leq U\). Both values vanish.
+
+Suppose now \(K=tLt^{-1}\subset U\).
+Decompose \(U/K\) into \(W\)-orbits represented by \(rK\), \(r\in U\),
+with stabilizer \(J_r=W\cap rKr^{-1}\).
+Restrict \eqref{eq:vu} to \(W\); on each orbit its contribution is
+the cycle sum on \(W/J_r\) of the function
+\[
+             j\longmapsto u\big((rt)^{-1}j(rt)\big)
+             \qquad(j\in J_r).
+\]
+This is obtained by taking representatives \(s_b r\) with
+\(s_b\in W\). If \(J_r=rKr^{-1}\), the orbit corresponds to the
+distinguished left \(W\)-orbit \(Wrt\) in \(Ut\), and its contribution
+is exactly the coordinate of \(v_W\) at \(Wrt\).
+There is a bijection between these full-stabilizer orbits
+and distinguished \(W\)-coordinates in \(Ut\): \(rK\subset Wr\)
+in the case of the full stabilizer.
+
+Otherwise the function on \(J_r\) is a homomorphism,
+because \((rt)^{-1}J_r(rt)\) is a proper subgroup of \(L\).
+Its cycle sum is consequently the ordinary transfer of a
+homomorphism, hence is a homomorphism from \(W\) to \(D\);
+the edge-sum proof is exactly the one for
+\eqref{eq:transferhom}. Summing these proper-stabilizer contributions
+is a homomorphism, and all full-stabilizer terms were exactly
+the projected \(v_W\). This proves the stated identity at every
+coordinate.
+\end{proof}
+
+It follows that \(\delta v_U\) restricted to \(W\) equals
+\(\rho\delta v_W\), literally. Therefore the standard coefficient
+projection gives a group homomorphism on these central laws.
+Together with the external conjugation compatibility and the
+standard power/conjugation operations, this verifies every
+condition of Drinfeld's coarse extension definition. In particular
+no multiplication law on a subgroup has been assumed to follow
+merely from a torsor map or from loop values on cyclic groups.
+
+Now restrict the constructed object to \(L\leq G\) and push it out
+by the equivariant projection \(C|_L\to D^L\), selecting
+the original coordinates in \(L\). For \(U\leq L\), the projection
+keeps the left \(U\)-orbit coordinates with representatives
+\(t\in L\). These are distinguished exactly when \(U=L\).
+If \(U\) is proper the retained law is split. If \(U=L\) the
+single retained orbit has \(K=L\) and \(U/K\) singleton, so
+\eqref{eq:vu} gives exactly \(u(g)\). Thus the pushed-out object
+is the missing object of Lemma~\ref{lem:small}, including every
+subgroup law. A genuine realization over \(G\) would restrict and
+push out to a genuine realization over \(L\), contradiction.
+
+If now a Sylow \(p\)-subgroup of \(G\), for \(p\mid m\), is noncyclic,
+it contains \(L=C_p^2\) or, for \(p=2\), \(L=Q_8\).
+Indeed its center contains a subgroup of order \(p\). A different
+one together with the central one would give \(C_p^2\); if no
+different one exists, the classical unique-order-\(p\)-subgroup
+theorem says the group is cyclic or generalized quaternion, the
+noncyclic latter containing \(Q_8\) \cite[Theorem 4.10]{conrad}.
+Use a nonzero order-\(p\) coefficient \(w\in D\) and the matching
+construction from Section 4.
+The propagation proves failure of essential surjectivity on
+the fixed regular \(D^G\)-module. Combining this with Section 3
+and Lemma~\ref{lem:splittrue} proves Theorem~\ref{thm:main}. \(\square\)
+
+\section{Bounded exponents and fixed algebraic pinning data}
+
+\begin{proof}[Proof of Theorem~\ref{thm:bounded}]
+In any coarse object with coefficients of exponent \(m\), choose
+a point in each fibre, with the origin over identity. Relative to
+these basepoints, express every conjugation map, power map and
+subgroup product by a translation offset in its coefficient
+coinvariant group. These groups all have exponent dividing \(m\).
+In the \(m\)-fold Baer sum take the diagonal basepoints.
+Every offset is multiplied by \(m\), hence zero. Thus \(mS\)
+is the split coarse object. This argument does not require a bound
+on the number of operations, or on the cardinality of \(A\).
+
+For each relevant Sylow \(P\leq\Delta\) take its preimage \(H\leq G\).
+The original Drinfeld Proposition C.2.3(b) applies on \(H\), since
+the action image is cyclic and the normalizer condition there is
+automatic. Consequently \(S|_H\) is genuine. The finite-index
+transfer theorem of \cite{transfer} gives \([\Delta:P]S\) genuine.
+We may also use the preimage of the trivial subgroup (index
+\(|\Delta|\)), on which the action is trivial.
+The greatest common divisor of these indices together with \(m\)
+is one: for each prime dividing both \(m\) and \(|\Delta|\) the
+index of its Sylow is prime to that prime, and \(|\Delta|\) is
+prime to the others. A signed integral B\'ezout combination is
+therefore \(S\) itself. Since genuine extensions have Baer sums and
+inverses, the required combination is genuine.
+\end{proof}
+
+Finally let \(k\) be algebraically closed of characteristic zero,
+and fix a connected semisimple pinned group \(H_0/k\) with center
+\(D=Z(H_0)(k)\). Put \(H=H_0^G\), with the specified regular
+permutation action of \(G\) on the pinned factors. Its center
+module is exactly \(C=D^G\).
+
+The passage between actual disconnected semisimple algebraic groups
+with fixed pinned-neutral data and abstract extensions of the finite
+component group by its center is Drinfeld's construction
+\cite[\S\S2.2.2--2.2.4, formula (2.2)]{drinfeld}.
+For a genuine finite extension \(E\) of \(G\) by \(C\), regard
+\(E\) as a finite constant group over \(k\), acting on \(H\) through
+the pinned \(G\)-action. Then
+\[
+       (E\ltimes H)/\{(c,c^{-1}):c\in C\}
+\]
+has neutral group \(H\), component group \(G\), and prescribed
+pinned action. The pair subgroup is normal because the indicated
+center embeddings and actions agree. Its pinning-preserving
+extension is \(E\). Conversely take the subgroup preserving the
+neutral pinning in the actual algebraic group; it is an extension
+by \(Z(H)(k)\), and the same construction recovers the group.
+Finite centers over this field are \'etale, so the finite extension
+construction introduces no additional algebraicity condition.
+With the neutral/component/pinning data fixed, the morphism
+ambiguity is precisely conjugation by the center, as in the
+extension groupoid.
+
+Theorem~\ref{thm:main} therefore says that every genuine pinned group
+in this regular family is of the split type \(H\rtimes G\), yet
+the full abstract coarse pinning data with those very same fixed
+neutral and component data are all realizable precisely under the
+prime-sensitive cyclic-Sylow criterion. In particular
+\(H=(\mathrm{SL}_{p^r})^G\) is already enough to detect a noncyclic
+Sylow at \(p\), despite the fact that each neutral factor is
+simply connected. As a concrete contrast, for \(G=Q_8\times C_3\),
+the regular family built from \(\mathrm{SL}_3\) has universal
+realization of its coarse pinning data, whereas the one built from
+\(\mathrm{SL}_2\) does not.
+
+This addresses the object-level issue in the setting of
+\cite[Propositions 4.8.7--4.8.8]{drinfeld}. There Drinfeld compares
+two already-genuine center extensions attached to semisimple
+groups, lifting a bijection of their coarse data and proving
+uniqueness modulo center conjugation in the product-of-almost-simple
+case. The present missing object has no genuine group to compare.
+Thus it is not a counterexample to that full-faithfulness theorem.
+We do not infer the existence or failure of any arithmetic
+compatible system, or of an all-open representation semiring for
+the artificial data, from this result on pinned extensions.
+This distinction also separates our results from any claim about
+unmarked algebraic groups with variable root data and outer action.
+
+
+\par\medskip
+\noindent\textbf{Research snapshot and disclosure.}
+This research manuscript was prepared primarily using generative AI.
+It is provided for inspection and independent verification. It has not
+received human peer review. No priority claim, human authorship
+attestation, or unrestricted validity beyond the stated hypotheses
+is made. See the collection index for scope and related snapshots.
+\par\medskip
+\begin{thebibliography}{9}
+\bibitem{drinfeld}
+V. Drinfeld, \emph{On the pro-semisimple completion of the fundamental
+group of a smooth variety over a finite field},
+Adv. Math. \textbf{327} (2018), 708--788;
+\href{https://arxiv.org/abs/1509.06059}{arXiv:1509.06059},
+\S\S2.2, 4.8, Appendix C.
+\bibitem{ce}
+H. Cartan and S. Eilenberg, \emph{Homological Algebra},
+Princeton University Press, 1956, Ch. XII, \S\S9--10.
+\bibitem{conrad}
+K. Conrad, \emph{Generalized quaternions}, expository notes,
+Theorem 4.10 and its proof in Appendix A,
+\href{https://kconrad.math.uconn.edu/blurbs/grouptheory/genquat.pdf}{author's PDF}.
+\bibitem{transfer}
+\emph{Finite-index transfer and a sharp criterion for realizing coarse
+extensions}, accompanying unpublished manuscript, 31 December 2026.
+\end{thebibliography}
+\end{document}

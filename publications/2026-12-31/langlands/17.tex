@@ -1,0 +1,294 @@
+% Research snapshot, 31 December 2026.
+% Prepared primarily using generative AI for independent inspection.
+% Not human-peer-reviewed. No priority or human authorship attestation claim.
+% See INDEX.md for assumptions, overlap, and supersession status.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Norm}{\operatorname{Nm}}
+\newcommand{\oo}{\mathcal O}
+\title{Graph-lift depth and integral projected cycle images\\ on glued genus-two curves}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We classify the determinant-line part of the integral projected geometric divisor image on the square of a genus-two curve obtained by gluing two elliptic curves along their \(N\)-torsion. At a coefficient prime \(\ell^e\Vert N\), its index is exactly \(\ell^{e-t}\), where \(t\) is the greatest precision at which the graph-annihilator map lifts through the actual geometric Hom lattice of the elliptic factors. The same formula controls all finite-precision tests, even if nonalternating divisor projections are allowed and even at \(\ell=2\). Over a finite field, the saturated Hom lattice is obtained from the integral kernel of a Frobenius intertwiner with exponent \(24\). We then prove a sharp geometric realization theorem: one smooth genus-two curve over one number field has distinct degree-one good places above a single rational prime, with identical ordinary elliptic coefficient Frobenius but independently prescribed graph-lift depths throughout the possible ranges at every \(\ell\mid N\). All depth vectors occur for a suitable common Frobenius conductor. The generic projected image is fixed, and each special index is constant across all prolongations of its own place. This is a classification and realization for a specified rank-two integral quotient, not a counterexample to integral algebraicity in the whole middle cohomology or to rational Tate recovery.
+\end{abstract}
+
+\section{Introduction}
+Rational cycle-space recovery and integral cycle-lattice certification are different questions. For instance, Long \cite{Long} treats rational Hodge and Tate recovery in a rank-two geometric setting. A primitive diagonal in a free middle cohomology lattice is supplied integrally by perfect duality; its projection onto a specified quotient need not be primitive. We isolate exactly the missing integral information for genus-two curves whose Jacobians arise from elliptic gluing. The gluing itself is classical Frey--Kani geometry \cite{FK,Kani}; the argument below concerns the actual divisors and their integral projection, including all finite coefficient precisions, and then realizes the classification sharply.
+
+For a geometric smooth proper curve \(C\), the cohomology groups are torsion free over \(\Z_\ell\), so K\"unneth gives an integral middle projection of geometric divisor classes on \(C^2\) into \(H^1(C,\Z_\ell)^{\otimes2}\). Given a free quotient \(q:H^1(C,\Z_\ell)\twoheadrightarrow T\), write \(P(C,q)\subset T^{\otimes2}\) for the image of the \(\Z_\ell\)-span of these actual projected classes. Tate twists are understood; we suppress a geometric generator for lattice formulas. At a good place \(v\nmid\ell\) of a number field and a prolongation \(w\), transport the quotient and special geometric divisor image by smooth proper base change and write \(P_{v,w}\). A test modulo \(\ell^b\) means membership in the integral image plus \(\ell^bT^{\otimes2}\), not merely membership in its rational span.
+
+\section{The graph-lift classification}
+Work first over an algebraically closed field of characteristic prime to \(N\ge2\). Let \(\phi:E_1[N]\to E_2[N]\) be an anti-isometry of elliptic Weil pairings, and suppose the principally polarized quotient
+\[
+ u:E_1\times E_2\longrightarrow A=(E_1\times E_2)/\operatorname{graph}(\phi)
+\]
+is the polarized Jacobian of a smooth genus-two curve \(C\). Write \(\ell^e\Vert N\), \(V_i=H^1(E_i,\Z_\ell)\). The covariant Tate lattice of the quotient is obtained by adjoining the graph divided by \(\ell^e\) to the product lattice; dualizing gives
+\begin{equation}\label{eq:lambda}
+ u^*H^1(C,\Z_\ell)=\Lambda
+ =\{(x,y)\in V_1\oplus V_2:y\equiv h x\pmod{\ell^e}\},
+ \qquad h=-(\phi^*)^{-1}.
+\end{equation}
+The map \(h\) in this formula is on residue modules, and the prime-to-\(\ell\) part of \(N\) does not affect this lattice. The first projection defines the actual surjection \(q=\operatorname{pr}_1u^*\) onto \(V_1\). Let
+\[
+ M=\Hom(E_2,E_1)\otimes\Z_\ell\ \subset\ \Hom_{\Z_\ell}(V_1,V_2)
+\]
+be the geometric Hom lattice, acting by cohomological pullback. Define the graph-lift depth \(t\) as the largest \(0\le j\le e\) for which the reduction of \(h\) modulo \(\ell^j\) is the reduction of an element of \(M\); depth zero is automatic. Write \(\omega\) for a primitive generator of the alternating tensor line in \(V_1^{\otimes2}\), namely a basis tensor \(x\otimes y-y\otimes x\). It is primitive also at \(\ell=2\).
+
+\begin{theorem}[Integral graph-lift depth]\label{thm:depth}
+Let \(P=P(C,q)\). Then
+\[
+ P\cap\Z_\ell\omega=\ell^{e-t}\Z_\ell\omega.
+\]
+For all \(b\ge1\) and \(a\in\Z_\ell\), more strongly,
+\begin{equation}\label{eq:test}
+ a\omega\in P+\ell^b V_1^{\otimes2}
+ \quad\Longleftrightarrow\quad
+ a\in\ell^{\min(b,e-t)}\Z_\ell.
+\end{equation}
+In particular nonalternating projected divisors cannot improve the finite-precision test for an alternating target. A primitive target passes any positive precision if and only if the full graph-annihilator map lifts through geometric Hom modulo \(\ell^e\).
+\end{theorem}
+
+We give the integral details, including the absence of division by two.
+
+\begin{lemma}\label{lem:saturation}
+The pullback image of the geometric Hom lattice of two elliptic curves is \(\ell\)-saturated in the integral linear maps on their \(H^1\). The integral geometric divisor image in \(H^2(1)\) of a smooth proper variety is also \(\ell\)-saturated. In particular a rational divisor middle tensor on the square of a curve which is integral in \(H^1\otimes H^1\) is realized by integral-coefficient geometric divisors.
+\end{lemma}
+\begin{proof}
+An actual homomorphism killing \(\ell\)-torsion factors through the quotient \([\ell]\). Reduction on \(H^1\) is dual to the torsion action, so divisibility of that matrix implies divisibility of the homomorphism. The same statement for a \(\Z_\ell\)-combination follows by taking an actual representative modulo \(\ell\) in the finite free Hom group.
+
+For divisors the Kummer sequences yield the injection of \(\Pic/\ell^j\) into \(H^2(\mu_{\ell^j})\), with quotient in the \(\ell^j\)-torsion Brauer group. The Picard variety is divisible on geometric points and the N\'eron--Severi group finitely generated. Passing to inverse limits gives a quotient in the Tate module of the Brauer group, which is torsion free; the Picard transition maps are surjective. Thus the image of divisors with \(\Z_\ell\)-coefficients is saturated. The middle K\"unneth projection on the square of a curve subtracts the two point-fibre components, which are algebraic with integral coefficients. This gives the last assertion.
+\end{proof}
+
+The rational middle divisor tensors on \(E_i\times E_j\) correspond to \(\Hom(E_j,E_i)\otimes\Q_\ell\) via contraction with the primitive alternating tensor of \(V_i\). One way to see this is to normalize a line bundle on the two axes; its restrictions define a map from the second elliptic curve into the dual of the first, and the principal polarization and Poincar\'e bundle give the converse. The same normalized line-bundle correspondence on the square of a curve uses its Jacobian. The Abel--Jacobi identification on \(H^1\) and rational inverse of the isogeny \(u\) transport these rational divisor correspondences to the product of elliptic factors. In particular, writing a middle tensor pulled back to \((V_1\oplus V_2)^{\otimes2}\) in the four blocks \(A,B,C',D\) (respectively \(11,12,21,22\)), each block is a rational geometric divisor tensor on the corresponding elliptic product, and conversely any such four-block array comes from a rational divisor middle tensor on \(C^2\). This uses only the classical Picard correspondence: the normalized bundle on a curve product extends across the Jacobian product using the Poincar\'e pairing, and the isogeny inverse is rational algebraic. Lemma~\ref{lem:saturation} then controls actual integral realizability. In particular an integral block \(B=(1\otimes m)\omega\) has \(m\in M\), by unimodularity of contraction and saturation, and the same assertion for \(A\) uses the integral endomorphism order of \(E_1\).
+
+\begin{proof}[Proof of Theorem~\ref{thm:depth}]
+Choose integral bases of \(V_1,V_2\) identifying \(h\) with the identity modulo \(\ell^e\). This is merely a coordinate alignment by an integral invertible lift; it does not change the Hom module or any action. In these coordinates \(\Lambda\) is described by \(y\equiv x\pmod{\ell^e}\). Applying the change of variables \((x,y)\mapsto(x,y-x)\) in both slots shows that an integral four-block array belongs to \(\Lambda^{\otimes2}\) if and only if
+\begin{equation}\label{eq:congruences}
+ B\equiv A,\quad C'\equiv A\pmod{\ell^e},
+ \qquad D-B-C'+A\equiv0\pmod{\ell^{2e}}.
+\end{equation}
+
+For necessity of exact membership let \(A=a\omega\) be the projected tensor of an integral divisor array. Write \(B=(1\otimes m)\omega\), \(m\in M\). The first congruence gives \(m\equiv ah\pmod{\ell^e}\) in the original bases. If \(s=v_\ell(a)<e\), this implies \(\ell^s\mid m\) as a linear map, hence also in the Hom lattice. Divide by \(\ell^s\) and the remaining scalar unit to obtain a lift of \(h\) at depth \(e-s\). Thus \(t\ge e-s\). If \(s\ge e\), necessity is automatic.
+
+For necessity modulo \(\ell^b\), it suffices to analyze \(s<\min(b,e)\); otherwise the claimed divisibility holds. Let a true integral projected divisor tensor be \(A=(1\otimes z)\omega\) with \(A\equiv a\omega\pmod{\ell^b}\), where \(z\) is in the integral endomorphism order of \(E_1\). Unimodularity gives \(z\equiv aI\pmod{\ell^b}\). By saturation \(z=\ell^sz_0\) in that order, and \(z_0\) is a scalar unit modulo \(\ell\) in the order itself (again use saturation). It is therefore invertible in the complete endomorphism order by a convergent inverse series. Now the cross-block congruence is \(m\equiv hz\pmod{\ell^e}\). Hence \(m=\ell^sm_0\) in \(M\). Composing with the actual \(z_0^{-1}\) in the endomorphism order gives
+\[
+ m_0z_0^{-1}\in M,\qquad m_0z_0^{-1}\equiv h\pmod{\ell^{e-s}},
+\]
+proving the claimed necessity. No skew-symmetrization, and in particular no division by two, has been used.
+
+For sufficiency suppose \(\ell^{e-t}\mid a\). There is \(m\in M\) with \(m\equiv ah\pmod{\ell^e}\), by scaling a depth-\(t\) lift (for \(t=0\), take zero). Use \(A=a\omega\), \(B=(1\otimes m)\omega\), \(C'=-B^{\mathsf t}\), and, in our aligned coordinates, set \(D=B+C'-A\). The first congruence of \eqref{eq:congruences} holds, and transposition with the negative sign gives the second because \(A\) is alternating. The last difference is zero. The block \(D=B-B^{\mathsf t}-A\) is alternating with zero diagonal, hence a scalar multiple of the determinant tensor of \(V_2\), including at \(2\). The cross transposed block is algebraic by swapping factors, and both diagonal blocks are rational divisor tensors. Their array lies integrally in \(\Lambda^{\otimes2}\); by the Picard correspondence and Lemma~\ref{lem:saturation} it is the middle tensor of actual integral-coefficient divisors. Its projection is \(a\omega\). This proves exact sufficiency. In the additional modular case \(\ell^b\mid a\), use the zero class. This establishes \eqref{eq:test}.
+\end{proof}
+
+\section{A finite-field test with exponent 24}
+Suppose the curves and graph are defined over \(\F_Q\), with \(\ell\nmid Q\). The preceding theorem applies after geometric base change. For geometric nonisogeny \(M=0\) and \(t=0\). Over a common field where the two elliptic curves are isogenous, ordinary, and the common Frobenius polynomial has unit \(\ell\)-adic discriminant, both cohomology lattices are free of rank one over the same quadratic \'etale \(\Z_\ell\)-algebra generated by Frobenius. This follows from a residual cyclic vector and lifting. Since \(h\) commutes with Frobenius on the residue modules, it lifts to an integral intertwiner. Tate's integral Hom theorem over finite fields \cite{Tate} gives \(t=e\). A field extension can be used only after checking the same discriminant hypothesis; powering may destroy it.
+
+The general case has an exact test without assuming a unit discriminant, ordinarity, or that geometric Hom is already defined over the displayed finite field.
+\begin{proposition}\label{prop:24}
+Let \(F_i\) be the actual integral Frobenius matrices on the two cohomology lattices over \(\F_Q\). In \(W=\Hom_{\Z_\ell}(V_1,V_2)\), the geometric Hom lattice is exactly
+\[
+ M=\ker_{\Z_\ell}\bigl(X\longmapsto F_2^{24}X-XF_1^{24}\bigr).
+\]
+Thus a Smith calculation of this integral operator, followed by reducing \(h\) in the free quotient \(W/M\), determines \(t\) as its truncated divisibility up to \(e\). The integral kernel must be taken \emph{before} reduction.
+\end{proposition}
+\begin{proof}
+Every geometric homomorphism descends over some finite extension, so by Tate its rational action intertwines equal positive powers. Frobenius is semisimple for elliptic curves over finite fields. A ratio of eigenvalues of the two elliptic Frobenii lies in a compositum of at most two quadratic number fields. If a power of that ratio is one, it is a root of unity in a field of degree at most four whose Galois group is of exponent at most two. Its order is among \(1,2,3,4,6,8,12\): the cyclotomic degree is at most four, and orders \(5,10\) would require a cyclic quartic Galois group. All listed orders divide \(24\). Comparing eigenspaces therefore shows that the union of intertwiner spaces for all positive powers is the intertwiner space for the 24th powers. The integral kernel is the geometric Hom lattice by integral Tate over the 24th extension, together with the necessary direction already proved. The kernel is saturated, so the quotient is free. A residue of \(h\) lifts through \(M\) at depth \(j\) exactly when its image in \(W/M\) is divisible by \(\ell^j\). This gives the test.
+\end{proof}
+This is a prescription for exact integral Frobenius matrices, not an input-precision bound for matrices supplied only approximately. In particular the kernel calculated only modulo \(\ell^e\) can be strictly larger than the reduction of \(M\).
+
+\section{Sharp realization on one curve with one rational reduction prime}
+The following theorem realizes the entire range of indices simultaneously while keeping one curve and one coefficient representation. For its local input we will prescribe a maximal unramified quadratic endomorphism ring at all coefficient primes, but allow Frobenius to generate a nonmaximal local order there.
+
+\begin{theorem}[One curve, all depths]\label{thm:realization}
+Fix \(N\ge2\), \(e_\ell=v_\ell(N)\), and arbitrary integers \(\delta_\ell\ge0\) for \(\ell\mid N\). There exist a single number field \(K\), a single smooth genus-two curve \(C/K\), geometrically nonisogenous non-CM elliptic curves \(E_1,E_2\) over \(\Q\), and an actual free Galois-equivariant quotient for each coefficient prime
+\[
+ q_\ell:H^1(C_{\overline K},\Z_\ell)\twoheadrightarrow T_\ell
+ =H^1(E_{1,\overline K},\Z_\ell).
+\]
+There is one rational prime \(p>3\), prime to \(N\), such that for each vector \(\mathbf t=(t_\ell)_{\ell\mid N}\) satisfying
+\begin{equation}\label{eq:range}
+ \max(0,e_\ell-\delta_\ell)\le t_\ell\le e_\ell,
+\end{equation}
+a distinct good place \(v_{\mathbf t}\) of \(K\) over \(p\) has local degree one. At all these places both elliptic factors reduce to the same ordinary \(E_0/\F_p\) and hence the coefficient Frobenius is identical. The geometric endomorphism order of \(E_0\) at each \(\ell\mid N\) is unramified quadratic and maximal, with Frobenius of the form \(s_\ell+\ell^{\delta_\ell}\theta_\ell\), where \(\theta_\ell\) generates that maximal order. For a fixed primitive alternating tensor \(\omega_\ell\) on \(T_\ell\),
+\begin{align*}
+ P(C,q_\ell)&=\ell^{e_\ell}\Z_\ell\omega_\ell,\\
+ P_{\ell,v_{\mathbf t},w}\cap\Z_\ell\omega_\ell
+ &=\ell^{e_\ell-t_\ell}\Z_\ell\omega_\ell,\\
+ a\omega_\ell\in P_{\ell,v_{\mathbf t},w}+\ell^b T_\ell^{\otimes2}
+ &\iff \ell^{\min(b,e_\ell-t_\ell)}\mid a\qquad (b\ge1)
+\end{align*}
+for every prolongation \(w\) of the indicated place. The connected algebraic monodromy on \(T_\ell\otimes\Q_\ell\) is \(\GL_2\).
+\end{theorem}
+With \(\delta_\ell\ge e_\ell\), every possible depth vector occurs. Even with Frobenius fixed and the \emph{same} curve, the integral projection index is not determined just by the characteristic polynomial on the coefficient quotient. These places are distinct places of the one number field; the theorem does not claim different depths across prolongations of a single place.
+
+\subsection{An ordinary reduction with prescribed local conductors}
+Choose a trace integer \(a\) as follows: if \(2\nmid N\) or \(\delta_2=0\), take \(a=1\); for \(\delta_2=1\) take \(a=4\); for \(\delta_2\ge2\) take \(a=2\). In particular \(a\) is prime to each odd coefficient prime. Choose an auxiliary prime \(r>\max(N^2,3)\), prime to \(aN\), and impose \(\Delta=a^2-4p\equiv r\pmod{r^2}\). For each odd \(\ell\mid N\), choose a nonsquare unit \(b_\ell\) modulo \(\ell\) and impose
+\[
+ \Delta\equiv\ell^{2\delta_\ell}b_\ell\pmod{\ell^{2\delta_\ell+1}}.
+\]
+For \(\ell=2\mid N\), impose the indicated congruence on \(p\):
+\[
+ \begin{array}{c|c|c}
+ \delta_2 & p\text{ condition} &\Delta/2^{2\delta_2}\pmod 8\\ \hline
+ 0 & p\text{ odd}&5\\
+ 1 & p\equiv7\pmod8&5\\
+ \delta_2\ge2&p\equiv1-5\cdot2^{2\delta_2-2}\pmod{2^{2\delta_2+1}}&5.
+ \end{array}
+\]
+All the required classes of \(p\) are coprime to their moduli: for odd \(\ell\), \(a^2-b_\ell\) is a unit when \(\delta_\ell=0\) and otherwise \(a^2\) is a unit; the condition at \(r\) and the odd class at \(2\) are also units. CRT and Dirichlet give arbitrarily large primes \(p>\max(3,a^2)\), prime to \(N\), satisfying these congruences. Waterhouse's ordinary elliptic classification \cite[Theorem 4.1(1)]{Waterhouse} gives the isogeny class with trace \(a\). His Theorem 7.4 realizes the maximal imaginary quadratic order \(\oo_H\), \(H=\Q(\sqrt\Delta)\), as the endomorphism ring of a genuine elliptic curve \(E_0/\F_p\) in that class, since the order contains Frobenius \(F\) and \(p/F\). It is also the geometric endomorphism ring (Theorem 7.2). Here \(r\) has exact valuation one in \(\Delta\), so divides the fundamental discriminant \(D_H\) and \(|D_H|>N^2\). In an imaginary quadratic maximal order, every nonscalar endomorphism has norm degree at least \(|D_H|/4>N^2/4\).
+
+For each \(\ell\mid N\), \(O=\oo_H\otimes\Z_\ell\) is the unramified quadratic ring by the prescribed local square class. The covariant Tate lattice of the genuine \(E_0\) is a torsion-free rank-one \(O\)-module, hence free. At odd \(\ell\) the Frobenius is \(s+\ell^\delta\theta\) with \(s=a/2\), \(\theta=\sqrt{\Delta/\ell^{2\delta}}/2\), a generator of \(O\). At \(2\) and \(\delta=0\), \(F\) itself generates \(O\) by the irreducible polynomial \(X^2+X+1\) modulo \(2\). At \(2\) and \(\delta\ge1\), writing \(u_2=\Delta/2^{2\delta}\equiv5\pmod8\), we may take
+\[
+ \theta=(1+\sqrt{u_2})/2,\qquad F=a/2-2^{\delta-1}+2^\delta\theta .
+\]
+Thus the conductor exponent is exactly \(\delta\) in every case, rather than merely at least \(\delta\). In particular we have not assumed that the Frobenius-generated order is maximal at a nonunit discriminant.
+
+\subsection{The full local range of graph depths}
+In an integral \(O\)-basis of the Tate lattice, a matrix modulo \(\ell^e\) commutes with \(F=s+\ell^\delta\theta\) if and only if it commutes with \(\theta\) modulo \(\ell^j\), where \(j=\max(0,e-\delta)\). Multiplication by \(\theta\) is cyclic: a basis vector of the rank-one \(O\)-module and its \(\theta\)-multiple form a \(\Z_\ell\)-basis. A commuting matrix is therefore determined by the image of that vector and is multiplication by an element of \(O\), also modulo any \(\ell^j\). Hence this commutation condition is precisely that the matrix reduce to \(O\) modulo \(\ell^j\). This proves the necessary bound in \eqref{eq:range} for every such Frobenius-equivariant anti-isometry of the special torsion, whether or not its graph quotient is indecomposable.
+
+We construct an actual anti-isometry at every allowed depth. The norm-minus-one fibre in \(\F_{\ell^2}^\times\) has \(\ell+1\) elements, at most two scalar for odd \(\ell\), and at \(2\) all three nonzero elements have norm \(-1=1\), with only one scalar. Choose a nonscalar one. Lift it to \(O^\times\) and correct its norm to \(-1\) modulo \(\ell^e\) digit by digit: multiplying by \(1+\ell^kz\) changes the norm multiplicatively by
+\[
+ \Norm(1+\ell^kz)\equiv1+\ell^k\tr(z)\pmod{\ell^{k+1}}
+ \quad(k\ge1).
+\]
+Here \(2k\ge k+1\), and the residual trace to \(\F_\ell\) is surjective even at \(2\). Denote the resulting unit by \(U\). Choose an elementary rank-one nilpotent matrix \(E\) on the integral rank-two lattice with \(E^2=0\) and nonzero residue. It is outside the residual quadratic field. For \(j\le t<e\) use the actual matrix
+\begin{equation}\label{eq:perturb}
+ \phi_t=U(I+\ell^t E)\pmod{\ell^e};
+ \qquad\phi_e=U\pmod{\ell^e}.
+\end{equation}
+The second factor has determinant exactly one, so each has determinant \(-1\), equivalent to the anti-isometry condition on the elliptic torsion. The matrix commutes with \(F\) by the preceding criterion. Its lift depth in \(O\) is exactly \(t\): for \(t<e\) it lies there modulo \(\ell^t\) but not modulo \(\ell^{t+1}\), since otherwise multiplying by \(U^{-1}\), subtracting the identity and dividing by \(\ell^t\) would put the nonzero residual nilpotent in a field. This division uses saturation of the multiplication order in the actual matrix lattice, immediate from its cyclic basis or Lemma~\ref{lem:saturation}. Every \(\phi_t\) is nonscalar modulo \(\ell\): for positive \(t\) this follows from \(U\), and for \(t=0\) the residue is outside \(O\).
+
+The graph-annihilator map \(- (\phi_t^*)^{-1}\) has the same depth in the actual cohomological Hom lattice. Dualizing preserves the order image, and an element in that order lifting an invertible residue is a unit in the complete order. Thus its inverse and negative preserve membership or nonmembership modulo each positive power. The local depth is truly the one in Theorem~\ref{thm:depth}, not the size of a possibly larger residue centralizer. No claim is made that a non-lifting \(\phi_t\) itself is a genuine endomorphism over the geometric field; it is a genuine morphism of finite \'etale torsion group schemes.
+
+Use the primary decomposition of \(E_0[N]\) to combine \eqref{eq:perturb} for all \(\ell\mid N\), giving one actual Frobenius-equivariant anti-isometry \(\phi_{\mathbf t}:E_0[N]\to E_0[N]\) for every depth vector. The maps are defined over \(\F_p\), and distinct vectors give distinct maps.
+
+\begin{lemma}\label{lem:indec}
+Every selected local anti-isometry \(\phi_{\mathbf t}\) has a geometrically indecomposable principally polarized graph quotient.
+\end{lemma}
+\begin{proof}
+Use the necessary reducibility relation in Kani's composite-degree criterion \cite[Corollary 2.4, Remark 2.5, (2.10)]{Kani}. A reducible anti-isometry would give \(0<k<N\) and an endomorphism \(g\) of degree \(k(N-k)\) satisfying \(g|_{E_0[N]}=[k]\phi_{\mathbf t}\). Since the degree is at most \(N^2/4\), the discriminant bound forces \(g=[m]\) for a nonzero integer \(m\), and \(m^2=k(N-k)\). Choose \(\ell^e\Vert N\) with \(s=v_\ell(k)<e\). Then \(v_\ell(N-k)=s\) and \(v_\ell(m)=s\), including at \(2\). Divide the displayed congruence by \(\ell^s\) and reduce modulo \(\ell\). The coefficient \(k/\ell^s\) is a unit, so it forces a scalar residue of \(\phi_{\mathbf t}\), contradiction. We have not inverted \(k\) modulo the whole \(N\), nor used a composite-degree sufficiency direction.
+\end{proof}
+
+\subsection{Prescribed rational lifts with full joint finite image}
+We now choose rational elliptic curves with these reductions and with the full determinant-compatible joint action on their \(N\)-torsion. Let \(X\) be the open of short Weierstrass coefficients \((A,B)\) over \(\Q\) with \(4A^3+27B^2\ne0\). Over \(\mathbb C\) it parametrizes elliptic curves with a nonzero invariant differential, analytically \((\mathfrak H\times\mathbb C^\times)/\SL_2(\Z)\), via lattice uniformization. The connected space \(\mathfrak H\times\mathbb C^\times\) has a path from a point to each of its modular transforms, which projects to a loop and transports the homology marking by that modular matrix. Equivalently this is the Hodge-line frame bundle over elliptic moduli. Thus the geometric monodromy on actual \(N\)-torsion is \(\SL_2(\Z/N)\). Here the reduction of \(\SL_2(\Z)\) onto this finite group is surjective: elementary row operations over each local ring \(\Z/\ell^e\), combined by CRT, reduce any determinant-one matrix to elementary matrices, which lift integrally. Analytic/\'etale comparison identifies the finite-cover monodromy.
+
+On \(X\times X\), loops in the two factors independently give the entire product of determinant-one groups. The two Weil pairings have the same cyclotomic determinant and this character is surjective over \(\Q\). The arithmetic image is therefore
+\begin{equation}\label{eq:G}
+ G=\{(g_1,g_2)\in\GL_2(\Z/N)^2:\det g_1=\det g_2\}.
+\end{equation}
+Concretely, pairs of actual ordered torsion bases with equal primitive Weil pairing form a finite \'etale \(G\)-torsor; its arithmetic monodromy makes it connected (cyclotomic constants need not disappear). For every proper subgroup of \(G\), the quotient cover has degree greater than one. A specialization with proper joint image fixes a coset of such a subgroup, hence is in the rational image of one of these finitely many covers. These bad specializations form a thin set. Quotient covers with nontrivial constant field have no rational point, so introduce no exception to this description.
+
+Hilbert irreducibility with weak approximation on the rational smooth \(X\times X\) permits avoiding this thin set in any nonempty finite list of local open neighborhoods. Indeed Serre's thin-set theorem \cite[Theorem 3.5.3]{SerreGalois} supplies a finite set of places disjoint from the prescribed ones on which the thin set fails density. Weak approximation on the union gives a rational point outside it in the prescribed neighborhoods.
+
+At \(p\) require both coefficient pairs to be integral and have the same reduction \(E_0\). At distinct auxiliary primes \(s,t>3\) away from \(p,N,31\) impose
+\[
+ (A_1,B_1)\equiv(-3,2+s)\pmod{s^2},\quad
+ (A_2,B_2)\equiv(1,1)\pmod s,
+\]
+and the reverse roles at \(t\). These are nonempty local open conditions. At \(s\) the first \(j\)-invariant has valuation \(-1\) since \(4A_1^3+27B_1^2\equiv108s\pmod{s^2}\) and \(c_4\) is a unit; the second discriminant is a unit. The opposite holds at \(t\). Integrality of CM \(j\)-invariants and the isogeny invariance of potentially good reduction \cite{Silverman,SerreTate} ensure both elliptic curves are non-CM and geometrically nonisogenous. The full joint image \eqref{eq:G} is obtained by the thin-set avoidance, not inferred from these bad-reduction properties. This selects the two genuine rational elliptic curves used in the theorem.
+
+\subsection{One graph and its distinct degree-one places}
+Let \(L/\Q\) be the finite Galois field of these two \(N\)-torsion modules, with group \(G\). It is unramified at \(p\), since the elliptic curves have good reduction and \(p\nmid N\). Fix a place of \(L\) above \(p\) and use torsion specialization at a prolongation to identify both modules with \(E_0[N]\). The decomposition group \(D\) is generated by residual Frobenius, acting by the actual \(F\) on both modules.
+
+Let \(S\) be the set of all anti-isometries between the two geometric torsion modules. The action \((g_1,g_2):\phi\mapsto g_2\phi g_1^{-1}\) is transitive: to send \(\phi\) to \(\phi'\), take \(g_1=I\), \(g_2=\phi'\phi^{-1}\) of determinant one. Choose a single \(\phi_*\in S\), its stabilizer \(H\subset G\), and
+\[
+ K=L^H,\qquad S\simeq G/H.
+\]
+The graph of \(\phi_*\) is defined over \(K\), since the map itself is fixed by \(H\). In the unramified decomposition-coset correspondence, places of \(K\) over \(p\) correspond to the \(D\)-orbits on \(G/H\); their local degrees are the orbit sizes. Indeed the cosets are the restrictions to \(K\) of embeddings into \(L\), and the decomposition group identifies exactly the embeddings inducing the same place. In particular each fixed coset of \(D\) is a different place of local degree one.
+
+All selected maps \(\phi_{\mathbf t}\), transported back from the fixed specialization, are different \(D\)-fixed elements of \(S\). Thus they give distinct places \(v_{\mathbf t}\) of the one number field \(K\), each above the same rational \(p\) with the same residue \(\F_p\), at which the one graph \(\phi_*\) specializes to the chosen \(\phi_{\mathbf t}\). This is neither an assertion about densities of different Frobenius types nor a change of prolongation of one place.
+
+Over \(K\) form the true graph quotient
+\[
+ B=E_1\times E_2\xrightarrow{u}A=B/\operatorname{graph}(\phi_*),
+ \qquad u^*\lambda_A=N\lambda_B .
+\]
+The polarization comes from maximal isotropy of the anti-isometric graph. At the generic point it is geometrically indecomposable, since Kani's necessary relation for reducibility would give an isogeny between \(E_1,E_2\). At each selected special place it is indecomposable by Lemma~\ref{lem:indec}. Let \(R\) be the semilocal ring of integers of \(K\) localized at the selected places. Both factors have good reduction there; their prime-to-\(p\) graph subgroup extends by the finite \'etale torsion sheaves. Quotient and polarization descent give an actual polarized abelian scheme \(A/R\). We assert no good-reduction property at unselected places of \(K\).
+
+\subsection{A canonical relative theta curve without any further extension}
+At even gluing degree one cannot use uniqueness of a symmetric splitting of the theta group. Nor is there a reason to assume that a principal polarization morphism is already induced by a line bundle over \(K\). We use the Picard torsor of the polarization itself.
+
+Let \(\mathcal P=\Pic^{\lambda_A}_{A/R}\) denote the space of line-bundle classes on \(A\) inducing \(\lambda_A\). It is a torsor under the dual abelian scheme \(A^\vee\), hence smooth and proper. This classical description is recalled in Laga \cite[Sections 2.3 and 3.4]{Laga}; see also Poonen--Stoll \cite[Section 4]{PoonenStoll}. In our case actual local representatives exist \'etale locally by splitting the commutative restriction of the theta-group extension of the \(N\)th power product principal bundle to the maximal isotropic graph (make the graph constant and adjust the lifted generators by roots of units, using that \(N\) is invertible). The zero section of \(A\) rigidifies the relative Picard functor: base-unit automorphisms are killed and descent of the rigidified bundles is effective. Thus there is a universal zero-section rigidified bundle \(\mathcal L\) on \(A\times_R\mathcal P\). This gives no assertion of a section of \(\mathcal P\) over \(R\).
+
+Let \(\pi:A\times_R\mathcal P\to\mathcal P\) and let \(z:\mathcal P\to A\times_R\mathcal P\) be the zero section in the abelian factor. Each geometric fibre of \(\pi\) carries an ample principal bundle whose space of sections has dimension one and whose higher cohomology vanishes. Consequently cohomology and base change give a line bundle \(\pi_*\mathcal L\), and evaluation at zero gives a morphism of line bundles
+\[
+ \pi_*\mathcal L\longrightarrow z^*\mathcal L\simeq\oo_{\mathcal P}.
+\]
+Define \(\mathcal C\) as its zero scheme in \(\mathcal P\). \'Etale locally over \(R\) choose a representative principal bundle \(L_0\) on \(A\). Then \(x\mapsto[t_x^*L_0]\) identifies \(A\) with \(\mathcal P\), because \(\lambda_A\) is an isomorphism. Scheme-theoretically the evaluation zero scheme corresponds under this map to the ordinary theta divisor of \(L_0\): translating the unique section and evaluating at zero is evaluation at \(x\) of the original section. Rigidifying the translated family only twists both evaluation lines by the same line from the parameter, so leaves this zero scheme unchanged.
+
+The theta divisor of a geometrically indecomposable principally polarized abelian surface is a smooth genus-two curve with that polarized Jacobian \cite[Remark 1.3 and Example 1.4]{Kani}. Our semilocal base has the generic and the selected closed fibres, all geometrically indecomposable. The fibrewise theta zero scheme is thus a relative Cartier divisor, flat and smooth (the section is nonzero on every fibre and the geometric fibres are smooth); properness follows from that of the Picard torsor. Hence \(\mathcal C\) is a genuine smooth proper model over \(R\), of one curve \(C/K\) with good reduction at every selected place. There is no extension of \(K\) or of any residue field in this step.
+
+Over a geometric field, selecting a point of the Picard torsor identifies the inclusion of this curve with a theta inclusion in \(A\), giving the usual integral \(H^1(A)\simeq H^1(C)\) of a Jacobian and its theta curve. Any two such choices differ by translation, trivial on \(H^1\) and compatible with the polarization. The \(H^1\) isomorphism therefore descends Galois-equivariantly and is compatible with smooth specialization; the geometric-cycle correspondences are transported by genuine algebraic translations. This justifies the actual quotient \(q_\ell\) as first projection after \(u^*\), with the graph-annihilator lattice \eqref{eq:lambda}, also at the selected special fibres. We have not identified the Picard torsor as a canonically pointed abelian scheme.
+
+\subsection{Identical Frobenius and the exact special indices}
+In characteristic zero the two global elliptic factors are geometrically nonisogenous and non-CM. Thus the rational middle divisor tensors of the two factors have no cross blocks and project solely onto the elliptic determinant line. Theorem~\ref{thm:depth} with \(M=0\) gives the entire generic projected image \(\ell^e\Z_\ell\omega_\ell\). This also follows directly from the graph lattice: the diagonal class of \(C\), transported through \(u^*\otimes u^*\), has first projection \(N\omega_\ell\) up to a unit by \(u^*\lambda_A=N\lambda_B\). The primitive alternating tensor is therefore absent generically even modulo \(\ell\).
+
+At \(v_{\mathbf t}\) each graph specializes to the actual \(\phi_{\mathbf t}\) of \eqref{eq:perturb}. The geometric Hom lattice is the maximal order of \(E_0\); its graph-annihilator depth is exactly \(t_\ell\). Applying Theorem~\ref{thm:depth} gives both the asserted special line intersection and the all-precision criterion. The coefficient Frobenius on \(T_\ell\) is always that of the one \(E_0/\F_p\), irrespective of \(\mathbf t\). At a fixed place changing its prolongation transports the actual image by the Galois action on the genuine quotient. The alternating line and all scalar index sublattices are invariant and that action is by a unit on the line. Hence both the exact line intersection and every finite test have the same answer for all prolongations of that place. Connected monodromy is \(\GL_2\) since the quotient is non-CM elliptic cohomology and the arithmetic field restriction is finite (Serre's open image theorem \cite{Serre}). This completes the proof of Theorem~\ref{thm:realization}.
+
+\section{The unit-discriminant endpoint and the scope of the results}
+When \(\delta_\ell=0\) for every \(\ell\mid N\), the only allowable special vector is \(t_\ell=e_\ell\). This gives a genuine full-primitive special certification at one chosen place and all its prolongations for every gluing degree \(N\ge2\), including even ones. At such a place we can describe the whole special projected lattice, not just its determinant-line part.
+
+\begin{corollary}\label{cor:balanced}
+For every \(N\ge2\) there is one smooth genus-two curve with actual elliptic quotient as above, with a degree-one ordinary good place whose Frobenius discriminant is an \(\ell\)-unit for every \(\ell\mid N\). After extension to the unramified quadratic splitting ring the special projected divisor image is exactly the saturated lattice on the two balanced tensor words. The generic image still has determinant index \(\ell^{e_\ell}\) at all those primes.
+\end{corollary}
+\begin{proof}
+Use the preceding construction with all \(\delta_\ell=0\). All local chosen anti-isometries lie in the actual maximal order modulo \(\ell^{e_\ell}\); these simultaneous residues lift by CRT to one actual endomorphism \(\psi\) in the global maximal quadratic order of \(E_0\), of degree prime to \(N\). (In this case the Frobenius order is already maximal at the coefficient primes.) The true map \((P,Q)\mapsto Q-\psi(P)\) descends from the product to the graph quotient. After a geometric translation identifying the special theta torsor with that quotient, restrict to the actual curve. Pullback of the elliptic diagonal via this map in both slots gives a genuine special divisor whose projected alternating tensor is primitive at every coefficient prime. Alternatively its existence follows already from Theorem~\ref{thm:depth}.
+
+Over the unramified quadratic splitting ring let \(x,y\) be primitive integral eigenvectors of Frobenius on \(T_\ell\). They give a basis because the eigenvalue difference \(\alpha-\beta\) is a unit. Postcompose the curve-to-elliptic map by the actual relative \(p\)-power Frobenius endomorphism over \(\F_p\), geometrically base-changed, in just the first slot. The two genuine projected divisors give unit multiples of \(x\otimes y-y\otimes x\) and \(\alpha x\otimes y-\beta y\otimes x\). Their determinant is a unit using \(\alpha-\beta\), not division by two. Thus both balanced words belong to the scalar-extended projected image. Conversely every geometric divisor descends over a finite residue extension and is potential Tate; the unbalanced words have ordinary \(p\)-adic slopes \(0,2\), not \(1\), and cannot contribute. Faithfully flat extension of the coefficient ring therefore gives exactly the stated saturated balance lattice and descends the integral membership assertions.
+\end{proof}
+
+The proof uses classical Picard correspondences, Kummer, Tate's theorem, Frey--Kani and Kani's composite-degree necessary relation, Waterhouse's endomorphism-order realization, Hilbert irreducibility and elliptic monodromy. The additional content is the exact integral graph-depth calculation, including the nonalternating finite tests, and its simultaneous geometric realization on one curve and at distinct degree-one places above one rational prime. The actual full Frobenius conductor bound explains which depths are possible for this local maximal-order model; its sharp realization does not assert unit-discriminant saturation of the entire special image in the partial-depth cases.
+
+These statements concern the integral projected divisor image in a specified rank-two quotient. The primitive determinant in that quotient need not have an invariant primitive lift in the entire middle cohomology lattice. They distinguish rational cycle recovery from integral quotient certification, but do not refute integral algebraicity of the whole middle, a rational Tate conjecture, or any assertion of prescribed Chow lifting. No claim of an effective input precision for approximate Frobenius matrices, bound on the rational prime or field degree, or global priority is needed.
+
+
+\par\medskip
+\noindent\textbf{Research snapshot and disclosure.}
+This research manuscript was prepared primarily using generative AI.
+It is provided for inspection and independent verification. It has not
+received human peer review. No priority claim, human authorship
+attestation, or unrestricted validity beyond the stated hypotheses
+is made. See the collection index for scope and related snapshots.
+\par\medskip
+\begin{thebibliography}{99}
+\bibitem{Long} C. D. Long, \emph{Hodge and Tate classes and the recovery of coniveau on powers of rigid Calabi--Yau threefolds}, Hexagon preprint 2612.12992v1 (2026).
+\href{https://hexagonmath.org/2612.12992v1}{Hexagon 2612.12992v1}.
+\bibitem{FK} G. Frey and E. Kani, Curves of genus 2 covering elliptic curves and an arithmetical application, in \emph{Arithmetic Algebraic Geometry}, Progress in Mathematics 89, Birkh\"auser, 1991, 153--176.
+\href{https://www.queensu.ca/academia/kani/sites/acadkaniwww/files/uploaded_files/Papers/FreyKani1989.pdf}{Author's preprint}.
+\bibitem{Kani} E. Kani, The number of curves of genus two with elliptic differentials, \emph{J. reine angew. Math.} 485 (1997), 93--121.
+\href{https://www.queensu.ca/academia/kani/sites/acadkaniwww/files/uploaded_files/Papers/numgenl.pdf}{Author's preprint}.
+\bibitem{Tate} J. Tate, Endomorphisms of abelian varieties over finite fields, \emph{Invent. Math.} 2 (1966), 134--144.
+\href{https://pazuki.perso.math.cnrs.fr/index_fichiers/Tate66.pdf}{Original article}.
+\bibitem{Waterhouse} W. C. Waterhouse, Abelian varieties over finite fields, \emph{Ann. Sci. \'Ec. Norm. Sup.} (4) 2 (1969), 521--560.
+\href{https://archive.numdam.org/item/10.24033/asens.1183.pdf}{doi:10.24033/asens.1183}.
+\bibitem{Silverman} J. H. Silverman, \emph{The Arithmetic of Elliptic Curves}, second ed., GTM 106, Springer, 2009.
+\bibitem{SerreTate} J.-P. Serre and J. Tate, Good reduction of abelian varieties, \emph{Ann. of Math.} 88 (1968), 492--517.
+\bibitem{SerreGalois} J.-P. Serre, \emph{Topics in Galois Theory}, second ed., A K Peters, 2008, Chapter 3.
+\href{https://indico.math.cnrs.fr/event/11410/attachments/4760/7351/SerreTopicsGaloisTheory.pdf}{Full text}.
+\bibitem{Laga} J. Laga, Polarizations, torsors and theta groups, preprint
+\href{https://arxiv.org/abs/2510.24678v2}{arXiv:2510.24678v2}.
+\bibitem{PoonenStoll} B. Poonen and M. Stoll, The Cassels--Tate pairing on polarized abelian varieties, \emph{Ann. of Math.} 150 (1999), 1109--1149.
+\href{https://arxiv.org/abs/math/9911267}{arXiv:math/9911267}.
+\bibitem{Serre} J.-P. Serre, Propri\'et\'es galoisiennes des points d'ordre fini des courbes elliptiques, \emph{Invent. Math.} 15 (1972), 259--331.
+\end{thebibliography}
+\end{document}

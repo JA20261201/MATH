@@ -6,6 +6,9 @@ not a substitute for the general Fourier proof or a global optimum proof.
 from fractions import Fraction as F
 from itertools import product, combinations
 
+if not __debug__:
+    raise SystemExit("Verification requires Python without -O/-OO; assertions are disabled.")
+
 def q(x): return (F(x),F(0))
 def add(x,y): return (x[0]+y[0],x[1]+y[1])
 def mul(x,y): return (x[0]*y[0]-x[1]*y[1], x[0]*y[1]+x[1]*y[0]-x[1]*y[1])

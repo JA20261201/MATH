@@ -81,6 +81,10 @@ def main():
     links, headings = [], {}
     formulas = 0
     for path in sorted(ROOT.glob("*.md")) + sorted((ROOT / "lean").glob("*.md")):
+        if path.name in {"README.md", "README.zh-CN.md", "RESEARCH-ROADMAP.md"} and path.parent == ROOT:
+            titles = re.findall(r"^# +.+$", path.read_text(encoding="utf-8"), re.MULTILINE)
+            if len(titles) != 1:
+                raise ValueError(f"{path.name}: expected exactly one top-level title, found {len(titles)}")
         headings[path], count = scan(path, links)
         formulas += count
     if not headings:

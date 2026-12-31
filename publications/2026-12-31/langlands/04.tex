@@ -1,0 +1,706 @@
+% Research snapshot, 31 December 2026.
+% Prepared primarily using generative AI for independent inspection.
+% Not human-peer-reviewed. No priority or human authorship attestation claim.
+% See INDEX.md for assumptions, overlap, and supersession status.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=25mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\htwidth}{\operatorname{wd}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\PGL}{\operatorname{PGL}}
+\newcommand{\slie}{\mathfrak{sl}}
+\newcommand{\QQ}{\overline{\mathbb Q}_{\ell}}
+\newcommand{\cR}{\mathcal R}
+\title{Central-degree lattices and labelled widths in\\
+cohomological tensor-factor recovery}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study cohomological recovery of actual geometric Galois
+representations from realized tensor constructions over number
+fields. For supplied realized mixed Schur products, without
+irreducibility or monodromy hypotheses, an integer lattice of
+central degrees recovers entire tensor representations. In
+particular a realized tensor product of geometric representations
+of pairwise coprime ranks realizes every original factor. We
+prove the exact formal central obstruction to this method.
+For independently full projective images, an isotypic
+highest-weight extraction produces genuine arithmetic multiplicity
+spaces and additional lattice rows. With explicitly stated
+low-weight realization hypotheses, labelled Hodge--Tate width
+bounds force fundamental-weight types. This gives arbitrary-rank
+conditional recovery, including prime ranks without regularity
+and a one-unit width extension at a regular label in rank at
+least five. A rank-four wedge-square face exhibits the precise
+formal limitation of the last argument. No reciprocity assertion
+or algebraicity of projectors is assumed to follow from these
+criteria.
+\end{abstract}
+
+\section{Cohomological versus projective recovery}
+Fix a number field $F$ and prime $\ell$. Representations have
+coefficients in $\QQ$ and a finite coefficient field of definition.
+We call a representation \emph{geometric} when it is continuous,
+unramified at all but finitely many places, and de Rham at every
+place above $\ell$. A representation is \emph{realized} if it is
+a subquotient of a finite direct sum of Tate-twisted modules
+$H^j_{\mathrm{\acute et}}(X_{\bar F},\QQ)(t)$ for smooth projective
+$F$-varieties $X$. Write $\cR_F$ for this category. The terminology
+concerns the cohomological subquotient formulation of
+Fontaine--Mazur~\cite{FM}; it does not assert a motivic projector
+or that a prescribed linear map is algebraic.
+
+The question whether a representation can be recovered from its
+endomorphisms or its projectivization is related to geometric
+lifting through central kernels~\cite{PatrikisTate,PatrikisKS}.
+Geometricity of a lift, in the de Rham and finite-ramification
+sense, is not the same as its occurrence in smooth projective
+cohomology. Recent work by Long~\cite{Long}, in particular
+Lemma 1, Theorems 2 and 5, investigates this cohomological recovery
+for rank two, with genuine multiplicity spaces and
+labelled-width tests. We consider a different extension:
+simultaneous central-degree constraints from actual mixed
+Schur products, including arbitrary original Galois images;
+then higher-rank extraction and width criteria under stated
+projective-image and low-weight hypotheses. We do not claim
+priority for the classical tensor operations, the rank-one
+theorem, or the character construction used in normalization.
+
+We repeatedly use the following basic facts. The category
+$\cR_F$ is closed under sums, duals, tensor products and
+subquotients, by Poincar\'e duality and K\"unneth. Geometric
+representations are also closed under those operations. A
+geometric rank-one character is realized, by the classical
+algebraic Hecke character and CM realization theorem
+\cite{Serre,Schappacher}. Every finite-image representation
+is realized in degree zero on a finite \'etale scheme.
+Moreover realization after finite extension $K/F$ suffices:
+a smooth projective $K$-variety regarded over $F$ has induced
+cohomology by decomposition over $\bar F$, and evaluation and
+trace split a representation off the induction of its restriction
+in characteristic zero. Finite coefficient enlargement is always
+permitted. All subsequent tensor category statements are about
+actual Galois representations.
+
+\section{The integer lattice for actual mixed Schur products}
+Let $V_1,\ldots,V_q$ be nonzero geometric representations,
+$n_i=\dim V_i\ge2$. There is no irreducibility or semisimplicity
+hypothesis in this section. For $b\in\mathbb Z^q$ define
+\[
+ T(b)=\bigotimes_{i=1}^q V_i^{[b_i]},\qquad
+ V^{[b]}=\begin{cases}
+ V^{\otimes b}&b\ge0,\\
+ (V^\vee)^{\otimes(-b)}&b<0.
+ \end{cases}
+\]
+We use $e_i$ for the $i$th standard vector in $\mathbb Z^q$.
+
+\begin{lemma}[A true subquotient suffices]\label{lem:subquot}
+If every $\End(V_i)$ is in $\cR_F$, then every $\End(T(b))$
+is in $\cR_F$. If $T(b)$ has a nonzero realized subquotient $S$,
+then $T(b)$ is realized. The set
+\[
+ L_{\rm real}=\{b\in\mathbb Z^q:T(b)\in\cR_F\}
+\]
+is an additive subgroup containing every $n_i e_i$.
+\end{lemma}
+\begin{proof}
+The endomorphism representation is a corresponding tensor
+product of endomorphism representations or their duals.
+If $S$ is a subquotient of $T(b)$, then
+$T(b)\otimes S^\vee$ is a subquotient of $\End(T(b))$.
+Tensoring once with realized $S$ and applying the nonzero
+evaluation $S^\vee\otimes S\to\QQ$ gives $T(b)$ as a quotient.
+The geometric character $\det V_i$ is a nonzero realized
+subrepresentation of $V_i^{\otimes n_i}$, proving membership
+of $n_i e_i$ by the same argument. Taking duals gives negatives,
+and reordering two tensor products and evaluating cancelling
+opposite factors gives $T(b+c)$ as a quotient of
+$T(b)\otimes T(c)$.
+\end{proof}
+This principle in one degree is the rank-one determinant
+argument in \cite[Lemma 1]{Long}. We first derive the needed
+endomorphisms from mixed products themselves.
+
+Let there be given actual realized representations
+\[
+ R_j=\bigotimes_i S_{\lambda_{ji}}(V_i),\qquad 1\le j\le s,
+\]
+where $S_\lambda$ is the ordinary characteristic-zero Schur
+functor of a polynomial partition, padded by zeros to $n_i$
+entries (the zero partition is allowed).
+Put $a_j=(|\lambda_{ji}|)_i$.
+
+\begin{theorem}[Mixed Schur degree lattice]\label{thm:mixed}
+For each $i$ suppose that $\End(V_i)$ is already realized, or
+at least one of its supplied $\lambda_{ji}$ is not constant
+on its $n_i$ entries (not a determinant-only partition).
+Then every vector in the full-rank integer lattice
+\begin{equation}\label{eq:lattice}
+ L=\sum_i\mathbb Z n_i e_i+\sum_j\mathbb Z a_j
+\end{equation}
+certifies realization of the entire actual tensor $T(b)$.
+In particular $e_i\in L$ realizes $V_i$.
+\end{theorem}
+\begin{proof}
+For such a nonconstant partition let $U=S_\lambda(V_i)$
+in an actual realized product $R_j$. Using scalar identities
+in the other factors embeds $\End(U)$ into $\End(R_j)$,
+so $\End(U)$ is realized.
+The natural algebraic Schur representation of $\GL(V_i)$
+has nonzero differential on $\slie(V_i)$: its highest weight
+on $\operatorname{SL}_{n_i}$ is nonzero. Since the Lie algebra
+$\slie_{n_i}$ is simple in characteristic zero, this differential
+is injective and conjugation equivariant. Its image consists
+of trace-zero matrices by perfectness of the Lie algebra.
+Adjoining the scalar line therefore gives an actual injective
+equivariant map
+\[
+ \End(V_i)=\QQ\,I\oplus\slie(V_i)\longrightarrow\End(U).
+\]
+Restricting along the original Galois action preserves this
+map, irrespective of its algebraic image. Thus every required
+endomorphism representation is realized.
+
+Every $S_{\lambda_{ji}}(V_i)$ embeds in the corresponding
+tensor power of degree $|\lambda_{ji}|$ by the characteristic-zero
+Young-symmetrizer construction. Hence $R_j$ is a nonzero
+realized subrepresentation of $T(a_j)$. Lemma~\ref{lem:subquot}
+shows that $a_j\in L_{\rm real}$, and proves the conclusion.
+\end{proof}
+
+This is a sufficient arithmetic certificate. The integer
+lattice is computable by elementary Smith normal form given
+the supplied actual realized products; it is not asserted
+that $L_{\rm real}$ always equals $L$. The following result
+gives an exact obstruction to these tensor operations.
+
+\begin{theorem}[Universal central boundary]\label{thm:sharp}
+Over an algebraically closed characteristic-zero field take
+$G_0=\prod_i\GL_{n_i}$ and the abstract standard modules $V_i$.
+Let $\mathcal T$ be the tensor subcategory generated by
+$\End(V_i)$, $\det V_i$, and the mixed Schur products with
+degree rows $a_j$. Then $T(b)\in\mathcal T$ if and only if
+$b\in L$, with $L$ as in \eqref{eq:lattice}.
+\end{theorem}
+\begin{proof}
+The common kernel of the endomorphism and determinant
+representations consists of scalars
+$(\zeta_i I_{n_i})$ with $\zeta_i^{n_i}=1$. Such a tuple acts
+on the $j$th Schur product by $\prod_i\zeta_i^{a_{ji}}$.
+Hence the kernel of all generators is exactly
+\[
+ \left\{\zeta\in\prod_i\mu_{n_i}:
+ \prod_i\zeta_i^{a_{ji}}=1\ \text{for every }j\right\}.
+\]
+The pairing of the scalar group with
+$\bigoplus_i\mathbb Z/n_i\mathbb Z$ is perfect. Thus precisely
+the vectors in $L$ evaluate trivially on this kernel. Every
+object generated by the stated tensor operations is trivial
+on it; if $b\notin L$, a kernel element acts nontrivially on
+the entire tensor $T(b)$, excluding membership. Conversely
+the proof of Lemma~\ref{lem:subquot} and the integer-combination
+argument above work in $\mathcal T$ itself.
+\end{proof}
+
+For a single product write $a=(a_i)_i$ and let
+\[
+ o_i=n_i/\gcd(n_i,a_i),\qquad
+ l_i=\operatorname{lcm}_{j\ne i}o_j,\qquad
+ d_i=\gcd(n_i,a_i l_i)
+\]
+with the empty least common multiple equal to one. To obtain
+a pure $i$th exponent from a multiple $ka$, every other
+coordinate must vanish modulo its $n_j$, equivalently
+$l_i\mid k$. The possible $i$th coordinates modulo $n_i$
+are precisely the subgroup generated by $a_i l_i$, so the
+least positive pure degree in $L$ is $d_i$. Thus every original
+$V_i^{\otimes d_i}$ is realized under the hypotheses of
+Theorem~\ref{thm:mixed}. This is exact for the formal lattice
+certificate, not a lower bound on actual geometric
+realizability.
+
+\begin{corollary}[Coprime-rank descent]\label{cor:coprime}
+If a tensor product of geometric representations of pairwise
+coprime ranks is cohomologically realized, every original
+factor is cohomologically realized. The same holds for one
+mixed Schur product of pairwise coprime ranks if each partition
+is non-determinant-only and its degree is coprime to the
+corresponding rank.
+\end{corollary}
+\begin{proof}
+In the ordinary tensor case all $a_i=1$; in the Schur case
+each $a_i$ is a unit modulo $n_i$. In either case $o_i=n_i$ and
+$d_i=1$ by coprimality. The theorem applies. No hypothesis
+on the original projective images, weight widths or
+semisimplicity is required.
+\end{proof}
+
+For example a realized tensor product of actual ranks $2,3,5$
+recovers all three. For two rank-five factors, two mixed
+realized products with rows $(1,1)$ and $(1,2)$ already
+generate the whole lattice although neither row isolates a
+factor. In contrast a single row $(1,1)$ for two rank-two
+abstract standard modules does not isolate either original
+factor. Theorem~\ref{thm:sharp} explains that purely formal
+obstruction; this is not a counterexample in the cohomological
+category of a number field.
+
+\section{Extraction from an actual connected joint image}
+We now assume the $V_i$ are absolutely irreducible geometric
+representations and their \emph{joint} projective algebraic
+image is dense in $\prod_i\PGL(V_i)$; individual density alone
+does not suffice. Let $W_1,\ldots,W_s$ be semisimple realized
+geometric representations. Assume that all $\End(V_i)$ are
+realized; when we ask below for a nontrivial active factor in
+each direction we additionally assume that they belong to
+the category generated by the $W_j$.
+
+\begin{lemma}[Actual highest-weight multiplicity]\label{lem:extract}
+After a finite normal extension, each simple summand $W$ of
+a restricted $W_j$ has an actual Galois-module decomposition
+\begin{equation}\label{eq:extract}
+ W\simeq U(W)\otimes M_W,\qquad
+ U(W)=\bigotimes_i S_{\lambda_i(W)}(V_i),
+\end{equation}
+where the partitions satisfy
+$\lambda_{i,1}\ge\cdots\ge\lambda_{i,n_i}=0$ and
+$M_W$ is a genuine irreducible geometric multiplicity
+representation. Write $a(W)=(|\lambda_i(W)|)_i$.
+Then $T((\dim M_W)a(W))$ is realized.
+\end{lemma}
+\begin{proof}
+Choose the finite normal extension from the preimage of the
+identity component of the joint algebraic envelope $G$ of the
+original direct sum of $V_i,W_j$. Restriction preserves
+semisimplicity by Clifford theory: translates of a simple
+submodule span an original irreducible summand and their sum
+is semisimple. The faithful direct sum then shows that $G$ is
+reductive, since its normal connected unipotent radical has a
+nonzero invariant in each simple summand and consequently
+acts trivially there. Projective density persists on a subgroup
+of finite index because the target projective product is connected.
+
+The surjective map of derived Lie algebras
+\[
+ \operatorname{Lie}(G^{\mathrm{der}})\longrightarrow
+ \bigoplus_i\slie(V_i)
+\]
+has exactly one simple source ideal $\mathfrak s_i$ mapping
+nontrivially to each $\slie(V_i)$, and that map is an
+isomorphism. Indeed the simple source ideals have commuting
+images, so two cannot surject onto the same target factor;
+the image of one ideal in two distinct target factors would
+be diagonal, incompatible with joint surjectivity. Set
+$\mathfrak s=\bigoplus_i\mathfrak s_i$. The connected group
+normalizes every ideal, acting there by inner automorphisms.
+Hence on the simple $G$-module $W$, the restriction to
+$\mathfrak s$ is isotypic, since every isotypic component
+is $G$-stable.
+
+The unique $\mathfrak s$-type has a highest weight on each
+simple factor; use the polynomial partition with last entry
+zero. Each $V_i$ has the standard $\mathfrak s_i$-action
+under the actual projection and trivial action of the other
+chosen ideals. Thus the restriction of $U(W)$ in
+\eqref{eq:extract} to $\mathfrak s$ is exactly the required
+irreducible type, and the actual conjugation action on
+\[
+ M_W=\Hom_{\mathfrak s}(U(W),W)
+       \subset\Hom(U(W),W)
+\]
+preserves it. Evaluation is an isomorphism by isotypic
+decomposition and $G$-equivariance. A proper subrepresentation
+of $M_W$ would give one in the simple module $W$. As a genuine
+subrepresentation of this Hom, $M_W$ is geometric. All
+constructions are definable over a finite coefficient extension:
+only finitely many algebraic coefficients of the finite-dimensional
+decomposition and intertwiner equations are needed. No splitting
+of a central isogeny of $G$ has been presumed.
+
+Put $m=\dim M_W$. In $W^{\otimes m}$ reorder factors and
+alternate the $m$ multiplicity factors, obtaining the actual
+submodule $U(W)^{\otimes m}\otimes\det M_W$.
+The realized $W$ and geometric determinant character realize
+$U(W)^{\otimes m}$. By the Schur embedding it is a nonzero
+realized subrepresentation of $T(m a(W))$.
+Lemma~\ref{lem:subquot} finishes the proof.
+\end{proof}
+
+\begin{theorem}[Extracted central lattice]\label{thm:extract}
+Under the preceding assumptions every vector of
+\[
+ \sum_i\mathbb Z n_i e_i+
+ \sum_W\mathbb Z\,(\dim M_W)a(W)
+\]
+certifies realization of $T(b)$, where the sum ranges over
+actual simple summands in Lemma~\ref{lem:extract}. The
+realization holds over the original number field.
+For one rank $n$ representation this yields all powers
+of the degree
+\[
+ d=\gcd\bigl(n,\{|\lambda(W)|\dim M_W\}_W\bigr).
+\]
+If $d=1$ the original representation is realized.
+\end{theorem}
+\begin{proof}
+Apply Lemmas~\ref{lem:subquot} and \ref{lem:extract}, then
+finite induction to descend from the common finite extension.
+The one-factor formula is the positive generator of the
+subgroup of $\mathbb Z$ spanned by the indicated integers.
+\end{proof}
+
+This is a determinant/multiplicity criterion, not a claim
+that all simple summands are already supplied pure Schur
+products in the sense of Section 2. It allows several actual
+mixed witnesses to contribute jointly.
+If $\End(V_i)$ belongs to the tensor category generated by
+the $W_j$, at least one actual simple summand has nonzero
+$\lambda_i(W)$: otherwise $\mathfrak s_i$ would act trivially
+on every generator, and hence on $\End(V_i)$, which contains
+the actual nontrivial adjoint action. This observation supplies
+the active factor in the width criteria below.
+
+For rank two and a single projective factor this is the
+multiplicity-space mechanism of \cite[Theorem 2]{Long};
+our use of partitions, simultaneous independent projective
+factors and several degree rows is a higher-rank extension.
+Long's separate parity-row criterion for orthogonal spin
+lifts~\cite[Theorem 13]{Long} assumes realized spin modules.
+We do not assume any spin lifting or introduce a different
+geometric lift instead of the original representation.
+
+\section{Labelled width and the fundamental weights}\label{sec:width}
+We now use one representation $V$ of rank $n$ with dense
+projective image $\PGL_n$, the actual semisimple realized
+generators $W_j$, and assume that $\End(V)$ belongs to their
+tensor category. At an embedding label $\tau$ write the sorted
+labelled Hodge--Tate weights of $V$ as $w_1\le\cdots\le w_n$,
+with $\mathbb Q_\ell(-1)$ assigned weight $+1$, and define
+\[
+ \begin{split}
+ g_\tau&=w_n-w_1,\\
+ g_{\tau,i}&=\sum_{j=n-i+1}^n w_j-\sum_{j=1}^i w_j,
+       \qquad 1\le i<n .
+ \end{split}
+\]
+Here $g_{\tau,1}=g_{\tau,n-1}=g_\tau$,
+$g_{\tau,i}=g_{\tau,n-i}\ge g_\tau$, as is immediate by
+summing nonnegative paired differences for $i\le n/2$.
+
+\begin{lemma}[Actual labelled-width formula]\label{lem:width}
+For a simple summand $W$ in Lemma~\ref{lem:extract},
+write its highest weight for $\slie_n$ as
+$\sum_{i=1}^{n-1} b_i\omega_i$ with $b_i\ge0$ integers.
+Then at every label
+\begin{equation}\label{eq:width}
+ \htwidth_\tau W=\sum_{i=1}^{n-1} b_i g_{\tau,i}
+                  +\htwidth_\tau M_W .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The de Rham labelled weights of a Schur functor are its
+algebraic weights evaluated on the labelled diagonal
+cocharacter. Their extrema are obtained by the highest
+weight on the ordered list and on its reverse; all other
+weights lie in the convex hull of the Weyl orbit. Thus the
+difference for the partition $\lambda$ is
+$\sum_j\lambda_j(w_{n+1-j}-w_j)$, which is
+$\sum_i(\lambda_i-\lambda_{i+1})g_{\tau,i}$.
+Tensor widths add. Use the actual isomorphism \eqref{eq:extract}.
+\end{proof}
+
+Suppose the widths of all $W_j$ are bounded at each $\tau$
+by $g_\tau$, and some $g_\tau>0$. In every simple summand
+with nonzero highest weight, \eqref{eq:width} at that label
+forces $\sum_i b_i=1$. Its type is a single fundamental weight
+$\omega_k$, and at every label $g_{\tau,k}\ge g_\tau$ forces
+$\htwidth_\tau M_W=0$. When $V$ has one regular label (all weights
+distinct there), for $n\ge4$ all interior $2\le i\le n-2$
+have
+\[
+ g_{\tau,i}\ge g_{\tau,2}
+ =g_\tau+w_{n-1}-w_2>g_\tau.
+\]
+Thus the active fundamental indices are only $1$ or $n-1$;
+for $n=2,3$ there are no interior indices.
+
+A corresponding argument applies if the widths are bounded
+by $g_\tau+1$ and some label has $g_\tau\ge2$. Again only
+one fundamental weight can occur, since $2g_\tau>g_\tau+1$
+at that label. All multiplicity spaces of active summands
+now have width at most one at every label. When $n\ge5$ and
+there is one regular label, the integral weight gaps imply
+$w_{n-1}-w_2\ge n-3\ge2$ at that label, so only $1,n-1$
+are active. In rank four the same holds when
+$w_3-w_2\ge2$ at some regular label; $\omega_2$ is potentially
+allowed if $w_3-w_2=1$.
+
+Simple summands after finite normal restriction have widths
+no greater than those of the original generators, since labels
+pull back and a subquotient selects a submultiset. All these
+constraints use actual labelled weights of the geometric
+Galois representations, not just archimedean Satake conventions.
+
+\section{The explicit low-weight assumptions and normalization}
+The following are independent optional arithmetic assumptions,
+in the notation of \cite[Section 3]{Long}.
+\begin{description}
+ \item[(U)] Every irreducible geometric representation all of
+ whose labelled weights are zero has finite image.
+ \item[(A)] Every irreducible geometric representation all of
+ whose labelled weights lie in $\{0,1\}$ is realized in
+ smooth projective cohomology in the specified sense.
+ \item[(P)] Each irreducible geometric representation has,
+ under a fixed complex coefficient identification, Frobenius
+ eigenvalues of absolute value $(Nv)^{w/2}$ for one integer
+ $w$ on infinitely many common unramified places, in geometric
+ Frobenius convention. The determinant is compared with the
+ same identification.
+\end{description}
+We do not deduce these statements from an anonymous formal
+reciprocity development or assume their semantic verification.
+They may instead be supplied by other established arithmetic
+theorems in an application.
+
+We include the character normalization step of
+\cite[Lemma 4]{Long}, to identify exactly where these assumptions
+are used. For an irreducible geometric $M$ of rank $m$ write
+$d_\tau$ for the sum of its labelled weights. The geometric
+determinant's algebraic Hecke character has constant conjugate
+pair sum
+\begin{equation}\label{eq:conj}
+ d_\tau+d_{c\tau}=D
+\end{equation}
+for every complex conjugation $c$, by the rank-one
+Hecke-character purity theorem. Pass to a normal field
+containing $F$ and $i$. An integer-valued infinity type
+$h_\tau$ whose conjugate pair sums are constant occurs as
+the type of a geometric rank-one character after this finite
+extension. Indeed its values are invariant under products of
+two conjugations. The fixed field of the normal subgroup
+generated by those products contains $i$; all conjugations
+induce the same nontrivial central involution there, and its
+fixed field is totally real. Hence this field is CM. The
+ usual CM infinity-type character construction
+\cite{Serre,Schappacher} applies: the algebraic monomial on
+units has absolute value one at all embeddings by the constant
+pair sum, hence is a root of unity by Kronecker, killed by a
+sufficiently deep ray congruence. Extend the character of
+principal ray ideals using the finite ray class group, pull back
+along norm and take its $\ell$-adic avatar with the chosen
+weight sign.
+
+\begin{lemma}[Low-width multiplicity normalization]\label{lem:normalize}
+If $\htwidth_\tau M=0$ at every label, $M$ is realized under (U).
+If $\htwidth_\tau M\le1$ at every label, $M$ is realized under (A)
+and (P).
+\end{lemma}
+\begin{proof}
+In the first case $d_\tau/m$ is integral and
+$h_\tau=-d_\tau/m$ has constant conjugate pair sum by
+\eqref{eq:conj}. Twist by its geometric character to make
+every weight zero. On a finite normal extension the
+irreducible constituents then have finite image under (U)
+and are realized. Untwist and descend by finite induction.
+
+For the second assertion, (P) applied to the determinant
+at a common good place implies $D=mw$, since its
+rank-one purity gives absolute value $(Nv)^{D/2}$.
+Let $r_\tau=d_\tau\bmod m$ in $\{0,\ldots,m-1\}$.
+For nonzero residues the weights are two consecutive integers
+and $r_\tau$ counts occurrences of the upper weight.
+Set $e_\tau=r_\tau$ there. Because $m\mid D$, nonzero
+conjugate residues sum to $m$, and zeros pair only with zeros.
+On the zero-residue locus set $e_\tau=0$ or $m$ according
+as $\tau(i)=i$ or $-i$. Thus every conjugate pair sums to $m$.
+The type $h_\tau=(e_\tau-d_\tau)/m$ is integral with constant
+conjugate pair sum. Twist by its character; every weight
+is now in $\{0,1\}$. Apply (A) to the irreducible constituents
+after finite normal restriction of the twist, then untwist and
+descend. Only the actual geometric rank-one character
+realization is used for untwisting.
+\end{proof}
+
+\section{Arbitrary-rank recovery under width bounds}
+Let $K$ denote the set of fundamental indices of the nonzero
+highest-weight constituents in the setting of Section~\ref{sec:width}
+when its respective width bounds apply.
+
+\begin{theorem}[Width and central index]\label{thm:width}
+\leavevmode
+\begin{enumerate}
+\item Under (U), suppose every $W_j$ has width at most
+$g_\tau$ at all labels. Then $V^{\otimes d}$ is realized,
+where $d=\gcd(n,K)$ when some $g_\tau>0$.
+If every $g_\tau=0$, $V$ itself is realized.
+In particular for prime $n$ no regularity is required;
+for arbitrary $n$, regularity at just one label suffices to
+realize $V$.
+Conversely a realized $V$ itself is a permitted generator
+for the width-$g_\tau$ condition.
+\item Under (A) and (P), suppose every $W_j$ has width
+at most $g_\tau+1$ at all labels. If some $g_\tau\ge2$,
+the same conclusion holds for $d=\gcd(n,K)$.
+If every $g_\tau\le1$, $V$ itself is realized.
+Thus prime $n$ again needs no regularity. With one regular
+label, every rank $n\ge5$ qualifies, as do ranks two and three.
+For rank four a regular label with $w_3-w_2\ge2$ also suffices.
+On the remaining regular rank-four face, an active index
+$1$ or $3$ suffices; if all active indices equal $2$, the
+method realizes $\bigwedge^2 V$ and the entire $V^{\otimes 2}$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For the first part with some $g_\tau>0$, Section~\ref{sec:width}
+forces one fundamental weight on each nontrivial constituent
+and all multiplicity widths zero. There is at least one
+nontrivial constituent since $\End(V)$ is generated. By
+Lemma~\ref{lem:normalize} every active multiplicity space is
+realized. Thus realized
+\[
+ W\otimes M_W^\vee\simeq \bigwedge^k V\otimes\End M_W
+\]
+contains $\bigwedge^k V$ via the scalar line. As this is
+a nonzero subrepresentation of $V^{\otimes k}$,
+Lemma~\ref{lem:subquot} realizes the full power, hence
+the degree $d$ using the lattice with $n$ and all such $k$.
+If all widths vanish, use Lemma~\ref{lem:normalize} directly
+on $V$.
+
+For the second part with some $g_\tau\ge2$, exactly the
+same proof works with active multiplicity widths at most
+one and assumptions (A),(P).
+If all $g_\tau\le1$, normalize $V$ itself by
+Lemma~\ref{lem:normalize}. In either part prime $n$ makes
+every active $1\le k<n$ coprime to $n$. The remaining rank
+and regularity conclusions follow directly from the
+fundamental-width restrictions in Section~\ref{sec:width}.
+\end{proof}
+
+The rank-four one-unit transition is a real formal boundary.
+In $\operatorname{Rep}(\GL_4)$ take the standard module $V$,
+and the tensor subcategory generated by $\bigwedge^2 V$,
+$\End V$, determinants and duals. The scalar $-I$ acts
+trivially on those generators and nontrivially on $V$.
+For the diagonal cocharacter with weights $(0,1,2,3)$,
+the standard has width three, while pairwise sums have minimum
+one and maximum five, giving width four for the wedge square,
+exactly $g+1$. Moreover $\End V$ belongs to the category of
+$\bigwedge^2 V$ already, by the derivative and scalar-line
+argument in Theorem~\ref{thm:mixed}. Thus formal tensor
+extraction alone cannot rule out the remaining central
+obstruction in this width test. This is not an arithmetic
+counterexample to (A), (P), reciprocity, or Fontaine--Mazur.
+
+\section{Relation to reciprocity and limits}
+These criteria can be used with genuinely matched arithmetic
+representations if a global reciprocity statement is available.
+For example, let a known cohomological representation and
+a desired semisimple Schur tensor construction have the same
+characteristic polynomials of arithmetic Frobenius at all
+but finitely many places under a fixed common coefficient
+identification. Chebotarev and Brauer--Nesbitt identify the
+actual semisimple representations, so the known one provides
+the realized input to the recovery lattice. If a tensor product
+is not known semisimple, Frobenius polynomials determine only
+its semisimplification: one must actually know realization
+of the full product to invoke Theorem~\ref{thm:mixed}.
+No automatic existence of automorphic transfer, independent
+cohomological realization of every algebraic automorphic
+representation, or purity or archimedean normalization not
+included in the hypothesis is asserted.
+
+Cohomological subquotient realization does not identify
+algebraic cycles producing the maps. In particular the tensor
+and Lie-algebra operations in this article are actual Galois
+module operations and do not address algebraicity of projectors
+or the Tate conjecture.
+The formal central example separates what the sufficient
+certificate establishes from the stronger geometric question.
+Related complex-local-system tensor-origin problems, including
+the recent proposed result of Long~\cite{LongComplex}, are
+not used to infer realization over $\operatorname{Spec}F$.
+The single-Schur degree-divisibility result is already in
+Conti~\cite[Proposition 2.4(ii)]{Conti}, in a Tannakian category
+containing the rank-one objects. Our mixed-row lattice refines
+this central-kernel mechanism for several simultaneous actual
+products, in the arithmetic cohomological subquotient category;
+no semisimplicity of the original factors is needed in Section~2.
+For the classical rank-one realization used here see also
+Patrikis~\cite[Theorem 2.3.13]{PatrikisTate}.
+On the automorphic side Patrikis~\cite[Proposition 3.3.8]{PatrikisTate}
+derives tensor factorization under the Fontaine--Mazur--Langlands
+conjecture (and a further hypothesis for totally imaginary
+non-CM fields).
+Dieulefait~\cite[Theorem 1.2]{Dieulefait} proves modularity of
+two given Lie-irreducible, potentially modular rank-two factors
+over a totally real field from regular $L$-algebraic cuspidal
+$\GL_4$ tensor automorphy. Those results concern automorphic
+factorization; our sufficient recovery condition uses actually
+realized mixed Schur modules and yields arithmetic cohomological
+subquotients, in more general ranks but under different hypotheses.
+The two projective/width criteria are finite-rank structural
+implications under their precise additional arithmetic
+hypotheses, not a proof of the general endomorphism implication
+or all cases of Fontaine--Mazur.
+
+
+\par\medskip
+\noindent\textbf{Research snapshot and disclosure.}
+This research manuscript was prepared primarily using generative AI.
+It is provided for inspection and independent verification. It has not
+received human peer review. No priority claim, human authorship
+attestation, or unrestricted validity beyond the stated hypotheses
+is made. See the collection index for scope and related snapshots.
+\par\medskip
+\begin{thebibliography}{9}
+\small\setlength{\itemsep}{0pt}
+\bibitem{FM}
+J.-M. Fontaine and B. Mazur,
+\emph{Geometric Galois representations},
+in Elliptic Curves, Modular Forms, \& Fermat's Last Theorem,
+International Press, 1995, 41--78.
+\bibitem{Long}
+C. D. Long, \emph{Arithmetic recovery from endomorphisms and
+the rank-two Fontaine--Mazur conjecture}, preprint,
+30 Dec.\ 2026,
+\href{https://hexagonmath.org/pdf/2612.12898v1}{Hexagon 2612.12898v1}.
+See Lemma 1, Theorem 2, Lemma 4, Theorem 5 and Theorem 13.
+\bibitem{PatrikisTate}
+S. Patrikis, \emph{Variations on a theorem of Tate},
+\href{https://arxiv.org/abs/1207.6724}{arXiv:1207.6724}.
+\bibitem{PatrikisKS}
+S. Patrikis, \emph{Generalized Kuga--Satake theory and good
+reduction properties of Galois representations},
+Algebr.\ Number Theory \textbf{11} (2017), 2397--2423,
+\href{https://arxiv.org/abs/1604.05821}{arXiv:1604.05821}.
+\bibitem{Serre}
+J.-P. Serre, \emph{Abelian $\ell$-adic representations and
+elliptic curves}, W. A. Benjamin, 1968.
+\bibitem{Schappacher}
+N. Schappacher, \emph{Periods of Hecke characters},
+Lecture Notes in Mathematics 1301, Springer, 1988.
+\bibitem{LongComplex}
+C. D. Long, \emph{Geometric origin of tensor factors on
+smooth quasi-projective varieties}, proposed result,
+\href{https://hexagonmath.org/pdf/2612.12768v2}{Hexagon 2612.12768v2}.
+\bibitem{Conti}
+A. Conti, \emph{Lifting trianguline Galois representations along
+isogenies}, \href{https://arxiv.org/abs/2101.02189v3}{arXiv:2101.02189v3}, 2022.
+\bibitem{Dieulefait}
+L. V. Dieulefait, \emph{Modularity of the factors of an automorphic
+tensor product}, preprint, 18 Nov.\ 2026,
+\href{https://hexagonmath.org/pdf/2611.00622v1}{Hexagon 2611.00622v1}.
+\end{thebibliography}
+\end{document}

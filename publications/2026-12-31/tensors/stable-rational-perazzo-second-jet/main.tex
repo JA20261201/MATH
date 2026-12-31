@@ -1,0 +1,1161 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Stable rational lifting of scaled Perazzo tops (V2)},pdfauthor={}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\D}{\Delta}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\SymArr}{\operatorname{SymArr}}
+\newcommand{\vmin}{v_{\min}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\tens}{\otimes}
+\title{Stable rational lifting of scaled Perazzo tops:\\
+an exact second-jet criterion and fixed-ambient separation}
+\author{}
+\date{Research note (2026) --- not peer reviewed}
+\begin{document}
+\maketitle
+\begin{abstract}
+We characterize the scaled top perturbations of the full Perazzo tensor
+that admit ordinary rank-sized modular representatives with uniformly
+bounded extra component denominator depths after finite enlargement of
+the small factor space. The criterion is linear: the scaled top must
+belong to the rational span of tensors with at most two distinguished
+original slots and a common vector in all other slots, plus the integral
+tensor lattice. Sufficiency is by actual \emph{rational-split} pure
+components, given by a single fixed rational expression at every
+compatible modulus, not merely along a subsequence or over algebraic
+extensions. Two independently supported symmetric transfers in a
+three-dimensional block of one rational Cauchy interpolation frame
+isolate a prescribed original-slot pair; a fixed integral clearing
+then preserves its second coefficient and pays all higher coefficients.
+Necessity applies to any actual geometric ordinary decomposition:
+outside the local second-jet coset at least one component incurs an
+extra pole growing linearly with precision. In order four the criterion
+is precisely integrality of the exterior product. Classical
+symmetric-group theory describes the surviving quotient in all orders,
+and gives explicit primitive obstructions. All binary exterior parity
+classes, in every order, satisfy the stable criterion. In contrast, a homogeneous
+polynomial obstruction shows that some stably positive scaled tops cannot
+be lifted with bounded extra depths in their fixed original ambient. These conclusions
+are stable statements, not fixed-ambient rank formulas, bounds on
+correction-array magnitudes, or obstructions to unbounded-cost ordinary
+or border rank.
+\end{abstract}
+
+\section{Setting and main results}
+All tensor slots are the original slots, indexed by $0,\ldots,d-1$.
+For $n\geq 2$ and $d\geq 3$, let
+\[
+ X_n=\Z^n,\qquad
+ q_n=\binom{n+d-2}{d-1},\qquad
+ Y_n=\Z^{q_n},\qquad V_n=X_n\oplus Y_n,\qquad r_n=n+q_n.
+\]
+Write $x_i$ for the coordinate basis of $X_n$, and $y_\alpha$ for
+the basis of $Y_n$ indexed by multisets $\alpha$ of $d-1$ indices
+in $\{1,\ldots,n\}$. We use actual word coordinates, not divided
+powers. For each $\alpha$, $Q_\alpha$ is the sum of the distinct
+ordered $X$-words with multiset $\alpha$ in $d-1$ slots. Define
+$F_{n,d}\in V_n^{\otimes d}$ to be the sum over $\alpha$ of all placements
+of $y_\alpha$ in one slot and $Q_\alpha$ in the other slots.
+Every nonzero coordinate is $1$.
+
+By $\SymArr^j X$ we mean the arrays invariant under all $j$-slot
+permutations, with their distinct-word basis. Over a characteristic-zero
+field the common powers $a^{\otimes j}$ span this space, as follows
+from evaluation of homogeneous polynomials on an infinite field.
+The word basis identifies $Y_n$ with the integral dual of
+$\SymArr^{d-1}X_n$.
+
+For $m\geq 2$, put $X=X_m\otimes\Q$, $L=X_m^{\otimes d}$.
+For $1\leq k<d$, let $\D_k(X)$ be the rational span of pure tensors
+with $k$ designated slots arbitrary and a single common vector in all
+remaining slots. The same span results if at most $k$ slots may vary.
+In particular $\D_1\subseteq\D_2$. Denote the saturated integral
+submodule by $L_k=L\cap\D_k(X)$ and the quotient map by
+\[
+ \Pi_k:L\longrightarrow L/L_k.
+\]
+The quotient is free, so this map has an integral linear section.
+Use the same notation after scalar extension. If $n\geq m$, write
+$Z^{(n)}$ for the all-$X$ coordinate inclusion of an array
+$Z\in X^{\otimes d}$ into $V_n^{\otimes d}$.
+
+\begin{definition}
+For rational $Z$, call an integer $M\geq 2$ \emph{compatible} if
+$MZ$ is integral. A stable rational-split bounded-denominator lift
+means that some fixed finite $n\geq m$ and fixed integer $C\geq 1$
+admit, for every compatible $M$, an integer tensor
+\begin{equation}
+ T_M=F_{n,d}+MZ^{(n)}+MB_M,\qquad B_M\in V_n^{\otimes d},
+ \label{eq:global}
+\end{equation}
+of ordinary rank $r_n$ over $\Q$, with an $r_n$-term rational
+decomposition whose individual weighted pure component arrays have
+denominators dividing $CM$.
+\end{definition}
+
+For local lifts over $\Q_p$, use $t=p^e$, $e\geq 1$, with $tZ$
+integral over $\Z_p$. A geometric ordinary rank-$r_n$ lift is an
+integral tensor over $\Z_p$ in \eqref{eq:global} with $M=t$, admitting
+$,r_n$ actual pure terms over $\overline{\Q}_p$.
+For a given decomposition, normalize the factor vectors to primitive
+integral vectors in a finite splitting field; their scalar weights are
+$\lambda_i$. Valuations are normalized by $v(p)=1$ even in a ramified
+extension, and the pole depths are $u_i=-v(\lambda_i)$. They are
+unaffected by changing primitive representatives by units.
+The \emph{extra} depths are $u_i-e$.
+
+\begin{theorem}[Stable scaled-top criterion]\label{thm:main}
+For every $m\geq2$, $d\geq3$ and rational $Z\in X^{\otimes d}$,
+a stable rational-split bounded-denominator lift exists if and only if
+\begin{equation}
+ Z\in \D_2(X)+L.\label{eq:criterion}
+\end{equation}
+The positive assertion holds for every fixed
+\begin{equation}
+ n\geq \max\left\{m,3,\,
+ 3\binom{d-1}{2}m\binom{m+d-3}{d-2}\right\}.\label{eq:dimension}
+\end{equation}
+In the positive direction one can use a single rational formula
+\begin{equation}
+ T(t)=\frac1t\sum_{i=1}^{r_n}\mu_i'
+ \bigotimes_{h=0}^{d-1}(a_i+t b_{ih}+t^2 c'_{ih}),
+ \label{eq:family}
+\end{equation}
+where the leading vectors $a_i\in X_n$ are primitive integral,
+$b_{ih},c'_{ih}\in V_n$ are integral, and the nonzero rational
+weights satisfy $(\mu_i')^{-1}\in\Z$. Its actual value is
+\[
+ F_{n,d}+t(Z^{(n)}+R)+t^2R_2(t)
+\]
+with $R$ and the polynomial $R_2$ integral. It realizes
+\eqref{eq:global} at every compatible $t=M\geq2$ with exact ordinary
+rank $r_n$ and weighted component denominators dividing $CM$, for a
+constant $C$ depending only on the chosen data.
+
+For $Z\in X_{m,\Q_p}^{\otimes d}$, the analogous local criterion is
+$\Pi_2Z$ integral over $\Z_p$. This is equivalent to the existence,
+in some fixed finite enlargement, of geometric ordinary rank-sized
+representatives for arbitrarily high $e$ with uniformly bounded
+extra depths. Sufficiency actually supplies integer rational-split
+representatives at every compatible $p^e$ with $e\geq1$.
+\end{theorem}
+The bound \eqref{eq:dimension} is deliberately coarse; no optimum
+is asserted.
+
+\begin{theorem}[Pointwise obstruction]\label{thm:negative}
+For any $1\leq k\leq d-2$ and $n\geq m$, define
+\[
+ H_k=\max\{0,-\vmin(\Pi_kZ)\}
+\]
+with $H_k=0$ for the zero quotient vector, using any integral basis
+of the free quotient. Suppose a geometric ordinary rank-$r_n$
+representative of $F_{n,d}+p^e Z^{(n)}$ modulo $p^e$ exists,
+with $p^e Z$ integral. Every actual ordinary decomposition has
+$u_i\geq e$, and if $H_k>0$ then
+\begin{equation}
+ \max_i u_i\geq k e+H_k.\label{eq:gap}
+\end{equation}
+Consequently the sum of extra depths is at least $(k-1)e+H_k$.
+These inequalities hold for arbitrary integral corrections, without
+a restriction on the degree or ramification of the splitting field.
+In particular failure of the local second-jet test forces at least
+linear extra-depth growth at the failed prime; it does not imply
+nonexistence of an unbounded-depth representative.
+\end{theorem}
+
+Theorem~\ref{thm:main} is an exact stable ordinary-rank statement
+at a fixed scaled top, not a statement about all integer perturbations
+or all rank-sized representatives at the original $m$. In particular
+it does not classify border rank or give a bound on the size of $B_M$.
+We prove the pointwise necessity first, then give the actual rational
+construction. Section~\ref{sec:quotient} describes the quotient,
+and Section~\ref{sec:parity} applies the criterion to all orders of
+binary exterior parity. Section 7 proves a fixed-ambient obstruction even
+for targets satisfying the stable criterion.
+
+\section{Actual component factors at full precision}
+\begin{lemma}[Unit cut and centroid]\label{lem:centroid}
+For any commutative ring $R$ and any all-$X$ array $G$ on $V_{n,R}$,
+every singleton cut of $F_{n,d}+G$ has a unit $r_n$-square pivot.
+Its centroid tuples, namely tuples of endomorphisms whose respective
+single-slot actions agree, all have the same matrix in every slot.
+That matrix is $\ell I+N$, with $N$ a $Y$-to-$X$ map obtained from
+a fully symmetric $d$-array (so $N^2=0$).
+\end{lemma}
+\begin{proof}
+For the rows $x_i$, select complementary columns having
+$y_{(d-1)i}$ and $d-2$ occurrences of $x_i$; for the rows
+$y_\alpha$, select the sorted complementary $X$ word $\alpha$.
+The selected submatrix, ordered by rows $X,Y$ and these two
+column groups, is
+\[
+ \begin{pmatrix} I_n & *\\0&I_{q_n}\end{pmatrix}.
+\]
+Its determinant is $1$, independently of the top.
+
+Write a centroid tuple in blocks
+$P_h=\left(\begin{smallmatrix}A_h&B_h\\C_h&D_h\end{smallmatrix}\right)$.
+For distinct $i,j,l$, compare the actions in slots $i,j$ in the
+output block with $Y$ at $i,l$. Neither action on $G$ can create two $Y$
+positions, and the action at $j$ on $F_{n,d}$ cannot create two
+untouched ones. The action at $i$ on the $F_{n,d}$ term with $Y$ at
+$l$, by selecting $y_{(d-1)a}$ there and the other unchanged $x_a$,
+has precisely $C_i x_a$ as the corresponding vector. Hence $C_i=0$.
+
+In the output block with $Y$ only at $l$, actions $i,j$ now compare
+$A_i,A_j$ on each $Q_\alpha$. Pure multisets force diagonality with
+equal diagonal entries between the two slots; mixed multisets with
+indices $a,b$ in two positions force equality of these scalars
+between all $a,b$. Thus all $A_i=\ell I_X$ with the same scalar.
+Comparing the action at $l$ next, using the disjoint supports of
+the arrays $Q_\alpha$, gives $D_l=\ell I_Y$. In the all-$X$ block,
+subtract the common $\ell G$. The $B_h$ give a common array invariant
+under permutations of all positions except $h$, for each $h$.
+Every transposition omits some position since $d\geq3$:
+the common array is fully symmetric and determines each $B_h$ in
+the same manner. Conversely these matrices have equal slot actions.
+All comparisons are coordinate equalities, including over rings
+with zero divisors.
+\end{proof}
+
+\begin{lemma}[Primitive component normalization]\label{lem:primitive}
+Let $K/\Q_p$ be a finite extension, with integer ring $\OO$ and
+$v(p)=1$. Suppose $T\in V_{n,\OO}^{\otimes d}$ is congruent modulo
+$t=p^e$, $e\geq1$, to $F_{n,d}+G$ with $G$ integral and all-$X$.
+If $T$ admits $r_n$ actual terms, write them
+$\lambda_i\bigotimes_h v_{ih}$ with primitive integral factors.
+Then $u_i=-v(\lambda_i)\geq e$ for every $i$. After unit
+normalizations of each factor, for every $i$ there is a common
+primitive $a_i\in X_{n,\OO}$ with
+\begin{equation}
+       v_{ih}=a_i+t b_{ih},\qquad b_{ih}\in V_{n,\OO},
+       \label{eq:common}
+\end{equation}
+at every original position.
+\end{lemma}
+\begin{proof}
+The unit pivot of Lemma~\ref{lem:centroid} remains a unit for $T$;
+contraction in any slot is an isometry for min-valuations of
+covectors, since its coordinates are integral and the pivot has
+an integral inverse. The $r_n$ factor columns in that slot form a
+basis, as the singleton rank is $r_n$. Let $\varphi_{ih}$ be the
+corresponding dual row. Its contraction produces the $i$th coefficient
+$\lambda_i$ times the other primitive factors; hence
+$\vmin(\varphi_{ih})=v(\lambda_i)$.
+The matrices
+\[
+       R_{ih}=\lambda_i^{-1} v_{ih}\varphi_{ih}
+\]
+are therefore integral and primitive. Their tuple is in the centroid
+of $T$ because the unscaled projections select the same single
+weighted term in any slot; the trace is $\lambda_i^{-1}$.
+
+Reduce modulo $t\OO$. Lemma~\ref{lem:centroid} identifies the
+reduced matrices with the same $\nu_i I+N_i$ at every position.
+Its primitive reduction to the residue field has rank one, so
+$\nu_i$ vanishes there (otherwise the scalar plus square-zero map
+is invertible). Some $Y$-to-$X$ entry $N_{a,\alpha}$ is thus a unit
+in $\OO/t\OO$. Choose another $X$ row $b\ne a$. The minor of the
+common matrix on rows $a,b$ and columns $y_\alpha,x_b$ is
+$\pm N_{a,\alpha}\nu_i$. Since every $2$-minor of the original
+rank-one matrix vanishes, $\nu_i=0$ over the full quotient.
+The trace identity gives $\lambda_i^{-1}\in t\OO$.
+
+At the shared unit entry $(a,\alpha)$, every $v_{ih}$ has its
+$a$th coordinate a unit. Normalize it to one and adjust the
+weight, preserving depths and multiplying all normalized projector
+matrices by one common unit. The same unit column of the identical
+reduced projectors, divided by its common nonzero unit entry, now
+gives the same factor column at every position. That reduced
+column lies in $X$, with coordinate $a$ equal to one. Taking
+$a_i$ to be the $X$ projection at position zero proves
+\eqref{eq:common} over the full precision ideal. No field uniform
+in $e$ was used.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:negative}]
+At any chosen precision, all components of the geometric decomposition
+lie in some finite extension $K$; apply Lemma~\ref{lem:primitive} with
+$G=tZ^{(n)}$ integral. Project to $X_n$ and then $X_m$ in every slot.
+The result on each $v_{ih}$ has a common leading vector plus $t$
+times an integral vector, with the same leading vector for all $h$
+of the term. Project further by $\Pi_k$.
+In a product expansion every summand with at most $k$ changes to
+that common leading vector is killed exactly. Every remaining
+summand from term $i$ has valuation at least $(k+1)e-u_i$ in the
+free quotient. Hence the full projected tensor has minimum
+valuation at least $(k+1)e-\max_i u_i$.
+On the other hand, $F_{n,d}$ projects to zero, and the prescribed
+top yields $t(\Pi_k Z+\Pi_k B_X)$, with the latter correction integral.
+For $H_k>0$ its valuation is precisely $e-H_k$ because an integral
+addition cannot cancel a negative-valuation coordinate. This proves
+\eqref{eq:gap}. Basis invariance follows from unimodular changes
+in a free integral quotient. The sum bound uses only this one deep
+component and the other depths $u_i\geq e$.
+\end{proof}
+
+For global necessity in Theorem~\ref{thm:main}, fix an integer $D>0$
+clearing all denominators of $Z$ and a prime $p$. Consider
+$M=Dp^l$, $l\to\infty$. Write $D=p^aD'$ with $D'$ a $p$-unit,
+so the precision is $e=a+l$ and the scaled top for that prime is
+$D'Z$. The denominator bound $CM$ forces $u_i\leq e+v_p(C)$.
+If $d\geq4$, Theorem~\ref{thm:negative} with $k=2$ implies
+$\Pi_2(D'Z)$ integral over $\Z_p$, equivalently $\Pi_2 Z$ integral.
+For $d=3$ the second span is the whole space, with zero quotient.
+This condition holds for every prime, and the quotient is a
+free integer lattice. Thus $\Pi_2 Z$ is integral over $\Z$, proving
+\eqref{eq:criterion}. Local necessity follows by the same pointwise
+bound when the extra depths are uniformly bounded. In fact
+\eqref{eq:gap} is valid even if the enlarged $n$ varies, since the
+coordinate projection back to $m$ preserves the quotient test.
+
+\section{Construction of an isolated quadratic pair}
+We now work entirely over $\Q$; the integrality step is later.
+For a pair $h\ne k$ of original slots, let
+$E_{hk}(u,v;a)$ be the pure product with $u$ at $h$, $v$ at $k$,
+and $a$ in all other positions. These tensors span $\D_2$.
+We construct a single rational weighted moment frame with a separately
+configurable term for each elementary designated pair.
+
+\subsection{A classical rational Cauchy frame}
+Choose distinct rational numbers $c_1,\ldots,c_n$ and
+$t_1,\ldots,t_{n+d-2}$, disjoint across the lists. Put
+\[
+ g(z)=\prod_i(z-c_i),\quad p(z)=\prod_j(z-t_j),\quad
+ \psi(f)_i=\frac{f(c_i)}{g'(c_i)},\quad
+ A_t(v)=\sum_i\frac{v_i}{t-c_i}.
+\]
+Here $\psi$ is a rational isomorphism from polynomials of degree
+less than $n$ to $X_{n,\Q}$. Partial fractions give
+$A_t(\psi(f))=f(t)/g(t)$. For each $(d-1)$-subset $J$ of star
+locations put
+\[
+ \ell_J=\psi\left(\frac{p(z)}{\prod_{t\in J}(z-t)}\right),
+ \quad H_J=\prod_{t\in J} A_t,\quad
+ \lambda_J=\frac{(-1)^{d-1}}{H_J(\ell_J)},
+ \quad \beta_i=\frac{p(c_i)}{g'(c_i)}.
+\]
+The polynomial inside $\psi$ has degree $n-1$.
+There are $q_n$ subsets $J$, and $H_J(\ell_{J'})$ vanishes
+exactly for $J\ne J'$; the diagonal evaluations are nonzero.
+It follows that the common powers $\ell_J^{\otimes(d-1)}$
+are a basis of the symmetric array space and $H_J$ is a dual
+interpolation basis up to nonzero scalars.
+
+The classical Cauchy-star identity used here is
+\begin{equation}
+     \sum_J\lambda_J\ell_J^{\otimes d}
+              -\sum_i\beta_i x_i^{\otimes d}=0.
+ \label{eq:moment}
+\end{equation}
+For completeness, contract each side's sum against $H_I$
+in $d-1$ positions: on the left star sum the result is
+$(-1)^{d-1}\ell_I$. On the axis sum the $i$th coordinate is
+\[
+ \frac{p(c_i)}{g'(c_i)}\prod_{t\in I}\frac1{t-c_i}
+   =(-1)^{d-1}\left[\psi\left(
+                     \frac{p(z)}{\prod_{t\in I}(z-t)}\right)\right]_i.
+\]
+Since the $H_I$ span the complementary symmetric-array dual,
+the tensor identity follows in the actual word coordinates.
+This is the rational version of the symmetric interpolation of
+\cite[Sec.~J.4, (S35)--(S38)]{epoch}, not a new first-order
+rank identity.
+
+Let the $r_n$ frame labels consist of all star labels $J$ and all
+axis labels $i$, and write their weights and vectors generically
+as $\mu_i,a_i$ (star $\lambda_J,\ell_J$; axis $-\beta_i,x_i$).
+Let $B$ have columns the word coordinates of $a_i^{\otimes(d-1)}$,
+and $D=\operatorname{diag}(\mu_i)$. Then $B$ has full row rank.
+Choose common $Y$ transfers by $w_J=(-1)^{d-1}H_J$ interpreted
+in the dual word basis, and $w_i=0$ on the axes. If $W$ has these
+columns, the dual-basis equality is
+\begin{equation}
+             BDW^{\mathsf T}=I_{q_n}.\label{eq:dual}
+\end{equation}
+For any fully symmetric $d$-array $S$ on $X_{n,\Q}$, regard $S$ as
+the map $Y_{n,\Q}\to X_{n,\Q}$ by contraction on the $d-1$
+complementary positions. Its canonical transfer vector $S w_i$
+has weighted moment
+\begin{equation}
+    \sum_i\mu_i(S w_i)\otimes a_i^{\otimes(d-1)}=S
+    \label{eq:transfer}
+\end{equation}
+by \eqref{eq:dual}. For a star this is contraction by
+$(-1)^{d-1}H_J$ and for an axis it is zero. Contraction by a product
+of covectors on a symmetric array means contraction in distinct
+complementary positions; the polynomial convention follows
+on common powers, which span the array space.
+
+\subsection{Exact independence of local supports}
+Suppose $K$ elementary pairs will be required, and $n\geq3K$.
+Partition the $n+d-2$ star nodes into a common set $C_0$ of size $d-2$,
+$K$ disjoint triple groups $D_b$, and $n-3K$ further unique nodes,
+each an inactive singleton group. For all groups use
+\[
+ g_b(z)=\prod_{t\in D_b}(z-t),\qquad
+ D_*(z)=\prod_b g_b(z),\qquad
+ U_b=\psi\left((D_*/g_b)\operatorname{Poly}_{<|D_b|}\right).
+\]
+Evaluation at the $n$ unique nodes proves $X_{n,\Q}=\bigoplus_b U_b$:
+the summand for group $b$ vanishes on all other groups; on its
+own group $D_*/g_b$ is nonzero, and degree $<|D_b|$ interpolation
+is an isomorphism.
+
+For an active triple group put $T_b=C_0\cup D_b$ (size $d+1$).
+If $J\subset T_b$, $|J|=d-1$, its star vector $\ell_J$ is in
+$U_b$ because its defining polynomial factors into $D_*/g_b$
+times a quadratic. If $S\in\SymArr^d U_b$ and $J\not\subset T_b$,
+some $A_t$ occurring in $H_J$ annihilates $U_b$ as an evaluation
+at a unique node of a different group. Thus its transfer vanishes.
+Two distinct $T_b$ overlap in exactly $d-2$ nodes: no star
+$J$ of size $d-1$ receives transfers from two such blocks.
+All axis transfers vanish by \eqref{eq:dual}. It follows that
+cross-group products vanish termwise in all quadratic pair
+coefficients. The full frame, including inactive stars and axes,
+is retained with its $r_n$ nonzero weights.
+
+\subsection{A single actual pair term in a triple group}
+Fix any $J_0\subset T_b$ of size $d-1$. Write $a,b'$ for the two
+scalar nodes in $T_b\setminus J_0$ and define
+\[
+ \begin{aligned}
+ v_0&=\psi((D_*/g_b)(z-a)(z-b'))=\ell_{J_0},\\
+ v_1&=\psi((D_*/g_b)(z-b')),\qquad
+ v_2=\psi((D_*/g_b)(z-a)).
+ \end{aligned}
+\]
+They form a basis of the three-dimensional $U_b$: the reduced
+polynomials are one monic quadratic and two independent linear
+polynomials. Let $U^{(1)}$ and $U^{(2)}$ be the two-dimensional
+spaces in $U_b$ of reduced polynomials vanishing at $b'$ and $a$,
+respectively. A symmetric moment supported in $U^{(1)}$ transfers
+only on indices $J\subset J_0\cup\{a\}$; for the second space,
+only $J\subset J_0\cup\{b'\}$. Their sole common possible star
+index is $J_0$. Also $H_{J_0}(v_1)$ and $H_{J_0}(v_2)$ are nonzero:
+each evaluation node belongs to $J_0$, distinct from $a,b'$
+and all other groups. Thus simply take
+\[
+ S=\frac{(-1)^{d-1}}{H_{J_0}(v_1)} v_1^{\otimes d},
+ \qquad
+ S'=\frac{(-1)^{d-1}}{H_{J_0}(v_2)} v_2^{\otimes d}.
+\]
+By \eqref{eq:transfer} their transfers at $J_0$ are $v_1,v_2$.
+Place these moments in any distinct slots $h,k\geq1$; use
+zero for this group at every other slot including zero.
+Only their pair at star $J_0$ survives, equal to
+\begin{equation}
+         \lambda_{J_0} E_{hk}(v_1,v_2;v_0).
+         \label{eq:isolated}
+\end{equation}
+This is a literal original-slot tensor identity, not merely a
+quotient equality. The indicated scalar choices give an especially
+simple explicit solution to the transfer problem.
+
+Assign such a pair to each active group and sum its moments
+in the prescribed slots to obtain symmetric $S_h$,
+$h=1,\ldots,d-1$, with $S_0=0$.
+The actual transfers $x_{ih}=S_hw_i$ satisfy
+\eqref{eq:transfer} in each slot. By the preceding support
+argument their all-$X$ quadratic sum $Q_{\rm src}$ is exactly
+the sum of the isolated terms \eqref{eq:isolated}, with no
+cross terms. This is the step allowing arbitrary independent
+quadratic contributions inside one rank-sized rational frame.
+
+\section{Transport and fixed integral clearing}
+\subsection{Transport modulo the integer lattice}
+Assume \eqref{eq:criterion}. Write $Z=Z_2+I$ with
+$Z_2\in\D_2(X)$, $I$ integral. Modulo $\D_1$ we may take
+a finite sum of pair terms with both slots distinct from zero.
+Indeed, for $h\ne0$, fixing the arbitrary vector $v$ at $h$ and
+summing placements of $u$ at every other slot, with common
+spectators $a$, gives a spectator-symmetric array in $\D_1$.
+The placement at zero is thus minus the remaining placements
+modulo $\D_1$. Therefore fix vectors in $X$ and a sum
+\begin{equation}
+   \widetilde Z=\sum_{b=1}^K E_{h_b k_b}(u_b,v_b;a_b),
+   \quad h_b,k_b\geq1,\ h_b\ne k_b,\qquad
+   Z-\widetilde Z\in \D_1(X)+L.\label{eq:sum}
+\end{equation}
+A common-power basis of $\SymArr^{d-2}X$ has
+$\binom{m+d-3}{d-2}$ members. For each pair of nonzero-index slots
+and each basis spectator power, its two-position coefficient is
+an $m\times m$ rational matrix, decomposable into at most $m$
+rank-one matrices. This gives the bound on $K$ in
+\eqref{eq:dimension}.
+
+Use one triple group for each term of \eqref{eq:sum}. For its
+independent vectors of \eqref{eq:isolated}, define a linear map $P$
+to the embedded $X_m$ by mapping $v_0$ to $a_b$,
+$v_1$ to $u_b/\lambda_{J_0}$, and $v_2$ to $v_b$.
+The direct sum of the spaces $U_b$ makes this a well-defined rational
+map on $X_n$, zero on inactive groups. The case of no active groups
+uses $Q_{\rm src}=0$. In all cases
+$P^{\otimes d}Q_{\rm src}=\widetilde Z^{(n)}$ exactly.
+The map $P$ can be singular; applying it to the final reference
+tensor would not justify any rank claim.
+
+Instead consider the rational polynomial tensor
+\[
+ (P+\delta I)^{\otimes d}Q_{\rm src}
+                   -P^{\otimes d}Q_{\rm src}.
+\]
+It has zero constant term. Choose $\delta$ a multiple of a common
+integer denominator of all its coefficients, avoiding the finitely
+many zeros of the monic polynomial $\det(P+\delta I)$.
+Thus $A=P+\delta I$ is invertible over $\Q$ and this difference
+is integral over $\Z$. Fix $A$, independent of $t$.
+Apply $A$ to every leading $X$ vector and transfer $x_{ih}$,
+leaving weights unchanged. On the $Y$ transfers apply the inverse
+transpose of the induced symmetric-word action $L_{d-1}$ of $A$:
+the transformed equation is
+$(L_{d-1}B)D(W^{\mathsf T} L_{d-1}^{-1})=I$.
+The transformed symmetric moments are $A^{\otimes d}S_h$,
+so their transfers are exactly the transformed $x_{ih}$. This
+preserves the canonical first $Y$ coefficient in the full
+reference tensor. The new all-$X$ second coefficient is
+$Q=A^{\otimes d} Q_{\rm src}$. We have
+\begin{equation}
+               Q-Z^{(n)}\in\D_1(X_{n,\Q})+X_n^{\otimes d}.
+ \label{eq:Q}
+\end{equation}
+Normalize each rational leading $a_i$ to a primitive integer
+vector by a rational scalar $c_i^0\ne0$, multiplying all its
+$x_{ih},w_i$ by $c_i^0$ and its weight by $(c_i^0)^{-d}$.
+The degree-$d$ products and all equations remain unchanged.
+No integral approximation of a singular image or of the rank
+locus is being made.
+
+\subsection{One global integer scale}
+The remaining step works for any rational frame with
+\eqref{eq:moment}, \eqref{eq:dual}, full symmetric first $X$ moments
+and \eqref{eq:Q}. It is useful to remove integrality of the
+non-top blocks entirely from the construction, without sacrificing
+a fixed formula for all compatible moduli.
+
+Put $k_i=d^{-1}\sum_h x_{ih}$ and $\bar x_{ih}=x_{ih}-k_i$.
+The weighted first $X$ coefficient is now zero: it was
+fully symmetric, and its average over original positions is
+exactly the single-placement coefficient of the common $k_i$.
+Subtracting it is exact over $\Q$. Let $\bar Q$ denote the
+quadratic all-$X$ sum of the new transfers, including slot zero.
+The difference $\bar Q-Q$ belongs to $\D_1$: each old
+$x_{ih}$ paired with $-k_i$ is summed over all slots other than
+$h$, giving a spectator-symmetric array with distinguished
+position $h$, and the double-$k_i$ terms are fully symmetric.
+Thus there is an integral all-$X$ array $R_X$ with
+\[
+       Z^{(n)}-\bar Q+R_X\in \D_1(X_{n,\Q}).
+\]
+The weighted single-placement map from pure $X$ corrections
+$c_{ih}$ surjects onto $\D_1$: at any one original position and
+for each output coordinate, solve the rational linear system
+with the full-row-rank matrix $BD$ of weighted common spectator
+powers. Sum those one-position maps. Fix rational pure-$X$
+vectors $c_{ih}$ with weighted first coefficient precisely
+$Z^{(n)}-\bar Q+R_X$. This is rational linear algebra, not an
+integral inverse.
+
+For an integer scale $s>0$ put
+\[
+        \mu_i'=s^{-2}\mu_i,\quad
+        b_{ih}=s\bar x_{ih}+s^2w_i,\quad
+        c_{ih}'=s^2c_{ih}.
+\]
+Expand the numerator of \eqref{eq:family} before fixing $s$:
+\[
+       P_s(t)=\sum_i\mu_i'
+           \bigotimes_h(a_i+t b_{ih}+t^2c'_{ih}).
+\]
+Its constant coefficient vanishes by \eqref{eq:moment},
+and its first coefficient equals $F_{n,d}$ by \eqref{eq:dual}
+and the zero mean-corrected $X$ coefficient.
+The all-$X$ two-linear-insertion coefficient is still
+$\bar Q$, since the two factors of $s$ cancel the $s^{-2}$
+weight. Single insertions of $c'_{ih}$ contribute exactly
+$Z^{(n)}-\bar Q+R_X$. The mixed $X,Y$ quadratic terms gain
+one factor of $s$, and the two-$Y$ terms gain two.
+Therefore the $t^2$ coefficient is
+\[
+       Z^{(n)}+R_s,\qquad R_s=R_X+sR_{XY}+s^2R_{YY},
+\]
+with fixed rational arrays $R_{XY},R_{YY}$.
+
+For any $t$-degree $j\geq3$, every factor selection producing
+that degree contains at least $s^j$ before the weight:
+a linear insertion has at least $s^1$, a quadratic insertion
+has $s^2$, and a constant insertion has degree zero for both.
+The weight removes exactly $s^2$. Thus every $t^j$ coefficient
+for $j\geq3$ is a polynomial with rational coefficients in $s$,
+with no nonpositive powers of $s$ (indeed the least possible
+exponent is $j-2$). This counts also products involving the
+quadratic corrections; all terms through degree $2d$ are covered.
+
+Choose $s$ a fixed positive integer divisible by a common
+denominator of these finitely many rational coefficients,
+$R_{XY},R_{YY}$, the vectors $\bar x,w,c$, and the numbers
+$\mu_i^{-1}$. Then every higher coefficient, $R_s$,
+$b_{ih},c'_{ih}$ and $(\mu'_i)^{-1}=s^2\mu_i^{-1}$ is integral.
+Consequently $P_s(t)/t$ has the claimed exact polynomial value
+\[
+       F_{n,d}+t(Z^{(n)}+R_s)+t^2R_2(t)
+\]
+with integral $R_s,R_2$. Every compatible integer $M\geq2$ gives
+an integer tensor satisfying the congruence. Its displayed
+$r_n$ pure components are rational, with denominators dividing
+$CM$ for any common denominator $C$ of the fixed $\mu_i'$.
+For any prime dividing $M$, the singleton pivot of
+$F_{n,d}+MZ^{(n)}$ is triangular with diagonal entries $1$ by
+Lemma~\ref{lem:centroid}, even if the top does not vanish
+in that residue field. Thus the constructed tensor has rank
+exactly $r_n$ over $\Q$ (and over every characteristic-zero
+extension), so no component is redundant. Each factor is primitive
+at every prime dividing $M$, as it reduces to a primitive leading
+vector; its actual weighted term has pole depth
+$v_p(M)-v_p(\mu_i')$. This proves the all-compatible-modulus
+positive assertion with a single fixed rational expression.
+
+For the local positive assertion, choose an integral basis of the
+saturated integer lattice $L_2$. If $\Pi_2 Z$ is $p$-integral, the top has a representative
+in $\D_2(X)_{\Q_p}$ modulo the integer lattice. Express it using
+this basis and replace the scalar coefficients by elements
+of $\Z[1/p]$ with the same finite principal parts modulo $\Z_p$.
+The resulting rational $Z_0$ lies in $\D_2(X)$, differs from $Z$
+by an integral local array, and has no denominators away from $p$.
+Every $p^e$ with $p^e Z$ locally integral is a globally compatible
+modulus for $Z_0$. Apply the global construction to $Z_0$.
+This uses only a rational representative for a finite coset,
+not approximation of the exact moment equations by arbitrary
+rational decompositions. Together with the pointwise necessity,
+Theorem~\ref{thm:main} is proved.
+
+\section{The stable quotient}\label{sec:quotient}
+\subsection{An exact exterior criterion for arbitrary quartic tops}
+\begin{corollary}\label{cor:wedge}
+For $d=4$, the criterion \eqref{eq:criterion} is precisely
+\[
+       \pi_{\rm ext}(Z)\in\Lambda^4 X_m,\qquad
+       \pi_{\rm ext}(v_0\otimes v_1\otimes v_2\otimes v_3)
+               =v_0\wedge v_1\wedge v_2\wedge v_3 .
+\]
+The corresponding local integral test over $\Z_p$ is equivalent
+to geometric bounded-extra stable existence, and sufficiency is
+rational-split. No parity restriction on $Z$ is needed.
+\end{corollary}
+\begin{proof}
+When $d=4$, the symmetric spectator positions are a pair. Their
+allowed arrays span the symmetrized two-position words and
+equal-letter words (over $\Q$); taking all pairs gives the defining
+kernel of the rational exterior projection. Its integral version is
+a surjection $L\to\Lambda^4 X_m$ because all increasing basis wedges
+have ordered-word preimages; its kernel is saturated because the
+target is free. Thus its integral kernel equals $L_2$, and the
+quotient is the actual exterior lattice. The assertion follows
+from Theorem~\ref{thm:main} and applies equally after extension
+of the free quotient to $\Z_p$.
+\end{proof}
+
+\subsection{All orders: classical isotypic description}
+Let $W=X^{\otimes d}$ with the symmetric group acting by original
+slot permutations. For each spectator set $J$ of size $d-2$,
+write $S_J$ for the subgroup permuting those slots. By the
+characteristic-zero common-power span,
+\begin{equation}
+       \D_2(X)=\sum_{|J|=d-2} W^{S_J}.\label{eq:fixed}
+\end{equation}
+The subgroups in \eqref{eq:fixed} are conjugate. The rational
+$S_d$-module $W$ is semisimple, with irreducibles the classical
+Specht modules $S^\lambda$. Iterating the characteristic-zero
+branching rule twice, the trivial representation of $S_{d-2}$
+occurs in $S^\lambda$ on restriction if and only if the row
+diagram $(d-2)$ is contained in $\lambda$, equivalently
+$\lambda_1\geq d-2$. Indeed two removable boxes must leave
+that row, and such a corner deletion chain exists whenever the
+row is contained. If the fixed-space is nonzero, its $S_d$-span
+is the full irreducible, with the full multiplicity space in
+the isotypic component. If zero, every conjugate fixed-space is
+zero. Thus $\D_2$ is the sum of exactly the isotypics with
+$\lambda_1\geq d-2$, and $W/\D_2$ the sum of the remaining
+isotypics.
+
+The occurring partitions are exactly those with at most $m$
+rows, as also follows from Schur--Weyl duality. One elementary
+Specht argument is to choose a word constant in tableau rows
+and distinct between rows, whose permutation module contains
+the nonzero polytabloid submodule. For too many rows the first
+column alternation kills the whole $m$-letter word tensor
+space, yet acts nontrivially on the column-alternating
+polytabloid in the corresponding Specht module. This excludes
+that Specht type. We have used only the classical
+characteristic-zero theory \cite{etingof,ellers}.
+The free integral quotient is \emph{not} asserted to decompose by
+modular reductions of rational idempotents.
+
+As a consequence the quotient is zero precisely when no
+partition of $d$ fits in a rectangle with $m$ rows and $d-3$
+columns:
+\begin{equation}
+                        d>m(d-3).\label{eq:regime}
+\end{equation}
+
+\subsection{Saturated integral dual and primitive counterexamples}
+Use the actual word pairing with $(X_m^*)^{\otimes d}$
+and let $N$ be the integral annihilator of $\D_2(X)$.
+A set of its defining equations is directly given by
+\eqref{eq:fixed}: fix two distinguished positions and their labels,
+fix a spectator multiset in the other positions, and require the
+sum of dual coefficients of all distinct words in that orbit to
+vanish. Since $L_2$ is saturated, $N$ is the dual of
+$L/L_2$. Thus the test on $Z$ is integrality of $f(Z)$ for a
+basis of $N$.
+
+A more structured generating rule, interpreted with saturation,
+is available. Partition the $d$ original positions into at most
+$d-3$ nonempty groups. In each group take an unnormalized
+alternating covector determinant of that number of positions,
+and form their product distributed in the original slots.
+Every spectator set contains two positions in the same group
+by pigeonhole. Their swap fixes a spectator-symmetric array
+and negates this covector product, so the product annihilates
+$\D_2$ in characteristic zero. Let $N_{\rm col}$ be the lattice
+spanned by these products of coordinate covectors.
+Then
+\begin{equation}
+       N=(N_{\rm col}\otimes\Q)\cap (X_m^*)^{\otimes d}.
+       \label{eq:dual_saturation}
+\end{equation}
+Indeed for each surviving Specht type $\lambda_1\leq d-3$
+the groups given by its tableau columns are permitted.
+The product of their signed permutation sums on the full dual
+word space has image spanned by exactly the determinant products
+for those groups. It acts nontrivially on $S^\lambda$ by
+the column-alternating polytabloid, since group orders are
+nonzero in characteristic zero. On the whole isotypic component
+its image includes the full multiplicity space tensored with a
+nonzero subspace of the Specht module. Conjugating these groups
+under all original-slot permutations spans the entire surviving
+isotypic component. This accounts for every quotient type
+from \eqref{eq:fixed}. The rational spans are equal, and
+taking the integer intersection proves \eqref{eq:dual_saturation}.
+No claim of unsaturated integer generation or modular semisimplicity
+is needed.
+
+\begin{corollary}[Universal and obstructed regimes]\label{cor:regime}
+All scaled tops have stable rational-split bounded-denominator lifts
+if and only if \eqref{eq:regime} holds. If $d\leq m(d-3)$,
+there are explicit single-word scaled tops $Z=E/p$ at every prime $p$
+with no bounded-extra stable lift, even of geometric ordinary rank,
+in any fixed enlargement. At every compatible local precision $p^e$
+of any rank-sized representative some actual component has
+$u_i\geq 2e+1$.
+\end{corollary}
+\begin{proof}
+When the quotient is zero the assertion follows from
+Theorem~\ref{thm:main}. Otherwise partition the $d$ slots
+into at most $d-3$ groups, each with at most $m$ positions;
+this is possible by the reverse inequality in \eqref{eq:regime}.
+In a group of size $s$ use the determinant of coordinate covectors
+$x_1^*,\ldots,x_s^*$. Their product $f$ is primitive, belongs
+to $N$ by the pigeonhole argument, and is $+1$ on a single
+coordinate word $E$ with increasing labels within each group.
+For $Z=E/p$, $f(Z)=1/p$. The integral quotient pole is $H_2=1$:
+it is at most $1$ by $pZ$ integral and at least $1$ by the
+integral functional $f$. Apply Theorem~\ref{thm:negative}.
+\end{proof}
+For example all tops are stably liftable for $d=3$, for
+$d=4,m\leq3$, and for $d=5,m\leq2$.
+At $d=6,m=2$, the three alternating pairs $(0,1),(2,3),(4,5)$
+detect the word $121212$. For all $d\geq6$ and $m=2$,
+consecutive pairs and at most one singleton give the same
+primitive obstruction. Thus the distinction exists even for
+a binary small-factor alphabet. These examples need not pass
+every other rank test; no unrestricted rank or border-rank
+nonexistence is being inferred.
+
+\section{All-order binary exterior parity}\label{sec:parity}
+For $d\geq4$ and $m\geq d$, take $\omega\in\Lambda^d(\F_2^m)$.
+For each size-$d$ coordinate support $I$ with exterior coefficient
+one, define $P_\omega$ to be one on odd permutations of the
+increasing word on $I$, zero on even permutations, and zero on
+all other multisets and repeated-letter words.
+The scaled top $Z=P_\omega/2$ satisfies \eqref{eq:criterion}.
+Indeed on such a distinct-word orbit, the odd-permutation indicator
+is congruent modulo two to the integer inversion count.
+For each pair of positions $h<k$ and each two labels $i>j$
+in $I$, the particular inversion indicator places $x_i,x_j$ in
+those positions and the distinct-word symmetric array on the
+other labels in the spectators. The latter lies in the common
+power span; explicitly for $J=I\setminus\{i,j\}$ it is
+\[
+      \sum_{U\subseteq J}(-1)^{d-2-|U|}
+            \left(\sum_{u\in U}x_u\right)^{\otimes(d-2)}.
+\]
+Inclusion-exclusion leaves exactly the words using every complementary
+label once. Thus the sum of the inversion indicators is an integral
+array in $\D_2$ congruent modulo two to $P_\omega$, so $P_\omega/2$
+is in $\D_2+L$.
+
+\begin{corollary}
+Every binary exterior parity class, in every order $d\geq4$,
+has a fixed finite enlargement and a single rational length-$r_n$
+formula as in Theorem~\ref{thm:main} producing integer representatives
+of
+\[
+                   F_{n,d}+(M/2)P_\omega^{(n)}
+                    \pmod M
+\]
+for every even $M\geq2$. Rank is exactly $r_n$ over $\Q$.
+All extra component depths at each prime are bounded independently
+of $M$. At odd moduli there is no nonzero binary parity torsion
+target in this convention; the zero twist uses $Z=0$.
+\end{corollary}
+
+The parity existence statement is genuinely all-order and
+rational-split, but may require considerable stabilization.
+It does not say every fixed-dimensional parity class has an
+$,r_m$-term rational lift. For an arbitrary scaled top not in
+the stable second-jet coset, the pointwise negative result
+forces extra growth rather than allowing a bounded-pole explanation.
+The exterior parity target is special: it satisfies the linear
+test even in orders and dimensions where some single-word twists do
+not.
+
+\section{The fixed-ambient quadratic frame obstruction}
+The stable criterion need not be a fixed-ambient criterion. We now
+prove this distinction for arbitrary scaled tops in the positive
+second-jet span, not just for a selected interpolation design.
+The negative condition here may have $\Pi_2 Z=0$, so it is not the
+linear pole gap of Theorem~\ref{thm:negative}.
+
+For $m\leq n$ put
+\[
+ E_m=\D_2(X_m\otimes\Q)/\D_1(X_m\otimes\Q),\qquad
+ \Lambda_m=L_2/L_1,\qquad e_m=\dim_\Q E_m .
+\]
+The coordinate projection $X_n\to X_m$ in all original slots induces
+an integral linear map $E_n\to E_m$. Both $L_j$ are saturated
+in $L$; $\Lambda_m$ is a primitive sublattice of $L/L_1$ because
+the further quotient $L/L_2$ is free.
+
+\subsection{A necessary field frame from an actual bounded sequence}
+\begin{lemma}\label{lem:necessary_frame}
+Fix $n$ and an all-$X$ scaled top $Z^{(n)}$.
+If actual local geometric rank-$r_n$ representatives exist for
+arbitrarily high $e$ with uniformly bounded extra depths, there
+exist over some finite valued extension of $\Q_p$ a field moment
+frame $(a,\mu)$ with
+\begin{equation}
+ \sum_i\mu_i a_i^{\otimes d}=0,\qquad
+ \rk B=q_n,\qquad BD W^{\mathsf T}=I_{q_n},
+ \label{eq:frame_necessary}
+\end{equation}
+and fully symmetric $d$-moments $S_h$, $h=1,\ldots,d-1$.
+Here $D=\operatorname{diag}(\mu)$, $B_i=a_i^{\otimes(d-1)}$
+in the symmetric word coordinates, and $W$ is any right-inverse
+matrix as in \eqref{eq:frame_necessary}. The all-$X$ quadratic
+array
+\begin{equation}
+ Q(a,\mu,S)=\sum_i\mu_i\sum_{1\leq h<k\leq d-1}
+                  E_{hk}(S_h w_i,S_k w_i;a_i)
+ \label{eq:quadratic_map}
+\end{equation}
+is congruent to $Z^{(n)}$ in the full integral first-jet quotient.
+Its class is independent of the chosen right inverse.
+\end{lemma}
+\begin{proof}
+We first justify a common compact field for a bounded sequence.
+The geometric $r_n$ weighted pure components of each such tensor
+are unique up to ordering: every slot's factor columns form a
+basis by the singleton pivot; the complementary contraction into
+two slots has image spanned by the $r_n$ matched pure products
+of those two bases. (The product vectors in the other slots
+are independent by contracting any one of them.) In that image
+the only rank-one lines are the matched lines, since in the two
+bases the span consists of diagonal matrices. Selecting each
+such pair of factor lines and applying the corresponding dual
+covectors recovers its actual full weighted component.
+Galois therefore permutes the $r_n$ component arrays. An
+individual component's entry field over $\Q_p$ has degree the
+size of its orbit, at most $r_n$. The classical finiteness of
+finite extensions of a local field of bounded degree
+(\cite{krasner}) puts all these fields, with their embeddings
+in a fixed $\overline{\Q}_p$, inside one finite extension $K$,
+by taking the compositum of their finitely many normal closures.
+The primitive factor normalization of Lemma~\ref{lem:primitive}
+uses one unit coordinate made $1$ in every slot of a term.
+Its weight and all factor ratios lie in that component's entry
+field: the weight is the all-pivot entry, and each ratio is the
+corresponding one-changed-index entry divided by this entry.
+Hence the common-center data live in $K$ for the whole sequence.
+
+At each $t=p^e$ use \eqref{eq:common} and write
+$\mu_i(t)=t\lambda_i(t)$. The $a_i(t)$ and $b_{ih}(t)$ lie in the
+compact integer ring, and the $\mu_i(t)$ lie in a fixed compact
+nonzero valuation annulus by bounded extra depths and
+Lemma~\ref{lem:primitive}. Along a subsequence they converge to
+$a_i,b_{ih},\mu_i$, with weights nonzero and leaders primitive.
+For each $t$, expand
+\[
+ \begin{aligned}
+ T_t&=t^{-1} W_0(t)+W_1(t)+tW_2(t)+\cdots+t^{d-1}W_d(t),\\
+ \sum_i\mu_i(t)\bigotimes_h(a_i(t)+s b_{ih}(t))
+       &=\sum_{j=0}^d s^j W_j(t).
+ \end{aligned}
+\]
+The $W_j(t)$ are bounded. Multiplication by $t$ and passage to
+the limit give $W_0=0$. In the one-$Y$ block at any fixed slot,
+$W_0$ is zero and the higher terms vanish in the limit, so its
+$W_1$ is exactly the canonical block of $F_{n,d}$.
+In particular the $Y$ transfers in position zero give a right
+inverse $BDW^{\mathsf T}=I$. Applying an original-slot permutation
+difference to the all-$X$ block kills $W_0(t)$ and the limiting top
+of $T_t$ is zero. Hence the all-$X$ $W_1$ is fully symmetric.
+Modulo the saturated first-jet quotient its constant and first
+coefficients are killed identically; dividing by $t$ and
+passing to the limit proves
+$\Pi_1(W_{2,X}-Z^{(n)})$ integral.
+
+Write $x_{ih}$ for the $X$ part of $b_{ih}$. Subtract the
+same $x_{i0}$ from each $x_{ih}$, to put $x_{i0}=0$.
+The difference of the quadratic terms lies in $\D_1$: one
+common replacement summed over all slots complementary to a
+fixed old transfer is symmetric in those spectators, and two
+common replacements give a fully symmetric array. The sum of
+first $X$ moments remains symmetric.
+To see individual full symmetry, before subtraction let $U_h$
+be the symmetric-spectator moment oriented with its distinguished
+coordinate at position zero, and let $P_h=(0,h)$, with
+$P_0=I$. The actual first coefficient is $\sum_h P_h U_h$.
+For $h\ne0$, applying $P_h$ fixes all other summands and symmetry
+gives $(1-P_h)(U_h-U_0)=0$. The difference is already symmetric
+in the other positions, hence fully symmetric; after subtraction
+it is the individual moment $S_h$.
+
+The leading matrix $A$ of the $a_i$ has rank $n$, since otherwise
+a nonzero degree-one equation times a degree-$(d-2)$ polynomial
+would annihilate the full symmetric evaluator columns of $B$.
+The zero $d$-moment gives $BD A^{\mathsf T}=0$, and
+$r_n=q_n+n$ implies $\ker(BD)=\operatorname{im} A^{\mathsf T}$.
+Canonical transfers $S_hw_i$ have moment $S_h$ by
+\eqref{eq:transfer}. The difference from any other transfers of
+the same moments is therefore node-linear, of the form $L_h a_i$.
+In each pair, one such replacement produces the array obtained
+by applying $L_h$ in that position to the other slot's fully
+symmetric moment, killed by $\Pi_1$. The double replacement
+applies two maps to $W_0=0$. Thus replacing every transfer by
+$S_hw_i$ preserves the projected quadratic coefficient.
+Two chosen right inverses also differ by one node-linear map,
+so their projected coefficients agree. This proves the lemma.
+\end{proof}
+
+\subsection{A homogeneous identity on every chart}
+For fixed $d,n$ use the parameter upper bound
+\begin{equation}
+ P_d(n)=(n+1)r_n+(d-1)\binom{n+d-1}{d}.
+ \label{eq:param_count}
+\end{equation}
+It counts all leading-vector entries, weights and symmetric
+moment entries, ignoring redundancies and relations. Crucially
+it does not count an independent $W$. For any choice $I$ of $q_n$
+columns with $(BD)_I$ invertible, set $W^{\mathsf T}$ equal to
+$(BD)_I^{-1}$ in those rows and zero elsewhere. By
+Lemma~\ref{lem:necessary_frame} this choice leaves the top
+quotient unchanged for every actual frame.
+
+Even \emph{drop} the constant-moment equation for the parameter
+bound. Formula \eqref{eq:quadratic_map}, with this chosen pivot
+inverse, remains a sum of two-special-slot products and takes
+values in $\D_2$. Project it to $E_m$ and choose an integral
+basis of $\Lambda_m$ for coordinates. They are $e_m$ rational
+functions of at most $P_d(n)$ independent variables over $\Q$.
+If $e_m>P_d(n)$, algebraic dependence gives a nonzero
+polynomial relation over $\Q$ on each nonempty pivot chart.
+The rational function identity, after denominator clearing, is
+valid over every characteristic-zero extension wherever the
+pivot is invertible. There is no inference from field dimension
+alone to an open arithmetic coset.
+
+The relation can be chosen homogeneous: multiplying every
+weight by one indeterminate nonzero scalar $c$ scales the chosen
+right inverse by $c^{-1}$ and the quadratic array by $c^{-1}$.
+Substitute this into the relation and compare distinct powers
+of $c$. Every homogeneous component is itself a relation, so
+choose a nonzero one (positive degree). The product over the
+finite pivot list gives one nonzero homogeneous polynomial
+annihilating every projected quadratic signature in ambient
+$n$. This construction makes no rationality assumption on the
+field of the frame.
+
+\begin{theorem}[Fixed versus stable separation]\label{thm:separation}
+Suppose $d\geq4$ and $m\leq N$ satisfy $e_m>P_d(N)$.
+There is an integral tensor direction $z\in L_2$ such that for
+every prime $p$, for all sufficiently large integers $H$,
+$Z=p^{-H}z$ has the stable rational-split lifts of
+Theorem~\ref{thm:main}, yet admits no bounded-extra geometric
+ordinary rank-sized sequence at that prime in any fixed
+ambient $m\leq n\leq N$.
+\end{theorem}
+\begin{proof}
+The parameter bound is nondecreasing in $n$. Multiply the nonzero
+homogeneous chart relations just proved over all $m\leq n\leq N$
+and clear coefficient denominators. This gives a nonzero
+homogeneous polynomial $f$ with integer coefficients on the
+coordinates of $\Lambda_m$, vanishing on all projected
+quadratic images of these actual field frames. Choose
+$\bar z\in\Lambda_m$ with $f(\bar z)\ne0$ (integer lattice points
+are Zariski dense), and lift it to $z\in L_2$.
+Then $p^{-H}z\in\D_2$ over $\Q$, so the stable positive
+theorem applies at all compatible moduli.
+
+Take $H>v_p(f(\bar z))$. If a bounded-extra local sequence
+exists in some indicated ambient, Lemma~\ref{lem:necessary_frame}
+and projection to $m$ give a field signature $q\in E_m\otimes K$
+with $q-p^{-H}\bar z\in\Lambda_m\otimes\OO_K$; here the
+integral first quotient restricts to exactly that lattice,
+by its saturation observed above. In particular
+$p^Hq\equiv\bar z\pmod{p^H}$ in the integral quotient. Since
+$f$ is homogeneous and $f(q)=0$, $f(p^Hq)=0$, but integer
+polynomial coefficients force
+$f(\bar z)\equiv0\pmod{p^H\OO_K}$, contradicting the chosen $H$.
+This argument is valid also for ramified $K$ with $v(p)=1$.
+\end{proof}
+Any integer direction outside the proper algebraic zero locus
+used in this proof works with sufficiently large $H$; the assertion
+does not claim a prescribed small-denominator parity class is
+excluded. No extra-depth divergence \emph{rate} is given here.
+
+\subsection{The separation occurs in every order}
+On the coordinate block of any all-distinct multiset of $d$ labels,
+the ordered word space is a regular representation of $S_d$.
+The direct-sum blocks respect symmetric invariance. The same
+branching argument as in \eqref{eq:fixed}, using $S_{d-1}$,
+shows that $\D_1$ has isotypics with $\lambda_1\geq d-1$.
+Thus on each distinct-word block the quotient $\D_2/\D_1$
+contains exactly the two isotypics with shapes $(d-2,2)$
+and $(d-2,1,1)$, of dimensions the squares of their Specht
+dimensions. The latter dimensions are $d(d-3)/2$ and
+$(d-1)(d-2)/2$: choose the two increasing lower-row labels
+from $\{2,\ldots,d\}$ (for shape $(d-2,2)$ exactly the
+pair $\{2,3\}$ violates the second column).
+Consequently, for $m\geq d$,
+\[
+ e_m\geq L_d\binom md,\qquad
+ L_d=\left(\frac{d(d-3)}2\right)^2
+       +\left(\frac{(d-1)(d-2)}2\right)^2.
+\]
+This is a lower bound and does not count repeated-symbol blocks.
+For every fixed $d\geq4$, $L_d>2d-1$, since $L_4=13$ and for
+$d\geq5$ the first squared term alone is at least $d^2$.
+From \eqref{eq:param_count},
+$P_d(n)=(2d-1)n^d/d!+O_d(n^{d-1})$.
+Thus $e_m>P_d(m)$ for every sufficiently large $m$,
+in every fixed order $d\geq4$. More generally any fixed
+$\alpha\geq1$ with $\alpha^d(2d-1)<L_d$ gives the
+hypothesis with $N=\lfloor\alpha m\rfloor$ for sufficiently large
+$m$. In particular genuine enlargement is necessary for
+universal bounded-extra scaled-top lifting, even though the positive
+stable second-jet criterion holds for all the targets just
+constructed. This is a qualitative range separation, not an
+optimal stabilization dimension or a lower bound on unrestricted
+ordinary or border rank.
+
+\section{Context, verification and limits}
+The arithmetic tensor geometry question studies integer corrections to
+tensor arrays with actual ordinary or geometric border rank constraints
+\cite{atg}; here we restrict to ordinary rank sized by the singleton
+pivot, fixed scaled tops, and a uniform component denominator condition.
+Our result is not an estimate of the correction-array norm from that
+framework.
+
+The underlying full Perazzo tensors, their field centroids and
+geometric first- and second-order decompositions have substantial
+prior art. Kassabov--Landsberg--Souza--Speegle
+\cite[Prop.~2.10, Thm.~2.11, Rem.~6.4, Sec.~7]{klss}
+give big-centroid tensors, the invariance under all-small-space top
+addition and several field degeneration constructions; no field centroid
+or minimal border-rank priority is claimed here. The classical
+Perazzo Cauchy-star symmetric moment identity and first-order degeneration
+are recorded in \cite[Sec.~J.4, equations (S33)--(S38)]{epoch};
+its Sec.~I.1.1 also describes the ordinary coefficient-level second-order
+residual method, distinguishing a particular ansatz obstruction from a
+global rank theorem. The symmetric-group computations used above are
+classical Schur--Weyl and Young branching/polytabloid theory
+\cite[Secs.~4.18--4.19]{etingof}, \cite[Secs.~1--2]{ellers}.
+
+The specific contribution here is the stable arithmetic mechanism:
+exactly isolate arbitrary paired original-slot products within one
+rational rank-sized frame, transport them modulo the integer lattice
+using an invertible rational map, and preserve the quadratic coefficient
+under fixed global clearing so that every compatible modulus has actual
+rational factors. The converse uses the full-ring projector residue and
+the saturated quotient rather than compactness of a prescribed ansatz.
+Neither the basic Cauchy identity, centroid dictionary, coefficient
+expansion nor the representation-theoretic ingredients alone give the
+stated stable lifting classification.
+
+As an ancillary check, exact rational arithmetic independently
+replays the two-active-block isolation at $n=6$ for $d=3,4,5$,
+checking all $216$, $1296$, $7776$ original top coordinates,
+respectively. A small $n=3,d=4$ instance uses a singular rank-two
+target map, the invertible integral-error perturbation, primitive
+leading factors and an exact rational second correction, and checks
+every one of the $13^4=28561$ original entries at each compatible
+modulus $M=2,6$. These finite checks are supplemental and not the
+basis of the general proofs. The rational construction is not intended
+to optimize dimensions or coefficient heights and no numerical search
+is required. 
+
+The principal remaining distinction is between the stable bounded-pole
+class and arbitrary rank-lifting with unbounded extra cost. A negative
+second-jet coset gives the linear pole gap, not an exclusion of such
+unbounded solutions or of border rank. Conversely finite enlargement
+and rational splitting do not give a construction in the original
+ambient for all targets. The positive and negative theorems leave
+those questions separate.
+
+\section*{Research provenance}
+These mathematical research notes were prepared primarily with generative AI.
+They have not undergone human peer review. No claim of human proof
+verification, formal certification, or priority is made.
+
+\begin{thebibliography}{9}
+\bibitem{atg}
+OpenAI, \emph{Arithmetic tensor geometry}, 2026, December 9 version.
+\href{https://mathcommunity.github.io/oai-math-revised/papers/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{Primary PDF}.
+\bibitem{klss}
+M. Kassabov, J.~M. Landsberg, V. Souza and P. Speegle,
+\emph{Disjoint and nearly disjoint sums of matrix multiplication
+tensors and their centroids}, arXiv:2608.27434v1 (2026).
+\url{https://arxiv.org/abs/2608.27434v1}.
+\bibitem{epoch}
+B. Guo, A. Mo, R. Li, X. Deng, Y. Li, Y. Fei and G. Su,
+\emph{EPOCH: Reliable Discovery through Evidence-Governed Search},
+arXiv:2610.06986v2 (2026).
+\url{https://arxiv.org/abs/2610.06986v2}.
+\bibitem{krasner}
+S. Pauli and X.-F. Roblot, \emph{On the computation of all extensions of a $p$-adic
+field of a given degree}, Math. Comp. 70 (2001), 1641--1659.
+\href{https://math.univ-lyon1.fr/~roblot/resources/krasner.pdf}{Author PDF}.
+\bibitem{etingof}
+P. Etingof et al., \emph{Introduction to representation theory},
+arXiv:0901.0827v5, Secs.~4.18--4.19.
+\url{https://arxiv.org/abs/0901.0827v5}.
+\bibitem{ellers}
+H. Ellers and J. Murray, \emph{Branching rules for Specht modules},
+Secs.~1--2.
+\href{https://archive.maths.nuim.ie/staff/jmurray/Preprints/branch.pdf}{Author manuscript}.
+\end{thebibliography}
+\end{document}

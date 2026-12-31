@@ -1,0 +1,1242 @@
+% Research snapshot, 31 December 2026.
+% Prepared primarily using generative AI for independent inspection.
+% Not human-peer-reviewed. No priority or human authorship attestation claim.
+% See INDEX.md for assumptions, overlap, and supersession status.
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=26mm,top=26mm,bottom=26mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr}
+\definecolor{ink}{RGB}{25,62,80}
+\definecolor{linkblue}{RGB}{13,83,111}
+\usepackage[colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue,
+ pdftitle={Hodge cocharacters from reciprocity over the original field},pdfauthor={}]{hyperref}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\parskip}{1.5pt}
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Hodge cocharacters and reciprocity}}
+\fancyhead[R]{\small\color{ink}Working paper \enspace / \enspace \thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\qbar}{\overline{\Q}}
+\newcommand{\QCM}{\Q^{\mathrm{CM}}}
+\newcommand{\Fr}{\mathrm{Fr}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Gal}{\mathrm{Gal}}
+\newcommand{\Nm}{\mathrm N}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\HT}{\mathrm{HT}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\Rep}{\operatorname{Rep}}
+\newcommand{\RR}{\mathsf R}
+\newcommand{\Arch}{\mathsf H}
+\newcommand{\MT}{\mathsf T}
+\newcommand{\cW}{\mathcal W}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\small\color{ink}\textsc{Arithmetic geometry}\hfill Working manuscript}
+\par\smallskip\noindent{\color{ink}\rule{\linewidth}{0.6pt}}
+\begin{center}
+{\LARGE\bfseries\color{ink} Hodge cocharacters from reciprocity\\[3pt]
+over the original field\par}
+\vspace{5pt}
+{\large Near-density-one markers and local coefficient rigidity\par}
+\end{center}
+
+\begin{abstract}
+Assume classical cuspidal reciprocity over a number field
+$K$ for specified genuine pure tensor words with auxiliary
+Artin factors. On the actual connectedness field $L$,
+the resulting connected labels can initially be aligned
+without labelled Hodge--Tate compatibility. We prove a
+conditional passage to full labelled Hodge cocharacters over
+arbitrary $L/K$, without reciprocity over $L$.
+An Artin marker with a full regular permutation module
+separates the relevant Frobenius cycles outside a Chebotarev
+set of arbitrarily small density. This gives comparison of
+actual auxiliary inductions even with only cofinite
+original-base matching. Additional actual archimedean
+reciprocity for pure Hecke-induced words recovers the orbit
+of the \emph{whole} Hodge cocharacter under
+$\Gal(L/K(L\cap\QCM))$. Intrinsically Hodge-compatible pure
+auxiliary systems cannot distinguish more by their shifts.
+Nevertheless this apparent ambiguity disappears:
+local coefficient conjugation at suitably chosen coefficient
+primes makes each element fix some point of the common
+orbit, and the finite transitive-action derangement argument
+forces that orbit to be a singleton. Exact retained-good reciprocity consequently gives
+labelled weakly compatible connected rows, subject to
+availability at all coefficient places and the usual
+geometric local crystallinity condition; the cofinite version yields the
+same labelled Hodge conclusion without asserting exact
+good-place compatibility.
+\end{abstract}
+
+\section{The question, input, and conclusion}
+
+An actual irreducible constituent of a tensor word in a
+compatible family at one coefficient prime need not have
+already been constructed as a labelled weakly compatible
+system. Matching whole cohomology polynomials is not this
+construction. The coefficient field and Hodge descent
+results of Patrikis--Taylor \cite{PT}, Lemmas~1.1--1.2, apply
+to an \emph{already} labelled weakly compatible system.
+Here the latter property is an output, conditional on
+specified actual reciprocal probes over the original field.
+
+Fix $\qbar\subset\C$. Denote by $\QCM$ the compositum of all
+CM number fields in $\qbar$. It is the union of the finite
+normal CM fields, and contains all totally real number fields.
+For a number field $J\subset\qbar$ put
+\[
+             S_J=J\cap\QCM .
+\]
+This is the maximal CM subfield if one exists, and otherwise
+the maximal totally real subfield.
+
+Let $K$ be a number field, and let $(M_i)_i$ be a finite
+tuple of semisimple, absolutely pure compatible families.
+Each has common good Frobenius polynomials, a finite
+ramification support, and actual de Rham realizations
+above its coefficient characteristic. We take actual realizations at all rational coefficient
+primes outside at most a fixed finite set, with all
+relevant coefficient places and comparison embeddings;
+when asserting a standard weakly compatible system we
+require every coefficient place. Write
+\[
+ V=\bigoplus_i M_i,\qquad n=\dim V>0 .
+\]
+The families may have different integer pure weights.
+A pure word is a tensor word in the original $M_i$,
+their duals, and the unit, allowing direct sums of the
+same pure weight. Each such word has actual pure
+constituents; its weights at all embeddings are bounded
+by those of the enclosing geometric word. We assume a
+common bounded Hodge--Tate interval for $V$, and hence
+for each fixed word. The whole $V$ is faithful on its
+actual algebraic monodromy group.
+
+Let $E_0$ be a common field of good coefficients of $V$.
+We choose $E_0\subset\QCM$, e.g. the field generated by
+the common good polynomials themselves; this is possible by
+absolute purity (Lemma~\ref{lem:cm}). In particular rational
+geometric input permits $E_0=\Q$. Comparison embeddings are designated over $E_0$ throughout;
+we use the same designated embedding for each $M_i$ and
+choose all their actual coefficient realizations indexed
+by that comparison. If a reciprocal
+hypothesis was promised only for comparisons fixing an
+artificially enlarged non-CM coefficient field, we require
+the extension of that hypothesis to comparisons fixing
+the intrinsic $E_0$; it is not automatic from the smaller
+collection of comparisons.
+
+Write $L/K$ for the common actual connectedness extension
+and $\Gamma=\Gal(L/K)$. This is the field where the actual
+algebraic monodromy becomes connected; the independence
+of the field may be taken as a standard connectedness
+input for compatible systems \cite{Serre,LP}.
+Over $L$, the actual image on $V$ is Zariski dense in a
+connected reductive group $H$ in each comparison. Every
+simple algebraic $H$-type occurs in the restriction of a
+pure word. We use the following two kinds of \emph{actual}
+original-base reciprocal hypotheses.
+
+\begin{itemize}
+\item[($\MT$)] For a pure word $M$ and any finite-order
+one-dimensional character $\chi$ of $G_L$, every actual
+absolute constituent of
+$M\otimes\Ind_{G_L}^{G_K}\chi$ at each comparison
+has a unitary cuspidal counterpart over $K$, with
+matching spectra at almost all finite places.
+The arithmetic spectra are divided by $q_v^{w/2}$,
+with $q_v=\Nm v$ and the common pure weight $w$, to
+obtain normalized Satake spectra. We do not assume that
+mere matching creates these actual constituents or cusps.
+The stronger $\MT^+$ requires the matching at every
+retained good place, outside the coefficient characteristic.
+
+\item[($\Arch$)] Take a finite normal CM field $C/\Q$
+containing $S_L$, and set $E=LC$. For a pure word $M$,
+take a pure algebraic weight-zero Hecke character of
+$C$ whose labelled Hodge weights are separated as in
+Lemma~\ref{lem:tag}, and let $\beta$ be its norm pullback
+to $E$. Assume actual cuspidal reciprocity for the absolute
+constituents of
+\[
+              M\otimes\Ind_{G_E}^{G_K}\beta
+\]
+at each comparison: cofinite good spectra in the same
+arithmetic normalization, and additionally the actual
+labelled archimedean Hodge--Tate clause.
+It suffices to take the finitely many words needed for
+the separating characters \emph{and their moment-inversion
+tensor products}, and a sufficiently widely spaced $\beta$
+for them. We state it for arbitrary fixed words for clarity.
+These are further genuine pure objects. If a geometric
+reciprocity conjecture is formulated on a narrower domain,
+these precise pure induced probes must be assumed explicitly.
+\end{itemize}
+
+Here the actual rank-one Galois realizations of algebraic
+Hecke characters are the classical ones; their known
+labelled weights and cofinite good polynomials are
+re-embedded consistently in each coefficient realization.
+Neither hypothesis imposes a uniform conductor bound on
+moving tags. In particular $\Arch$ is not a consequence
+we assert from good-only matching.
+No reciprocity over $L$ is assumed.
+
+Under $\MT$ we use the coherent connected row labels and
+marked $\Gamma$ outer action of the original-base connected
+diagram in \cite{Connected}. This compares actual simple
+types by their marked inductions over $K$ and overlapping
+split-place witnesses. The based tensor semiring and
+faithful $V$ identify the connected reductive group and its
+marked outer actions (cf.\ \cite{KLV}).
+The stronger $\MT^+$ in that construction gives exact
+retained-good Frobenius polynomials and one finite
+all-depth row coefficient field, not an archimedean
+assertion. We recall the marker argument needed here in
+Section~\ref{sec:density}; the actual coherent labels, not
+just a group isomorphism without designated rows, are
+essential.
+
+For an embedding $s:L\to\qbar$ and a comparison
+$\iota:\overline{\Q}_p\cong\C$, write $H_s(W)$ for
+the actual labelled Hodge--Tate multiset of the row $W$ in
+that comparison (local embedding $\iota^{-1}s$).
+The corresponding tensor grading yields an actual Hodge
+cocharacter $\mu_s:\Gm\to H$, up to $H$-conjugacy, with
+\[
+       \chi_W(\mu_s(X))=\sum_{h\in H_s(W)} X^h .
+\]
+Indeed the Hodge--Tate grading is a tensor functor on the
+actual de Rham tensor category; identifying its underlying
+fibre functor with the usual one over an algebraically
+closed field gives this cocharacter. Equivalently the
+graded fibre functor preserves every actual tensor invariant
+defining $H$. This uses actual all-depth tensor functoriality,
+not a conjectural identification with a motivic
+Mumford--Tate group.
+
+\begin{theorem}[Original-base Hodge comparison]\label{thm:main}
+Under the preceding hypotheses $\MT$ and $\Arch$,
+the actual Hodge cocharacter classes of the canonically
+matched connected diagram over $L$ agree at every
+labelled embedding $s$, in every comparison. In particular
+all irreducible rows at every tensor depth have common
+labelled Hodge--Tate multisets.
+
+If also $\MT^+$ holds, actual realizations are available at
+\emph{all} finite coefficient places and all their comparisons,
+and the geometric rows are crystalline off a common finite
+bad set above the coefficient characteristic, these actual
+connected rows form labelled weakly compatible systems in
+the usual sense of \cite[Section~5.1]{BLGGT}, with the
+common exact good polynomials and a finite all-depth
+coefficient field from \cite{Connected} (enlarge the label-indexing field to
+contain the normal closure of $L$ if desired, separately from
+the intrinsic field of good coefficients). With only cofinite
+coefficient-place availability, all conclusions concern the
+supplied realizations. No exact-good assertion is made from
+cofinite $\MT$ alone.
+\end{theorem}
+
+The important point is that $L$ need not be CM, totally
+real, or equal to $K S_L$. The proof has two distinct steps.
+First, original-base induced Hodge probes recover a
+common orbit under $\Gal(L/K S_L)$; by classical
+CM descent, intrinsically labelled pure auxiliary probes
+cannot distinguish more by that shift measurement.
+Second, actual local coefficient conjugation at varying
+rational primes makes this orbit a singleton. This is
+additional arithmetic information, not a more powerful
+archimedean shift. The proof does not construct
+counterexamples to compatibility from arbitrary
+permutations of multiset labels.
+
+\section{Near-density-one Artin markers}\label{sec:density}
+
+The usual split witnesses for free-orbit markers give
+positive-density comparisons of connected labels.
+This by itself is not ordinary strong multiplicity one.
+The following refinement supplies comparisons on sets
+of density arbitrarily close to one, over $K$ and
+simultaneously at all places of $L$ above each retained
+prime. It is useful because the additional Hodge probes
+need not be irreducible after tensoring with a connected
+row.
+
+\begin{proposition}[Controlling collisions on every Frobenius coset]
+\label{prop:density}
+Fix a finite list of actual canonically matched simple
+$H$-types, in two comparisons under $\MT$.
+For arbitrarily large odd primes $r$, there is a
+Chebotarev collision set of $K$-primes defined by a finite
+Galois quotient, of density at most
+\[
+                    \binom{|\Gamma|}{2}/r
+\]
+such that, outside this set and a finite further set,
+the respective actual characteristic polynomials of
+each matched type at every $w\mid v$ in $L$ agree.
+Consequently the failure set of $K$-primes for this
+finite comparison list has upper natural and Dirichlet
+density zero.
+\end{proposition}
+
+\begin{proof}
+Put $d=|\Gamma|$. Take an odd prime $r>d$ with
+$r-1>[E_0:\Q]n!$, as large as desired. At one
+$K$-prime $v_0$ split completely in $L$, prescribe
+an unramified $\mu_r$-valued character at each place
+of $L$ above $v_0$, with exponent 1 at one place
+and exponent 0 at every other place, with a fixed
+primitive root $\zeta_r$. At a separate fresh split
+prime prescribe distinct exponents at all places
+above it, and do the same at the finite identifying
+split witnesses for the two actual row lists.
+By connectedness, restriction to a finite-index
+subgroup is still Zariski dense in $H$, so the
+usual split witnesses in \cite{Connected} exist.
+The prime $r$ is odd, so the Grunwald--Wang theorem
+\cite[Theorem~2.2]{Wang} permits these simultaneous
+finite local prescriptions by one global order-$r$
+character $\chi$ of $G_L$.
+
+The vector of all $\Gamma$-conjugate character
+exponents at a Frobenius above $v_0$ is a standard
+basis vector. The image of their joint map is
+$\Gamma$-stable under the regular permutation action;
+conjugation by $G_L$ fixes each rank-one character.
+It therefore contains every standard basis vector
+and is the full additive module
+\[
+                         N=\F_r^\Gamma .
+\]
+Let $D$ be the actual finite quotient of $G_K$
+cut out by the common kernel of these conjugate
+characters in $G_L$. Then $N$ is its kernel over
+$\Gamma$, with this regular action. There is no
+need to choose a splitting of this finite extension.
+For $\gamma\in\Gamma$ of order $f$, choose any lift
+$g\in D$. On its coset, with $x\in N$,
+\[
+          (xg)^f=(1+\gamma+\cdots+\gamma^{f-1})x+g^f
+                        \quad\hbox{in }N.
+\]
+Here $g^f\in N^\gamma$. The displayed norm is
+surjective onto $N^\gamma$, since $r\nmid f$;
+equivalently the sum of coordinates on each orbit
+of the regular permutation is arbitrary. Thus a
+uniform coset element has $f$-th power giving
+independent uniform values in $\F_r$ on the distinct
+$\gamma$-cycles (constant on each cycle).
+
+The proportion of such elements with any coincidence
+between two distinct cycle values is at most
+$\binom{d/f}{2}/r$. The collision condition is
+conjugacy-invariant in $D$: conjugacy permutes the
+appropriate cycles, and conjugation by $N$ fixes
+the $f$-th powers in $N$. Chebotarev on $D$ gives
+a collision set of both densities at most
+$\binom d2/r$.
+
+For clarity recall the actual spectral extraction.
+If $W$ is a simple constituent in $M|_{G_L}$,
+then $\Ind_{G_L}^{G_K}(W\otimes\chi)$ is an
+actual constituent of
+$M\otimes\Ind_{G_L}^{G_K}\chi$.
+It is irreducible: restriction of $W$ to the
+kernel of all conjugate characters is still
+irreducible by connected Zariski density, and the
+conjugate twists are inequivalent at the fresh
+phase-separated split witness. Distinct $W$ types
+giving these same marker phases are distinguished
+by the finite identifying split witnesses.
+Ordinary cuspidal multiplicity one and the
+cofinite matching in $\MT$ align their actual
+induced rows, with the same canonical $W$ labels
+as in \cite{Connected}; marker independence follows
+from comparing on separated overlapping split
+witness loci in that construction. This identifies
+the induced polynomials in the two comparisons away
+from a finite set.
+
+At an unramified good $v$ of order $f$ in $\Gamma$,
+the cycles correspond to the places $w$ of $L$
+above $v$, each of residue degree $f$. Taking
+$f$-th powers of the roots of the induced polynomial
+produces $f$ copies per cycle of the roots of
+$W(\Fr_w)$ times $\chi(\Fr_w)$. Indeed the
+induced matrix is a cyclic block matrix on each
+cycle, and its $f$-th power has conjugate blocks;
+within a cycle the coset representatives differ
+by powers of the original Frobenius and inner
+$G_L$ changes. This is a good Frobenius calculation,
+not an assertion about arbitrary local Weil elements.
+
+The unmarked roots in all cycles are Laurent
+monomials in powers of those of the rank-$n$
+mother $V(\Fr_v)$: all rows are constituents of
+actual tensor words restricted to $G_L$. They
+therefore lie in a splitting field of degree over
+$\Q$ at most $[E_0:\Q]n!$. Two different phases
+cannot coincide after multiplication by such roots,
+since a nontrivial $r$-th root of unity would then
+belong to this field and have degree $r-1$.
+Outside the collision set, sector separation
+thus recovers every $W(\Fr_w)$ polynomial,
+by removing the known phase and dividing root
+multiplicities by $f$. This works also at nonsplit
+$v$, provided the cycles' phases differ.
+Our finite list of actual induced polynomials
+matches cofinally, yielding the stated comparison.
+
+For each fixed $r$ we have only removed a finite
+set and one Chebotarev set from a finite quotient; taking arbitrarily
+large $r$ gives arbitrarily small upper density
+bounds for the \emph{same} discrepancy set. We do
+not exchange a countable union of exceptional sets
+with a density limit or claim cofinite equality.
+\end{proof}
+
+Finite rank-one local tagging and induction have
+antecedents in Cornelissen et al.\ \cite[Lemma~6.8,
+Proposition~9.1 and Section~10]{Cornelissen}.
+The specific addition here is the full regular character
+module (enforced by a separate basis-vector witness)
+and its norm on every Frobenius coset. This controls the
+exceptional density even at nonsplit primes; a mere
+free orbit with a single split witness would not give
+that assertion.
+
+\begin{theorem}[Comparing a fixed aggregate auxiliary induction]
+\label{thm:aggregate}
+Let $Q$ be an actual semisimple pure auxiliary family
+over a finite extension $E/L$, with common cofinite
+good spectra in the designated comparisons.
+For a fixed matched row $W$ in $M|_{G_L}$, suppose
+the genuine pure $K$ word $M\otimes\Ind_{G_E}^{G_K}Q$
+has actual cuspidal reciprocity with cofinite matching.
+Then the entire actual isobaric multiset associated to
+\[
+                    I_W(Q)=\Ind_{G_E}^{G_K}
+                       (W|_{G_E}\otimes Q)
+\]
+agrees between the two comparisons. If the actual
+labelled archimedean clause is also available on that
+word, the labelled aggregate HT multiset of $I_W(Q)$
+agrees as well.
+No irreducibility of $W\otimes Q$ or a new finite
+marker inside $Q$ is required.
+\end{theorem}
+
+\begin{proof}
+The displayed induction is an actual direct summand
+of the enclosing pure word by the projection formula.
+The restriction of an actual simple row to a
+finite-index subgroup is semisimple, and the joint
+algebraic envelope of semisimple representations
+is reductive: the direct sum is a faithful
+completely reducible module. Thus their tensor
+products are semisimple in characteristic zero,
+and finite induction preserves semisimplicity.
+Write $m=[E:K]\dim(W)\dim(Q)$ for the fixed rank of
+$I_W(Q)$. The good polynomial at $v$ is the product
+over $u\mid v$ of the polynomials on
+$(W|_{G_E}\otimes Q)(\Fr_u)$ with variable replaced
+by $T^{f(u/v)}$, in determinant convention
+$\det(1-T\Fr_v)$. The $W$ factors use the
+appropriate Frobenius powers at $w$ below $u$.
+
+If $\MT^+$ holds, this gives cofinite equality
+directly. Under cofinite $\MT$, Proposition~\ref{prop:density}
+instead gives equality off a finite set and one
+Chebotarev set of density at most $\binom d2/r$.
+The fixed rank $m$ is chosen before $r$.
+
+Decompose each actual induction into the unitary
+normalized cusps supplied by the enclosing word.
+Write $\Pi_i$ for all distinct cusps in either
+multiset, and $b_i$ for the difference of its two
+multiplicities. At retained primes the respective
+normalized total traces $a_v,a'_v$ are bounded in
+absolute value by $m$, by actual purity. Classical
+partial Rankin--Selberg theory gives as real $s\downarrow1$,
+\begin{equation}\label{eq:rs}
+ \sum_{v\ {\rm good}}|a_v-a'_v|^2(\Nm v)^{-s}
+  =\left(\sum_i b_i^2\right)\log\frac1{s-1}+O(1).
+\end{equation}
+Indeed expand $\sum_{i,j} b_i b_j
+\log L^S(s,\Pi_i\times\Pi_j^\vee)$. The equal
+pairs have simple poles at $1$ and the distinct
+unitary cusp pairs are nonvanishing and regular
+at $1$. The higher Euler-logarithm terms are
+bounded since the good normalized roots have
+modulus 1. The fixed deleted factors are
+incorporated in the partial functions.
+This is the familiar refined multiplicity-one
+log argument \cite[pp.~698--699]{Rajan}, here
+for finite isobaric multisets.
+
+The left-hand side is bounded by $4m^2$ times the
+prime sum over the exceptional Chebotarev set,
+up to a bounded finite contribution. Choose $r$
+so large that $4m^2\binom d2/r<1$. Dirichlet
+density and \eqref{eq:rs} imply
+$\sum_i b_i^2<1$, so every multiplicity difference
+is zero. This proves equality of the actual
+isobaric aggregate. The assumed actual labelled
+archimedean clauses now compare the Hodge sums of
+its constituents in the same normalization.
+We used neither GRH nor a uniform analytic conductor
+or zero-free-strip estimate.
+\end{proof}
+
+\section{Achieving the CM-fibre Hodge shifts}
+
+\begin{lemma}[Separated Hodge shifts]\label{lem:tag}
+Let $S=S_L$ and let $C/\Q$ be a finite normal CM
+field containing $S$. Put $E=LC$. Given an integer
+interval $[a,b]$, there is a pure algebraic
+weight-zero Hecke character of $C$ whose labelled
+HT integers $k_c$, $c:C\to\qbar$, are distinct
+and satisfy $|k_c-k_{c'}|>b-a$ when $c\ne c'$.
+Its pullback by norm to $E$ has weight $k_{e|C}$
+at each embedding $e:E\to\qbar$.
+\end{lemma}
+\begin{proof}
+Choose widely spaced nonzero integer pairs
+$k_c=-k_{\bar c}$, all distinct. The corresponding
+algebraic principal-ideal rule on the CM field
+has finite image on units: $u/\bar u$ is a root
+of unity for every unit $u$ (it is a unit with
+all conjugates of modulus 1). Multiply all
+exponents by one positive integer killing this
+finite unit image. Extend the rule from principal
+ideals to fractional ideals using finitely many
+ideal class group representatives and algebraic
+roots of their principal relations. The finite
+resulting algebraic values lie in a number field.
+The resulting algebraic Hecke character has
+weight zero and the prescribed type, up to the
+common positive multiplier (and a fixed HT sign
+convention). The usual algebraic Galois
+realizations and norm pullback give the last claim.
+The CM type classification is classical
+Artin--Weil \cite[Section~4]{MP}.
+\end{proof}
+
+Let $t:K\to\qbar$ be fixed. The embeddings
+$s:L\to\qbar$ over $t$ split into blocks $B$
+according to $s|S$. For a given row $W$ choose a
+mother $M$ with bounded HT interval $[a,b]$,
+and a separated $\beta$ as in the lemma (pulled
+back to $E$). Finite restriction and induction of
+the labelled HT functor give
+\begin{equation}\label{eq:hodgeunion}
+ \HT_t(I_W(\beta))=
+ \bigsqcup_{\substack{e:E\to\qbar\\ e|K=t}}
+          \big(H_{e|L}(W)+k_{e|C}\big).
+\end{equation}
+There is one contribution per embedding, with its
+actual multiplicity. This is the ordinary
+de Rham/Hodge--Tate induction formula, valid
+after scalar extension via the embeddings of
+the finite ground-field extension. It asserts
+only labelled weights, not filtered module or
+period equality.
+
+The shifted intervals $[a+k_c,b+k_c]$ are
+disjoint. Since $L\cap C=S$ and $C/\Q$ is normal,
+$L$ and $C$ are linearly disjoint over $S$:
+restriction of $\Gal(LC/L)$ to $C$ has fixed
+field $C\cap L$, giving the required degree.
+Thus embeddings $s$ and $c$ agreeing on $S$
+extend to a unique embedding $e:LC\to\qbar$.
+Every compatible restriction to $S$ on the
+$t$-fibre arises from some $c$.
+The sector for $c$ in \eqref{eq:hodgeunion}
+recovers, after subtracting $k_c$, exactly
+\begin{equation}\label{eq:block}
+                         \bigsqcup_{s\in B}H_s(W),
+       \qquad B=\{s:s|K=t,\ s|S=c|S\}.
+\end{equation}
+Apply Theorem~\ref{thm:aggregate} with this $\beta$
+and hypothesis $\Arch$. Each \eqref{eq:block}
+is common across comparisons.
+
+In particular the construction works when $L$
+has no CM subfield: direct rank-one characters of
+$L$ then have parallel type, but adjoining a normal
+CM field containing its maximal totally real
+subfield achieves all the blocks in \eqref{eq:block}.
+It also works when $L$ has either type of archimedean
+place. It does not use finite-order tags to create
+nonparallel Hodge shifts. They were used separately
+to obtain the high-density Frobenius comparison.
+Under $\MT^+$ even that high-density step is
+unnecessary for these fixed aggregates.
+
+\section{Recovering the whole cocharacter orbit}
+
+\begin{theorem}[Common equivariant orbit]\label{thm:orbit}
+Set $U=\Gal(L/K S)$. For each fixed embedding $t$ of
+$K$ and $s_0$ of $L$ above it, the common shift
+block sums determine the multiset of full
+$H$-cocharacter classes on the $S$-block of $s_0$.
+It is one $U$-orbit, with equal multiplicity at
+each member, and by the coherent $\Gamma$ action
+it determines the entire equivariant family over $t$
+up to the choice of a member of that orbit at $s_0$.
+This ambiguity statement concerns the block-shift and
+equivariance data alone.
+\end{theorem}
+
+\begin{proof}
+Let $T_H$ be a maximal torus, $\Omega$ its Weyl
+group, and identify cocharacter classes with
+$X_*(T_H)/\Omega$. For an actual $H$-row $W$ put
+\[
+                   A_s(W;X)=\chi_W(\mu_s(X)).
+\]
+By \eqref{eq:block} we know $\sum_{s\in B}A_s(W;X)$
+for every irreducible $W$. These sums determine
+the multiset of cocharacter classes in $B$, not
+just independent multiset projections for a few
+selected rows. To prove this, the irreducible
+characters form a basis of the Weyl-invariant
+group algebra $\C[X^*(T_H)]^\Omega$.
+Over $\C(X)$ the semisimple quotient
+$T_H/\Omega$ has distinct rational points from
+distinct cocharacter classes, by evaluation at
+the torus point $\mu(X)$. A finite group has
+invariants separating its orbits; distinct
+integral exponent vectors modulo $\Omega$ give
+distinct points since $X$ is transcendental.
+For any two proposed finite multisets of these
+points, the Chinese remainder theorem on the
+finite support gives a regular function taking
+value 1 at any one support point and 0 at the
+others. Expressing this function as a finite
+$\C(X)$-linear combination of characters proves
+that equality of all character sums forces
+equality of every multiplicity.
+
+A finite separating list is available when the
+root datum, faithful $V$ weights and the common
+ambient HT interval are given. Indeed the weights
+of a faithful representation span the rational
+character space; the integral cocharacters whose
+$V$ weights lie in that interval form a finite
+set of bounded lattice points. Characters separate
+the resulting finite class set. Choose finitely
+many separating irreducible characters and a
+rational linear combination of them with distinct
+values on the class set (avoid finitely many
+proper linear subspaces over $\Q$). Sums of its
+powers are computed from finitely many actual
+tensor-character expansions. Vandermonde
+interpolation gives the multiplicities. We only
+need existence of this finite list; no complexity
+or rank-only integral-generator bound is asserted.
+
+It remains to use equivariance. The field $S$
+is stable under $\Gamma$ because $\QCM/\Q$
+is normal, so $K S/K$ is Galois and $U\lhd\Gamma$.
+The embeddings above $t$ form the right
+$\Gamma$-torsor $s_0\gamma=s_0\circ\gamma$.
+Let $c_\gamma$ be the action on $H$ by conjugation
+by the image of a lift of $\gamma$ in $G_K$,
+modulo inner automorphism. With right action
+notation there is the precise relation
+\begin{equation}\label{eq:orientation}
+         [\mu_{s\circ\gamma}]
+          =c_\gamma^{-1}[\mu_s]=[\mu_s]\cdot\gamma .
+\end{equation}
+For example, extend the chosen local embedding
+of $L$ to its algebraic closure. For $s\circ\gamma$
+use its composition with a lift of $\gamma$.
+A local Galois element pulled back using the new
+inverse embedding is conjugated by the inverse
+lift. Thus the new HT multiset of $W$ is the old
+one of $W\circ c_\gamma^{-1}$, giving
+\eqref{eq:orientation} on every character.
+
+The block through $s_0$ consists exactly of
+$s_0u$, $u\in U$. Hence its cocharacter multiset
+is the orbit of $[\mu_{s_0}]$ under $U$, each
+member repeated $|\Stab_U([\mu_{s_0}])|$ times.
+Once a member of that orbit is assigned at $s_0$,
+\eqref{eq:orientation} gives the whole equivariant
+map over $t$. Replacing the chosen member by its
+$u_0$-translate preserves every block multiset:
+$u_0\gamma U=\gamma U$ by normality. Conversely
+the first block already distinguishes different
+$U$-orbits. In particular a singleton orbit is
+equivalent to unique full labelling within this
+observation model at $t$.
+
+This argument treats each $t$ separately. We do not
+assert that choices at different $t$ may be made
+independently in genuine arithmetic systems, or
+that the possible abstract assignments arise from
+distinct geometric realizations.
+\end{proof}
+
+\section{The classical CM ceiling for auxiliary weights}
+
+The possible ambiguity in Theorem~\ref{thm:orbit}
+cannot in general be refined by merely supplying
+more intrinsically labelled pure auxiliary
+systems. Here the basic purity and Hodge descent
+are known. We recall them to state precisely
+which measurement interface is limited.
+
+\begin{lemma}[Pure coefficient descent, cf.\ Patrikis--Taylor]
+\label{lem:cm}
+Let $P$ be a family of algebraic good Frobenius
+polynomials in a finite coefficient field, whose
+nonzero roots have the property that each
+algebraic conjugate of a given root has squared
+absolute value $q^a$, for an integer $a$.
+The normal closure $F'$ of the field generated
+by all good coefficients is contained in $\QCM$.
+
+If these polynomials come from an actual semisimple
+family over a number field $J$ with all-comparison
+labelled HT compatibility, its labelled HT multiset
+at $s:J\to\qbar$ depends only on $s|_{J\cap F'}$,
+in particular only on $s|_{S_J}$.
+\end{lemma}
+
+\begin{proof}
+For a nonzero root $\alpha$, every $\sigma\in G_\Q$
+satisfies
+\[
+              c\sigma(\alpha)=q^a/\sigma(\alpha)
+                              =\sigma c(\alpha),
+\]
+where $c$ is complex conjugation. Thus $c$ is
+central on the finite normal closure of each such
+root. A finite normal field of this kind is
+totally real if $c=1$, otherwise CM: the
+$c$-fixed field has every embedding real,
+and the full field has none. A finite compositum
+of these fields lies in $\QCM$; finitely many
+coefficient generators suffice. The argument allows
+negative weights and finite mixtures of absolutely
+pure layers, not just integral Weil numbers.
+
+For the second claim let $j:\qbar\to\overline{\Q}_p$
+be a comparison at one rational prime and
+$\sigma$ fix $F'$. Both actual representations
+indexed by $j$ and $j\circ\sigma$ over the
+same algebraic local closure are available by the
+all-comparison labelled hypothesis (the original
+coefficient field may be bigger). Their good
+polynomials agree, so Chebotarev and semisimplicity
+identify them. At the same local embedding $js$
+their HT multisets are respectively the global
+labels at $s$ and $\sigma^{-1}s$, hence these
+are equal. No global discontinuous automorphism
+is applied to a $p$-adic matrix in this argument.
+Normality of $F'$ and the compositum embedding
+argument show that two embeddings agreeing on
+$J\cap F'$ are related by an automorphism fixing
+$F'$. This proves the claim.
+\end{proof}
+
+For standard labelled weakly compatible systems,
+this is direct prior, not a new general principle:
+Patrikis--Taylor \cite[Lemma~1.1]{PT} prove descent
+to the subfield containing a density-one set of good
+polynomial coefficients, including the Hodge labels;
+Lemma~1.2(2),(4) gives the CM coefficient field and
+Hodge constancy on maximal CM fibres for arbitrary rank.
+See also Patrikis \cite[Lemma~3.4.13]{Pat}.
+The elementary re-embedding proof above makes
+explicit the all-comparison quantifier, as in
+\cite[Section~5.1, item~(5)]{BLGGT}. It is
+essential that the HT labels are already known to
+be independent of comparisons for this lemma.
+The first assertion alone cannot imply that property
+for the connected rows still under investigation.
+
+\begin{proposition}[The shift-information ceiling]\label{prop:ceiling}
+Let $Q$ be any standard labelled weakly compatible
+semisimple pure auxiliary system over a finite
+extension $E'/L$, of any rank, not necessarily
+abelian, and with the stated absolute purity.
+The induced labelled HT observation at $t$ of
+$I_W(Q)$ depends on $H_s(W)$ only through the
+$S$-block sums in \eqref{eq:block}.
+Consequently arbitrary such auxiliary systems,
+direct sums and tensor powers cannot refine those
+blocks by this shift interface. They are already
+achievable with rank-one CM norm tags.
+\end{proposition}
+\begin{proof}
+For $s:L\to\qbar$ let
+\[
+ B_s(Q;X)=
+ \sum_{\substack{e:E'\to\qbar\\ e|L=s}}
+         \sum_{h\in H_e(Q)}X^h .
+\]
+If $s$ and $s'$ agree on $S$, there is an
+automorphism $\sigma$ of $\qbar$ fixing $\QCM$
+mapping $s$ to $s'$. To see this, extend the
+embedding over the compositum with each finite
+normal subfield of $\QCM$, using linear
+disjointness over the intersection, or equivalently
+use compactness and the finite-extension argument.
+It bijects the sets of embeddings above $s,s'$.
+Lemma~\ref{lem:cm} preserves each auxiliary set
+of weights under this bijection, whether or not
+$E'/L$ is normal. Thus $B_s(Q;X)$ depends only on
+$s|S$. The induced HT observation is
+$\sum_{s|K=t}A_s(W;X)B_s(Q;X)$, an explicit
+linear combination of the known block sums.
+The conclusion is unchanged under any of the
+allowed operations that retain intrinsic
+compatibility and purity (also finite mixtures
+as in Lemma~\ref{lem:cm}).
+\end{proof}
+
+For just the monomial tags this ceiling follows
+already from Artin--Weil: each rank-one type is
+pulled back from the maximal CM subfield, or is
+parallel when there is none. For a nonnormal
+$E'/L$ one may pass to its compositum with the
+normal closure of that CM subfield and count
+prolongations of embeddings, then divide the
+multiplicities by the extension degree. The proof
+above shows the ceiling for all ranks without
+requiring potential abelianity.
+
+\begin{remark}
+An abstract stronger shift experiment, if a
+restricted collection of comparisons possessed
+additional known common HT profiles
+$B_s(Q_1),\ldots,B_s(Q_j)$ distinguishing places
+inside a block, would recover the finer blocks by
+moments. Indeed tensor powers of these tags and
+the separated CM shifts give the sums of
+$A_s(W;X)\prod_i B_s(Q_i;X)^{k_i}$ on the
+block. Polynomial interpolation over $\Q(X)$
+recovers precisely the finer equivalence classes
+of the known profiles. This observation does not
+supply the necessary nonstandard auxiliary
+objects. The preceding proposition excludes
+such refinement by standard intrinsically
+labelled compatible pure systems. We do not
+claim that other mathematical information is
+subject to this ceiling.
+\end{remark}
+
+\section{Local coefficient conjugation removes the orbit}
+
+We now prove Theorem~\ref{thm:main} and show that the
+apparent shift-information ambiguity cannot occur
+under the stated global comparison premises. We first
+explain the coefficient action needed even for cofinite
+$\MT$. In the exact case a single finite all-depth
+coefficient field is already available, leading to the
+same conclusion more directly.
+
+\begin{lemma}[Finite action from density-one matching]
+\label{lem:action}
+Under cofinite $\MT$, take finitely many mother
+words and the finite set $\cW$ of all distinct
+actual simple types occurring in their restrictions to
+$G_L$, coherently labelled. There is an open normal
+subgroup $J_0$ of $\Gal(\qbar/E_0)$ with finite
+fixed field $F\subset\QCM$ such that for every
+$\sigma\in J_0$ and every designated comparison
+the operation $\sigma$ on algebraic good row
+polynomials fixes them at all $w\mid v$ for a
+density-one set of $K$-primes $v$.
+The equality set may depend on $\sigma$ and the
+comparison.
+\end{lemma}
+
+\begin{proof}
+Fix a reference comparison. Denote its actual
+polynomial at $w$ for a row $W$ by $P_w(W)$.
+It has algebraic coefficients because it divides
+the enclosing actual pure word polynomial.
+Changing the comparison by an arbitrary
+$\sigma\in G=\Gal(\qbar/E_0)$ preserves the
+designated mother data, and presents the same
+actual rows with all good coefficients conjugated
+by $\sigma$. The coherent marker labels and
+Proposition~\ref{prop:density} give a permutation
+$\pi_\sigma$ of $\cW$ such that
+\begin{equation}\label{eq:permutation}
+             \sigma P_w(W)=P_w(\pi_\sigma W)
+\end{equation}
+at all $w\mid v$ for a density-one set of
+$K$-primes $v$. Word membership is preserved.
+If a type appears more than once, it is treated
+as a single type in $\cW$.
+
+The permutation is unique. A density-one
+all-$w$ equality among $K$-primes gives a
+density-one equality on $L$-primes: relatively
+higher residue degree contributes density zero,
+and at relatively degree one the primes lie
+over split $K$-primes, with at most $[L:K]$
+places above each. The prime ideal theorem
+converts $K$-density-zero exceptions to
+$L$-density-zero exceptions of relative degree
+one. Within the same coefficient characteristic,
+density-one Chebotarev and semisimplicity
+therefore identify the actual representations.
+(Any nonempty open conjugacy condition has
+positive density.) In particular two distinct
+actual simple types cannot both satisfy the
+same comparison. Composing \eqref{eq:permutation}
+on the intersection of two density-one sets
+shows $\pi_{\sigma\tau}=\pi_\sigma\pi_\tau$.
+The action is independent of the reference
+comparison: intersect its density-one
+matching set with that for another comparison,
+apply $\sigma$ to the algebraic equality, and
+use uniqueness. This is precisely where the
+coherent row labels, rather than separate
+polynomial bags, are needed.
+
+Let $J_0$ be the kernel of this finite action.
+It is Borel in the compact profinite group $G$.
+For each fixed good $v$, the condition on
+$\sigma$ that all the reference polynomials
+for the finite list and every $w\mid v$ are
+fixed is clopen, since it is a finite collection
+of algebraic coefficient equalities. The
+finite proportion of failures through a bound
+$X$ is Borel. Membership in $J_0$ is exactly
+that this proportion tends to zero, a countable
+intersection and union of Borel conditions
+on integer $X$. We omit the finitely many
+reference bad places. Its finite index gives
+positive Haar measure, hence it is open:
+a measurable positive-measure subgroup of a
+compact group contains a neighborhood of
+the identity. The kernel is normal.
+
+Each reference row's good roots are pure
+algebraic numbers, as monomials in the base
+pure word roots. Lemma~\ref{lem:cm} shows
+that each of their coefficients lies individually
+in $\QCM$. Thus $\Gal(\qbar/\QCM)\subset J_0$,
+because $E_0\subset\QCM$. The finite field $F$
+fixed by $J_0$ lies in $\QCM$, as does its
+normal closure over $\Q$. The claimed density-one
+invariance is \eqref{eq:permutation} for its kernel
+at any comparison.
+\end{proof}
+
+\begin{remark}[A density-one coefficient field]
+In fact for the finite list above, at a
+density-one set of $K$-primes all their actual
+row polynomial coefficients, at all $w\mid v$,
+lie in $F$. For the reference comparison,
+integrate the finite discrepancy proportion
+against normalized Haar measure on $J_0$.
+It tends to zero by dominated convergence.
+If at a fixed $v$ some coefficient is not
+fixed by $J_0$, its algebraic stabilizer is a
+proper finite-index subgroup, so the proportion
+of $\sigma$ moving at least one coefficient
+is at least $1/2$. Hence the proportion of such
+$v$ tends to zero. At each other comparison
+intersect with its own density-one equality set.
+This gives no cofinite or uniform exceptional
+set for all comparisons. Nor is needed to use
+it in the rigidity argument below. The direct
+finite action is enough.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Fix $t:K\to\qbar$ and $s_0:L\to\qbar$ over it.
+Let $\mu_0$ be the reference cocharacter class
+and $J=\Stab_U(\mu_0)$, with $U=\Gal(L/K S)$
+as in Theorem~\ref{thm:orbit}. We show $J=U$.
+
+Choose a finite separating set of actual
+irreducible characters of $H$ for the bounded
+$V$-cocharacter class set, as in the proof
+of Theorem~\ref{thm:orbit}. Include all the
+actual distinct constituents of finitely
+many enclosing mother words. Apply
+Lemma~\ref{lem:action} to get $F$ for this
+finite list. In the exact $\MT^+$ case we may
+instead take the finite all-depth common good
+coefficient field from \cite{Connected}, whose
+normal closure lies in $\QCM$ by purity.
+The following argument needs only the
+finite-action conclusion, not exact good
+compatibility.
+
+Take any $u\in U$. The embeddings $s_0$ and
+$s_0\circ u$ agree on $S$. There exists
+$\sigma\in\Gal(\qbar/\QCM)$ mapping $s_0$
+to $s_0\circ u$, by the same compositum
+embedding argument as in
+Proposition~\ref{prop:ceiling}. In particular
+$\sigma$ fixes $F^{\rm nor}$. Choose a finite
+normal field $D'/\Q$ containing $F^{\rm nor}$
+and the normal closure of $s_0(L)$.
+By rational Chebotarev choose a rational
+prime $p$ and an actual prolongation to $D'$
+with Frobenius exactly $\sigma|_{D'}$,
+avoiding the finitely many excluded coefficient
+primes and ramification. Selecting the
+prolongation realizes this element, not just
+its abstract conjugacy class.
+
+Choose a field embedding $j:\qbar\to
+\overline{\Q}_p$ inducing the prolongation.
+The prime $p$ splits completely in
+$F^{\rm nor}$, so $j(F)\subset\Q_p$.
+There exists an actual continuous local
+automorphism $g\in G_{\Q_p}$ whose action
+on $j(D')$ is the selected arithmetic
+Frobenius. In particular
+\begin{equation}\label{eq:local}
+                   g\circ j\circ s_0
+                       =j\circ s_0\circ u .
+\end{equation}
+In the finite-action case, restricting $g$ to $j(\qbar)$
+and transporting by $j$ yields a global element
+$\sigma_g\in\Gal(\qbar/F)=J_0$; in the exact-field
+case, $g$ simply fixes all good row coefficients.
+There is no assertion that an arbitrary global
+automorphism extends continuously to a prescribed
+coefficient completion. We used Chebotarev
+to choose the coefficient prime and prolongation
+so that an actual local automorphism suffices.
+
+At the designated $p$-comparison each actual
+row $W$ in our separating list can be conjugated
+by this \emph{continuous local} $g$ on its
+coefficient matrices. Its actual good
+polynomials are unchanged on a density-one set
+of $K$-primes, at every $w\mid v$, by
+Lemma~\ref{lem:action} and reference-independence
+of the finite action. In the exact-field
+alternative they are unchanged at every
+retained good place. Hence by same-characteristic
+Chebotarev on $G_L$, the two actual semisimple
+$p$-adic rows are isomorphic. As coefficient
+conjugation transports the HT multisets at the
+corresponding local embeddings, \eqref{eq:local}
+forces equality of the HT multisets at $s_0$
+and $s_0u$ in this comparison, for all the
+separating characters. The cocharacter class
+$\mu_p$ at $s_0$ in that comparison therefore
+satisfies $\mu_p\cdot u=\mu_p$, by
+\eqref{eq:orientation} and character separation.
+
+But Theorem~\ref{thm:orbit} gives one common
+$U$-orbit: there is $a\in U$ with
+$\mu_p=\mu_0\cdot a$. Consequently
+\[
+                       u\in a^{-1}Ja .
+\]
+This holds for every $u\in U$; the chosen
+$p$ and comparison need not be the same for
+different $u$.
+
+A proper subgroup $J$ of a finite group $U$
+cannot meet every conjugacy class of $U$.
+Indeed in the transitive action on the cosets
+of $J$, mean fixed point count is 1 by the
+orbit-counting formula; the identity fixes
+more than one point, so some element fixes
+none. Our preceding inclusion for every
+$u$ would say every element has a fixed coset.
+Thus $J=U$. The common Hodge orbit is a
+singleton. The known $\Gamma$ action gives
+the same cocharacter label at every embedding
+over $t$, across all comparisons. Apply
+this argument to every $t$. It follows that
+each actual row at every depth has the same
+labelled HT multiset.
+
+Under exact $\MT^+$, add the exact good
+row polynomials and finite common coefficient
+field already supplied by \cite{Connected}.
+The rows are actual de Rham throughout. With availability
+at every finite coefficient place and the assumed common
+geometric crystallinity off the finite bad set they meet
+the other usual labelled weak compatibility requirements, e.g.\ \cite[Section~5.1]{BLGGT}. If desired,
+enlarge the field indexing the realizations and HT labels to
+contain the normal closure of $L$; extending to algebraic
+coefficient closures preserves the given labels. This does
+not enlarge the intrinsic field generated by good coefficients.
+The proof has made no claim of compatible
+integral lattices, local period filtrations,
+or full ramified Weil--Deligne parameters.
+Cofinite $\MT$ gives the Hodge assertion on the supplied
+comparisons without upgrading its good-polynomial
+comparison to exact $\MT^+$.
+\end{proof}
+
+\section{Scope and relation to previous results}
+
+The two logically different comparison layers
+are worth recording explicitly.
+\begin{itemize}
+\item The original good-only reciprocity input
+on finite Artin words gives actual connected
+labels and their tensor diagrams. The
+high-density marker refinement compares
+aggregates under the additional pure
+Hecke-induced $\Arch$ hypotheses, rather
+than assuming cuspidal correspondence over $L$.
+\item The classical CM ceiling
+\cite[Lemmas~1.1--1.2]{PT}
+concerns intrinsic labelled compatible data.
+It limits the additional HT shifts but
+does not prohibit the local coefficient
+rigidity step. A proper stabilizer of the
+common orbit would require an element
+fixing no member of that orbit. Varying
+the actual coefficient place produces a
+fixed point for \emph{each element}, which
+is the contradiction, not a further separating
+Hecke character.
+\end{itemize}
+
+If one starts with just the orbit and a single
+isolated coefficient realization, the labelled
+equivariant map is determined by those observations
+at a fixed $t$ exactly when its reference orbit
+is a singleton. If a chosen reference row
+has nonconstant HT polynomial on an $S$-block,
+it cannot be completed to a standard pure
+labelled compatible system with the same good
+polynomials, by the already-known descent
+of Lemma~\ref{lem:cm} and same-prime Chebotarev.
+Theorem~\ref{thm:main} instead proves that this
+failure cannot occur under all of the global
+premises stated here. No examples of such failure
+outside those premises are asserted.
+
+Neither the usual Artin--Weil type classification,
+pure CM field descent, refined multiplicity one,
+nor the elementary reductive character theory
+is claimed as new. The conditional synthesis
+is the transfer of full-labelled Hodge
+cocharacters of true connected rows from
+the original-base reciprocal inputs, even
+when the connectedness field itself is
+not CM. We use no general reciprocity or
+automorphic base-change theorem over $L$,
+no Fontaine--Mazur or Mumford--Tate
+assumption, and no GRH. The archimedean
+clauses for the actual induced pure probes
+are deliberately explicit, and they are not
+inferred from cofinite Frobenius matching alone.
+In particular the result is conditional on
+the precise classical reciprocal inputs,
+not on the verification or public acceptance
+of any proposed proof of a broad reciprocity
+conjecture.
+
+
+\par\medskip
+\noindent\textbf{Research snapshot and disclosure.}
+This research manuscript was prepared primarily using generative AI.
+It is provided for inspection and independent verification. It has not
+received human peer review. No priority claim, human authorship
+attestation, or unrestricted validity beyond the stated hypotheses
+is made. See the collection index for scope and related snapshots.
+\par\medskip
+\begin{thebibliography}{99}
+
+\bibitem{BLGGT}
+T.~Barnet-Lamb, T.~Gee, D.~Geraghty and R.~Taylor,
+Potential automorphy and change of weight,
+\emph{Ann. of Math.} 179 (2014), 501--609.
+Section~5.1.
+\href{https://arxiv.org/abs/1010.2561}{arXiv:1010.2561}.
+
+\bibitem{Cornelissen}
+G.~Cornelissen, B.~de Smit, X.~Li, M.~Marcolli and H.~Smit,
+Characterization of global fields by Dirichlet
+$L$-series, \emph{Research in Number Theory} 5 (2019), article 7.
+Lemma~6.8, Proposition~9.1 and Section~10.
+\href{https://d-nb.info/1176381474/34}{Full text}.
+
+\bibitem{Connected}
+Connected tensor diagrams from reciprocity over
+the original field: Artin markers and coherent coefficient
+change. Companion working manuscript, version 2.
+Sections on good-place marker extraction, cofinite
+marker independence, and all-depth fields.
+Not published.
+
+\bibitem{KLV}
+D.~Kazhdan, M.~Larsen and Y.~Varshavsky,
+The Tannakian formalism and the Langlands conjectures,
+\emph{Algebra Number Theory} 8 (2014), 243--256.
+\href{https://arxiv.org/abs/1006.3864}{arXiv:1006.3864}.
+
+\bibitem{LP}
+M.~Larsen and R.~Pink,
+On $\ell$-independence of algebraic monodromy groups
+in compatible systems of representations,
+\emph{Invent. Math.} 107 (1992), 603--636.
+
+\bibitem{MP}
+P.~Molin and A.~Page,
+Computing groups of Hecke characters,
+Section~4, Lemma~25.
+\href{https://arxiv.org/pdf/2210.02716}{arXiv:2210.02716}.
+
+\bibitem{PT}
+S.~Patrikis and R.~Taylor,
+Automorphy and irreducibility of some $\ell$-adic
+representations, \emph{Compositio Math.} 151 (2015),
+207--229.
+Lemmas~1.1--1.2.
+\href{https://arxiv.org/pdf/1307.1640}{arXiv:1307.1640}.
+
+\bibitem{Pat}
+S.~Patrikis, Variations on a theorem of Tate,
+\emph{Memoirs Amer. Math. Soc.} 258 (2019), no.~1238.
+Lemma~3.4.13.
+\href{https://arxiv.org/abs/1207.6724}{arXiv:1207.6724}.
+
+\bibitem{Rajan}
+C.~S.~Rajan,
+Refinement of strong multiplicity one for automorphic
+representations of $\GL(n)$,
+\emph{Proc. Amer. Math. Soc.} 128 (2000), 691--700.
+\href{https://repository.ias.ac.in/95366/1/Refinement.pdf}{Full text}.
+
+\bibitem{Serre}
+J.-P.~Serre,
+\emph{Lectures on $N_X(p)$}, Chapman and Hall/CRC, 2012.
+
+\bibitem{Wang}
+S.~Wang, Grunwald--Wang theorem, an effective version,
+Theorem~2.2.
+\href{https://arxiv.org/pdf/1401.0389}{arXiv:1401.0389}.
+
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,851 @@
+% Research snapshot, 31 December 2026.
+% Prepared primarily using generative AI for independent inspection.
+% Not human-peer-reviewed. No priority or human authorship attestation claim.
+% See INDEX.md for assumptions, overlap, and supersession status.
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=26mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr}
+\definecolor{ink}{RGB}{25,62,80}
+\definecolor{linkblue}{RGB}{13,83,111}
+\usepackage[colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue,pdftitle={Exact division-tower laws beyond CM},pdfauthor={}]{hyperref}
+\setlength{\parskip}{1.5pt}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2.5em}
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Exact division-tower laws beyond CM}}
+\fancyhead[R]{\small\color{ink}Working paper \enspace / \enspace \thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Fr}{\mathrm{Fr}}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\GU}{\operatorname{GU}}
+\newcommand{\SU}{\operatorname{SU}}
+\newcommand{\shao}{\mathrm{Sha}^1_\omega}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\small\color{ink}\textsc{Number theory}\hfill Working manuscript}
+\par\smallskip\noindent{\color{ink}\rule{\linewidth}{0.6pt}}
+\begin{center}
+{\LARGE\bfseries\color{ink} Exact division-tower laws beyond CM\par}
+\vspace{5pt}
+{\large Simply connected kernels and persistent central twists\par}
+\end{center}
+\begin{abstract}
+We give a finite-exception Frobenius law for the persistent
+intersections of division towers of an abelian variety under
+an exact simply connected derived-kernel condition. The proof
+uses integral commutators and a common abelian quotient,
+without assuming complex multiplication or full adelic openness.
+For full Hermitian similitude groups with imaginary quadratic
+multiplication, central twists admit an explicit law from
+the signature of the determinant character. This gives the
+persistent field and a description of the remaining finite-prime
+dependence. Using an existing genus-sixteen superelliptic curve
+of Goodman, we construct a geometrically simple non-CM abelian
+variety with connected monodromy and a cyclic cubic field which
+is both its persistent and its full independence field.
+At all sufficiently large torsion primes the intersection
+with this field is determined by the prime modulo nine,
+simultaneously at every positive depth.
+\end{abstract}
+
+\section{Division fields and the exact quotient condition}
+
+For a positive-dimensional abelian variety $A/k$ over a number
+field put, in one algebraic closure,
+\[
+ E_{\ell,j}=k(A[\ell^j]),\qquad
+ E_\ell=\bigcup_{j\ge1}E_{\ell,j},\qquad E_{\ell,\infty}=E_\ell.
+\]
+The prime $\ell$ indexes torsion. For finite $S$ let
+$C_S=\bigvee_{\ell\notin S}E_\ell$, where $\bigvee$ denotes
+compositum. Define
+\[
+ I(A/k)=\bigcap_\ell C_{\{\ell\}},\qquad
+ T(A/k)=\bigcap_{S\ \mathrm{finite}}C_S .
+\]
+Thus $I$ is the independence field and $T$ is the field retained
+after every finite deletion of towers. Write $k_c$ for the
+connectedness field of algebraic monodromy, independent of
+$\ell$. These fields are finite Galois over $k$, with
+$k_c\subseteq T\subseteq I$. All division towers are jointly
+independent after adjoining $I$ by Serre's theorem
+\cite[Theorems 1 and $1'$, Section 3.1]{Serre}.
+
+\begin{lemma}\label{lem:tail}
+Outside a finite set, with $L_\ell=E_\ell\cap T$, one has
+\[
+ E_{\ell,j}\cap C_{\{\ell\}}=E_{\ell,j}\cap I
+       =E_{\ell,j}\cap T=L_\ell\qquad(1\le j\le\infty).
+\]
+These fields generate $T$ even after further finite deletion.
+The joint image on any chosen large-prime levels is the inverse
+image of the common restriction of $\Gal(T/k)$ to their
+$L_\ell$. Over $T$ the full adelic image decomposes as the
+combined exceptional block times the individual cofinite factors.
+In particular, if $T=k$, passage to $I$ changes none of the
+cofinite local images.
+
+For any fixed finite $F/k$, $T(A_F/F)=FT(A/k)$;
+outside a further finite set the level intersection over $F$
+is $F L_\ell$.
+\end{lemma}
+\begin{proof}
+More generally let $J/k$ be finite Galois such that
+$JE_\ell$ are jointly disjoint over $J$. Then $I\subseteq J$:
+an element of $I$ is fixed over $J$ by every individual
+coordinate group and hence by their full product.
+For chosen levels $D_\ell$, a tuple of actions on them lifts
+from $G_k$ exactly when its restrictions to $D_\ell\cap J$
+are those of one element of $\Gal(J/k)$. Lift this element
+and independently correct all discrepancies in $G_J$.
+In particular
+\begin{equation}\label{eq:join}
+ J\cap\bigvee_\ell D_\ell=\bigvee_\ell(J\cap D_\ell).
+\end{equation}
+This holds also for infinite families by compactness.
+Take $J=I$. The fields $I\cap C_S$ decrease in a finite lattice
+to $T$. Thus after a finite exclusion $E_\ell\cap I=E_\ell\cap T$;
+the pro-$\ell$ reduction kernel is trivial on this intersection
+once $\ell\nmid[I:k]$. The complementary-composite intersection
+agrees with it since $E_\ell$ is in every one-prime-deleted
+composite except the one omitting $\ell$. Generation and
+compatibility follow from \eqref{eq:join}. On $G_T$, lift
+an action on the combined exceptional block and correct
+all remaining discrepancies in $G_I$ with identity on the
+block. This is the product decomposition.
+
+The directed union of $G_{C_S}$ has closure $G_T$.
+Closure of this directed union commutes with intersecting
+the open and closed subgroup $G_F$, so taking fixed
+fields gives $T(A_F/F)=FT$. The image of $G_{FI}$
+in the product over $I$ is open and contains each factor
+outside a finite set with identity on the rest. A lift
+fixing $L_\ell$ can therefore be corrected at $\ell$
+to fix $E_\ell$, without changing its action on $FI$.
+It follows that $FE_{\ell,j}\cap FI=F L_\ell
+=FE_{\ell,j}\cap FT$. The correction also keeps the
+entire complementary block fixed.
+\end{proof}
+
+Over $k_c$ all geometric endomorphisms are defined
+\cite[Proposition 2.3(iv)]{Zywina}. Choose an isogeny
+decomposition into simple isotypic factors over $k_c$,
+and let $L_i$ be the centers of their rational endomorphism
+algebras. Consider the abelian representation
+\[
+ b_\ell=(\det_{L_i\otimes\Q_\ell}\rho_{i,\ell})_i\times\chi_\ell,
+ \qquad P=\prod_i\Res_{L_i/\Q}\Gm\times\Gm,
+\]
+where $\chi_\ell$ is the Weil-pairing multiplier, the cyclotomic
+character in the covariant convention. This is Zywina's
+determinant system with the multiplier appended: a Frobenius
+value at a good place of $k_c$, away from $\ell$, is a
+rational point of $P$ independent of $\ell$ by his Lemma 5.4
+and the cyclotomic norm formula. Let $G_\ell$ be the connected
+algebraic monodromy over $k_c$. The same symbol $b_\ell$
+denotes the induced algebraic map from $G_\ell$.
+
+\begin{theorem}[Exact quotient criterion]\label{thm:criterion}
+Assume that for every sufficiently large $\ell$
+\begin{equation}\label{eq:Q}
+ G_\ell^{\mathrm{der}}\text{ is simply connected},\qquad
+ \ker(b_\ell)=G_\ell^{\mathrm{der}}
+\end{equation}
+as algebraic groups. There is a finite Galois extension $R/\Q$
+and a conjugacy-invariant rule on $\Gal(R/\Q)$,
+\[
+ M(\sigma),\qquad k_c\subseteq M(\sigma)\subseteq T(A/k),
+ \qquad M(1)=k_c ,
+\]
+whose values generate $T(A/k)$, such that
+\[
+ E_{\ell,j}\cap T(A/k)=M(\Fr_\ell)
+                     \quad(1\le j\le\infty)
+\]
+at every sufficiently large torsion prime. All the values
+occur with positive rational natural density given by finite
+Chebotarev. Under any fixed finite base extension $F/k$,
+the same rule with fields composed with $F$ works up to
+further finitely many exclusions.
+\end{theorem}
+
+Condition \eqref{eq:Q} is exact: a Lie-algebra equality or an
+isogeny with further finite kernel on the quotient does not
+suffice. We do not assume a common reductive group over $\Q$
+for all monodromy groups, the Mumford--Tate conjecture, or
+a CM direct factor.
+
+\section{The integral kernel and unit normalization}
+
+Choose a finite Galois $k_0/k$ containing $k_c$, totally
+imaginary, over which $A$ is everywhere semistable, possible
+by potential semistable reduction (or the finite torsion
+criterion in \cite[Lemma 5.1]{Zywina}). Let $J$ be its
+Hilbert class field, Galois over $k$.
+
+Zywina's common Serre-torus morphism for the determinant
+components (Lemma 5.6 and Proposition 5.7 of \cite{Zywina}),
+together with the norm to $\Q$ for the multiplier, gives a
+rational map of tori
+\[
+ \phi:S=\Res_{k_0/\Q}\Gm\longrightarrow P,
+             \qquad Y=\operatorname{im}\phi .
+\]
+At sufficiently large $\ell$ this describes $b_\ell$ on local
+unit ideles at $\ell$ up to simultaneous inversion depending
+on the Artin convention. Away from $\ell$, semistable inertia
+is unipotent and hence has trivial determinant and multiplier.
+The Artin image of the product of all finite local units in
+$G_{k_0}^{\mathrm{ab}}$ is exactly the subgroup fixing $J$:
+the quotient by these and principal ideles is the ideal
+class group, and complex infinite-place factors map trivially.
+Compactness removes any closure issue. Hence at large $\ell$
+\begin{equation}\label{eq:unit}
+ b_\ell(G_J)=\phi(S(\Z_\ell)).
+\end{equation}
+These groups occur as a full product of the abelian-system
+images: choose local unit inputs independently and lift
+their Artin image to $G_J$. This does not assert full
+adelic independence of the original $A$ over $J$.
+
+Let $\cG_\ell$ denote the schematic monodromy group on the
+actual integral lattice over $J$, and $\Gamma_\ell(J)$ its
+actual Tate image. For sufficiently large $\ell$, $\cG_\ell$
+is reductive, and Zywina's Theorem 1.2(d) identifies the
+closed commutator of $\Gamma_\ell(J)$ with that of
+$\cG_\ell(\Z_\ell)$. By his Remark 4.26 this is the image
+of the simply connected integral cover of the derived group.
+Under \eqref{eq:Q} the derived group scheme is simply
+connected (constancy of the reductive root datum). Consequently
+\begin{equation}\label{eq:kernel}
+ \ker(b_\ell)\cap\cG_\ell(\Z_\ell)
+    =\cG_\ell^{\mathrm{der}}(\Z_\ell)
+    \subseteq\Gamma_\ell(J).
+\end{equation}
+The equality holds because the flat closed derived subgroup
+is the schematic closure of its generic fiber. This is an
+integral commutator theorem, not a residue or Lie-algebra
+argument. It also applies over any fixed finite extension
+of $J$, since the generic connected monodromy is unchanged.
+The full-rank place needed for Theorem 1.2 is supplied by
+Zywina's Lemma 2.7(ii) and Proposition 2.8.
+
+\begin{lemma}\label{lem:normalT}
+$T(A_J/J)=J$.
+\end{lemma}
+\begin{proof}
+Let $T_J=T(A_J/J)$, finite over $J$. Apply \eqref{eq:kernel}
+over $T_J$ for large $\ell$. Then $E_\ell(A/J)\cap T_J$
+is contained in the field cut out by $b_\ell$ over $J$,
+because the kernel of the abelian map in the original image
+is contained in the image over $T_J$. These abelian fields
+are jointly independent by \eqref{eq:unit}. By
+Lemma~\ref{lem:tail}, their indicated subfields generate $T_J$
+even after further finite deletion. Each intersection is thus
+both in its own abelian field and in the composite of all
+the others, hence equals $J$. Generation gives $T_J=J$.
+\end{proof}
+
+By base change, $T(A/k)\subseteq J$. The proof does not
+yet give $I(A_J/J)=J$.
+
+\section{Finite torsors and the Frobenius rule}
+
+Put $H=\Gal(J/k_c)$. For each $h\in H$ choose a good place
+of $k_c$ and a prolongation with arithmetic Frobenius $h$
+in $J$ by Chebotarev, and let $s_h$ be a corresponding lift.
+For $h=1$ use the identity lift. Compatibility gives
+$z_h=b_\ell(s_h)\in P(\Q)$ independent of $\ell$ away from
+the chosen place. The unit input of \eqref{eq:unit}
+is Zariski dense in its source, so
+$b_\ell(G_\ell)=Y_{\Q_\ell}$ and $z_h\in Y(\Q)$.
+
+For all large $\ell$, \eqref{eq:kernel} and \eqref{eq:unit} give
+\begin{equation}\label{eq:coset}
+ \rho_\ell(s_h)\in\Gamma_\ell(J)
+    \quad\Longleftrightarrow\quad
+ z_h^{-1}\in\phi(S(\Z_\ell)).
+\end{equation}
+For the converse choose a point of the actual image with
+the required quotient value and correct its discrepancy
+from $\rho_\ell(s_h)$ in the integral derived kernel.
+
+Factor $\phi$ as
+\[
+ S\xrightarrow{p_0}\widetilde Y=S/(\ker\phi)^\circ
+                \xrightarrow{f}Y,\qquad Z=\ker f.
+\]
+The first map has a connected torus kernel and the latter
+is an isogeny. For $h\in H$ let $Q_h=f^{-1}(z_h^{-1})$
+be its finite torsor over $\Q$. Choose a finite Galois
+$R/\Q$ splitting $Z$ and all $Q_h$. Outside the finite
+set of nonsmooth models, non-etaleness, rational-point
+denominators and ramification, one has the equivalences
+\[
+ z_h^{-1}\in\phi(S(\Z_\ell))
+ \quad\Longleftrightarrow\quad
+ \overline{z_h^{-1}}\in\phi(S(\F_\ell))
+ \quad\Longleftrightarrow\quad
+ Q_h(\overline\Q)^{\Fr_\ell}\ne\varnothing .
+\]
+Indeed a fixed point gives a residue point and lifts by
+finite-etale Hensel; its remaining connected torus fiber
+has a residue point by Lang and an integral point by
+smoothness. The target is the fixed integral rational point
+throughout, not an approximation.
+
+Define $U_\sigma=\{h\in H:Q_h(\overline\Q)^\sigma
+\ne\varnothing\}$. The image on $J$ of the full Tate kernel
+over $k$ lies in $H$ since $k_c\subseteq E_\ell$.
+By \eqref{eq:coset} and the torsor test it is exactly
+$U_{\Fr_\ell}$ for all large $\ell$. Thus
+$E_{\ell,\infty}\cap J=J^{U_{\Fr_\ell}}$. This remains true
+at every positive depth after excluding $\ell\mid[J:k]$,
+by the pro-$\ell$ kernel. Every $U_\sigma$ is an actual
+normal subgroup in $\Gal(J/k)$ by Chebotarev.
+Each corresponding field occurs infinitely in first
+division levels and therefore lies in $T$. Since
+$T\subseteq J$, Lemma~\ref{lem:tail} gives the exact
+intersection law and generation. For $\sigma=1$ all torsors
+are nonempty so $M(1)=k_c$. The densities, base change
+and joint laws follow as stated. This proves
+Theorem~\ref{thm:criterion}.
+
+\subsection{A description by connecting classes}
+
+The same test yields a cohomological description parallel
+to the CM norm-torus case. Let $\shao(\Q,Z)$ be the subgroup
+of $H^1(\Q,Z)$ locally trivial at all but finitely many primes.
+The classes $\partial(z_h^{-1})$ define modulo $\shao$
+a homomorphism of $H$: products of representatives differ
+from the representative of the product by an element of
+$G_J$, whose value lies in \eqref{eq:unit} at every large
+prime. Changing a representative has the same effect.
+The kernel is $\bigcap_\sigma U_\sigma=\Gal(J/T)$ by the
+local torsor test and Chebotarev (a good-prime local
+point in the finite fiber is integral by properness).
+This gives
+\[
+ \Gal(T/k_c)\hookrightarrow H^1(\Q,Z)/\shao(\Q,Z).
+\]
+The chosen torsors have cocycles on $\Gal(R/\Q)$.
+An almost-everywhere locally trivial discrepancy split by
+$R$ vanishes on each cyclic subgroup by Chebotarev.
+Evaluating at $\sigma$ thus gives
+\[
+ \Gal(M(\sigma)/k_c)\hookrightarrow
+ H^1(\langle\sigma\rangle,Z)\hookrightarrow Z/(\sigma-1)Z .
+\]
+A cyclic cocycle is determined by its generator value
+with coboundary ambiguity $(\sigma-1)Z$.
+No assertion that every cohomology class occurs is made.
+
+\section{Unitary signatures and central scalar tests}
+
+Now suppose that $A$ is geometrically simple of dimension
+$n>1$ with geometric rational endomorphism algebra an
+imaginary quadratic field $E$. Assume the generic monodromy,
+after passage to $k_c$, is the full Hermitian similitude
+group $\GU_n$ of the $E$-linear polarized Tate modules
+at every sufficiently large $\ell$. Here $\GU$ denotes
+the similitude group. Its derived group $\SU_n$ is simply
+connected and the map $(\det_E,\mu)$ has exact kernel
+$\SU_n$, so \eqref{eq:Q} holds. We assume the full unitary
+group, not merely an action of $E$ or a Hodge-type condition.
+
+Let $(a,b)$ be the two eigendifferential dimensions, with
+$a+b=n$, and put $D=a-b$. Let $m\ge2$ divide
+$w_E=|\mu(E)|$ and suppose a primitive root $\zeta_m$ is
+an actual automorphism of $A$ (in the geometric integral
+endomorphism ring, not just its rational algebra).
+The polarization Rosati acts on $E$ by complex conjugation;
+since $\zeta_m\bar\zeta_m=1$ this automorphism preserves
+the polarization. After finite extension it is defined.
+For unramified $\ell$ put
+\[
+ N_\ell=\ell-\chi_E(\ell),\qquad
+ h_\ell=\frac{N_\ell}{\gcd(N_\ell,|D|)}
+\]
+where $\chi_E$ is the quadratic character of $E$.
+
+\begin{proposition}\label{prop:signature}
+The full $\GU_n$ hypothesis forces $D\ne0$. There is a
+fixed finite extension $F/k$ with connected monodromy
+and full independence of the original division towers,
+such that at every sufficiently large $\ell$,
+\begin{equation}\label{eq:scalar}
+ \zeta_m^j\in\Gamma_\ell(A/F)
+       \quad\Longleftrightarrow\quad n j h_\ell=0\pmod m .
+\end{equation}
+This is a test in the actual integral local image.
+\end{proposition}
+
+\begin{proof}
+Choose the preliminary semistable field $k_0$ also to
+contain $E$ and be Galois over $E$. The determinant infinity
+type is given by Fité's Proposition 14 \cite{Fite}.
+Its hypotheses are met after choosing one rational prime
+totally split in $k_0$, with all endomorphisms defined.
+The two exponents are $a,b$ up to conjugating the embeddings
+and the Artin inversion. This determines the common
+algebraic local-unit morphism of Zywina's Lemma 5.6 and
+Proposition 5.7: the split component for one embedding
+and its Galois conjugate determine the map into
+$\Res_{E/\Q}\Gm$ on open local unit sets, hence the
+rational morphism identically. The relation
+$\Nm_E(\det_E)=\mu^n$ fixes the simultaneous rather
+than opposite inversion convention for determinant and
+cyclotomic multiplier.
+
+At large $\ell$ unramified in $k_0/E$ the local norm on
+units is onto. With $K$ the Hilbert class field of $k_0$,
+\eqref{eq:unit} therefore gives precisely the joint image
+\begin{equation}\label{eq:sig}
+ b_\ell(\Gamma_\ell(K))=
+ \{(x^a\bar x^b,x\bar x):
+                x\in(\OO_E\otimes\Z_\ell)^\times\}.
+\end{equation}
+The same $x$ occurs in both entries. Swapping $a,b$ or
+simultaneously inverting inputs leaves the image unchanged.
+If $a=b$, this image is one-dimensional, whereas the joint
+quotient of the full $\GU_n$ has dimension two and the
+actual quotient image is Zariski dense. Thus balanced
+signatures do not satisfy the hypotheses; we do not apply
+the full-group criterion to that case.
+
+Lemma~\ref{lem:normalT} gives $T(A/K)=K$. Set $F=I(A/K)$.
+Lemma~\ref{lem:tail} and Serre preserve every sufficiently large
+original local image and make the entire tower family
+independent over $F$. Connectedness is unchanged. The
+central scalar $\zeta_m^j$ is an integral $\GU$ point of
+multiplier one and determinant $\zeta_m^{nj}$. By
+\eqref{eq:kernel} over $F$, its membership in the actual
+image is equivalent to membership of that pair in
+\eqref{eq:sig}. With $x\bar x=1$ the determinant is $x^D$.
+
+The norm-one group of units reduces onto a cyclic residue
+group of order $N_\ell$ (split: $\ell-1$; inert: $\ell+1$).
+The $D$-th power is bijective on the principal congruence
+kernel when $\ell\nmid D$, by Hensel. The $D$-th power
+subgroup of the residue group has order $h_\ell$, and the
+reduction of $\zeta_m^{nj}$ has its exact order away from
+$m$. This proves \eqref{eq:scalar}.
+\end{proof}
+
+\section{Twisting inside one division tower}
+
+We retain the hypotheses and the normalization $F$ of
+Proposition~\ref{prop:signature}. It is useful to choose
+the twisting field inside a single original independent
+tower, rather than an arbitrary cyclic extension.
+
+Choose a sufficiently large rational prime $q\equiv1\pmod m$
+unramified in $F$, not dividing the degree of the polarization,
+and outside the exceptional set. Let $Q_m$ be the unique
+degree-$m$ subfield of $\Q(\zeta_q)$, and $L=FQ_m$.
+Total ramification at $q$ ensures that $F$ and $Q_m$ have
+trivial intersection over $\Q$, hence $L/F$ is cyclic of
+order $m$. The nondegenerate Weil pairing embeds
+$F(\zeta_q)$ into $F(A[q])$, so $L$ belongs to a single
+original tower. Let $\eta:G_F\to\langle\zeta_m\rangle$
+be its character and let $A^\eta/F$ be the central polarized
+twist. For $\ell\ne q$ put
+\[
+ U_\ell=\{j\bmod m:\zeta_m^j\in\Gamma_\ell(A/F)\}.
+\]
+At large primes this is the subgroup calculated by
+\eqref{eq:scalar}; at small primes it is defined using
+the actual image.
+
+\begin{theorem}[Recurring and full independence fields]\label{thm:twist}
+For every $\ell\ne q$ the full tower satisfies
+\[
+ E_\ell(A^\eta/F)\cap L=L^{U_\ell}.
+\]
+At large primes the same holds at every positive depth.
+If $S_0$ is any sufficiently large finite exclusion including
+$q$, then the persistent field and independence field are
+respectively
+\begin{equation}\label{eq:TI}
+ T=L^{V},\quad V=\bigcap_{\ell\notin S_0}U_\ell,
+ \qquad
+ I=L^{V_{\mathrm{all}}},\quad
+ V_{\mathrm{all}}=\bigcap_{\ell\ne q}U_\ell .
+\end{equation}
+In particular set
+\[
+ h_{\min}=\prod_{r\mid m,\ r\ \mathrm{prime}}
+ r^{\max(0,v_r(w_E)-v_r(|D|))},\qquad
+ g=\gcd(m,n h_{\min}).
+\]
+Then $V$ has order $g$ and
+\begin{equation}\label{eq:degree}
+                         [T:F]=m/g .
+\end{equation}
+All the groups remain connected. If $g=1$, then $I=T=L$ and the whole family is
+jointly independent over $L$, including at exceptional primes. If $g$ is larger, \eqref{eq:TI}
+isolates the possible extra finite-prime dependence; equality
+$I=T$ is not inferred merely from the cofinite formula.
+\end{theorem}
+
+\begin{proof}
+Full independence of the original towers over $F$ makes
+$L$ disjoint from every original $\ell$-tower, $\ell\ne q$.
+The entire family remains independent over $L$ because
+restriction to $G_L$ only restricts the single $q$ factor
+in the original product. On $G_F$ the twisted action
+is the original action multiplied by the central character.
+For $\ell\ne q$ the pair of original action and character
+has product image, so the twisted kernel has exactly
+the stated image $U_\ell$ on $L$. The pro-$\ell$ argument
+identifies every positive depth for large $\ell$.
+
+At $q$ the extension $L$ is cut out by a character of the
+cyclotomic multiplier, since $L\subseteq F(\zeta_q)$.
+A trivial twisted $q$-adic action has multiplier one and
+therefore character value one; it then has trivial
+original action. Conversely trivial original action
+implies character value one. The two full $q$-towers
+thus coincide, and both contain $L$.
+
+Over $L$ the twist is trivial, so all its full towers
+are independent and $I\subseteq L$ by the product lemma.
+For $S$ containing $q$, \eqref{eq:join} with $J=L$
+identifies the intersection of the cofinite composite with
+$L$ as the join of the corresponding $L^{U_\ell}$.
+At large primes \eqref{eq:scalar} makes $U_\ell$ a
+function of the residue of $\ell$ modulo one fixed
+integer (include the conductor of $\chi_E$ and the
+prime-power divisors required by $mD$), and all classes
+occur infinitely often. Their joint intersection
+survives any further finite deletion. Since $T\subseteq I
+\subseteq L$, this gives the first formula of
+\eqref{eq:TI}. For the second, every composite omitting
+a prime other than $q$ contains the entire $q$-tower and
+therefore $L$. The one omitting $q$ intersects $L$ in the
+join of $L^{U_\ell}$ for all $\ell\ne q$, again by
+\eqref{eq:join}. This proves the second formula.
+
+It remains to evaluate $V$. For each prime $r\mid m$ the
+norm-one residue torus contains the whole root-of-unity
+group of $E$ at sufficiently large $\ell$. Thus
+$v_r(N_\ell)\ge v_r(w_E)$. These lower bounds are attained
+simultaneously on infinitely many primes. If $E=\Q(i)$,
+take $\ell\equiv3\pmod8$, so $N_\ell=\ell+1$ has
+2-valuation two. If $E=\Q(\zeta_3)$ take
+$\ell\equiv5\pmod{36}$, so $N_\ell=\ell+1$
+has 2- and 3-valuations one. Otherwise $w_E=2$;
+take $\ell\equiv3\pmod4$ split in $E$, possible by
+Chebotarev for the distinct quadratic fields $E$ and
+$\Q(i)$. Then $N_\ell=\ell-1$ has 2-valuation one.
+
+By \eqref{eq:scalar}, each large $U_\ell\subseteq C_m$
+is the kernel of multiplication by $nh_\ell$, of order
+$\gcd(m,nh_\ell)$. The minimum valuation class makes this
+order exactly $g$, and every other such subgroup contains
+the unique subgroup of order $g$. This proves \eqref{eq:degree}.
+The twisted algebraic groups remain connected: its image
+over $L$ is already dense in the original connected group,
+and at large primes its entire image lies in that group
+since the twisting scalars do. Independence of the
+connectedness field from $\ell$ gives the assertion
+at every prime. Geometric simplicity and the non-CM property
+are unchanged by geometric isomorphism; the geometric
+endomorphisms remain defined because the twist is central.
+\end{proof}
+
+The signature criterion gives simple structural constraints.
+For $w_E=2$ the persistent quotient is trivial: if $n$ is
+even then the order two divides $n$, and if $n$ is odd then
+$D$ is odd. For $w_E=4$ the only potentially nontrivial
+root-order twist is $m=4$, giving quotient order two
+exactly when $n\equiv2\pmod4$ and $D$ is a nonzero
+multiple of four. In all other such cases the quotient
+is trivial. For $w_E=6$ a factor three occurs exactly when
+$3\mid m$, $3\nmid n$ and $3\mid D$; the 2-primary factor
+is always trivial by parity. These are consequences under
+the full unitary and actual automorphism conditions, not
+claims that all such signatures occur. In a proper-field
+case the small-prime membership sets in \eqref{eq:TI}
+still determine the full independence field.
+
+\section{A geometrically simple non-CM example}
+
+The full unitary hypothesis above is not vacuous. We use
+an explicit curve already supplied by Goodman; we do not
+claim a new curve or a new monodromy computation.
+
+Let $E=\Q(\zeta_3)$, and $\pi=1-\zeta_3$. Goodman's
+example \cite[Section 7.1.2, printed p.~52]{Goodman} is the
+superelliptic curve
+\begin{equation}\label{eq:curve}
+ C:\quad y^3=x^{18}+\pi x^{17}
+                   +7\pi^{15}x^3+14\pi^{16}x^2+406\pi^{15}.
+\end{equation}
+Let $A=\operatorname{Jac}(C)/E$. The polynomial is separable
+by the supplied calculation. Its genus is $16$ by
+Riemann--Hurwitz: the eighteen finite zeros totally ramify,
+while infinity is unramified since $3\mid18$. The automorphism
+$y\mapsto\zeta_3y$ gives the $E$-action and preserves the
+canonical polarization. The Tate representation has
+dimension $16$ over $E\otimes\Q_\ell$.
+
+\begin{proposition}\label{prop:actualGU}
+The geometric rational endomorphism algebra of $A$ is $E$,
+so $A$ is geometrically simple and non-CM. Its connected
+generic algebraic monodromy at sufficiently large $\ell$ is
+the full $\GU_{16}$.
+\end{proposition}
+\begin{proof}
+Goodman gives the actual residual images of \eqref{eq:curve}
+for every sufficiently large prime
+\cite[Theorems 1.2, 7.2, 7.5 and Section 7.1.2]{Goodman}.
+In his notation the factors are $\operatorname{GL}_{16}(\ell)^{6,6}$
+or $\operatorname{GU}_{16}(\ell)^{6,6}$, with the cyclotomic
+multiplier factor in the corresponding split or inert case.
+He writes $\operatorname{GU}$ for the isometry group and
+$\Delta U$ for its similitude extension; our notation
+$\GU$ denotes the latter. The indicated isometry groups
+contain the full special linear or special unitary group
+and their determinant groups contain the sixth powers.
+Thus the index in the full residual similitude group is
+bounded independently of $\ell$. Only a bounded index
+is needed here, not maximal determinant image.
+
+We explain why this gives the full generic group, without
+inferring the integral derived kernel from one residue image.
+For $\ell$ away from the polarization and discriminant primes,
+the integral centralizer of the actual $E$-action in the
+symplectic similitude group is the reductive unitary
+similitude model, of relative dimension $16^2+1=257$.
+Its split generic form is
+$\operatorname{GL}_{16}\times\Gm$.
+Passing to $k_c(A)$ changes residual image indices by at
+most the fixed base degree. The same bounded-index
+conclusion therefore holds on that field at every sufficiently
+large $\ell$.
+
+By Zywina's Theorem 1.2(c) the actual schematic closure over
+this fixed connected field is reductive at all large primes.
+Its special fiber contains the actual residual image.
+The full split or inert similitude group over $\F_\ell$
+has order bounded below by $c\ell^{257}$ for a fixed
+$c>0$ (the usual finite reductive group order formulas).
+The bounded index gives such a lower bound for the
+special fiber of the schematic closure as well.
+On the other hand a connected reductive group of dimension
+$d$ and rank bounded by $32$ over $\F_\ell$ has at most
+$C\ell^d$ points for a constant depending only on that rank,
+by the same order formulas and finitely many Weyl types.
+The relative dimension of the reductive closure is the
+dimension of its generic fiber. Since that fiber lies in
+$\GU_{16}$, comparing the bounds for all sufficiently
+large $\ell$ forces dimension $257$ and equality with
+the connected full $\GU_{16}$, as claimed. Only after
+generic equality do we use Zywina's integral commutator
+conclusion \eqref{eq:kernel}.
+
+Over an algebraic closure of $\Q_\ell$ the derived
+$\SU_{16}$ acts by the standard representation and its
+dual, distinct irreducibles since $16>2$. Its commutant
+has dimension two. All geometric rational endomorphisms
+commute with the connected monodromy, after a finite
+field of definition, and act faithfully on the Tate space.
+Their rational algebra thus has dimension at most two,
+and already contains $E$, so equals $E$. A geometric
+decomposition would give a nontrivial idempotent therein;
+$A$ is geometrically simple. Its endomorphism field has
+degree two, strictly less than $2\dim A=32$, and therefore
+$A$ is not of CM type. The derived group is simply
+connected, and the joint determinant/multiplier map has
+exact kernel $\SU_{16}$ (over an algebraic closure its
+coordinates are determinant and the second factor of
+$\operatorname{GL}_{16}\times\Gm$).
+\end{proof}
+
+Goodman's Lemma 6.4 gives the two eigendifferential
+dimensions of \eqref{eq:curve} as $11$ and $5$ (the strict
+floors of $2\cdot18/3$ and $18/3$). His Section 6.2,
+Theorem 6.2 and Proposition 6.3, identifies the determinant
+Hecke character, using Fité's Proposition 14. In our
+notation $n=16$, $|D|=6$, and $E=\Q(\zeta_3)$;
+the central automorphism of order three is supplied
+by the curve. Hence $m=3$, $h_{\min}$ has 3-valuation
+zero, and $g=1$ in Theorem~\ref{thm:twist}.
+More explicitly \eqref{eq:sig} is the common-input pair
+\[
+ \{(x^{11}\bar x^5,x\bar x):
+       x\in(\OO_E\otimes\Z_\ell)^\times\}.
+\]
+Its norm-one test for $\zeta_3$ is $x^6=\zeta_3$
+(up to inversion). Since the split and inert residue
+norm-one group orders are $\ell-1$ and $\ell+1$,
+the scalar belongs exactly when $9\mid N_\ell$,
+or $\ell\equiv\pm1\pmod9$.
+
+\begin{theorem}[A non-CM persistent cubic field]\label{thm:example}
+There is a number field $F$ and a geometrically simple non-CM
+abelian variety $B/F$ of dimension $16$ with connected
+algebraic monodromy at every prime, all geometric
+endomorphisms defined over $F$, and a cyclic cubic extension
+$L/F$ such that
+\[
+                         I(B/F)=T(B/F)=L .
+\]
+For every sufficiently large rational prime $\ell$ and
+every $1\le j\le\infty$,
+\[
+ F(B[\ell^j])\cap L=
+ \begin{cases}
+ F,&\ell\equiv1,8\pmod9,\\
+ L,&\ell\equiv2,4,5,7\pmod9 .
+ \end{cases}
+\]
+The natural densities are respectively $1/3$ and $2/3$.
+The entire family of full division towers over $L$
+is jointly independent, including the exceptional primes.
+\end{theorem}
+
+\begin{proof}
+Apply Proposition~\ref{prop:signature} to \eqref{eq:curve},
+choose $q$ and the cyclic cubic $L$ in its single $q$-tower
+as in Theorem~\ref{thm:twist}, and take $B=A^\eta$.
+The preceding calculation gives the displayed intersection
+law; the six unit classes modulo nine give the densities.
+Since $g=1$, the exact fields are $I=T=L$ by
+Theorem~\ref{thm:twist}, including full tower independence
+over $L$. Geometric simplicity, the endomorphism field
+$E$ of degree two and definition of all endomorphisms
+are preserved by the central twist. Thus connectedness
+holds at every prime, not just on the cofinite set.
+\end{proof}
+
+The conclusion about all-prime independence genuinely uses
+the twisting field chosen inside a single independent
+original tower. Merely choosing an arbitrary cubic ramified
+twist and analyzing its large-prime intersections does not
+establish independence of its exceptional towers. We make
+no small-prime residue formula and no assertion of everywhere
+good or semistable reduction for the twisted example.
+
+\section{Context and limitation of the conclusions}
+
+The fundamental independence theorem is Serre's
+\cite{Serre}. Campagna--Pengo \cite{CP} describe the
+explicit finite exceptional block for CM elliptic curves
+over a field containing the CM field. Broader CM examples
+and norm-torus image bounds use the reciprocity formulas
+of Ribet \cite{Ribet} and Lombardo \cite{LomCM,Lom}.
+For Hodge-maximal representations satisfying Mumford--Tate,
+Cadoret--Moonen \cite{CM} establish adelic openness.
+Silverberg--Zarhin \cite[Theorem 3.1(ii)]{SZ} identify
+connectedness for twists by algebraic monodromy elements.
+The unitary signature here is classical input from
+Tate and Fité \cite{Fite}; the actual curve and its
+residual images are Goodman's \cite{Goodman}.
+
+Our quotient criterion instead uses exact local integral
+derived-kernel containment and a common determinant-plus-
+multiplier torus for a finite-exception field-valued law.
+Its point is to make the normalized torsor test available
+outside potentially CM varieties. The scalar criterion
+and persistent fields are inferred from the actual common
+unit input, and the independence-field equality in
+Theorem~\ref{thm:example} also uses the single-coordinate
+twist construction. We do not assert that the criterion
+covers general abelian varieties, nonsimply-connected derived
+groups, or cases where the determinant kernel has additional
+finite components. We do not infer full unitary monodromy
+from the signature alone, and do not claim to realize all
+unitary signatures, arbitrary persistent groups in simple
+non-CM varieties, or universal finite-exception laws
+without the displayed hypotheses. No priority claim
+for the classical group, character, curve or twisting
+constructions is made.
+
+\clearpage
+
+\par\medskip
+\noindent\textbf{Research snapshot and disclosure.}
+This research manuscript was prepared primarily using generative AI.
+It is provided for inspection and independent verification. It has not
+received human peer review. No priority claim, human authorship
+attestation, or unrestricted validity beyond the stated hypotheses
+is made. See the collection index for scope and related snapshots.
+\par\medskip
+\begin{thebibliography}{99}
+\small\raggedright
+
+\bibitem{CM}
+A.~Cadoret and B.~Moonen,
+\href{https://arxiv.org/abs/1508.06426}{Integral and adelic aspects
+of the Mumford--Tate conjecture}, arXiv:1508.06426.
+
+\bibitem{CP}
+F.~Campagna and R.~Pengo,
+\href{https://arxiv.org/abs/2006.00883}{Entanglement in the family
+of division fields of elliptic curves with complex multiplication},
+arXiv:2006.00883, Theorem 1.1.
+
+\bibitem{Fite}
+F.~Fité, \href{https://arxiv.org/abs/2005.10185}{Ordinary primes for
+some varieties with extra endomorphisms}, arXiv:2005.10185,
+Section 7, Proposition 14.
+
+\bibitem{Goodman}
+P.~Goodman,
+\href{https://arxiv.org/abs/2011.14461}{Superelliptic curves with
+large Galois images}, arXiv:2011.14461, Sections 6--7, including
+Theorem 7.5 and the explicit curve in Section 7.1.2.
+
+\bibitem{LomCM}
+D.~Lombardo,
+\href{https://arxiv.org/abs/1506.04734}{Galois representations
+attached to abelian varieties of CM type},
+\emph{Bull. Soc. Math. France} \textbf{145} (2017), 469--501.
+
+\bibitem{Lom}
+D.~Lombardo,
+\href{https://arxiv.org/abs/2108.04270}{Non-isogenous abelian
+varieties sharing the same division fields}, \emph{Trans. Amer.
+Math. Soc.} \textbf{376} (2023), 2615--2640.
+
+\bibitem{Ribet}
+K.~A.~Ribet, \href{https://www.numdam.org/article/MSMF_1980_2_2__75_0.pdf}
+{Division fields of abelian varieties with complex multiplication},
+\emph{Mém. Soc. Math. France} (N.S.) \textbf{2} (1980), 75--94.
+
+\bibitem{Serre}
+J.-P.~Serre, \href{https://arxiv.org/abs/1006.2442}
+{Un critère d'indépendance pour une famille de représentations
+$\ell$-adiques}, arXiv:1006.2442,
+Theorems 1 and $1'$ and Section 3.1.
+
+\bibitem{SZ}
+A.~Silverberg and Yu.~G.~Zarhin,
+\href{https://arxiv.org/abs/alg-geom/9603002}{Connectedness extensions
+for abelian varieties}, arXiv:alg-geom/9603002, Theorem 3.1.
+
+\bibitem{Zywina}
+D.~Zywina, \href{https://arxiv.org/abs/1910.14171}
+{An effective open image theorem for abelian varieties},
+arXiv:1910.14171, Theorem 1.2, Remark 4.26 and Section 5.
+
+\end{thebibliography}
+\end{document}

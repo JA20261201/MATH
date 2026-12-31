@@ -1,0 +1,936 @@
+% Research snapshot, 31 December 2026.
+% Prepared primarily using generative AI for independent inspection.
+% Not human-peer-reviewed. No priority or human authorship attestation claim.
+% See INDEX.md for assumptions, overlap, and supersession status.
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=26mm,top=26mm,bottom=26mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\definecolor{ink}{RGB}{25,62,80}
+\definecolor{linkblue}{RGB}{13,83,111}
+\usepackage[colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue,
+ pdftitle={Local parameters over the connectedness field},pdfauthor={}]{hyperref}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\parskip}{1.5pt}
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Local parameters over the connectedness field}}
+\fancyhead[R]{\small\color{ink}Working paper \enspace / \enspace \thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Fr}{\mathrm{Fr}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Gal}{\mathrm{Gal}}
+\newcommand{\End}{\mathrm{End}}
+\newcommand{\Nm}{\mathrm N}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\SZ}{\mathsf Z}
+\newcommand{\SSS}{\mathsf S}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\orb}{\mathcal P}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Sw}{\operatorname{Sw}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\LQ}{L_Q}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\small\color{ink}\textsc{Arithmetic geometry}\hfill Working manuscript}
+\par\smallskip\noindent{\color{ink}\rule{\linewidth}{0.6pt}}
+\begin{center}
+{\LARGE\bfseries\color{ink} Local parameters over the connectedness field\par}
+\vspace{5pt}
+{\large Conditional transport by monomial Artin probes\par}
+\end{center}
+\begin{abstract}
+Suppose constituents of a compatible tensor category have
+coherent Frobenius labels after restriction to its
+connectedness field. Exact classical local reciprocity for
+additional actual Artin tensor words over the original base
+then determines the full Frobenius-semisimplified Weil--Deligne
+parameters of the connected constituents, without reciprocity
+over that field. At nonsplit or ramified places a single
+place may contribute several different conjugate Weil values.
+We separate the place by an unramified character and the
+local conjugacy classes by globally induced finite monomial
+representations. Applying this procedure to every monodromy
+kernel recovers the entire parameter without local purity
+or temperedness. A split Grothendieck group argument then
+gives one finite number field for models of the local pairs
+at all finite places and all tensor depths. These conclusions
+are qualitative, distinct from effective reconstruction
+using bounded good-prime observations.
+\end{abstract}
+\section{The hypotheses over the original base}
+
+Let $K$ be a number field, $E_0\subset\overline\Q$ a number
+field, and $(M_i)_i$ a tuple of pure semisimple
+Frobenius-compatible systems at every finite place of $E_0$,
+unramified outside a fixed finite set $B$ and the coefficient
+characteristic, and de Rham at the coefficient
+characteristic. Use absolute coefficients. In a reference
+realization put
+\[
+ V=\bigoplus_i M_i,\qquad n=\dim V,\qquad
+ G=\overline{\rho_V(G_K)}^{\rm Zar},\qquad H=G^\circ .
+\]
+A pure word means an ordinary tensor product in the systems and
+their duals, allowing direct sums within a weight and the unit.
+Faithfulness of $V$ ensures that every algebraic simple type
+of $G$ or $H$ occurs in appropriate mixed words.
+
+We use the exact connected-label theorem of \cite{Connected}
+(the all-good case), building on \cite{Fields}. Here are its
+conclusions used below. The common finite normal extension $L/K$
+fixed by the inverse image of $H$ is independent of realization;
+write $\Gamma=\Gal(L/K)$. At every coefficient realization the
+image of $G_L$ is dense in its connected group. The actual simple
+constituents of the pure restricted words $M|_{G_L}$ have coherent
+absolute Frobenius profiles at every allowed good place of $L$,
+simultaneously across all coefficient comparisons, with the
+occurrence multiplicities. We call them \emph{connected rows}.
+Their tensor decompositions and exterior powers agree, and
+the field $F_H/E_0$ of their good coefficients at every depth
+is finite Galois. Algebraic conjugation over $E_0$ permutes the
+actual labels. The corresponding original-base field is $F_G$.
+
+The preceding theorem uses classical original-base cuspidal
+reciprocity for actual words and extra finite Artin tags, with
+exact retained good matching in every comparison. It does not
+assume reciprocity over $L$, even if $L/K$ is nonsolvable.
+At good split places, distinct root-of-unity phases in a
+tagged induced eigenvalue multiset distinguish the places.
+At nonsplit good places one takes a power of Frobenius and
+accounts for repeated copies of identical spectra. A finite
+separating set identifies the labels independently of the tag.
+The weaker cofinite theorem with changing exceptional sets
+does not give the same exact all-target conclusion. At a bad
+place, conjugates of arbitrary Weil elements inside a
+decomposition group can give different spectra within one
+place sector; the repeated good-Frobenius argument alone
+would be insufficient. Here we use the already established
+all-good labels and develop a different local probe.
+
+\subsection{Full local probes}
+
+Impose additional classical reciprocity over $K$: for every
+required pure word $M$ and every actual finite-image Artin
+representation $\tau$ of $G_L$ used below, including its
+finite character twists, use the genuine pure word
+\begin{equation}\label{probe}
+        M\otimes\operatorname{Ind}_{G_L}^{G_K}\tau .
+\end{equation}
+For its actual absolute irreducible constituents assume actual
+cuspidal counterparts in every comparison, with exact retained
+good matching and full classical local-global compatibility of
+the raw Frobenius-semisimplified Weil--Deligne (WD) pair at
+every finite place of $K$. In particular the comparison
+includes $N$ and the potentially semistable Fontaine parameter
+when coefficient characteristic equals residue characteristic.
+All comparisons use the same raw arithmetic normalization,
+restoring the common weight factor after comparing.
+For the separate original-base model-field assertion below
+assume the same full local matching of the original pure words.
+
+These are actual geometric probes in the sense pertinent to
+this reciprocity input: the finite Artin factor is of weight
+zero, de Rham, finitely ramified, and may be included in
+finite \'etale degree-zero geometry. The full local premise
+is stronger than the good-only Artin-tag input of
+\cite{Connected}; it is about each actual irreducible, not
+virtual constituents. No temperedness or local purity is
+assumed (the given global pure words use their good-place
+weight normalization for cuspidal matching). No reciprocity
+over $L$ or the auxiliary fields, automorphic induction or
+base change is assumed. We do not infer the classical
+premises merely from the reported formal statement
+\cite{Challenge}.
+
+\begin{theorem}[Local transport]\label{main}
+Under the exact all-good connected-label theorem and the full
+local probe hypothesis, every connected row over $L$ has
+matching raw WD$^{\rm F\text{-}ss}$ pairs at every finite place
+of $L$ in all coefficient comparisons, with its canonical
+label. This includes nonsplit and ramified places of $L/K$
+and residue-characteristic Fontaine parameters.
+Changing comparison by an automorphism over $E_0$
+conjugates the local pairs by the same row permutation as
+for good polynomials. Every local Weil characteristic
+polynomial of every depth belongs to $F_H$, and the full
+pair has field of rationality contained in $F_H$.
+No local purity or temperedness is required. A fixed finite
+list of actual local comparisons uses finitely many extra
+probes, without a uniform bound on their degrees or
+conductors.
+\end{theorem}
+
+\begin{theorem}[Uniform model field]\label{models}
+Under Theorem~\ref{main}, there exists a finite Galois
+extension of $F_H$ over which every connected row has a
+vector-space model at each coefficient completion and over
+which every one of its WD$^{\rm F\text{-}ss}$ pairs, at every
+finite place of $L$, has a number-field model. The same
+extension works at every tensor depth.
+Under direct full local matching of the original rows, the
+corresponding statement holds over $K$ after a finite
+extension of $F_G$, without the local probe argument.
+These are not global Galois matrices over a number field,
+nor a common family of integral lattices.
+\end{theorem}
+
+\subsection{Prior context}
+
+We use Krasner, the character form of Grunwald--Wang,
+classical Mackey theory and isobaric strong multiplicity
+one. Fontaine's construction \cite[Expos\'e VIII,
+\S\S2.3.4, 2.3.7]{Fontaine} supplies WD functoriality at
+coefficient characteristic. The description of
+Frobenius-semisimple parameters by special strings is
+classical \cite[\S4.1.5]{Tate}; for purity and fields of
+rationality see Taylor--Yoshida \cite[Lemma 1.4]{TY}
+and Shin--Templier \cite[\S3, Lemmas 3.8--3.11]{ST}.
+We transfer the actual kernels, rather than deducing $N$
+from the Weil representation using purity. For model
+fields, Segal's integral representation-ring finite
+generation \cite[Corollary 3.3]{Segal} and B\"ockle--Hui's
+coefficient descent \cite[Theorem 1.3(i)]{BH} are
+genuine inputs. Our local model argument uses positivity
+in the \emph{split} Grothendieck group, retaining $N$.
+The companion paper \cite{Local} concerns effective
+original-base local outputs from finite good observations
+under additional boundedness and local assumptions; we
+do not provide that algorithm over $L$.
+
+\section{Globalization of local monomial probes}
+
+Fix a place $u|v$ of $L/K$, a finite quotient $Q$ of the
+absolute local group $G_{L_u}$, and a subgroup $C\le Q$.
+We need local characters, not a globalization of the
+whole finite quotient with its local conjugacy classes.
+
+\begin{lemma}[Monomial globalization]\label{mono}
+For any one-dimensional character $\eta$ of $C$, the local
+representation $\operatorname{Ind}_C^Q\eta$, inflated to
+$G_{L_u}$, is the local restriction of an actual finite-image
+Artin representation of $G_L$.
+\end{lemma}
+\begin{proof}
+Let $A/L_u$ be the fixed field of the inverse image of $C$,
+of degree $[Q:C]$. Inflate $\eta$ to $G_A$. Approximate
+the coefficients of a monic separable primitive polynomial
+defining $A/L_u$ by elements of $L$. Krasner's lemma
+gives a sufficiently close polynomial of the same degree
+which is locally irreducible and defines the same local
+extension up to embedding. It is globally irreducible,
+hence defines $L'/L$ with exactly one place $u'$ over $u$,
+of completion $A$: the local degree exhausts the global
+degree. Fix the local embedding, whose conjugate gives
+equivalent induction data.
+
+Local class field theory gives a finite-order character
+of $A^\times$ corresponding to $\eta$. Grunwald--Wang
+globalizes it to a finite-order character
+$\widetilde\eta$ of $G_{L'}$, permitting exponent
+doubling in the exceptional even-order case while
+preserving the prescribed local value
+\cite[Theorem 2.2]{Wang}. Additional global
+ramification is allowed. The actual global finite
+representation $\operatorname{Ind}_{G_{L'}}^{G_L}
+\widetilde\eta$ has just one local Mackey summand
+at $u$, since there is just one $u'$; it is exactly
+the desired local monomial representation.
+\end{proof}
+
+\begin{corollary}[Local class indicators]\label{indicator}
+Every individual conjugacy-class indicator of $Q$ is an
+algebraic linear combination of restrictions of actual
+global finite irreducible Artin characters of $G_L$.
+\end{corollary}
+\begin{proof}
+For $x\in Q$ take $C=\langle x\rangle$. Fourier
+inversion gives the single-element indicator on $C$:
+\[
+      \delta_x(y)=|C|^{-1}\sum_{\eta\in\widehat C}
+                                   \eta(x)^{-1}\eta(y).
+\]
+Induction gives
+$\operatorname{Ind}_{C}^{Q}\delta_x
+  = |Z_Q(x)|\,{\bf1}_{[x]_Q}/|C|$:
+exactly $|Z_Q(x)|$ conjugators contribute when the
+argument is conjugate to $x$, and none otherwise.
+Apply Lemma~\ref{mono} and decompose the resulting
+actual finite-image representations into irreducibles.
+\end{proof}
+
+This elementary cyclic Fourier argument avoids
+globalizing a local finite group in a manner that
+could merge local conjugacy classes. It also avoids
+a need for a virtual-character reciprocity hypothesis:
+we form linear combinations only of already matched
+actual irreducible Artin probes.
+
+\section{Matching genuine induced sums over the original base}
+
+After obtaining the exact connected-row labels, no further
+free-tag or irreducibility argument is needed for the local
+probes. This observation is useful because arbitrary local
+monomial data need not be globally irreducible.
+
+Fix a connected row $W$ occurring in a pure $M|_{G_L}$
+and any actual finite-image Artin representation $\tau$
+of $G_L$. In each of two allowed coefficient comparisons
+consider the actual induced representation
+\[
+                 Y_{W,\tau}=\operatorname{Ind}_{G_L}^{G_K}
+                                                   (W\otimes\tau).
+\]
+It is semisimple: on restriction to $G_L$ it is a
+direct sum of conjugates; $W\otimes\tau$ is semisimple
+because restriction to a normal finite-index Artin
+kernel is isotypic with irreducible connected row,
+and equivariant projections can be averaged over the
+finite quotient. The same finite averaging proves
+semisimplicity of the induction. By the projection formula
+this is a direct summand of the true pure word \eqref{probe}.
+Its actual irreducible constituents are therefore covered
+by the full local probe premise.
+
+At all common good unramified places $v$ avoiding the
+finite Artin ramification, the induction Frobenius
+polynomial is
+\begin{equation}\label{indpoly}
+           P_{Y_{W,\tau},v}(T)
+              =\prod_{u\mid v}P_{W\otimes\tau,u}(T^{f(u/v)}).
+\end{equation}
+Indeed Frobenius acts by cycles on the cosets of $G_L$;
+on the cycle for $u$ the product of its linear maps is
+the Frobenius on $W\otimes\tau$ at $u$. This elementary
+block cyclic characteristic polynomial formula holds
+with repetitions and does not require splitting in $L/K$.
+The designated compared complex finite Artin factor is
+the same in the two comparisons (re-embed it as needed).
+Thus the exact good $W$ profiles give the same
+polynomial \eqref{indpoly} in both.
+
+Normalize by the common pure weight of $M$.
+Actual isobaric strong multiplicity one \cite{JS}
+identifies the two multisets of actual cusps of
+$Y_{W,\tau}$, with multiplicities. Hence their
+\emph{total} raw WD$^{\rm F\text{-}ss}$ pairs
+over $K$ are equal at every finite place by the
+full local hypothesis. A separately defined
+permutation of induced irreducibles is unnecessary:
+the exact connected-row label of $W$ already
+fixes the total isobaric sum. This works for
+different $\tau$, including every local monomial
+probe and every finite twist of it. Thus the
+subsequent local combinations use the same
+canonical row match for all probes. We do not
+replace actual reciprocity by reciprocity of
+virtual character differences.
+
+\section{Local kernel-trace isolation}
+
+The WD functor preserves sums, tensor products and finite
+local restriction, including Fontaine's parameter
+\cite[Expos\'e VIII, \S\S2.3.4, 2.3.7]{Fontaine}.
+The direct limit over open inertia subgroups is unchanged
+after cofinal intersection with finite-index relative
+inertia. The same absolute residue exponent defines the
+restricted action. A nonzero normalization scaling of the
+monodromy operator preserves its kernels.
+Frobenius semisimplification commutes with these operations.
+Write $A=A_s A_u$ for the commuting Jordan factors.
+Some power of $A$ centralizes finite inertia, hence $A_u$
+does also by taking the unique polynomial unipotent root.
+The monodromy $N$ is an eigenvector of $\operatorname{Ad} A$,
+so $A_u$ fixes $N$ under conjugation. Replacing $A$ by
+$A_s$ preserves the WD relations. Tensor products of the
+semisimple and unipotent factors give the respective Jordan
+factors, retaining $N\otimes 1+1\otimes N'$.
+On restriction to a finite extension a Frobenius lift
+has the form $h\Phi^f$, with inertial $h$. Its unipotent
+factor is $A_u^f$, because the remaining product of the
+finite inertia matrix with $A_s^f$ is semisimple:
+some power is a product of commuting semisimple matrices.
+Thus restriction and F-semisimplification commute.
+
+\subsection{The genuine kernel sum}
+
+Write $K_m(W)=\ker N_W^m$, $K_0=0$ for the local
+row parameter. These subspaces are Weil-stable. For
+$g\in\mathcal W_u$ restrict the actual matched
+parameter of $Y_{W,\tau}$ at $K_v$ to $\mathcal W_u$.
+Global Mackey gives
+\[
+ Y_{W,\tau}|_{G_L}\simeq
+        \bigoplus_{\gamma\in\Gamma}(W\otimes\tau)^\gamma .
+\]
+Consequently the trace on its monodromy kernel is
+\begin{equation}\label{kernsum}
+ \begin{split}
+ \tr\big(r(Y_{W,\tau})(g)|K_m(Y_{W,\tau})\big)
+  =\sum_{\gamma\in\Gamma}
+         &\tr\big(r(W)(g^\gamma)|K_m(W)\big)\\
+         &{}\cdot\tr\big(\tau(g^\gamma)\big).
+ \end{split}
+\end{equation}
+Here conjugation uses a lift of $\gamma$ in $G_K$,
+with inverse convention merely reindexing. Each
+evaluation on the right is at the corresponding
+conjugate local place, with the transported local
+embedding. Terms are independent of coset lifts
+modulo $G_L$ once the embeddings are transported.
+For the decomposition group $D_u\le\Gamma$ choose
+lifts in $G_{K_v}$: then $g^\gamma\in\mathcal W_u$
+and has the same relative residue degree.
+Finite Artin parameters have $N=0$, so
+$\ker(N_W\otimes I)^m=K_m(W)\otimes\tau$.
+Kernels commute with the displayed direct sum.
+
+The matched \emph{full} local pair of $Y_{W,\tau}$
+over $K$ gives equality of the left side
+between comparisons, for each $m$. No raw
+$p$-adic Galois trace is substituted for a
+Fontaine Weil trace. No separate local
+induction compatibility result is necessary:
+we restrict the already matched original-base
+WD and use global Mackey and WD tensor and
+restriction identities.
+
+\subsection{Separate the place}
+
+Take $g$ of positive relative unramified degree $j$.
+Choose an odd prime $r'>j$, and prescribe an exponent
+$r'$ character $\chi'$ of $G_L$, unramified at all
+places over $v$, with primitive phase $\zeta$ at $u$
+and phase $1$ at the other places. Odd-order
+Grunwald--Wang permits this. Replace $\tau$ by
+$\tau\otimes\chi'$; Section 3 compares its induced
+sum with the same actual connected row.
+Its kernel sum differs by phase $\zeta^j$
+on precisely the $D_u$ terms, and $1$ elsewhere
+(use inverse phases for the opposite convention).
+Subtract the two actual matched equalities and
+divide by $\zeta^j-1\ne0$. Thus between comparisons
+the value of
+\begin{equation}\label{placesum}
+       \sum_{\gamma\in D_u}
+              \tr\big(r_u(W)(g^\gamma)|K_m(W)\big)
+                         \tr\big(\tau_u(g^\gamma)\big)
+\end{equation}
+is equal for every $m$ and every actual finite
+Artin character, hence for algebraic combinations
+of such characters. We have not identified the
+individual same-place conjugate traces. Degree zero
+will be recovered by a recurrence, not by division
+by a zero phase.
+
+\subsection{Separate a local conjugacy class}
+
+Choose a finite quotient $Q$ of $G_{L_u}$ in
+which each of the finitely many $g^\gamma$
+not profinitely conjugate to $g$ is not
+conjugate to its image $x$. Indeed profinite
+conjugacy orbits are compact closed sets;
+conjugate images in every finite quotient
+would give the finite intersection property
+of possible conjugators and hence an actual
+conjugator. Intersect finitely many separating
+open normal kernels. No global realization of
+the quotient is required.
+
+Insert into \eqref{placesum} the combination of
+Corollary~\ref{indicator} whose local restriction
+is precisely $\mathbf{1}_{[x]_Q}$. The remaining terms
+are exactly those $g^\gamma$ conjugate to $g$ in
+$G_{L_u}$. Their kernel traces equal that of $g$,
+even if the conjugator is not a Weil element.
+Approximate it by elements of the dense Weil
+subgroup. Every resulting conjugate has fixed
+degree $j$. The topology on $I_u\Phi^j$ is its
+compact inertia topology, and the trace is
+locally constant there since Weil inertia has
+finite image. Thus conjugation invariance extends
+to the profinite conjugator on this coset. It
+does not require $r$ to extend continuously to
+the whole profinite group, which need not hold
+at coefficient characteristic.
+
+Divide by the positive number of surviving terms
+(identity survives), independent of comparison.
+The individual kernel traces
+$\tr(r_u(W)(g)|K_m(W))$ agree at every positive-degree
+Weil element, with finitely many actual probes
+for each such test.
+
+\section{The full local pair without purity}
+
+For inertia $h$, compare the trace sequences
+of $r(h)r(\Phi)^j$ on $K_m$ for $j>0$.
+Their difference satisfies the recurrence of
+the product of the two Frobenius characteristic
+polynomials, with nonzero constant term because
+Frobenius is invertible. Vanishing for positive
+$j$ extends backwards to zero and negative $j$.
+Thus all kernel Weil characters agree.
+
+An F-semisimple Weil representation with finite
+inertia is ordinarily semisimple: some semisimple
+central power of Frobenius commutes with inertia.
+Split into eigenspaces of that power and rescale
+Frobenius on each to finite order; finite-group
+semisimplicity applies. This holds also for
+each Weil-stable kernel subspace, so character
+rigidity identifies these actual modules.
+
+For a fixed pair of local rows only finitely
+many tests are necessary. Put $d_W=\dim W$, which
+can exceed the rank $n$ of the original total.
+The common finite inertia quotient has finitely
+many representatives $h$. For these, compare
+$h\Phi^j$ with $1\le j\le 2d_W$ and $1\le m\le d_W$,
+with $K_{d_W+1}=K_{d_W}$. The product recurrence
+has degree at most $2d_W$. This is a finite-probe
+existence result depending on the actual rows,
+not an effective observation cutoff.
+
+\begin{lemma}[Kernel determination]\label{jordan}
+The ordinary Weil modules $K_m=\ker N^m$ determine the
+full Frobenius-semisimple WD pair over an algebraically
+closed characteristic-zero field.
+\end{lemma}
+\begin{proof}
+Write $\nu$ for the norm character in the convention
+$r(g)Nr(g)^{-1}=\nu(g)N$, and $E_m=K_m/K_{m-1}$.
+The induced equivariant map
+$N:E_{m+1}\otimes\nu\to E_m$ is injective:
+if $Nx\in K_{m-1}$ then $x\in K_m$.
+Thus the primitive module
+\[
+       P_m=K_m/(K_{m-1}+N K_{m+1})
+\]
+has Weil character $[E_m]-[\nu\otimes E_{m+1}]$.
+It is an actual semisimple Weil module.
+Choose equivariant sections of $P_m$ in $K_m$.
+In $E_i$ the classes of $N^{m-i}P_m$ for
+$m\ge i$ give a direct-sum basis by descending
+induction, using the injection from $E_{i+1}$
+and the chosen complement $P_i$. Lifting these
+bases through the kernel filtration gives a
+Jordan basis. The pair decomposes into chains
+with top module $P_m$ and subsequent modules
+$P_m\otimes\nu,\ldots,P_m\otimes\nu^{m-1}$,
+with standard nilpotent arrows.
+The actual classes of $P_m$ are determined by
+the kernel modules since the Weil category is
+semisimple. Matching the chain sections gives
+an actual Weil-equivariant $N$-intertwiner.
+\end{proof}
+
+This identifies the full local pair without
+purity or temperedness. A bare Weil match of
+the original-base probes would not give their
+kernel traces in \eqref{kernsum}; compatibility
+including $N$ was stipulated for this reason.
+
+\subsection{Arithmetic conjugation}
+
+Change a comparison at one coefficient prime by
+$\sigma\in\operatorname{Aut}(\C/E_0)$.
+Re-embed the finite Artin factors in each
+comparison so their designated complex character
+is unchanged. The mother polynomials over $E_0$
+remain fixed. The exact connected-row theorem
+gives the canonical permutation under $\sigma$;
+Section 3 then identifies the corresponding
+induced isobaric sums for every probe.
+All the local combinations use identical complex
+constants in their comparisons. Consequently
+the entire raw local pair transforms according
+to this permutation.
+
+In particular $\sigma$ fixing $F_H$ fixes every
+row label. All underlying local Weil polynomial
+coefficients (also on the kernels) and the full
+pair isomorphism class are fixed. The fixed field
+of $\operatorname{Aut}(\C/F_H)$ is $F_H$: algebraic
+conjugates, and transcendental elements by choice
+of transcendence basis, can be moved by extending
+embeddings. This proves Theorem~\ref{main}, including
+field of rationality but not matrix descent.
+
+\section{One field of models at every depth}
+
+Apply this argument to the connected category over $L$
+with field $F_H$, or to the original category over $K$
+with field $F_G$ under direct full local matching.
+Write $F$ for the respective coefficient field and
+$G_1$ for the relevant possibly disconnected reductive
+group in a reference realization.
+
+\subsection{Individual algebraic pairs}
+
+\begin{lemma}\label{alg}
+A complex Frobenius-semisimple WD pair whose Frobenius
+eigenvalues are algebraic has a model over a number field.
+\end{lemma}
+\begin{proof}
+Let $J$ be finite inertia image, $A$ semisimple
+Frobenius. Its action by conjugation on $J$ has order
+dividing $b\ge1$. The semisimple $A^b$ commutes with
+both $J$ and $A$. On its eigenspace of eigenvalue
+$\beta\ne0$, divide $A$ by an algebraic $b$th root
+of $\beta$. The rescaled Frobenius and $J$ give a
+representation of the finite semidirect product
+$J\rtimes C_b$. Its complex representations have
+algebraic models by the split semisimple group
+algebra over $\overline\Q$. Restore the algebraic
+scalar on each eigenspace. Thus the ordinary
+Weil representation has an algebraic model.
+
+Its simple summands can be realized over $\overline\Q$
+as well. The primitive modules of Lemma~\ref{jordan}
+are sums of these simple types with positive
+multiplicities. Choose the corresponding algebraic
+modules, form their special strings with algebraic
+norm twists and standard nilpotent arrows. This
+gives an algebraic model of the actual complex
+pair. The finitely many inertia matrices,
+Frobenius and $N$ all lie in a finite number field.
+\end{proof}
+
+Theorem~\ref{main} supplies algebraic Frobenius
+eigenvalues without purity. On the original base
+the same field-of-rationality argument follows
+directly from full local matching: changing the
+comparison by an automorphism over $F_G$ fixes
+the original good profiles, hence the actual
+cuspidal row and raw local pair. The lemma alone
+does not give a common field for all these pairs.
+
+\subsection{Integral generators and local Galois models}
+
+After identification with $\C$, the reductive
+$G_1$ has a compact form with dense algebraic
+envelope the whole group, including components.
+The integral representation rings coincide:
+intertwiners are the same by density, and
+Peter--Weyl and density of the faithful matrix
+coefficient algebra imply occurrence of every
+compact irreducible in a mixed tensor word.
+The corresponding invariant spaces are
+algebraically invariant by density.
+Segal \cite[Corollary 3.3]{Segal} proves finite
+generation of this ring over $\Z$.
+Replace finite virtual generators by the simple
+characters in their signed supports to obtain
+a finite list $\mathcal J$ of actual simple
+generators. No effective integral generator
+depth is asserted; rational ring generation
+alone will not suffice below.
+
+Each generating row is an actual semisimple
+$F$-Frobenius-compatible family at all finite
+coefficient places, with a common bad set
+and common polynomials in $F$.
+These precisely satisfy B\"ockle--Hui's
+compatibility definition \cite[\S1.1]{BH};
+no common labelled Hodge type or regularity
+is required for their Theorem 1.3(i).
+It gives a finite enlargement of $F$ for
+actual vector-space models of that row at all
+coefficient completions. Take a common finite
+Galois extension for the finitely many
+generators. Their strong rationality concerns
+representation models, not strong ramified
+local compatibility.
+
+For clarity, the passage from this finite list
+to every depth is an integral class argument.
+At a completion $D$ of the extension, an
+irreducible $D$-representation has simple
+Artinian image algebra. Its absolute
+constituents form a Galois orbit with the
+same positive multiplicity. Distinct
+$D$-irreducibles have disjoint absolute
+supports: a shared constituent would give
+nonzero Hom after scalar extension, hence
+over $D$ by linear descent. The additive
+Grothendieck class image thus has generators
+with disjoint orbit supports, each repeated
+by a positive Schur multiplicity. The integral
+representation-ring generation implies that
+every absolute simple class is in this image.
+A single absolute basis vector in the image
+forces its orbit size and multiplicity both
+to be one. Therefore there is an actual
+$D$-model, not merely a virtual class.
+Ordinary tensor identities descend with
+their multiplicities: after scalar extension
+they are actual semisimple identities,
+and equivariant projections descend by
+linear equations. The same finite extension
+therefore gives vector-space models for
+all depths at all coefficient completions.
+No common integral lattice is implied.
+
+\subsection{Split-class descent with monodromy}
+
+For the local pairs one must replace the
+ordinary exact-sequence Grothendieck group,
+which can forget $N$, by the split Grothendieck
+group. In the additive category of F-semisimple
+WD pairs its relations are only
+$[X\oplus Y]=[X]+[Y]$, and multiplication
+comes from tensor product. Krull--Schmidt
+holds because endomorphism algebras are
+finite-dimensional, idempotents split, and
+Fitting's lemma makes the end ring of an
+indecomposable local. Thus the group is
+free on actual indecomposable types.
+By the WD tensor and sum functoriality of
+Section 4, genuine stable direct-sum
+identities of global representations give
+identities in this split group.
+
+\begin{lemma}[Split-class descent]\label{split}
+Let $D$ be a characteristic-zero field and
+$\overline D$ its algebraic closure. If the
+split class of an actual F-semisimple WD
+object over $\overline D$ lies in the
+integer image of the split Grothendieck
+group over $D$, that object has a model
+over $D$.
+\end{lemma}
+\begin{proof}
+Hom and End commute with scalar extension:
+their linear equations on matrix spaces
+reduce to finitely many spanning constraints.
+For an indecomposable $D$-object $T$ its
+finite-dimensional end algebra $A_T$ is
+local, with division-algebra semisimple
+quotient with finite separable center.
+The radical commutes with extension to
+$\overline D$: the extended radical is
+nilpotent and the extended quotient
+semisimple, proving equality.
+
+Write the absolute Krull--Schmidt decomposition
+$T_{\overline D}=\bigoplus_j U_j^{s_j}$
+with distinct indecomposables. Its end algebra
+modulo radical is the product of matrix
+algebras over $\overline D$ of sizes $s_j$.
+Comparison with the extended division algebra
+quotient shows that the $s_j$ are equal
+positive integers and the factors form one
+orbit under embeddings of the center.
+
+Distinct $D$-indecomposables $T,T'$ have
+disjoint absolute indecomposable supports.
+Otherwise over $\overline D$ projection and
+inclusion through a shared absolute
+summand give maps in both directions whose
+composition on $T_{\overline D}$ is a
+nonzero idempotent, hence not radical.
+But every composition $g_0f_0$ over $D$
+through $T'$ lies in the radical of $A_T$:
+if it were a unit, $T$ would be a nonzero
+direct summand of indecomposable $T'$,
+forcing isomorphism. Base change of Hom
+and bilinearity of composition would then
+put all compositions over $\overline D$
+in the extended radical, contradiction.
+
+Thus the split-class image has generators
+with disjoint supports, each a positive
+multiple of an orbit sum. An integral
+combination equal to the class of an
+actual absolute object has nonnegative
+coordinates in the absolute indecomposable
+basis. Disjointness forces the coefficients
+of the image generators to be nonnegative.
+The actual direct sum of the indicated
+$D$-indecomposables then has the same absolute
+Krull--Schmidt multiset as the object,
+yielding its model.
+\end{proof}
+
+Disjointness required the shared-summand
+projection; nonzero Hom alone is insufficient
+in this nonsemisimple category. Positivity
+required an integer class, not a rational
+combination. Moreover two models over an
+infinite field $D$ that become isomorphic
+over an extension are isomorphic over $D$:
+the determinant on the finite-dimensional
+intertwiner space is a nonzero polynomial,
+and has a nonvanishing $D$-point.
+
+\subsection{All finite places and depths}
+
+Choose a number field for each local parameter of
+each generator in $\mathcal J$ at each of the
+finitely many bad places, using Lemma~\ref{alg}.
+At the remaining places, the original ambient
+is unramified away from coefficient characteristic,
+and matching yields unramified WD with $N=0$
+even at coefficient characteristic. Its
+semisimple Frobenius polynomial lies in $F$.
+An $F$-model is the direct sum of companions of
+distinct irreducible factors with repetitions
+(the companion of the whole repeated polynomial
+need not be semisimple). No infinite sequence
+of good-place splitting fields is needed.
+
+Take a finite Galois extension $F'/F$
+containing these finitely many bad-place
+generator fields and the vector-space model
+field above. For any actual row $U$ at
+any depth its global semisimple class is
+an integral polynomial in the classes of
+$\mathcal J$. Move negative terms to
+produce an actual stable direct-sum
+isomorphism among genuine representations
+of the global semisimple tensor category.
+All the identities hold in the chosen
+realizations by exact row transport.
+
+Apply the additive tensor-compatible
+WD$^{\rm F\text{-}ss}$ operation at each finite
+place. The absolute WD class of $U$ is an
+integer polynomial in the generator WD
+classes in the \emph{split} Grothendieck
+group, not the exact-sequence group.
+These identities can be taken over
+$\overline\Q$: the parameters have algebraic
+models by Lemma~\ref{alg}, and isomorphisms
+after extending to $\C$ descend by the
+linear Hom and determinant argument.
+The generator models are over $F'$.
+Lemma~\ref{split} therefore gives an actual
+$F'$-model of the full local pair of $U$.
+
+This applies at every depth and every finite
+place, and the already matched raw local
+pair identifies extension of that model to
+each allowed coefficient completion with
+the actual chosen parameter. This proves
+Theorem~\ref{models}. No purity is used in
+this descent argument. For the original
+base direct full local matching supplies the
+local comparison invariant without the
+monomial probes.
+
+\section{Scope}
+
+The all-good connected diagram theorem is our
+starting point. Its weaker cofinite variant
+does not by itself imply the exact all-target
+connected profiles used here. The local extension
+uses genuine additional probes with the full
+local pair, including $N$. It is not deduced
+from the good-only Artin matching. We have
+not bounded the conductor of the auxiliary
+global probes or the size of the local quotient
+needed to separate conjugacy classes. Finite
+tests for a fixed actual pair do not automatically
+give an effective algorithm with a known
+observation cutoff.
+
+The model theorem also is qualitative; its
+number field can exceed the degree bound for
+the original good-polynomial field. We have
+not produced a compatible family of integral
+lattices, a global number-field matrix
+representation of the absolute Galois group,
+or actual period filtrations. Labelled Hodge
+multiplicities and effective original-base
+local reconstruction have separate hypotheses
+and are treated in \cite{Local}. No proof
+of the general reciprocity input or historical
+priority assertion is made.
+
+
+\par\medskip
+\noindent\textbf{Research snapshot and disclosure.}
+This research manuscript was prepared primarily using generative AI.
+It is provided for inspection and independent verification. It has not
+received human peer review. No priority claim, human authorship
+attestation, or unrestricted validity beyond the stated hypotheses
+is made. See the collection index for scope and related snapshots.
+\par\medskip
+\begin{thebibliography}{99}
+\footnotesize\raggedright\setlength{\itemsep}{3pt}
+\bibitem{BH}
+G.~B\"ockle and C.-Y.~Hui,
+\href{https://arxiv.org/abs/2602.16452}{On coefficients,
+potentially abelian quotients, and residual irreducibility of
+compatible systems}, arXiv:2602.16452, \S1.1 and Theorem 1.3(i).
+\bibitem{Fontaine}
+J.-M.~Fontaine,
+\href{https://numdam.org/item/AST_1994__223__321_0.pdf}{Repr\'esentations
+\(\ell\)-adiques potentiellement semi-stables},
+Ast\'erisque \textbf{223} (1994), Expos\'e VIII,
+\S\S2.3.4, 2.3.7, pp.~336, 338--339.
+\bibitem{JS}
+H.~Jacquet and J.~A.~Shalika, On Euler products and the
+classification of automorphic representations I, II,
+\emph{Amer. J. Math.} \textbf{103} (1981), 499--558, 777--815.
+\bibitem{Segal}
+G.~Segal,
+\href{https://people.ucsc.edu/~rmont/classes/Lie15/OriginalPapers/RepRingG_Segal.pdf}{The representation-ring of a compact Lie group},
+\emph{Publ. Math. IH\'ES} \textbf{34} (1968), 113--128,
+Corollary 3.3.
+\bibitem{ST}
+S.~W.~Shin and N.~Templier,
+\href{https://math.berkeley.edu/~swshin/FieldRat.pdf}{On fields of rationality
+for automorphic representations},
+\emph{Compositio Math.} \textbf{152} (2016), 2245--2296, \S3.
+\bibitem{Tate}
+J.~Tate, Number theoretic background, in
+\emph{Automorphic Forms, Representations and \(L\)-Functions},
+Proc. Sympos. Pure Math. \textbf{33}, part 2 (1979),
+3--26, \S4.1.
+\bibitem{TY}
+R.~Taylor and T.~Yoshida,
+\href{https://virtualmath1.stanford.edu/~rltaylor/monod2.pdf}{Compatibility of
+local and global Langlands correspondences},
+\emph{J. Amer. Math. Soc.} \textbf{20} (2007), 467--493,
+Lemma 1.4.
+\bibitem{Wang}
+S.~Wang,
+\href{https://arxiv.org/abs/1401.0389}{Grunwald--Wang theorem,
+an effective version}, arXiv:1401.0389, Theorem 2.2.
+\bibitem{Challenge}
+Public \href{https://math.mit.edu/~drew/gln/challenge/Challenge.lean}{Challenge.lean}
+mirror, reciprocity and exact local comparison statements.
+\bibitem{Fields}
+Companion manuscript, \emph{One coefficient field for every
+tensor depth}, conditional exact Frobenius transport and
+finite generators.
+\bibitem{Connected}
+Companion manuscript, \emph{Connected tensor diagrams from
+original-base reciprocity}, exact all-good version.
+\bibitem{Local}
+Companion manuscript, \emph{Local parameters from exact
+Frobenius traces}, conditional effective local reconstruction.
+\end{thebibliography}
+\end{document}

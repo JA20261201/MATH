@@ -1,0 +1,804 @@
+% Research snapshot, 31 December 2026.
+% Prepared primarily using generative AI for independent inspection.
+% Not human-peer-reviewed. No priority or human authorship attestation claim.
+% See INDEX.md for assumptions, overlap, and supersession status.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Out}{\operatorname{Out}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Frob}{\operatorname{Frob}}
+\title{Finite adic reconstruction of connected monodromy data\\without automorphic reciprocity}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give finite, effective tests on exact Frobenius polynomials of a single
+$\ell$-adic representation. Under bounded original coefficient degrees and a
+bounded rational cocharacter-spanning hypothesis, its connectedness field and
+connected formal character can be recovered without automorphic reciprocity,
+purity, or GRH. With additional genuine, consistently labelled irreducible
+constituent traces, a closed joint spectral-image construction recovers the
+connected geometric root datum and the arithmetic component outer action.
+One suitably specified genuine irreducible probe suffices, in bounded exterior-tensor depth,
+with its local trace reused at conjugate places. The finite test is based on normalizing an actual class function by a
+maximum-norm Frobenius value, controlling its reductions using individual
+algebraic degree bounds, and reducing its finite translate space. This is a
+Faltings--Serre type method coupled with determinant component filters and
+finite torus quotients. Its cutoffs are computable and may be very large; we
+make no polynomial analytic-conductor claim. The additional labelled traces
+are genuine input, not assertions about recovering unspecified constituents
+from unlabelled original spectra.
+\end{abstract}
+\section{Statement and the two observation models}
+
+Fix a number field $K$, a rational prime $\ell$, and a finite set $S$ of
+finite places containing all places over $\ell$. Write $k=\overline{\Q}_\ell$,
+and fix an algebraic embedding $\overline{\Q}\hookrightarrow k$.
+Let $\rho:G_K\to\GL(V)(k)$ be an actual continuous semisimple representation of rank
+$n\ge1$, unramified outside $S$. Write $G$ for its geometric algebraic
+Zariski closure, $A=G^0$, and $K_c$ for the field fixed by the preimage of
+$A$. This subgroup is open and normal: it is the closed kernel of a finite
+component quotient in the compact Galois group.
+The group $A$ is reductive (the normal unipotent radical of the identity
+component fixes each irreducible constituent of the faithful completely
+reducible representation). For every good place $v$ assume the exact
+characteristic polynomial of $\rho(\Frob_v)$ is given with algebraic
+coefficients, each polynomial having coefficients in a number field of
+degree at most $d$. These fields may vary with $v$.
+
+Our geometric complexity hypothesis is that the rational cocharacter space
+of a maximal torus $T\subset A$, after diagonalizing it in $\GL_n$, is
+spanned by integral vectors in $[-B,B]^n$ for a supplied $B$. Its actual
+saturated lattice or the true Weyl group need not be given. The formal
+character means the integral character lattice $X=X^*(T)$ together with
+the multiset $\Omega$ of weights of the original $V$, not just the rank or a
+rational weight space. Since $V$ is faithful, $\Omega$ generates $X$.
+
+\begin{theorem}[Two observation models]\label{thm:main}
+Under these hypotheses:
+\begin{enumerate}
+\item Using only finitely many original good Frobenius polynomials one can
+effectively recover $K_c$ and the exact formal character of $A$. The
+formal-character test does not require first recovering $K_c$.
+\item Suppose, in addition, that the genuine irreducible $A$-constituent
+types occurring among $V,\dots,V^{\otimes n}$ are consistently labelled,
+with the decomposition of $V$ marked, and their actual labelled good
+Frobenius traces on $G_{K_c}$ are supplied. Finitely many original and
+labelled traces determine the connected geometric root datum with its
+original weight multiset. They also determine the actual arithmetic
+component outer action $\Gal(K_c/K)\to\Out(A)$. For the connected conclusion
+alone, a label family covering all constituent types in the exterior powers
+$\bigwedge^j V$ is sufficient.
+\item If in (2) the actual centralizer satisfies
+$C_{\GL(V)}(A)\subseteq A$, the full geometric algebraic subgroup $G$ is
+recovered up to conjugation. This last assertion uses that additional
+centralizer gate.
+\end{enumerate}
+Theorem~\ref{thm:one} compresses the true additional family to one generically specified
+irreducible type once the actual formal character is available.
+All finite prime sets are computable from the stated bounds and the finite
+candidate constructions, not asserted to have polynomial size or largest
+norm in an analytic conductor. No automorphic reciprocity, purity or
+analytic pole identification is used.
+\end{theorem}
+
+The two models should not be conflated. Part (1) asks for original
+unlabelled polynomial input, part (2) for additional genuine globally
+identified local traces of actual subobjects. The arithmetic component
+outer action in (2) refers to conjugation by the actual arithmetic
+quotient, not coefficient-Galois actions on rational forms. We use
+elementary finite-field comparison, classical faithful tensor stabilizers,
+and the finite torus coefficient map. In contrast, a conditional analytic integer-multiplicity approach uses
+tensor reciprocity, analytic conductor and omitted-local-factor hypotheses
+to obtain a polynomial largest-prime cutoff. The present proof has a strictly different
+quantitative regime: it eliminates those analytic hypotheses but uses
+bounded field/ramification/weight data and a potentially enormous
+enumeration. We make no claim to derive either the extra labels or those
+analytic conductor bounds from unramified polynomial input alone.
+
+\section{A finite test for an actual adic class function}
+
+Let $\Pi$ be the quotient of $G_K$ unramified outside $S$. We first record a
+finite detection lemma, in the tradition of Faltings--Serre, that uses a
+bound on each individual algebraic Frobenius value rather than presuming a
+supplied common local coefficient field.
+
+\begin{lemma}[Finite translate detection]\label{lem:translate}
+Let $f:\Pi\to k$ be a continuous class function. Assume that its right
+translates $g\mapsto f(gx)$ span a $k$-space of dimension at most $h$, and
+that its good Frobenius values are algebraic numbers of individual degree
+at most $d_0$ over $\Q$. There is a computable finite set
+$\mathcal T(K,S,\ell,h,d_0)$ of good primes, independent of $f$, on which
+vanishing of $f(\Frob_v)$ is equivalent to $f\equiv0$.
+\end{lemma}
+\begin{proof}
+Assume $f\ne0$. Its $\ell$-adic norm has a positive maximum on the compact
+domain. The union of good Frobenius conjugacy classes is dense in $\Pi$,
+by Chebotarev on every open finite quotient. Since $f$ is a continuous
+class function, choose a good Frobenius value $c$ having the maximum norm
+(approximation within smaller norm preserves the norm). Then $f/c$ is
+integral everywhere and takes the value one.
+
+Each good value $f(\Frob_v)/c$ lies in a number field of degree at most
+$d_0^2$, by taking the compositum of the two individual fields. Its
+residue therefore belongs to
+\[
+ k_0=\F_{\ell^{\lcm(1,\ldots,d_0^2)}} .
+\]
+Reduction on integral values is locally constant, and the same
+Frobenius-class density puts every reduced value in $k_0$.
+Write $u$ for this nonzero continuous reduced class function.
+The $k_0$-space of its right translates has dimension at most $h$:
+every $(h+1)$-square evaluation matrix
+$[f(g_i x_j)/c]_{ij}$ has vanishing determinant, and reducing its integral
+entries gives that property for $u$. If $h+1$ translated functions were
+independent, evaluations at some $h+1$ points would witness independence,
+since evaluations separate vectors of their finite-dimensional span.
+
+Right translation acts by a continuous finite linear representation on
+this reduced space. For continuity, select finitely many evaluations
+injective on a basis span; the images of basis functions are determined
+by these finitely many continuous finite-valued evaluations. Its kernel
+is therefore open, and the finite quotient has order at most
+$C=|\GL_h(k_0)|$. The function $u$ factors through that quotient and is
+nonzero on some conjugacy class of it.
+
+Enumerate the finite family of Galois extensions of $K$ of degree at most
+$C$ unramified outside $S$. This is effective by the bounded-degree local
+different bounds and Hermite--Minkowski enumeration. For example, for a
+local totally ramified degree $a$ extension the different exponent is at
+most $a-1+a\,v(a)$; pass to the maximal unramified part and sum local
+contributions to bound the absolute discriminant. The resulting finite
+number-field list can be tested for the required embeddings, Galois
+property and ramification. For each field and each conjugacy class select
+one good prime realizing it by enumeration and Chebotarev. Their union
+is computable and must contain a prime detecting the nonzero reduced
+class of $u$, hence the nonzero actual $f$. This proves the result.
+\end{proof}
+
+The use of individual algebraic degrees here is on actual good value
+ratios, not on arbitrary products of unknown Galois matrices. In
+particular, the evaluation matrix argument uses integral entries for
+arbitrary group elements but never assumes their values are globally
+algebraic of bounded degree. A sufficient linearization hypothesis of
+Lemma~\ref{lem:translate} is that $f$ is a combination of coefficients
+of an actual representation of rank $R$; take $h=R^2$ by the dimension
+of a full matrix coefficient span. We will use this on polynomial
+class functions after tensor linearization.
+
+For example the difference of traces of two semisimple rank-$n$ actual
+representations with good individual trace degrees at most $d$ has
+translate bound $2n^2$ and degree bound $d^2$. The lemma then gives a
+finite comparison test in that class, and ordinary semisimple character
+rigidity gives isomorphism. This is not a new general trace-rigidity
+principle: Faltings--Serre, Livn\'e and subsequent work are the
+foundations. In particular Das--Rajan~\cite[Theorems 6--7 and
+\S3]{DasRajan} already use finite Hermite families, Newton linearization
+and finite quotient arguments, and allow varying local extensions with
+fixed residue cardinality in their Theorem 7. Greni\'e~\cite[Theorem 3,
+Proposition 14]{Grenie} gives effective finite comparison with actual
+local-field and pro-$p$ controls. Our direct normalization converts
+individual global degrees to a finite residue-field/translate bound,
+without asking for a common given local coefficient extension. This
+does not mean classical methods cannot also use finite local
+bounded-degree composita or trace-field descent. The remaining sections
+apply this elementary finite test to geometric reconstruction functions.
+
+\section{A true component exponent and finite geometric candidates}
+
+Put
+\[
+ e=\lcm\{a\ge1:\varphi(a)\le d n!\}.
+\]
+This is finite and computable, for example $a\le2\varphi(a)^2$.
+It annihilates the actual component group $G/A$. To see this, use
+Chebotarev to realize any component conjugacy class by a good
+Frobenius. Its Jordan unipotent part belongs to $A$ (a unipotent cyclic
+Zariski closure in characteristic zero is connected), so its
+semisimple part has the same component. The diagonalizable cyclic
+closure of the semisimple part has character group identified by
+evaluation on the cyclic generator with the subgroup generated by its
+eigenvalues. Its torsion consists of roots of unity in the original
+splitting field of degree at most $d n!$. The component quotient of
+that cyclic closure has order equal to the torsion order, and surjects
+onto the cyclic subgroup of $G/A$ in question. Therefore the splitting
+field contains a primitive root of unity of that component's order.
+This proves the claimed exponent gate. In particular
+\[
+ g^e\in A\quad(g\in G).
+\]
+The characteristic polynomial of $g^e$ is the one of its semisimple part,
+which lies in a maximal torus of $A$ up to conjugacy. Conversely every
+element $t$ of any such torus is the $e$-th power of an element of that
+torus. We never require individual Frobenius matrices to be semisimple.
+
+Under the supplied geometric complexity, finitely enumerate the possible
+embedded maximal tori: enumerate rational spans of independent integral
+columns in $[-\lceil B\rceil,\lceil B\rceil]^n$ and saturate in $\Z^n$.
+The annihilator lattice gives genuine torus equations in diagonal
+coordinates. The restricted coordinate characters generate the actual
+character lattice. Lie roots of any candidate group lie among their
+differences since its Lie algebra embeds into $\End(V)$. The possible
+Weyl reflections preserve the weight multiset; a weight-permutation
+action determines the possible covectors by testing
+$(1-s)x=\langle x,\alpha^\vee\rangle\alpha$ on the generating weights,
+with integrality and pairing tests. Enumerate reduced root data among
+these pairs, testing root datum axioms and whether the original weight
+multiset is a representation character by highest-weight subtraction.
+The root datum classification then yields a finite computable candidate
+list of geometric conjugacy classes of connected embedded reductive
+groups. One can explicitly realize the candidates by the ordinary
+highest-weight representations (e.g. Chevalley root-subgroup matrices
+and the torus) and compute their algebraic equations by elimination.
+This standard finite-list argument also occurs in the prior bounded
+tensor and labelled reconstruction approach; it makes no assumption
+that the actual candidate is already known.
+
+\section{Unlabelled field detection by a determinant filter}
+
+We use a uniform finite ambient tensor space detecting the actual
+identity component pointwise. For clarity here is a geometric proof
+that a computable depth exists. For a connected reductive candidate
+$A_i\subset\GL(V)$ and $g\notin A_i$, the disjoint closed right cosets
+$A_i$ and $gA_i$ admit a separating regular function on $\GL(V)$
+taking the values zero and one there. Right $A_i$-Reynolds projection
+preserves those constant restrictions. Every regular function on
+$\GL(V)$ is a sum of mixed tensor matrix coefficients: the entries and
+$\det^{-1}$ generate its coordinate ring, and $\det^{-1}$ is a
+coefficient of $\bigwedge^n V^\vee$. The right-translation-equivariant
+coefficient map from a finite sum of mixed tensor spaces lifts the
+projected function to $A_i$-invariant vectors by exactness of invariants.
+If $g$ fixed all of these vectors, their coefficient evaluations at $g$
+and at one would agree, a contradiction. Thus the pointwise stabilizer
+of every mixed tensor invariant is exactly $A_i$. Noetherianity gives a
+finite depth with that stabilizer. One can find it effectively for
+each explicit candidate by computing each invariant space (equivalently
+the connected Lie algebra kernels) and testing the algebraic
+stabilizer equations against $A_i$ by radical membership. Taking the
+maximum of the terminating searches over the finite list gives a
+computable common $b$. This is a standard reductive tensor-stabilizer
+argument, with earlier explicit precedents~\cite{Deligne,CFLV}; we use
+only its effective bounded-depth consequence here.
+
+Set
+\[
+ W=\bigoplus_{p+q\le b}V^{\otimes p}\otimes (V^\vee)^{\otimes q},
+ \qquad D=\dim W,\qquad U=W^A .
+\]
+The actual component group acts faithfully on $U$ by the pointwise
+stabilizer property. Its order is at most $e^{D^3}$. Indeed its matrix
+image spans an algebra of dimension at most $(\dim U)^2$. The trace
+pairing on this semisimple image algebra is nondegenerate (a product of
+matrix algebras with positive multiplicities in characteristic zero).
+A spanning subset of group matrices therefore yields injective trace
+coordinates $\tr(\gamma\gamma_i)$. Each coordinate is a sum of
+$\dim U$ roots of unity of order dividing $e$, giving the stated bound.
+
+Define the ambient regular class function
+\[
+ P(g)=\det\big(I+W(g)+\cdots+W(g)^{e-1}\big).
+\]
+For $g\notin A$ its nontrivial component acts nontrivially on $U$, a
+finite representation annihilated by the exponent $e$. A nonidentity
+$e$-th root eigenvalue makes the displayed sum singular on $U$ and
+$P(g)=0$. On the identity $P(1)=e^D\ne0$. It need not be nonzero at
+every element of $A$.
+
+Enumerate the finite family of Galois fields $L/K$ unramified outside
+$S$ and of degree $m\le C_0=e^{D^3}$; this contains $K_c$. Let $\chi_L$
+be the actual regular character of $\Gal(L/K)$ and put
+\[
+ f_L(\sigma)=P(\rho(\sigma))(m-\chi_L(\sigma)).
+\]
+We claim
+\[
+ f_L\equiv0 \quad\Longleftrightarrow\quad L\subseteq K_c.        \tag{4.1}
+\]
+One direction follows at once from vanishing outside $A$ and the regular
+character on the kernel of the finite quotient. For the converse, if
+$L$ is not contained in $K_c$, choose $\sigma\in G_{K_c}\setminus G_L$.
+The coset $\sigma G_{K_c L}$ remains inside $G_{K_c}$ and outside
+$G_L$. Its algebraic image is dense in $A$, since the image of a finite
+index subgroup of $G_{K_c}$ has closure $A$ (finitely many translates
+of a proper closed subset cannot cover the irreducible connected
+group). If $f_L$ vanished there, $P$ would vanish on all of $A$,
+contrary to $P(1)\ne0$. This proves (4.1).
+
+These tests have a uniform actual translate bound: $P$ is polynomial
+of degree at most $a=D(e-1)$ in entries of $W$, hence a combination
+of coefficients of $\bigoplus_{j=0}^a W^{\otimes j}$. Multiplication by
+$m-\chi_L$ linearizes through its tensor product with
+$1\oplus\operatorname{Reg}_L$. Take
+\[
+ h=\left[(1+C_0)\sum_{j=0}^a D^j\right]^2.
+\]
+The good value of $P$ is the product of $1+x+\cdots+x^{e-1}$ over the
+actual mixed tensor eigenvalues $x$. This is a symmetric rational
+function of the nonzero original roots, so belongs to the given
+original coefficient number field of degree at most $d$. It is
+computable from the original polynomial. The finite regular-character
+factor is an integer computed in the explicit candidate extension.
+Thus Lemma~\ref{lem:translate} with degree bound $d$ gives a finite
+original prime test for all the fields. By (4.1) the passing fields
+are precisely the candidate subfields of $K_c$, and $K_c$ is itself
+present. Select the unique largest passing field. This proves the
+unlabelled connectedness assertion.
+
+\section{Unlabelled formal character by a finite torus quotient}
+
+This second test does not require first identifying $K_c$. Let
+$D_0=(\mathbb G_m)^n$ be the diagonal torus. The map $p$ given by the
+$\GL_n$ characteristic coefficients is the finite quotient
+\[
+ p:D_0\longrightarrow\Spec\Q[e_1,\ldots,e_n,e_n^{-1}].
+\]
+Indeed each root and its inverse are integral over the coefficient ring
+by the monic original and reciprocal polynomials, and the Laurent
+ring is generated by finitely many such integral elements. Over an
+algebraic closure every fiber consists of precisely one coordinate
+permutation orbit (with repetitions of roots permitted). Write $p$ for
+the same characteristic coefficients of any invertible matrix.
+
+For each diagonal torus candidate $T_i$ from the bounded rational-span
+list, $Y_i=p(T_i)$ is closed. Compute its defining equations with
+rational coefficients by elimination: use diagonal and inverse
+variables, monomial equations from the saturated annihilator lattice,
+elementary symmetric coefficient equations, and one inverse
+determinant variable. Finiteness ensures the closed image and
+elimination closure coincide. This gives an explicit finite equation
+list for each candidate; no optimized elimination degree is needed.
+
+For each equation $q$ consider the actual class function
+$q(p(\rho(\sigma)^e))$, with the inverse determinant understood.
+All these functions vanish identically if and only if
+\[
+                    p(T)\subseteq Y_i.                        \tag{5.1}
+\]
+For the forward direction the regular functions vanish on the actual
+dense image, hence on $G$ and in particular on all $e$-th powers from
+the torus $T$. This includes every torus point. Conversely every
+$g^e$ is in $A$ and has the spectrum of a semisimple element in an
+$A$-conjugate of $T$. Thus (5.1) implies the identity. No semisimplicity
+of $g^e$ itself is needed.
+
+Clear inverse determinant denominators by powers of the nonzero
+determinant of $g^e$. Each resulting function is a polynomial in
+entries of $g$ of a computable finite degree $a_q$. It linearizes
+in the actual $\bigoplus_{j\le a_q}V^{\otimes j}$; a square of that
+rank bounds its translate dimension. At a good prime it is a symmetric
+rational function of original eigenvalues, computable by raising them
+to the $e$-th power (equivalently by a companion-matrix calculation).
+Its individual value-degree bound is at most $d$, not a degree of an
+unknown global coefficient extension. Lemma~\ref{lem:translate}
+therefore tests all the candidate identities using a computable
+finite list of original good primes.
+
+The actual torus occurs in our finite list up to ambient conjugating
+into the diagonal torus, so its image passes and is contained in
+every passing image. Retain the unique inclusion-minimal passing
+image, comparing the defining ideals by ordinary radical membership.
+This is precisely $p(T)$. An equality of two such images identifies
+the diagonal tori up to a coordinate permutation: one torus is
+covered by the finitely many permuted closed copies of the other,
+hence lies in one of them by irreducibility. Finiteness of $p$ preserves
+dimension, giving equality in that containment. Consequently the
+retained saturated torus lattice and its restricted coordinate
+characters give the exact integral formal character, not just its
+dimension or rational representation class. This proves the remaining
+unlabelled assertion and does not recover a root system from a torus
+alone.
+
+\section{Joint labelled images and the connected root datum}
+
+Put $F=K_c$, with all places above $S$ omitted. For a good $w$ of
+$F$ above $v$ of $K$ the actual restricted original Frobenius roots
+are the original ones at $v$ raised to the residue degree
+$f(w/v)$. Thus they are in the same original splitting field of
+degree at most $d n!$. A genuine label from a tensor power of the
+restricted representation has Frobenius eigenvalues among the
+actual tensor products of these roots, so its true trace belongs
+to this same field. This checks a common per-place algebraic value
+bound for the original and all additional genuine labels, even
+though the individual coefficient fields may vary by place.
+
+On each geometric candidate torus $T_i$ enumerate genuine possible
+irreducible types of the actual finite original tensor word family,
+and match their names and the original $V$ marking to the supplied
+label set. Let $f_{ij}$ be the resulting Laurent weight characters
+in that candidate. The restricted original coordinates generate the
+torus character lattice, so these are computable integral Laurent
+polynomials on $T_i$. Form the joint image
+\[
+ Z_i=\{(p(t),f_{i1}(t),\ldots,f_{is}(t)):t\in T_i\}.
+\]
+It is closed: the torus coordinate algebra is finite over its
+$p$-image ring and hence is finite over the intermediate ring
+generated by those coefficients and the additional functions. As before
+compute its finite rational defining equations by Laurent elimination.
+
+Test the candidate equations on the actual original coefficients and
+actual supplied global label traces over $F$. These are actual
+continuous class functions of the genuine direct sum of the restricted
+$V$ and the labelled objects. Clear inverse determinants, then
+linearize the resulting polynomials in matrix entries in its finite
+tensor powers. Their finite ranks, together with the individual
+value-degree bound $d n!$, verify Lemma~\ref{lem:translate}. We obtain
+one computable finite test set of good places of $F$; the associated
+original polynomials are computed at primes $v$ below them, with
+$Nv\le Nw$. Crucially the extra label traces at the tested $w$ are
+additional input, not expressions we claim to obtain from the original
+polynomial alone.
+
+Identically vanishing of the equations is equivalent to containment of the
+actual joint image in $Z_i$. Indeed the actual original and label class
+functions are regular on $A$, the restricted Galois image is dense
+there, and the characteristic coefficients and all label traces
+depend only on the semisimple part, lying conjugate in a maximal
+torus. Since the actual candidate occurs, retain the unique
+inclusion-minimal passing joint image. If two candidate joint images
+agree, the entire first torus is covered by the finitely many closed loci
+on which a coordinate permutation places its point in the second
+torus AND matches every named character value. This follows from the
+permutation fibers of the original coefficient map. Irreducibility
+forces ONE such locus to be the entire torus, and dimension equality
+gives equality of the permuted tori. Thus there is one common integral
+lattice isomorphism recovering the original weights and every
+matched label character simultaneously. Matching the image of each
+trace individually would not give this conclusion.
+
+Here is the finite connected root-data calculation. Let $f_j$ denote
+the matched genuine characters on $X$; the true Weyl group $W_A$
+fixes all of them. Conversely suppose $\gamma\in\Aut_\Z(X)$ fixes
+every $f_j$. Choose a real cocharacter $h$ generic for distinct
+original weights and avoiding the root walls for both $h,\gamma h$.
+Order the original weights including multiplicities as
+$\mu_1,\ldots,\mu_n$ by decreasing $h$-pairing. Their prefix sums
+$\lambda_j=\sum_{a\le j}\mu_a$ are the unique maximizing weight
+values of $\bigwedge^j V$, and hence actual highest weights of
+some labelled constituents for that positive chamber.
+Choose $w\in W_A$ moving $\gamma h$ into the chamber of $h$.
+The map $w\gamma$ fixes each such label character, so preserves its
+unique maximizing weight for this chamber. It fixes every $\lambda_j$
+and therefore every original weight, which generate $X$.
+This proves
+\[
+                 W_A=\{\gamma:\gamma f_j=f_j\ \forall j\}.
+\]
+Only inclusion of the actual exterior constituent types was needed,
+not their decomposition numbers.
+
+The actual root lattice $Q=\Z\Phi$ is generated by differences of
+weights inside each genuine irreducible original $V$ block. One
+direction is highest-weight theory; conversely faithfulness of the
+differential of $V$ makes each root vector act nontrivially on some
+block between two actual weights differing by that root.
+Within $W_A$, the rank-one-moving elements are the root reflections
+(the usual Weyl chamber argument). For each such element $s$ take
+either primitive generator $\alpha$ of $Q\cap\im(1-s)$ on the
+rational line. These give the actual roots up to sign, as a root
+is Weyl conjugate to a simple root primitive in $Q$.
+Then $(1-s)x=\langle x,\alpha^\vee\rangle\alpha$
+determines the actual coroot. This uses the recovered root lattice,
+not naively the full weight lattice, so nonprimitive roots in $X$
+are retained. The entire geometric root datum and the marked weights
+are recovered; the split group classification and highest-weight
+characters identify its embedded subgroup up to conjugation.
+This proves the connected part of (2).
+
+\section{Arithmetic component action and the normalizer gate}
+
+For the component action use the complete genuine word-constituent label
+family, stable under actual component conjugation since every ambient
+word is a representation of the full $G$. For
+$\sigma\in\Gamma=\Gal(F/K)$ choose a true Galois lift, acting by
+conjugation $c_\sigma$ on $A$. Define the twist
+$U_i^\sigma=U_i\circ c_\sigma^{-1}$, independent of the lift up to
+isomorphism. At a good $w$ of $F$ the actual trace of this twist equals
+the supplied $U_i$ trace at $\sigma^{-1}w$, by the true conjugation
+of decomposition groups and Frobenius at unramified places.
+
+For each $\sigma,i,j$, test equality of the actual Galois characters
+of $U_i^\sigma$ and $U_j$ by Lemma~\ref{lem:translate}. Their trace
+difference is a genuine continuous class function with finite translate
+dimension bounded by the sum of the squares of their ranks, and
+individual good difference-degree bound at most $(d n!)^2$.
+Thus finitely many actual labelled trace comparisons decide
+isomorphism by ordinary characteristic-zero character rigidity.
+The genuine constituents are irreducible over $G_F$ by connected
+Zariski density, so exactly their true component permutation is
+obtained. This test uses no analytic Hom or pole-order calculation.
+
+After an inner adjustment of a component conjugation mapping its
+torus to itself, it induces an actual root-datum automorphism
+preserving the original weights. In the inverse-conjugation convention
+on characters, enumerate the integral automorphisms of the recovered
+root data preserving $\Omega$ and find those realizing the just
+recovered true label permutation. The finite group is computable
+since $\Omega$ generates $X$. Existence follows from an actual
+component. Two such maps differ by a map fixing every actual
+labelled character, hence by an element of $W_A$ as proved in
+the preceding section. Thus the recovered class modulo Weyl is
+the actual homomorphism $\Gamma\to\Out(A)$. No representative selected
+there asserts a coefficient-field outer action or recovers an inner
+form.
+
+Finally let $N=N_{\GL(V)}(A)$ and suppose the actual centralizer
+$C_{\GL(V)}(A)\subseteq A$. The kernel of $N/A\to\Out(A)$ is then
+trivial: an element inducing an inner automorphism differs from an
+element of $A$ by a centralizer element. The true $G$ contains $A$
+and lies in $N$, so it is precisely the preimage in $N$ of the
+recovered actual outer subgroup. This is also effective at the
+geometric level: pinned automorphism representatives of those outer
+classes can be implemented by solving invertible intertwiner equations
+on the explicit $V$ for the connected Lie algebra actions; existence
+is guaranteed by the true components, and the union of their $A$-cosets
+constructs $G$. The centralizer condition is checkable from the
+recovered actual embedding (multiplicity-space general linear
+groups). Without that gate, the normalizer conclusion does not follow
+from the given root and outer data. This proves (3).
+
+\section{A single generically specified genuine probe}
+
+The additional family of irreducible labels can in fact be compressed
+to one carefully specified genuine type, once the formal character
+has been recovered. This is a choice made in its known integral
+lattice, without knowing the actual Weyl group. It is not a procedure
+for extracting a trace of an arbitrary constituent from the original
+unlabelled local roots.
+
+\begin{theorem}[One probe]\label{thm:one}
+Suppose the actual formal character $(X,\Omega)$ of the faithful $V$
+is given. There is an effective prescription using only $(X,\Omega)$
+for a genuine irreducible type in an exterior tensor product of
+original depth at most $n!\,n(n+1)/2$. Its single weight character,
+with the actual formal-character alignment, determines the connected
+geometric root datum. In the arithmetic setting of
+Theorem~\ref{thm:main}, supply just this one genuine label's globally
+consistent local Frobenius traces. Then finite adic joint-image
+testing recovers both the connected root datum and the arithmetic
+component outer action, reusing the same probe at component-conjugate
+places. The optional full-group conclusion still requires the actual
+centralizer gate.
+\end{theorem}
+\begin{proof}
+For the trivial connected group there is no connected root data to
+recover. Otherwise compute
+$D_\Omega=\Aut_\Z(X,\Omega)$, $q=|D_\Omega|\le n!$; permutations
+of the generating weights determine these automorphisms. Choose
+an integral cocharacter $h$ separating distinct original weight
+values, then the ordered prefix sums $\lambda_j$ of the preceding
+section. They generate $X$, since successive differences are the
+original weights. For each nonidentity $\delta\in D_\Omega$ the
+condition
+$\sum_j c_j(\delta-1)\lambda_j=0$
+is a nontrivial linear condition in $c_j$. Among tuples in
+$\{1,\ldots,q\}^n$, at most $q^{n-1}$ satisfy any such condition
+(fix all but one variable with nonzero coefficient).
+There are $q-1$ nonidentity elements, so choose a surviving tuple.
+Then
+\[
+ \lambda=\sum_{j=1}^n c_j\lambda_j
+\]
+has trivial stabilizer in $D_\Omega$.
+
+The choice of $h$ did not use the true roots: every actual root is a
+nonzero difference of original weights by the faithful differential,
+so $h$ is interior to an actual Weyl chamber. Each prefix $\lambda_j$
+is dominant for it, being the highest weight of an actual
+constituent in $\bigwedge^j V$. They span $X$, hence at least
+one has positive pairing with each simple coroot; all pairings
+are nonnegative. With all $c_j$ positive, $\lambda$ is regular
+dominant in the actual root directions. It is the unique weight
+\emph{value} maximizing $h$ in the genuine tensor
+\[
+        P_\lambda=\bigotimes_{j=1}^n
+                    (\bigwedge^j V)^{\otimes c_j},
+ \qquad
+        \sum_j j c_j\le n!n(n+1)/2 .
+\]
+Thus the honest irreducible constituent type of maximal $h$-weight
+exists and is $U_\lambda$; it may occur several times but the
+type is unique. If the abstract formal character is known only
+up to isomorphism, take a reference copy and transport this
+prescription by any one actual weight-lattice alignment. The
+supplied object must be the genuine type so specified for some
+common alignment, not a per-place choice or an invariantly named
+type under all possible lattice symmetries. The joint-image procedure
+below handles that unknown alignment. We do not require a
+distinguished occurrence subspace among several isomorphic copies.
+
+Write $f=\chi_{U_\lambda}$ for its true weight character. Now
+\[
+                  W_A=\{\delta\in D_\Omega:\delta f=f\}.        \tag{7.1}
+\]
+The Weyl group certainly lies therein. The vertices of the actual
+weight polytope of the probe are exactly $W_A\lambda$: the highest
+weight is exposed by the chosen positive chamber, its Weyl
+translates are vertices, and every vertex is exposed by a generic
+functional which a Weyl element moves to that chamber. If
+$\delta\in D_\Omega$ fixes the probe character, it permutes the
+vertices and sends $\lambda$ to $w\lambda$. Then $w^{-1}\delta$
+fixes $\lambda$, and is identity by construction. This proves
+(7.1); it is a statement inside the known finite original-weight
+symmetry group, not a claim about every affine symmetry of an
+arbitrary orbit polytope.
+
+The root lattice is now obtained from the weight differences within
+this one probe. Every difference lies in $\Z\Phi$. Conversely for
+each positive root $\alpha$, regular dominance gives
+$\langle\lambda,\alpha^\vee\rangle>0$; by the actual root
+$\mathfrak{sl}_2$ string the weight $\lambda-\alpha$
+occurs. Thus the genuine differences span $\Z\Phi$.
+Use (7.1) and the primitive root-lattice/reflection calculation
+of the preceding sections to obtain the entire root datum.
+This proves the geometric assertion, including the central weight
+directions and nonprimitive root cases. The torus case has no roots
+and the same statement is harmless.
+
+For the finite arithmetic implementation, recover the formal
+character and $F=K_c$ by the unlabelled tests if necessary; then
+specify this one actual auxiliary label. The finite candidate
+list can enumerate all honest irreducibles of the fixed actual
+word $P_\lambda$, including the selected genuine type. Apply the
+closed joint-image test to the original coefficients and the
+single true character $f$. The good eigenvalues of the label
+are among those of this actual exterior tensor product, hence
+within the same original splitting field of degree at most $d n!$.
+Its exact local trace and the known original restricted polynomial
+suffice for the same finite adic tests. The one common permutation
+of the joint spectral map handles the unknown initial alignment, and
+(7.1) recovers the roots. No additional decomposition label
+multiplicities are required.
+
+For each $\sigma\in\Gal(F/K)$ the conjugate of this single
+$U_\lambda$ belongs to the same actual exterior tensor word:
+that word extends to the full original $G$ and its connected
+constituents are permuted by the component. The actual conjugate
+trace at $w$ is the SAME supplied label's trace at $\sigma^{-1}w$.
+Those places lie over the same original $v$ with the same
+residue degree, so all the extra values remain in the same
+splitting field. Apply the finite joint-image comparison to
+$(p,f,(f^\sigma)_\sigma)$, with the actual original $f$ retained
+as anchor, enumerating the finitely many candidate genuine
+constituent tuples of the same word. It identifies all their
+characters in one integral lattice. This is stronger than
+separately matching each conjugate together with an independently
+permuted original spectrum, which would not justify inference
+of the action. For each $\sigma$ enumerate the actual
+root-datum automorphisms preserving $\Omega$ that map $f$ to
+$f^\sigma$ in the inverse-conjugation convention. Existence is
+given by the actual component conjugation and uniqueness modulo
+Weyl follows from (7.1). Thus the arithmetic outer action is
+recovered without supplying a full list of component-twisted
+label types or separately evaluating their traces. This yields
+the optional normalizer conclusion exactly as in the preceding
+section, subject to its genuine centralizer gate.
+\end{proof}
+
+The often-studied generic symmetry of orbit polytopes
+\cite{FrieseLadisch} and the highest-weight geometry in
+Chin~\cite[\S\S2--3]{Chin} are classical. Here the explicit
+choice of a free vector for the smaller group $D_\Omega$ and the
+actual positive combination of exterior highest weights yield
+one selected type and the stabilizer required for the arithmetic
+twist comparison. We do not claim a new general theorem about affine
+orbit-polytope symmetries. Nor does regularity alone imply the free
+stabilizer equality (7.1) for outer actions. The extra cost of the
+stronger one-probe observation is genuine local trace information;
+it is not an unlabelled original-only method.
+
+
+\section{Scope and precedents}
+
+There are foundational field-theoretic descriptions of connectedness
+for cohomological compatible systems: Larsen--Pink~\cite[Theorem
+0.1]{LPconn} gives an intersection of fields from many coefficient
+primes. Zywina~\cite[Proposition 3.2 and \S\S3,7]{Zywina} treats
+connectedness-field bounds, Frobenius tori and root-data determination
+in the abelian-variety setting. Long~\cite[Theorems 4 and 6]{Long}
+uses Artin constituents/invariant dimensions to identify the finite
+image field of a given representation and a finite numerical pole
+test under RH/Hasse--Weil hypotheses. These are important prior
+field-reconstruction and arithmetic inputs. The determinant filter
+and effective finite single-$\ell$ class-function implementation
+here are complementary to them. We do not assert that we are first
+to recover a connectedness field from finite information.
+
+The uniform tensor stabilizer is classical reductive Tannakian
+geometry, with precise earlier statements in Deligne~\cite[Proposition
+3.1]{Deligne} and applications to connected fixed tensors and their
+component action in Cantoral-Farf\'an--Lombardo--Voight~\cite[Corollary
+2.4.4]{CFLV}. The finite diagonal spectral quotient and the root-datum
+classification are standard algebraic geometry. Larsen--Pink~\cite{LP}
+establish dimension-data reconstruction results and counterexamples;
+the formal character by itself need not distinguish connected root
+data. Chin~\cite[Theorem 1.4, Propositions 1.6,1.8]{Chin}
+recovers a connected split reductive group from fully matching
+irreducible characters and a compatible maximal torus. Kazhdan,
+Larsen and Varshavsky~\cite[Theorem 1.2]{KLV} recover connected
+reductive groups from their complete Grothendieck semiring, crediting
+McMullen and Handelman. Our finite genuine labelled family and joint
+spectral test ask for a different input, with all labels matched in
+one integral lattice. We give no general priority claim over these
+classical ingredients or other reconstruction formulations.
+
+The one-probe theorem is compatible with the distinction: the prescription
+of an actual type from the formal character is not a method of reading
+its trace from unlabelled original polynomials. The numeric invariant
+observations and graph-based reconstruction of other approaches use
+different additional data again.
+
+The finite adic comparison does not give a polynomial cutoff
+in analytic conductor: its explicit finite fields can have
+extremely large degree, and we do not claim practicality,
+a uniform bound over unspecified local data, general Langlands,
+Tate, Hodge, or any coefficient-field descent theorem. The
+unlabelled conclusion is confined to $K_c$ and formal character;
+the connected root system and arithmetic outer action in the
+labelled model use true additional objects and their local traces.
+In particular the existence of a hypothetical labelled functor alone
+does not supply its actual trace input.
+
+
+\par\medskip
+\noindent\textbf{Research snapshot and disclosure.}
+This research manuscript was prepared primarily using generative AI.
+It is provided for inspection and independent verification. It has not
+received human peer review. No priority claim, human authorship
+attestation, or unrestricted validity beyond the stated hypotheses
+is made. See the collection index for scope and related snapshots.
+\par\medskip
+\begin{thebibliography}{99}\raggedright
+\bibitem{DasRajan} P. Das and C. S. Rajan, Finiteness theorems for
+potentially equivalent Galois representations: extension of Faltings'
+finiteness criteria, \href{https://arxiv.org/abs/2012.15598}{arXiv:2012.15598v2}.
+\bibitem{Grenie} L. Greni\'e, Comparison of semi-simplifications of
+Galois representations, \href{https://arxiv.org/abs/math/0506053}{arXiv:math/0506053v5}.
+\bibitem{LPconn} M. Larsen and R. Pink, A connectedness criterion for
+$\ell$-adic Galois representations, Israel J. Math. 97 (1997), 1--10.
+\href{https://people.math.ethz.ch/~pink/ftp/LP4.pdf}{Available text}.
+\bibitem{Zywina} D. Zywina, Determining monodromy groups of abelian
+varieties, \href{https://arxiv.org/abs/2009.07441}{arXiv:2009.07441}.
+\bibitem{Long} C. D. Long, Counting Artin constituents and certifying
+algebraic cycles, \href{https://hexagonmath.org/pdf/2612.12993v1}{Hexagon 2612.12993v1}.
+\bibitem{Deligne} P. Deligne, Hodge cycles on abelian varieties,
+in \emph{Hodge Cycles, Motives, and Shimura Varieties}, LNM 900,
+Springer, 1982; notes by J. S. Milne,
+\href{https://www.jmilne.org/math/Documents/Deligne82_2003.pdf}{available text}.
+\bibitem{CFLV} V. Cantoral-Farf\'an, D. Lombardo and J. Voight,
+Monodromy groups of Jacobians with definite quaternionic multiplication,
+\href{https://arxiv.org/abs/2303.00804}{arXiv:2303.00804}.
+\bibitem{LP} M. Larsen and R. Pink, Determining representations from
+invariant dimensions, Invent. Math. 102 (1990), 377--398.
+\href{https://people.math.ethz.ch/~pink/ftp/LP1.pdf}{Available text}.
+\bibitem{Chin} C. Chin, Determining a connected split reductive group
+from its irreducible representations,
+\href{https://arxiv.org/abs/math/0211182}{arXiv:math/0211182}.
+\bibitem{FrieseLadisch} E. Friese and F. Ladisch, Affine symmetries of orbit
+polytopes, Adv. Math. 288 (2016), 386--425,
+\href{https://arxiv.org/abs/1411.0899}{arXiv:1411.0899}.
+\bibitem{KLV} D. Kazhdan, M. Larsen and Y. Varshavsky, The Tannakian
+formalism and the Langlands conjectures,
+\href{https://arxiv.org/abs/1006.3864}{arXiv:1006.3864}.
+\end{thebibliography}
+\end{document}

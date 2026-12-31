@@ -1,0 +1,304 @@
+% Research snapshot, 31 December 2026.
+% Prepared primarily using generative AI for independent inspection.
+% Not human-peer-reviewed. No priority or human authorship attestation claim.
+% See INDEX.md for assumptions, overlap, and supersession status.
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=28mm]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Exact abelian realization with a prescribed coefficient field},pdfauthor={}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Qb}{\overline{\mathbb Q}}
+\newcommand{\GK}{G_K}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Tate}{\mathbb Q_\ell(1)}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{plain}
+\newtheorem*{theorema}{Theorem A}
+\newtheorem*{theoremb}{Theorem B}
+\newtheorem*{corollaryc}{Corollary C}
+\theoremstyle{definition}
+\newtheorem*{example}{Example}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\input glyphtounicode
+\pdfgentounicode=1
+\title{Exact abelian realization with a prescribed coefficient field}
+\author{}
+\date{}
+\begin{document}
+\begin{center}
+  {\LARGE\bfseries Exact abelian realization with a prescribed coefficient field\par}
+\end{center}
+\vspace{2mm}
+
+\begin{abstract}
+Let $E$ be a number field and let $(V_\lambda)_\lambda$ be a trace-compatible system of semisimple $E_\lambda$-representations over a number field $K$. Assume only that at one coefficient place every absolute constituent occurs in the covariant rational Tate module of a $K$-abelian variety. We determine the least positive amplification admitting a single abelian realization with a prescribed $E$-action in the rational endomorphism algebra. Writing $D_i$ for the endomorphism division algebras of the necessary $K$-simple factors, the exact obstruction consists of the Schur indices of $D_i$ extended to the field factors of $Z(D_i)\otimes_\Q E$, applied to their labelled constituent multiplicities. We also determine the minimum amplification at each missing coefficient place. If all finite places of $E$ are supplied, doubling always suffices, and no doubling is needed when $E$ is totally imaginary. If $E$ has a real embedding, the only obstruction is odd multiplicity of a type III constituent; equivalently, an $E_\lambda$-bilinear alternating cyclotomic pairing does not exist. A weight-one example shows that forgetting $E$ can destroy this obstruction even for real quadratic $E$. We give a separate, explicitly conditional application of weight-one constituent assertions from the proposed reciprocity development; the realization theorem itself needs no such general assertion.
+\end{abstract}
+
+\section{Introduction and statement}
+
+Realizing a compatible system by an abelian variety is stronger than constructing its individual local representations. An additional distinction arises when the system has coefficients in a number field $E$: an abelian variety realizing its restriction of scalars need not admit an action of that very $E$ producing the specified labelled local representations. This paper gives the precise obstruction in the rational isogeny category.
+
+The rational-coefficient case was studied by Long \cite{LongRealization}, who determines rational Tate realization and the corresponding local index conditions. We use the split-constituent calculation and the common trace construction of \cite[Lemmas 3--4]{JustinRealization}, but with simultaneous coefficient-field and endomorphism-center embeddings. The resulting multiplicity table is indexed by the fields in $F_i\otimes_\Q E$, not by the endomorphism-center embeddings alone. The obstruction, though obtained by classical Wedderburn and Brauer theory, then becomes sensitive to the action of $E$. We work with actual constituents in a fixed abelian isogeny category, not abstract forms of its monodromy groups.
+
+Let $K$ and $E$ be number fields, $S$ a nonempty set of finite places of $E$, and
+\[
+ V_\lambda:\GK\longrightarrow\GL_n(E_\lambda),\qquad \lambda\in S,
+\]
+continuous semisimple representations of a fixed positive rank $n$. Here $\GK=\operatorname{Gal}(\overline K/K)$. Suppose there are common traces $t_v\in E$ indexed by the finite places $v$ of $K$: for each $\lambda$, outside a finite set of places depending on $\lambda$ the representation is unramified and the arithmetic Frobenius trace is the image of $t_v$ in $E_\lambda$. We require no fixed common ramification set, no polarization, and no de Rham hypothesis for the main theorem.
+
+For an abelian variety $B/K$, put $U_\ell(B)=T_\ell B\otimes_{\Z_\ell}\Q_\ell$, the covariant rational Tate module. We make a single constituent assumption:
+\begin{quote}
+\textbf{(C)} At one $\lambda_0\in S$ above $\ell_0$, and after embedding $E_{\lambda_0}$ into $\overline{\Q}_{\ell_0}$, every absolute constituent of $V_{\lambda_0}$ occurs in $U_{\ell_0}(B)\otimes_{\Q_{\ell_0}}\overline{\Q}_{\ell_0}$ for some abelian variety $B/K$.
+\end{quote}
+Different constituents may use different varieties. By complete reducibility \cite{Mumford} choose the necessary pairwise nonisogenous $K$-simple factors $B_i$. Define
+\[
+ D_i=\End_K^0(B_i),\qquad F_i=Z(D_i),\qquad d_i^2=[D_i:F_i].
+\]
+For $\sigma:F_i\hookrightarrow\overline{\Q}_\ell$, write $W_{i,\sigma,\ell}$ for the corresponding absolute constituent of $U_\ell(B_i)$, occurring there $d_i$ times; the labels and this assertion are justified in Section \ref{sec:descent}. Set
+\[
+ F_i\otimes_\Q E=\prod_j L_{ij},\qquad
+ e_{ij}=\ind(D_i\otimes_{F_i}L_{ij}),\qquad
+ e_{ij,w}=\ind(D_i\otimes_{F_i}(L_{ij})_w).
+\]
+The factor label $j$ is understood with its canonical maps from $F_i$ and $E$; $w$ denotes a place of $L_{ij}$. The index is the degree of the division algebra in the Brauer class.
+
+There exist uniquely determined nonnegative integers $m_{ij}$ such that for any $\tau:E\hookrightarrow\overline{\Q}_\ell$ extending a supplied coefficient place, the absolute character of $V_\lambda$ at $\tau$ contains $W_{i,\sigma,\ell}$ with multiplicity $m_{ij}$ whenever $(\sigma,\tau)$ is a pair inducing an embedding of $L_{ij}$. For missing places the same character prescription is defined in Section \ref{sec:descent}. At least one $m_{ij}$ is positive for each used $i$.
+
+\begin{theorema}[Exact global realization]\label{thm:A}
+For $k\geq1$, the following conditions are equivalent.
+\begin{enumerate}
+\item There exist an abelian variety $A/K$ and a unital embedding $\iota:E\hookrightarrow\End_K^0(A)$ such that, for every $\lambda\in S$ above $\ell$, the $E_\lambda$-component of $U_\ell(A)$ is isomorphic to $V_\lambda^{\oplus k}$ as an $E_\lambda$-linear $\GK$-representation.
+\item For every $i,j$, one has $e_{ij}\mid k m_{ij}$.
+\end{enumerate}
+Thus the least amplification is
+\begin{equation}\label{eq:minimum}
+ k_E(V)=\lcm_{i,j}\frac{e_{ij}}{\gcd(e_{ij},m_{ij})}.
+\end{equation}
+When the realization exists it is unique up to $E$-equivariant $K$-isogeny, and the dimension is $kn[E:\Q]/2$.
+\end{theorema}
+
+We use $\gcd(e,0)=e$. An $E$-action means an action in the rational endomorphism algebra, not an integral order, a prescribed lattice, or a chosen polarization. The $\lambda$-component in Theorem A is the factor of $U_\ell(A)$ for the idempotent of $E\otimes_\Q\Q_\ell=\prod_{\lambda\mid\ell} E_\lambda$.
+
+\begin{theoremb}[Local companions]\label{thm:B}
+Fix any finite place $\lambda$ of $E$, supplied or not. For $a\geq1$, a continuous semisimple $E_\lambda$-representation, finitely ramified, with good traces $a t_v$ exists if and only if
+\[
+ e_{ij,w}\mid a m_{ij}\qquad
+ \text{for every }i,j\text{ and every }w\mid\lambda.
+\]
+The least such $a$ is the least common multiple of $e_{ij,w}/\gcd(e_{ij,w},m_{ij})$ over these indices. In particular, $a=1$ is possible at all but finitely many coefficient places.
+\end{theoremb}
+
+\begin{corollaryc}[All finite places]\label{cor:C}
+Suppose $S$ contains all finite places of $E$. Then $k_E(V)\in\{1,2\}$. If $E$ has no real embedding, $k_E(V)=1$. If $E$ has a real embedding, the following are equivalent:
+\begin{enumerate}
+\item $k_E(V)=1$;
+\item for every Albert type III factor $B_i$, all $m_{ij}$ are even;
+\item at any one (equivalently, every) $\lambda$, there is a perfect $E_\lambda$-bilinear alternating pairing on $V_\lambda$ with multiplier the cyclotomic character.
+\end{enumerate}
+\end{corollaryc}
+
+The pairing criterion is bilinear, not Hermitian or semilinear with a coefficient involution. It is not asserted for totally imaginary $E$, which need not be CM. We will see in Section \ref{sec:example} that exact underlying rational realization is strictly weaker than exact coefficient-preserving realization.
+
+\section{Absolute character descent}\label{sec:descent}
+
+\begin{lemma}[Trace labels]\label{lemma:trace}
+At each $\ell$, the representations $W_{i,\sigma,\ell}$ indexed by $i,\sigma$ are pairwise nonisomorphic absolutely irreducible representations. In $U_\ell(B_i)$ they occur with multiplicity $d_i$ and their common absolute rank $s_i$ is independent of $\ell,\sigma$. There exist $c_{i,v}\in F_i$, independent of $\ell$, for all common good places $v$, such that, when $v\nmid\ell$,
+\begin{equation}\label{eq:trace}
+ \Tr(W_{i,\sigma,\ell}(\Fr_v))=\sigma(c_{i,v}).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Faltings's semisimplicity and homomorphism theorem \cite{Faltings} identify
+\[
+ \End_{\GK}(U_\ell(B_i))=D_i\otimes_\Q\Q_\ell,
+\]
+with no homomorphisms between modules belonging to distinct $i$. Commutants and Hom spaces commute with scalar extension: their linear equations span a finite-dimensional space, so a finite subsystem suffices. Over $\overline{\Q}_\ell$ the commutant is a product of matrix algebras $M_{d_i}(\overline{\Q}_\ell)$ indexed by $\sigma$. For a semisimple representation the factors of the split commutant are precisely its isotypic multiplicity algebras. This gives the labelled constituents, pairwise distinctness and multiplicities. The rational Betti homology of $B_i$ over an embedding $K\hookrightarrow\mathbb C$ is a free left $D_i$-module of some rank $h_i$. Betti--\'{e}tale comparison, compatible with endomorphisms, gives dimension $h_i d_i^2$ in each split center block. Thus $s_i=h_i d_i$.
+
+The trace construction is the coefficient-valued analogue of \cite[Lemma 4]{JustinRealization}. At a place of good reduction $v$ and for $x\in F_i$, the trace of $x\Fr_v$ on the Tate module is rational and independent of $\ell\nmid v$. Indeed, after clearing the integer denominator of $x$, specialize the endomorphism and compose it with Frobenius of the reduction. The characteristic polynomial of this endomorphism of an abelian variety over the finite field is integral and independent of $\ell$ \cite{Mumford}. Divide its trace by the denominator. The nondegenerate trace pairing of the number field $F_i$ gives a unique $c'_{i,v}\in F_i$ for which the resulting linear functional in $x$ is $\Tr_{F_i/\Q}(x c'_{i,v})$. By the split decomposition this functional is
+\[
+ d_i\sum_{\sigma}\sigma(x)\Tr(W_{i,\sigma,\ell}(\Fr_v)).
+\]
+Linear independence of the embeddings, or equivalently the split trace pairing, yields \eqref{eq:trace} with $c_{i,v}=c'_{i,v}/d_i$.
+\end{proof}
+
+\begin{lemma}[Pair multiplicities]\label{lemma:table}
+The integers $m_{ij}$ in Section 1 exist and are unique. For any embedding $\tau:E\hookrightarrow\overline{\Q}_\ell$, the associated sum of absolute Tate constituents with the prescribed multiplicities has rank $n$ and good traces $\tau(t_v)$. This remains true for a missing coefficient place even when the sum has no form over $E_\lambda$.
+\end{lemma}
+
+\begin{proof}
+Choose an embedding of a fixed $\Qb$ into $\overline{\Q}_{\ell_0}$ extending the fixed coefficient embedding $\tau_0$ used in (C). At that coefficient embedding (C) supplies an actual sum with multiplicities $m_{i,\sigma,\tau_0}\geq 0$, including zeros. By Lemma \ref{lemma:trace}, the equality of good traces is an equality of algebraic numbers,
+\begin{equation}\label{eq:pair}
+ \tau_0(t_v)=\sum_{i,\sigma}m_{i,\sigma,\tau_0}\,\sigma(c_{i,v}).
+\end{equation}
+Choose the normal closure of the compositum of all $F_i$ and $E$ in $\Qb$ to index the embeddings. An automorphism fixing $\tau_0(E)$ leaves the left side of \eqref{eq:pair} unchanged and permutes the $\sigma$ on the right. The permuted multiplicities define another actual semisimple direct sum of the same $\ell_0$-adic constituents. Its traces coincide outside a finite set with the first sum. Chebotarev density and semisimple character uniqueness give equality of the multiplicities. This argument conjugates algebraic Frobenius traces only; it does not conjugate arbitrary local coefficient matrices.
+
+For any other coefficient embedding $\tau$ transport the row by a simultaneous Galois automorphism sending $\tau_0$ to $\tau$. The stabilizer invariance just proved makes this independent of choice. The orbits of pairs $(\sigma,\tau)$ under simultaneous Galois action are exactly those corresponding to the field factors $L_{ij}$ of the finite \'etale algebra $F_i\otimes_\Q E$. This gives $m_{ij}$. The rank of the resulting sum at every $\tau$ is $n$ because transport preserves all $s_i$.
+
+Now embed the algebraic numbers in $\overline{\Q}_\ell$ at any other rational prime. Transport \eqref{eq:pair} and use \eqref{eq:trace} there. The corresponding direct sum of actual Tate constituents has the required traces $\tau(t_v)$, and at every supplied place its character equals that of $V_\lambda$ after absolute scalar extension. Chebotarev and semisimplicity identify these representations. Only simultaneous good places and the finite exceptions for the specific $\lambda$ are needed. A proposed semisimple companion with good traces $a t_v$ must likewise have multiplicities $a m_{ij}$.
+\end{proof}
+
+A useful consequence of this orbit description is that each individual field factor $L_{ij}$ is visible in every coefficient embedding row: $L_{ij}/E$ is finite, so every embedding of $E$ extends to an embedding of $L_{ij}$. This fact will exclude extra isogeny factors and prevent an odd multiplicity from being concealed at a coefficient place.
+
+\section{The global index criterion}
+
+\begin{proof}[Proof of Theorem A]
+The rational isogeny category generated by $B_i$ is the category of finite right $D_i$-modules. Indeed, complete reducibility identifies each object $A_i$ up to isogeny with $B_i^{a_i}$, and
+\[
+ P_i=\Hom_K^0(B_i,A_i)\simeq D_i^{a_i};
+\]
+the morphisms are exactly the right-linear maps. A unital $E$-action on $A_i$ is a commuting left $E$-action on $P_i$. Equivalently, $P_i$ is a module over
+\begin{equation}\label{eq:module}
+ C_i=D_i^\op\otimes_\Q E
+    =\prod_j\bigl(D_i^\op\otimes_{F_i}L_{ij}\bigr).
+\end{equation}
+The $j$th factor is a central simple algebra of degree $d_i$ and index $e_{ij}$ over $L_{ij}$; taking the opposite algebra does not change the index. By Wedderburn theory it is a matrix algebra $M_{d_i/e_{ij}}(\Delta_{ij})$ for a division algebra of degree $e_{ij}$. It has one simple module up to isomorphism, of $L_{ij}$-dimension $d_i e_{ij}$, which becomes $e_{ij}$ copies of a simple $d_i$-dimensional matrix module at any split embedding of $L_{ij}$.
+
+The evaluation isomorphism
+\begin{equation}\label{eq:eval}
+ P_i\otimes_{D_i} U_\ell(B_i)\xrightarrow{\sim} U_\ell(A_i)
+\end{equation}
+is immediate for $P_i=D_i^{a_i}$. After extending at a center embedding $\sigma$ the left $M_{d_i}$-module on the Tate module is its simple column module tensored with $W_{i,\sigma,\ell}$. A split simple right row contracts with the column over the matrix algebra to a one-dimensional vector space. Thus, under \eqref{eq:eval}, one simple $C_i$-module for the $j$th factor contributes exactly $e_{ij}$ copies of $W_{i,\sigma,\ell}$ at each pair $(\sigma,\tau)$ in its orbit. This is why the index, and not the dimension of the simple $C_i$-module, is the divisor in the theorem.
+
+Suppose an $A$ realizes $k$ copies. Its $K$-simple decomposition is preserved by $E$, since distinct $K$-simple factors have no Hom in either direction. The preceding module calculation applies also to any possible additional $K$-simple factor. Any nonzero simple module for its coefficient-extended algebra contributes an absolute Tate constituent at every coefficient embedding row, because an embedding of the coefficient field extends to each factor center. At the supplied embedding $\tau_0$, the prescribed character and pairwise distinctness from Lemma \ref{lemma:trace} therefore exclude every extra $K$-simple isogeny factor. For each used $B_i$, the number of simple modules of kind $j$ must be $k m_{ij}/e_{ij}$. This proves necessity and also excludes unwanted summands when $m_{ij}=0$.
+
+Conversely, if all these numbers are integral, choose for each $i$ the indicated sum of simple $C_i$-modules as $P_i$. Viewed just as a right $D_i$-module it is finite free. Its rank is
+\begin{equation}\label{eq:rank}
+ a_i=\frac{k}{d_i}\sum_j [L_{ij}:F_i]m_{ij},
+\end{equation}
+as follows by measuring the dimension over $F_i$. Integrality here is automatic from freeness; it is not an extra arithmetic condition. The $E$-action on $D_i^{a_i}$ gives a rational endomorphism action on $B_i^{a_i}$. Let
+\[
+ A=\prod_i B_i^{a_i}
+\]
+with the resulting unital $E$-action. Since $n>0$, $A$ is nonzero; a unital map from the field $E$ is injective. Some factors of $F_i\otimes_\Q E$ may act by zero without compromising this field embedding.
+
+By the split calculation, the $E_\lambda$-components have the correct absolute characters at every supplied $\lambda$. The isomorphisms descend to $E_\lambda$: two representations isomorphic after extending scalars have a nonempty invertible locus in the space of equivariant linear maps, defined over $E_\lambda$ by finitely many linear equations and a nonzero determinant polynomial. This locus has a point over the infinite field $E_\lambda$. Summing the ranks $kn$ over all coefficient embeddings yields $2\dim A=kn[E:\Q]$. The simple module multiplicities in \eqref{eq:module} uniquely determine the objects with their $E$-actions, giving uniqueness up to $E$-equivariant rational isogeny. Clearing an integer denominator yields an actual $K$-isogeny intertwining the rational actions. Finally the least positive common amplification of the divisibility conditions is exactly \eqref{eq:minimum}.
+\end{proof}
+
+\section{The local criterion and the archimedean obstruction}
+
+\begin{proof}[Proof of Theorem B]
+Fix $\lambda$ over the rational prime $\ell$. The semisimple category of local-coefficient $\Q_\ell$-representations supported on the absolute constituents in Lemma \ref{lemma:trace} is the additive idempotent-completed category generated by the full $U_\ell(B_i)$. In fact, a simple $\Q_\ell$-representation supported on these labels shares an absolute constituent with some $U_\ell(B_i)$; the Hom scalar-extension identity shows that it has nonzero Hom into that module and therefore occurs as a summand. A finite direct sum of such local simples is a summand of a finite direct sum of the generating modules. This need not give separate local forms of the individual absolute constituents.
+
+If $Y$ is a semisimple $E_\lambda$-companion with good traces $a t_v$, Lemma \ref{lemma:table} shows that the underlying $\Q_\ell$-representation belongs to this category. Here semisimplicity after restriction of scalars follows from the separability of $E_\lambda/\Q_\ell$ and semisimplicity after scalar extension. For each $i$, take the Hom module
+\[
+ \Hom_{\GK,\Q_\ell}\bigl(U_\ell(B_i),\Res_{E_\lambda/\Q_\ell}Y\bigr).
+\]
+It has a commuting left $E_\lambda$-action and a right $D_i\otimes_\Q\Q_\ell$-action. Conversely a module of this kind gives a representation by evaluation over $D_i\otimes_\Q\Q_\ell$; the additive idempotent completion ensures it is a summand of copies of the generating module. It is therefore continuous, finitely ramified and semisimple.
+
+The algebra of these commuting actions is
+\begin{align*}
+ D_i^\op\otimes_\Q E_\lambda
+ &=\prod_j\prod_{w\mid\lambda}
+   \bigl(D_i^\op\otimes_{F_i}(L_{ij})_w\bigr).
+\end{align*}
+Each factor has degree $d_i$ and index $e_{ij,w}$. Exactly as in the split contraction in Theorem A, one simple module contributes $e_{ij,w}$ copies of the specified absolute Tate constituent at each pair embedding over $w$. The desired character requires $a m_{ij}$ copies. Divisibility by $e_{ij,w}$ is therefore both necessary and, by constructing the indicated direct sum, sufficient. This proves the local least amplification. A central simple algebra over a number field splits at all but finitely many finite completions, proving the last assertion.
+\end{proof}
+
+\begin{proof}[Proof of Corollary C, index and parity assertions]
+If every finite coefficient place is supplied, every finite $w$ of $L_{ij}$ lies over such a place. By Theorem B, $e_{ij,w}$ divides $m_{ij}$ for each finite $w$. The Brauer--Hasse--Noether theorem and period--index equality over number fields \cite{Reiner} give
+\begin{equation}\label{eq:localglobal}
+ e_{ij}=\lcm_{w\text{ a place of }L_{ij}}e_{ij,w}.
+\end{equation}
+Over a complex completion the index is one, and at a real completion the index is either one or two. Hence the quotient in \eqref{eq:minimum} is always one or two, with no obstruction from a zero multiplicity. If $E$ is totally imaginary then all $L_{ij}$ have no real embeddings, so every quotient is one.
+
+Assume now that $E$ has a real embedding. Recall that the endomorphism division algebra of a simple abelian variety in characteristic zero has the Albert classification with respect to a positive Rosati involution \cite{Mumford}. In type III the center $F_i$ is totally real and the quaternion algebra $D_i$ is ramified at every real center place. Each $L_{ij}$ then has a real embedding: extend the fixed real embedding of $E$ to $L_{ij}$, and the image of $F_i$ is real because $F_i$ is totally real. The two images generate $L_{ij}$, so this extension is real. At the resulting real place the index is two. Types I and II are split at their real places, and type IV has CM center, excluding real completions of any $L_{ij}$. Thus the index obstruction in \eqref{eq:minimum} is exactly odd multiplicity $m_{ij}$ for a type III $B_i$. The argument requires only one real embedding of $E$, not total reality.
+\end{proof}
+
+\section{Cyclotomic alternating pairings}
+
+We continue the proof of Corollary C by identifying the bilinear pairing criterion. Choose a $K$-polarization on each $B_i$; it induces the positive Rosati involution on $D_i$ and a perfect alternating pairing on its full Tate module with multiplier the cyclotomic character $\chi_\ell$. This use of the polarization does not prescribe one on the desired realization.
+
+For Albert types I, II and III the split central idempotents are self-adjoint. Their isotypic blocks $W_{i,\sigma,\ell}^{\oplus d_i}$ are therefore perfectly paired with themselves, and each simple $W=W_{i,\sigma,\ell}$ is cyclotomic twisted self-dual. By Schur's lemma, the form on an isotypic block is the product of a nonsingular form on $W$ and a nonsingular form on its multiplicity space. The signs of these two forms are opposite because the full block is alternating. The adjoint involution of the multiplicity-space form is the split Rosati involution on $M_{d_i}$. It is orthogonal in type I (with $d_i=1$) and type II, and symplectic in type III. For the latter, the standard quaternion conjugation becomes $X\mapsto\Tr(X)I-X$ on $M_2$, the adjoint under the two-dimensional alternating form. Thus the form on $W$ is alternating in types I and II and symmetric in type III. The same sign computation for $m$ copies shows that an alternating cyclotomic pairing is possible precisely with even $m$ in the symmetric case. In the alternating case a nonsingular symmetric form on the multiplicity space exists for every $m$.
+
+In type IV, Rosati is complex conjugation on the CM center. The twisted dual of $W_{i,\sigma,\ell}$ is then $W_{i,\bar\sigma,\ell}$, a distinct label. The multiplicities of these two blocks are equal at every coefficient embedding $\tau$: choose a real embedding $\tau_r$ of $E$. Complex conjugation fixes $\tau_r(E)$, so the simultaneous Galois invariance of Lemma \ref{lemma:table} gives equality at $\tau_r$. Transport this row to $\tau$. Any embedding of a CM field intertwines its canonical CM involution with complex conjugation on the image, so the transported partner is again the correct twisted dual. The paired blocks admit an alternating hyperbolic evaluation form. There can be no pairing between different $i$ that changes the parity above, since the polarizations already identify the twisted dual of each simple within its own $B_i$, and all the absolute labels are distinct.
+
+It follows that over an algebraic closure at a fixed coefficient embedding an alternating pairing exists if and only if all its type III multiplicities are even. Every $m_{ij}$ occurs in every coefficient embedding row, by the extension of embeddings noted after Lemma \ref{lemma:table}. Consequently this condition is exactly the global parity condition. Over $E_\lambda$ the vector space of equivariant alternating forms with the specified multiplier is defined by linear equations; finitely many suffice. The nondegenerate forms are cut out by determinant nonvanishing. If this locus has a point over an algebraic closure then it has a point over the infinite field $E_\lambda$. Hence the pairing condition descends and is equivalent at any one and every coefficient place. This completes the proof of Corollary C.
+
+\begin{example}[Why the pairing criterion needs a real embedding]
+Let $A$ be a CM elliptic curve over a number field defining its CM endomorphisms, and take $E=\End_K^0(A)$ as coefficients. The $E_\lambda$-linear Tate system has rank one and is exactly realizable by $A$, but a rank-one vector space has no perfect alternating bilinear form. No contradiction arises: $E$ is totally imaginary and Corollary C does not assert the bilinear pairing equivalence in this case.
+\end{example}
+
+\section{Forgetting the coefficient field is strictly weaker}\label{sec:example}
+
+We apply the theorem to an existing example, not a new construction of the underlying rational system. In \cite[Sec.~6]{LongRealization}, Long constructs a rational compatible system $(V_\ell)_\ell$ of rank $16$ using the product of a finite character of $Q_8\times D_{10}$ with the Tate module of a non-CM elliptic curve. The finite character is assembled from the degree-two quaternion character and the two conjugate dihedral characters; its center is $\Q(\sqrt5)$. The relevant Hamilton quaternion algebra extended to that center splits at every finite place (the place over $2$ has even local degree), but remains ramified at both real places. Long proves that the full weight-one rational system has local forms at every prime, two distinct twisted symmetric absolute constituents each with multiplicity one, and exact rational amplification $k_\Q=2$.
+
+Let $E$ be any quadratic number field and define
+\[
+ V_\lambda=V_\ell\otimes_{\Q_\ell}E_\lambda
+ \qquad(\lambda\mid\ell).
+\]
+The system is trace-compatible and satisfies (C) from Long's doubled realization. On forgetting $E$ and assembling all local coefficient places we have
+\begin{equation}\label{eq:forget}
+ \bigoplus_{\lambda\mid\ell}\Res_{E_\lambda/\Q_\ell}V_\lambda
+ \simeq V_\ell^{\oplus 2}.
+\end{equation}
+The rational system in \eqref{eq:forget} is therefore exactly realizable by the doubled abelian variety from Long's theorem.
+
+If $E$ is real quadratic, scalar extension retains multiplicity one of the twisted symmetric constituents at every coefficient embedding. In the abelian isogeny category these are exactly type III constituents by the sign calculation above. Corollary C gives $k_E=2$ even though the rationalized system is exactly realizable. If $E$ is imaginary quadratic, Corollary C gives $k_E=1$. Thus the same rationalization and the same coefficient degree can have different exact action-sensitive realization obstructions.
+
+\section{Conditional weight-one consequences}\label{sec:conditional}
+
+Theorems A, B and C assume just (C) and ordinary abelian geometry and algebra. In particular we have not assumed or verified a general Langlands reciprocity assertion. We state separately precise sufficient hypotheses under the proposed weight-one constituent theorem, in the classical interpretation used by \cite[Corollary 5]{LongRealization} and \cite[Hypothesis W]{JustinRealization}.
+
+We use the anonymous \texttt{gln} specification at the precise revision of \texttt{Challenge.lean} pinned in \cite{Gln}. Assume its indicated classical weight-one constituent assertions. Either of the following separate hypotheses suffices for (C).
+
+\begin{enumerate}
+\item At one supplied place the semisimple $V_\lambda$ has, outside a finite set, good arithmetic Frobenius polynomials in $\mathcal O_E[T]$, whose roots under every complex embedding have absolute value $\sqrt{Nv}$. The pinned definition \texttt{WeilOfWeightOne} allows an arbitrary number field with an embedding into the algebraic closure of the local coefficient field, integral polynomials and all complex embeddings. The asserted forward direction of \texttt{GaloisForm.sum}, interpreted classically, supplies the Tate constituent for each absolute factor after extending the one chosen local coefficient field. No restriction to rational traces is needed.
+\item Alternatively, at one supplied $\lambda$ assume that $V_\lambda$ is pure of arithmetic weight one, is de Rham at places above the underlying rational prime, and has labelled Hodge--Tate weights in $\{0,-1\}$, with $\chi_\ell$ of weight $-1$. Dualize to geometric Frobenius and the opposite Hodge--Tate convention $\{0,1\}$. Apply the asserted classical result \texttt{FontaineMazurWeightsZeroOne} to each absolute constituent over a finite coefficient extension. It gives the alternatives of finite image, a finite-image cyclotomic twist, or a dual Tate constituent. The first two alternatives are excluded by the pure weight-one Frobenius moduli, since those alternatives have covariant absolute values $1$ or $Nv$, not $\sqrt{Nv}$. Dualizing the constituent conclusion gives (C) in our convention.
+\end{enumerate}
+
+These are conditional applications of the indicated assertions, not proofs of the full Fontaine--Mazur conjecture. The aggregate declaration in the pinned source,
+\begin{center}\verb|weights_zero_one_iff_abelian_varieties|\end{center}
+contains a \texttt{sorry} placeholder; this specification is not independent proof of its claims. We explicitly assume the relevant classical constituent assertions. Once (C) is provided by any means, the proofs above do not depend on that specification. With every finite coefficient place supplied, they give the exact minimum amplification with a single prescribed $E$-action.
+
+\section{Relation to prior work and scope}
+
+Our closest direct predecessor is Long's rational realization theorem \cite[Theorems 1--2, Proposition 3, Lemma 4]{LongRealization}. At $E=\Q$, our coefficient-index and local companion conditions reduce to the rational ones. The extra issue is an externally prescribed field action and the simultaneous pair multiplicities. The explicit example in Section \ref{sec:example} demonstrates that merely applying a rational theorem after restriction of scalars does not answer it. We do not replace the sharper rational multiplicity spectra of \cite{LongRealization}. The common trace calculation, absolute decomposition and related fixed-prime realization in \cite[Lemmas 3--4, Proposition 5]{JustinRealization} are important inputs; our assertion is not a new algorithmic Shafarevich theorem or sharp dimension estimate.
+
+Central simple algebra embedding theory, Wedderburn--Morita theory, and global versus local indices are classical. In particular Shih--Yang--Yu \cite{ShihYangYu} study field embeddings and their local--global obstructions. We use the simple-module index obstruction with each labelled summand multiplicity prescribed, rather than a mere global dimension condition for embedding a field. Fit\'{e}--Florit--Guitart \cite{FFG} study already-given abelian varieties of $\GL_n$-type, maximum coefficient subfields, associated representations and duality signs. In contrast, $E$ here is an arbitrary external coefficient field and the inverse realization has to preserve its labelled local action; some $m_{ij}$ may vanish, the system can be reducible, and $F_i\otimes E$ can have many factors. Patrikis--Voloch--Zarhin \cite[Theorem 3.1 and Sec.~4]{PVZ} study rational absolutely irreducible systems under standard conjectures and Brauer obstructions. Our explicit constituent assumption is different, while our module proof also treats reducibility and missing places.
+
+The common represented-monodromy model problem is different. Long \cite[Theorem 1, Secs.~4--5]{LongMonodromy} gives a higher odd-weight example with connected monodromy and an abstract represented-group model over $E$ for $m$ copies exactly when $m[E:\Q]$ is even. That problem may change the abstract group form at infinity. Here the actual endomorphism division algebras in the weight-one isogeny category are fixed, so such a change is not allowed. The real-quadratic distinction in Section \ref{sec:example} is therefore not a contradiction to that model theorem. Recent weight-one applications to modularity, adjoint-factor recovery, Artin constituents, and coniveau \cite{JustinModularity,LongArithmetic,LongArtin,LongConiveau} address different arithmetic questions.
+
+The concrete added conclusion is the exact coefficient-action-sensitive inverse realization and missing coefficient companions from a one-place constituent occurrence, together with the real-place obstruction under all finite companions. No claim of first priority is made; the comparable statements and classical ingredients are credited above. The statements concern rational Tate modules, not integral lattices, maximal orders, principal polarizations, specified Rosati involutions, or realization of a prescribed pairing by an algebraic correspondence. We also give no height bounds, numerical algorithm recovering $D_i$ from automorphic data, general high-weight motivic realization theorem, or proof of anonymous reciprocity.
+
+
+\par\medskip
+\noindent\textbf{Research snapshot and disclosure.}
+This research manuscript was prepared primarily using generative AI.
+It is provided for inspection and independent verification. It has not
+received human peer review. No priority claim, human authorship
+attestation, or unrestricted validity beyond the stated hypotheses
+is made. See the collection index for scope and related snapshots.
+\par\medskip
+\begin{thebibliography}{99}
+\bibitem{Mumford} D. Mumford, \emph{Abelian Varieties}, Oxford University Press, 1970.
+\bibitem{Reiner} I. Reiner, \emph{Maximal Orders}, Academic Press, 1975.
+\bibitem{Faltings} G. Faltings, Endlichkeitss\"atze f\"ur abelsche Variet\"aten \"uber Zahlk\"orpern, \emph{Invent. Math.} 73 (1983), 349--366.
+\bibitem{LongRealization} C. D. Long, \emph{Exact realization of compatible systems by abelian varieties}, Hexagon preprint 2612.12091v1. \href{https://hexagonmath.org/pdf/2612.12091v1}{Source}.
+\bibitem{JustinRealization} justin, \emph{Sharp Dimension Bounds and Multiplicity Spectra for Tate Module Realizations with an Application to Algorithmic Shafarevich}, Hexagon preprint 2612.11867v1. \href{https://hexagonmath.org/pdf/2612.11867v1}{Source}.
+\bibitem{ShihYangYu} S.-C. Shih, T.-C. Yang and C.-F. Yu, \emph{Embeddings of fields in simple algebras over global fields}, \href{https://arxiv.org/abs/1108.0830}{arXiv:1108.0830}.
+\bibitem{FFG} F. Fit\'{e}, E. Florit and X. Guitart, \emph{Abelian varieties genuinely of $\GL_n$-type}, \href{https://arxiv.org/abs/2412.21183}{arXiv:2412.21183}.
+\bibitem{PVZ} S. Patrikis, J. F. Voloch and Y. Zarhin, \emph{Anabelian geometry and descent obstructions on moduli spaces}, \href{https://arxiv.org/abs/1506.04379}{arXiv:1506.04379}.
+\bibitem{LongMonodromy} C. D. Long, \emph{Connected monodromy without a common rational representation}, Hexagon preprint 2612.13014v1. \href{https://hexagonmath.org/pdf/2612.13014v1}{Source}.
+\bibitem{LongArithmetic} C. D. Long, \emph{Arithmetic Recovery from Endomorphisms and the Rank-Two Fontaine--Mazur Conjecture}, Hexagon preprint 2612.12898v1. \href{https://hexagonmath.org/pdf/2612.12898v1}{Source}.
+\bibitem{LongArtin} C. D. Long, \emph{Counting Artin constituents and certifying algebraic cycles}, Hexagon preprint 2612.12993v1. \href{https://hexagonmath.org/pdf/2612.12993v1}{Source}.
+\bibitem{LongConiveau} C. D. Long, \emph{Hodge and Tate classes and the recovery of coniveau on powers of rigid Calabi--Yau threefolds}, Hexagon preprint 2612.12992v1. \href{https://hexagonmath.org/pdf/2612.12992v1}{Source}.
+\bibitem{JustinModularity} justin, \emph{Modularity of elliptic curves over number fields}, Hexagon preprint 2612.11276v1. \href{https://hexagonmath.org/2612.11276v1}{Source}.
+\bibitem{Gln} {\raggedright constantterm/gln, \texttt{Challenge.lean}, pinned revision:\par
+\texttt{2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474}.\par Declarations \texttt{WeilOfWeightOne}, \texttt{GaloisForm.sum} and \texttt{FontaineMazurWeightsZeroOne}.\par} \href{https://raw.githubusercontent.com/constantterm/gln/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean}{Pinned source (conditional specification)}.
+\end{thebibliography}
+\end{document}

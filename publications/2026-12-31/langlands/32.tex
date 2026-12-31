@@ -1,0 +1,1112 @@
+% Research snapshot, 31 December 2026.
+% Prepared primarily using generative AI for independent inspection.
+% Not human-peer-reviewed. No priority or human authorship attestation claim.
+% See INDEX.md for assumptions, overlap, and supersession status.
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=26mm,top=26mm,bottom=26mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr}
+\definecolor{ink}{RGB}{25,62,80}
+\definecolor{linkblue}{RGB}{13,83,111}
+\usepackage[colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue,
+ pdftitle={Coherent Frobenius profiles from one commutant dimension},pdfauthor={}]{hyperref}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\parskip}{1.5pt}
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Coherent Frobenius profiles}}
+\fancyhead[R]{\small\color{ink}Working paper \enspace / \enspace \thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Fr}{\mathrm{Fr}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Gal}{\mathrm{Gal}}
+\newcommand{\End}{\mathrm{End}}
+\newcommand{\Nm}{\mathrm N}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\SZ}{\mathsf Z}
+\newcommand{\SSS}{\mathsf S}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\orb}{\mathcal P}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Sw}{\operatorname{Sw}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Out}{\operatorname{Out}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\reg}{\mathrm{Reg}}
+\newcommand{\fd}{\mathfrak D}
+\newcommand{\bb}{\overline{\Q}_\ell}
+\newcommand{\wt}{\mathrm{wt}}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\small\color{ink}\textsc{Arithmetic geometry}\hfill Working manuscript}
+\par\smallskip\noindent{\color{ink}\rule{\linewidth}{0.6pt}}
+\begin{center}
+{\LARGE\bfseries\color{ink} Coherent Frobenius profiles from\\[3pt]one commutant dimension\par}
+\vspace{5pt}
+{\large First traces, marked fields and connected root data\par}
+\end{center}
+
+\begin{abstract}
+Given the Frobenius data of several ambient representations, how
+can one identify the same irreducible constituent at different places
+and in different words? A single commutant dimension makes a finite
+search over local rings terminate with the exact joint profiles.
+For a single representation its absolute composition length suffices
+instead. In particular, a first trace of a direct sum can recover
+whole rows, not just a separate multiset at each prime. We give two
+unconditional applications to abelian varieties, with observation
+bounds polynomial in a bad-prime radical. Intact anonymous local
+polynomials determine the marked compositum of the individual
+connectedness fields and the splitting counts on it. If each variety
+has rational endomorphism algebra over the base equal to $\Q$, one
+total trace per place recovers even the individual fields, without
+a cyclicity condition. For more general representations we replace
+an additional labelled-input hypothesis in connected root-datum
+reconstruction by one integer. We separate the unconditional
+reconstruction from a conditional automorphic way of computing
+this integer.
+\end{abstract}
+
+\section{Questions and results}
+
+For a number field $K$ write $G_K=\Gal(\bar K/K)$ and
+$q_v=\Nm v$. All Frobenius elements are geometric, and our
+polynomials are $\det(1-X\Fr_v)$. A \emph{profile} of a
+representation on a finite set of places is its row of polynomials,
+one at each place. Recovering an unordered multiset of profiles
+is stronger than recovering a multiset at each place: a row
+permutation must be the same at every place.
+
+\begin{theorem}[Coherent completion]\label{main}
+Let $M_1,\dots,M_b$ be semisimple $\ell$-adic representations over
+a number field, of bounded total rank and unramified outside a
+supplied finite set containing all places above $\ell$. Suppose the
+good polynomials of their sum $M$ have exact algebraic coefficients
+in fields of bounded degree, allowed to vary with the place.
+Given
+\[
+                          e_*=\dim\End_{G_K}(M)
+\]
+one can effectively recover the profiles of the distinct absolute
+irreducible types of $M$ on any prescribed finite set of good places,
+together with their multiplicity in every $M_a$. Only finitely many
+original good polynomials of the $M_a$ are required. The ambiguity
+is one simultaneous permutation across all words and places.
+For $b=1$ the absolute composition length, counting multiplicities,
+can replace $e_*$.
+\end{theorem}
+
+We fix an effective algebraic embedding
+$\overline{\Q}\hookrightarrow\bb$ for exact data. All geometric
+groups, dimensions of commutants and absolute types are taken over
+the algebraic closure of the coefficient field. Nonsemisimple inputs
+may be treated after semisimplification; in particular, $e_*$ then
+refers to that semisimplification. We never infer existence from
+an arbitrary list of local data. Theorems here are algorithms on
+promised genuine inputs.
+
+The proof uses a finite comparison set for traces and a finite list
+of possible output values. Only comparison traces and the lists
+are needed. This leads to a trace-only form
+(Corollary~\ref{traceonly}). The following application allows
+even the original coefficient prime to vary.
+
+\begin{theorem}[Two observation models for abelian varieties]\label{abelian}
+Let $X_1,\dots,X_s$ be abelian varieties of positive dimension over
+a fixed number field $K$, with $2\dim X_i\le n$. Let $B$ contain
+all their places of bad reduction and $R_B=\prod_{v\in B}q_v$.
+Let $K_i$ be the connectedness field of $H^1(X_i)$ and
+$K_*=\bigvee_i K_i$. For effective constants $C,a$ depending only
+on $K,n,s$, use only good places
+\[
+      v\notin B,\quad v\nmid\ell,\quad
+      q_v\ \text{a rational prime},\qquad q_v\le C(2R_B)^a.
+\]
+There are two unconditional conclusions.
+\begin{enumerate}
+\item Given at each such place the unordered multiset of intact
+individual $H^1$ polynomials, recover the marked extension $K_*/K$
+and, for every conjugacy class of $\Gamma=\Gal(K_*/K)$, the integer
+\[
+                     m(\gamma)=\#\{i:\gamma|_{K_i}=1\}.
+\]
+This includes recovery of $\bigcap_i K_i$. If all the individual
+quotients $\Gal(K_i/K)$ are cyclic, recover the whole multiset of
+marked fields $K_i$.
+\item Instead suppose $\End_K(X_i)\otimes\Q=\Q$ for each $i$.
+Given only the single number
+$\sum_i\tr(\Fr_v\mid H^1(X_i))$ per place, recover the multiset
+of profiles of the individual varieties on any finite set of
+places outside $B$, and the whole multiset of marked fields $K_i$,
+without a cyclicity condition.
+\end{enumerate}
+Here $s$ is known, but the individual ranks need not be supplied
+or equal. The profile and field for each row in part (2) can be
+recovered together.
+\end{theorem}
+
+A marked field means the actual subfield of a fixed algebraic
+closure over $K$; a normal extension known up to $K$-isomorphism
+has a unique such image. At places over a coefficient prime the
+good polynomial in the output means the compatible one, computed
+using another coefficient prime. Part (1) needs no irreducibility.
+Part (2) needs absolute irreducibility over $G_K$, not over the
+identity component. It does not assume that the geometric
+endomorphism algebra is $\Q$.
+
+\subsection{The label required by root-data reconstruction}
+
+For a single rank-$n$ representation $V$ let $G$ be its algebraic
+monodromy group, $A=G^\circ$, and $F=K_c$ the field fixed by
+the kernel of $G_K\to G/A$. In diagonal coordinates for a maximal
+torus $T\subset A$, a \emph{box bound} $B_0$ means that
+$X_*(T)\otimes\Q$ is spanned by integral cocharacters whose
+coordinates have absolute value at most $B_0$. Neither a basis
+nor the true torus is supplied.
+
+\begin{theorem}[One extra integer]\label{root}
+Assume the good-polynomial and ramification conditions of
+Theorem~\ref{main} for $V$, and a known box bound. Given
+\begin{equation}\label{integer}
+          Y=\bigoplus_{j=1}^n V^{\otimes j},\qquad
+          e_A=\dim\End_A(Y),
+\end{equation}
+where only the integer $e_A$ is additional data, finitely many
+original good polynomials determine $F$, the connected geometric
+root datum with the original weights, and the component action
+$\Gal(F/K)\to\Out(A)$ up to simultaneous identification of the
+root datum. If $C_{\GL(V)}(A)\subseteq A$, they also determine
+$G$ up to geometric conjugacy.
+\end{theorem}
+
+The integer in \eqref{integer} is generally not the commutant
+dimension over $G_K$. Section~\ref{sec:conditional} states exactly
+where finite-layer automorphic reciprocity can be used to obtain
+it. Theorems~\ref{main}--\ref{root} themselves do not invoke
+reciprocity, the Mumford--Tate conjecture or GRH. In particular
+Theorem~\ref{root} takes the integer as given. Throughout, a
+polynomial norm bound concerns only the largest original
+observation, not the running time, intermediate extensions or
+depth of a congruence search.
+
+\subsection{Precedents and the new step}
+
+Our trace separation uses the Faltings--Serre method;
+see Das--Rajan \cite[Theorems 6--7]{DR} and Greni\'e \cite{Gr}.
+The effective least-prime bound is that of
+Lagarias--Montgomery--Odlyzko, with an explicit version due to
+Ahn--Kwon \cite{AK}. In particular we do not claim a new
+trace-rigidity principle. The issue here is how to compute
+\emph{labelled finite output} once the aggregate is separated,
+without a supplied irreducible projector. The equality of two
+sums of squares in Section~\ref{sec:search} governs this step.
+
+
+Alp\"oge--Lawrence \cite[Lemma 6.3]{AL} already give finite
+comparison sets for fixed-prime traces and use their
+Algorithm 3.1 for conditional Shafarevich enumeration.
+Their Theorem 7.7 computes the actual endomorphism ring
+when an abelian variety is supplied. In particular exact
+trace recognition followed by a search for a geometric
+model is another route for whole Tate modules; the present
+finite-profile search does not require such a model.
+Goel \cite[Theorem 1.3]{Goel} gives conductor-dependent
+endomorphism bases and a fixed-$2$ trace cutoff under the
+effective-height and Artin/ERH inputs specified there
+(the cutoff uses the latter analytic inputs). Recent
+realization-based variants include justin
+\cite[Theorem 10]{Ju} and Long \cite[Corollary 5]{LongReal},
+under their respective weight-one constituent assumptions.
+These results preclude interpreting a finite trace test,
+geometric enumeration or computation of endomorphism
+rings alone as the new step here.
+
+Serre's connectedness-field independence and the results of
+Larsen--Pink and Zywina \cite{LP,Zy} are important prior inputs
+for abelian varieties. The root-of-unity component obstruction
+occurs in Bella\"iche--Chenevier--Khare--Larsen \cite[Lemma 2.1
+and proof of Theorem 2.5]{BCKL}. We use the finite tensor
+stabilizer, determinant filter and labelled reconstruction from
+\cite{Adi,Common}. The labelled model of \cite[Theorem 1(2)]{Adi}
+requires additional genuine constituent traces, with consistent
+labels and the original decomposition marked. Theorem~\ref{root}
+produces those inputs instead of assuming them. For related
+reconstruction from representations and semirings see
+Chin \cite{Chin} and Kazhdan--Larsen--Varshavsky \cite{KLV}.
+
+\section{Comparing actual lifts}\label{sec:comparison}
+
+\subsection{One local field for all absolute types}
+
+Let $G_{K,S}$ be the maximal quotient of $G_K$ unramified at
+finite places outside $S$. Here $S$ includes the places above
+$\ell$. In Theorem~\ref{main}, $\tr M(\Fr_v)$ for $v\notin S$
+has degree at most some supplied $d$ over $\Q$.
+
+\begin{lemma}\label{split}
+For a rank-$r$ semisimple $M$ as above there is a computable finite
+extension $E/\Q_\ell$, depending only on $\ell,r,d$, over which
+every absolute type in $M$ has a continuous integral model.
+\end{lemma}
+\begin{proof}
+First, a field containing all extensions of $\Q_\ell$ of degrees
+at most $D$ in a fixed algebraic closure is finite and effective.
+For each residue degree $f$ and ramification index $e$ with
+$ef\le D$, use the unramified degree-$f$ field. A uniformizer
+in the totally ramified part generates it by a monic Eisenstein
+polynomial $P$. In the uniformizer valuation the derivative at its
+root has valuation at most $e-1+e v_\ell(e)$, because all nonzero
+terms have distinct valuations modulo $e$. Approximate the
+coefficients modulo $\ell^L$, where
+$L>2(1+\lfloor\log_\ell D\rfloor)$. The derivative valuation is
+unchanged and the error at the root has valuation greater than
+twice that valuation. Hensel's lemma gives a root of the
+approximating polynomial in the original extension. As the
+polynomial remains Eisenstein, this root still generates it.
+Thus it suffices to adjoin all roots for finitely many lifted
+coefficient lists over these unramified fields and all their
+embeddings.
+
+Take such a field $E_0$ for $D=d$. Every trace on $G_{K,S}$ lies
+in $E_0$, by continuity, Chebotarev density of the union of
+Frobenius conjugacy classes, and closedness of $E_0$. This does
+not assert a common global number field of bounded degree.
+The image algebra $\mathcal A$ of $M$ over $\bb$ is a product
+of matrix algebras on its distinct absolute types. The trace
+pairing in $M$ is nondegenerate: it is a sum of the ordinary
+trace pairings with positive multiplicities. Choose a basis
+$b_i$ of group matrices. The numbers $\tr(b_i b_j)$ and
+$\tr(M(g)b_j)$ lie in $E_0$, so solving the trace equations puts
+every group matrix in the $E_0$-span $\mathcal A_0$ of this basis.
+The span is an algebra, since products of group matrices are group
+matrices. Those coordinates of $M(g)$ are continuous.
+
+Take $E$ containing all extensions of $\Q_\ell$ of degrees at most
+$[E_0:\Q_\ell]r^2$. Choose an element of $\mathcal A_0$ with all
+eigenvalues distinct on the sum of one copy of each absolute type.
+This is a nonempty open condition on the split matrix product and
+the $E_0$-points of the vector space are Zariski dense. Each
+eigenvalue occurs in left multiplication on $\mathcal A_0$, of
+dimension at most $r^2$, so belongs to $E$. Interpolation produces
+over $E$ an idempotent of rank one in a chosen block and zero in
+the others. The corresponding left ideal realizes that absolute
+type. Its action is continuous by the coordinate observation above.
+Compactness yields an invariant lattice: the span of all translates
+of a lattice is bounded and contains that lattice. The proof
+requires no prior computation of an idempotent.
+\end{proof}
+
+\subsection{A bounded set for class functions}
+
+\begin{lemma}[Finite comparison]\label{detect}
+Let $E/\Q_\ell$ and $K$ be fixed, and let
+$f:G_{K,S}\to E$ be a continuous class function whose right
+translates have $E$-span of dimension at most $h$. If $f$ is not
+identically zero, there are good places with nonzero value above
+two different rational primes, each of absolute residue degree one
+and norm at most
+\[
+                   C(2R_S)^a,\qquad R_S=\prod_{v\in S}q_v ,
+\]
+where $C,a$ are effective in $K,E,h$. Thus one may omit one
+additional rational prime of arbitrary size.
+\end{lemma}
+\begin{proof}
+Normalize by a nonzero value of largest absolute value on the
+compact domain. Reduction modulo a uniformizer gives a nonzero
+continuous class function $u$ over the residue field $\kappa$.
+Its translates have dimension at most $h$: all evaluation
+determinants of size $h+1$ of translates vanish before reduction
+and hence afterwards. Independent functions would have an
+invertible evaluation matrix. Right translation on their span
+is continuous, since finitely many evaluations distinguish all
+vectors in a basis span. Thus $u$ factors through a quotient of
+order at most $|\GL_h(\kappa)|$ and is nonzero on some conjugacy
+class.
+
+For the corresponding finite Galois extension $L/K$ take the
+normal closure over $\Q$ and adjoin the square root of the
+squarefree product of all rational primes below $S$. The resulting
+field $D$ has degree at most $2([K:\Q][L:K])!$. It is unramified
+away from primes dividing $2|\operatorname{disc} K| R_S$, and
+every prime below $S$ ramifies in $D/\Q$. Its discriminant is
+bounded by a fixed power of $2R_S$ times a fixed constant:
+the same derivative bound used in Lemma~\ref{split} bounds the
+different exponent at bounded absolute degree after passing to
+the maximal unramified part \cite[Chapters III--IV]{Serre}.
+
+Lift a prescribed element of the class in $\Gal(L/K)$ to
+$\Gal(D/K)$. Apply the unconditional effective least-prime
+Chebotarev theorem \cite{AK} to its class over $\Q$, inverting
+the element if needed for the Frobenius convention. Choose a prime
+of $D$ above the resulting unramified prime $p$ with the specified
+Frobenius. Its restriction to $K$ has absolute residue degree one,
+since that element fixes $K$, and gives the desired class in $L$.
+The bound $p\le 2|\operatorname{disc} D|^{O(1)}$ is effective.
+Repeat, including $p$ in the squarefree product, to obtain a
+second prime. Substitution of the first bound preserves a
+polynomial in $2R_S$. Nonvanishing of $u$ gives nonvanishing of $f$.
+\end{proof}
+
+All finite Galois quotients of bounded order unramified off $S$
+can also be enumerated. The same different estimate bounds the
+absolute discriminant. Effective Hermite--Minkowski enumeration,
+followed by checking the embeddings of $K$, normality,
+ramification, groups and Frobenius classes, suffices
+\cite{Enum}. This observation applies even at each fixed finite
+ring depth in the next section; there the degree bounds are not
+uniform in the depth.
+
+For two actual $E$-realized representations of ranks at most $r$,
+the trace difference has translate dimension at most $2r^2$,
+by their matrix coefficients. Write $\Sigma$ for the comparison
+set of all the places in Lemma~\ref{detect}'s norm range with this
+bound, optionally deleting one further rational prime. Equality
+of traces on $\Sigma$ implies equality of semisimplifications by
+Brauer--Nesbitt, even for a comparison allowing unequal ranks a priori.
+No such implication for arbitrary formal tables modulo a uniformizer
+is needed.
+
+\section{One simultaneous finite-ring search}\label{sec:search}
+
+Take $E$ as in Lemma~\ref{split} and $\Sigma$ as above, using a
+rank bound for $M$. Fix a finite target set $T$ of good places.
+For every $v\in T$ suppose we have a finite effective list
+containing all eigenvalues of $M(\Fr_v)$. Its good polynomial
+immediately gives such a list. Extra entries and repeated choices
+are harmless. We use only the individual traces of the $M_a$
+at $\Sigma$ and these lists. Data appearing in congruences are
+in the fixed algebraic embedding. Discard nonunits from the
+eigenvalue lists, since all genuine eigenvalues are units by
+compactness.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Enumerate nonnegative multiplicities $m_{ai}$ and positive ranks
+$d_i$ with
+\begin{equation}\label{arrays}
+ m_i=\sum_a m_{ai}>0,\qquad
+ \sum_i d_i m_{ai}=\dim M_a,\qquad
+ \sum_i m_i^2=e_* .
+\end{equation}
+One may enumerate the ambient ranks too if only bounds are given.
+The number of columns is at most the total rank bound. For each
+column and $v\in T$ choose $d_i$ eigenvalues with repetitions
+from the list and record the resulting polynomial $P_{iv}$. This
+is a finite list of assignments considered modulo a simultaneous
+permutation of the columns, including all multiplicities and
+ranks.
+
+Let $\varpi$ be a uniformizer of $E$. For each assignment and each
+$k=1,2,\dots$ test whether there exists \emph{one tuple} of continuous
+homomorphisms
+\[
+ \tau_i:G_{K,S}\longrightarrow\GL_{d_i}(\OO_E/\varpi^k)
+\]
+satisfying the congruences
+\begin{align}
+ \sum_i m_{ai}\tr\tau_i(\Fr_v)&=\tr M_a(\Fr_v)
+                          &&(v\in\Sigma,\ \text{all }a),\label{one}\\
+ \det(1-X\tau_i(\Fr_v))&=P_{iv}(X)
+                          &&(v\in T,\ \text{all }i).\label{two}
+\end{align}
+For polynomial comparisons only, one can extend the integer ring
+to that of a fixed finite extension containing the target numbers,
+using the ideal generated there by $\varpi^k$. Exact algebraic
+values can be reduced effectively. The matrix search still takes
+place over $\OO_E/\varpi^k$. At each depth enumerate all eligible
+Galois quotients of order at most the product of the matrix group
+orders, then all homomorphisms to this product. This includes every
+tuple by taking its joint image. Frobenius conjugacy suffices
+for both tests. It is important that different targets are
+not assigned different homomorphisms.
+
+A true assignment always passes, by the integral models.
+Conversely, if a fixed assignment passes at every depth, the sets
+of tuples are finite at each depth and form a finitely branching
+tree by reduction from the trivial depth. There is an infinite
+branch; no surjectivity of the transition maps is needed. It
+gives actual continuous integral representations $R_i$ since all
+their finite reductions are continuous. Both congruences now hold
+exactly. Applying Lemma~\ref{detect} to \eqref{one} gives
+\begin{equation}\label{actual}
+                 M_a\simeq\bigoplus_i m_{ai}R_i^{\rm ss}
+                      \quad\text{for every }a.
+\end{equation}
+The trace comparisons are made on genuine $E$-representations,
+before taking semisimplifications.
+
+Write $c_{ij}$ for the multiplicity of the $j$-th actual distinct
+absolute type in $R_i^{\rm ss}$. By \eqref{actual}, every row is
+nonzero and these types exhaust the columns' constituents. Thus
+\begin{equation}\label{square}
+ e_*=\sum_j\left(\sum_i m_i c_{ij}\right)^2
+ \ \ge\ \sum_i m_i^2\sum_j c_{ij}^2
+ \ \ge\ \sum_i m_i^2=e_* .
+\end{equation}
+Since every $m_i>0$, equality forces exactly one entry $1$ in
+each row and disjoint row supports. In particular, recording one
+true type occurring in two different words as two types would
+give a strictly positive cross term. The lift therefore gives
+exactly the true distinct labels, with the multiplicities in all
+the words marked and with entire profiles by \eqref{two}.
+
+At each depth remove every failed assignment and stop as soon as
+only one orbit of assignments remains. The list is finite, a
+genuine survivor exists and no second orbit can survive all
+depths. This proves termination, without deciding equality of
+arbitrary computable adic limits.
+
+For a single word with known absolute composition length $s$,
+instead enumerate $s$ nonzero columns of arbitrary positive
+ranks with bounded sum, each with multiplicity one. Allow repeated
+types and omit the square constraint. In any lift,
+\eqref{actual} forces the sum of their absolute composition lengths
+to be $s$. Thus every column has length one. This gives the full
+multiset of profiles. Adding $\Sigma$ to the target set, if needed,
+distinguishes equal from distinct types by trace comparison.
+\end{proof}
+
+When one seeks just the full polynomial of $M$
+rather than its decomposition, the same procedure with one
+column of the total rank and no square constraint gives its
+polynomials at arbitrary targets. It makes no irreducibility
+claim.
+
+\begin{corollary}[Only first traces]\label{traceonly}
+Suppose the absolute degree of each good eigenvalue $\alpha$ of
+$M$ is bounded by $D$ and there are known nonnegative integers
+$t,h$ such that $q_v^t\alpha$ is an algebraic integer and every
+complex conjugate of $\alpha$ has modulus at most $q_v^{h/2}$.
+Fix $K,\ell$ and the rank and degree bounds. Theorem~\ref{main}
+needs only one trace per ambient word at the good absolute-degree-one
+places with norm at most $C(2R_S)^a$. For a single word, a
+single total trace therefore suffices, with composition length
+or commutant dimension supplied for decomposition. Its full
+polynomials alone need neither integer.
+\end{corollary}
+\begin{proof}
+The total trace has degree at most $D^r$, so Lemma~\ref{split}
+applies with a uniform field. For each $v$ enumerate all monic
+integral polynomials of degrees $j\le D$ with coefficient of
+$X^{j-k}$ bounded in absolute value by
+$\binom jk q_v^{k(t+h/2)}$. Their roots divided by $q_v^t$ give a
+finite list containing every genuine eigenvalue. Use
+Lemma~\ref{detect} and the search above. One extra rational
+prime can be omitted from the comparison places.
+\end{proof}
+
+Every later finite query of original polynomials can now be
+simulated. To maintain common labels across several requests one
+uses the union of their target sets, including $\Sigma$ for
+identification. The integrality condition matters: a bound at the
+complex embeddings alone does not control arbitrary denominators.
+For geometric subquotients, a rational containing full word
+bounds the degrees. Whole cohomology eigenvalues are integral;
+for an eigenvalue of weight $j$ of $H^j$, $q_v^j/\alpha$ is its
+complex conjugate. Thus duals and bounded Tate twists can be
+handled by an explicit common power of $q_v$.
+
+\section{Marked connectedness fields}\label{sec:marked}
+
+We recall the single-representation tools and then prove the
+anonymous assertion. Let $V$ have rank $n$, degree bound $d$
+on its good polynomial fields and box bound $B_0$ as above.
+Its actual Galois image is dense in $G$, and $A$ is reductive
+by semisimplicity. The field $K_c$ is finite Galois and unramified
+outside $S$, because the kernel of the finite component map is
+open and normal.
+
+\subsection{The component detector}
+
+\begin{lemma}\label{filter}
+An explicit mixed tensor sum $W$ of bounded rank $D$ and an
+integer $E_1$, depending only on $n,d,B_0$, give a regular
+spectral function on $\GL(V)$
+\[
+       P(g)=\det\left(\sum_{j=0}^{E_1-1} W(g)^j\right)
+\]
+which vanishes on $G\setminus A$ and satisfies $P(1)=E_1^D$.
+Moreover $[K_c:K]\le E_1^{D^3}$.
+\end{lemma}
+\begin{proof}
+Here are details of the construction from \cite{Adi,Common}.
+Round $B_0$ up and set
+\[
+ D_0=\max\{1,2nB_0+n^2(n-1)\},\quad b_0=2D_0^{n^2},\qquad
+ W=\bigoplus_{p+q\le b_0}V^{\otimes p}\otimes(V^\vee)^{\otimes q}.
+\]
+The pointwise stabilizer of $W^A$ is $A$. To recall why, parametrize
+the big cell by independent spanning cocharacters in the box and
+the ordered root subgroups. The torus map is an isogeny and each
+root subgroup acts by a polynomial of degree at most $n-1$.
+In projective matrix coordinates $[1:g]$, clearing denominators
+by the product of the torus variables to power $B_0$ bounds the
+degree by $D_0$. A general complementary linear slice of the
+projective closure meets the big cell in its degree many points
+with isolated inverse images. The affine B\'ezout bound gives
+degree at most $D_0^{n^2}$.
+
+Equations through that degree cut the closure out set-theoretically.
+For a point outside a proper projective variety of dimension $m$
+in $\mathbf P^N$, choose an $(N-m-1)$-plane through the point
+disjoint from the variety by incidence dimension. Project from a
+hyperplane in this plane avoiding the point (use the identity in
+codimension one). The projection is finite on the variety, since
+a positive-dimensional projective fibre would meet the centre.
+The hypersurface image separates the point and has degree no
+greater than the original degree; pull its equation back.
+Apply this to the irreducible closure above and dehomogenize.
+
+On matrix polynomials up to degree $D_0^{n^2}$ choose an
+$A$-equivariant projection onto those vanishing on $A$, with
+right translation as action. A matrix fixing this projection
+by conjugation preserves that subspace, hence belongs to $A$
+by evaluation at the identity and the equations just obtained.
+The endomorphism space embeds equivariantly in copies of the
+indicated mixed tensors by symmetrization, proving the stabilizer
+claim. If $A$ contains scalars, retaining only $p=q$ suffices.
+
+Consequently $G/A$ acts faithfully on $W^A$. Every component
+conjugacy class occurs at a good Frobenius by Chebotarev. Its
+eigenvalues on this fixed space are finite-order eigenvalues
+among monomials in the original spectrum and its inverses.
+They belong to a splitting field of degree at most $d n!$ over
+$\Q$. Hence the exponent divides the computable integer
+\[
+                   E_1=\lcm\{t:\varphi(t)\le d n!\}.
+\]
+A nonidentity component has an eigenvalue different from one
+there, so the geometric sum is singular. The stated value at the
+identity is immediate. For the order bound take a basis of the
+finite group's image algebra among its matrices on $W^A$. The
+trace pairing is nondegenerate as in Lemma~\ref{split}; at most
+$D^2$ traces distinguish the elements, each a sum of at most
+$D$ roots of unity of order dividing $E_1$ with a fixed number
+of summands. This proves the bound.
+\end{proof}
+
+The box hypothesis is automatic for an absolutely irreducible
+connected action, with $B_0=\max(1,n-1)$: the connected centre
+is scalar or trivial and simple coroots have entries bounded
+by $n-1$ by the root $\mathrm{SL}_2$ representations. For a
+possibly reducible semisimple finitely ramified Hodge--Tate
+representation with absolute weights bounded by $h$ at every
+place above $\ell$, including all coefficient embeddings, one
+can use \cite[Lemma 7.1]{Common}:
+\begin{equation}\label{box}
+                   B_0=\max\{n-1,h\lcm(1,\ldots,n)\}.
+\end{equation}
+For completeness restrict in the proof to $K_c$ and decompose into
+absolutely irreducible blocks of ranks $r_j$ over a sufficiently
+large finite coefficient field. The determinants $\Delta_j$
+restrict to $r_j$-th powers of the block-scalar centre characters.
+For every local place and coefficient embedding after finite local
+extension let $t_j$ be the corresponding determinant weight.
+An integral product $\prod_j\Delta_j^{a_j}$ is trivial on $A$
+if and only if $\sum_j a_j t_j=0$ for all these rows. Indeed
+vanishing of all local weights gives finite inertia above $\ell$
+by local algebraicity of Hodge--Tate characters
+\cite[Appendix B]{Conrad}. Away from $\ell$ local class field
+theory gives finite inertia for such characters. A common power
+therefore factors through the narrow class group. Finite image
+is trivial on $A$ by density and connectedness. Taking the
+rational annihilator of the relations gives the spanning rows
+$(t_j/r_j)_j$ of the central cocharacter space, repeating entries
+in their blocks. Clearing denominators gives genuine cocharacters
+by saturation; $|t_j|\le r_jh$. Adding simple coroots proves
+\eqref{box}. For a common nonzero purity weight, taking absolute
+values of determinant relations at a good Frobenius over $K_c$
+shows $\sum_j a_jr_j=0$, so the all-ones cocharacter belongs to
+the centre.
+
+\subsection{A product whose support has a marked meaning}
+
+Use $s$ representations $V_i$ with bounds as above and individual
+notation $G_i,A_i,K_i,W_i,P_i$. The ranks need not be equal.
+Take common upper bounds for $D$ and $E_1$, choosing $E_1$ a
+common exponent multiple. Each $P_i$ is a symmetric Laurent
+polynomial in the roots associated to the intact good polynomial,
+computed with a common prescription for each rank. In particular
+its value needs no cross-place label. Let $H$ be the joint
+Zariski closure and set
+\[
+        H'=H\cap\prod_i A_i,\qquad H/H'=\Gal(K_*/K)=\Gamma,
+        \qquad |\Gamma|\le C_*:=E_1^{sD^3}.
+\]
+The quotient follows from the actual tuple of component maps.
+One has $H^\circ\subseteq H'$ and $H^\circ\to A_i$ surjective:
+the image is closed, connected and of finite index in $G_i$.
+We do not assume $H'$ connected. On a coset of $H^\circ$
+where the $i$-th component is trivial, the projection is onto
+$A_i$, so the pullback of $P_i$ is a nonzero regular function.
+The product of all such eligible functions is nonzero somewhere
+on that one coset by irreducibility. This is not a pointwise
+nonvanishing assertion on all of $A_i$, and does not require
+independence.
+
+Enumerate the finite list of Galois extensions $L/K$ of degree
+at most $C_*$ unramified outside $S$, including $K_*$. For
+$\sigma\in G_{K,S}$ test
+\begin{equation}\label{candidate}
+             f_L(\sigma)=
+             {\bf1}_{\sigma|_L\ne1}\prod_i P_i(\rho_i(\sigma)).
+\end{equation}
+It vanishes identically if $L\subseteq K_*$. Otherwise take
+$\sigma\in G_{K_*}\setminus G_L$. The closure of the joint image
+of $G_{LK_*}$ contains $H^\circ$ by finite index. The coset
+$\sigma G_{LK_*}$ therefore has closure containing a full
+$H^\circ$-coset with all slots eligible, while the indicator
+is one on the Galois coset. Thus $f_L$ is not identically zero.
+
+These are finite translate tests with uniform bounds. With
+$W=\bigoplus_i W_i$, the product in \eqref{candidate} is of
+degree at most $d_0=sD(E_1-1)$ in the entries of $W$. Its
+coefficient span lies in that of $Z=\bigoplus_{j=0}^{d_0}W^{\otimes j}$.
+Any function of $\Gal(L/K)$ is a coefficient of its regular
+representation, so $(C_*\dim Z)^2$ bounds the translate dimension.
+This is finite linear algebra, not a reciprocity hypothesis for
+Artin tensors. Use a common local field as in Lemma~\ref{split},
+or the original rational local field for full cohomology. The
+unique largest passing field under Lemma~\ref{detect} is $K_*$.
+For a single representation this already computes $K_c$.
+
+\subsection{Splitting multiplicities}
+
+For a conjugacy class $\mathcal C\subset\Gamma$ apply the same
+test to
+\[
+ {\bf1}_{\sigma|_{K_*}\in\mathcal C}
+       e_j\big(P_1(\rho_1(\sigma)),\ldots,P_s(\rho_s(\sigma))\big)
+          \qquad(0\le j\le s),
+\]
+where $e_j$ is elementary symmetric and $e_0=1$. On that
+fibre there are at most $m(\mathcal C)$ nonzero entries. If
+$m(\mathcal C)>0$, the coefficient at this very index is
+the product of the eligible ones; there are no other surviving
+terms to cancel it. The nonvanishing on one connected coset
+is seen by genuine Galois elements by finite-index density as
+above. The indicator alone treats $m=0$. Thus in the same norm
+range
+\begin{equation}\label{count}
+ m(\mathcal C)=
+ \max_{\Fr_v|_{K_*}\in\mathcal C}
+                  \#\{i:P_i(\rho_i(\Fr_v))\ne0\}.
+\end{equation}
+Chebotarev supplies the exact distribution with the marked
+classes. Writing $N_i=\Gal(K_*/K_i)$, the subgroup generated by
+$\{\gamma:m(\gamma)>0\}$ is generated by the union of the $N_i$
+and has fixed field $\bigcap_iK_i$. More generally each threshold
+set generates a computable subgroup, but need not itself be one.
+
+If every $\Gamma/N_i$ is cyclic, $\Gamma$ is abelian as it embeds
+in their product. For $D_i=N_i^\perp\subset\Gamma^\vee$ the
+normalized finite Fourier transform gives
+\[
+                      \widehat m(\chi)=
+                        \sum_{i:\chi\in D_i}1/|D_i|.
+\]
+Process the cyclic subgroups $D$ of the dual in decreasing order
+of size. At a generator of $D$ subtract all known contributions
+from strict cyclic supergroups. The remainder times $|D|$
+gives the multiplicity of $D$, including for the trivial group.
+Annihilators recover the actual fields. Without the cyclicity
+promise even the indicator sum can be ambiguous: in $C_2^2$ the
+three order-two subgroup indicators sum to $1+2{\bf1}_{\{1\}}$.
+This is a limitation of the histogram, not a counterexample
+for the full arithmetic observations.
+
+\subsection{Proof for full first cohomology}
+
+\begin{proof}[Proof of Theorem~\ref{abelian}]
+Work throughout at coefficient prime $2$ on the full $H^1$.
+Faltings \cite{Fal} gives semisimplicity. The good polynomials
+are compatible integral polynomials, and Serre's connectedness
+field is independent of the coefficient prime
+\cite[Proposition 3.2 and Section 3.2]{Zy}; see also \cite{LP}.
+Passing between the Tate module and its dual does not change
+the field. At every good place one may take another coefficient
+prime to see that $K_i/K$ is unramified there. The box
+\eqref{box} applies with $h=1$.
+
+Take $S=B\cup\{v:v\mid 2\}$. All the tests above now take
+values in $\Q_2$ and have translate dimensions bounded in $n,s$.
+Lemma~\ref{detect} allows deletion of the original $\ell$,
+with $R_S\le 2^{[K:\Q]}R_B$. Thus the product test and
+\eqref{count} use only the indicated intact bags, proving (1).
+The degree of each intact polynomial gives its slot rank, and
+a first available place exists in the stated range by the
+constant-function test.
+
+For (2), Faltings' endomorphism theorem identifies the commutant
+of each $H^1$ over $G_K$ with the opposite of
+$\End_K(X_i)\otimes\Q_2$. Since this has dimension one and
+the representation is semisimple, each row is absolutely
+irreducible. The sum has absolute composition length $s$, even
+with repeated isomorphic varieties. Use Corollary~\ref{traceonly}
+at $2$ with rank bound $sn$, $D=n$, $t=0$ and $h=1$. The
+single total trace supplies coherent profiles to any prescribed
+finite range. Apply the single-representation field test to
+each row on one common target set, enlarged by any requested
+output places and the comparison set. To include good targets above $2$, repeat the profile algorithm
+at $3$, again omitting the input prime $\ell$. Match its rows
+to the $2$-adic rows on a common finite set separating the
+$2$-adic rows by Lemma~\ref{detect}, choosing this set away
+from $3$. Both algorithms can synthesize this set, even if it
+uses places above the original $\ell$. Equal rows there represent
+isomorphic $2$-adic systems and hence agree at every good place
+away from $2$. Compatibility and Chebotarev then give isomorphic
+$3$-adic systems, so ties cannot affect any output. Take the
+maximum of the two initial bounds. No irreducibility over $A_i$
+or cyclicity has been used.
+\end{proof}
+
+\section{From one integer to the connected root datum}\label{sec:root}
+
+\subsection{Producing the missing labels}
+
+Apply Section~\ref{sec:marked} to $V$ to find $F=K_c$. Over $F$
+omit all places over $S$. The image of $G_F$ is Zariski dense in
+$A$: intersecting the dense image with the open and closed
+component gives a dense subset of that component. Thus the words
+\[
+               M_j=(V|_{G_F})^{\otimes j},\qquad 1\le j\le n,
+\]
+are semisimple by reductivity and their total commutant dimension
+over $G_F$ is exactly $e_A$.
+
+At a good place $w$ above $v$, raise the original eigenvalues to
+the residue degree $f(w/v)$, then take tensor products. This gives
+all ambient polynomials needed in Theorem~\ref{main}, with
+coefficient fields of degree at most $d n!$ by the original
+splitting field. That theorem gives precisely the true absolute
+types in every power, their profiles and the marking of $V$ from
+the $j=1$ multiplicities. No arithmetic operation on the
+unlabelled local roots has been presumed to single out a given
+constituent at one place.
+
+The following review of the labelled argument
+\cite[Sections 5--6]{Adi} also specifies the finite output places
+needed in this application. One takes their union, including all
+translates used in the final comparison. The rank bound on the
+sum of powers bounds the number and sizes of columns; all possible
+counts, ranks and markings are finite in number. The comparison
+set can also be included so that later extensions of a profile
+table have a unique match of distinct labels.
+
+\subsection{Finite joint images}
+
+Enumerate candidate diagonal tori of $A$ by taking rational
+spans of independent integral vectors in the box and saturating
+in $\Z^n$. Their annihilators give monomial equations. The
+restricted coordinates generate the character lattice $X$.
+Candidate Lie roots belong to the differences of original weights
+since the Lie algebra embeds into $\End(V)$. Candidate reflections
+permute the original weight multiset $\Omega$, and
+$(1-s)x=\langle x,\alpha^\vee\rangle\alpha$ determines a proposed
+coroot on these generators for any proposed root and reflection.
+Test integrality and root-datum axioms and check that $\Omega$
+is a representation character by highest-weight subtraction.
+This gives a finite list by the classification of split reductive
+groups. Compute their tensor decompositions by Weyl characters
+and match all possible assignments of the genuine labels and
+markings. The actual candidate occurs.
+
+For each candidate torus $T_i$ with assigned Laurent characters
+$f_{ij}$ of the irreducible types, form the joint image
+\[
+                 Z_i=\{(p(t),f_{i1}(t),\dots,f_{ib'}(t)):t\in T_i\}.
+\]
+Here $b'$ is the number of labels and $p$ denotes all characteristic
+coefficients with inverse determinant allowed. The diagonal
+spectral quotient is finite: the roots and their inverses are
+integral over its coordinate ring by the monic original and
+reciprocal polynomials. The coordinate ring of each closed
+subtorus remains finite over the coefficient image, hence over
+the intermediate ring adjoining the label characters. Thus $Z_i$
+is closed and has rational defining equations computable by
+Laurent elimination.
+
+Test these equations on the restricted original polynomials
+and the genuine label traces. Clear inverse determinant powers.
+Every resulting polynomial in the entries of the true direct sum
+of representations, of some computable degree $a$, linearizes in
+the tensor powers through $a$; the square of their total rank
+bounds the translate dimension. Use Lemmas~\ref{split}
+and~\ref{detect} over $F$, noting that the labels have
+$E$-models as constituents of the ambient words. The required
+finite test places are therefore computable before knowing their
+traces. These tests are exact: the Galois image is dense, the
+functions are regular, and each element has the same spectra
+and characters as its semisimple part, conjugate into a maximal
+torus.
+
+Consequently the actual joint image is the unique least passing
+image under inclusion. Inclusions can be decided by radical
+membership. If two such images coincide, one torus is covered
+by finitely many closed conditions that a coordinate permutation
+maps the point into the other torus and matches every named
+character there. This follows from the coordinate-permutation
+fibres of $p$. Irreducibility makes one condition hold everywhere;
+dimension equality by finiteness gives equality of the permuted
+tori. There is therefore a single integral lattice identification
+carrying $\Omega$ and all labelled characters at once.
+
+\subsection{Roots and arithmetic components}
+
+The common pointwise stabilizer of all these characters in
+$\Aut_\Z(X)$ is the true Weyl group. Indeed it contains that Weyl
+group. Conversely choose a real cocharacter $h$ generic for the
+ordering of the distinct original weights and off the root walls,
+also for its transform by a proposed stabilizer $\gamma$. List
+the weights with repetition in decreasing order of pairing with
+$h$. Each prefix sum of length $j$ is a highest weight of some
+constituent of $\bigwedge^j V$ for this chamber, since it is the
+unique maximizing weight value. That constituent occurs among
+the labelled types of $V^{\otimes j}$. Choose a Weyl element
+$w$ taking $\gamma h$ into the chamber of $h$. Then $w\gamma$
+fixes every label character and therefore each of these maximizing
+weights. It fixes the original weights by subtraction and hence
+all of $X$.
+
+The root lattice is generated by differences of weights within
+the marked individual irreducible blocks of $V$. One inclusion
+is standard highest-weight theory. For the reverse, faithfulness
+of the differential implies that each root vector acts nontrivially
+in at least one block, shifting a weight by that root. Elements
+$s$ in the Weyl group with $\operatorname{rank}(1-s)=1$ are
+the root reflections. Take the two primitive generators of the
+intersection of the \emph{root lattice} with the moving line of
+each such $s$. These are the roots, since each root is Weyl
+conjugate to a simple one. The reflection formula then gives
+the coroots. This retains roots that are nonprimitive in $X$.
+
+The label family is stable under conjugation by components, since
+each full word is a representation of $G$. For
+$\sigma\in\Gal(F/K)$ an actual lift defines a conjugation
+$c_\sigma$ of $A$. The twist $U_i\circ c_\sigma^{-1}$ of a
+label has at $w$ the original trace at $\sigma^{-1}w$.
+Compare these traces against every candidate label using
+Lemma~\ref{detect}; the genuine component permutation follows
+by character rigidity. Enumerate the integral automorphisms
+of the root datum preserving $\Omega$ and realizing this
+permutation, with the inverse-conjugation convention on
+characters. Existence follows by adjusting the actual lift by
+an inner action to preserve the torus. Any two choices differ
+by a Weyl element by the stabilizer calculation. This is the
+outer action, not a choice of rational form.
+
+Finally, the kernel of $N_{\GL(V)}(A)/A\to\Out(A)$ consists
+of classes represented by centralizer elements. If the centralizer
+is contained in $A$, the full group is precisely the preimage
+of the recovered outer subgroup in the normalizer. Representatives
+can be found by intertwining the given representation with its
+transforms by pinned automorphisms. Without this gate we make no
+such inference. This proves Theorem~\ref{root}.
+
+\section{A conditional source of the integer}\label{sec:conditional}
+
+Neither reading a single diagonal commutant nor recognizing
+a torus suffices in the argument above. For $Y$ of
+\eqref{integer} the relevant representation is
+\[
+           X(V)=\End(Y)=
+           \bigoplus_{j,k=1}^n \Hom(V^{\otimes j},V^{\otimes k}).
+\]
+For $V$ of pure weight zero retain all terms. For a single
+nonzero weight and $A$ containing scalars, the off-diagonal
+terms have no $A$-invariants, since scalars act by $z^{k-j}$.
+Discard only those terms in that case. The remaining object
+has weight zero. For example if $V$ is the rank-two trivial
+representation, $\dim\End_A(V\oplus V^{\otimes2})=36$, whereas
+the sum of the two diagonal dimensions is only $20$.
+
+\begin{corollary}[Conditional arithmetic input]\label{conditional}
+Suppose $V$ is a bounded pure geometric subquotient as in
+\cite[Section 6]{Common}. Assume the classical finite-layer
+hypotheses \textup{(G), (W), (H)} there for the tests of
+\cite[Corollary 7.2]{Common} with target $X$ as just specified.
+Then no additional labels or commutant dimension are required
+in Theorem~\ref{root}. The analytic input is over $K$ alone.
+For fixed $\ell$ and bounded formats a single total trace at
+the good absolute-degree-one places through the polynomial
+bound of Corollary~\ref{traceonly} suffices.
+\end{corollary}
+
+\begin{proof}
+We specify the hypothesis and the role of the cited result.
+The source consists of a subquotient of bounded full words in
+the cohomology of smooth projective varieties, with tensor
+operations, duals, integer Tate twists and direct sums within
+a weight. The known set $B$ contains all bad places for smooth
+proper reduction. The finite tests expand polynomials in the
+detector of Lemma~\ref{filter}, with and without the character
+of $X$, in the Schur--Laurent basis. They are actual ordinary
+tensor subquotients; negative coefficients are used only on
+the resulting integers. Enlarge each test to a containing
+weight-zero full word as in \cite[Section 6]{Common}.
+The required hypotheses are:
+\begin{itemize}
+\item[(G)] For the actual irreducible factors of the tests,
+unitary cuspidal reciprocity almost everywhere, with every
+retained good spectrum matched by their sum, unramified there,
+and actual cuspidal containment with multiplicities in a full
+isobaric sum matching the ambient word almost everywhere.
+\item[(W)] At coefficient primes $2,3$, matching of the full
+ambient words almost everywhere by unitary isobaric sums, with
+unramifiedness off $B$ and agreement on wild inertia at $B$,
+in each case away from the corresponding coefficient prime.
+\item[(H)] Archimedean Hodge compatibility for one full sum,
+in unitary normalization, with the usual real-place extensions
+or inductions and no continuous imaginary norm shift.
+\end{itemize}
+These hypotheses do not result merely from good-place matching
+for $V$. They do not require reciprocity over $F$ or an
+auxiliary regular Artin tensor probe.
+
+By \eqref{box} the geometric Hodge--Tate bound supplies the
+box and gives scalar containment in the nonzero-weight case.
+The integer detector of \cite[Corollary 7.2]{Common} now
+returns $\dim X(V)^A=e_A$. To recall the mechanism, on a
+compact form use
+\[
+ q(g)=P(g)P(g^{-1})/E_1^{2D},\qquad F_k(g)=1-(1-q(g))^k .
+\]
+Here $0\le q\le1$, and $F_k$ vanishes off $A$. On the connected
+compact form the mean error is bounded, for $0<\delta\le1$, by
+\[
+       4^{n^2}D\delta+
+           \left(1-(\delta/(2E_1))^{2D}\right)^k .
+\]
+Indeed outside arcs of total torus measure at most $D\delta$
+about the exceptional $E_1$-th powers, each normalized geometric
+sum has modulus at least $\delta/(2E_1)$. Use the Weyl integration
+density bound for the arcs. Thus one can choose a finite $k$
+so the ratio of the averages of $F_k\chi_X$ and $F_k$ over the
+whole compact form rounds to the integer, since $|\chi_X|\le
+\dim X$ there. The averages are rational combinations of
+true invariant dimensions. The analytic step of \cite{Common}
+computes them by integer pole orders under the hypotheses above;
+the coefficient switch is made on full words, not on a particular
+selected subobject.
+
+Theorem~\ref{root} applies. For fixed $\ell$ the required finite
+candidate lists for the original polynomials follow from the
+geometric word as in Corollary~\ref{traceonly}. Simulate every
+original query by that corollary. This proves the final assertion.
+\end{proof}
+
+The fixed-$\ell$ trace bound should not be read as uniform in an
+unbounded coefficient prime. Theorem~\ref{abelian} is uniform
+because one can work with the full compatible first cohomology
+at fixed primes. No such change of prime has been used for an
+arbitrary selected summand. Nor is the extraction of $e_A$ from
+unlabelled geometric data claimed to be unconditional.
+
+
+\par\medskip
+\noindent\textbf{Research snapshot and disclosure.}
+This research manuscript was prepared primarily using generative AI.
+It is provided for inspection and independent verification. It has not
+received human peer review. No priority claim, human authorship
+attestation, or unrestricted validity beyond the stated hypotheses
+is made. See the collection index for scope and related snapshots.
+\par\medskip
+\begin{thebibliography}{99}
+\footnotesize\raggedright\setlength{\itemsep}{2pt}
+\bibitem{AK} J.-H.~Ahn and S.-H.~Kwon,
+\href{https://arxiv.org/abs/1807.00508}{An explicit upper bound for the
+least prime ideal in the Chebotarev density theorem}, arXiv:1807.00508.
+
+\bibitem{BCKL} J.~Bella\"iche, G.~Chenevier, C.~Khare and M.~Larsen,
+\href{https://arxiv.org/abs/math/0406102}{Converging sequences of
+$p$-adic Galois representations and density theorems},
+arXiv:math/0406102.
+
+\bibitem{Chin} C.~Chin,
+\href{https://arxiv.org/abs/math/0211182}{Determining a connected
+split reductive group from its irreducible representations},
+arXiv:math/0211182.
+
+\bibitem{Enum} H.~Cohen,
+\href{https://arxiv.org/abs/math/0304231}{Constructing and counting
+number fields}, arXiv:math/0304231.
+
+\bibitem{Conrad} B.~Conrad,
+\href{https://math.stanford.edu/~conrad/papers/locchar.pdf}{Lifting
+global representations with local properties}, Appendix B.
+
+\bibitem{DR} P.~Das and C.~S.~Rajan,
+\href{https://arxiv.org/abs/2012.15598}{Finiteness theorems for
+potentially equivalent Galois representations: extension of Faltings'
+finiteness criteria}, arXiv:2012.15598.
+
+\bibitem{Fal} G.~Faltings,
+\href{https://doi.org/10.1007/BF01388432}{Endlichkeitss\"atze f\"ur
+abelsche Variet\"aten \"uber Zahlk\"orpern}, \emph{Invent. Math.}
+\textbf{73} (1983), 349--366;
+\href{https://doi.org/10.1007/BF01388572}{erratum},
+\textbf{75} (1984), 381.
+
+\bibitem{Gr} L.~Greni\'e,
+\href{https://arxiv.org/abs/math/0506053}{Comparison of
+semi-simplifications of Galois representations}, arXiv:math/0506053.
+
+\bibitem{KLV} D.~Kazhdan, M.~Larsen and Y.~Varshavsky,
+\href{https://arxiv.org/abs/1006.3864}{The Tannakian formalism and
+the Langlands conjectures}, arXiv:1006.3864.
+
+\bibitem{LP} M.~Larsen and R.~Pink,
+\href{https://people.math.ethz.ch/~pink/ftp/LP4.pdf}{A connectedness
+criterion for $\ell$-adic Galois representations},
+\emph{Israel J. Math.} \textbf{97} (1997), 1--10.
+
+\bibitem{Serre} J.-P.~Serre, \emph{Local Fields}, Graduate Texts in
+Mathematics 67, Springer, Chapters III--IV.
+
+\bibitem{Zy} D.~Zywina,
+\href{https://arxiv.org/abs/2009.07441}{Determining monodromy groups
+of abelian varieties}, arXiv:2009.07441.
+
+\bibitem{Adi} Companion manuscript, \emph{Finite adic reconstruction
+of connected monodromy data without automorphic reciprocity},
+Theorem 1 and Sections 2--6.
+
+\bibitem{Common} Companion manuscript, \emph{A common denominator
+for anonymous Frobenius data}, Lemmas 2.1, 2.3, 7.1, Theorem 6.1
+and Corollary 7.2.
+
+\bibitem{AL} L.~Alp\"oge and B.~Lawrence,
+\href{https://arxiv.org/abs/2408.11653}{Conditional algorithmic Mordell},
+arXiv:2408.11653, Algorithm 3.1, Lemma 6.3 and Theorem 7.7.
+
+\bibitem{Goel} D.~Goel,
+\href{https://hexagonmath.org/pdf/2612.01092v1}{Effective Shafarevich,
+isogeny, and unfixed-conductor Northcott bounds for abelian varieties},
+Hexagon 2612.01092v1, Theorem 1.3.
+
+\bibitem{Ju} justin,
+\href{https://hexagonmath.org/pdf/2612.11867v1}{Sharp dimension bounds
+and multiplicity spectra for Tate module realizations with an
+application to algorithmic Shafarevich}, Hexagon 2612.11867v1,
+Theorem 10.
+
+\bibitem{LongReal} C.~D.~Long,
+\href{https://hexagonmath.org/pdf/2612.12091v1}{Exact realization
+of compatible systems by abelian varieties}, Hexagon 2612.12091v1,
+Corollary 5.
+\end{thebibliography}
+\end{document}

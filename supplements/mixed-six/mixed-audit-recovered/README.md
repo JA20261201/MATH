@@ -1,0 +1,19 @@
+# Reconstructed second audit of the mixed OLS3 energy-twelve theorem
+
+Additional source audit produced after the temporary-workspace reset, not the lost original independent audit or proof of worldwide priority. Its input is the separately retained Cycle23-Mixed-OLS3-Recovery.zip (SHA256 ab113b17551049f438ff293f48282b84d52a908ab6a1c26b92376a203463a9d8); its recovered mathematical source is [the parent supplement](../README.md). No external data, network, Lean installation, or binary is required.
+
+## Independent coverage
+
+* counts.py: use Burnside averaging on permutation cycle types, multiplying by \(1+x^{|O|}\) for every orbit of unordered pairs, to count unlabeled simple graphs by edge count. Invert the unordered-component multiset product recursively to recover connected counts through nine vertices and twelve edges. Compare the first enumerator's exact counts. This checks underlying graph counts independently of its spanning-tree recurrence.
+* regen.cpp: independently regenerate connected simple graphs by adding one new vertex adjacent to an arbitrary nonempty subset of vertices of a smaller connected graph. This is complete because a leaf of a spanning tree can be deleted leaving a connected graph. Use a separate unordered-edge bitset canonicalization. Exhaust every orientation, loop subset and magnitude weighting of cost at most twelve. Use an independent GF2 column-rank contact check, BFS spanning-tree sign gauge, and least-valuation Smith pivoting (not the primary enumerator's divide-all operation). Retain positive-gain components meeting the stronger bound
+\[
+ k\ge\max(1,3-\lfloor(12-e)/2\rfloor,3-(9-n)).
+\]
+The last bound follows because all other components have at most \(9-n\) labels, hence can lose no more than that many ranks. Compare the exact canonical sets of positive-gain forms and their capped gains to the primary records satisfying these bounds.
+* components.cpp: independently verify the recorded maximal loss, capped at three, for **every** primary component record, including zero-gain forms. For each, restore signs without any spanning-tree gauge and use least-valuation Smith elimination; early stopping occurs only at the cap. This detects incorrect signed-gain claims separately from support generation.
+* assemble_positive.cpp: assemble only the independently checked positive-gain components, exactly testing all multisets and remaining budget. Every positive combination reaching loss three uses either all allowed labels or all energy, except one type with eight labels and energy eleven. There the only allowable zero-gain extra component is one unit loop on the ninth label. Include it explicitly. This covers all zero-gain extensions and compares the exact 19 global first-cut forms to the primary result. The final all-9!-label signed restoration remains the separately checked all.cpp in the primary package.
+* repeated.py: evaluate the positive/negative baseline signed cubic identities exactly as symbolic coefficients; independently compute degree-eight binary quotient ranks for positive repeated-label relations and all 512 possible triples of square-valued corrections for the negative swap. The analytic genericity, local-ring normalization, Grassmannian closure, fixed-degree saturation and Frobenius proof remain written mathematics; this finite check does not establish them by itself.
+
+Fresh logs accompany the present sources. Reproduction generates all primary component data first in a temporary directory; no precomputed giant list is shipped. Use `bash replay-audit.sh ..` from this audit directory, or give the absolute primary supplement path.
+
+No end-to-end Lean or peer-review claim. This package provides a fresh second positive-support traversal, independent graph counts, independent gain and assembly checks, and finite algebraic checks, while the primary final signed-label restoration is shared; it is not represented as byte-identical to the historical audit.

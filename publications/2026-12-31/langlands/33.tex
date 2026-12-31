@@ -1,0 +1,1041 @@
+% Research snapshot, 31 December 2026.
+% Prepared primarily using generative AI for independent inspection.
+% Not human-peer-reviewed. No priority or human authorship attestation claim.
+% See INDEX.md for assumptions, overlap, and supersession status.
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=26mm,top=26mm,bottom=26mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr}
+\definecolor{ink}{RGB}{25,62,80}
+\definecolor{linkblue}{RGB}{13,83,111}
+\usepackage[colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue,
+ pdftitle={Noisy first traces of mixed-weight systems},pdfauthor={}]{hyperref}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\parskip}{1.5pt}
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Noisy first traces}}
+\fancyhead[R]{\small\color{ink}Working paper \enspace / \enspace \thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Fr}{\mathrm{Fr}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Gal}{\mathrm{Gal}}
+\newcommand{\End}{\mathrm{End}}
+\newcommand{\Nm}{\mathrm N}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\SZ}{\mathsf Z}
+\newcommand{\SSS}{\mathsf S}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\orb}{\mathcal P}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Sw}{\operatorname{Sw}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\LQ}{L_Q}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\small\color{ink}\textsc{Analytic number theory}\hfill Working manuscript}
+\par\smallskip\noindent{\color{ink}\rule{\linewidth}{0.6pt}}
+\begin{center}
+{\LARGE\bfseries\color{ink} Noisy first traces of mixed-weight systems\par}
+\vspace{5pt}
+{\large A finite comparison with shifted square error\par}
+\end{center}
+
+\begin{abstract}
+At a fixed number field we compare two isobaric multisets using
+first traces at absolute-degree-one places. Under unitary
+normalization, conductor and local bounds, and temperedness at
+the retained places, a discrepancy budget of order $\log Q$ with
+weight $q_v^{-1+\theta}$, for fixed small $\theta>0$, still gives
+exact equality at a polynomial conductor cutoff. We keep only
+first-prime terms of two Rankin--Selberg products and correct
+one exponential series so that its coefficients agree with the
+other up to the cutoff. This gives a test for a single noisy
+trace of several pure weights without knowing the weight pieces
+separately. We distinguish separation from computation. In a
+genuine, effectively enumerable family of ambient representations
+with uniform classical reciprocity and local hypotheses, the
+observations recover coherent finite profiles of the true
+irreducible constituents. The geometric version has a polynomial
+bad-prime radical observation bound independent of the coefficient
+prime. With pointwise noise we can also tolerate any fixed power
+of $\log Q$ in the number of arbitrarily corrupted places.
+Neither internal computation nor required congruence depth
+is bounded by that cutoff.
+\end{abstract}
+
+\section{The observation problem}
+
+Fix a number field $K$ and write $q_v=\Nm v$ at its finite places.
+A place has \emph{absolute degree one} when $q_v$ is a rational
+prime. Throughout we retain the label $v$: two different places
+above the same rational prime are not interchangeable. For a
+finite set $S$ of omitted places put
+\[
+           \cP(Y)=\{v\notin S:q_v\le Y,\ q_v\text{ prime}\}.
+\]
+The observations will consist of just one number per place
+in $\cP(Y)$. No higher trace of a Frobenius power is supplied.
+
+\subsection{Analytic controls}
+
+Fix a total rank bound $R\ge1$, constants $c_S>0$ and $\eta>0$,
+and an integer parameter $Q\ge2$. Put $\LQ=\lceil\log_2 Q\rceil$.
+We work with finite multisets $\Pi$ of total rank at most $R$ of
+actual unitary cuspidal automorphic representations of general
+linear groups over $K$. The empty multiset is allowed. Require:
+\begin{enumerate}
+\item Each entry has analytic conductor at most $Q$, and central
+character trivial on the diagonal positive reals in the norm
+direction. All are unramified outside $S$, where $|S|\le c_S\log Q$.
+\item At each $v\notin S$ all normalized Satake eigenvalues have
+modulus one.
+\item At $v\in S$ each actual Rankin--Selberg factor for a pair
+$\pi,\tau$ used together, including diagonal pairs, has degree
+at most $R^2$ and inverse roots of modulus at most $q_v^{1-\eta}$
+for $L_v(s,\pi\times\tau^\vee)$.
+\end{enumerate}
+The conductor convention may include a fixed-field discriminant
+factor. Compared with the full-spectrum comparison in \cite{Tensor},
+condition (2) matters here. It follows from matching pure spectra
+after normalization, not from unitarity alone. A sufficient
+uniform choice for condition (3) is recalled in
+Section~\ref{sec:bounds}. Use the same controls for the union
+of the multisets being compared, with $R$ bounding each separately.
+
+\begin{theorem}[Shifted square separation]\label{separation}
+Fix rational $0<\theta<\min(\eta,1/2)$ and a known constant $H\ge0$.
+There are effective $C,a$ in $K,R,c_S,\eta,\theta,H$ such that
+for $Y=\lceil C Q^a\rceil$ the following holds. If $t_v,t'_v$
+are the first Satake traces of two multisets $\Pi,\Pi'$ satisfying
+the controls, then
+\begin{equation}\label{separate}
+       \sum_{v\in\cP(Y)}q_v^{-1+\theta}|t_v-t'_v|^2
+                 \le H\LQ
+       \quad\Longrightarrow\quad
+       \Pi=\Pi'\quad\text{with multiplicities}.
+\end{equation}
+\end{theorem}
+
+The comparison is a theorem about actual automorphic objects,
+not an existence test for automorphy. It uses no hypothesis on
+zeros of $L$-functions. Constants are taken as specified effective
+bounds; in algorithmic statements we use rational parameters.
+
+\begin{remark}[The shift cannot simply be dropped]\label{harmonic}
+With weight $q_v^{-1}$ the left side would be at most
+$4R^2[K:\Q]\sum_{p\le Y}1/p=O(\log\log Y)$ by Mertens'
+theorem. At a fixed polynomial cutoff this is $o(\log Q)$,
+even for two fixed distinct multisets carried along as $Q$ grows.
+For instance take a trivial character and a fixed nontrivial
+quadratic one with the finitely many ramified places omitted.
+Thus the analogous claim with positive allowance $H\LQ$ and
+$\theta=0$ is false. This does not preclude much smaller harmonic
+error budgets.
+\end{remark}
+
+\subsection{Mixtures}
+
+Let $\cW$ be a fixed nonempty finite set of possible integral
+weights and let $w_0=\min\cW$. For each $w$ let $\Pi_w$ satisfy
+the controls, allowing a missing layer as an empty multiset, and
+bound the total rank over the weights by $R$. We observe a noisy
+version of the one raw trace
+\begin{equation}\label{raw}
+                  T_v=\sum_{w\in\cW}q_v^{w/2}t_{w,v},
+\end{equation}
+where $t_{w,v}$ is the normalized first trace of $\Pi_w$.
+
+\begin{theorem}[Mixed-weight separation]\label{mixed}
+The observations $z_v$, $v\in\cP(Y)$, determine every $\Pi_w$
+uniquely in the stated class at an effective polynomial cutoff
+$Y=\lceil C Q^a\rceil$. Use either of the following known
+error bounds with fixed parameters.
+\begin{enumerate}
+\item For fixed rational $\delta>0$ and $C_e\ge0$,
+\begin{equation}\label{point}
+                  |z_v-T_v|\le C_e q_v^{w_0/2-\delta}.
+\end{equation}
+\item For fixed rational $0<\theta<\min(\eta,1/2)$ and $H_0\ge0$,
+\begin{equation}\label{budget}
+  \sum_{v\in\cP(Y)}q_v^{-1+\theta-w_0}|z_v-T_v|^2\le H_0\LQ .
+\end{equation}
+\end{enumerate}
+The cutoff constants depend on the fixed controls, the weight
+set and the chosen error parameters. In particular \eqref{point}
+allows bounded absolute error when $w_0\ge1$ by choosing
+$\delta=1/2$.
+\end{theorem}
+
+For example a sum of weights one and two may be observed as
+$q_v^{1/2}t_{1,v}+q_v t_{2,v}$ with bounded error.
+After division by $q_v$ the lower layer costs $O(q_v^{-1/2})$,
+so the weight-two layer is determined. Its global identification
+permits exact cancellation in a comparison of two candidates.
+The remaining weight-one error after normalization is still
+$O(q_v^{-1/2})$. The argument does not subtract one uncertain
+measurement from another to estimate a small signal.
+
+Arithmetic recovery, unlike uniqueness, needs a way of producing
+genuine candidates. Theorem~\ref{algorithm} gives one with
+explicit hypotheses on a finite or effectively enumerable family.
+Corollary~\ref{geom} treats smooth projective models; its uniform
+assumptions are on the entire family being searched.
+
+\subsection{Previous work}
+
+Farmer--Pitale--Ryan--Schmidt \cite[Corollary 3.2]{FPRS} address
+prime-trace closeness for cuspidal representations with their
+stated hypotheses, using a harmonic square discrepancy of at most
+$(2-\varepsilon)\log\log X$ in a qualitative criterion.
+Ramakrishnan \cite{Ram} studies determination from degree-one
+local components in an extension setting. Effective strong
+multiplicity one has a long history; see Brumley \cite{Bru}
+and Wang \cite{Wang}. We neither assert a new general uniqueness
+principle nor use the inadmissible harmonic tolerance in
+Remark~\ref{harmonic}.
+
+
+Walji \cite{Walji} and Wong \cite{Wong} study density
+refinements for unequal Hecke traces; such asymptotic
+density bounds do not by themselves give a conductor-uniform
+finite decoding rule for a raw mixed-weight sum.
+Long \cite[Sections 2--5]{LongArt} counts Artin constituents
+and bounds the remaining Tate-class rank under the reported
+reciprocity and Riemann-hypothesis inputs. That use of
+finite trace data for multiplicity information is related to
+our exact self-pairing test; we use different analytic
+hypotheses and recover coherent profiles rather than only
+a dimension.
+
+For geometric computation, Alp\"oge--Lawrence \cite{AL}
+already use fixed-prime finite trace comparisons,
+finite-precision Galois searches and geometric enumeration
+for conditional Shafarevich. Goel \cite[Theorem 1.3]{Goel}
+gives a quadratic logarithmic-conductor trace cutoff for
+abelian varieties using ERH/Artin inputs. See also the
+recent realization results of justin \cite[Theorem 10]{Ju}
+and Long \cite[Corollary 5]{LongReal} in weight one.
+The present interface uses genuine candidates in a
+promised family, allows noisy observations and several
+weights, and does not require a Tate-module realization
+or one fixed coefficient prime for the bound of
+Corollary~\ref{geom}. We do not claim to discover
+finite trace comparison or geometric enumeration.
+
+The proof combines three devices. The prescribed Mellin zero
+and incomplete product estimates are those of \cite{Tensor}.
+The first-prime exponential is the fixed-field specialization
+of \cite{First}. We correct one of two such exponentials by their
+finite discrepancy, using the shifted square weight to control
+the entire correction on the shifted contour. Finally the
+profile completion of \cite{Coh} converts the result into
+an algorithm under a separate ambient-family promise.
+
+
+\section{A pair of first-prime exponentials}\label{sec:bounds}
+
+\subsection{True incomplete products}
+
+For multisets $U,V$ write
+\[
+      L^S(s,U\times V^\vee)=
+             \prod_{\pi\in U,\ \tau\in V}L^S(s,\pi\times\tau^\vee).
+\]
+The notation does not assume a tensor-product lift. Consider
+\begin{align*}
+ F_+(s)&=L^S(s,\Pi\times\Pi^\vee)\,L^S(s,\Pi'\times(\Pi')^\vee),\\
+ F_-(s)&=L^S(s,\Pi\times(\Pi')^\vee)\,L^S(s,\Pi'\times\Pi^\vee).
+\end{align*}
+If $m_i,m'_i$ are multiplicities indexed by the distinct cusp
+types in their union, the respective pole orders at one are
+\[
+   a_+=\sum_i(m_i^2+(m_i')^2),\qquad a_-=2\sum_i m_i m'_i .
+\]
+In particular $a_+-a_-=\sum_i(m_i-m_i')^2$. Empty products are one.
+
+We give the estimates also needed for a single diagonal product
+later. For any of the products here with positive pole order $b$,
+the top Laurent coefficient at one has modulus at least
+$c Q^{-A}$ for effective fixed constants. In fact Brumley
+\cite[Theorem 5 and (21)]{Bru} gives inverse polynomial lower
+bounds for the off-diagonal values and the diagonal residues
+of the full pair factors. The normalization excludes shifted
+poles on the line through one. Deleting factors at $S$ multiplies
+by local polynomials, each inverse root $\beta$ contributing
+\[
+          |1-\beta q_v^{-1}|\ge 1-2^{-\eta}.
+\]
+There are $O_R(|S|)$ such roots in all, so deletion preserves
+the lower bound up to a fixed power of $Q$. In particular it
+does not change the pole orders.
+
+On $\Re s=1-\theta$ each deleted inverse-root factor costs at
+most two. Thus by the conductor and preconvex estimates in
+\cite[(8), (10)]{Bru} we have
+\begin{equation}\label{pre}
+             F_\pm(1-\theta+it)\ll Q^A(1+|t|)^A
+\end{equation}
+after increasing $A$. The corresponding polynomial growth in
+the strip at large height suffices for the horizontal contour
+segments. There are no poles to cross except at one. These
+estimates use the number of omitted places, not the product of
+their norms.
+
+For the local bound at the omitted places one may take
+$\eta=2/(R^2+1)$. Indeed the absolute local Langlands exponents
+of a unitary cusp of rank $j\ge2$ are at most $1/2-1/(j^2+1)$ by
+M\"uller--Speh \cite[Proposition 3.3]{MS}; in rank one the exponent
+is zero. The tempered blocks contribute inverse roots of modulus
+at most one, also in their pair factor: tensor the bounded Weil
+parts and decompose the two $\mathrm{SL}_2$ parts on the diagonal.
+Local Langlands preserves the pair factors \cite{Hen}.
+The two possible exponent shifts have sum at most $1-\eta$.
+This argument does not imply temperedness at retained places.
+
+\subsection{Keeping only first traces}
+
+For a rational prime $p$ put
+\begin{align*}
+ c_p^+&=\sum_{\substack{v\notin S\\q_v=p}}
+                      (|t_v|^2+|t'_v|^2),&
+ c_p^-&=\sum_{\substack{v\notin S\\q_v=p}}
+                      2\Re(t_v\overline{t'_v}),\\
+ D_p&=c_p^+-c_p^-=
+           \sum_{\substack{v\notin S\\q_v=p}}|t_v-t'_v|^2 .
+\end{align*}
+On $\Re s>1$ define
+\[
+              Z_\pm(s)=\exp\left(\sum_p c_p^\pm p^{-s}\right).
+\]
+The $c_p^\pm$ are the coefficients at the rational prime $p$
+in the logarithms of the incomplete products. The conjugate
+trace on the dual side follows from unitarity. No second trace
+has been used.
+
+\begin{lemma}\label{tail}
+One has $F_\pm=Z_\pm e^{E_\pm}$ on $\Re s>1$, where $E_\pm$
+are holomorphic for $\sigma=\Re s>1/2$ and
+\[
+           |E_\pm(s)|\le
+            2R^2[K:\Q]\sum_p\frac{p^{-2\sigma}}{1-p^{-\sigma}} .
+\]
+Thus $Z_\pm$ extend meromorphically to this half-plane as
+$F_\pm e^{-E_\pm}$ and have the same pole orders and the
+same kinds of effective bounds as above on the fixed strip.
+\end{lemma}
+\begin{proof}
+Use the absolutely convergent Euler logarithms on $\Re s>1$.
+A place of residue degree $f$ above $p$, at local exponent $k$,
+contributes to the index $p^{fk}$. The first-prime series keep
+exactly $fk=1$. All remaining terms have $fk\ge2$, and their
+local traces of powers have modulus at most the pair rank by
+the retained-place hypothesis. Drop the denominator $k$, bound
+the number of places over each prime by $[K:\Q]$ and sum the
+geometric series. This proves absolute local uniform convergence
+and uniform boundedness for $\sigma\ge1-\theta$, as well as
+the claim about the exponentials and their inverses. We have
+not taken a logarithm of a continued $L$-function.
+\end{proof}
+
+\subsection{Correcting one side through a finite index}
+
+\begin{proof}[Proof of Theorem~\ref{separation}]
+Suppose $\Pi\ne\Pi'$, so $1\le a_+\le 2R^2$ and $a_+>a_-$.
+Set
+\[
+          M_Y(s)=\exp\left(\sum_{p\le Y}D_p p^{-s}\right),
+          \qquad Z_-^*(s)=Z_-(s)M_Y(s).
+\]
+Since $D_p\ge0$, \eqref{separate} bounds both $|M_Y|$ and
+$|M_Y^{-1}|$ on the entire half-plane $\Re s\ge1-\theta$ by
+\begin{equation}\label{cost}
+                 e^{H\LQ}\le e^H Q^{H/\log 2}.
+\end{equation}
+The multiplier is entire and nowhere zero. In particular the
+minus pole order is unchanged, and the bound is independent of
+$Y$ despite the cutoff-dependent definition.
+
+For any exponential first-prime series, its Dirichlet
+coefficients indexed by integers are
+\begin{equation}\label{coeff}
+   \exp\left(\sum_p c_p p^{-s}\right)=
+          \sum_{n\ge1}\frac{b_n}{n^s},\qquad
+          b_n=\prod_{p^k\parallel n}\frac{c_p^k}{k!}
+          \quad(\Re s>1).
+\end{equation}
+This follows by expanding the local exponentials; $b_1=1$.
+In particular $Z_+$ and $Z_-^*$ have \emph{identical} coefficients
+through $Y$. These are synthetic coefficients, not the
+prime-power coefficients of the original automorphic products.
+
+Take a weight $\phi_0$ supported in $[1/2,3/4]$ with integral one
+and sufficiently many derivatives. Put
+\[
+       \phi_j(x)=(-x\,d/dx-1)^j \phi_0(x),\qquad
+       \widehat \phi_j(s)=(s-1)^j\widehat \phi_0(s).
+\]
+The Mellin identity follows by integration by parts.
+Choose $j=a_+-1$ and compare the sums
+$\sum_n b_n \phi_j(n/Y)$ for $Z_+$ and $Z_-^*$.
+They agree exactly by \eqref{coeff}. Mellin inversion on
+$\Re s=2$ and the shift to $1-\theta$ give, respectively,
+\[
+    c_+Y+O(Q^{A'}Y^{1-\theta}),\qquad O(Q^{A'}Y^{1-\theta}),
+\]
+where $c_+$ is the top Laurent coefficient of $Z_+$.
+Indeed the Mellin zero eliminates the entire minus pole and
+all lower terms of the plus pole, with $\widehat \phi_0(1)=1$.
+Estimates \eqref{pre} and \eqref{cost} and Lemma~\ref{tail}
+give a fixed effective $A'$; take enough derivatives for
+absolute convergence at every $j<2R^2$. The bound on the
+finite multiplier also holds on the horizontal segments.
+
+Now $|c_+|\gg Q^{-A}$. Choose an integer $a$ with
+$a\theta>A+A'$ and then a sufficiently large effective $C$.
+The equality of the two sums at $Y=\lceil C Q^a\rceil$ is
+impossible. There is no circular choice: the exponents and
+implicit constants use the prescribed budget, not the
+eventual value of $Y$.
+\end{proof}
+
+\begin{remark}
+The multiplier is only a proof device comparing two genuine
+systems. It need not be an automorphic Euler product. Nor
+have we assumed that the trace of a matrix power is the
+corresponding power of its trace.
+\end{remark}
+
+
+\section{Mixed weights and exact self-pairing}
+
+\begin{proof}[Proof of Theorem~\ref{mixed}]
+Take two genuine candidates passing the same observation bounds.
+Consider a weight $w$ in descending order. All higher layers,
+once identified, have identical good traces and cancel exactly
+between these two candidates. Under \eqref{point}, dividing the
+remaining difference by $q_v^{w/2}$ gives
+\[
+        |t_{w,v}-t'_{w,v}|
+             \le 2C_e q_v^{-\delta}+2R q_v^{-1/2}.
+\]
+The two measurement errors give the first term since $w\ge w_0$.
+The lower integral weights give the second term by the rank
+bound. Either current layer may be empty. Choose once and for
+all a rational
+\[
+                 0<\theta<\min(\eta,1/2,\delta).
+\]
+In particular the line of integration stays a fixed distance to
+the right of $\max(1/2,1-\delta)$. The shifted square discrepancy
+of this layer is bounded by
+\[
+       8[K:\Q]\sum_p
+              \big(C_e^2 p^{-1+\theta-2\delta}+R^2p^{-2+\theta}\big),
+\]
+a fixed effective constant by comparison with sums over all
+integers.
+
+For \eqref{budget} use its specified $\theta$. Bound the square
+of the sum of the two scaled errors and the lower-layer
+difference by three times the sum of their squares. Since
+$q_v^{-w}\le q_v^{-w_0}$, the shifted square discrepancy of the
+normalized current layer is at most
+\[
+        6H_0\LQ+12R^2[K:\Q]\sum_p p^{-2+\theta}.
+\]
+In either case choose a fixed $H$ covering these bounds in
+\eqref{separate}, using $\LQ\ge1$. Theorem~\ref{separation}
+identifies this entire layer. The same constants work at each
+step; descending through the finite set proves the claim.
+\end{proof}
+
+Theorem~\ref{mixed} is not yet a reconstruction algorithm.
+We first give a different use of \eqref{coeff}, with exact data
+of an ambient representation.
+
+\begin{proposition}[Exact commutant test]\label{self}
+Let $M$ be a pure semisimple $\ell$-adic representation of $G_K$
+of known weight $w$. Suppose each of its actual absolute
+irreducible constituents has a cuspidal counterpart satisfying
+the analytic controls, with full good spectrum matching after
+division by $q_v^{w/2}$, in a fixed comparison embedding.
+Then
+\[
+                    e(M)=\dim\End_{G_K}(M)
+\]
+is effectively computable from its \emph{exact} algebraic first
+traces at good absolute-degree-one places of norm polynomial in
+$Q$, with fixed controls. Absolute coefficients are understood.
+\end{proposition}
+\begin{proof}
+Let $\Pi_M$ be its normalized multiset. By Chebotarev and
+Brauer--Nesbitt, two constituents matched to the same cusp
+are isomorphic; by strong multiplicity one isomorphic
+constituents have the same counterpart. Thus the pole order
+of $L^S(s,\Pi_M\times\Pi_M^\vee)$ is the sum of the squares of
+the true multiplicities, namely $e(M)$.
+
+Use the single diagonal version of Lemma~\ref{tail}, with
+\[
+             c_p=\sum_{\substack{v\notin S\\q_v=p}}
+                     |q_v^{-w/2}\tr M(\Fr_v)|^2.
+\]
+The first-prime exponential has the same pole order $m=e(M)$.
+Its top coefficient, if $m>0$, has modulus at least
+$c_*Q^{-A}$ for effective $c_*>0$, and the shifted-line bound
+is as before. Compute its coefficients \eqref{coeff}. For
+indices $j=R^2-1,\dots,0$ use the sums
+\[
+                      T_j(Y)=\sum_n b_n\phi_j(n/Y).
+\]
+For $j\ge m$ there is only the shifted-contour error. At
+$j=m-1$ when $m>0$, the main term is the top coefficient
+times $Y$. Thus with a polynomial cutoff making the error
+$<(c_*/4)Q^{-A}Y$, the first descending index for which
+$|T_j(Y)|>(c_*/2)Q^{-A}Y$ gives $m=j+1$. If no index passes,
+$m=0$. No estimate for lower indices is needed.
+
+For exact tests one may decrease $c_*$ to a positive rational
+and round $A$ up to an integer. On its interval take $\phi_0$
+proportional to $(x-1/2)^J(3/4-x)^J$, zero outside, normalized
+to have integral one. Choose $J$ sufficiently large for the
+fixed Mellin decay after all indicated differentiations.
+All weights evaluated in the sums are then rational. Every
+comparison reached has a strict gap, and algebraic inputs permit
+exact comparisons. This is the prescribed-zero test of
+\cite{Tensor,Common} applied to the first-prime series, not to
+the noisy $z_v$.
+\end{proof}
+
+\section{Turning a comparison into an algorithm}\label{sec:algorithm}
+
+\subsection{A genuine ambient family}
+
+Work at a fixed rational coefficient prime $\ell$ for any one
+computation and with fixed compatible algebraic comparisons
+between $\overline{\Q}$, $\overline{\Q}_\ell$ and $\C$. The
+embedding of algebraic data into $\overline{\Q}_\ell$ is
+effective. Let $S$ contain every place above $\ell$. All
+representations in this section are continuous and unramified
+at finite places outside $S$. Absolute types and
+semisimplifications are understood.
+
+A \emph{dictionary} is a finite supplied list or an effective
+enumeration of genuine tuples $(M_w)_{w\in\cW}$ of ambient
+representations of $G_K$ with the following promises.
+\begin{enumerate}
+\item Each $M_w$ is pure of weight $w$ or zero; total ranks
+are bounded by $R$. Exact good polynomials can be computed.
+The degrees over $\Q$ of their individual coefficient fields
+are uniformly bounded, without requiring one common global
+field.
+\item For every entry of the dictionary, each actual absolute
+irreducible constituent of each $M_w$ has a unitary cuspidal
+counterpart matching at every retained place in the stated
+normalization. All have the controls of Section~1 uniformly,
+including any pair needed across entries. The constants and
+bounds are known.
+\item The true tuple $(V_w)_w$ is a tuple of submultisets of
+the constituents of $(M_w^{\rm ss})_w$ in at least one entry.
+The selected subobjects and their projectors are not given.
+\end{enumerate}
+The dictionary can consist of a single known ambient tuple.
+For an infinite enumeration this is a uniform assumption on
+\emph{every} candidate tested, not merely the unknown source.
+There is no instruction to recognize automorphy from a guessed
+finite table.
+
+\begin{theorem}[Recovery from first traces]\label{algorithm}
+Under the dictionary promises, observe the raw first trace
+$T_v=\sum_w\tr V_w(\Fr_v)$ with either error guarantee of
+Theorem~\ref{mixed}. At an effective polynomial cutoff, possibly
+enlarged as below for computable approximations, there is a
+terminating procedure that returns the exact irreducible profiles
+of the true tuple on any prescribed finite set of good places,
+including weights, dimensions and multiplicities. A profile
+is one row of full polynomials across the requested places.
+Permutations of rows must be consistent across places.
+Inputs $z_v$ are exact algebraic numbers or certified
+computable approximations; use known rational parameters.
+\end{theorem}
+
+\subsection{The finite output step}
+
+We recall the precise unconditional step from
+\cite[Theorem 1.1]{Coh}. Given the one integer $e(M)$ and
+computable full polynomials of a genuine ambient $M$, it
+returns all its irreducible profiles at any specified finite
+set. To see why it is an effective statement, the bounded
+individual good coefficient degrees put all good traces in
+a finite local compositum. By Chebotarev and continuity it
+contains all traces. A bounded enlargement splits the
+semisimple image algebra: choose a basis among group matrices
+and use the nondegenerate trace pairing to see that their
+span over the trace field is an algebra. A generic member
+has distinct eigenvalues on a sum of one copy of each absolute
+type. Adjoining roots of its left-multiplication polynomial
+of degree at most $R^2$ suffices to interpolate rank-one
+idempotents in its blocks. A field containing all local
+extensions of the resulting bounded degree is effective by
+the Eisenstein polynomial and Hensel argument of
+\cite[Lemma 2.1]{Coh}. The true types have integral models by
+compactness.
+
+Over this one local field $E$ a fixed finite comparison set of
+good places separates traces of all genuine lifts of ranks at
+most $R$. Indeed a nonzero trace difference normalized by a
+value of largest adic absolute value reduces to a nonzero
+class function. Its translates have residue-field span of
+dimension at most $2R^2$ by reducing evaluation determinants.
+The action on the translate span gives a quotient of uniformly
+bounded order. Finite extension enumeration and Chebotarev
+give the comparison set \cite[Lemma 2.2]{Coh}.
+
+For each proposed list of positive multiplicities $m_i$ and
+ranks $d_i$, require
+\[
+                  \sum_i m_i d_i=\dim M,\qquad
+                  \sum_i m_i^2=e(M).
+\]
+Propose the eigenvalues of each column at every requested
+place from the roots of the full polynomials. The list of
+tables is finite. Test one simultaneous tuple of residual
+representations at each integer-ring depth, requiring the
+weighted sum of traces to match $M$ on the comparison set
+and each column to give its entire proposed profile to that
+depth. Every depth is a finite computation: the joint image
+order is bounded by the product of the finite matrix group
+orders, so use bounded-degree number-field enumeration with
+fixed ramification and test the finite homomorphisms.
+
+Survival at every depth gives a compatible branch by finite
+branching, hence continuous integral lifts. The trace comparison
+identifies their weighted direct sum after semisimplification
+with $M^{\rm ss}$. If $c_{ij}$ are their multiplicities in the
+true absolute types, this gives
+\[
+   e(M)=\sum_j\Big(\sum_i m_i c_{ij}\Big)^2
+        \ \ge\ \sum_i m_i^2\sum_j c_{ij}^2
+        \ \ge\ \sum_i m_i^2=e(M).
+\]
+Equality forces each proposed column to be one irreducible
+and different columns to be inequivalent. Thus the unique
+genuine table up to one simultaneous permutation is eventually
+the only survivor. There is no need for a bound on the
+precision at which false candidates first fail.
+
+\subsection{Search and boundary comparisons}
+
+\begin{proof}[Proof of Theorem~\ref{algorithm}]
+For each dictionary entry compute $e(M_w^{\rm ss})$ for
+every nonempty layer, including weight zero, by Proposition~\ref{self}. Invoke the
+finite output step on the union of the observation places,
+the desired output places and the comparison places. All
+auxiliary polynomials and exact traces used here are computed
+from the \emph{dictionary entry}, not requested from the
+observer. Enumerate the finite choices of submultisets of
+that true decomposition. Distinct weights cannot share a
+nonzero irreducible by the different moduli at good places.
+No arbitrary pointwise choice of a subset of roots is admitted.
+
+Check each raw candidate trace against the observations.
+For algebraic $z_v$ and rational error parameters these are
+decidable closed inequalities, including at equality:
+$q_v$ to any rational power here is real algebraic and $\LQ$
+is an integer. Return the first passing candidate. A genuine
+passing tuple occurs at a finite step. All passing candidates
+are genuine, and Theorem~\ref{mixed} identifies every normalized
+cusp multiset. Good matching in the fixed comparison and
+Chebotarev then identify the actual absolute Galois constituents
+with multiplicities. The output is correct at every requested
+place, up to one simultaneous permutation.
+
+If the finitely many $z_v$ are supplied as certified computable
+approximations, choose the cutoff from the start for error
+constant $C_e+1$ or budget $H_0+1$. Semidecide the
+\emph{strict} inequalities at that enlarged tolerance by refining
+intervals. Dovetail these tests over candidates rather than
+waiting on the boundary of one test. The true candidate passes
+strictly, and every strict pass is covered by the separation
+theorem at the enlarged bound. This does not require deciding
+equality of arbitrary computable reals. It does require the
+original promise at every requested observation through the
+enlarged cutoff.
+\end{proof}
+
+
+\section{A uniform geometric source of the dictionary}
+
+Let $B$ be a known finite set of finite places of $K$ and put
+\[
+      R_B=\prod_{v\in B} q_v,\qquad S=B\cup\{v:v\mid\ell\}.
+\]
+The empty product is one. A \emph{full word} at coefficient prime
+$\lambda$ is made from the unit and
+$H^i_{\acute et}(X_{\overline K},\Q_\lambda)$ by tensor
+products, duals, integer Tate twists and direct sums within a
+weight. Here the $X$ have smooth projective models over the
+ring of $B$-integers. Bound the number of inputs, cohomological
+degrees, relevant Betti numbers, numbers of operations and
+absolute twists. These bounds constitute the format. In particular
+they bound ranks, weights and Hodge indices. There is no bound
+on the heights or degrees of the equations describing the models.
+
+\subsection{Scope of the conditional input}
+
+For every full word tested, of weight $w$, impose the following
+classical hypotheses, in the notation of \cite[Section 6]{Common}.
+Normalize by dividing good eigenvalues by $q_v^{w/2}$.
+\begin{itemize}
+\item[(G)] At $\ell$, every actual absolute irreducible factor has
+a unitary cuspidal counterpart, unramified and matching the
+normalized spectrum at \emph{each} $v\notin S$. Include all factors
+with multiplicity in the full isobaric sum.
+\item[(W)] At $\lambda=2,3$ there are unitary isobaric sums
+matching the corresponding full word almost everywhere.
+For $v\nmid\lambda$ they are unramified off $B$ and at $v\in B$
+their Weil parts agree on wild inertia with the full
+$\lambda$-adic word. Equality of wild characters suffices.
+\item[(H)] For one of the full sums require the archimedean
+Hodge parameters of the word. In unitary normalization their
+restrictions to $\C^\times$ have exponents $(a,-a)$ with
+$a=w/2-j$ up to sign for Hodge indices $j$, and the usual
+extensions or inductions at real places. No continuous imaginary
+norm shift is permitted.
+\end{itemize}
+These are not consequences of comparing finitely many good
+traces. Nor do we infer them from a reported proof of a formal
+statement. The requirements concern actual classical objects.
+The matching at $\ell$ here is imposed individually on all
+constituents because any of them could enter the unknown source.
+
+\begin{corollary}[Geometric recovery]\label{geom}
+Fix $K$, the format, possible weights and error parameters. Assume
+\textup{(G), (W), (H)} throughout the dictionary of full words
+in that format. Suppose the true semisimple $V_w$ occur as
+subquotients of a tuple of such words. Then the recovery in
+Theorem~\ref{algorithm} uses one noisy first trace per place in
+$\cP(Y)$ for $Y=\lceil C'(2R_B)^{a'}\rceil$ with effective constants
+independent of $\ell$. In \eqref{budget} use the common integer
+$Q$ specified in the proof. No compatible family of the selected
+subquotients is required.
+\end{corollary}
+
+\subsection{Producing genuine ambient entries}
+
+\begin{proof}[Proof of Corollary~\ref{geom}, enumeration]
+The ring of $B$-integers can be presented as $\OO_K[1/D]$
+for a nonzero $D$ supported precisely at $B$: a power of the
+product of its prime ideals is principal. Enumerate projective
+equations over this ring with certificates of relative
+smoothness. On each standard affine chart give finitely many
+principal opens covering the scheme. On each give generators for
+the localized defining ideal with an invertible full-row
+Jacobian minor. Ideal equalities, invertibility modulo the ideal
+and the cover have finite polynomial identity certificates.
+These conditions suffice by the standard smoothness criterion
+\cite{Stacks}. They exist locally in the given affine embedding:
+the conormal sequence splits locally, so lift a basis of the
+conormal module to equations, apply Nakayama and shrink to an
+open where the equations generate and a minor is invertible.
+Quasi-compactness gives finite covers. Projectivity gives properness.
+
+Compute the generic Betti numbers by comparison with the complex
+fibre. This is an effective compact real semialgebraic model:
+represent projective points by Hermitian projectors
+$P=P^*=P^2$ of trace one and impose the homogeneous equations
+on all columns. At least one column spans the represented line.
+One can use semialgebraic Betti algorithms \cite{Basu}, or simply
+enumerate finite simplicial complexes and formula formats for
+graphs of semialgebraic homeomorphisms. Existence of the graph
+parameters, continuity in both directions and bijectivity are
+decidable by real quantifier elimination. Triangulation guarantees
+termination. The relevant format bounds can thus be checked.
+
+At a good place, count points on the special fibre over successive
+finite extensions by finite enumeration. The trace formula and
+smooth proper base change bound the degrees of the zeta numerator
+and denominator by the odd and even Betti sums, respectively.
+The series through their combined bound determines the rational
+function by cross multiplication and normalization at zero.
+Factor exactly and separate the reciprocal roots by their
+weights; no two distinct cohomological degrees have equal
+modulus. This recovers the full good polynomials of each
+$H^i$ and hence of every word by the indicated operations.
+They are rational and independent of the coefficient prime away
+from the residue characteristic. Enumerate tuples fairly over
+all models and operations; the actual tuple occurs by hypothesis.
+\end{proof}
+
+\subsection{The observation bound}
+
+\begin{proof}[Proof of Corollary~\ref{geom}, analytic controls]
+We recall the argument of \cite[Theorem 6.1]{Common} to explain
+why $\ell$ does not enter the cost. The three isobaric sums
+agree almost everywhere by the rational full spectra, hence
+have identical constituent multisets by strong multiplicity one
+\cite{JS}. Locally we can use the full $2$-adic word if the
+residue characteristic is not two, and the full $3$-adic word
+otherwise. This includes the places above $\ell$. In particular
+every cusp is unramified off $B$; no observation above $\ell$
+is requested. At retained places (G) and purity give the
+tempered spectra required in Lemma~\ref{tail}.
+
+Write $R$ for a format bound on the total rank and
+$M_0=\max_{\lambda=2,3}|\GL_R(\F_\lambda)|$. At $v\in B$ take
+the just specified $\lambda$, a stable lattice in the full
+rational word, and the extension cut out by its reduction
+modulo $\lambda$. The Galois group $J$ has order at most $M_0$.
+Wild inertia is pro-$p$ for $p\ne\lambda$, and the congruence
+kernel is pro-$\lambda$, so the wild action factors through
+$J$. This is also true of each cuspidal parameter by (W).
+We used a rational lattice for the whole word, not a bounded
+residue field for an unknown subquotient.
+
+For $e=|J_0|$, different exponent $d$ upstairs and a parameter
+of rank $u$, positive upper numbering and the change to lower
+numbering give
+\[
+     \Sw_v\le\frac ue\sum_{i\ge1,\ J_i\ne1}|J_i|
+            \le\frac{2u}e d
+            \le 2u(1+[K:\Q]\log_2 M_0).
+\]
+Indeed positive upper groups commute with quotients. The second
+inequality uses Hilbert's different formula. For the last one
+differentiate an Eisenstein polynomial of a uniformizer over
+the maximal unramified subextension. The nonzero derivative
+terms have distinct valuations modulo $e$, so the leading term
+bounds $d$ by $e-1+e\,e(K_v/\Q_p)v_p(e)$; see \cite{Serre}.
+The remaining conductor contribution is at most $u$ even without
+matching the monodromy operators. Thus each conductor exponent
+is at most $A_0=R(3+2[K:\Q]\lceil\log_2 M_0\rceil)$.
+
+The archimedean shifts and discriminant contribution are bounded
+effectively by the format and $K$ by (H), which also gives the
+central character normalization. Section~\ref{sec:bounds}
+supplies the local pair estimate. Take the common integer
+\[
+               Q=C_0(2R_B)^{A_0+1}
+\]
+with $C_0$ an effective positive integer large enough to cover
+the archimedean and fixed-field factors.
+Since $|S|\le[K:\Q]+\log_2 R_B$, the controls hold uniformly.
+Apply Theorem~\ref{algorithm}. Adjust $C',a'$ upwards if necessary:
+a longer list satisfying the original guarantee satisfies it on
+each shorter initial segment as well, with the same $Q$.
+\end{proof}
+
+\subsection{What can be added with further tensor hypotheses}
+
+There is a distinction between $e(M)$ over $G_K$ and the
+commutant for a connected group. For $V=\bigoplus_w V_w$
+of positive rank $n$, write $G$ for its geometric algebraic
+monodromy group, $A=G^\circ$, and
+\[
+          Y=\bigoplus_{j=1}^n V^{\otimes j}
+            =\bigoplus_u Y_u
+\]
+by total weight. Let $A_u$ be the connected monodromy group of
+$Y_u$. The map from $A$ onto $A_u$ is surjective. On every
+finite extension the representations of different weights
+remain disjoint: at a good Frobenius the moduli of the
+eigenvalues are different. Taking a finite extension with dense
+image in $A$ gives
+\[
+                    \dim\End_A(Y)
+                       =\sum_u\dim\End_{A_u}(Y_u).
+\]
+The sum includes all cross terms of \emph{equal} total weight,
+even when the tensor lengths differ.
+
+Suppose additionally that the finite tensor tests of
+\cite[Corollary 7.2]{Common} for each nonzero pure $Y_u$, with
+target $\End(Y_u)$, have their own required geometric and
+classical analytic inputs. These may be imposed on enlarged
+formats of the full words. Theorem~\ref{algorithm} supplies
+all the exact good polynomials needed for the tests, so that
+the displayed integer is computable. The Hodge--Tate box of
+\cite[Lemma 7.1]{Common} does not require purity. Now
+\cite[Theorem 1.3]{Coh} gives the connectedness field, the
+geometric connected root datum with the original weights and
+the outer component action up to simultaneous identification.
+Its further conclusion identifying $G$ up to geometric conjugacy
+requires $C_{\GL(V)}(A)\subseteq A$. None of these additional
+tensor hypotheses is supplied by the noisy comparison alone.
+
+The polynomial bounds throughout concern the observation norm.
+Auxiliary primes for computed entries, enumeration sizes,
+congruence precisions and running times are not so bounded.
+
+\subsection{Unknown locations and arbitrary errors}\label{unknown}
+
+The noise assumptions need not hold at every observed position.
+In particular this allows missing values, which one can fill
+arbitrarily before running the test.
+
+\begin{corollary}[Adversarial observations]\label{adversarial}
+In Theorems~\ref{mixed}, \ref{algorithm} and Corollary~\ref{geom},
+allow either error guarantee to hold only outside an unknown set
+$E\subseteq\cP(Y)$ with
+\[
+                \sum_{v\in E}q_v^{-1+\theta}\le A\LQ
+\]
+for a known fixed $A\ge0$. On $E$ the error can be arbitrary.
+Here $\theta$ is the shift in \eqref{budget}, or any fixed
+rational $0<\theta<\min(\eta,1/2,\delta)$ for \eqref{point}.
+The conclusions still hold with adjusted polynomial cutoffs.
+
+In particular for \eqref{point}, given any fixed integer $b\ge1$
+and constant $D\ge0$, one may allow $\lfloor D\LQ^b\rfloor$
+arbitrarily corrupted places anywhere. For \eqref{budget}
+the same holds if $b\theta\le1$.
+\end{corollary}
+
+\begin{proof}
+Take two passing candidates with possibly different exceptional
+sets. On the complement of their union use the descending
+comparison of Section~3. On the union do not estimate a raw
+error or subtract a higher layer. Instead the two normalized
+traces of the layer currently compared differ by at most $2R$,
+regardless of the measurements. Thus at most $8AR^2\LQ$ is
+added to the shifted square discrepancy at each step. Absorb
+this in the fixed budget of Theorem~\ref{separation}.
+In a dictionary search enumerate the finitely many possible
+exceptional sets for each candidate. With rational constants
+the weight test is exact; strict tolerance and dovetailing on
+the remaining positions work as before.
+
+For $m$ places, each rational prime occurring at most $[K:\Q]$
+times, the weight sum is at most
+$[K:\Q]\sum_{j=1}^m j^{-1+\theta}
+\le [K:\Q]m^\theta/\theta$. Choose $b\theta\le1$ in the
+pointwise case as well. For $m\le D\LQ^b$ the result follows
+with $A=[K:\Q]D^\theta/\theta$, or any rational upper bound.
+\end{proof}
+
+This recovers the true profiles, including at corrupted good
+places if requested. It does not identify the error locations.
+The exponent $b$ is fixed \emph{before} the cutoff is chosen.
+
+
+
+\par\medskip
+\noindent\textbf{Research snapshot and disclosure.}
+This research manuscript was prepared primarily using generative AI.
+It is provided for inspection and independent verification. It has not
+received human peer review. No priority claim, human authorship
+attestation, or unrestricted validity beyond the stated hypotheses
+is made. See the collection index for scope and related snapshots.
+\par\medskip
+\begin{thebibliography}{99}
+\footnotesize\raggedright\setlength{\itemsep}{2pt}
+
+\bibitem{Basu} S.~Basu,
+\href{https://arxiv.org/abs/math/0603263}{Computing the first few
+Betti numbers of semi-algebraic sets in single exponential time},
+arXiv:math/0603263.
+
+\bibitem{Bru} F.~Brumley,
+\href{https://doi.org/10.1353/ajm.2006.0042}{Effective multiplicity one on
+$\GL_n$ and narrow zero-free regions for Rankin--Selberg $L$-functions},
+\emph{Amer. J. Math.} \textbf{128} (2006), 1455--1474.
+
+\bibitem{Hen} G.~Henniart,
+\href{https://www.numdam.org/item/BSMF_2002__130_4_587_0/}{Une caract\'erisation
+de la correspondance de Langlands locale pour $\GL(n)$},
+\emph{Bull. Soc. Math. France} \textbf{130} (2002), 587--602.
+
+\bibitem{JS} H.~Jacquet and J.~A.~Shalika,
+On Euler products and the classification of automorphic forms, I, II,
+\emph{Amer. J. Math.} \textbf{103} (1981), 499--558, 777--815.
+
+\bibitem{MS} W.~M\"uller and B.~Speh,
+\href{https://arxiv.org/abs/math/0211030}{On the absolute convergence of the
+spectral side of the Arthur trace formula for $\GL(n)$},
+arXiv:math/0211030, Proposition 3.3.
+
+\bibitem{Serre} J.-P.~Serre, \emph{Local Fields}, Graduate Texts in
+Mathematics 67, Springer, Chapters III--IV.
+
+\bibitem{FPRS} D.~W.~Farmer, A.~Pitale, N.~C.~Ryan and R.~Schmidt,
+\href{https://arxiv.org/abs/1305.3972}{Multiplicity one for
+$L$-functions and applications}, arXiv:1305.3972, Corollary 3.2.
+
+\bibitem{Ram} D.~Ramakrishnan,
+\href{https://arxiv.org/abs/1806.08429}{A theorem on $\GL(n)$
+\`a la Tchebotarev}, arXiv:1806.08429.
+
+\bibitem{Stacks} The Stacks Project Authors,
+\href{https://stacks.math.columbia.edu/tag/01V7}{Smooth morphisms are
+locally standard smooth}, Tag 01V7.
+
+\bibitem{Wang} Y.~Wang,
+\href{https://arxiv.org/abs/math/0611368}{The analytic strong
+multiplicity one theorem for $\GL_m(\mathbb A_K)$},
+arXiv:math/0611368.
+
+\bibitem{Tensor} Companion manuscript, \emph{Effective Frobenius
+certification of tensor relations and connected monodromy
+invariants}, Section 2 and Proposition 9.
+
+\bibitem{First} Companion proof note, \emph{Restriction to $D$
+as a replacement for the regular Artin twist}, Sections 3--4.
+
+\bibitem{Common} Companion manuscript, \emph{A common denominator
+for anonymous Frobenius data}, Sections 5--7.
+
+\bibitem{Coh} Companion manuscript, \emph{Coherent Frobenius
+profiles from one commutant dimension}, Theorems 1.1 and 1.3
+and Sections 2--3, 5--6.
+
+\bibitem{AL} L.~Alp\"oge and B.~Lawrence,
+\href{https://arxiv.org/abs/2408.11653}{Conditional algorithmic Mordell},
+arXiv:2408.11653, Algorithm 3.1, Lemma 6.3 and Theorem 7.7.
+
+\bibitem{Goel} D.~Goel,
+\href{https://hexagonmath.org/pdf/2612.01092v1}{Effective Shafarevich,
+isogeny, and unfixed-conductor Northcott bounds for abelian varieties},
+Hexagon 2612.01092v1, Theorem 1.3.
+
+\bibitem{Ju} justin,
+\href{https://hexagonmath.org/pdf/2612.11867v1}{Sharp dimension bounds
+and multiplicity spectra for Tate module realizations with an
+application to algorithmic Shafarevich}, Hexagon 2612.11867v1,
+Theorem 10.
+
+\bibitem{LongReal} C.~D.~Long,
+\href{https://hexagonmath.org/pdf/2612.12091v1}{Exact realization
+of compatible systems by abelian varieties}, Hexagon 2612.12091v1,
+Corollary 5.
+
+\bibitem{Walji} N.~Walji,
+\href{https://arxiv.org/abs/1812.11232}{A conjectural refinement of
+strong multiplicity one for $\GL(n)$}, arXiv:1812.11232.
+
+\bibitem{Wong} P.-J.~Wong,
+\href{https://arxiv.org/abs/2203.10436}{Refinements of strong
+multiplicity one for $\GL(2)$}, arXiv:2203.10436.
+
+\bibitem{LongArt} C.~D.~Long,
+\href{https://hexagonmath.org/2612.12993v1}{Counting Artin
+constituents and certifying algebraic cycles}, Hexagon 2612.12993v1,
+Sections 2--5.
+\end{thebibliography}
+\end{document}

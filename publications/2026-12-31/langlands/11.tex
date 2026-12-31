@@ -1,0 +1,248 @@
+% Research snapshot, 31 December 2026.
+% Prepared primarily using generative AI for independent inspection.
+% Not human-peer-reviewed. No priority or human authorship attestation claim.
+% See INDEX.md for assumptions, overlap, and supersession status.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\PGL}{\operatorname{PGL}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Br}{\operatorname{Br}}
+\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\im}{\operatorname{im}}
+\title{Actual monodromy kernels and coefficient-field obstructions\\ in tensor recovery of Galois representations}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+There are two distinct recovery problems for geometric Galois representations: tensor generation from specified arithmetic witnesses over algebraically closed coefficients, and descent of a representation to a specified coefficient field. We identify the first obstruction on the actual joint algebraic monodromy by its unipotent kernel, invisible simple factors and finite residual central characters. The central conditions combine signed rows before multiplying by residual multiplicities. For actual mixed Schur witnesses with adjoints available, this reduces to an exact signed lattice on the actual scalar subgroup, which may be smaller than the universal product of roots of unity. We also give a finite monomial list realizing the same generated category over the original number field. For coefficient descent of absolutely irreducible inputs, a reducible homogeneous Schur witness has a functorial scalar class which need not vanish even if the entire witness descends. Using actual constituent Hom multiplicities and coefficient-Galois orbit sizes gives an orbit--multiplicity Brauer lattice rather than a full-dimension determinant price. Examples from elliptic, Kummer and quaternionic representations distinguish these statements and their limitations. All realization statements use supplied actual cohomology and classical rank-one realization; neither general reciprocity nor a characterization of the full cohomological category is asserted.
+\end{abstract}
+
+\section{Two different recovery problems}
+Conti's Tannakian treatment of lifting along isogenies \cite{Conti}, particularly Lemmas 1.4, 1.6--1.7 and Proposition 2.4(ii), identifies scalar scheme-theoretic kernel images for basic objects and bounds them by determinant characters, giving a single-Schur gcd recovery criterion. The faithful-representation mechanism is classical Tannakian theory \cite[Propositions 2.20(b), 2.21]{DM}. We use these principles on the \emph{actual simultaneous} monodromy of a finite collection of targets and supplied witnesses. This formulation exposes the unipotent and invisible-factor gates before any degree calculation, and the exact residual-centre cancellation that a multiplicity determinant may discard. We do not claim the single-Schur scalar argument or the faithful quotient theorem as new. Long also uses an actual rank-two multiplicity mechanism in arithmetic recovery from endomorphisms \cite[Theorem 2]{Long}; our criterion retains the actual residual central character before using its dimension as a determinant price.
+
+Coefficient-field descent asks a different question even for representations known to be arithmetic. A scalar factor set under coefficient conjugation determines the Schur obstruction of an absolutely irreducible input. For a reducible output of a homogeneous functor, the inherited scalar factor set is well-defined but is not generally the obstruction to a form of that whole output, or the ordinary Schur obstruction of an arbitrary constituent. We quantify the resulting mismatch using the actual Hom multiplicities. Both problems use actual representations; a collection of compatible Frobenius traces alone does not give the hypotheses. In particular nothing in the results asserts existence of a compatible coefficient form across all primes or deduces a realization from reciprocity alone.
+
+\section{Exact generation on the actual group}
+
+Fix a number field \(F\), a prime \(\ell\), and \(k=\overline{\Q}_\ell\). By a geometric representation of \(G_F\) we mean an actual continuous finite-dimensional representation, defined over a finite coefficient extension, unramified outside finitely many places and de Rham at places over \(\ell\). No semisimplicity is imposed in this section. Let \(V_i\) be finitely many geometric targets, \(W_j\) finitely many geometric witnesses, and \(X\) their direct sum. Write \(W=\bigoplus_j W_j\) and \(H_0\) for the actual algebraic Zariski closure on \(X\). Every representation of this algebraic group in the proof can be given over a finite coefficient enlargement. The inverse image of \(H=H_0^0\) corresponds to a finite normal extension \(F_0/F\); on restriction to \(F_0\) the image is dense in \(H\), and remains dense on every further finite extension, since finitely many translates of a proper closed subset cannot cover a connected algebraic group.
+
+Choose a Levi decomposition \(H=U\rtimes L\) and \(D=[L,L]\). Let \(\widetilde D=\prod_{a\in\mathcal A}D_a\to D\) be the simply connected central cover and its simple factors. A factor is \emph{visible} if some \(W_j\) is nontrivial on it after pullback. Write \(Z_{\mathrm{vis}}=\prod_{a\ \mathrm{visible}}Z(D_a)\). Each irreducible summand of every \(W_j|_{\widetilde D}\) determines a character of this finite diagonalizable group. Let \(\Lambda_W\) be the subgroup of \(X^*(Z_{\mathrm{vis}})\) generated by all such characters. Use the same convention for the central characters of target summands. The restriction to the semisimple group \(\widetilde D\) is semisimple even when the original representations are not.
+
+\begin{theorem}[Actual generation criterion]\label{thm:actual}
+For a target \(V=V_i\), the following are equivalent:
+\begin{enumerate}
+\item After some finite extension of \(F\), \(V\) belongs to the category generated from the restricted \(W_j\) and arbitrary geometric rank-one characters under sums, tensors, duals and subquotients.
+\item The following three tests hold on \(H\):
+\begin{enumerate}
+\item[\rm(U)] \(U\cap\ker W\) acts trivially on \(V\);
+\item[\rm(S)] every invisible \(D_a\) acts trivially on \(V\);
+\item[\rm(C)] the character on \(Z_{\mathrm{vis}}\) of every irreducible target summand belongs to \(\Lambda_W\).
+\end{enumerate}
+\end{enumerate}
+The first test is equivalent to
+\[
+\bigcap_j\ker(dW_j|_{\operatorname{Lie}U})
+ \ \subseteq\ \ker(dV|_{\operatorname{Lie}U}).
+\]
+If the tests hold, generation already occurs over \(F_0\) with rank-one characters factoring through \(H\). If the actual \(W_j\) are subquotients of finite sums of Tate-twisted smooth projective arithmetic cohomology over \(F\), the tests suffice for the same realization of \(V\) over \(F\).
+\end{theorem}
+
+\begin{proof}
+The algebraic characters of \(H\) have common kernel \(R=U\rtimes D\) because \(H/R=L/D\) is a torus. Put \(K_W=R\cap\ker W\). Choose a basis of characters of \(H/R\). Their arithmetic pullbacks over \(F_0\) are geometric: the faithful algebraic representation \(X\) generates all algebraic \(H\)-modules by tensors, duals, sums and subquotients \cite{DM}, and geometricity is stable under these operations. By the rank-one realization theorem \cite[Theorem 2.3.13]{Patrikis} these characters belong to the indicated arithmetic realization category. The common kernel of \(W\) and this basis of characters is \(K_W\). The combined representation is faithful on \(H/K_W\). Thus every algebraic module on which \(K_W\) acts trivially is generated as stated, already over \(F_0\). The same algebraic tensor operations restrict to actual Galois intertwiners.
+
+For necessity, start with any finite-field restriction and finite list of additional geometric rank-one characters used in a generating expression. Pass to a common extension containing \(F_0\), and to the identity component of their actual joint closure \(H'\subset H\times\mathbb G_m^b\) by further finite restriction. The projection \(H'\to H\) is surjective by connected density. Let \(R'\) be the common kernel of the algebraic characters of \(H'\). Its image lies in \(R\), and conversely \(H/\im R'\) is a quotient of the torus \(H'/R'\), so characters separate this quotient and force \(R\subseteq\im R'\). All additional coordinates vanish as characters on \(R'\), i.e. have value one. In the indicated embedding \(R'=R\times\{1\}\). Therefore every element of \(K_W\) acts trivially on all generators, including the unrelated characters, and on the actual target presentation. Intertwiner identities hold on the dense arithmetic image, hence on \(H'\). This proves exact necessity of the intrinsic condition \(K_W\subseteq\ker V\).
+
+The images of \(U\) and \(L\) in \(W\) are normal unipotent and reductive, respectively (normality of the first holds in the whole image). Their intersection is a normal unipotent subgroup of the latter, trivial in characteristic zero. Hence
+\[
+K_W=(U\cap\ker W)\rtimes(D\cap\ker W).
+\]
+A closed unipotent subgroup in characteristic zero is connected and is detected by its differential, giving (U). On pulling back \(D\cap\ker W\) to \(\widetilde D\), the invisible factors are entirely in the kernel. On the visible factors the simultaneous differential has zero kernel, since an ideal of a sum of simple Lie algebras is a sum of simple ideals. The remaining kernel is finite normal, hence central. It is exactly the annihilator of \(\Lambda_W\) in \(Z_{\mathrm{vis}}\). The finite character pairing is perfect; a target kills that annihilator precisely when all its irreducible summand characters lie in \(\Lambda_W\). This proves (S),(C) and the equivalence. In particular the criterion is independent of the choice of Levi, since \(K_W\) is intrinsic.
+
+For the cohomological implication, the relevant realization category is closed under the stated operations. Over \(F_0\) the added characters are realized by the rank-one theorem. To descend, regard the smooth projective \(F_0\)-varieties occurring in a realization as smooth projective \(F\)-varieties by the finite separable base map; their geometric cohomology is the corresponding finite induction. Induction is exact, and induction of the restriction of \(V\) contains \(V\) as a direct summand by characteristic-zero averaging. Thus \(V\) has the asserted realization over \(F\). No claim about algebraicity of an idempotent projector is used.
+\end{proof}
+
+\begin{remark}
+This theorem is necessary only for generation from the specified modules and rank-one characters, after finite restriction. A representation failing a test may have a completely different cohomological realization. In the semisimple joint representation case the closure is reductive, so (U) is automatic. Without semisimplicity, Frobenius traces of a semisimplification need not detect (U).
+\end{remark}
+
+\section{Actual central rows and strict separation from determinant pricing}
+
+\subsection{Residual-centre cancellation}
+Suppose the targets are absolutely irreducible of ranks \(n_i\ge2\) and their connected projective images are jointly dense in \(\prod_i\PGL_{n_i}\); suppose also that the joint closure is reductive. On \(\widetilde D\), the maps to the projected targets select distinct factors \(\SL_{n_i}\), with orientations given by their actual defining representations. The other factors form a residual semisimple product \(D_{\rm res}\). This follows from simplicity of the projected Lie factors and the joint surjectivity; the simply connected cover is used only for testing the preimage of an actual kernel, not as an arithmetic lift.
+
+On connected restriction each irreducible witness summand \(W_{j,t}\) has restriction to \(\widetilde D\) an external tensor product of Schur irreducibles in the selected directions and an irreducible residual module \(M_{jt}\). Indeed a connected reductive group is the product of its connected central torus and derived group, and the central torus acts by scalars on each irreducible. Normalize each Schur highest weight \(\lambda_{jti}\) to have last part zero. Let
+\[
+a_{jti}=|\lambda_{jti}|\pmod{n_i},\qquad
+\beta_{jt}\in X^*(Z(D_{\rm res}))
+\]
+be the actual residual central character in that summand. Provided the target direction \(i\) is visible, Theorem~\ref{thm:actual} gives the exact test
+\begin{equation}\label{eq:res}
+(e_i;0)\in
+ \left\langle(a_{jt1},\ldots,a_{jtq};\beta_{jt})\right\rangle
+ \ \subseteq\ \prod_i\Z/n_i\Z\times X^*(Z(D_{\rm res})).
+\end{equation}
+Invisible residual factors can be discarded, and the original targets are trivial on them. The rows are indexed by \emph{actual irreducible summands}, not by reducible witness names. The determinant of the residual representation of the connected semisimple group is trivial, so \(\beta_{jt}\) has order dividing \(m_{jt}=\dim M_{jt}\). Multiplication by \(m_{jt}\) yields the familiar determinant row \((m_{jt}a_{jt};0)\). Such rows can be strictly weaker than \eqref{eq:res}, which cancels residual characters between different witnesses before paying their multiplicities.
+
+For a true example, take elliptic curves \(E:y^2=x^3-x+1\), \(E':y^2=x^3-x+2\) over \(\Q\), with \(V=H^1(E)\), \(M=H^1(E')\) and coefficients at \(\ell=7\). Their \(j\)-invariants \(-6912/23,-864/13\) are nonintegral, so neither has CM. At 5 they have \(8,3\) points and traces \(-2,3\). In particular they are not potentially isogenous (for non-CM systems such isogeny would give a scalar finite twist and equal absolute traces). By Serre's independent-elliptic image theorem \cite[\S6.1]{Serre}, their joint derived closure is \(\SL_2\times\SL_2\). Supply only \(W_1=V\otimes M\), \(W_2=\operatorname{Sym}^2(V)\otimes M\), genuine realized cohomological representations. The determinant rows for the target \(V\) have degrees 2 and 4, with rank row 2, so cannot certify \(V\). But the actual central characters are \((1,1),(0,1)\) in \((\Z/2)^2\); their difference gives \((1,0)\). The actual recovery is also explicit: \(W_1\otimes W_2^\vee\) contains \(V\otimes(\operatorname{Sym}^2 V)^\vee\) via the invariant scalar in \(M\otimes M^\vee\); this contains \(V^\vee\), and the rank-one \(\det V\) recovers \(V\). This is a strict separation of the specified determinant certificate, not a new cohomological realization of this already known elliptic module.
+
+\subsection{The exact scalar group for mixed Schur witnesses}
+Here the target projective images can be arbitrarily correlated and the original representations need not be semisimple. For the original nonzero \(V_i\) of rank \(n_i\ge2\), supply true nonzero mixed Schur products
+\[
+R_j=\bigotimes_i S_{\lambda_{ji}}(V_i),\qquad
+a_j=(|\lambda_{j1}|,\dots,|\lambda_{jq}|).
+\]
+For each \(i\) require that some \(\lambda_{ji}\) is nonconstant on its \(n_i\) parts, or else that \(\End(V_i)\) is supplied as an extra witness. Let \(W\) be the sum of these witnesses and use the actual \(H\) on the joint \(V_i\). In the notation of the preceding theorem, put
+\[
+C=R\cap\{(c_i I_{V_i})_i\},\quad
+\operatorname{Ann}(C)=\{b\in\Z^q:\prod_i c_i^{b_i}=1\text{ on }C\}.
+\]
+The scalar group \(C\) is finite and diagonalizable, contained in \(\prod_i\mu_{n_i}\), since all determinants are characters of \(H\). It may be much smaller than that product. For \(b\in\Z^q\), use \(T(b)=\bigotimes_i V_i^{[b_i]}\) where negative powers mean dual tensor powers and exponent zero the unit.
+
+\begin{theorem}[Actual signed scalar lattice]\label{thm:scalar}
+Under the supplied Schur/adjoint condition, \(T(b)\) is generated from \(W\) and geometric rank-one characters after finite arithmetic restriction if and only if
+\[
+b\in \operatorname{Ann}(C)+\sum_j\Z a_j.
+\]
+If it is generated, the realization conclusion of Theorem~\ref{thm:actual} holds under its actual cohomological input hypothesis.
+\end{theorem}
+\begin{proof}
+Each actual adjoint \(\End(V_i)\) belongs to the generated category. For a nonconstant Schur partition the differential of its representation of \(\mathfrak{sl}(V_i)\) is nonzero and hence injective; it is trace-zero, so adding the scalar identity yields an equivariant injection \(\End(V_i)\to\End(S_{\lambda_{ji}}(V_i))\). The latter embeds into \(\End(R_j)\) by tensoring the other scalar identities. This does not assume splitting of Galois modules. The kernel of conjugation on \(\End(V_i)\) is scalar, so the common kernel \(K_W\) of Theorem~\ref{thm:actual} lies in \(C\). Conversely on \(C\) each Schur product acts by the scalar row \(a_j\), and extra adjoints act trivially. Thus \(K_W\) is the annihilator on \(C\) of the restrictions of those rows. The character map \(\Z^q\to X^*(C)\) is surjective for any closed diagonalizable subgroup of the scalar torus, with kernel \(\operatorname{Ann}(C)\). By finite character duality the target scalar character kills \(K_W\) precisely when it belongs to the subgroup of these row restrictions. The asserted lattice is its full inverse image. A unipotent scalar is identity, so no separate unipotent obstruction remains under this adjoint availability gate.
+\end{proof}
+
+The universal determinant lattice \(\sum_i\Z n_i e_i+\sum_j\Z a_j\) is included, and inclusion can be strict even with one witness. For \(A=H^1(E)\) of the preceding non-CM \(E\), take \(V=\operatorname{Sym}^2 A\) of rank three and \(W=\operatorname{Sym}^3 V\). The universal rank/degree rows generate \(3\Z\). But the actual derived image on \(V\) is \(\PGL_2\) with trivial centre (the kernel of \(\operatorname{Sym}^2\) on \(\SL_2\) is \(\mu_2\)), so \(C=1\). The actual lattice is \(\Z\). Again there is a concrete recovery:
+\[
+\operatorname{Sym}^3(\operatorname{Sym}^2 A)
+  \simeq \operatorname{Sym}^6 A\ \oplus\
+            (\operatorname{Sym}^2 A\otimes(\det A)^2).
+\]
+Indeed on the defining two-dimensional torus weights the symmetric cube has coefficients \(1,1,2,2,2,1,1\) along the degree-six weights; subtracting the symmetric-six character gives the indicated second summand. Complete reducibility of algebraic \(\GL_2\) makes this an actual decomposition. Tensor by \((\det A)^{-2}\) recovers \(V\).
+
+\section{A finite monomial list over the original field}
+
+Let \(c=[F_0:F]=|H_0/H|\) and \(r=\operatorname{rank}X^*(H/R)\). Call a monomial geometric module any actual \(\Ind_{G_K}^{G_F}\chi\) for a geometric rank-one character over a finite extension \(K/F\). No restriction on normality of \(K\) is needed.
+
+\begin{theorem}[Original-base generation]\label{thm:mono}
+A target annihilates \(K_W\) if and only if it is generated over \(F\) by the existing witnesses and arbitrary monomial geometric modules. In the affirmative case it is already generated by \(W_j\) and at most \(r+1\) explicit such modules of rank \(c\):
+\[
+P=\Ind_{F_0/F}1,\qquad
+M_a=\Ind_{F_0/F}\chi_a\quad(1\le a\le r),
+\]
+where \(\chi_a\) are the arithmetic pullbacks of a basis of characters of \(H/R\). They are genuinely cohomologically realized over \(F\).
+\end{theorem}
+\begin{proof}
+The characters are geometric and realized as in the proof of Theorem~\ref{thm:actual}. Each induced module is realized by the finite-field induction argument there; \(P\) is the \(H^0\) of \(\operatorname{Spec}F_0\). At the level of the full algebraic group \(H_0\), \(P\) is the regular permutation action on the component group, with kernel exactly \(H\). The algebraic induction of a character from \(H\) to \(H_0\) is algebraic on every component, using multiplication by fixed coset representatives and the character; restricted to the actual arithmetic image it is exactly \(M_a\). On \(H\), its summands are all component conjugates of \(\chi_a\), including \(\chi_a\) itself. Their joint kernel is \(R\). Therefore the combined \(W,P,M_a\) has kernel precisely \(K_W\) in \(H_0\). Faithful tensor generation on the quotient gives the target over \(F\), not just over \(F_0\).
+
+Conversely, a finite presentation with arbitrary monomial modules restricts to one common finite normal extension containing \(F_0\) and the normal closures of the inducing fields. By Mackey restriction each such module there is a sum of conjugated, restricted geometric rank-one characters. Exact necessity in Theorem~\ref{thm:actual} applies and forces the target to annihilate \(K_W\).
+\end{proof}
+
+The original-base distinction is necessary. Take \(E:y^2=x^3-x\) over \(\Q\), \(V=H^1(E)\), and the sole witness \(1\). The endomorphism \([i]\) over \(\Q(i)\) squares to inversion, so on \(V\) it has eigenvalues \(\pm i\); conjugation swaps its eigenlines. The actual representation restricts to two geometric characters of \(G_{\Q(i)}\) and is irreducible over \(G_\Q\) because the two distinct lines are swapped. Their two labelled Hodge--Tate weight vectors are \((0,1),(1,0)\) up to order and convention; distinctness and swapping follow from smooth proper comparison and conjugation. No nonzero integral relation between them can have finite image. The connected closure is therefore the two-dimensional torus, with the swap component over \(\Q\); \(R=1\). The target is the actual induction of either eigenline from \(\Q(i)\). But over \(\Q\), tensors, sums, duals and subquotients of geometric rank-one and finite-image representations have simple constituents each with a single repeated labelled Hodge--Tate weight: a tensor expression is a sum of rank-one twists of finite-image modules. They cannot give this irreducible \(V\) with distinct weights. Thus monomial auxiliaries cannot in general be replaced by rank-one plus Artin over the original field.
+
+For a distinct boundary, at \(\ell=3\) the Kummer class of 3 gives the geometric nonsplit extension \(0\to\Q_3(1)\to V\to\Q_3\to0\). It is unramified outside 3 from the Kummer splitting fields, and de Rham at 3 by the actual local Tate curve of parameter 3 \cite[Appendix C, \S14]{Silverman}. Its Kummer class remains nonzero under finite restriction, since the valuation of 3 at a place over 3 is nonzero. With \(W=1\), the connected closure is solvable upper triangular and has nontrivial unipotent radical (a reductive closure would make the restriction split). Thus (S),(C) are vacuous but (U) fails, whereas the split semisimplification passes every test. This demonstrates why the actual unipotent gate cannot be inferred from semisimplified traces. Neither this example nor the CM example asserts nonexistence of other arithmetic realizations.
+
+\section{The separate coefficient-field problem}
+
+Now let \(L\) be a characteristic-zero nonarchimedean local field or a number field, \(k=\overline L\), and let \(V_i\) be nonzero absolutely irreducible actual representations of a group \(\Gamma\), each defined over a finite coefficient extension and with its full character \(L\)-valued. For arithmetic representations we use actual continuous \(\ell\)-adic matrices; field extensions in this section are \emph{coefficient} extensions, not extensions of the arithmetic base. Write \(\gamma_i\in\Br(L)\) for the ordinary Schur class of \(V_i\), in a consistent sign convention. The standard semilinear intertwiner construction descends \(\End(V_i)\) to a central simple algebra of degree \(n_i=\dim V_i\), whose index divides \(n_i\). A form of \(V_i^{\oplus b}\) exists over \(L\) exactly when that index divides \(b\), by the simple-module description of this algebra (equivalently ordinary Schur-index theory). Over the indicated local or global fields period equals index \cite{Pierce}.
+
+Consider a true nonzero homogeneous mixed Schur product
+\[
+R=\bigotimes_i S_{\lambda_i}(V_i),\quad a_i=|\lambda_i|,
+\]
+or a signed homogeneous tensor functor with the same specified scalar action, duals contributing negative degrees. It may be reducible. The joint closure on the direct sum of irreducible \(V_i\) has reductive identity component: its normal unipotent radical fixes every irreducible summand, hence acts trivially in its faithful representation. Thus \(R\) is semisimple in characteristic zero (with finite component averaging), and it is coefficient-Galois stable. We set
+\[
+\alpha_R=\sum_i a_i\gamma_i\in\Br(L).
+\]
+For a finite Galois coefficient splitting extension, choose input intertwiners \(C_{i,\sigma}\) implementing coefficient conjugation. Their defects \(C_{i,\sigma}\sigma(C_{i,\tau})C_{i,\sigma\tau}^{-1}\) are scalar by absolute irreducibility. Applying the actual homogeneous functor yields intertwiners \(C_{R,\sigma}\) with scalar defects the products to the degrees \(a_i\). Thus \(\alpha_R\) is the class of \emph{this natural scalar descent datum}. When \(R\) is reducible, a whole form of \(R\) might use different non-scalar intertwiners; \(\alpha_R\) is not its necessary ordinary obstruction.
+
+For each coefficient-Galois orbit of irreducible constituents of \(R\), choose a representative \(S\), with multiplicity \(m_S\) and character field \(L_S\). This field is finite, and \(d_S=[L_S:L]\) equals the orbit size by character separation of absolutely irreducible modules. Write \(\gamma_S\in\Br(L_S)\) for its own ordinary Schur class.
+
+\begin{theorem}[Orbit--multiplicity Brauer rows]\label{thm:brauer}
+For every such representative,
+\[
+\ind(\Res_{L_S/L}\alpha_R-\gamma_S)\mid m_S.
+\]
+Suppose the entire \(R^{\oplus b}\), \(b\ge1\), admits an actual \(L\)-form. Then
+\[
+b\,g(R)\,\alpha_R=0,\qquad
+g(R)=\gcd_S(d_Sm_S).
+\]
+Consequently, from actual products \(R_j\) with descended full \(b_j\)-amplifications, the map \(e_i\mapsto\gamma_i\) from \(\Z^q\) annihilates the lattice
+\[
+\Lambda_{\rm coeff}=
+\left\langle n_i e_i,\ b_j g(R_j)\,a_j \right\rangle_{\Z}.
+\]
+In particular if \(d e_i\in\Lambda_{\rm coeff}\) for a positive integer \(d\), the actual \(V_i^{\oplus d}\) has an \(L\)-form. The rows are sufficient descent certificates, not a converse for arbitrary input products.
+\end{theorem}
+\begin{proof}
+Over a sufficiently large finite Galois coefficient field over \(L_S\), take actual intertwiners \(C_{S,\sigma}\) for \(S\) as well. On the actual Hom multiplicity space \(\Hom_\Gamma(S,R)\) of dimension \(m_S\), the maps
+\[
+f\longmapsto C_{R,\sigma}\,\sigma(f)\,C_{S,\sigma}^{-1}
+\]
+are invertible semilinear maps. Direct substitution gives their scalar defect as the quotient of the defects for \(R,S\). Conjugation thus descends the endomorphism algebra of this Hom space to a central simple algebra over \(L_S\) of degree \(m_S\) and class \(\Res\alpha_R-\gamma_S\). Its index divides its degree, proving the first assertion. For \(m_S=1\) one obtains equality of the two ordinary classes over \(L_S\); for higher multiplicity this equality is not asserted.
+
+If the full amplification descends, extend that actual form to \(L_S\). The canonical \(S\)-isotypic projection of the semisimple output is invariant under coefficient conjugation over \(L_S\), so its summand \(S^{\oplus bm_S}\) descends. Hence \(bm_S\gamma_S=0\). The first divisibility gives \(bm_S(\Res\alpha_R-\gamma_S)=0\), so \(bm_S\Res\alpha_R=0\). Applying Brauer corestriction, with \(\operatorname{cor}\operatorname{res}=[L_S:L]\), yields \(b m_S d_S\alpha_R=0\) for each orbit. Taking their gcd proves the assertion. The lattice uses also \(n_i\gamma_i=0\). If \(d\gamma_i=0\), period equals index over \(L\), giving the true amplified input form. All constituent maps in this argument are actual semilinear maps or actual descended summands; no scalar equality is inferred for an arbitrary constituent from the overall output trace.
+\end{proof}
+
+If the entire product is absolutely irreducible, \(g(R)=1\), recovering the usual homogeneous scalar degree rule. In general \(g(R)\mid D_R:=\dim R=\sum_S d_Sm_S\dim S\). Independently the functorial scalar class is killed by \(D_R\) through the determinant of its intertwiners, even without a descended form. Thus one may retain the row \(D_R a\) as well; in combination with \(b g(R)a\) the row is \(\gcd(D_R,bg(R))a\). For \(b=1\) the new row always contains the determinant row and can strictly strengthen it. No period--index assertion over arbitrary characteristic-zero fields is made; the Brauer annihilations themselves only use degree bounds and restriction--corestriction.
+
+For clarity the usual exact coefficient descent criterion for the \emph{full output} is
+\[
+ R^{\oplus b}\text{ has an }L\text{-form}
+\quad\Longleftrightarrow\quad
+ \ind(\gamma_S)\mid bm_S\text{ for all orbit representatives}.
+\]
+Necessity was just proved. Conversely take the actual form of \(S^{\oplus bm_S}\) over \(L_S\) using the ordinary Schur criterion, then restrict its coefficient scalars to \(L\). After extension to \(k\), this gives precisely the conjugate constituents of that orbit with multiplicity \(bm_S\). Summing the orbits gives the desired form. In the continuous local case all operations are finite coefficient operations and preserve continuity. This is classical Schur descent; it is different from vanishing of the inherited \(\alpha_R\).
+
+\subsection{Strict pricing and an actual obstruction}
+For \(A=H^1(E)\) of the non-CM elliptic curve used above, now with its genuine \(\Q_\ell\)-form, let \(V=\operatorname{Sym}^2 A\) have rank three and take \(R=\operatorname{Sym}^2 V\). Torus characters and complete reducibility give
+\[
+R=\operatorname{Sym}^4 A\ \oplus\ (\det A)^2 .
+\]
+Both summands have actual forms and are individually stable with multiplicity one. Thus \(g(R)=1\), \(a=2\), \(D_R=6\). The ordinary determinant rows \(3,12\) generate \(3\Z\); the new rows \(3,2\) generate \(\Z\). This is a strict advantage over the actual dimension determinant price in an arithmetic representation, though the input form is already known in this example.
+
+In the opposite direction, for \(L=\Q_2\) take the standard degree-two absolutely irreducible representation \(U\) of the quaternion group \(Q_8\), with integer character and ordinary Schur class \(h\) the nontrivial Hamilton quaternion division class over \(\Q_2\). Its order and index are two. Inflate to actual finite arithmetic image if desired: embed \(Q_8\) in \(S_8\), take a symmetric Galois extension over \(\Q\) and pass to the fixed field of this subgroup. On \(Q_8\) the character of \(\operatorname{Sym}^3 U\) is twice that of \(U\) (at noncentral elements the eigenvalues of \(U\) are \(i,-i\)). Hence
+\[
+ R=\operatorname{Sym}^3 U\simeq U^{\oplus2}.
+\]
+This full reducible output has a \(\Q_2\)-form by ordinary Schur theory, but its inherited scalar class is \(3h=h\ne0\). An unpriced degree row 3 with rank row 2 would incorrectly certify \(U\) itself. The actual single orbit has \(d_S=1,m_S=2\), so the new row is 6 and the lattice correctly remains \(2\Z\). This illustrates both why reducibility cannot be ignored and why coefficient-field descent is not tensor generation over algebraically closed coefficients: this finite-image \(U\) is already a genuine arithmetic geometric representation over algebraically closed coefficients (and trivial on connected restriction), yet has no \(\Q_2\)-form.
+
+\section{Scope and prior}
+The preceding monodromy results are exact for the specified generated categories. They assume the actual joint image, not a hypothesized independent image or a central isogeny lift of Galois. The original-base finite monomial list uses the actual finite component quotient and does not claim efficient determination of it from traces. The scalar-kernel antecedent in Conti \cite{Conti} and the classical faithful quotient statement \cite{DM} are explicit; the additional calculations are the actual unipotent and simple support tests, signed residual-centre cancellation, signed scalar lattice on correlated images, and the finite monomial list. The arithmetic consequence uses actual designated cohomological witnesses and rank-one realization, not conjectural existence.
+
+The coefficient argument uses classical Schur algebras, factor sets, local/global period--index, ordinary Galois orbit decomposition, and Brauer restriction/corestriction. Its additional degree bound uses the actual Hom-multiplicity mismatch, followed by orbit-size corestriction and gcd aggregation. It never assumes an ordinary constituent class equals the functorial scalar class without a multiplicity-one gate. There is no converse assertion for the sufficient coefficient lattice, no assembly of one global Brauer class from separate compatible traces, and no assertion that all abstract classes occur arithmetically. These results do not establish an unknown nonrealizability example, a general Langlands correspondence, a Tate conjecture, or a Fontaine--Mazur theorem.
+
+
+\par\medskip
+\noindent\textbf{Research snapshot and disclosure.}
+This research manuscript was prepared primarily using generative AI.
+It is provided for inspection and independent verification. It has not
+received human peer review. No priority claim, human authorship
+attestation, or unrestricted validity beyond the stated hypotheses
+is made. See the collection index for scope and related snapshots.
+\par\medskip
+\begin{thebibliography}{9}
+\bibitem{Conti} A. Conti, Lifting trianguline Galois representations along isogenies, \href{https://arxiv.org/abs/2101.02189v3}{arXiv:2101.02189v3} (2022), especially Lemmas 1.4, 1.6--1.7 and Proposition 2.4.
+\bibitem{DM} P. Deligne and J. S. Milne, Tannakian categories, in \emph{Hodge Cycles, Motives, and Shimura Varieties}, Lecture Notes in Mathematics 900, Springer, 1982, 101--228.
+\href{https://www.math.columbia.edu/~dejong/tannakian/Deligne-Milne-Tannakian-Categories.pdf}{Available text}.
+\bibitem{Patrikis} S. Patrikis, Variations on a theorem of Tate, \href{https://arxiv.org/abs/1207.6724}{arXiv:1207.6724}, especially Theorem 2.3.13 and the rank-one antecedents cited there.
+\bibitem{Serre} J.-P. Serre, Propri\'et\'es galoisiennes des points d'ordre fini des courbes elliptiques, \emph{Invent. Math.} 15 (1972), 259--331.
+\bibitem{Silverman} J. H. Silverman, \emph{The Arithmetic of Elliptic Curves}, second ed., GTM 106, Springer, 2009.
+\bibitem{Long} C. D. Long, \emph{Arithmetic recovery from endomorphisms and the rank-two Fontaine--Mazur conjecture}, Hexagon preprint 2612.12898v1 (2026), \href{https://hexagonmath.org/pdf/2612.12898v1}{Hexagon 2612.12898v1}.
+\bibitem{Pierce} R. S. Pierce, \emph{Associative Algebras}, GTM 88, Springer, 1982, especially \S13.4 and Chapters 17--18.
+\end{thebibliography}
+\end{document}
+

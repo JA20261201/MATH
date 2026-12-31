@@ -1,0 +1,681 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,hmargin=1in,vmargin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,allcolors=blue!55!black]{hyperref}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Dual negative mixed-rank stability}
+\fancyhead[R]{\small An Ju}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.2em}
+\setlist[itemize]{nosep,leftmargin=1.5em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\row}{row}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Tens}{\mathcal T}
+\newcommand{\off}{\operatorname{off}}
+\newcommand{\wt}{\widetilde}
+\title{Dual negative one-sided mixed-rank stability for four-way tensors}
+\author{An Ju}
+\date{31 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A balanced flattening of a four-way tensor has pure constant-pair intersections of its row and column spaces. A fixed inverse-weight pairing gives an intrinsic defect, while a maximum disjoint coordinate-independent selection gives a separate notion of surplus. We prove two extensive negative stability bounds, over arbitrary fields, for the two cuts opposite an origin with genuine positive surplus $t$. From just one full receiving mixed-rank gap $g$, both the receiver's intrinsic defect and every genuine selection surplus of the third cut are bounded above by $-t$ plus a polynomially bounded function of $g$. No third-cut rank premise, weight restriction beyond nondegeneracy, or selection compatibility is required. Exact saturation gives $-t$ for both bounds; genuine third-cut selection equality persists even when its mixed-rank gap diverges. The proof uses actual canonical tensor corrections, true mixed-row complement quotients, two opposite zone contraction directions and actual antisymmetric difference tensors controlling the third matching pivots. A separate shared-complement argument gives an exact additive receiving capacity for compatible origin selections at all gaps. The intrinsic three-cut sum is consequently negative extensive near one-sided saturation. We do not assert the unrestricted growing-gap positive-defect conjecture.
+\end{abstract}
+
+\section{Statement, scope, and context}
+
+Let $I$ be a finite label set, $\F$ any field, and $T=(T_{ijkl})\in (\F^I)^{\otimes 4}$. We use the balanced flattenings
+\[
+ W_A[(i,j),(k,l)]=T_{ijkl},\quad
+ W_B[(i,k),(j,l)]=T_{ijkl},\quad
+ W_C[(i,l),(k,j)]=T_{ijkl}.
+\]
+The order of the labels in the second pair of $C$ is intentional. In each pair space write $D=\Span\{e_z\otimes e_z:z\in I\}$ for the constant-pair coordinates and call all other pair coordinates mixed. For a cut $X$, put $k_X=\rank W_X$,
+\[
+ U_X=\im W_X\cap D,\quad V_X=\row W_X\cap D,
+ \quad a_X=\dim U_X,\quad b_X=\dim V_X.
+\]
+Fix arbitrary nonzero weights $w_z\in\F$ for $z\in I$. Let $\rho_X$ denote the rank of the bilinear pairing on $U_X\times V_X$ with matrix $\diag(w_z^{-1})$ on these coordinates. All transposes and annihilators are bilinear, not Hermitian, in every characteristic. Define
+\[
+ \Delta_X=a_X+b_X-\rho_X-k_X,
+ \qquad h_X=\rank W_X[\text{mixed},\text{mixed}].
+\]
+For $P\subset I$, we say $P$ is coordinate-independent in $U_X$ if projection onto $P$ has rank $|P|$; this does not say the space is supported on $P$. Define $M_X$ as the maximum $|P|+|Q|$ over disjoint coordinate-independent choices in $U_X,V_X$, and set $s_X=M_X-k_X$. A maximum exists because the label set is finite. In particular $s_X$ is not defined by the weights; Lemma~\ref{lem:matroid} shows that $s_X\ge\Delta_X$ for every allowed weight choice.
+
+\begin{theorem}[Dual negative one-sided stability]\label{thm:main}
+Let $P,Q\subset I$ be disjoint coordinate-independent sets in $U_B,V_B$, respectively, and let $t=|P|+|Q|-k_B>0$. Then $h_A\ge t$, and there are functions $G_1,G_-$ of the single nonnegative integer $g=h_A-t$ such that
+\[
+ \boxed{\Delta_A\le -t+G_1(g),\qquad s_C\le -t+G_-(g).}
+\]
+Both are uniform over fields, label counts, weights, first surplus $t$, and all ranks of the third flattening. Both can be chosen polynomially bounded. In particular the second bound applies to EVERY genuine disjoint coordinate-independent $C$ selection, without compatibility with $P,Q$. The labels of the three cuts may be permuted. Taking $G_1(0)=G_-(0)=0$ is valid by Theorem~\ref{thm:exact}.
+\end{theorem}
+
+\begin{theorem}[Sharp saturation]\label{thm:exact}
+Under the hypotheses of Theorem~\ref{thm:main}, if $h_A=t$ then $\Delta_A\le -t$ and $s_C\le -t$. The entire actual constant block of $C$ is diagonal. Both inequalities are sharp; the separate equality examples allow the additional full mixed-rank gap $h_C-t$ to be unbounded.
+\end{theorem}
+
+The distinction between a selected rank and the full mixed rank is essential. Theorems~\ref{thm:main}--\ref{thm:exact} are unrestricted finite-dimensional assertions about basis-dependent intersections. They neither require an arithmetic approximation nor claim a tensor-rank lower bound from the defect alone. The motivation is the occurrence of positive intersection defects in leading-minor tests for simultaneous rank-drop obstructions; the theorems restrict that algebraic core rather than assert an unrestricted rank-drop energy formula.
+
+The rank under norm and divisible errors in OpenAI's arithmetic tensor geometry concerns rank of a cut of a product of shared indices and arithmetic approximation \cite{atg}. Subsequent matrix two-error work includes Nilsson and Gao \cite{nilsson,gao}; Zhan studies asymptotic diagonal-tensor approximation in powers-of-two precision \cite{zhan}. Feng~\cite{feng} studies two-route arithmetic retrieval and tensor-price obstructions even when coordinate rank tests pass. These questions differ from the fixed-weight intersections and genuine coordinate surplus of arbitrary actual four-way tensors here. Ordinary full-rank inequalities from multipartite zero-entropy \cite{songchen} and partial-transpose equality studies \cite{chen} concern full matrix ranks, independent of these fixed-coordinate pure intersections. We use only an elementary weaker all-field full-rank consequence for actual perturbations. Four-party wire-geometry and asymptotic restriction constructions \cite{houlberg1,houlberg2} address spectral conversion, not this one-sided mixed-rank deficit. We make no claim of worldwide priority.
+
+\section{Linear algebra of the defect}
+
+We first collect the exact projection and pairing accounting used in the proof.
+
+\begin{lemma}[Coordinate independence and projection loss]\label{lem:projection}
+Factor a rank-$k$ matrix $W=AB^T$, with both factors injective on the latent space $\F^k$. Independent constant coordinates $P$ in $U=\im W\cap D$ give $|P|$ independent row vectors of $A$, disjoint in span from all its mixed-row vectors. Dually for $Q$ in $V$ and mixed columns.
+
+For linear row/column maps $R,S$ let $W'=RWS^T$, $k'=k-\delta$, and $u=\dim\ker(RA)$, $v=\dim\ker(SB)$. If retained pure spaces of dimensions $a_0,b_0$ inject into the new pure coordinate spaces with the old pairing preserved there, then the new intersections contain retained images of dimensions at least $a_0+u-\delta$ and $b_0+v-\delta$. In particular $\delta\le u+v$, and when $a_0=a,b_0=b$ the new defect is at least the old defect.
+\end{lemma}
+\begin{proof}
+In latent duality the annihilator of all mixed row vectors identifies with the pure image $U$. Independence of the selected coordinate functionals on $U$ is equivalent to independence of those row vectors modulo all mixed rows. This proves the first assertion. For the projection statement write $L=\ker(RA)$, $M=\ker(SB)$. Since $\im(SB)^T=M^\perp$,
+\[
+ \delta=v+\dim(L\cap M^\perp)\le u+v .
+\]
+Let $E\subset\F^k$ of dimension $a_0$ represent the retained pure image, with $E\cap L=0$. Then $(RA)((E+L)\cap M^\perp)$ is an actual new pure image subspace; its dimension is at least
+$a_0+u-v-\dim(L\cap M^\perp)=a_0+u-\delta$. Transpose for the other side. The paired rank on these retained spaces is at most the old paired rank. Enlarging either intersection cannot lower $a+b-\rho$ because one added dimension raises $\rho$ by at most one. Subtracting $k'=k-\delta$ proves the defect assertion.
+\end{proof}
+
+\begin{lemma}[Disjoint selection]\label{lem:matroid}
+For any two pure spaces of dimensions $a,b$ and inverse-weight pairing rank $\rho$, there are disjoint coordinate-independent sets $P,Q$ with $|P|+|Q|\ge a+b-\rho$. Projecting constant rows onto $P$ and columns onto $Q$, while retaining all mixed coordinates, gives pairing zero and defect at least the original.
+\end{lemma}
+\begin{proof}
+By the matroid union theorem \cite{edmonds}, the maximum size $M$ of disjoint independent sets in the two coordinate matroids equals
+$\min_{X\subset I}(|I\setminus X|+r_U(X)+r_V(X))$.
+Thus $a+b-M$ is the maximum over $Y\subset I$ of
+$\dim(U\cap\F^Y)+\dim(V\cap\F^Y)-|Y|$.
+The pairing on $\F^Y$ is nondegenerate, so each expression is at most the rank of its restricted pairing, at most $\rho$. For the projection, take pure subspaces of dimensions $|P|,|Q|$ injecting onto the selected constant labels. Their projected pairing is zero (disjoint sets). Lemma~\ref{lem:projection}'s dimension estimates give new defect at least $|P|+|Q|-k\ge\Delta$. No genericity of the diagonal weights is required.
+\end{proof}
+
+\begin{lemma}[Actual loss accounting]\label{lem:loss}
+A rank-$K$ change in a full flattening lowers its defect by at most $3K$, raises its full mixed rank by at most $K$, and a rank-$K$ change in the origin allows genuine subsets of an old disjoint selection with surplus loss at most $3K$.
+
+If local linear maps on the four slots fix every actual axis outside a set $E$, followed if desired by deletion of the same labels, then all full defects lose at most $2|E|$, all full mixed ranks rise at most $2|E|$, and genuine disjoint subsets in the unaffected old selection zones exist with surplus loss at most $2|E|$.
+\end{lemma}
+\begin{proof}
+For a rank-$K$ perturbation, the old image intersects the new image in a subspace of codimension at most $K$, by passage to the quotient by the new image. The same is true for rowspaces, hence for their pure intersections. Pairing restricted to retained subspaces cannot increase in rank, and the total rank rises at most $K$. The selected coordinate ranks decrease at most $K$ each on these retained subspaces; choosing independent subsets gives the surplus bound. Mixed blocks are submatrices of the rank perturbation.
+
+For coordinate-fixing maps, restrict both old pure spaces to axes outside $E$, losing at most $|E|$ dimensions on each side. Their images and weight pairing are pointwise fixed. Lemma~\ref{lem:projection} gives the defect bound and, applied to the retained injective selected subspaces, gives retained dimensions at least $p-|E|+u-\delta$, $q-|E|+v-\delta$. Their sum minus $k'$ is at least $t-2|E|$. An actual mixed block of the transformed matrix is the image of the old mixed block plus terms with a factor from old constant axes into new mixed coordinates. Each such side factor has rank at most $|E|$ (all other axes remain pure), so the full mixed rank rises at most $2|E|$.
+\end{proof}
+
+\begin{lemma}[Schur step]\label{lem:schur}
+If an invertible $m\times m$ submatrix of the mixed block is eliminated, the actual pure intersections and their weighted pairing are preserved, while the residual rank falls by $m$ and its defect rises by $m$. For a zero-pairing matrix with zero mixed block,
+\[
+ W=\begin{pmatrix}D&E\\F&0\end{pmatrix},
+\]
+its defect equals the induced rank of $D:\ker F\to\operatorname{coker} E$.
+\end{lemma}
+\begin{proof}
+The row and column eliminations fix all pure coordinate vectors pointwise: the pivot coordinates are mixed, so elimination on a pure vector has no pivot component. Remove the isolated pivot block. In the second assertion eliminate independent $E,F$ pivots. If their ranks are $e,f$ and the induced constant rank is $r_0$, the full rank is $e+f+r_0$ and the two pure dimensions are $e+r_0,f+r_0$.
+\end{proof}
+
+In the selected restriction $P^2\times Q^2$ of $W_B$, let $e_P$ be the rank of all full original mixed rows having both labels in $P$, and $f_Q$ the dual rank. The one-sided projection losses are $u=k_B-p-e_P$, $v=k_B-q-f_Q$ by Lemma~\ref{lem:projection}'s first assertion. With $\ell=u+v-\delta\ge0$, the selected rank $k'$ and pure dimensions satisfy
+\begin{equation}\label{eq:projectionidentity}
+ k'=t+e_P+f_Q+\ell,\qquad
+ a'\ge t+f_Q+\ell,\quad b'\ge t+e_P+\ell.
+\end{equation}
+These identities refer to actual ranks, not assumed purity of the whole selected rectangle.
+
+\section{Crossing axes and one-sided bounded carriers}
+
+Use the selected actual $A$ restriction $P\times Q\times P\times Q$, rank $r$. Write its inner matrices $B_{ik}=(T_{i,j,k,l})_{j,l\in Q}=X_iY_k^T$ from an actual receiving rank-$r$ factorization.
+
+\begin{lemma}[Crossing coordinate axes]\label{lem:axis}
+For every full-nonzero outer vector $x$ over any field extension, the image of $X(x)=\sum_i x_iX_i$ contains at least $t$ actual coordinate axes in $\F^Q$. The corresponding assertion holds for $Y(y)$ and for the outer-side versions after origin row/column interchange. In particular $r\ge t$.
+\end{lemma}
+\begin{proof}
+Identify the original origin rowspace with its inner matrices before restricting to $Q$. The $p$ classes of selected constant outer rows modulo the full mixed-row span are independent, by Lemma~\ref{lem:projection}. Choose a complement $S$ of those $p$ row directions containing all mixed rows, of dimension $k_B-p=q-t$. A pure inner diagonal matrix in the original rowspace can be expressed modulo $S$ by constant selected rows with coefficients $c_i$. Replace their coefficient array by the rank-one array $x_i c_k/x_k$ with the same diagonal; the difference uses only mixed rows. After restriction to $Q$, its image is in $U=\im X(x)$.
+
+All diagonal coordinate values on $Q$ occur among the old pure inner matrices, by genuine independence. Quotient every matrix column by $U$. Thus the image of the entire diagonal matrix space lies in the image of $S_Q$, the restriction of $S$. Its dimension is exactly $q$ minus the number of coordinate axes in $U$, because every nonzero projected diagonal basis matrix has its own column. This dimension is at most $q-t$. The other side follows by transpose and reversed weighting.
+\end{proof}
+
+\begin{proposition}[Exact additive joint capacity on a common partition]\label{prop:additive}
+Let $R,S\subset I$ be disjoint. For $X=B,C$ put $p_X=\dim U_X^R$, $q_X=\dim V_X^S$, $t_X=p_X+q_X-k_X$, where the superscript denotes actual coordinate projection. Then
+\[
+                         t_B+t_C\le h_A.
+\]
+In particular if the $B$ genuine choices $P,Q$ and $C$ genuine choices $R_C,S_C$ are forward-compatible ($R_C\cap Q=S_C\cap P=\varnothing$), their $C$ surplus is at most $g=h_A-t$. The same holds for reverse-compatible choices. For general choices, trimming conflicting labels gives the linear alternative $u\le g+\min(e_+,e_-)$, where $e_+=|R_C\cap Q|+|S_C\cap P|$ and $e_-=|R_C\cap P|+|S_C\cap Q|$. The theorem does not assert that the conflict cost can be removed in this linear bound.
+\end{proposition}
+\begin{proof}
+If either surplus is nonpositive the individual crossing bound suffices, so assume both positive. Factor the actual FULL mixed $A$ block as $XY^T$ of rank $h_A$. Over a common function field with independent nonzero $x_i$, $i\in R$, put $L=\im X(x)\subset\mathbb F(x)^S$, where row $j$ of $X(x)$ is $\sum_{i\in R}x_i X[(i,j),:]$. Let $J_L\subset S$ be its actual contained coordinate axes, $|J_L|\le h_A$. Every row used is mixed since $R\cap S=\varnothing$.
+
+For each origin choose $p_X$ independent constant-row labels in $R$ and a full rowspace complement $\mathcal Z_X$ to those rows containing all actual mixed rows (Lemma~\ref{lem:projection}), of dimension $k_X-p_X$. Let $\psi_B$ map $\mathcal Z_B$ by restriction to inner $(j,l)\in S^2$ followed by columnwise quotient by $L$. For projected pure diagonal coordinates let $\Phi(v)=(v_j[e_j])_{j\in S}$, where brackets are quotient classes modulo $L$. Its kernel is the coordinate space on $J_L$. The actual origin $B$ replacement $c_k\mapsto x_i c_k/x_k$ from Lemma~\ref{lem:axis}, for selected outer coefficients supported on $R$, shows $\Phi(V_B^S)\subset\psi_B(\mathcal Z_B)$.
+
+For origin $C$ lift each $v\in V_C^S$ linearly to its actual pure inner diagonal, and take its selected constant-row decomposition coefficients $c_l(v)$ modulo $\mathcal Z_C$. Using the SAME contraction, form $N_C(v)[j,k]=\sum_{i,l\in R}(x_i c_l(v)/x_l)T_{ijkl}$ on $S^2$. Its columns lie in $L$, and the linear difference $\diag(v)-N_C(v)$ lies in the reordered restriction of $\mathcal Z_C$ to $S^2$. Thus the kernel of this difference map has dimension at least $t_C$. Choose a generic vector $v$ in that kernel, with support $H\subset S$ of size at least $t_C$ (extend the function field if needed). Its equality $\diag(v)=N_C(v)$ ensures $H\subset J_L$. Write $c=c(v)$. For each $k\in H$ define the true FULL $B$ row vector $w_k(j,l)=\sum_{i\in R}x_i T_{ijkl}$ on all inner coordinates. These are combinations of actual mixed rows because $i\ne k$, so $w_k\in\mathcal Z_B$. Their single common evaluation
+\[
+ \sum_{l\in R}(c_l/x_l)w_k(j,l)=v_k\delta_{jk}\quad (j\in S)
+\]
+shows that all $w_k$ are independent, since the diagonal outputs are distinct nonzero axes. Denote their span by $\mathcal W$.
+
+For $l\in S$ different from $k$, the column of $w_k$ on $j\in S$ uses actual mixed $A$ pairs $(i,j),(k,l)$, hence lies in $L$. Therefore $\psi_B(w_k)$ is supported only in column $k$ (it may be zero there as well). But $\Phi(V_B^S)$ vanishes in every column of $H$, since $e_k\in L$ for $k\in H$. Thus $\psi_B(\mathcal W)\cap\Phi(V_B^S)=0$. The quotient $\mathcal Z_B/\mathcal W$ surjects onto $\psi_B(\mathcal Z_B)/\psi_B(\mathcal W)$, which contains an injective image of $\Phi(V_B^S)$. This pays the FULL independent span $\mathcal W$ even if its quotient image vanishes. Consequently
+\[
+ k_B-p_B\ge \dim\mathcal W+\rank\Phi|_{V_B^S}
+ \ge t_C+q_B-\dim(V_B^S\cap\mathbb F(x)^{J_L}).
+\]
+Rearrange to get $t_B+t_C\le|J_L|\le h_A$. Dimensions are stable under the scalar extensions used.
+
+For compatible choices take $R=P\cup R_C,S=Q\cup S_C$. Their projection surpluses dominate the selected surpluses. For reverse compatibility simultaneously reverse original pairs $1\leftrightarrow3,2\leftrightarrow4$, transposing $A,C$ and reversing order within the two $B$ pairs without swapping its zones. Finally trimming conflicts from the C selection alone (no tensor deletion) loses at most the indicated number of labels and preserves genuine independence; apply the compatible bound to the better orientation. This treats the true overlap via an extra full mixed-row charge, not a bound on the raw overlap sizes.
+\end{proof}
+
+\begin{lemma}[Bounded selected mixed spans and carriers]\label{lem:carrier}
+If $r-t\le g$, put $b(g)=g+\lfloor(g+1)^2/4\rfloor$. Then $e_P,f_Q\le b(g)$, all four selected single-mode carriers have dimension at most $t+b(g)$, and $k'\le t+2b(g)$.
+\end{lemma}
+\begin{proof}
+Work over the rational function field $K=\F(x_i)$. Set $U=\im X(x)$, whose complete set of contained coordinate axes has size $t+a$. Put $C_*=U\cap\F^Q$, of dimension $t+a+c$. In the constant quotient $D_*=\F^Q/C_*$ let $L$ be the projected generic image, dimension $h$. By Lemma~\ref{lem:axis}, $a,c,h\ge0$ and $a+c+h\le r-t\le g$. Let $E_*$ be the span of all constant projected columns of the $X_i$. It is the least constant carrier containing $L$ after extension: quotient further by any such carrier and use vanishing of all independent-variable coefficients.
+
+The image of the diagonal space under columnwise quotient by $U$ has dimension $q-t-a$, and the image of $S_Q$ in the previous proof has dimension at most $q-t$. Thus their relative quotient has dimension at most $a$. Choose fixed matrices $M_1,\dots,M_b\in S_Q$, $b\le a$, giving representatives of a quotient basis over $K$ (choose from any fixed $\F$-basis of $S_Q$). For every mixed block,
+\[
+ B_{ik}[:,j]\in U+K e_j+\sum_{l\le b}K M_l[:,j].
+\]
+For each diagonal block the same holds by the identity $\sum_i x_iB_{ik}=X(x)Y_k^T$, subtraction of mixed terms and division by $x_k$. In $D_*$ write fixed envelopes
+$V_j=D_*\cap(L+K\bar e_j+\sum_l K\bar M_l[:,j])$.
+All actual projected block columns belong to these envelopes. Since the full receiving factor $Y^T$ is onto its latent space, generic columns of the product span $L$; choose $h$ such columns spanning it, using at most $h$ original inner column labels $j$. Their envelopes sum to a fixed space whose extension contains $L$ and is contained in $L$ plus at most $(a+1)h$ fixed vector directions. Thus $\dim E_*\le(a+2)h$. Before quotient the actual carrier has dimension at most
+\[
+ t+a+c+(a+2)h\le t+g+(a+1)h\le t+b(g).
+\]
+The same proof applies to each other slot. Every pure diagonal vector in the selected inner rowspace has supporting axes in its actual column carrier, so its dimension $b'$ is at most $t+b(g)$. Equation~\eqref{eq:projectionidentity} bounds $e_P+\ell\le b(g)$; transpose gives $f_Q+\ell\le b(g)$ and the rank bound. All constant-space memberships descend by polynomial coefficient vanishing or ordinary linear equations, so no finite-field specialization assumption is needed.
+\end{proof}
+
+\section{Auxiliary matrix lemmas}
+
+\begin{lemma}[One-cross rank lift]\label{lem:lift}
+Suppose an actual independent-slot tensor has ordinary $A$ rank $s$ and $B$ mixed-inner-column rank $f$. Then
+\[
+ \rank W_B\le f+(f+1)s.
+\]
+The dual statement for mixed outer rows is also valid.
+\end{lemma}
+\begin{proof}
+For each fixed outer pair the ordinary inner matrix has rank at most $s$. Choose $f$ actual inner matrices whose off-diagonal projections form a basis. Subtract their unique coefficient combination from each actual block to obtain diagonal matrices $D_{ik}$. The generic bilinear contraction $\sum_{ik}x_i y_k B_{ik}$ has rank at most $s$ from its receiving factorization. Subtraction of the same linear correction has rank cost at most $fs$, so $\sum_{ik}x_i y_k D_{ik}$ is diagonal of rank at most $(f+1)s$. Over the independent-variable function field a diagonal polynomial is nonzero exactly when that actual coordinate occurs in some $D_{ik}$. Hence at most $(f+1)s$ labels occur, and the total origin rowspace dimension is at most $f+(f+1)s$.
+\end{proof}
+
+\begin{lemma}[Slice-basis lift]\label{lem:slicelift}
+If an actual tensor has $B$ rank $s$ and every ordinary two-index slice fixing either original $B$ pair has rank at most $c$, its full $A$ rank is at most $s^2c^2$. In particular on an actual $X^2\times Y^2$ product, an $A$ mixed-block rank bound $M$ gives $c\le M+2$.
+\end{lemma}
+\begin{proof}
+Take $s$ actual slices as a basis of one factor in a $B$ factorization; each has rank at most $c$. Choose $s$ actual coordinate evaluations forming its invertible evaluation minor. The opposite-factor slices are linear combinations of $s$ actual slices, so each has rank at most $sc$. Kronecker rank multiplication in $A$ and subadditivity give the result. Fixing either original pair, remove at most one row and col to stay within $A$ mixed coordinates; restoring the stripes costs at most two.
+\end{proof}
+
+\begin{lemma}[Two actual ranks bound the third]\label{lem:thirdrank}
+For every actual four-way tensor over any field, full balanced ranks $r_A,r_B$ imply $r_C\le r_A^2r_B^2$. This elementary bound also applies after slot permutation. It is weaker than the known complex-matrix partial-transpose product inequality \cite{songchen,chen}, but suffices for actual correction ranks without field restrictions.
+\end{lemma}
+\begin{proof}
+For nonzero tensor select $r_A$ actual $A$ columns as a factor basis, each ordinary slice of rank at most $r_B$ because it is a submatrix of $B$ fixing the other two labels. The opposite factors are linear combinations of $r_A$ actual evaluation slices of rank at most $r_B$ by the invertible evaluation minor. Each $C$ product has rank at most $r_Ar_B^2$ (up to ordinary transpose/reordering), and summing yields the bound. Zero rank in either cut implies the zero tensor.
+\end{proof}
+
+\begin{lemma}[Rank-one pure capacity]\label{lem:capacity}
+For a finite family of nonzero rank-one square matrices whose strictly off-diagonal projections span dimension $f$, the joint column carrier of its non-diagonal members has dimension at most $5f$. The same holds on the row side.
+\end{lemma}
+\begin{proof}
+Choose $f$ actual matrices with off-diagonal basis, and let $U,V$ be their column/row carriers, each dimension at most $f$. Subtract a fixed basis combination from each family member $R$ to write $R=S_R+D_R$ with $S_R\in U\otimes V$ and $D_R$ diagonal. Mark axes lying in $U$ and all nonzero projected axes in $\F^I/U$ proportional to another projected distinct axis. At most $2\dim U$ axes are marked: for each proportionality class of size $k\ge2$, its coordinate span contributes $k-1$ independent kernel directions; classes and zero axes have disjoint supports. Similarly mark at most $2\dim V$, giving union $Z$ of size at most $4f$. If $D_R$ has a nonzero position at $j\notin Z$, rank one of the quotient projection of $R$ forces all other active diagonal axes to belong to $U$; transposition forces them into $V$. Thus $R=\lambda E_{jj}+S'$ where $\lambda\ne0$ and $S'\in U\otimes V$. Both column and row carriers of the two parts are disjoint, so ranks add; rank one implies $S'=0$. Consequently nonpure family members have $D_R$ supported on $Z$ and column carrier in $U+\F^Z$, dimension at most $5f$.
+\end{proof}
+
+\begin{lemma}[Disjoint-ID completion]\label{lem:completion}
+For a square ordinary matrix whose every disjoint-label row/column submatrix has rank at most $K$, its off-diagonal entries admit a completion of rank at most $3K$ (only diagonal entries may change). The rectangular one-ID version, with distinct row and column labels, holds as well.
+
+Suppose instead rows are ordered pairs of labels in a fixed product zone and columns anchor IDs, with at most one actual label per ID per zone in each endpoint. A row attaches the zero, one or two anchor IDs of its endpoints. If every submatrix with column IDs avoiding all its row-attached IDs has rank at most $K$, there is a rank-$\le3K+6K^2$ completion agreeing with all entries at nonattached IDs.
+\end{lemma}
+\begin{proof}
+Choose an admissible maximal rank $j\le K$ submatrix and an invertible minor. In the one-ID case rows and cols of the minor have disjoint IDs. On rows avoiding the pivot column IDs, columns avoiding pivot row IDs, every required entry is given by rank-$j$ Schur interpolation (the bordered minor stays admissible). Fill free entries there by the same formula; remaining pivot-ID row and column strips each cost at most $j$. If $j=0$ all required entries are zero.
+
+For two IDs, the minor's pivot column set $J$ has size $j$ and the union $I_0$ of row IDs has size at most $2j$, disjoint from $J$. On rows whose attached set avoids $J$, interpolate as above on columns outside $I_0$; the other columns cost at most $2j$. The remaining rows partition into at most $2j$ strips with a chosen endpoint of a specified ID in $J$. In one strip that actual endpoint is fixed, the other label varies injectively. Fill the fixed-ID column arbitrarily (zero); the rest is the rectangular one-ID problem with the same bound $K$. Thus the strip costs at most $3K$, and total cost is at most $3j+6jK\le3K+6K^2$.
+\end{proof}
+
+\section{Selected matching from one receiving gap}
+
+\begin{proposition}[One-sided selected transfer]\label{prop:selected}
+For $t>0$ and $g=h_A-t$, provided $t$ exceeds a bound depending only on $g$, a small coordinate-fixing transformation and actual tensor corrections with bounded ranks in $A$ and $B$ produce a full tensor with a genuine restored positive selection whose entire selected rectangle is literal matching. The losses in $\Delta_A$ and selected surplus, increase in $h_A$, and discarded matching counts depend only on $g$. The resulting matching has size at most $t+g$. All operations may be over a field extension; the original rank and pairing data are invariant under that extension. There is no control of $C$.
+\end{proposition}
+\begin{proof}
+Let $b=b(g)$ as in Lemma~\ref{lem:carrier}, and let $r$ be the selected $A$ rank. Fix a full-nonzero outer vector $x_0$ over a function field. The selected inner pure space has dimension at least $t$ by \eqref{eq:projectionidentity}. Any matrix in that space can be represented as a linear combination of the actual selected blocks $B_{ik}$. Match its diagonal outer coefficients by $x_{0,i}y_i$; the difference from a contraction $M(x_0,y)$ lies in the selected mixed-row span of dimension at most $b$. Therefore the image of the linear contraction in $y$ intersects the inner pure diagonal space in dimension at least $t-b$. If $t>b$, choose in this intersection a diagonal matrix $D_0$ which is a generic combination of a basis, hence nonzero on every active coordinate. Write $D_0=M(x_0,y_0)$, with support $J\subset Q$, $d_0=|J|$; then $t-b\le d_0\le r\le t+g$. The function field accommodates finite base fields, and ranks and actual intersections are unchanged under scalar extension.
+
+Both inner single-mode carriers contain $\F^J$, because $D_0$ is an actual contraction. Each has dimension at most $t+b$, so choose a complement to $\F^J$ in it of dimension at most $2b$. Its projection into coordinates outside $J$ is injective; select a coordinate set of that dimension on which it projects isomorphically. The quotient map subtracting the unique complement-vector agreeing on those coordinates fixes all unaffected axes and sends the carrier onto $\F^J$. Implement in slots 2,4, extend by identity outside $Q$, and delete the union of the affected labels in all four output slots. At most $4b$ labels are sacrificed, all outside $J$. The new selected tensor lives on $J$ in the two inner slots; the diagonal reference survives unchanged. Its $A$ rank $r_1\le r$, $d_0\le r_1$. Its $B$ mixed-inner-column rank $f_1\le b+4b$: old mixed columns span at most $b$, and every old pure label except the sacrificed ones remains pure.
+
+In a rank-$r_1$ receiving factorization of this tensor write again $M(x,y)=X(x)Y(y)^T$. The reference $D_0=X(x_0)Y(y_0)^T$ is invertible on $J$. The latent projector $\Pi=Y(y_0)^T D_0^{-1}X(x_0)$ has rank $d_0$ and is idempotent. Thus the actual tensor identity is
+\[
+ M(x,y)=U(x)D_0^{-1}V(y)+R(x,y),\quad
+ U(x)=X(x)Y(y_0)^T,\quad V(y)=X(x_0)Y(y)^T,
+\]
+where $R=X(x)(1-\Pi)Y(y)^T$ has $A$ rank at most $s=r_1-d_0\le g+b$. The off-diagonal parts of the coefficient matrices of each of $U,V$ lie in the actual selected off-diagonal span of dimension $f_1$. Thus all coefficient vectors in outer label space of the off-diagonal coordinate linear forms of $U$ span a space of dimension at most $f_1$, and likewise for $V$ (ordinary matrix row/column rank). Quotient the first and third slots by these respective spans, using actual coordinate complements fixing all but $f_1$ labels each within $P$. Extend by identity outside $P$ and common-delete their affected labels. These maps annihilate every off-diagonal coefficient vector. The actual main tensor becomes
+\begin{equation}\label{eq:mainaxis}
+ \sum_{j\in J} C_j\otimes E_{jj}
+\end{equation}
+in original outer/inner pair groups, each outer matrix $C_j$ of rank at most one (product of the two diagonal linear forms and a scalar inverse reference diagonal). The actual remainder still has $A$ rank at most $s$. Its $B$ mixed-inner-column rank is at most $f_1$, since the main is entirely inner diagonal and further outer maps do not increase those ranks. Lemma~\ref{lem:lift} bounds remainder $B$ rank by $f_1+(f_1+1)s$. No other cut is used.
+
+Apply the same four quotient maps and common deletion to the full tensor. They preserve the three zones $P,Q,I\setminus(P\cup Q)$ separately, so no coefficient from outside the original selected product enters it. The union of affected labels has size at most $4b+2f_1$. Lemma~\ref{lem:loss} tracks true full $\Delta_A$, $h_A$ and restores actual selection subsets with surplus loss at most twice this count. Zero-extend the actual remainder from the entire transformed selected product and subtract it from the full tensor. This uses one tensor correction of bounded $A,B$ ranks, not separate approximations for the two cuts. By Lemma~\ref{lem:loss}, one restores further genuine selection subsets with another gap-only surplus loss; full defect loss and mixed-rank increase bounded similarly. Assume the resulting surplus $t_1$ remains positive, which holds if initial $t$ exceeds the sum of these gap-only losses.
+
+On this new genuine selection, the exact tensor is the restriction of \eqref{eq:mainaxis}. Its nonzero rank-one outer pieces number $n\le d_0$. Its actual pure outer diagonal supply in their span has dimension at least $t_1$ by \eqref{eq:projectionidentity}; thus their off-diagonal span dimension $f_0\le n-t_1$. By Lemma~\ref{lem:capacity} the nonpure members have joint column carrier dimension at most $5f_0$. The pure diagonal supply forces at least $t_1$ independent coordinate axes into the whole joint carrier. Each remaining pure nonzero rank-one member is a scalar coordinate $E_{ii}$. Hence at least $t_1-5f_0$ DISTINCT outer labels occur among pure pieces. Choose one member for each such label; their original distinct inner labels make a literal matching. All unchosen pieces number at most $6f_0$, each an actual four-factor tensor of rank one in $A,B$. Remove those pieces by one further full tensor correction (zero-extension of their selected product), and restore genuine smaller selections as before. Their exact selected restriction is a literal matching on a subset of the retained pairs. Every cost here depends solely on $g$ because $d_0\le t+g$ and the cumulative deficit $t-t_1$ is bounded by $g$ alone. All bounds are explicit sums and products of the displayed quantities.
+\end{proof}
+
+\section{Full one-sided double rectangle}
+
+We now enlarge the selected shape in the full tensor, without using a second receiver rank.
+
+\begin{proposition}[Full canonical transfer]\label{prop:canonical}
+Under the hypotheses of Theorem~\ref{thm:main}, for $t$ greater than a bound depending only on $g$ there is an actual full transformed tensor $T^*$, perhaps over the common extension above, with surviving zones $P,Q,O$ and the SAME exact literal matching of size $m$ on both rectangles
+\begin{equation}\label{eq:rectangles}
+ (P\cup O)\times Q\times(P\cup O)\times Q,\qquad
+ P\times(Q\cup O)\times P\times(Q\cup O).
+\end{equation}
+There are genuine restored $P_*\subset P,Q_*\subset Q$ of positive surplus $t_*\ge t-L(g)$, with $m\ge t_*$, such that
+\[
+ \Delta_A(T^*)\ge\Delta_A(T)-L(g),\qquad
+ h_A(T^*)\le t+g+B(g)
+\]
+for nonnegative gap-only bounds $L,B$.
+\end{proposition}
+\begin{proof}
+After Proposition~\ref{prop:selected}, call the exact selected sets $P,Q$, surplus $t_0>0$ and matching size $m_0$. Write the matched pairs $(p_a,q_a)$ with weights $v_a\ne0$. Equation~\eqref{eq:projectionidentity} now gives full selected mixed spans $e_P,f_Q\le\eta_0=m_0-t_0$. In particular $\eta_0$ and $h_A-m_0$ are bounded by the original gap, and $m_0\le t+g$.
+
+Keep all selected inner labels $Q$ and enlarge outer labels to $R=I\setminus Q=P\cup O$. Its actual $A$ rank is $m_0+d$, with $d\le h_A-m_0$. Write $G_{jl}$ for the outer matrix at inner pair $j,l$. Their mixed span ($j\ne l$) has dimension $f\le f_Q$. The matching $A$ pivots give a true Schur factorization $U\diag(v_a^{-1})V+Z$ with residual rank $d$. Its factor entries are
+$U[(i,j),a]=G_{j,q_a}[i,p_a]$, $V[a,(k,l)]=G_{q_a,l}[p_a,k]$.
+For any mixed $j,l$, the ordinary matrix $G_{jl}[R,P_0]$ (where $P_0$ is the matched outer set) has $A$ columns $(p_a,l)$, all selected nonpivots except possibly one. Deleting that col gives rank at most $d$, because the selected nonpivot has zero interaction with every matching pivot. Thus this ordinary matrix has rank at most $d+1$. Similarly $G_{jl}[P_0,R]$ has rank at most $d+1$ by deleting one matching row. Choose $f$ actual mixed matrices as a basis. These restricted column/row carriers $L_1,L_3\subset\F^R$ have dimensions at most $f(d+1)$ each and contain every off-axis inner pivot coefficient vector.
+
+Quotient the outer slots by these spaces via actual coordinate complements. To preserve zones, enlarge each space to the sum of its projections on $P$ and $O$, at most doubling dimension, and take complements in each zone. Extend by identity on $Q$. With $E_R$ the union of affected labels, further restrict both output outer slots to $R\setminus E_R$. Every off-axis inner pivot vector is now zero. Hence the actual projected enlarged tensor equals $\sum_a C_a\otimes E_{q_aq_a}+Z'$, with ordinary outer $C_a$ of rank at most one and $\rank_A Z'\le d$. Its $B$ mixed-inner-column rank is at most $f_Q$ (only outer maps were applied, and the main is inner diagonal). By Lemma~\ref{lem:lift}, $\rank_B Z'\le K_B=f_Q+(f_Q+1)d$.
+
+The original $q$ selected constant inner columns are genuinely independent. Their span of full outer vectors meets the original pure outer space in dimension at least $a+q-k_B$, and projection to $P$ loses at most $a-p$. Thus its projection into the enlarged outer rectangle gives diagonal supply at least $t_0$. Narrow these pure vectors to zero on $E_R$ (loss at most $|E_R|$); the quotient fixes their remaining axes exactly. The projected enlarged tensor has pure supply at least $t_0-|E_R|$, and subtracting the rank-$K_B$ remainder leaves supply $n_0\ge\max(0,t_0-|E_R|-K_B)$ in the span of the $C_a$. Their off-diagonal dimension at most $f_0=m_0-n_0\le\eta_0+|E_R|+K_B$. Lemma~\ref{lem:capacity} therefore yields at least $m_0-6f_0$ actual distinct pure outer labels among the rank-one pieces. Move unchosen pieces (each rank at most one in both $A,B$) to the remainder.
+
+Most such pure pieces are at their ORIGINAL paired outer label. Indeed the unprojected outer pivot column on old matched rows is $v_a e_{p_a}$. The projected column differs on unaffected output rows by a rank-$\le\dim L_1$ matrix (linear quotient correction). The distinct pure representative columns are nonzero scalar multiples of distinct $e_{i_a}$. Discard $p_a\in E_R$ first. For the remaining misassigned columns $i_a\ne p_a$, the correction submatrix on their old rows and corresponding columns has nonzero diagonal $-v_a$, and at most one possible offdiag per row/col. Its graph of incidences has max degree two; greedily selecting an independent set of at least a third of the vertices gives a diagonal nonsingular submatrix. Thus at most $3\dim L_1$ further labels are misassigned. Move them to the remainder. The enlarged rectangle has literal matching on old paired labels plus one actual remainder, both $A,B$ ranks and discarded count bounded solely by the original gap.
+
+Repeat the argument after interchanging slots 1,2 and 3,4 and zones $P,Q$, which preserves $A$ rank and interchanges origin row/column roles. It now keeps ALL selected outer labels and enlarges the inner rectangle. The carrier spaces can again be made zone-preserving. Apply all four actual quotient maps to the SAME full tensor and delete their common affected label union $E$. By Lemma~\ref{lem:loss}, actual defect and surplus loss at most $2|E|$, mixed increase at most $2|E|$. Because of zone preservation, both enlarged identities commute with the other two maps and their common restriction; an old matching term with labels outside $E$ is fixed, and at most $|E|$ affected terms may be transferred to the remainders, each of $A,B$ rank at most one after local maps.
+
+On the actual central overlap the difference of the two literal matchings equals a difference of their actual residuals. Its $A$ rank is exactly the number of differing weights, allowing weight zero for an absent term, because the pair pivots are all distinct along the old matching. Hence only boundedly many pairs differ. Drop them from both matchings, absorb them into the residuals. The remaining common matching $M$ agrees exactly in weights and labels; the two residuals agree on overlap. Subtract the single actual correction obtained by zero-extending both residuals and subtracting their common overlap extension once. Inclusion-exclusion on the independent slot products makes the two rectangles exactly $M$ in the SAME full tensor. Both correction ranks in $A,B$ are bounded by the sum of the three actual residual rank bounds. Restore genuine selection subsets within the surviving zones using Lemma~\ref{lem:loss}. With NEW full matching count $m=|\supp M|$ and selected retained count $m_*$, Lemma~\ref{lem:axis} gives $m\ge m_*\ge t_*>0$. All actual coordinate sacrifices, full defect/surplus losses and $h_A$ increases have been bounded solely by original $g$. The other crossed rank is unrestricted throughout.
+\end{proof}
+
+\section{Canonical one-sided detection and pivot budgets}
+
+In the canonical model of Proposition~\ref{prop:canonical}, let $P_0,Q_0$ denote all matched labels, $P_1=P_*\setminus P_0$, $Q_1=Q_*\setminus Q_0$ the genuinely inactive selected labels. Put
+\[
+ \eta=m_*-t_*,\qquad
+ \xi_P=|P_*\cap P_0|-t_*,\quad
+ \xi_Q=|Q_*\cap Q_0|-t_*,\qquad d=h_A-m.
+\]
+All are nonnegative, and bounded in terms of the original gap, since $t_*\le m_*\le m\le h_A$ and the matching size bounds the selected intersections.
+
+\begin{lemma}[Actual full origin detection]\label{lem:detection}
+The full mixed $B$ rows whose two outer labels lie outside $Q$ have total rank at most $\eta$; similarly mixed columns whose labels both lie outside $P$. Detection of the full mixed-row space on just the constant $Q_1$ columns has kernel dimension at most $\xi_Q$, and of the full mixed-column space on the constant $P_1$ rows at most $\xi_P$.
+\end{lemma}
+\begin{proof}
+In a full rank factorization of $B$, the selected constant row span of dimension $p_*$ is disjoint from the full mixed-row span by Lemma~\ref{lem:projection}. The annihilator of the $q_*$ selected constant columns has dimension $p_*-t_*$. It contains a $p_*-m_*$-dimensional part of that selected row span, because the selected constant block is actual matching of rank $m_*$. Thus its intersection with the full mixed-row span has dimension at most $m_*-t_*=\eta$. Mixed outer rows with both labels outside $Q$ annihilate all those columns by \eqref{eq:rectangles}. The dual argument gives the column bound. For detection on only $Q_1$, all $p_*$ selected rows annihilate its constants, because they are unmatched. The annihilator dimension is $k_B-|Q_1|=p_*+\xi_Q$, hence the intersection with mixed span has dimension at most $\xi_Q$. Dual for $P_1$.
+\end{proof}
+
+Use the full actual mixed $A$ Schur formula
+\[
+ H_A=U\diag(v_a^{-1})V+Z,\qquad \rank Z=d
+\]
+on the $m$ matching pivots; each aligned nonpivot in either rectangle pair set annihilates all opposite pivots. We record three ordinary bounds that only use $A$ and Lemma~\ref{lem:detection}.
+
+\begin{lemma}[One-sided anchor and pivot bounds]\label{lem:anchor}
+Set $K_0=\eta^2(d+2)^2$, $L_0=3K_0+6K_0^2$, $M_0=d+2L_0$, $K=\eta+(\eta+1)d$,
+\[
+ s_P=K+\xi_P,\quad s_Q=K+\xi_Q,\quad
+ L_P=(s_P+\eta)^2(d+2)^2,\quad L_Q=(s_Q+\eta)^2(d+2)^2.
+\]
+The following hold.
+\begin{enumerate}[label=(\alph*)]
+\item On any nonreversed row zone $X\times Y\ne Q\times P$ the mixed pivot stack $U$ admits a rank-$\le L_0$ correction leaving each anchor column supported only on row pairs attached to that anchor; dually for $V$. For rows with no attached anchors, their original stack rank is at most $K_0$. If label sets $X,Y$ each in one zone have no common attached IDs, the $A$ mixed block on $X^2\times Y^2$ has rank at most $M_0$.
+\item The full actual mixed $B$ columns $(j,q)$ for $j\in P\setminus P_1,q\in Q$ have total rank at most $s_P$. The symmetric mixed row span on $P\times(Q\setminus Q_1)$ has rank at most $s_Q$; both orientations hold. Adding the respective exterior $O$ pairs costs at most $\eta$.
+\item The actual independent tensor on $(P\cup O)\times((P\setminus P_1)\cup O)\times(P\cup O)\times Q_0$ has full $A$ rank at most $L_P$, and its outer/inner-exchanged counterpart at most $L_Q$. In particular these bound the $U$ stack on $(P\setminus P_1)^2$ and $V$ on $(Q\setminus Q_1)^2$, and together with inactive-label strips,
+\[
+ \rank E^{\rm piv},\rank F^{\rm piv}\le L=L_P+L_Q+2K_0 ,
+\]
+where every actual constant label is included.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Attach one ID to the two actually matched labels $p_a,q_a$; unmatched labels have none. In a nonreversed zone take a row subset and IDs disjoint from all its attached IDs. Let the coordinate projections of the row pairs be $I_1,I_2$ and the anchor label sets be $P_D,Q_D$. The actual independent tensor on $I_1\times I_2\times P_D\times Q_D$ has $B$ rank at most $\eta$: since not reversed, either its outer pairs are distinct outside $Q$ or its inner pairs distinct outside $P$. Each ordinary $B$-pair slice has rank at most $d+2$: remove one possible constant $A$ row and one possible matched $A$ column; all other columns are actual aligned central nonpivots. Restore two stripes. Lemma~\ref{lem:slicelift} gives full $A$ rank at most $K_0$, including any constant rows. Hence the actual disjoint-ID submatrix of the pivot stack has that rank bound. Lemma~\ref{lem:completion} proves (a). For the last part of (a), after the two corrections the pivot product on the specified mixed submatrix is zero (no common ID); rank error at most $2L_0$ plus the actual residual $d$.
+
+For (b), the full detection matrix of those columns on $P_1$ constants is a submatrix of the actual tensor $P_1\times(P\setminus P_1)\times P_1\times Q$. Its whole $A$ rank at most $d$: all rows mixed by disjointness, all columns aligned with unmatched outer label so nonpivot. Its $B$ mixed outer-row rank at most $\eta$ by Lemma~\ref{lem:detection}. Lemma~\ref{lem:lift} gives full $B$ rank at most $K$; the detection kernel adds at most $\xi_P$ to the actual full column-span dimension. Add exterior $O$ columns by Lemma~\ref{lem:detection}. Outer/inner interchange and reversal of both original pairs gives all symmetric statements.
+
+For (c), the stated product has full $B$ rank at most $s_P+\eta$ by (b). Each ordinary $B$ slice has rank at most $d+2$: the $A$ column pair $(k,q_a)$ is in the exact outer rectangle, and the one possible matching column and one possible constant row can be removed as in (a). Lemma~\ref{lem:slicelift} gives the asserted full bound, and the exchanged/backwards products likewise. For the $E^{\rm piv}$ constant label rows in $(P\setminus P_1)\cup O$ and $Q\setminus Q_1$ this is an actual submatrix of one of the two products. For constant labels in $P_1$, use the actual tensor $P_1^2\times P_0\times Q_0$ of $B$ rank at most $\eta$; the identical slice bound includes constants, so $A$ rank at most $K_0$. The exchanged case handles $Q_1$. Sum the row blocks; reverse both pairs for $F^{\rm piv}$. No diagonal extraction of a matrix from different coordinates is used.
+\end{proof}
+
+\begin{lemma}[Raw nuisance completion]\label{lem:raw}
+Apart from the two raw rectangles $P_1\times Q_1$ and $Q_1\times P_1$, the full off-diagonal constant block $D[u,v]=T_{u,u,v,v}$ has an ordinary completion of rank at most
+\[
+ F_0=13R_0+2(R_P+R_Q),\quad
+ R_0=\eta^2(M_0+2)^2,\quad R_P=s_P^2(d+L_P+2)^2,\quad
+ R_Q=s_Q^2(d+L_Q+2)^2.
+\]
+Only TRUE same-label diagonals may differ from their actual entries.
+\end{lemma}
+\begin{proof}
+For two disjoint label sets within one zone, or in different zones with one $O$, their anchor IDs are disjoint. The product $X^2\times Y^2$ has $B$ rank at most $\eta$ (either outer pairs outside $Q$ or inner pairs outside $P$), and $A$ mixed rank at most $M_0$ by Lemma~\ref{lem:anchor}(a). Lift by Lemma~\ref{lem:slicelift} to full $A$ rank $R_0$. The raw $D[X,Y]$ is an actual submatrix, so has that bound. Complete each same-zone square using Lemma~\ref{lem:completion}, cost $3R_0$, and retain each of the four cross-zone $O$ rectangles, cost $R_0$ each.
+
+For the $P\times Q$ rectangle outside $P_1\times Q_1$, consider first $X=P\setminus P_1,Y=Q$. The full independent product $X^2\times Y^2$ has $B$ rank at most $s_P$ by Lemma~\ref{lem:anchor}(b). Its mixed $A$ rank at most $d+L_P$, using the actual whole $U$ stack on those rows from (c). Hence raw $D[X,Y]$ has rank at most $R_P$. Next take $X=P_1,Y=Q\setminus Q_1$ and use $s_Q$ on outer rows and $L_Q$ on the $V$ stack, giving $R_Q$. Reverse both original pairs for $Q\times P$. This covers all matched raw entries with their actual values, not free entries at paired anchors. The stated bound follows by zero extension and addition.
+\end{proof}
+
+\section{Actual three-one zone cleanup}
+
+The two remaining raw rectangles need not individually have small rank. We instead arrange exact inactive detection before bounding their induced map.
+
+\begin{lemma}[Four actual cleanup corrections]\label{lem:cleanup}
+There is a single actual tensor correction on the four pairwise disjoint products
+\[
+ \begin{array}{cc}
+ P_1\times Q_1\times Q_1\times Q_1,&
+ P_1\times P_1\times P_1\times Q_1,\\
+ Q_1\times Q_1\times P_1\times Q_1,&
+ P_1\times Q_1\times P_1\times P_1
+ \end{array}
+\]
+of $A$ rank at most $K_A^c=4d$ and $B$ rank at most
+$K_B^c=4d^2(\eta+1)^2$. For the cleaned tensor $T^c$:
+\begin{enumerate}[label=(\alph*)]
+\item Both exact rectangles, the whole raw $D$, and every matching pivot row/column (including constant interactions) are unchanged.
+\item Detecting its $B$ row $(p,q)$, $p\in P_1,q\in Q_1$, on $Q_1$ constant columns gives only the possible nonzero coordinate $q$, equal to $F^c[(p,q),q]$. Detecting column $(p,q)$ on $P_1$ gives only $p$, equal to $E^c[p,(p,q)]$. Row $(q,p)$ and column $(q,p)$ similarly give only $q$ and $p$, equal to $E^c[q,(p,q)]$ and $F^c[(p,q),p]$ respectively. The full cleaned detection kernels grow by at most $2K_B^c$ from Lemma~\ref{lem:detection}.
+\item Except at a set of at most $N=4(\eta+d^2(\eta+1)^2)$ actual labels in $P_1\cup Q_1$, the full aligned inactive E/F interactions at such constant labels are supported only at their own pair labels $p,q$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+On the first product $X=P_1\times Q_1\times Q_1\times Q_1$, all $A$ rows $(p,j)$ are inactive aligned nonpivots, so its entire mixed-column block (cols $(k,l)$, $k\ne l$) has rank $s\le d$. Its $B$ mixed inner columns have rank at most $\eta$. Choose $s$ ACTUAL mixed-column basis vectors; their ordinary matrices $U_a[p,j]$ at fixed $(k,l)$ each have rank at most $\eta+1$: for $j\ne l$ the same ordinary matrix is a $B$ submatrix on mixed inner cols $(j,l)$, restoring $j=l$ costs one. Choose $s$ actual $(p,j)$ evaluation coordinates giving an invertible basis minor. The entire matrix slice on $(k,l)$ at such a coordinate (including the constant column positions $k=l$) has ordinary rank at most $\eta+1$ by removing the one col $l=j$, because the remaining $B$ inner pairs are mixed. Apply the same inverse evaluation matrix to these ENTIRE slices; the resulting coefficient matrices $V_a[k,l]$ have rank at most $s(\eta+1)$, and the actual tensor correction $\sum_a U_a\otimes V_a$ agrees on every actual $A$ mixed col of $X$. Its $A$ rank at most $s$, its $B$ rank at most $s^2(\eta+1)^2$. Subtract it, leaving exactly support $k=l$ on this product.
+
+On $Y=P_1\times P_1\times P_1\times Q_1$ use $A$ mixed rows instead (columns $(k,q)$ all inactive aligned nonpivots) and $B$ mixed outer rows of rank at most $\eta$. For fixed mixed $A$ row $(i,j)$ the slice on $(k,q)$, deleting $k=i$, has rank at most $\eta$, and for fixed $A$ col $(k,q)$ delete $i=k$ in the whole slice of $(i,j)$, same bound. Exactly the same evaluation-basis argument completes all constant-row coefficients. Subtract the single correction, leaving support $i=j$. Reverse both original pairs for the third and fourth products. All four products have distinct zone sequences and contain no matched labels. Each lies outside both canonical rectangles and contains one cross-zone $A$ pair, so contains no raw $D$ cell. Their corrections are actual tensors on disjoint products, yielding (a) and the combined rank counts.
+
+In $X$ the test entry $T^c_{p,z,q,z}$ is zero unless $q=z$ and then equals the claimed actual $F$ coefficient. In $Y$ the test $T^c_{z,p,z,q}$ is zero unless $z=p$ and then the claimed actual $E$ coefficient. Reversed products give the other orientation. Full mixed-row/column ranks and their detected-submatrix ranks each change by at most $K_B^c$ under the actual cleaning correction, so the kernel (their rank difference) grows by at most $2K_B^c$ even without restoring selection independence.
+
+If some $F^c[(p,j),z]$ is nonzero on $X$ with $z\in Q_1$, $j\ne z$, choose one such $j$. The corresponding nonzero mixed inner $B$ column $(j,z)$ in the cleaned $X$ has support ONLY on outer $k=z$, since $k=l$ enforced. Distinct such $z$ give independent columns. Their rank is at most $\eta+d^2(\eta+1)^2$, the original mixed-inner rank plus the cleaning rank. Thus only that many labels $z$ can be exceptional. On $Y$, $E^c[z,(p,q)]$ with $z\ne p$ gives a mixed outer row $(z,p)$ supported only on inner $j=z$ since $i=j$ enforced, counting independent rows instead. Reverse both products and sum the four bounds. This is a count of actual labels, not a bound on an extracted diagonal rank.
+\end{proof}
+
+For constant labels outside $P_1\cup Q_1$, we also need exterior leakage. Take $Z_0$ in any one zone outside these sets. The independent tensor $Z_0\times Z_0\times P_1\times Q_1$ has full $B$ rank at most $\eta$ by Lemma~\ref{lem:detection}: either mixed outer pairs both outside $Q$, or mixed inner pairs both outside $P$. Its $A$ mixed rows have rank at most $d$ because all cols $(p,q)$ are inactive nonpivots. Every actual $B$-pair slice needs only one deletion (the constant $A$ row position) to give rank at most $d$, so full $A$ rank at most $\eta^2(d+1)^2$. The cleaning does not touch these exterior products. Summing the three zone blocks shows
+\begin{equation}\label{eq:exterior}
+ \rank E^c[ I\setminus(P_1\cup Q_1),P_1\times Q_1]\le L_{\rm ext}=3\eta^2(d+1)^2
+\end{equation}
+and symmetrically for $F^c$. This bounds an actual leakage submatrix supported ONLY on exterior constant labels; removal of its zero extension will not change the actual witness coefficients inside the inactive sets.
+
+\section{The negative canonical budget}
+
+\begin{proposition}[Canonical one-sided stability]\label{prop:negative}
+In the canonical model \eqref{eq:rectangles}, with genuine selected data as above, there is a bound depending solely on $\eta,\xi_P,\xi_Q,d$ such that
+\[
+ \boxed{\Delta_A(T)\le -m+F(\eta,\xi_P,\xi_Q,d).}
+\]
+In particular no rank of $C$ enters this bound.
+\end{proposition}
+\begin{proof}
+Lemma~\ref{lem:cleanup} gives $\Delta_A(T^c)\ge\Delta_A(T)-3K_A^c$ by Lemma~\ref{lem:loss}. Its actual matching pivots and their full E/F interactions are unchanged, hence remain bounded by $L$ from Lemma~\ref{lem:anchor}. Eliminate those $m$ mixed pivots. The actual full residual has defect $\Delta_A(T^c)+m$ by Lemma~\ref{lem:schur}, with mixed rank at most $d+K_A^c$. Apply the true disjoint coordinate selection of Lemma~\ref{lem:matroid}: restrict constant labels to $I',J'$ on the respective sides (disjoint), keep all remaining mixed coordinates. This actual projected residual has zero weighted pairing and defect at least $\Delta_A(T^c)+m$.
+
+In this ORDINARY projected matrix, not in the original tensor, undo the matching Schur corrections to the constant block and the two constant/mixed blocks. Each has rank at most $L$, using the full actual pivot E/F interactions on one side of the product with inverse matching pivot. Restore raw $D$ and actual $E^c,F^c$ at all nonpivot positions; set the residual mixed block zero, rank cost at most $d+K_A^c$. The total rank perturbation costs at most $3L+d+K_A^c$. Delete the exceptional constant labels from Lemma~\ref{lem:cleanup}(c) on both sides, costing rank at most $2N$ by zero extension. Finally subtract ONLY the exterior leakage matrices of \eqref{eq:exterior} on aligned inactive pairs (and its symmetric $F$ version). Cost at most $2L_{\rm ext}$; no entry at an inactive constant witness label is changed. These are ordinary matrix perturbations on already DISJOINT constant label sets, so pairing remains zero and defect decreases by at most three times their combined ranks. We have obtained a zero mixed-block matrix $W''$ whose constant block is actual raw $D$ on surviving disjoint labels $I',J'$; for every aligned inactive pair $(p,q)$, its nonpivot $E$ column and $F$ row are supported only at their respective labels $p,q$ on the retained constant sets, with actual cleaned coefficients there.
+
+Let $S_U\subset I'$ be the labels whose axes lie in the image of this $E$, and $S_V\subset J'$ those whose axes lie in the rowspace of $F$. The defect of $W''$ equals its induced constant rank, by Lemma~\ref{lem:schur}. That induced map kills rows $S_U$ and has domain zero on cols $S_V$. Let $I''=I'\setminus S_U$, $J''=J'\setminus S_V$. The nuisance completion of Lemma~\ref{lem:raw} contributes at most $F_0$ to this induced rank: its only free positions were actual same-label diagonals and these disjoint selections contain none.
+
+Consider the retained raw $P_1\times Q_1$ rectangle on $X'=I''\cap P_1,Y'=J''\cap Q_1$. For any $p\in X',q\in Y'$ the corresponding $F$ row of the pair $(p,q)$ has only possible retained support $q$ (since $p\notin J'$). If that actual coefficient $F^c[(p,q),q]$ were nonzero, $q$ would be in $S_V$. Therefore it is zero. Lemma~\ref{lem:cleanup}(b) says the whole actual $B$ mixed row $(p,q)$ has ZERO tests on all $Q_1$ constants. It lies in the actual cleaned detection kernel of dimension at most $s_{\rm rem}=\xi_Q+2K_B^c$. This holds for ALL retained row label pairs $p,q$, not just nonzero raw switches. Hence the full actual independent tensor on $(X')^2\times(Y')^2$ has origin rank at most $s_{\rm rem}$. It was NOT touched by any three-one cleanup since each original zone here occurs twice. Its mixed $A$ rank is thus bounded in the original tensor by $d+K_0$, because all its $U$ row pairs are truly inactive and hence have no attached anchors (Lemma~\ref{lem:anchor}(a)). The actual slice-basis lift gives full $A$ rank, and thus raw rectangle rank, at most
+\[
+ R_{\rm rem}=s_{\rm rem}^2(d+K_0+2)^2 .
+\]
+On the opposite retained rectangle $q\in I''\cap Q_1,p\in J''\cap P_1$ the $E$ column of aligned pair $(p,q)$ has only possible retained support $q$. A nonzero actual coefficient there would put $q$ in $S_U$, so it vanishes. This is the sole possible full row $(q,p)$ test on $Q_1$ by the reversed correction; the same detection-kernel and actual independent-product rank bound applies. Both remaining raw rectangles therefore contribute at most $2R_{\rm rem}$ to the induced rank. Additional restrictions and quotients cannot raise that rank.
+
+Combining the actual tensor cleaning loss, exact matching Schur/pairing projection, and the explicit ordinary matrix perturbations yields
+\[
+ \Delta_A(T)+m\le
+ 3K_A^c+3(3L+d+K_A^c)+6N+6L_{\rm ext}+F_0+2R_{\rm rem}.
+\]
+Every expression on the right was defined solely by $\eta,\xi_P,\xi_Q,d$ and is independent of $m$ or the other receiver. This is the asserted $F$.
+\end{proof}
+
+\section{Canonical third-origin replacement and preliminary bound}
+
+We return to the original canonical tensor of Proposition~\ref{prop:canonical}, \emph{before} the three-one cleanup or any ordinary Schur perturbations used in Proposition~\ref{prop:negative}. Our goal is now to bound genuine selections in $C$, without any compatibility with $P,Q$. Keep the full zones $P,Q,O$, matching pivots, actual detection data and notation of Lemmas~\ref{lem:detection}--\ref{lem:anchor}.
+
+\begin{proposition}[Canonical third-origin bound]\label{prop:third}
+For every pair of disjoint genuine coordinate-independent selections $R,S$ in the actual $C$ pure intersections, their surplus satisfies
+\[
+ |R|+|S|-k_C\le 2d+7R_0+(s_P+s_Q)(d+1)+4K_C,
+ \qquad K_C=R_0^2\eta^2,
+\]
+where $R_0=\eta^2(d+2L_0+2)^2$. In particular the bound depends only on the four canonical gap parameters, not the matching size or any rank of $C$.
+\end{proposition}
+\begin{proof}
+Write $R_X=R\cap X$ and $S_Y=S\cap Y$ for $X,Y\in\{P,Q,O\}$. We use pieces of the actual tensor, not independently chosen approximations.
+
+\paragraph{Seven noncrossed products.} For $(X,Y)$ other than $(P,Q),(Q,P)$ consider the independent-slot restriction
+\[
+ T_{XY}=T|_{R_X\times S_Y\times S_Y\times R_X}.
+\]
+Every original $B$ pair in this product is mixed since $R\cap S=\varnothing$. Either both zones are outside $Q$, hence the full mixed outer rows are in the bounded span of Lemma~\ref{lem:detection}, or both are outside $P$, with the corresponding inner-col bound. These cases cover all seven products, so $\rank W_B(T_{XY})\le\eta$.
+
+The two $A$ pair zones $X\times Y,Y\times X$ are nonreversed, and neither is aligned $P\times Q$. Apply the ordinary pivot-stack completions from Lemma~\ref{lem:anchor}(a) to each zone. Fix a $B$ row $(i_0,k_0)$ of this product, leaving the ordinary matrix on $(j,l)\in S_Y\times R_X$. It is a submatrix of the actual mixed $A$ block on rows $(i_0,j)$, cols $(k_0,l)$. The corrections to its pivot factors change their product by rank at most $2L_0$. In the anchor-confined product, a shared ID must be attached to one of the two fixed labels $i_0,k_0$: the two variable labels $j,l$ cannot have a common present ID. Within the same zone $P$ or $Q$ this follows from distinctness of $R,S$ labels and uniqueness of a matched ID within one zone; if one zone is $O$ it has no matched ID. Thus only at most two ID summands can contribute to the whole corrected product, of rank at most two. Adding the true Schur residual proves ordinary slice rank at most $d+2L_0+2$. Fixing instead a $B$ column $(j_0,l_0)$ leaves varying $(i,k)\in R_X\times S_Y$; the same argument rules out any variable-variable common ID, allowing only the two fixed label IDs. This is the other actual slice orientation. There are no constant $A$ rows or cols in these products, since $R,S$ are disjoint. Lemma~\ref{lem:slicelift} and Lemma~\ref{lem:thirdrank} yield
+\begin{equation}\label{eq:third-noncross}
+ \rank W_A(T_{XY})\le R_0,\qquad \rank W_C(T_{XY})\le K_C.
+\end{equation}
+Here the two-ID completions merely prove ordinary bounds on actual submatrices; we never treat those separate pivot-factor completions as tensor operations.
+
+\paragraph{One linear complement map.} Write $p=|R|,q=|S|$. Choose a complement $\mathcal Z_C$ in the actual full $C$ rowspace to the $p$ selected constant rows, containing ALL mixed rows; it exists by Lemma~\ref{lem:projection}. Then $\dim\mathcal Z_C=k_C-p$. Let $\mathcal V$ be the projection of $V_C$ to $S$, dimension $q$. Choose a \emph{linear} section lifting $v\in\mathcal V$ to an actual pure rowspace diagonal, and extract its selected-row coefficients $c_i(v)$, $i\in R$, in the direct-sum decomposition just chosen. These coefficients depend linearly on $v$. If either selected set is empty the claimed bound is immediate; otherwise extend the field by independent nonzero variables $x_i$ on $R_P\cup R_O$ and $y_i$ on $R_Q$ as needed. For any coefficient vector $c$ define ordinary matrices on inner indices $(j,k)\in S^2$ by
+\begin{align*}
+ N_X(c)[j,k]&=\sum_{i,l\in R_X} (x_i c_l/x_l)\,T_{ijkl}&& (X=P,O),\\
+ N_Q(c)[j,k]&=\sum_{i,l\in R_Q} (c_i y_l/y_i)\,T_{ijkl}.&&
+\end{align*}
+Every within-zone outer coefficient array has diagonal $c_i$ at its own labels, and all cross-zone coefficients are set to zero. Thus the total replacement differs from the original selected constant row combination only by original mixed $C$ rows, which lie in $\mathcal Z_C$. The linear map
+\[
+ \mathcal M(v)=\diag(v)-N_P(c(v))-N_O(c(v))-N_Q(c(v))
+\]
+lands in the projection of $\mathcal Z_C$ to $S^2$, in the inner order $(j,k)$. Consequently $p+q-k_C\le\dim\ker\mathcal M$. These replacements are operations in the SAME actual $C$ rowspace; $P,O$ use the left $A$ contraction and $Q$ the right. They require no shared-label basis adjustment or weight change.
+
+For a noncrossed pair $(X,Y)$ the restriction of $N_X$ to $S_Y^2$ is an outer product-coefficient contraction of $T_{XY}$, so as an ordinary matrix it has rank at most $R_0$ for any $c$, by its actual $A$ factorization. As a LINEAR MAP in $c$, the entire matrix lies in the $C$ rowspace of $T_{XY}$, dimension at most $K_C$. Projecting that image to any diagonal positions gives a map rank at most $K_C$. These are two distinct estimates from \eqref{eq:third-noncross}, not diagonal-extraction claims.
+
+\paragraph{Two aligned contractions and their matched diagonal operators.} Put $J_Q=\{q_a\in S_Q:p_a\in R_P\}$ and $J_P=\{p_a\in S_P:q_a\in R_Q\}$. In the full matching Schur factorization, the $P$ left contraction's row pairs $(i,j)\in R_P\times S_Q$ are aligned P--Q; its pivot columns contribute only on $j\in J_Q$ and the other factor columns have dimension at most $d$. Hence $N_P(c)$ on $(S_Q\setminus J_Q)^2$ has rank at most $d$. For the right contraction $N_Q$ on $S_P^2$, col pairs $(k,l)\in S_P\times R_Q$ are aligned P--Q. Its row carrier outside $J_P$ has dimension at most $d$, giving the same rank on $(S_P\setminus J_P)^2$. These are consequences of the appropriate actual factor on the chosen side of $A$.
+
+We bound the matched diagonal LINEAR MAP independently. For all full mixed $B$ rows $(i,q)$, $i\in R_P,q\in J_Q$, the $Q_1$ detector tests are subentries of
+$R_P\times Q_1\times J_Q\times Q_1$. All $A$ rows are aligned inactive nonpivots and all cols mixed (matched $J_Q$, inactive $Q_1$). Its whole $A$ rank is at most $d$, and its $B$ mixed-inner-column span at most $\eta$. Lemma~\ref{lem:lift} and the detector-kernel bound give full row-span rank at most $s_Q$ for those actual rows. Choose a basis of actual rows $(i_b,k_b)$ from this rectangle, writing $T_{ijkl}=\sum_b f_b(i,k)T_{i_b j k_b l}$ for the full row vectors when $(i,k)\in R_P\times J_Q$. For each basis row, the actual matrix
+$\beta_b[q,l]=T_{i_b q k_b l}$ on $J_Q\times R_P$ has rank at most $d+1$: in $A$ its rows $(i_b,q)$ are aligned, at most one a matching pivot, and its cols $(k_b,l)$ are mixed. All remaining rows come from actual $Z$. Therefore
+\[
+ N_P(c)[q,q]=\sum_b \left(\sum_{i\in R_P}x_i f_b(i,q)\right)
+                            \sum_{l\in R_P}\beta_b[q,l]c_l/x_l
+\]
+for $q\in J_Q$ is a sum of row- and col-scaled matrices of rank at most $d+1$. The linear map $c\mapsto (N_P(c)[q,q])_{q\in J_Q}$ has rank at most $s_Q(d+1)$.
+
+For the other alignment the full $B$ mixed cols $(p,l)$, $p\in J_P,l\in R_Q$, have actual detector tests in $P_1\times J_P\times P_1\times R_Q$. Its $A$ rows mixed, cols aligned inactive nonpivots, full rank at most $d$; the $B$ mixed-outer-row bound $\eta$ and actual $P_1$ detector kernel give full col-span at most $s_P$. Choose basis cols $(j_b,l_b)$ of these actual vectors, with coefficients $f'_b(p,l)$ in their full col expansion. Each ordinary $\alpha_b[p,i]=T_{i j_b p l_b}$ on $J_P\times R_Q$ is a transposed $A$ submatrix on mixed rows $(i,j_b)$ and aligned cols $(p,l_b)$; at most one col pivot since $l_b$ fixed. Its rank at most $d+1$. Substituting in
+$N_Q(c)[p,p]=\sum_b(\sum_{l\in R_Q}y_l f'_b(p,l))\sum_{i\in R_Q}\alpha_b[p,i]c_i/y_i$
+proves matched diagonal operator rank at most $s_P(d+1)$. This explicitly uses the actual right contraction and col detector, rather than assuming tensor symmetry.
+
+\paragraph{Count the true linear kernel.} For every $v\in\ker\mathcal M$, the actual diagonal identity on $(S_Q\setminus J_Q)^2$ gives a diagonal of rank at most $d+2R_0$ by the aligned matrix estimate and the two noncross estimates. The same holds on $(S_P\setminus J_P)^2$, and on $S_O^2$ every contribution is noncross, giving at most $3R_0$. For each projected coordinate subspace of these kernel vectors, take a generic linear combination of a basis over a function-field extension; its actual diagonal rank equals its support size, at least the dimension of that subspace. All the bounds just derived hold over this extension as well. Hence nonmatched projected dimensions sum to at most $2d+7R_0$. On $J_Q$ the matched operator bound and the two noncross map bounds give dimension at most $s_Q(d+1)+2K_C$; on $J_P$ they give $s_P(d+1)+2K_C$. These five disjoint coordinate subsets determine $v$, so summing yields
+\[
+ \dim\ker\mathcal M\le 2d+7R_0+(s_P+s_Q)(d+1)+4K_C.
+\]
+This proves the bound for every genuine selection with arbitrary occupancy of the canonical zones. No correction changed the signs or support of a different tensor, and no raw overlap or label conflict count was needed.
+\end{proof}
+
+\section{Extensive negative third-origin stability in the canonical tensor}
+
+We strengthen Proposition~\ref{prop:third} by charging the whole actual set of matching pivots in $C$. Remain in the original canonical tensor, not the cleaned tensor or any ordinary Schur residual from Proposition~\ref{prop:negative}. Keep its exact double rectangles and all true detection data. The $m$ matching mixed pairs $(p_a,q_a)$ are also invertible mixed pivots in $C$: its pivot entry at row $a$ and col $b$ is $T_{p_a q_b p_b q_a}$, exactly diagonal by the canonical restriction. Let $\mathcal W$ be the span of these FULL actual mixed $C$ rows, dimension $m$; write $E_C^{\rm piv},F_C^{\rm piv}$ for their analogous full constant interactions (constant rows versus pivot cols, and pivot rows versus constant cols).
+
+\begin{lemma}[Third-cut constant--pivot bounds]\label{lem:third-pivot}
+Both $\rank E_C^{\rm piv}$ and $\rank F_C^{\rm piv}$ are at most a polynomial in the canonical gap parameters. Specifically, with $K_D=(2\eta)^2(2(d+2))^2$, $K_{DC}=K_D^2(2\eta)^2$, they are at most $L_C^{\rm piv}=2L+2K_{DC}$, where $L$ is the $A$ bound of Lemma~\ref{lem:anchor}.
+\end{lemma}
+\begin{proof}
+The entry of $E_C^{\rm piv}$ at $z,a$ is $T_{z q_a p_a z}$. For $z\in Q$ compare the actual $A$ entry $E^{\rm piv}[z,a]=T_{z z p_a q_a}$. Their difference is an actual $C$ submatrix of
+\[
+ S_Q[i,j,k,l]=T_{ijkl}-T_{ilkj},\qquad (i,j,k,l)\in Q\times Q\times P_0\times Q.
+\]
+The interchanged inner slots have identical ranges. The difference is zero on constant $B$ cols $j=l$; all mixed column vectors are differences of actual full mixed-origin columns with both indices outside $P$, after row restriction. Hence its full $B$ rank is at most $2\eta$. Fix an outer $B$ pair $(i,k)$, leaving ordinary matrix $(j,l)$. In the first term, $A$ row $(i,j)$ is mixed except the one possible $j=i$, and col $(k,l)$ aligned nonpivot except its unique possible matched pair. Delete these at most two stripes, leaving actual $Z$ of rank at most $d$, and restore, obtaining slice rank at most $d+2$. The swapped term transposes this ordinary matrix. Fix instead an inner $B$ pair $(j,l)$, leaving $(i,k)$: remove $i=j$ and the possible matched $k$ for $l$; for the swapped term remove $i=l$ and the possible matched $k$ for $j$. Again each first/second term slice has rank at most $d+2$. All actual difference slices thus have rank at most $2(d+2)$. Lemmas~\ref{lem:slicelift} and \ref{lem:thirdrank} bound its full $A,C$ ranks by $K_D,K_{DC}$. The actual $C$ submatrix on constant rows $z\in Q$ and matching cols is precisely the stated difference, so the $Q$ row block of $E_C^{\rm piv}$ has rank at most $L+K_{DC}$.
+
+For $z\in P\cup O$ compare $F^{\rm piv}[a,z]=T_{p_a q_a z z}$. Their difference belongs to the full independent-slot difference
+\[
+ S_R[i,j,k,l]=T_{ijkl}-T_{kjil},\qquad (i,j,k,l)\in (P\cup O)\times Q_0\times(P\cup O)^2.
+\]
+The interchanged outer slots again have identical ranges. All constant $B$ rows $i=k$ cancel and the mixed outer rows lie in the sum of the bounded actual outside-$Q$ mixed-row spans, rank at most $2\eta$. Fix an outer $B$ pair $(i,k)$: ordinary $j,l$ matrix has aligned $A$ rows $(i,j)$ (at most one matching) and cols $(k,l)$ with at most one constant col. Removing these leaves actual residual rank at most $d$. The swapped term likewise uses $(k,j),(i,l)$. Fix inner pair $(j,l)$: the aligned row $(i,j)$ has at most one matched $i$, and col $(k,l)$ has at most one constant $k$, and similarly after the swap. Thus all ordinary difference slices again rank at most $2(d+2)$, with the same full $A,C$ bounds. The true $C$ submatrix at constant rows $z\in P\cup O$ and matched cols is the difference asserted. Adding the two row blocks gives $L_C^{\rm piv}$. Reverse both original pairs, preserving the two canonical rectangles, matching and actual gap parameter premises; the preceding bound becomes the analogous $F_C^{\rm piv}$ bound. Both antisymmetric differences are actual tensors on the stated products, not inferences from diagonal extractions; subtraction also makes sense in characteristic two.
+\end{proof}
+
+\begin{proposition}[Canonical extensive negative third-origin surplus]\label{prop:third-negative}
+For every disjoint genuine $C$ choice $R,S$, with no compatibility restriction,
+\[
+ |R|+|S|-k_C\le -m+3K_W+2d+7R_0+(s_P+s_Q)(d+1)+4K_C+L_C^{\rm piv},
+ \qquad K_W=d^2\eta^2.
+\]
+This is a bound solely by the canonical gap parameters beyond the explicit negative matching term, independent of ranks of $C$ and all label counts.
+\end{proposition}
+\begin{proof}
+Use the partitions and the genuine linear replacement map $\mathcal M$ of Proposition~\ref{prop:third}. Write $p=|R|,q=|S|$, $\dim\mathcal Z_C=k_C-p$. The whole mixed row span of $C$, hence $\mathcal W$, lies in $\mathcal Z_C$. If either selection is empty, the $m$ genuine mixed pivots imply $h_C\ge m$, hence each pure dimension is at most $k_C-m$, proving the assertion immediately. Otherwise let $\psi$ restrict full $C$ row vectors to the inner $S^2$ in order $(j,k)$. The linear map $\mathcal M(v)=\diag(v)-\sum_X N_X(c(v))$ of Proposition~\ref{prop:third} lands in $\psi(\mathcal Z_C)$. Pass to the quotient by $\psi(\mathcal W)$. Its kernel
+\[
+ \mathcal H=\{v\in V_C^S:\mathcal M(v)\in\psi(\mathcal W)\}
+\]
+has dimension at least $q-(k_C-p-m)$, because $\psi(\mathcal Z_C)/\psi(\mathcal W)$ is a quotient of $\mathcal Z_C/\mathcal W$, of dimension $k_C-p-m$. In particular no injectivity of the restriction on the mixed pivot rows is needed. Choose a linear section of the map $\mathcal W\to\psi(\mathcal W)$; in the genuine full pivot row basis it gives linear coefficients $z_a(v)$ for $v\in\mathcal H$, so the ORIGINAL actual rowspace identity on $S^2$ is
+\begin{equation}\label{eq:third-mod-W}
+ \diag(v)=\sum_{X=P,Q,O}N_X(c(v))+\psi\left(\sum_a z_a(v)W_a\right).
+\end{equation}
+Here $W_a$ are the full actual $C$ mixed pivot rows. The gain of $m$ dimensions is made in this true mixed-row complement, rather than postulating a tensor-valued Schur residual.
+
+\paragraph{Small corrections on unmatched squares.} Write $S'_P=S_P\setminus P_0$, $S'_Q=S_Q\setminus Q_0$, $S'_O=S_O$. The FULL pivot row span $\mathcal W$ restricted to each of $(S'_X)^2$ has linear-image dimension at most $K_W$. In $C$ it is a submatrix of the actual independent product $P_0\times S'_X\times S'_X\times Q_0$, restricting rows to corresponding matched pairs. For $X=P$, the outer $B$ labels $(i,k)$ distinct outside $Q$ bound full $B$ rank by $\eta$. All $A$ row pairs mixed (first matched $P$ label, second unmatched $P$ label), and col pairs aligned nonpivot since $k$ unmatched $P$, $l\in Q_0$; full $A$ rank at most $d$. For $X=Q$, use distinct $B$ inner labels outside $P$, $A$ row pairs aligned nonpivot and mixed cols (unmatched $Q$ versus matched $Q$). For $X=O$ the exterior $B$ outer mixed-row bound holds, and both $A$ pair sets aligned nonpivot, using the two full rectangles. Hence every such true full product has $C$ rank at most $d^2\eta^2$ by Lemma~\ref{lem:thirdrank}; no constant columns are omitted. Intersect the kernels on $\mathcal H$ of these three true restriction maps of the chosen $\sum_a z_a(v)W_a$. The resulting linear subspace $\mathcal H_0$ has codimension at most $3K_W$, with the whole pivot-row term zero in each unmatched square.
+
+Thus on $(S'_Q)^2$ the equality \eqref{eq:third-mod-W} has solely the $P$ aligned left-contraction term of rank at most $d$ (no matched inner label present) and two noncross terms of rank at most $R_0$ each. On $(S'_P)^2$ use the $Q$ aligned right contraction instead. On $(S'_O)^2$ all three terms noncross. The diagonal rank and generic-linear-subspace argument from Proposition~\ref{prop:third} bounds the sum of these three projected dimensions of $v\in\mathcal H_0$ by $2d+7R_0$.
+
+\paragraph{All matched diagonal coordinates.} It remains to bound $v$ projected onto $S_Q\cap Q_0$ and $S_P\cap P_0$. The two matched diagonal map proofs of Proposition~\ref{prop:third} apply to these ENTIRE sets, not just its $J_Q,J_P$ with partners in $R$. For the $P$ piece take $q\in S_Q\cap Q_0$ and $i\in R_P$. Their full $B$ mixed rows are detected on $Q_1$ via the same true product $R_P\times Q_1\times(S_Q\cap Q_0)\times Q_1$: all $A$ rows aligned inactive nonpivot, all cols mixed. Its full $A$ rank at most $d$, $B$ mixed inner span at most $\eta$, giving $s_Q$. Every actual basis row $(i_b,k_b)$ gives the ordinary matrix $T_{i_b q k_b l}$ with $q$ from this enlarged matched set, $l\in R_P$; at most one actual aligned matching row because $i_b$ fixed, all other rows genuine nonpivots, and columns mixed. The proof of rank $\le s_Q(d+1)$ for the matched diagonal linear map requires nothing about the partner of $q$ lying in $R_P$. Dually, for the $Q$ right-contraction piece use the full $B$ mixed cols $(p,l)$ with $p\in S_P\cap P_0,l\in R_Q$, detected on $P_1$, giving $s_P$. Actual basis fixed inner pairs have at most one aligned matching $A$ column with $l_b$ fixed, all others true nonpivots; thus the corresponding linear operator rank $\le s_P(d+1)$ on the entire matched $P$ set. These are the same two actual detector/slice arguments, valid on the enlarged index sets. Each of the other two noncross pieces for each matched zone has linear diagonal map rank $\le K_C$ from \eqref{eq:third-noncross}.
+
+Finally the pivot term $\sum_a z_a(v)W_a$ restricted to ALL these constant matched labels is the actual linear map with matrix a restriction of $F_C^{\rm piv}$, rank at most $L_C^{\rm piv}$ by Lemma~\ref{lem:third-pivot}. This counts the joint extra map only once. Hence the total possible projected dimension on the two matched sets is at most $(s_P+s_Q)(d+1)+4K_C+L_C^{\rm piv}$. The five disjoint coordinate projections (three unmatched, two matched) together determine $v$. Adding the loss $3K_W$ in constructing $\mathcal H_0$ proves the asserted upper bound on $\dim\mathcal H$, and therefore on $p+q-k_C+m$. No bound on the remaining full mixed rank of $C$ is used, and no rank of a raw extracted diagonal is inferred from an unrelated matrix rank.
+\end{proof}
+
+\section{Proof of the original theorem and growth consequence}
+
+\begin{proof}[Proof of the receiving bound in Theorem~\ref{thm:main}]
+The initial crossing bound is Lemma~\ref{lem:axis}. For $t$ greater than the gap-only threshold of Proposition~\ref{prop:canonical}, that proposition produces $T^*$ with $m\ge t_\ast\ge t-L(g)$, $h_A(T^*)\le t+g+B(g)$ and $\Delta_A(T^*)\ge\Delta_A(T)-L(g)$. Each final detection deficit and $d=h_A(T^*)-m$ is at most $D(g)=g+B(g)+L(g)$. By Proposition~\ref{prop:negative},
+\[
+ \Delta_A(T)\le -t+2L(g)+H(D(g)),
+\]
+where $H(D)$ is the maximum of the displayed canonical bound $F$ for its four nonnegative parameters at most $D$. This is an actual original bound without requiring the initial defect to remain positive through transformations.
+
+For ANY smaller positive $t$, pad by $M$ literal $B$ matching switches on fresh disjoint label pairs. Each switch has coefficient one at $(p,q,p,q)$, $p\ne q$, and all other entries zero. Its $B$ rank one and two independent pure labels enlarge the genuine selected $P,Q$ by one each, so under the actual label-block direct sum, $t$ increases by $M$. Its sole $A$ entry is mixed on both sides, so $h_A$ increases by $M$ and $\Delta_A$ decreases by $M$ (rank rises, pure dimensions and pairing unchanged). All pure spaces and pairing split across disjoint label blocks; extend weights arbitrarily nonzero on the new labels. Thus its gap $g=h_A-t$ is unchanged. Choose $M$ so that the SAME gap threshold is exceeded, apply the large-$t$ bound and cancel $-M$ on both sides. This covers every initial positive $t$, using no other gap.
+\end{proof}
+
+\begin{proof}[Proof of the third-origin bound in Theorem~\ref{thm:main}]
+Keep any genuine $C$ disjoint selections throughout the SAME actual canonical construction. Coordinate-fixing maps and affected-label deletion lose at most twice the number of affected labels in its actual retained selection surplus, by Lemma~\ref{lem:loss}; the surviving choices are genuine subsets of the old selected label sets, not presumed unchanged. Each of the actual $A/B$-bounded correction tensors in Propositions~\ref{prop:selected} and \ref{prop:canonical} has full $C$ rank at most $r_A^2 r_B^2$ by Lemma~\ref{lem:thirdrank}, and loses at most three times this rank in actual retained $C$ selection surplus. This accounts for the zero-extended actual remainders and deleted literal terms, and for the single shared inclusion--exclusion correction. It does not apply to the later ordinary one-cut Schur perturbations in Proposition~\ref{prop:negative}, which are not used here. Thus the original genuine $C$ surplus, whatever its original label overlaps, can decrease by at most a gap-only polynomial bound $L_C(g)$ on passing to the same actual full $T^*$. This uses only actual rank perturbations and coordinate-fixing maps, not any bound on the original $C$ rank. All original ranks and selected independence survive scalar extension before the maps.
+
+For $t$ above the same threshold, the actual final canonical parameters are bounded by $D(g)=g+B(g)+L(g)$ as in the receiving proof, and $m\ge t-L(g)$. Proposition~\ref{prop:third-negative} bounds the genuine retained $C$ surplus, whether or not it stays positive, by $-m+F_-(D(g))$ for a polynomial upper bound $F_-$ on its canonical error expression. Thus an original $C$ surplus $u$ is at most $-t+F_-(D(g))+L_C(g)+L(g)$. For smaller $t$, if $u>0$ the crossing lower bound with $C$ as origin gives $u\le h_A=t+g$, so $u+t\le 2t+g$ is bounded by twice the gap-only threshold plus $g$; if $u\le0$ then $u+t\le t$ is also bounded. We do NOT pad here, since padding the first matching could change the third surplus. These two ranges give a polynomially bounded $G_-$. Maximization over genuine $C$ choices proves the claim for $s_C$.
+\end{proof}
+
+\begin{corollary}[Individual full gaps must grow]\label{cor:growth}
+There is a universal $c>0$ such that in any sequence of all-positive intrinsic defects with genuine origin surplus $t\to\infty$, each full opposite gap separately satisfies $1+h_X-t=\Omega(t^c)$ for $X=A,C$. This conclusion does not follow from bounding only selected crossing ranks.
+\end{corollary}
+\begin{proof}
+The polynomial bookkeeping is deliberately coarse. Write $s=1+g$. In Proposition~\ref{prop:selected}, $b,f_1=O(s^2)$, coordinate sacrifice $O(s^2)$, residual A rank $O(s^2)$, B rank $O(s^4)$ by Lemma~\ref{lem:lift}; surplus loss and discarded piece counts are $O(s^4)$. Thus initial matching gaps and full mixed excesses are $O(s^4)$. Proposition~\ref{prop:canonical} then uses carriers of dimension $O(s^8)$, actual one-cross-lifted origin remainder $O(s^8)$, and pure-fiber/label reconciliation counts and final shared correction of that same order. Hence $L,B,D=O(s^8)$. In Proposition~\ref{prop:negative}, with all four canonical gap parameters at most $D$, write $D'=1+D$. The proved expressions give
+\[
+ \begin{array}{ll}
+ K_0=O(D'^4),\quad L_0,M_0=O(D'^8),&
+ s_P,s_Q=O(D'^2),\quad L_P,L_Q,L=O(D'^6),\\
+ R_0=O(D'^ {18}),\quad R_P,R_Q=O(D'^{16}),&
+ K_B^c,N=O(D'^4),\quad L_{\rm ext}=O(D'^4),\\
+ s_{\rm rem}=O(D'^4),\quad R_{\rm rem}=O(D'^{16}),&
+ F=O(D'^{18}).
+ \end{array}
+\]
+A coarse uniform choice is therefore $G_1(g)=O((1+g)^{144})$. The third-origin polynomial follows from the explicitly polynomial third canonical bound and actual correction rank in Lemma~\ref{lem:thirdrank}; we do not optimize or headline its degree. Each receiving defect if positive implies $t<G_1(g_X)$ by Theorem~\ref{thm:main} and the symmetry of the receiving cuts. The displayed degree gives one admissible $c=1/144$, without any claim of optimality. Both individual full gaps must grow, even though the other gap was never assumed small in each bound.
+\end{proof}
+
+\begin{corollary}[Negative whole-sum and genuine two-origin budgets]\label{cor:sum}
+If $s_B>0$ and $g=h_A-s_B$, then
+\[
+ \Delta_A+\Delta_B+\Delta_C\le -s_B+G_1(g)+G_-(g)-(s_B-\Delta_B).
+\]
+In particular exact saturation gives a strictly negative total sum, at most $-s_B-(s_B-\Delta_B)$, and the isolated matching family attains $-s_B$ with zero selection slack. For a sequence $t=s_B\to\infty$ with $1+h_A-t=t^{o(1)}$, both opposite negatives have extensive budgets $\Delta_A,s_C\le -(1-o(1))t$ and the whole sum is at most $-(1-o(1))t-(t-\Delta_B)$. This needs no positivity of either opposite weighted defect.
+
+Whenever two genuine origin selection surpluses $s_B,s_C>0$ coexist, even with a nonpositive receiver defect, they satisfy both
+\[
+ s_B+s_C\le G_-(h_A-s_B),\qquad s_B+s_C\le G_-(h_A-s_C).
+\]
+Thus each full receiving gap from these two origins independently grows at least as some positive power of their summed surplus. If $n=|I|$, every cut moreover satisfies $n\ge 2(h_X+s_X)$. For three positive selection surpluses ordered $s_{(1)}\ge s_{(2)}\ge s_{(3)}>0$, taking $g_1=h_{(1)}-s_{(2)}$, $g_2=h_{(2)}-s_{(1)}$ gives
+\[
+ n\ge 2(s_{(1)}+s_{(2)}+\max(g_1,g_2)),\quad
+ s_{(2)}+s_{(3)}\le G_-(g_1),\quad s_{(1)}+s_{(3)}\le G_-(g_2).
+\]
+\end{corollary}
+\begin{proof}
+Choose actual maximizing $B$ selections. Add the two bounds of Theorem~\ref{thm:main} and use $\Delta_C\le s_C$, $\Delta_B\le s_B$ from Lemma~\ref{lem:matroid}. Polynomial upper envelopes give the subpolynomial-gap extensive-negative conclusions; use the exact bounds for zero gap. For two positive origin surpluses apply the third negative bound with either actual maximizing origin to the other one. If $G_-(g)\le K(1+g)^D$ for absolute $K,D>0$, both $1+h_A-s_B,1+h_A-s_C$ are at least $((s_B+s_C)/K)^{1/D}$. The ordinary full mixed-row and mixed-col ranks equal $k_X-a_X,k_X-b_X$, so $h_X\le\min(k_X-a_X,k_X-b_X)$. Since $M_X\le a_X+b_X$ and $M_X\le n$, $k_X+s_X\le 2k_X-2h_X$ and $k_X+s_X\le n$, giving the capacity inequality. Apply it and the third negative bound to the two receiving choices for the final displayed bounds. These are necessary scale constraints, not a universal sign result at growing gaps or a claim about optimal rates.
+\end{proof}
+
+\section{Exact saturation and a sharp family}
+
+\begin{proof}[Proof of Theorem~\ref{thm:exact}]
+If $h_A=t$, the selected crossing rank is $r=t$ by Lemma~\ref{lem:axis}. Over the generic field the image of each inner contraction is exactly the span of $t$ actual axes. Vanishing of coefficients outside these axes forces all $X_i$ (respectively $Y_k$) supported on that actual axis set. Selected pure inner dimension is at least $t$ by \eqref{eq:projectionidentity}, so the two axis sets coincide and $b'=t$. Interchange origins to obtain $a'=t$; then $k'=t$ and the selected tensor is entirely constant in the origin. In $A$ its nonzero origin pure switches form diagonal pivots. Rank $t$ in both cuts forces precisely $t$ of them with mutually distinct outer/inner labels. Equality in \eqref{eq:projectionidentity} gives $e_P=f_Q=0$, so all full mixed rows within $P$, and mixed cols within $Q$, vanish.
+
+Let $P_0,Q_0$ be those matched labels, $P_1=P\setminus P_0$, $Q_1=Q\setminus Q_0$. The full $A$ mixed rank is exhausted by the matching pivots; all its selected aligned nonpivots have entire mixed rows and cols zero. Its pivot factors have the following slot constraints: a first label in $P$ must be its own matched $p_a$, and a second label in $Q$ must be its own matched $q_a$, by the just-proved origin mixed zeros. Detection of full mixed $B$ rows on just $Q_1$ constants is injective: their latent annihilator has dimension $k_B-|Q_1|=p$, exactly spanned by the genuine selected $P$ rows annihilating $Q_1$, whose span is disjoint from all mixed rows. Dual detection on $P_1$ also injective.
+
+We claim all full mixed outer rows with both labels outside $Q$ vanish, and all full mixed inner cols with both labels outside $P$ vanish, relying on only this one receiver. Indeed the genuine selected constant inner columns span a pure outer intersection whose projection to $P$ has dimension at least $t$ by the dimension calculation in Proposition~\ref{prop:canonical}. Its image lies in the $t$ actual matching axes. For each $p_a$, choose one pure outer vector projecting to $e_{p_a}$, obtained by coefficients on selected constant columns in $Q$. Its coefficients at the other matched $q_b$ vanish by the exact matching, and the coefficient at $q_a$ is nonzero. On both outer labels outside $Q$ the $A$ pairs are mixed, and the slot constraints and zero mixed residual express that pure vector as the one pivot product of the two outer factor vectors at inner $q_a$. The pure diagonal at $p_a$ is nonzero, so evaluating with either outer label $p_a$ forces those factor vectors outside $Q$ to have support only at $p_a$. For any distinct outer pair outside $Q$, every test on $Q$ constants therefore vanishes (only matched $q_a$ could contribute and both outer factors would require $p_a$). Inactive detection injectivity proves the whole row zero. Dual for inner pairs outside $P$.
+
+For the actual raw $A$ block $D[u,v]$, a nonzero off-diagonal entry requires a mixed outer row and mixed inner col, so its labels must consist of $p\in P,q\in Q$. For $D[p,q]$, detect row $(p,q)$ on constant $z\in Q_1$: $T_{p,z,q,z}$ vanishes whenever $z\ne q$, by the globally zero mixed row of aligned inactive $(p,z)$. Hence $q\in Q_1$ and $F[(p,q),q]\ne0$. Detect the col $(p,q)$ on $z\in P_1$: $T_{z,p,z,q}$ vanishes when $z\ne p$ by zero mixed column of aligned $(z,q)$. So $p\in P_1$ and $E[p,(p,q)]\ne0$. For $D[q,p]$ the same tests give $E[q,(p,q)]\ne0$ and $F[(p,q),p]\ne0$, again requiring both inactive labels. For ANY aligned pair $(p,q)$, its actual full $E$ column and $F$ row have support only on constant labels $p,q$: a different constant label $z$ with a nonzero coefficient would force $z\in Q$ from a mixed outer row and $z\in P$ from a mixed inner col, impossible. In particular the matching E columns are zero: their only possible positions $p_a,q_a$ are evaluations of mixed row/col vectors whose entire inactive detection is zero by the same nonpivot tests (matched labels are not inactive). Similarly all matching F rows zero. These arguments have used no $C$ assumption.
+
+Eliminate the matching pivots in $A$. The actual residual has defect $\Delta_A+t$, zero mixed block, unchanged raw $D$ and surviving actual E/F. Choose disjoint constant labels using Lemma~\ref{lem:matroid}. Every surviving nonzero offdiagonal raw entry has an actual E witness on its row label via the corresponding aligned inactive pair; its other label is in the disjoint column set, so the row axis is killed in the induced quotient. All diagonals are absent. Lemma~\ref{lem:schur} therefore gives $\Delta_A+t\le0$.
+
+For the third cut, a nonzero raw offdiagonal constant coefficient $T_{u,v,v,u}$ would use both a full mixed $B$ row and a mixed $B$ col. The outside-zone zeros above force $\{u,v\}=\{p,q\}$ with $p\in P,q\in Q$. The coefficient $T_{p,q,q,p}$ is zero unless $(p,q)$ matched, by the full aligned nonpivot mixed-row zero. If matched, $q\notin Q_1$; every test $T_{p,z,q,z}$ of actual $B$ row $(p,q)$ on $z\in Q_1$ is zero, since $(p,z)$ is aligned nonpivot and $(q,z)$ mixed. Inactive-only detection forces the whole row zero. For the reverse $T_{q,p,p,q}$ the aligned col $(p,q)$ must be a pivot, and the tests $T_{q,z,p,z}$ on $z\in Q_1$ vanish because aligned col $(p,z)$ nonpivot and row $(q,z)$ mixed. This again forces the whole actual $B$ row zero. Thus the entire raw $C$ constant block is diagonal. In a full latent factorization of $C$, any genuine disjoint selected row/col vectors of sizes $r,s$ are independent, so their raw constant block has rank at least $r+s-k_C$ by Sylvester. That block is zero because disjoint and diagonal. This already proves $M_C\le k_C$, but the matching charge gives a stronger assertion. The same $t$ actual $C$ mixed row/col pairs $(p_a,q_a)$ form an invertible diagonal pivot block, by the exact $B$ rectangle. For a constant label $z$, the $C$ constant--pivot interaction is $T_{z q_a p_a z}$. If $z\notin Q,z\ne p_a$, the $B$ mixed row $(z,p_a)$ both outside $Q$ is zero. If $z=p_a$, this is the zero $A$ pivot--constant interaction. If $z\in Q,z\ne q_a$, $A$ col $(p_a,z)$ is an aligned nonpivot and row $(z,q_a)$ mixed, so it vanishes; at $z=q_a$ it is the zero $A$ constant--pivot interaction. For the $C$ pivot--constant coefficient $T_{p_a z z q_a}$, if $z\notin Q,z\ne p_a$ use the whole zero $B$ row $(p_a,z)$; at $z=p_a$ use the zero $A$ constant--pivot. For $z\in Q,z\ne q_a$ use the aligned nonpivot $A$ row $(p_a,z)$ and mixed col $(z,q_a)$; at $z=q_a$ use the zero $A$ pivot--constant. Hence BOTH $C$ full constant interactions of the matching pivots vanish. Schur-eliminate these pivots in the full actual $C$ matrix: ordinary elimination preserves all actual pure intersections and hence $M_C$ (Lemma~\ref{lem:schur}); its full rank becomes $k_C-t$. Since both constant-pivot stripes are zero, the raw diagonal constant block is unchanged. The same Sylvester argument in this residual gives $r+s\le k_C-t$ for every disjoint genuine selection, proving $s_C\le -t$.
+\end{proof}
+
+\newpage
+\begin{example}\label{ex:sharp}
+Use four distinct labels $p,y,q,x$ and the four actual nonzero entries, all coefficient $1$,
+\[
+ (p,q,p,q),\qquad (y,y,y,q),\qquad (x,x,p,x),\qquad (x,y,p,q).
+\]
+All other entries zero. In $B$, rows $(pp,yy,xp)$ and cols $(qq,xx,yq)$ give the entire nonzero block
+$\begin{pmatrix}1&0&0\\0&0&1\\0&1&1\end{pmatrix}$,
+nonsingular over every field. The pure spaces have disjoint labels $\{p,y\}$ and $\{q,x\}$, so $t=\Delta_B=1$. In $A$ the mixed rows $(p,q),(x,y)$ share only column $(p,q)$; the pure rows $(y,y),(x,x)$ give distinct mixed columns $(y,q),(p,x)$. Thus $(h_A,k_A,a_A,b_A,\Delta_A)=(1,3,2,0,-1)$. In $C$, mixed rows $(p,q),(x,q)$ and cols $(p,q),(p,y)$ form a diagonal $2\times2$ block, and the two remaining cells add one pure-to-mixed and one mixed-to-pure entry with distinct pair coordinates. Hence $(h_C,k_C,a_C,b_C,\Delta_C)=(2,4,1,1,-2)$, with disjoint pure axes $x,y$. Taking $m$ actual label-disjoint copies gives $t=h_A=m$, $\Delta_A=-m$, and $h_C-t=m$ unbounded. This proves sharpness in the one-sided regime beyond the fixed-two-gap class.
+\end{example}
+
+\begin{example}[Third selection sharpness with unbounded other gap]\label{ex:thirdsharp}
+An isolated literal $B$ switch $T_{p,q,p,q}=1$, $p\ne q$, has $t=1$, $h_A=1$, $\Delta_A=s_C=-1$. There is also a neutral-selection block on fresh distinct $p,q$: its four actual coefficients $T_{p,p,q,q},T_{p,p,p,q},T_{p,q,q,q},T_{p,p,q,p}$ all equal one. Each has an $A$ constant row or col, so $h_A=0$. The two actual nonzero $A$ rows $pp,pq$ on cols $qq,pq,qp$ have vectors $(1,1,1),(1,0,0)$; $k_A=2$, pure axes $p,q$ respectively, and $M_A=2$. In $B$ the two nonzero rows $pp,pq$ have ordinary vectors $e_{pq},e_{pq}+e_{pp}+e_{qq}$, and in $C$ the same rows give $e_{qp},e_{qp}+e_{pp}+e_{qq}$. Each has $k=2,h=1$ and pure spaces $U=\Span\{e_p\}$, $V=\Span\{e_p+e_q\}$ on constant coordinates. Their genuine choices $\{p\},\{q\}$ reach $M=2$, so both selection surpluses are zero, while pairing rank one gives both weighted defects $-1$. All ranks independent of field. Form actual label-disjoint sums of $t$ isolated $B$ switches and $m$ such neutral blocks. Selection counts, pure spaces, pairing ranks and mixed ranks add. Then $s_B=h_A=t$, $s_C=-t$, $h_C=t+m$ and $\Delta_C=-t-m$. Thus the genuine third selection bound is sharp even with arbitrarily large other full gap; weighted defect equality there is not asserted. Isolated switches alone also attain the exact negative total sum $-t$.
+\end{example}
+
+\begin{remark}[Why raw overlap is not a bound]
+For distinct labels $p,l,q$, let the only nonzero coefficients be $T_{p,q,p,q}=T_{l,q,l,l}=T_{q,q,q,l}=1$. In $B$ its full rank is two, pure image $\Span\{e_{pp},e_{ll}+e_{qq}\}$ and pure rowspace $\Span\{e_{qq}\}$, so $P=\{p,l\},Q=\{q\}$ give genuine surplus one but $\Delta_B=0$ (the inverse-weight pairing rank one). In $A$, $h_A=1,k_A=3$, the two pure axes are $q,l$, and $\Delta_A=-1$. In $C$, the sole mixed pivot is $(p,q)$, the ordinary two remaining entries use respectively pure row $ll$ to mixed col $(l,q)$ and mixed row $(q,l)$ to pure col $qq$. Thus $k_C=3,h_C=1$, pure spaces $e_l,e_q$, and $\Delta_C=-1$. Both common-partition projected pure-space intersections $U_B^P\cap U_C^P$, $V_B^Q\cap V_C^Q$ have dimension one. Direct sums make both overlaps unbounded even at zero gap; isolated fresh $B$ switches can also make $\Delta_B$ strictly positive. This is not a counterexample to the new surplus bound. It illustrates why the third-origin proof counts the actual complement kernel and not bare overlaps.
+\end{remark}
+
+\section{Evidence, limitations and provenance}
+
+The receiving-defect argument uses the one-cross mixed-span lift, actual coordinate-fixing reference normalization, simultaneous canonical enlargement and four actual three-one zone corrections. The latter turn off-label detection tests into exact zeros. The distinct third-origin argument instead uses the original canonical tensor, seven actual noncrossed products, and two opposite contraction directions within one linear coefficient replacement to count a true complement kernel. Neither argument estimates arbitrary diagonal extractions by ordinary ranks, or assumes a bounded third crossing. The third-origin argument transfers only small *actual* tensor corrections between cuts, not ordinary one-cut Schur perturbations. For the stronger negative third bound, two actual antisymmetric difference tensors control all third matching constant interactions and the real pivot row span is charged as an additional full complement dimension. This is not a one-cut Schur approximation of a tensor. The separate exact additive compatible argument uses genuine full mixed row vectors and disjoint quotient images. The polynomial bounds are compositional witnesses only; no degree is asserted optimal.
+
+This manuscript does not solve the unrestricted all-positive defect conjecture. In particular it does not exclude growth of either full gap at or above its necessary rate, and no CP-rank witness is inferred merely from a defect configuration. It likewise does not equate small selected crossings with small full mixed crossings.
+
+\section*{Research direction and use of generative AI}
+An Ju set the research direction and selected the problem area.
+OpenAI's ChatGPT and Codex tools were used extensively for literature
+searches, formulation of the results, development of proofs,
+drafting, and revision. The mathematical arguments and text were
+generated primarily by AI. Separate AI-assisted checks are not
+human peer review or formal proof verification.
+
+\begin{thebibliography}{9}
+\raggedright
+\setlength{\itemsep}{1pt}
+\bibitem{edmonds}
+J. Edmonds, Matroid Partition, in \emph{Mathematics of the Decision Sciences, Part 1}, Lectures in Applied Mathematics 11 (1968), 335--345.
+\bibitem{atg}
+OpenAI, \emph{Arithmetic tensor geometry}, December 11, 2026, Theorem 2.1. Source version \texttt{0a7d702}; \url{https://github.com/openai/math/tree/main/preprints/Arithmetic-tensor-geometry-December-11-2026}.
+\bibitem{nilsson}
+W. Nilsson, \emph{Rank with unrestricted divisible errors}, certXiv:2612.00081v2 (2026), \url{https://certxiv.org/abs/certxiv:2612.00081v2}.
+\bibitem{gao}
+S. Gao, \emph{Arithmetic Matrix Approximation and Rank-Constrained Lifts}, arXiv:2612.36054 (2026), \url{https://arxiv.org/abs/2612.36054}.
+\bibitem{zhan}
+Z. Zhan, \emph{Low-rank approximation of diagonal tensors modulo powers of two}, Hexagon:2612.02380v1 (2026), \url{https://hexagonmath.org/2612.02380v1}.
+\bibitem{feng}
+P. Feng, \emph{Arithmetic Tensor Geometry and the Cost of Sharing Information}, arXiv:2612.21913 (2026), especially \S14; \url{https://arxiv.org/abs/2612.21913}.
+\bibitem{songchen}
+Z. Song, L. Chen, Y. Sun, and M. Hu, \emph{A complete picture of the four-party linear inequalities in terms of the 0-entropy}, arXiv:2105.07679 (2021); IEEE Trans. Information Theory 69(4), 2385--2399 (2023), \url{https://arxiv.org/abs/2105.07679}.
+\bibitem{chen}
+N. Wang and L. Chen, \emph{Equality condition for a matrix inequality by partial transpose}, arXiv:2508.18644, \url{https://arxiv.org/abs/2508.18644}.
+\bibitem{houlberg1}
+A. Houlberg, \emph{Four-party tensors indistinguishable under every proper grouping have limiting asymptotic conversion rate 13/14}, aiXiv:2612.06590 (2026), \url{https://aixiv.online/abs/2612.06590}.
+\bibitem{houlberg2}
+A. Houlberg, \emph{The Projective Geometry of Four-Party Wire Prices and Exact Tensor Restriction Rates}, aiXiv:2612.06599 (2026), \url{https://aixiv.online/abs/2612.06599}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,41 @@
+# SingleCorner validation receipt
+UTC 2026-12-29. Validation of the prepublication source.
+Compiler/replay output below is transcribed from captured execution (executable paths shortened)
+results, not a new run or an automatically redirected compiler log. Both
+processes exited 0. The Python and digest lines after the transcript are
+collected directly by this receipt generator for the unchanged files.
+
+Compiler:
+$ lean -j1 -M512 -DwarningAsError=true -o SingleCorner.olean SingleCorner.lean
+'SingleCorner.rawWeakColumn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingleCorner.restoredNeighbor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingleCorner.unitPivotRecovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingleCorner.weakTimesF' depends on axioms: [propext]
+'SingleCorner.restoredTriangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingleCorner.weakTriangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingleCorner.cornerTriangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingleCorner.q8LastDigit' depends on axioms: [propext]
+'SingleCorner.q8NeighborPrecision' depends on axioms: [propext]
+exit=0
+
+Named module replay with Lean's kernel (standard imports, no --fresh):
+$ PATH="<fixed Lean bin>:$PATH" LEAN_PATH="$PWD" LEAN_NUM_THREADS=1 leanchecker -v SingleCorner
+replaying SingleCorner
+exit=0
+
+The nine declarations are arithmetic sublemmas and fixtures, not a formal
+proof of the all-lifts CP or border-rank theorem or a human peer review.
+
+Independent direct computer outputs for version, script and SHA-256:
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+all 18 triangle edges and their precisions verified
+local fixtures: {'balanced': 36, 'unbalanced': 166} reduction dimensions: {('literal', 4): 166, ('perturbed', 4): 166}
+Q=8: a genuine weak-neighbor residual is 4 mod 8; all-lifts bound passes
+finite diagnostics, not a proof over all possible lifts
+script exit=0
+7720386a7cb57d486fc3134de1258bbec1d00a53d221990aba48a6449f134998  Primitive-Single-Corner.md
+d6bbbf36f8dc030648881f49d372f6d7fef5f140c60dd3cfcd9e789594bc3334  check_single_corner.py
+180ff3804bd4ba6a1642d4cdd13b7b1b81c29134fa9bbdd37cc16fd5b6762ddd  SingleCorner.lean
+9d56b8b55d08d1e0585d85cd762e078900ae61c024880846f1c3fa1aa8a9c888  SingleCorner.olean
+
+The Markdown hash refers to the reviewed prepublication text. Repository attribution and verification-scope links were added afterward. The Python and Lean source bytes are unchanged.

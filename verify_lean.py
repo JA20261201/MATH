@@ -9,9 +9,92 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parent
+LEAN_TOOLCHAIN = "leanprover/lean4:v4.37.1"
+MATHLIB_PIN = "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf"
+
+
+def verify_toolchain():
+    """Fail closed unless the current Lake/Mathlib checkout matches the canonical pin."""
+    if (ROOT / "lean-toolchain").read_text().strip() != LEAN_TOOLCHAIN:
+        raise SystemExit("Repository Lean lock changed; review all replay routes")
+    version = subprocess.check_output(["lean", "--version"], text=True).strip()
+    print(version, flush=True)
+    if not version.startswith("Lean (version 4.37.1,"):
+        raise SystemExit("Expected Lean 4.37.1")
+    checkout = Path.cwd()
+    if not (checkout / "Mathlib").is_dir():
+        raise SystemExit("Run in the pinned Mathlib checkout: lake env python3 /path/to/MATH/verify_lean.py")
+    if subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip() != MATHLIB_PIN:
+        raise SystemExit("Mathlib checkout does not match the canonical commit")
+    if (checkout / "lean-toolchain").read_text().strip() != LEAN_TOOLCHAIN:
+        raise SystemExit("Mathlib Lean lock does not match the repository")
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 # Fail if a module or any of the currently audited reports disappears.
 MIN_REPORTS = {
+    "OLS3BinaryEnergyEight": 8,
+    "TernaryEnergy": 5,
+    "TernarySmallDet": 4,
+    "TernaryMinor": 3,
+    "TernaryMatrixBridge": 5,
+    "TernaryFourFactor": 3,
+    "OLS3TernaryCubic": 8,
+    "CriticalSupport": 8,
+    "CriticalArrow": 7,
+    "OARepeatedSlot": 10,
+    "OA27": 6,
+    "SixPairUnit": 13,
+    "OLS3MatchedFive": 7,
+    "KleinRankClassCertificates": 7,
+    "ZeroDiagonalSplit": 4,
+    "CriticalHankel": 7,
+    "DeepPartialContact": 4,
+    "ChainBase": 34,
+    "ChainHeight": 8,
+    "ChainFamily": 11,
+    "NineChainCertificate": 8,
+    "GroupLiftCertificates": 17,
+    "AlternatingOutputEscapeV2": 2,
+    "SingleCorner": 9,
+    "Cycle21WeightedCRT": 13,
+    "Cycle20FourSlot": 8,
+    "Cycle20JordanHeight": 4,
+    "Cycle20ProgressionFree": 3,
+    "Cycle20Q2Bockstein": 7,
+    "Cycle20WeightedIdentities": 6,
+    "Cycle19PolynomialLift": 4,
+    "Cycle19BinarySlice": 5,
+    "Cycle19RankBudget": 6,
+    "Cycle19SignedProduct": 5,
+    "Cycle19TernaryGraph": 6,
+    "Cycle18EvenOA": 8,
+    "Cycle18GluingBoxes": 3,
+    "Cycle18GluingGrade": 4,
+    "Cycle18SchurPenalty": 6,
+    "Cycle17RangeSmith": 1,
+    "Cycle17Gluing": 3,
+    "Cycle17GluingIndex": 5,
+    "Cycle17GluingTransfer": 3,
+    "Cycle17GluingSaturation": 4,
+    "Cycle17HeightScalar": 3,
+    "Cycle17Height": 3,
+    "Cycle16CriticalCofactor": 9,
+    "Cycle16MathlibMinor": 3,
+    "Cycle16MaximalMinor": 7,
+    "Cycle16MinorExistence": 4,
+    "Cycle16QRChain": 2,
+    "Cycle16QRGram": 4,
+    "Cycle16RealCofactor": 2,
+    "Cycle16RealLog": 8,
+    "Cycle16RealQR": 8,
+    "Cycle16SmithCard": 4,
+    "Cycle16SmithCoordinates": 10,
+    "Cycle16SmithMinorBridge": 5,
+    "Cycle16ThinQR": 6,
+    "Cycle15CubicSocle": 7, "Cycle15CyclicSupport": 7, "Cycle15PrimitiveCubic": 5,
+    "Cycle15GcdChords": 13, "Cycle15ValuationChords": 9, "Cycle15QRFrame": 9,
+    "Cycle15QRAssembly": 6, "Cycle15SmithPower": 7, "Cycle15SmithGram": 5,
+    "Cycle14BilinearBoundary": 4, "Cycle14ContextTransfer": 3, "Cycle14DiagonalCentroid": 5,
+    "Cycle14OrbitTransfer": 7, "Cycle14QRCore": 12, "Cycle14QRChord": 7, "Cycle14SlotTransfer": 9,
     "KernelLayerCurvature": 5, "NilSmithLossAlgebra": 2, "SmithProfileThreshold": 6,
     "PrimaryGroupProfile": 6, "PrimaryConnecting": 3, "SingleSkewEdge": 2, "UnitPivot": 7, "WeightedMatching": 5, "StarSupportCounts": 9, "JointSupportCounts": 18, "NormOrbitTransferCounts": 3, "Cycle71Counts": 8, "Cycle72Deficit": 5, "Cycle72Continuous": 8, "Cycle73Core": 6, "Cycle73Twelve": 12, "Cycle74Reduction": 7, "Cycle74Transfer16": 12, "Cycle74Transfer20": 12, "Cycle74Combined": 6, "Cycle75Support": 2, "Cycle75LowSurplus": 4, "Cycle75Finite22": 6, "Cycle75SmithPackets": 6, "Cycle76Glue": 3, "Cycle76Perimeter": 2, "Cycle76LowSurplus8": 4, "Cycle76NilHorizon": 16, "Cycle76FiniteH": 6, "Cycle77DoubleNull": 6, "Cycle77FiniteH": 5, "Cycle78Borders": 10, "Cycle79Ideal": 8, "Cycle80Final": 6, "Cycle81Final": 4, "Cycle82Local": 5, "Cycle83Final": 7, "Cycle84Bounds": 10,
     "CHBase": 3, "CHAtom": 1, "CHBound": 3, "CHCut": 2, "CHParts": 8,
@@ -50,7 +133,9 @@ MIN_REPORTS = {
     "GridPenalty": 2, "WeightedSuffices": 5, "WeightedMinimal": 3,
     "RankSavingWeighted": 4, "RankSavingFour": 10,
     "OLS3Upper": 4, "OLS3ComplexUpper": 2, "OLSPfaffian": 2,
-    "OLSPfaffianRat": 2, "OLSTerminal": 48,
+    "OLSPfaffianRat": 2, "OLSTerminal": 48, "OA9ThirdLossFinite": 3,
+    "OA9ThirdLossKernel": 3, "OA9ThirdLossSafeProjection": 6,
+    "OA9ThirdLossFiber": 2, "OA9ThirdLossInverseCongruence": 2,
 }
 FORBIDDEN = re.compile(r"\b(?:sorry|admit|axiom|native_decide)\b")
 PRINT = re.compile(r"#print\s+axioms\s+([^\s]+)")
@@ -144,6 +229,6 @@ def verify(work):
 
 
 if __name__ == "__main__":
-    subprocess.run(["lean", "--version"], check=True)
+    verify_toolchain()
     with TemporaryDirectory() as tmp:
         verify(Path(tmp).resolve())

@@ -1,0 +1,1001 @@
+% Research snapshot, 31 December 2026.
+% Prepared primarily using generative AI for independent inspection.
+% Not human-peer-reviewed. No priority or human authorship attestation claim.
+% See INDEX.md for assumptions, overlap, and supersession status.
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=26mm,top=26mm,bottom=26mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr}
+\definecolor{ink}{RGB}{25,62,80}
+\definecolor{linkblue}{RGB}{13,83,111}
+\usepackage[colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue,
+ pdftitle={Effective Frobenius trace separation and quadratic zero bounds},pdfauthor={}]{hyperref}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\parskip}{1.5pt}
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Frobenius trace distance}}
+\fancyhead[R]{\small\color{ink}Working paper \enspace / \enspace \thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Gal}{\mathrm{Gal}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Nm}{\mathrm N}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Li}{\operatorname{Li}}
+\newcommand{\Fr}{\mathrm{Fr}}
+\newcommand{\disc}{\operatorname{disc}}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\small\color{ink}\textsc{Arithmetic geometry and analytic number theory}\hfill Working manuscript}
+\par\smallskip\noindent{\color{ink}\rule{\linewidth}{0.6pt}}
+\begin{center}
+{\LARGE\bfseries\color{ink} Effective Frobenius trace separation\\[3pt]and quadratic zero bounds\par}
+\vspace{5pt}
+{\large Effective finite-window comparison and adversarial recovery\par}
+\end{center}
+
+\begin{abstract}
+We obtain uniform effective separation of distinct Frobenius
+trace words at fixed local coefficient field and bounded rank,
+in a polynomial range in the bad-prime radical. A recently
+reported effective quadratic Dirichlet real-zero gap, imported
+as a theorem, gives $cX/\log X$ unequal traces over every fixed
+number field, with no twist condition. We also give a proof
+using only the earlier analytic inputs of Thorner--Zaman and
+Heilbronn--Stark: it gives $cX^{1-\epsilon}/\log X$ in general,
+and $cX/\log X$ if the virtual difference is invariant under
+no nontrivial quadratic twist. A joint finite quotient implements
+this sign condition. The estimates give terminating recovery
+of coherent full first-cohomology profiles with adversarial
+trace errors. We show conversely that the unrestricted uniform
+positive-fraction assertion at a polynomial norm scale implies
+the effective quadratic real-zero gap. The converse needs only
+two-slot pools of quadratic twists of one non-CM elliptic curve.
+This is a transfer and logical equivalence, not a new proof of
+the recent zero-gap theorem.
+\end{abstract}
+
+\section{A finite observation problem}
+Fix a number field $K$, a rational prime $\lambda$, a finite
+extension $E/\Q_\lambda$, and a rank bound $n\ge1$. Write $G_K$ for
+the absolute Galois group, $q_v=\Nm v$, and use geometric
+Frobenius. A supplied finite set $B$ of finite places contains all
+places over $\lambda$. Set $R_B=\prod_{v\in B}q_v$.
+For $X\ge2$ observe the places $v\notin B$ with $q_v\le X$ a
+rational prime, thus of absolute residue degree one. Optionally
+omit all places over one more arbitrary rational prime. Bounds
+below will not charge the size of this extra prime.
+
+Let $V,W$ be actual continuous $E$-linear representations of
+$G_K$, each of rank at most $n$, unramified outside $B$. They need
+not be semisimple. Put $f=\tr V-\tr W$ as a class function on
+$G_K$. Define the distance $d_X(V,W)$ to be the number of retained
+places at which $f(\Fr_v)\ne0$. It is a Hamming distance on the
+finite trace words, with places indexed individually. Even when
+several have the same rational-prime norm they are separate
+observations. The following result concerns exact characteristic-zero
+traces, not approximate congruences.
+
+\begin{theorem}[Effective trace separation]\label{distance}
+Suppose $f\ne0$.
+\begin{enumerate}
+\item For each fixed $0<\epsilon<1/2$ there are positive effective
+constants $C,A,c$ depending only on $K,E,n,\epsilon$, such that
+for every $X\ge C(2R_B)^A$,
+\[
+                  d_X(V,W)\ge cX^{1-\epsilon}/\log X.
+\]
+\item Suppose in addition that
+\begin{equation}\label{escape}
+        \psi f\ne f\qquad\text{for every nontrivial continuous
+               quadratic character }\psi\text{ of }G_K.
+\end{equation}
+Then one has $d_X(V,W)\ge cX/\log X$ for every
+$X\ge C(2R_B)^A$, with positive effective constants depending only
+on $K,E,n$.
+\end{enumerate}
+\end{theorem}
+Both assertions allow the extra omitted rational prime. No purity
+or connectedness hypothesis is imposed.
+
+Condition \eqref{escape} says that the support of the virtual
+character difference is contained in no index-two kernel. It
+is not a condition that either of the individual representations
+have no quadratic quotient. The second conclusion is a uniform
+positive fraction of the observed word, since the number of
+observed places is $O_K(X/\log X)$. Our aim is this finite-scale
+uniformity as the ramification varies, not a best density constant.
+Corollary~\ref{unrestricted} below removes the twist condition
+by importing the recent quadratic real-zero gap.
+
+Rajan's strong multiplicity-one results \cite[Theorem 4.1(i),
+(4.3)--(4.4)]{Raj} already yield, for unequal semisimple systems of
+a common rank, separation by a positive proportion in the
+limiting density sense. That conclusion alone does not give an
+effective uniform polynomial observation range in varying
+ramification. Our finite comparison uses the normalized
+Faltings--Serre trace method as in \cite{DR,Gr,Profiles}; the
+additional witnesses implement \eqref{escape}. The prime count
+uses the effective relative error in Thorner--Zaman
+\cite[Theorems 1.1, 1.4, 3.1, 3.3]{TZ}, not a new zero-density
+estimate or a zero-free region. For the unrestricted conclusion
+we use the recent real-zero result of \cite{Guo,Banks,Kerr};
+we separate its role from the proof with older analytic inputs.
+Goel \cite[Theorem 1.3(2) and Section 5]{Goel} also uses a
+fixed $2$-adic Faltings--Serre finite algebra to bound the least
+separating prime for abelian varieties, under stronger stated
+analytic input. Here the output is a uniform count and a
+coherent recovery result allowing arbitrary corrupted positions,
+not just the existence of a separating prime.
+For a distinct conditional Rankin--Selberg observation model,
+see \cite{Noisy}; no reciprocity input is used here.
+
+\section{Finite quotients seen by a virtual trace}
+
+Let $G_{K,B}$ denote the maximal quotient of $G_K$ unramified
+outside $B$ at finite places. All representations considered in
+Theorem~\ref{distance} factor through it.
+
+\begin{lemma}[Normalized witness]\label{witness}
+If $f\ne0$, there is a finite quotient $G_0$ of $G_{K,B}$ of order
+bounded in $E,n$, and a nonempty conjugacy class $C_0$ of $G_0$
+whose entire inverse image has $f\ne0$.
+\end{lemma}
+\begin{proof}
+Compactness gives invariant $\OO_E$-lattices in both systems:
+the span of the translates of any lattice is bounded and
+contains the original lattice. On their direct sum let
+$\mathcal A$ be the $\OO_E$-span of all \emph{actual} group
+matrices. It is a finitely generated free module of rank at most
+$(2n)^2$, as a submodule of a finite matrix lattice, and is an
+algebra with identity. Let $\tau$ be the signed trace functional
+on $\mathcal A$, so that $\tau(\rho(g))=f(g)$.
+The image ideal of $\tau$ is nonzero and principal. Dividing by
+its generator makes $\tau$ integral-valued on $\mathcal A$ with
+some unit value on an actual group matrix, since these matrices
+generate $\mathcal A$.
+
+Write $\mathfrak m$ for the maximal ideal of $\OO_E$. The group
+image in $(\mathcal A/\mathfrak m\mathcal A)^\times$ is finite of
+size at most $|\OO_E/\mathfrak m|^{(2n)^2}$. The map is continuous:
+the finite-module lattice topology on $\mathcal A$ agrees with
+that induced in its $E$-span. The reduced functional is nonzero
+on the image of some actual element and is conjugacy invariant
+on this finite group (lift conjugation by an actual group matrix).
+The conjugacy class of this element has the required property.
+Reducing the signed trace in the full ambient matrix lattice,
+without first normalizing its image ideal, would not suffice.
+\end{proof}
+
+\begin{lemma}[Escape from every quadratic kernel]\label{quad}
+Under \eqref{escape} there is a finite quotient $G$ of
+$G_{K,B}$ of order bounded in $E,n$ and a nonempty
+conjugacy-stable set $U\subseteq G$ whose inverse image has
+$f\ne0$, such that $U$ is contained in no kernel of a nontrivial
+quadratic character of $G$.
+\end{lemma}
+\begin{proof}
+Start with $G_0,C_0$ from Lemma~\ref{witness}. For each nontrivial
+quadratic character $\psi$ of $G_0$, inflated to the original group,
+apply that lemma to the nonzero virtual trace
+\[
+ (1-\psi)f
+   =\tr\big(V\oplus(W\otimes\psi)\big)
+       -\tr\big(W\oplus(V\otimes\psi)\big).
+\]
+The new ranks are at most $2n$ and the twists remain unramified
+outside $B$. Form $G$ as the joint actual quotient of the first
+and all these new quotient maps, and take $U$ to be the union
+of the full inverse images of all the chosen classes, including
+$C_0$. The number of new maps is bounded by $|G_0|$, hence
+$|G|$ is uniformly bounded. Every lift of $U$ has $f\ne0$.
+
+A nontrivial quadratic character of $G$ descending to $G_0$
+is one of the tested characters: its witness forces value
+$-1$. A character not descending to $G_0$ is nontrivial on
+$\ker(G\to G_0)$. Both signs then occur in every full fibre
+of this surjection, in particular above $C_0$. Thus the set
+escapes even a quadratic kernel that appears only in the joint
+quotient. No independence of the quotient maps is used.
+\end{proof}
+
+Let $L/K$ be the finite Galois extension of either witness. Its
+absolute degree is bounded and it is unramified outside $B$ over
+$K$. If $L_w/K_v$ has ramification degree $e$, its different
+exponent in the upstairs valuation satisfies
+\[
+             d_{L_w/K_v}\le e-1+e\,v_{K_v}(e).
+\]
+Pass to the maximal unramified subextension and differentiate an
+Eisenstein polynomial of a uniformizer: the nonzero derivative
+terms have distinct valuations modulo $e$, so the leading term
+gives this bound \cite[Chapters III--IV]{Local}. Summing the
+residue-degree weighted local different exponents in the relative
+discriminant, then using the absolute discriminant tower formula,
+gives constants $C_0,A_0$ depending on the fixed data with
+\begin{equation}\label{disc}
+                  D_L:=|\disc L|\le C_0(2R_B)^{A_0}.
+\end{equation}
+The optional omitted rational prime does not enter this argument.
+
+\section{Uniform prime counts and the exceptional sign}
+The following statement records precisely the effective analytic
+input needed for the finite witnesses. It is a consequence of
+the known Chebotarev theorem with its exceptional term retained.
+
+\begin{proposition}[Prime counts for a support set]\label{cheb}
+Fix $K$ and an upper bound $N$ for $[L:\Q]$, where $L/K$
+is finite Galois with group $G$. Let $U$ be a nonempty
+conjugacy-stable subset of $G$.
+In the range $X\ge C(2D_L)^A$ the number of unramified places
+of $K$ of absolute residue degree one and norm at most $X$
+with Frobenius in $U$ is at least $cX^{1-\epsilon}/\log X$
+for each fixed $0<\epsilon<1/2$, with effective constants.
+If $U$ is contained in no nontrivial quadratic kernel of $G$,
+there is instead a lower bound $cX/\log X$. Constants in the
+latter case need only depend on $K,N$.
+\end{proposition}
+
+\subsection{The relative-error estimate}
+Fix a conjugacy class $C\subseteq G$, represented by $g$, and
+put $H=\langle g\rangle$ and $F=L^H$. Set
+\[
+ Z_H=D_F\!\left(\max_{\chi\in\widehat H}\Nm\mathfrak f_\chi\right)
+             [F:\Q]^{[F:\Q]},\qquad
+ M_L=2D_L[L:\Q]^{[L:\Q]} .
+\]
+Here $\mathfrak f_\chi$ is the conductor of the associated
+abelian Hecke character over $F$. Conductor--discriminant
+implies $Z_H\le M_L$. When $L\ne\Q$ the parameter $Z_H$ is
+at least two. The trivial $L=\Q$ case is handled by effective
+ordinary prime counts. All absolute degrees are bounded by $N$.
+
+In the notation of \cite[Theorem 1.4]{TZ}, the possible real
+exceptional Hecke zero satisfies
+$0<1-\beta_1<1/(8\log Z_H)$; there is at most one such real
+character $\chi_1$. With $\pi_C(X)$ counting unramified places
+of $K$ of the class $C$ (prior to higher-degree exclusions), the
+formula is
+\begin{align}
+ \pi_C(X)&=\frac{|C|}{|G|}
+       \big(\Li(X)-\theta_1\Li(X^{\beta_1})\big)(1+\mathcal E),
+       \label{tz}\\
+ \mathcal E&=O\left(\exp\left(-\frac{c_3\log X}{\log Z_H}\right)
+           +\exp\left(-\sqrt{\frac{c_3\log X}{[F:\Q]}}\right)\right),
+       \nonumber
+\end{align}
+where $\theta_1=\chi_1(g)$ or zero if the term is absent. The
+prime-count statement is effective once $X\ge Z_H^{c_2}$.
+By increasing effective $A$ depending only on the degree bound,
+$X\ge M_L^A$ ensures $|\mathcal E|\le1/2$ uniformly. In particular
+this is a relative error estimate for the entire bracket, even
+if that bracket is unusually small.
+
+Every Hecke exceptional zero here is a zero of $\zeta_L$ by its
+abelian factorization over $F$. The effective Stark bound in
+\cite[Theorem 3.3]{TZ} gives
+$(1-\beta_1)\log Z_H\gg Z_H^{-2}$, hence
+$1-\beta_1\gg_N M_L^{-3}$. For the subtracting sign the bracket
+in \eqref{tz} is bounded below, for sufficiently large $X$, by
+\begin{equation}\label{li-lower}
+ \int_{X^{\beta_1}}^X\frac{dt}{\log t}
+ \ge (1-e^{-(1-\beta_1)\log X})\frac{X}{\log X} .
+\end{equation}
+In the exceptional range $\beta_1$ is bounded away from zero;
+$X$ is large enough that the lower integration endpoint is at
+least two. The lower bound is $\gg_N M_L^{-3}X/\log X$;
+the other sign or absence of a zero gives at least comparable
+size. Taking any class in $U$ and increasing $A\ge3/\epsilon$
+absorbs this polynomial loss into $X^{-\epsilon}$.
+
+\subsection{One sufficiently close zero for the whole field}
+Choose a small positive effective constant $\kappa$ as follows.
+The zero-free and possible simple-exception theorem
+\cite[Theorem 3.1]{TZ}, applied with trivial $H$, gives a region
+with width at height zero at least
+$c_4/\log(D_L[L:\Q]^{[L:\Q]}3^{[L:\Q]})$ for effective $c_4>0$.
+Choose
+\[
+ \kappa<\min\left\{\frac1{32},
+       \frac{c_4}{2(1+N\log3/\log2)},\frac{\delta_K\log2}{2}\right\},
+\]
+where $\delta_K>0$ is an effective real zero gap immediately
+below the pole of the fixed $\zeta_K$. Such a fixed gap follows
+from the usual effective fixed-field Stark bound (and for
+$K=\Q$ from the ordinary zeta function). It requires no
+uniform quadratic zero bound. Then a real zero $\beta$ of
+$\zeta_L$ with
+\begin{equation}\label{close}
+                  0<1-\beta<\kappa/\log M_L
+\end{equation}
+is simple and unique in this region, is within the exceptional
+range for every cyclic $H$, and is not a zero of $\zeta_K$.
+
+If there is no such zero, any exceptional term of \eqref{tz}
+has $1-\beta_1\ge\kappa/\log M_L$. The subtracting bracket in
+\eqref{li-lower} is then at least
+$(1-e^{-A\kappa})X/\log X$ for $X\ge M_L^A$. Thus any class
+in the nonempty support gives the desired strong count in this
+case. In the presence of a close zero, a sign choice is needed.
+
+\begin{lemma}[Heilbronn--Stark character]\label{heil}
+In case \eqref{close}, there is a nontrivial quadratic character
+$\Theta$ of $G$ whose restriction to every cyclic subgroup $H$
+is exactly its exceptional Hecke character in \eqref{tz}.
+\end{lemma}
+\begin{proof}
+We recall the classical simple-zero argument
+\cite[pp.~139, 144]{Stark}. For each irreducible character $\rho$
+of $G$, let $n_\rho$ be the order at $\beta$ of its meromorphic
+Artin $L$-function, using positive order for a zero. These are
+integers by Artin meromorphy. Form the virtual character
+\[
+                     \Theta=\sum_\rho n_\rho\rho .
+\]
+The regular-character factorization and the simplicity of the
+zero give $\Theta(1)=1$. On every cyclic subgroup $H$, Artin
+induction and Frobenius reciprocity say that the coefficients of
+$\Theta|_H$ are exactly the orders of the abelian Hecke
+$L$-functions over $L^H$. They are nonnegative at the real
+point $\beta<1$ (including the trivial character). Thus the
+restriction is an actual character of degree one. In particular
+$|\Theta(g)|=1$ for every $g$, by taking its own cyclic subgroup.
+Orthogonality gives $\sum_\rho n_\rho^2=1$. The degree at the
+identity forces exactly one coefficient $+1$ of an irreducible
+of degree one. Conjugate characters have the same orders at a
+real point, so $\Theta$ is real. It cannot be trivial, for then
+$\zeta_K(\beta)=0$, excluded by the choice of $\kappa$.
+
+For each cyclic subgroup the single factor with positive order
+is therefore $\Theta|_H$; it lies in the required exceptional
+range by \eqref{close} and the inequality $Z_H\le M_L$.
+This argument does not assume Artin holomorphy.
+\end{proof}
+
+If $U$ escapes every quadratic kernel, choose $g\in U$ with
+$\Theta(g)=-1$. Use the class of this $g$ with $H=\langle g\rangle$
+in \eqref{tz} and Lemma~\ref{heil}. Its exceptional term is
+\emph{added}, so the bracket is at least $\Li(X)$. The factor
+$|C|/|G|$ is bounded below by $1/N$, hence the claimed count is
+$\gg_N X/\log X$. The quadratic sign is unchanged by inverting
+Frobenius to use the geometric convention.
+
+To finish Proposition~\ref{cheb}, discard prime ideals of
+absolute residue degree greater than one. Their number is
+$O_K(\sqrt X)$, since their underlying rational primes are
+at most $\sqrt X$. This is negligible against even the weak
+lower bound when $\epsilon<1/2$, with effective enlargement of
+the cutoff. The same is true of any finitely many bounded-small
+parameter cases of \eqref{tz}. This proves the proposition.
+
+\begin{proof}[Proof of Theorem~\ref{distance}]
+Use Lemma~\ref{witness} and Proposition~\ref{cheb} for part (1),
+and Lemma~\ref{quad} for part (2). The parameter $M_L$ is bounded
+by a polynomial in $2R_B$ by \eqref{disc} and bounded degree.
+Remove the supplied places of $B$ if not already removed (at most
+$\log_2 R_B$ of them), and at most $[K:\Q]$ places over the
+optional rational prime. Their cost is negligible in the stated
+polynomial range after increasing effective constants. Every
+remaining witness place has $f(\Fr_v)\ne0$. This uses neither
+an assumption about the existence of an exceptional zero nor a
+uniform ineffective Siegel lower bound.
+\end{proof}
+
+\subsection{Transfer of the quadratic zero gap to arbitrary fixed fields}
+The recent result needed for unrestricted separation is precisely
+ the following effective real-zero assertion, for every real zero
+ $\beta\in(0,1)$ of every nontrivial primitive quadratic Dirichlet
+ character of conductor $q$:
+\begin{equation}\label{gap}
+       (\mathrm{Q})\qquad (1-\beta)\log(2q)\ge\kappa_0>0.
+\end{equation}
+The constant $\kappa_0$ is absolute and effective. Guo's
+October 2026 preprint \cite[Theorem 1.1]{Guo} gives the explicit
+lower bound $1/100$ with $\log q$ for every $q\ge3$. Banks
+\cite[Theorem 1.1]{Banks} provides a detailed explicit version
+of the OpenAI argument for large conductors, combined there
+with finite small-conductor computations. An effective fixed
+gap for the finitely many small conductors also suffices for
+(Q). See also Kerr's alternative proof \cite[Theorem 1]{Kerr}.
+We use (Q) as the stated imported theorem from this recent
+preprint literature; we do not independently prove or verify
+the interpolation or polynomial arguments in those works.
+The sign-based result above is independent of them.
+
+In fact Banks' later work \cite[Corollary 1.2 and Theorem
+1.3(i)]{BanksBase} directly gives an effective real-zero gap for
+Galois extensions of a fixed base number field. For the bounded
+degree needed here one can instead use only (Q) over $\Q$,
+by the following classical reduction. This makes clear that
+no new analytic assumption over a varying auxiliary field is
+needed in applying the trace theorem above.
+
+\begin{lemma}[Bounded-degree transfer]\label{transfer}
+Suppose (Q) holds. For each fixed degree bound $N$ there is an
+effective $\delta_N>0$ such that, for every number field $L$
+with $1<[L:\Q]\le N$, every real zero $\beta\in(0,1)$ of
+$\zeta_L(s)$ satisfies
+\[
+                 (1-\beta)\log(2D_L)\ge\delta_N .
+\]
+\end{lemma}
+\begin{proof}
+This is also an immediate form of Stark's classical reduction
+for bounded degree \cite[Lemma 8, p.~145]{Stark}; we give the
+normal-closure proof to record the discriminant dependence.
+Let $J$ be the normal closure of $L/\Q$. Its degree is at
+most $N!$; it is unramified at every rational prime unramified
+in $L$, since at such a prime all the local conjugate extensions
+are unramified, and so is their compositum. The bounded-degree
+local different estimate used in \eqref{disc} over $\Q$ gives
+$D_J\le D_L^{C_N}$ for an effective constant $C_N$. Hence
+\begin{equation}\label{normal-log}
+         \log\big(2D_J[J:\Q]^{[J:\Q]}\big)
+                     \le C'_N\log(2D_L)
+\end{equation}
+with effective $C'_N$. Although $L/\Q$ need not be normal,
+$J/L$ is Galois. The Aramata--Brauer theorem gives an entire
+quotient $\zeta_J/\zeta_L$, so a real zero of $\zeta_L$ is
+also a zero of $\zeta_J$.
+
+Choose the putative gap constant $\delta_N$ sufficiently small
+relative to $C'_N$, the close-zero threshold from
+Section~3.2 with degree cap $N!$ and base $\Q$, and $\kappa_0$.
+If $(1-\beta)\log(2D_L)<\delta_N$, then \eqref{normal-log}
+places the zero of $\zeta_J$ in that simple close-zero range.
+Apply Lemma~\ref{heil} to $J/\Q$ (the trivial character is
+excluded because $\zeta_\Q$ has no real zero in this interval).
+The nontrivial quadratic character has a primitive Dirichlet
+conductor $q$ equal to the discriminant of its quadratic
+subfield, hence $q\le D_J$ by the tower formula, and its
+$L$-factor vanishes at $\beta$ by the order calculation. Thus
+$(1-\beta)\log(2q)\le C'_N\delta_N<\kappa_0$, contradicting
+(Q). The proof uses the classical Aramata--Brauer and Stark
+reductions, not Artin holomorphy or a claim of a new zero gap.
+\end{proof}
+
+\begin{corollary}[Unrestricted positive distance]\label{unrestricted}
+Using the real-zero theorem (Q) of \cite{Guo} as imported
+input, the conclusion $d_X(V,W)\ge cX/\log X$ in
+Theorem~\ref{distance}(2) holds for \emph{every} nonzero trace
+difference, over every fixed $K$, with no quadratic-twist
+restriction. All constants are effective for fixed $K,E,n$,
+and the same optional rational prime may be omitted.
+\end{corollary}
+\begin{proof}
+Use only the first finite witness in Lemma~\ref{witness}.
+Its top field $L$ has bounded absolute degree and satisfies
+\eqref{disc}; the trivial $L=\Q$ case is elementary.
+By Lemma~\ref{transfer}, any Hecke exceptional zero of
+\eqref{tz}, being a zero of $\zeta_L$, satisfies
+$(1-\beta_1)\log(2D_L)\ge\delta_N$. Thus, in
+\eqref{li-lower} we have
+$(1-\beta_1)\log X\ge A\delta_N$ at the polynomial range.
+The subtracting bracket is uniformly bounded below by a
+positive multiple of $X/\log X$; the other signs already
+have that bound. Any witnessing class works. Apply the same
+exclusions and discriminant bound as in Theorem~\ref{distance}.
+\end{proof}
+
+\begin{corollary}[Conditional polylogarithmic range]\label{polylog}
+Fix $0<\delta\le1/2$ and suppose that the Dedekind zeta
+function of every first witness field in Lemma~\ref{witness}
+has no zero in $\Re z>1-\delta$. It suffices, for example, to
+assume this same uniform strip for all number fields of the
+bounded absolute degrees of these witnesses. Then a positive
+effective constant $c$ gives unrestricted $d_X(V,W)\ge cX/\log X$
+already in the range
+\[
+                  X\ge C(2+\log R_B)^{1/\delta+1},
+\]
+with $C,c$ effective in $K,E,n,\delta$. This includes the same
+extra omitted rational prime. It is conditional on the stated
+uniform half-plane assumption, which is stronger than (Q).
+\end{corollary}
+\begin{proof}
+Use the first witness. For $L\ne\Q$, Frei--Sofos--Widmer
+\cite[Theorem 1.1; see also Corollary 1.2]{FSW} give under this
+hypothesis the effective class-count error
+\[
+ \left|\pi_C(X)-\frac{|C|}{|G|}\Li(X)\right|
+ \ll\frac{|C|}{|G|}X^{1-\delta}
+             \left(\delta^{-1}\log D_L+[L:\Q]\log X\right).
+\]
+This is a different analytic input from the real-zero theorem.
+Put $u=2+\log R_B$. By \eqref{disc}, $\log D_L\ll u$ and
+$[L:\Q]$ is bounded. Relative to $X/\log X$ the error in the
+bracket is $O(X^{-\delta}(u+\log X)\log X)$ (with fixed
+$\delta$). For $X\ge C u^{1/\delta+1}$ it can be made uniformly
+small by increasing effective $C$: both
+$X^{-\delta}\log X$ and $X^{-\delta}(\log X)^2$ decrease
+for $X\ge e^{2/\delta}$, and at the lower endpoint the powers
+of $u^{-\delta}$ dominate the logarithms. The class proportion
+is bounded below. The $L=\Q$ case is elementary. Discard
+$O_K(\sqrt X)$ higher-degree places, at most $\log_2 R_B$
+supplied bad places and at most $[K:\Q]$ further omitted
+places. These costs are negligible against $X/\log X$ in
+the displayed effective range, since $1/\delta+1\ge3$.
+Every surviving witness place gives a discrepancy.
+\end{proof}
+
+The conditional half-plane input is not inferred from (Q).
+We do not use or certify any stronger recently reported
+uniform Dedekind zero-free half-plane in deriving
+Corollary~\ref{unrestricted}.
+
+\section{Recovering coherent profiles with errors}
+We first give a true-side criterion for applying the strong
+bound against every alternative representation. For an actual
+semisimple representation write its absolute constituent
+multiset counting repetitions.
+
+\begin{lemma}[True-side twist promise]\label{promise}
+Suppose $V$ is semisimple, and no nonzero submultiset of its
+absolute constituents is stable under a nontrivial quadratic
+twist. If $W$ is any representation of the same rank with
+different semisimplification, then $\tr V-\tr W$ satisfies
+\eqref{escape}.
+\end{lemma}
+\begin{proof}
+Cancel the common absolute constituents in the two characters.
+Since ranks are equal and the semisimplifications differ, the
+positive part is nonempty. Quadratic-twist invariance of the
+virtual difference would preserve its positive part, by the
+linear independence of distinct irreducible characters (ordinary
+character rigidity for actual semisimple representations). This
+would be an invariant nonzero submultiset of the true $V$.
+\end{proof}
+
+In particular the condition holds if no actual constituent is
+a nontrivial quadratic twist of another or of itself. For a
+geometric example, consider abelian varieties with
+$\End^0_{\bar K}=\Q$, whose distinct types are pairwise
+geometrically nonisogenous, allowing repeats of the same
+arithmetic type. Faltings' theorem \cite{Fal} implies absolute
+irreducibility of each full $H^1$ over every finite extension:
+its endomorphism commutant is scalar after base change. A cross
+twist between different geometric isogeny classes would become
+an isomorphism after restriction to the quadratic kernel and
+hence give a geometric isogeny, impossible. For a self-twist,
+its intertwiner on the quadratic kernel would be scalar, which
+cannot implement a nontrivial sign on an invertible matrix.
+One may not treat distinct arithmetic twists of the same
+geometric type as harmless repeats.
+
+Consider now the first-trace observation model for abelian
+varieties of \cite[Theorems 1.1, 1.2(2), Corollary 3.1]{Profiles}.
+Here a coherent profile is a whole row of Frobenius polynomials
+on specified good target places, and the output is a multiset
+of such rows, one common permutation across all target places.
+We retain the exact promise that $X_1,\ldots,X_s$ are abelian
+varieties over fixed $K$, with bounded total $H^1$ rank $n$,
+$\End_K(X_i)\otimes\Q=\Q$ for each $i$. The slot count $s$,
+exact total rank and known bad-reduction support $B_0$ are trusted.
+The endomorphism hypothesis is over $K$, not the stronger
+geometric hypothesis; by Faltings the rows are absolutely
+irreducible over $G_K$ at each coefficient prime, so their
+sum has absolute composition length $s$. In particular the
+individual ranks need not be known or equal. Extra promises
+about twisting, if used, are also trusted and not inferred
+from corrupted data.
+
+\begin{theorem}[Adversarial first-trace recovery]\label{decoder}
+Let $B$ consist of $B_0$ and the places above $2,3$, and
+optionally omit all places above an original coefficient prime
+$\ell$. Write $R_{B_0}=\prod_{v\in B_0}q_v$. At every retained
+absolute-degree-one place of norm at most $X$ receive an integer
+claimed to be the total first trace, or a formal erasure. Up to
+$t$ entries, including erasures, may be arbitrarily incorrect.
+There is an effective polynomial range $X\ge C(2R_{B_0})^A$
+and a terminating recovery rule on these promised inputs,
+correct for all such errors whenever
+\[
+                  2t<c X^{1-\epsilon}/\log X
+             \quad (0<\epsilon<1/2\text{ fixed}).
+\]
+The radius improves to $2t<cX/\log X$ if the true constituent
+multiset satisfies Lemma~\ref{promise} at the fixed auxiliary
+realizations, without using the recent real-zero theorem.
+Using (Q) as in Corollary~\ref{unrestricted}, the stronger
+radius holds with no twist promise. Under the additional
+uniform Dedekind strip hypothesis of Corollary~\ref{polylog}
+for the bounded witness degrees of both fixed auxiliary
+realizations, this same stronger radius holds already for
+$X\ge C(2+\log R_{B_0})^{1/\delta+1}$. The output is the actual multiset of coherent
+individual profiles on any specified finite set of good places
+outside $B_0$, together with the corresponding marked individual
+connectedness fields. The constants are effective in the fixed
+rank, count, field (and $\epsilon$ for the weaker bound), uniform
+in the variable original prime $\ell$ and in $B_0$.
+\end{theorem}
+
+\begin{proof}
+Use genuine full compatible $H^1$ at the fixed coefficient primes
+$2$ and, when needed, $3$. For each auxiliary prime $p_0$ use
+the actual quotient associated to
+$S_{p_0}=B_0\cup\{v:v\mid p_0\}$ in its finite-ring search;
+its output targets lie outside $S_{p_0}$. For separation only,
+we may use the larger $B$ that includes both fixed primes.
+This keeps good targets over the other auxiliary prime eligible.
+The trace observations are ordinary
+integral Weil traces, independent of the chosen auxiliary prime
+at the retained places. Noninteger reports, if permitted, may
+simply be treated as erasures. In the first realization one can
+search over $\Q_2$ since the actual full rows are rational
+$2$-adic representations; likewise at $3$. Using any common
+finite local field as in \cite[Lemma 2.1]{Profiles} would give
+the same conclusion with the corresponding fixed constants.
+All true rows have stable lattices. The trace-distance theorem
+is applied to arbitrary genuine lifts over this fixed local
+field, not only to conjecturally geometric alternatives.
+
+Here are the exact modifications of the noiseless finite-ring
+algorithm of \cite[Section 3]{Profiles}. Choose a finite target
+set containing all requested good target places for this
+realization, its internal comparison places, and any places
+needed for the individual field tests. The latter are finite
+sets chosen by the connectedness detector of
+\cite[Section 4]{Profiles}, with degree, box and rank bounds
+from the full $H^1$ format; take a common union over ranks.
+At a target $v$ the roots of the unknown actual row polynomial
+are algebraic integers of degree at most $n$, all complex
+conjugates of modulus $\sqrt{q_v}$. Enumerating monic integral
+polynomials of these degrees with their elementary-symmetric
+coefficient bounds gives finite lists containing all true
+roots. This uses the Weil bounds, not the possibly corrupted
+trace observations there.
+
+Enumerate $s$ proposed columns of positive ranks summing to the
+known true total rank, with repetitions allowed, and assign
+from the finite target lists a polynomial to each column at
+each target place. Include a choice of at most $t$ discarded
+observation locations, necessarily including the erasures.
+At depth $k$ test whether one tuple of continuous homomorphisms
+\[
+            \tau_i:G_{K,S_{p_0}}\longrightarrow
+            \GL_{d_i}(\OO_E/\varpi^k)
+               \qquad(1\le i\le s)
+\]
+exists with all its proposed target polynomial congruences and
+with its sum of traces equal modulo $\varpi^k$ to the reported
+trace at every nondiscarded observation. Here $\varpi$ is a
+uniformizer of the fixed coefficient field. For target
+coefficients one may compare in a fixed finite extension with
+the ideal generated there by $\varpi^k$. At fixed depth each
+finite joint image has bounded order (the product of the finite
+matrix-group orders); enumerate all such Galois quotients
+unramified outside $S_{p_0}$ by the effective bounded-discriminant
+enumeration and then all joint homomorphisms, as in
+\cite[Sections 2--3]{Profiles}. This is a finite test at each
+depth, without assuming the targets' separate choices are
+compatible.
+
+A genuine profile assignment with the actual corrupted positions
+discarded always passes. An assignment passing at every depth
+has one persistent discarded set by finiteness, and a compatible
+infinite branch of actual finite homomorphisms. It gives a tuple
+of continuous integral lifts with exactly the tested trace and
+polynomial equalities. (Nonempty arbitrary depths in a finitely
+branching reduction tree suffice; surjective transition maps
+are unnecessary.) The sum $W$ of these lifts can disagree with
+the true total $V$ at no more than $2t$ observed places, because
+each agrees with the received word off its own discarded or
+corrupted set. If their semisimplifications differed, the trace
+difference would be nonzero, and Theorem~\ref{distance} gives a
+contradiction. For the strong sign-based version use
+Lemma~\ref{promise} against this possibly nongeometric $W$.
+For the unrestricted strong version use
+Corollary~\ref{unrestricted} instead. The rank and slot-count
+promises then force each of the $s$ nonzero columns to be a
+single absolute irreducible type: their semisimplifications have
+positive lengths summing to the true length $s$. Thus the
+persistent target table is precisely a genuine multiset of
+whole profiles.
+
+There are finitely many possible output tables up to a common
+permutation, irrespective of differing discarded subsets.
+Remove failed assignments at each depth and stop when all
+remaining assignments give one such output table. At least one
+true survivor persists, and every incorrect table eventually
+loses all its assignments by the infinite-branch argument.
+Consequently this procedure terminates. Internal comparison
+places and individual marked-field tests of \cite{Profiles}
+use exact inferred polynomials from these coherent tables,
+not additional trusted noisy observations.
+
+To recover good targets over $2$ use the $3$-adic realization.
+The common comparison places away from $2,3$ distinguish the
+$2$-adic rows by the finite comparison lemma of \cite{Profiles};
+they are also inferred exact outputs of both searches. Rows
+tying there are actually isomorphic on $G_K$ at $2$, and their
+compatible full good polynomials agree. Chebotarev then makes
+the corresponding $3$-adic rows isomorphic as well. Thus
+matching the two coherent lists on this comparison set gives
+one consistent multiset even at good targets over $2$. This
+is the full-cohomology coefficient switch of
+\cite[Theorem 1.2(2)]{Profiles}; it is not a switch for arbitrary
+unknown selected subquotients. The places over $2,3$ only
+multiply the radical by a fixed factor, and the optional
+original prime is covered by Theorem~\ref{distance}. Take common
+constants for both fixed fields. The conditional polylogarithmic
+range uses Corollary~\ref{polylog} against the same actual
+alternative lifts, and all internal full spectra remain inferred
+outputs (so their target norms need not satisfy that range).
+No running time or congruence depth bound follows.
+\end{proof}
+
+\section{The analytic input is also necessary for the unrestricted assertion}
+The real-zero theorem (Q) suffices over all fixed number fields.
+We now identify its role by a converse: even in a small geometric
+family over $\Q$, the unrestricted uniform effective positive
+fraction at polynomial scale implies (Q). This is an equivalence
+with an imported recent theorem, not an open-problem claim.
+
+Fix one non-CM elliptic curve $A/\Q$. Its quadratic twists are
+considered with their full first cohomology. Let $B$ in the
+restricted elliptic problem be a common supplied finite prime
+set containing $2$ and all the bad primes of the two pools.
+We may omit one further fixed rational prime. With this notation
+consider the following four assertions, each with uniform
+positive effective constants as specified.
+\begin{description}
+\item[(Q)] The effective quadratic Dirichlet real-zero gap
+\eqref{gap}.
+\item[(D)] For each fixed number field $K$, rank bound $n$ and
+finite local coefficient field $E/\Q_\lambda$, all nonisomorphic
+continuous semisimple $E$-representations over $K$ of ranks at
+most $n$, unramified outside supplied $B\supseteq\{v:v\mid\lambda\}$,
+have $d_X\ge cX/\log X$ for every $X\ge C(2R_B)^a$ as in
+Theorem~\ref{distance}, \emph{without} condition \eqref{escape}.
+\item[(P)] The same effective positive-distance assertion holds
+just for the competing total first traces of two-slot pools of
+quadratic twists of the fixed $A$, whenever their semisimple
+sums differ. Constants are uniform in the two pools and $B$.
+\item[(R)] In this restricted elliptic class there is an effective
+recovery rule, uniform in the pools and $B$, at every
+$X\ge C(2R_B)^a$, which corrects every set of up to
+$\lfloor cX/\log X\rfloor$ arbitrary trace replacements. It
+recovers the multiset of coherent individual profiles on any
+specified finite set of good targets outside $B$. The targets
+may lie beyond the initial observation range. The output is not
+merely the multiset of connectedness fields.
+\end{description}
+
+\begin{theorem}[Quadratic zero gap and positive-fraction recovery]\label{equiv}
+Assertions (Q), (D), (P), and (R) are equivalent. In (R) one can
+instead specify a fixed sufficiently small positive fraction of
+all retained observations. For the reverse implication from (R),
+information-theoretic uniqueness within the stated recovery
+radius is enough.
+\end{theorem}
+
+\begin{proof}
+\medskip\noindent\emph{(Q) implies (D).}
+This is exactly Corollary~\ref{unrestricted}, whose proof uses
+only (Q) for the extra input and bounded-degree normal-closure
+transfer. In particular it holds for every fixed $K$, not just
+$\Q$. Nonisomorphic semisimple representations have unequal
+characters, so the finite witness applies.
+
+\medskip\noindent\emph{(D) implies (P) and (R).}
+For (P) take the actual $2$-adic representations of the elliptic
+curves, of total rank four. For (R) use the finite-ring search
+from Theorem~\ref{decoder}; here each row is a genuine absolute
+irreducible of rank two by Faltings and non-CM, and the actual
+absolute length is two. The unknown lifts used by the search
+need not be geometric: (D) is applicable to their semisimplified
+sums, and gives the strict $2t$ separation for a sufficiently
+small uniform $c$. As $B$ contains $2$ and all targets are
+outside $B$, one auxiliary prime suffices. This restricted model
+uses only integer trace reports, with invalid reports treated
+as erasures. It gives coherent individual profiles, as required.
+
+\medskip\noindent\emph{(R) implies (P).}
+Let two nonisomorphic candidate sums have distance at most
+$2t$, where $t=\lfloor cX/\log X\rfloor$ is the guaranteed radius.
+On the entries where their integer trace words differ choose
+the first value on one subset, the second on the complement,
+splitting the discrepancies into two sets of size at most $t$.
+This received word is within distance $t$ of each true word.
+The two sums have different good traces at some prime outside
+$B$ by character rigidity and Chebotarev. Request that prime
+as an output target, whether it is observed initially or not.
+The sum of the traces of the requested profiles distinguishes
+the two possible outputs. A rule recovering both from the same
+received word is impossible. Hence the distance must be larger
+than $2t$, which is $\gg X/\log X$ after enlarging the cutoff
+for the integer floor. Since $|B|\ll\log(2R_B)$, the number of
+retained observed rational primes in this polynomial range is
+comparable, with effective constants, to $X/\log X$ by the
+ordinary prime number theorem. This proves both (P) and the
+interchangeability of the two error normalizations.
+
+\medskip\noindent\emph{(P) implies (Q).}
+Fix also a nontrivial quadratic character $\eta$. For any
+nontrivial primitive quadratic Dirichlet character $\psi$ of
+conductor $q$, with $\psi\ne\eta$, take the two actual pools
+\begin{equation}\label{pools}
+                     (A,A^\psi),\qquad (A^\eta,A^{\eta\psi}).
+\end{equation}
+The four quadratic twists are distinct as absolute Galois
+types: a putative intertwiner for a nontrivial relative twist
+would commute with the restriction of the non-CM elliptic
+representation to the twist kernel, whose commutant is scalar
+by Faltings. It could not implement the nontrivial sign.
+The four characters $1,\psi,\eta,\eta\psi$ are distinct; hence
+the two sums in \eqref{pools} are nonisomorphic.
+
+Let $B$ consist of $2$, the bad primes of $A$ and the conductor
+primes of $\eta,\psi$. All twists have good reduction outside
+this set: away from the conductor the extra character is
+unramified, and the usual good-reduction criterion via the
+Tate module applies. Thus $R_B\le C_A q$ with $A,\eta$ fixed.
+At every retained prime $p$, if $a_p(A)$ is the first trace of
+$A$, the difference between the two total traces is exactly
+\begin{equation}\label{discrep}
+                  a_p(A)(1+\psi(p))(1-\eta(p)).
+\end{equation}
+In particular every discrepancy occurs at a prime splitting
+in the quadratic field of $\psi$. No estimate on the density
+of vanishing $a_p(A)$ is required for this upper containment.
+The pools lie precisely in the problematic regime: both totals
+are $\psi$-stable.
+
+By (P), for a fixed sufficiently large choice of effective
+$X=C'(2q)^{a'}$ the split-prime count is at least $cX/\log X$.
+Choose the constants also large enough for Proposition~\ref{cheb}'s
+underlying relative-error formula in this quadratic extension.
+Consider a real zero $\beta$ of the quadratic $L$-factor. If it
+is outside the close range \eqref{close} (here $M_L=8q$), the
+required lower bound \eqref{gap} already holds with a fixed
+smaller constant. Otherwise $\beta\ge1/2$ is the simple close
+zero of the quadratic Dedekind zeta function
+$\zeta_\Q L(s,\psi)$. Apply \cite[Theorem 1.4]{TZ} to the split
+(identity) class, using $H=\{1\}$ and base $L$ for its abelian
+factors. The exceptional term has subtracting sign $+1$.
+The effective uniform relative error supplies an upper bound,
+so
+\begin{align*}
+ \frac{cX}{\log X}&\le\pi_{\mathrm{split}}(X)
+       \ll\Li(X)-\Li(X^\beta)\\
+  &\le \frac{2(X-X^\beta)}{\log X}
+       \le 2(1-\beta)X.
+\end{align*}
+For the first inequality on the second line use
+$\log t\ge\beta\log X\ge\tfrac12\log X$ on the integration
+interval. For the last use $1-e^{-u}\le u$. Thus
+$(1-\beta)\log X$ is bounded below by a fixed positive effective
+constant. Since $\log X\ll\log(2q)$ in the chosen polynomial
+range, this proves \eqref{gap}. The single excluded fixed
+$\eta$ and bounded small conductors have effective individual
+zero gaps, for example by the fixed-field Stark bounds.
+All constants here are effective under the hypothesized (P).
+This completes the equivalence.
+\end{proof}
+
+\section{Scope of the conclusions}
+The equivalence is about \emph{uniform} constants and a
+\emph{polynomial} norm range in varying ramification. A density
+assertion as $X\to\infty$ separately for each fixed pair does
+not imply (Q), nor does the weaker unconditional error radius
+from Theorem~\ref{decoder}. The split-prime suppression by an
+exceptional term is classical in Chebotarev; the reduction
+\eqref{pools}--\eqref{discrep} places that obstruction already
+in a two-slot geometric trace problem. Theorem~\ref{equiv}
+is a logical equivalence. In the unrestricted recovery conclusion
+we import the recent quadratic zero-gap theorem rather than
+claiming a new proof. The sign-based theorem remains independent
+of that input. Only the separately stated polylogarithmic bound
+requires the stronger uniform Dedekind strip hypothesis.
+No new foundational analytic estimate is asserted.
+
+\begin{samepage}
+The comparison bounds fix the local coefficient field. The
+variable-original-prime geometric recovery uses only the full
+compatible $H^1$ at $2,3$ and the optional-prime deletion. It is
+not an unconditional uniform assertion for arbitrary selected
+geometric constituents at varying coefficient prime. It is
+also not the separate weighted-error conditional automorphic
+model of \cite{Noisy}. The recovery proof is a terminating
+algorithm under trusted rank, length, ramification and geometric
+spectral promises; it is not practical polynomial-time decoding,
+and it gives no test for existence of arbitrary inconsistent
+representations. These distinctions apply even when the output
+requested is merely the finite profile table.
+\end{samepage}
+
+
+\par\medskip
+\noindent\textbf{Research snapshot and disclosure.}
+This research manuscript was prepared primarily using generative AI.
+It is provided for inspection and independent verification. It has not
+received human peer review. No priority claim, human authorship
+attestation, or unrestricted validity beyond the stated hypotheses
+is made. See the collection index for scope and related snapshots.
+\par\medskip
+\begin{thebibliography}{99}
+\footnotesize\raggedright\setlength{\itemsep}{2pt}
+\bibitem{Banks} W.~D.~Banks,
+\href{https://arxiv.org/abs/2610.15483v1}{On the OpenAI proof that
+Landau--Siegel zeros do not exist}, arXiv:2610.15483v1 (11 October
+2026), Theorem 1.1.
+
+\bibitem{BanksBase} W.~D.~Banks,
+\href{https://arxiv.org/abs/2610.31402v2}{Landau--Siegel zeros over
+a base field and effective Brauer--Siegel}, arXiv:2610.31402v2
+(October 2026), Corollary 1.2 and Theorem 1.3(i).
+
+\bibitem{DR} P.~Das and C.~S.~Rajan,
+\href{https://arxiv.org/abs/2012.15598}{Finiteness theorems for
+potentially equivalent Galois representations: extension of Faltings'
+finiteness criteria}, arXiv:2012.15598.
+
+\bibitem{Fal} G.~Faltings,
+\href{https://doi.org/10.1007/BF01388432}{Endlichkeitss\"atze f\"ur
+abelsche Variet\"aten \"uber Zahlk\"orpern}, \emph{Invent. Math.}
+\textbf{73} (1983), 349--366; erratum \textbf{75} (1984), 381.
+
+\bibitem{FSW} C.~Frei, E.~Sofos and M.~Widmer,
+\href{https://arxiv.org/abs/2610.18491v2}{Some applications of the
+quasi-Riemann hypothesis to class groups and small generators of
+number fields}, arXiv:2610.18491v2 (October 2026), Theorem 1.1
+and Corollary 1.2.
+
+\bibitem{Goel} D.~Goel,
+\href{https://hexagonmath.org/pdf/2612.01092v1}{Effective Shafarevich,
+Isogeny, and Unfixed-Conductor Northcott Bounds for Abelian Varieties},
+Hexagon 2612.01092v1 (December 2026), Theorem 1.3(2) and Section 5.
+
+\bibitem{Gr} L.~Greni\'e,
+\href{https://arxiv.org/abs/math/0506053}{Comparison of
+semi-simplifications of Galois representations}, arXiv:math/0506053.
+
+\bibitem{Guo} V.~Z.~Guo,
+\href{https://arxiv.org/abs/2610.30476v1}{An explicit elementary
+proof of no Landau--Siegel zeros}, arXiv:2610.30476v1 (21 October
+2026), Theorem 1.1.
+
+\bibitem{Kerr} B.~Kerr,
+\href{https://arxiv.org/abs/2610.21099v1}{A simpler proof that there
+are no Landau--Siegel zeros}, arXiv:2610.21099v1 (15 October 2026),
+Theorem 1.
+
+\bibitem{Raj} C.~S.~Rajan,
+\href{https://arxiv.org/abs/math/0410387}{Recovering l-adic
+representations}, arXiv:math/0410387, Theorem 4.1 and (4.3)--(4.4);
+see also \emph{On strong multiplicity one for l-adic representations},
+\emph{Int. Math. Res. Not.} 1998, no.~3, 161--172.
+
+\bibitem{Local} J.-P.~Serre, \emph{Local Fields}, Graduate Texts
+in Mathematics 67, Springer, Chapters III--IV.
+
+\bibitem{Stark} H.~M.~Stark, Some effective cases of the
+Brauer--Siegel theorem, \emph{Invent. Math.} \textbf{23} (1974),
+135--152, especially pp.~139 and 144--145, Lemma 8.
+
+\bibitem{TZ} J.~Thorner and A.~Zaman,
+\href{https://arxiv.org/abs/1803.02823}{A unified and improved Chebotarev
+density theorem}, arXiv:1803.02823v3, Theorems 1.1, 1.4, 3.1, 3.3.
+
+\bibitem{Profiles} Companion manuscript,
+\emph{Coherent Frobenius profiles from one commutant dimension:
+first traces, marked fields and connected root data},
+Theorems 1.1 and 1.2, Corollary 3.1, Sections 2--4 (V1).
+
+\bibitem{Noisy} Companion manuscript,
+\emph{Noisy first traces of mixed-weight systems: a finite comparison
+with shifted square error}.
+\end{thebibliography}
+\end{document}

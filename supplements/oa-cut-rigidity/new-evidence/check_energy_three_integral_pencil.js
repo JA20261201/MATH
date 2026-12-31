@@ -1,0 +1,18 @@
+function enumerateSupports(){
+const W=Array.from({length:81},(_,i)=>[i/27|0,i/9%3|0,i/3%3|0,i%3]);const T=W.filter(([a,b,c,e])=>c===(a+b)%3&&e===(2*a+b)%3);const cuts=[[0,1,2,3],[0,2,1,3],[0,3,1,2]];const M=W.map(w=>cuts.map(([a,b,c,e])=>{const x=T.findIndex(t=>t[a]===w[a]&&t[b]===w[b]),y=T.findIndex(t=>t[c]===w[c]&&t[e]===w[e]);return x===y?0:(1<<x)|(1<<y)}));let out=[];for(let i=0;i<81;i++)for(let j=i+1;j<81;j++)for(let k=j+1;k<81;k++)if([0,1,2].every(c=>M[i][c]&&M[j][c]&&M[k][c]&&!(M[i][c]&M[j][c])&&!(M[i][c]&M[k][c])&&!(M[j][c]&M[k][c])))out.push([i,j,k]);return out}
+function auditOrbits(cases,reps){
+const P=n=>n===0?[[]]:P(n-1).flatMap(v=>Array.from({length:n},(_,k)=>[...v.slice(0,k),n-1,...v.slice(k)])),perm=P(3),axes=P(4),W=Array.from({length:81},(_,i)=>[i/27|0,i/9%3|0,i/3%3|0,i%3]),T=W.map(([a,b,c,e],i)=>c===(a+b)%3&&e===(2*a+b)%3?i:-1).filter(i=>i>=0),ts=new Set(T),orbits=reps.map(()=>new Set);let auto=0;for(let ax of axes)for(let l of perm)for(let m of perm)for(let n of perm)for(let o of perm){let S=[l,m,n,o];let f=i=>W[i].reduce((r,_,j)=>3*r+S[j][W[i][ax[j]]],0);if(!T.every(i=>ts.has(f(i))))continue;auto++;reps.forEach((src,k)=>orbits[k].add(src.map(f).sort((a,b)=>a-b).join(',')))}let all=new Set(orbits.flatMap(x=>[...x]));if(auto!==432||all.size!==168||String(orbits.map(s=>s.size))!=='24,72,72'||cases.length!==168||cases.some(s=>!all.has(s.join(','))))throw Error('wrong orbit cover');return {auto,sizes:orbits.map(x=>x.size)}}
+function compute(Rset,sign,h,full=false){
+const W=Array.from({length:81},(_,i)=>[i/27|0,i/9%3|0,i/3%3|0,i%3]),T=W.map(([a,b,c,e],i)=>c===(a+b)%3&&e===(2*a+b)%3?i:-1).filter(i=>i>=0);
+const D=full?[0,1,2,3]:[0,1,2,3].filter(k=>k!==h),P=full?[[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]]:D.map(k=>D.filter(i=>i!==k)),rows=3**D.length*(P.length-1),cols=P.length*9*(3**(D.length-2));
+function K(inds,signs){const M=Array.from({length:rows},()=>new Int32Array(cols));for(let l=0;l<P.length;l++){const pair=P[l],extra=D.filter(k=>!pair.includes(k)),compl=[0,1,2,3].filter(k=>!pair.includes(k));for(let it=0;it<inds.length;it++){let w=W[inds[it]],v=(signs>>it&1)?-1:1;for(let b=0;b<3**extra.length;b++){let ww=w.slice();extra.forEach((e,j)=>ww[e]=(b/3**(extra.length-1-j)|0)%3);let n=D.reduce((x,k)=>3*x+ww[k],0);let c=((l*3**extra.length+b)*9+3*w[compl[0]]+w[compl[1]]);for(let z=0;z<P.length-1;z++){if(l===0)M[(P.length-1)*n+z][c]-=v;else if(l===z+1)M[(P.length-1)*n+z][c]+=v}}}}return M}
+let A=K(Rset,sign),B=K(T,0),X=Array.from({length:rows},(_,i)=>i),Y=Array.from({length:cols},(_,i)=>i),peak=0;
+function safe(v){if(!Number.isSafeInteger(v)||Math.abs(v)>100000000)throw Error("overflow "+v);peak=Math.max(peak,Math.abs(v));return v}
+function gauss(C,E,cap){let cnt=0;while(cnt<cap){let ri=-1,ci=-1;for(let i of X){for(let j of Y){if(Math.abs(C[i][j])===1){ri=i;ci=j;break}}if(ri>=0)break}if(ri<0)break;let pv=C[ri][ci];
+for(let i of X)if(i!==ri&&C[i][ci]){let f=C[i][ci]*pv;for(let j of Y){C[i][j]=safe(C[i][j]-f*C[ri][j]);if(E)E[i][j]=safe(E[i][j]-f*E[ri][j])}}
+for(let j of Y)if(j!==ci&&C[ri][j]){let f=C[ri][j]*pv;for(let i of X){C[i][j]=safe(C[i][j]-f*C[i][ci]);if(E)E[i][j]=safe(E[i][j]-f*E[i][ci])}}
+X=X.filter(i=>i!==ri);Y=Y.filter(j=>j!==ci);cnt++}return cnt}
+const r0=gauss(A,B,Infinity);for(let i of X)for(let j of Y)if(A[i][j])throw Error('nonunit residue base');
+const limit=full?318:48;const r1=gauss(B,null,limit-r0+1);return [r0,r1,r0+r1,peak]
+}
+const reps=[[1,43,76],[1,17,59],[1,43,77]],cases=enumerateSupports();console.log(auditOrbits(cases,reps));for(let k=0;k<3;k++)for(let s=0;s<8;s++){const full=k===1;let result=compute(reps[k],s,3,full);if(result[0]!==(full?159:24)||result[1]!==(full?160:25))throw Error("non-unit pencil certificate");console.log("pass",k,s,...result)}

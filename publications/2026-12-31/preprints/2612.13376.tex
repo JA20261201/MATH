@@ -1,0 +1,528 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\Gm}{\mathbf G_m}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\GSO}{\mathrm{GSO}}
+\newcommand{\GSp}{\mathrm{GSp}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\inv}{\operatorname{inv}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Br}{\operatorname{Br}}
+\newcommand{\Nrd}{\operatorname{Nrd}}
+\newcommand{\HH}{\mathbf H}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\cL}{\mathcal L}
+\title{A graph criterion for simultaneous rational models\\of geometric monodromy representations}
+\author{An Ju}
+\date{31 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct families of pure weight-two rational compatible systems
+whose common represented monodromy models obey a graph connectivity
+test. The individual systems and their joint image have the same
+connected abstract monodromy group, with a common rational form.
+Nevertheless the existence of a single represented form for a sum
+can depend on every summand. For any finite simple graph with two
+nonadjacent terminals we attach one system to each edge. Over a
+coefficient number field $E$, a nonempty sum with repetitions has
+a common represented $E$-model at all finite places if and only if
+$[E:\Q]$ is even or the edges of odd multiplicity do not connect the
+terminals. In particular there are arbitrarily large families for
+which every proper subfamily works over $\Q$ but the full sum fails,
+even without markings. The obstructions survive finite extension
+of the Galois ground field.
+\end{abstract}
+
+\section{Statement and scope}
+
+Let $K$ be a number field. We use semisimple systems of continuous
+$\Q_\ell$-representations of $G_K$ for all rational primes $\ell$.
+Rational compatibility here means that outside a fixed finite set
+and the places above $\ell$, the systems are unramified with
+geometric Frobenius characteristic polynomials over $\Q$ independent
+of $\ell$. We require the representations to be geometric (in
+particular de Rham at the places above $\ell$).
+Write $G_\ell(R)$ for the Zariski closure of the image on $R_\ell$,
+with its tautological representation.
+
+\begin{definition}
+A common represented model over a number field $E$ is a reductive
+group $H/E$ with a faithful $E$-representation $W$ such that
+$(H,W)_{E_\lambda}$ is isomorphic to
+$(G_\ell(R),R_\ell)_{E_\lambda}$ at every finite $\lambda\mid\ell$
+of $E$. The group isomorphism and linear identification can depend
+on $\lambda$. No labels need be preserved.
+\end{definition}
+
+This is a model of algebraic groups with representations, not an
+$E$-valued Galois homomorphism. The coefficient extension $E/\Q$
+is independent of extensions of the field $K$ on which the Galois
+representations are defined.
+
+\begin{theorem}\label{graph}
+Let $\Gamma$ be a finite simple graph with vertices $q,t,1,\dots,m$,
+$m\ge1$, at least one edge, and no edge $qt$. There exist a number
+field $K$ and a pure weight-two rational compatible system $R_e$
+over $K$ for each edge, with the following properties.
+\begin{enumerate}
+\item All systems are geometric. Their individual and joint
+monodromy groups are connected and obtained by faithful
+representations of the same local groups $H_{\Q_\ell}$,
+for one connected reductive group $H/\Q$.
+\item For nonnegative integers $a_e$, $N=\sum_e a_e>0$, put
+\[
+ R(a)=\bigoplus_e R_e^{\oplus a_e},\qquad
+ \Gamma_a=\bigl(V(\Gamma),\{e:a_e\text{ odd}\}\bigr).
+\]
+For every coefficient number field $E$, $R(a)$ has a common
+represented model over $E$ if and only if
+\[
+ [E:\Q]\text{ is even}\quad\text{or}\quad
+ q\text{ and }t\text{ are disconnected in }\Gamma_a .
+\]
+\item The same statements hold on restriction to any finite
+extension of $K$.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}
+For each $n\ge2$ there are $n$ individually representable systems
+such that every nonempty proper subfamily has a common represented
+direct sum over $\Q$, but their full direct sum has none. There is
+no universal bound on the number of rows one needs to test.
+\end{corollary}
+\begin{proof}
+Take a path of length $n$ from $q$ to $t$, with multiplicities
+one on the chosen subfamily and zero elsewhere.
+\end{proof}
+
+The theorem concerns one representation of the \emph{aggregate}
+group, not a list permitting a separate identification of the
+group for each summand at the same place. It does not require
+that multiplicity spaces be individually labelled.
+
+\paragraph{Relation to previous work.}
+Long \cite{long} constructs a connected compatible system admitting
+an abstract common group but not a common rational represented
+model, with an obstruction depending on the parity of multiplicity
+times coefficient degree. We use the quaternionic source and the
+idea of taking a local half from that work. Singh \cite[Theorem and Sections 4, 6]{singh} also gives a rank-sixteen
+weight-one example with a parity obstruction over $\Q$. That work
+uses a local half and an intrinsic central simple algebra surviving
+unmarked comparisons. We claim neither a first single-system
+counterexample nor priority for these methods. Our question is different:
+can many individually representable systems with the same full
+local group be represented together? We use a family of independent
+real multiplication factors to prescribe the entire pattern of
+odd-edge constraints. The construction does not require a
+reciprocity conjecture. We do not assert an example for absolutely
+irreducible systems, whole cohomology, or a fixed rational
+motivic projector.
+
+\section{A common geometric source}\label{sources}
+
+Put $D=(-1,-1)_\Q$, the quaternion algebra ramified at $2$ and
+infinity, and $F=\Q(\sqrt5)$. The prime $2$ is inert in $F$, so
+$D_F=D\otimes_\Q F$ splits at every finite place of $F$ and is
+quaternionic at both real places. We use the classical local invariant
+formula under restriction and the Brauer local-global theorem
+\cite{abhn}. Write $\mu=\Q_\ell(-1)$, of weight two.
+All first cohomology spaces below are taken in degree one with
+$\Q_\ell$-coefficients, or in their rational Betti versions when
+defining the ambient groups.
+
+\subsection{The two terminals}
+
+By Cantoral-Farf\'an, Lombardo and Voight
+\cite[Theorem 1.2.4]{cflv}, choose a genus-six Jacobian $A$ from
+their family. For $V=H^1(A)$ the geometric endomorphism algebra is
+$D$ (we identify its opposite by quaternion conjugation), and the
+connectedness field is $k=\Q(\zeta_8)$, containing the endomorphism
+field. With the polarization on $V$ set
+\[
+ C_A=Z_{\GSp(V)}(D)^\circ,\qquad
+ \A=\End_D(V)\simeq M_3(D^{\op}).
+\]
+Indeed Rosati is quaternion conjugation, also seen from the
+polarization-preserving quaternion generators in the family.
+Over an algebraic closure the alternating form on $V$ factors
+as a symmetric form on a space $S$ of dimension six times the
+alternating form on the two-dimensional multiplicity space.
+Thus $C_A$ is a form of $\GSO_6$ and $V$ is two copies of its
+vector representation $S$ geometrically. The Mumford--Tate
+assertion and dimension in \cite[Theorem 1.2.4]{cflv} give
+exactly $(C_A)_{\Q_\ell}$ over $k$, since monodromy lies in this
+connected centralizer. The associative algebra generated by
+the derived Lie algebra on $V$ is $\A$: this follows after
+scalar extension by irreducibility on $S$ and then by descent.
+
+For $T$ take $H^1$ of the elliptic curve $y^2=x^3-x+1$.
+Its $j$-invariant $-6912/23$ is not an algebraic integer, so it
+has no complex multiplication. By Serre's open image theorem
+\cite{serre} its group is $\GL_2$. Both multipliers are $\mu$.
+Their joint group over $k$ is $C_A\times_{\Gm}\GL_2$.
+Indeed on the identity component the two derived Lie projections
+are onto the nonisomorphic simple Lie algebras of types $D_3$
+and $A_1$; the Lie algebra version of Goursat's lemma gives their
+product. The multiplier has infinite image. The fibre product
+is connected, as seen geometrically by multiplying the derived
+factors by a common scalar, and contains the entire image.
+
+\subsection{Independent real multiplication factors}
+
+\begin{lemma}\label{pool}
+After a finite extension $K/k$, there exist $m$ abelian surfaces
+with $F$-action, with first cohomologies $P_i$, such that the
+joint monodromy of $V,T,P_1,\dots,P_m$ at \emph{every} $\ell$
+is the base change of
+\[
+ J=C_A\times_{\Gm}\GL_2\times_{\Gm}\prod_{i=1}^m{}' C_i,
+ \qquad
+ C_i=\{b\in\Res_{F/\Q}\GL_2:\det_F b\in\Gm\}.
+\]
+Here the prime means that all factors have one common multiplier,
+and $\Gm$ in the determinant condition is embedded diagonally.
+Geometrically $P_i=U_i^+\oplus U_i^-$, the standards for the two
+embeddings of $F$.
+\end{lemma}
+
+\begin{proof}
+Use the fine Hilbert--Blumenthal scheme with fixed polarization
+ideal $\mathcal O_F$ and sufficiently small level, for example
+the level ideal $(7)$ in \cite[\S\S1--2, Theorem 4.1]{dt}.
+In characteristic zero this is smooth, geometrically connected
+and carries the universal abelian scheme. Take the $m$-fold
+product $X$ over $k$ and the product abelian scheme of the
+$m$ universal pullbacks together with the two constant terminal
+varieties.
+
+For each variable factor the geometric monodromy contains a
+Zariski-dense subgroup of $\Res_{F/\Q}\SL_2$ after extension to
+$\Q_\ell$. Indeed the complex uniformization and universal lattice
+in \cite[\S2, formula (1) and Proposition 2.7]{dt} give a congruence
+group acting by the standard representation up to duality.
+Its upper and lower unipotents contain parameters in full
+fractional-ideal lattices, Zariski dense in the corresponding
+restrictions of scalars of the additive group: in a rational
+basis a full lattice is a Zariski-dense grid. The two root groups
+generate the claimed group. Use comparison with the geometric
+\'etale fundamental group and the independent loops of the
+product. These geometric groups act trivially on the constants.
+
+The polarization and Rosati-fixed $F$-action put the arithmetic
+image inside $J$. Indeed the alternating pairing is the trace of
+an $F$-alternating pairing by nondegeneracy of the trace pairing;
+testing after multiplication by elements of $F$ gives the same
+scalar multiplier on the $F$-valued form, hence the prescribed
+determinant. The projection onto the terminal group is onto for
+the generic algebraic closure, since $\pi_1(X)\to G_k$ is onto.
+Its kernel contains the full product of the variable derived
+factors just computed, the entire possible kernel in $J$.
+This proves the generic assertion at every prime.
+
+For precision, one closed point suffices simultaneously. At one
+prime the compact image $C$ of $\pi_1(X)$ on the product Tate
+module has an open normal finitely generated pro-$\ell$ subgroup
+$U$ by compact $\ell$-adic Lie theory. A closed subgroup surjecting
+onto $C/\Phi(U)$ equals $C$: intersect with $U$ and use its
+Frattini quotient. The quotient is finite. For its connected
+finite \'etale Galois cover choose a closed point of $X$ with
+connected fibre by Hilbert irreducibility. Explicitly, restrict
+to an affine open, use Noether normalization, and shrink the
+affine-space base so the composite cover is finite \'etale.
+Hilbert irreducibility gives a rational point of this affine
+base with connected fibre upstairs and therefore connected
+fibre on $X$ as well. The latter is one closed point of $X$;
+we do not need a $k$-rational Hilbert modular point.
+
+At this point the specialized compact image at the chosen prime
+is full. Hui \cite[Theorem 1.4]{hui} for the \emph{product abelian
+scheme} gives equality of specialized and generic Lie algebras
+at all primes at the same point. This uses the unconditional
+specialization theorem, not a conjecture on Mumford--Tate groups.
+Equality of Lie algebras gives an open subgroup of the generic
+compact image, hence the same connected algebraic closure.
+The generic group $J$ is connected by the same common-scalar
+argument as before. The residue field of the point is the desired
+$K$.
+\end{proof}
+
+\section{The edge systems}
+
+For each $i$ label the two summands of $P_i$ by the same two
+embeddings of $F$. Define
+\[
+ \cL=(V\otimes T)\oplus
+     \bigoplus_{i=1}^m(P_i\otimes T)^{\oplus2}\oplus\mu,
+ \qquad R_e=\cL\oplus Y_e .
+\]
+The additional term depends on the edge:
+\begin{align*}
+ Y_{ti}&=P_i\otimes T,\\
+ Y_{ij}&=P_i\otimes_{F\otimes\Q_\ell}P_j,\\
+ Y_{qi}&=\text{one of two isomorphic halves of }V\otimes P_i .
+\end{align*}
+The middle expression is viewed over $\Q_\ell$; it is cut out
+in the ordinary tensor by the idempotent for the multiplication
+factor $F\otimes_\Q F\to F$. For the last expression the commuting
+algebra contains
+$D\otimes_\Q(F\otimes\Q_\ell)\simeq M_2(F\otimes\Q_\ell)$.
+Take a matrix idempotent of rank one on each field factor. The
+two diagonal idempotents give isomorphic subrepresentations by
+the matrix units. Thus the geometric terms on edges $ij$ and $qi$
+are respectively
+\[
+ \bigoplus_{\epsilon=\pm}U_i^\epsilon\otimes U_j^\epsilon ,
+ \qquad
+ \bigoplus_{\epsilon=\pm}S\otimes U_i^\epsilon .
+\]
+No single rational projector for $Y_{qi}$ is assumed.
+
+\begin{lemma}
+These are rational compatible systems of pure weight two. The
+common kernel on $J_{\Q_\ell}$ of any nonempty sum, already the
+kernel of $\cL$, is the diagonal $\mu_2$.
+\end{lemma}
+\begin{proof}
+Semisimplicity follows from reductivity. The cohomologies are
+geometric, and tensor products and direct summands preserve the
+relevant local conditions. Purity follows from the weight-one
+cohomologies and the Tate summand.
+
+For the local half the good polynomial is the unique monic square
+root of the polynomial of the full tensor, hence rational and
+independent of $\ell$ by coefficient comparison. For $Y_{ij}$,
+expand the rational idempotent as a sum of elementary endomorphism
+tensors. The trace of each Frobenius power on its image is the
+corresponding sum of products of traces on $P_i,P_j$ with endomorphisms
+inserted. Each such trace is rational and independent of $\ell$:
+specialize the endomorphism at good reduction, clear denominators,
+and apply the characteristic polynomial theorem for endomorphisms
+of abelian varieties to its composition with the Frobenius power
+\cite[\S19]{mumford}. Here geometric Frobenius on first cohomology
+corresponds to pullback by the finite-field Frobenius endomorphism.
+One may discard finitely many places for all the chosen data.
+Newton identities give the required polynomials. Their roots are
+algebraic integers as roots for the ambient geometric tensors,
+so the rational characteristic polynomials are even integral.
+
+For the kernel work geometrically. The Tate term enforces multiplier
+one. The identity on $V\otimes T$ forces both actions to be inverse
+scalars, hence equal signs; the other terms force precisely that
+same sign on all the remaining factors. Conversely the diagonal
+signs act trivially on every tensor. This proves the assertion.
+\end{proof}
+
+In particular $H=J/\mu_2$ supplies the common abstract form. Every
+nonempty sum is faithful on the local quotient. Since the group
+before taking its image is connected, every finite base extension
+retains the same closures. The system $R_e$ is not asserted to
+contain every individual absolute constituent over $\Q_\ell$.
+
+\section{Constructing the represented models}
+
+Put $F_E=F\otimes_\Q E$, interpreting all statements about this
+algebra separately on its field factors. Choose quaternion algebras
+$\B_i$ over $F_E$ and $\mathcal C$ over $E$, split at every finite
+place of their respective centres. In $J_E$ replace the $T$ factor by
+$\mathcal C^\times$ with reduced norm, and the $i$-th factor by
+\[
+ \{b\in\Res_{F_E/E}\B_i^\times:\Nrd(b)\in\Gm\},
+\]
+again with common scalar multiplier. Keep $C_A$ unchanged. Call this
+group $J'$. It becomes the original group at all finite places,
+and over the algebraic closure has exactly the same tensor labels.
+
+\begin{lemma}\label{module}
+For the vector labels $S,T,U_i$ use the algebras
+$\A_E,\mathcal C,\B_i$, respectively. On an edge take the tensor of
+the two endpoint algebras, extended to $F_E$ for an edge involving
+an RM vertex and taken over $E$ for $qt$. If the index of this tensor
+on each field factor divides $b$, the corresponding edge term with
+absolute multiplicity $b$ is defined on $J'$ over $E$.
+\end{lemma}
+\begin{proof}
+The factors act through the displayed algebras of units; for $S$
+use $C_A\subset\A^\times$. A central simple algebra of degree $d$
+and index $s$ has a simple left module whose scalar extension is
+$s$ copies of the standard $d$-dimensional module. Apply this to
+the tensor algebra, taking $b/s$ copies, and for $F_E$ restrict
+scalars to $E$. This gives exactly the desired absolute tensors
+with matching embeddings. The diagonal signs are trivial.
+At the chosen finite splittings the resulting representations agree
+with the prescribed ones: they have the same absolute multiplicities.
+Indeed two representations over an infinite field isomorphic after
+scalar extension are isomorphic over the field, since invertibility
+is a nonempty open condition in the linear space of intertwiners.
+\end{proof}
+
+All these tensor classes have exponent at most two and hence index
+at most two by the number-field index theorem. The term $V\otimes T$
+has geometric multiplicity two on $S\otimes T$; the other nontrivial
+derived labels of $\cL$ likewise have even multiplicity. Thus all
+copies of $\cL$ are defined, using the common multiplier for $\mu$.
+It suffices that the tensor algebras for odd edges split.
+
+If $[E:\Q]$ is even, $E$ has an even number of real places. Choose
+$\mathcal C$ ramified precisely at all its real places and nowhere
+else. Take $\B_i=D\otimes_\Q F_E$ for every $i$. These algebras and
+$\mathcal C_{F_E}$ have the same class on each field factor: split at
+all finite places and quaternionic at each real place. This is also
+the class of $\A_{F_E}$. Every edge tensor therefore splits. We have
+not assumed that $\A_E$ splits at the finite places of $E$.
+
+If $q,t$ are disconnected in $\Gamma_a$, take $\mathcal C$ split.
+For vertices $i$ in the component of $q$ take $\B_i=D\otimes_\Q F_E$;
+take the other $\B_i$ split. On odd edges the two endpoint classes
+over $F_E$ coincide. Lemma~\ref{module} supplies all edge terms,
+including the even ones. In both constructions the resulting
+representation of $J'/\mu_2$ is faithful by the geometric kernel
+calculation. This proves the positive direction of Theorem~\ref{graph}.
+
+\section{The obstruction without markings}
+
+Assume now that $[E:\Q]$ is odd and that $q$ and $t$ are connected
+in $\Gamma_a$. Suppose a common represented $E$-model exists.
+We use the derived Lie algebra, so quotients by diagonal signs do
+not affect the argument. Over an algebraic closure the only
+non-$A_1$ simple ideal has type $D_3=A_3$. The nontrivial absolute
+constituents on the derived algebra have the following multiplicities,
+putting $a_e=0$ on absent edges:
+\[
+\begin{array}{c|c}
+ \text{constituent} &\text{multiplicity}\\ \hline
+ S\otimes T & 2N\\
+ S\otimes U_i^\epsilon & a_{qi}\\
+ T\otimes U_i^\epsilon & 2N+a_{ti}\\
+ U_i^\epsilon\otimes U_j^\epsilon\quad(i<j)&a_{ij}.
+\end{array}
+\]
+These are disjoint supports. The only neighbour of the large ideal
+with multiplicity $2N$ is the $T$ ideal, since $a_{qi}\le N$.
+Thus these two ideals are intrinsic in the unmarked representation
+and defined over $E$; every local comparison identifies them as
+specified. The action on the remaining $2m$ simple ideals is a
+finite Galois permutation action. At every finite place split in
+$EF/E$ the local permutation is trivial. Chebotarev applied to the
+compositum of $EF$ and the splitting field of this action implies
+that the action factors through $\Gal(EF/E)$. In detail, every
+element trivial on $EF$ has a conjugate occurring as a Frobenius at
+such a split place, so acts trivially. Since $F$ is real quadratic,
+all the simple ideals are individually defined at each real place.
+This step does not require fixing a common ordering of the $m$ pairs
+at the finite places.
+
+\begin{lemma}\label{bits}
+For a simple ideal $\mathfrak s$ defined over the field in question,
+restrict to its active subspace $\mathfrak s W$, the span of its
+action on the putative representation $W$. The unital associative
+algebra it generates there is central simple, of degree six at the
+large ideal and two at every small ideal. At a real place give the
+ideal bit zero or one according as this algebra is split or
+quaternionic. Two ideals joined by an odd-multiplicity constituent
+have the same bit.
+\end{lemma}
+\begin{proof}
+After scalar extension the active space consists of copies of just
+one simple module for this ideal, the vector or standard module.
+The generated algebra becomes the full matrix algebra acting
+identically on these copies, by the density theorem. Formation of
+the span of products commutes with scalar extension, which proves
+the first assertion.
+
+At a real place take the subspace active for both endpoints, namely
+$\mathfrak s_1\mathfrak s_2 W$. On this subspace the two algebras
+act unitally and commute. Its scalar extension consists of precisely
+the tensor on that support with its indicated multiplicity $b$.
+If the bits differ, the tensor algebra has index two over the reals,
+so a module for it has real dimension divisible by twice the product
+of the two degrees. The dimension here is $b$ times that product,
+contradicting odd $b$.
+\end{proof}
+
+On the absolute support graph the path from $q$ to $t$ lifts to a
+path of odd-multiplicity constituents: choose the same sign throughout
+the RM vertices. This path exists after forgetting all labels,
+since one geometric identification transports the whole graph and
+its two intrinsic terminals. At every real place Lemma~\ref{bits}
+forces the terminal bits to agree.
+
+But the two globally defined terminal algebras have prescribed finite
+classes: the large ideal yields $[\A_E]=[D_E]$ locally and the $T$
+ideal yields zero. Indeed at any finite place one may restrict the
+generated algebra to the corresponding endpoint action in the
+$V\otimes T$ term of the given local model. This restriction is
+faithful by simplicity, and its image is exactly the vector
+envelope or the split two-by-two algebra. The difference of the
+sums of finite invariants is therefore
+\[
+ \sum_{v\mid 2}\frac{[E_v:\Q_2]}{2}
+ =\frac{[E:\Q]}{2}\ne0\qquad\text{in }\Q/\mathbf Z.
+\]
+By Brauer reciprocity the sums at the real places must differ as
+well. This contradicts equality at every real place and proves
+Theorem~\ref{graph}. \hfill$\square$
+
+\section{A three-edge test}
+
+For the path $q,1,2,t$ the three extra constituents are the local
+half of $V\otimes P_1$, the equal-embedding part of $P_1\otimes P_2$,
+and $P_2\otimes T$. Over $\Q$ any two of the three systems have a
+common represented sum. All three together do not. Repeating the
+middle system once more restores a model, because that edge no longer
+imposes an equality of real bits. This describes the aggregate
+representation, not a rational splitting into named copies.
+The graph criterion supplies the same distinction for arbitrary
+finite paths and graphs, with the same weight throughout.
+
+\section*{Research direction and use of generative AI}
+An Ju set the research direction and selected the problem area.
+OpenAI's ChatGPT and Codex tools were used extensively for literature
+searches, formulation of the results, development of proofs,
+drafting, and revision. The mathematical arguments and text were
+generated primarily by AI. Separate AI-assisted checks are not
+human peer review or formal proof verification.
+
+\begin{thebibliography}{9}
+\bibitem{singh} I. Singh, \emph{Rational models of connected monodromy
+groups and the parity of multiplicity}, Hexagon 2612.12946v1 (2026).
+\href{https://hexagonmath.org/2612.12946}{Record}.
+\bibitem{long} C. D. Long, \emph{Connected monodromy without a common
+rational representation}, Hexagon 2612.13014v1 (2026), Theorem 1
+and Sections 2--5. \href{https://hexagonmath.org/2612.13014v1}{Record}.
+\bibitem{cflv} V. Cantoral-Farf\'an, D. Lombardo and J. Voight,
+\emph{Monodromy groups of Jacobians with definite quaternionic
+multiplication}, Theorem 1.2.4.
+\href{https://arxiv.org/abs/2303.00804}{arXiv:2303.00804}.
+\bibitem{dt} M. Dimitrov and J. Tilouine,
+\emph{Arithmetic Hilbert modular varieties and forms for
+$\Gamma_1(\mathfrak c,\mathfrak n)$}, Sections 1--2 and Theorem 4.1.
+\href{https://arxiv.org/abs/math/0212072}{arXiv:math/0212072}.
+\bibitem{hui} C. Y. Hui, \emph{Specialization of monodromy group
+and $\ell$-independence}, C. R. Math. \textbf{350} (2012), 5--7.
+\href{https://arxiv.org/abs/1110.4836}{arXiv:1110.4836}, Theorem 1.4.
+\bibitem{serre} J.-P. Serre, \emph{Propri\'et\'es galoisiennes
+des points d'ordre fini des courbes elliptiques},
+Invent. Math. \textbf{15} (1972), 259--331.
+\bibitem{mumford} D. Mumford, \emph{Abelian Varieties},
+Oxford University Press, 1970, Section 19.
+\bibitem{abhn} W. H\"urlimann, \emph{A short proof of the
+Albert--Brauer--Hasse--Noether theorem}, Ast\'erisque
+\textbf{209} (1992), 215--220.
+\end{thebibliography}
+\end{document}

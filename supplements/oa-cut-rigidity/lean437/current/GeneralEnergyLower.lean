@@ -19,11 +19,11 @@ theorem one_lift_det_ne_zero (K : Matrix ι ι ℤ) {Q : ℤ} (hQ : 2≤Q) : (1+
 
 variable {k : ℕ} {α : Type u}
 
-theorem rank_add_energy [Fintype α] {T : Word k α → Prop} [Fintype (Code T)]
+theorem flat_rank_add_energy [Fintype α] {T : Word k α → Prop} [Fintype (Code T)]
     (D : ProjectionInjective T) (c : Cut k) {d Q : ℤ} (hd : 0<d) (hQ : 2≤Q)
     (B R : Word k α → ℤ) (V : Tensor k α)
     (hV : ∀ w, (d:ℂ)*V w = (d:ℂ)*indicator T w + (R w:ℂ) + ((d*Q:ℤ):ℂ)*(B w:ℂ))
-    (r : ℕ) (hc : CPAtMost V r) : Fintype.card (Code T) ≤ r+OAEnergy.energy R := by
+    : Fintype.card (Code T) ≤ (flat c T V).rank + OAEnergy.energy R := by
   classical
   let U := ModErrors.support (intFlat c T R)
   let H := U.image Prod.fst
@@ -59,7 +59,6 @@ theorem rank_add_energy [Fintype α] {T : Word k α → Prop} [Fintype (Code T)]
       simp [hij,hv]; ring
   have hsub := Matrix.rank_submatrix_le (flat c T V) (fun i : G => i.val) (fun i : G => i.val)
   rw [← eq,hrank,Fintype.card_coe] at hsub
-  have hcp := flat_rank_le hc T c
   have hH : H.card ≤ U.card := Finset.card_image_le
   have hU : U.card ≤ (Finset.univ.filter (fun w : Word k α => R w ≠ 0)).card := local_card_le_global D R c
   have hE : (Finset.univ.filter (fun w : Word k α => R w ≠ 0)).card ≤ OAEnergy.energy R := by
@@ -70,6 +69,13 @@ theorem rank_add_energy [Fintype α] {T : Word k α → Prop} [Fintype (Code T)]
       _ ≤ _ := Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ F) (fun _ _ _ => Nat.zero_le _)
   have hG : G.card+H.card=Fintype.card (Code T) := Finset.card_sdiff_add_card_eq_card (Finset.subset_univ _)
   omega
+theorem rank_add_energy [Fintype α] {T : Word k α → Prop} [Fintype (Code T)]
+    (D : ProjectionInjective T) (c : Cut k) {d Q : ℤ} (hd : 0<d) (hQ : 2≤Q)
+    (B R : Word k α → ℤ) (V : Tensor k α)
+    (hV : ∀ w, (d:ℂ)*V w = (d:ℂ)*indicator T w + (R w:ℂ) + ((d*Q:ℤ):ℂ)*(B w:ℂ))
+    (r : ℕ) (hc : CPAtMost V r) : Fintype.card (Code T) ≤ r+OAEnergy.energy R := by
+  exact (flat_rank_add_energy D c hd hQ B R V hV).trans
+    (Nat.add_le_add_right (flat_rank_le hc T c) _)
 end GeneralEnergyLower
 #print axioms GeneralEnergyLower.one_lift_det_ne_zero
 #print axioms GeneralEnergyLower.rank_add_energy

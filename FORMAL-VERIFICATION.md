@@ -1,6 +1,24 @@
 # 形式化验证的范围
 
-**Unrestricted d=4, q≥34:** [full theorem](supplements/yeo-rank-drops/Q34-Unrestricted-Saturation.md). Complete fresh central root: 116,779 visits, 58,389 subdivisions, 58,390 terminals, no pending or failures. Native and independent hosted V8 match all fields, final assertion-bearing source replay matches. Two independent audits validate the new split active-lattice determinant bound, corrected positive-horizon endpoint, exact code diff, compact domain, low-ratio prefix/clipping provenance, union of low/central/high ratio classes and equality proof. This is an unrestricted computer-assisted matrix result, not an additional Lean theorem count. The ideal q32, q33 and full general problem remain open.
+**当前结论与证据等级：** [研究路线及结论证据表](RESEARCH-ROADMAP.md)。[统一复验覆盖表](LEAN-VERIFICATION.md)记录 Lean 4.37.1 的现行复验。本文保留各阶段详细证据，旧版工具链、模块计数等是历史记录。相同源代码在 Node 与托管 V8 的一致结果属于复现，不是算法独立性或独立数学证明。独立实现的核查范围须单独说明。例如[三对数标量核查](check_three_log_gram.py)以不同算法（有理数积分及严格余项）独立复验了三条对数不等式及其系数，并不验证整个矩阵推导或 q34 区间森林。
+
+**第23轮（已恢复 OLS3 范围）：**[尖锐能量与全模数删格](Cycle23-Results.md)。原始保存包中的 6 个 Lean 4.37.1 模块、28 项具名标准公理检查来源与已验收日志完整，已核对回读字节；实际模3整数矩阵非零五阶子式及特征零四产品排除定理见[正式源码](supplements/ols3-low-energy/q3/formal/README.md)。更广泛张量闭性、四实点代数与有限下界是书面数学及精确复现，不将未恢复或未验真的 Lean 源码计入配置。
+
+**第22轮：**[精确秩、模数与挠群反例](Cycle22-Results.md)新增 15 个 Lean 4.37.1 模块、142 项具名子证书报告，均经严格编译和独立内核复验。匹配 OLS3 完整下界、模数笔、实边界秩、挠群全域反例等主定理仍为书面／计算辅助证明，非全部端到端 Lean。
+
+**第21B轮：**[群代数、交替张量与非单位支点](Cycle21B-Results.md)为独立书面定理及离线精确证书。3 个 Lean 4.37.1 新模块、28 项具名检查：GroupLiftCertificates 17、AlternatingOutputEscapeV2 2、SingleCorner 9，均实际严格编译与独立内核复验，仅标准公理或无公理。主定理未端到端形式化。
+
+**第21A轮：**[混合素幂六／七秩精确分类](Cycle21A-Results.md)为独立复核书面定理；13 项代数引理以 Lean 4.37.1 严格编译和独立内核重放，[日志](supplements/oa-cut-rigidity/Cycle21-Weighted-CRT-replay.log)。一般边界秩、CRT 拼接和任意整数提升的分类尚非端到端 Lean。
+
+**第20轮：**[五个新模块、二十八项具名检查](Cycle20-Results.md)，Lean 4.37.1 本地严格编译和内核复验通过；全量 CI 待确认。各一般秩、任意提升与挠群主定理仍为独立复核的书面证明。
+
+**12月29日第19轮：**[五个新模块、二十六项具名检查](Cycle19-Results.md)，本地严格编译及 Lean 内核复验通过。[第18轮全量验收](https://github.com/JA20261201/MATH/actions/runs/52478919641)五项通过。第19轮一般几何及矩阵定理为独立审查书面证明，非全部形式化。
+
+**29 December：** [第18轮数学与验证范围](Cycle18-Results.md)补充有限域张量的三切面起点、真 CP 高损失端、尖锐格分层界及高位移判据。四个新 Lean 模块只验证 F4 精确构造、格分次商及分拆计数、Schur 标量转移；一般证明及完整矩阵关联仍是独立复审的书面证明。第17轮[全量复验](https://github.com/JA20261201/MATH/actions/runs/52389291132)已通过，新的提交另行验收。
+
+**28 December：** [匹配普通复 CP 最小值联合定理、整除精度转移及条件性最小值](supplements/oa-cut-rigidity/new-evidence/oa-cycle12-complex-bridge-replay.log) 均通过固定 Lean 4.37.1 严格编译及独立内核复验；四个声明只使用标准公理。全整除下界与边界秩结论仍为书面／精确证书。
+
+**Unrestricted d=4, q≥34:** [full theorem](supplements/yeo-rank-drops/Q34-Unrestricted-Saturation.md). Complete fresh central root: 116,779 visits, 58,389 subdivisions, 58,390 terminals, no pending or failures. Native and hosted V8 runs of the same implementation match all fields, final assertion-bearing source replay matches. Two independent audits validate the new split active-lattice determinant bound, corrected positive-horizon endpoint, exact code diff, compact domain, low-ratio prefix/clipping provenance, union of low/central/high ratio classes and equality proof. This is an unrestricted computer-assisted matrix result, not an additional Lean theorem count. The ideal q32, q33 and full general problem remain open.
 
 [Mixed-exponent Smith interpolation](supplements/yeo-rank-drops/Mixed-Smith-Interpolation-Q33.md) and [q33 nil-energy deficit](supplements/yeo-rank-drops/Q33-Nil-Energy-Deficit.md): independent written audits validate mixed exponent caps, all transfer/primary resource inequalities and the exact arithmetic lattice criterion. Reuses the full q34 proof; no unrestricted q33 or added Lean count. [Gram negative-part](supplements/yeo-rank-drops/Q33-Gram-Negative-Part.md) and [signed Schur nil-deficit](supplements/yeo-rank-drops/Q33-Signed-Schur-Nil-Deficit.md) give stronger actual nil-energy constraints; reducing kernels with b1≥609/640 now satisfy q33.
 

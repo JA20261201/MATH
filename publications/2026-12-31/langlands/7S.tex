@@ -1,0 +1,568 @@
+% Research snapshot, 31 December 2026.
+% Prepared primarily using generative AI for independent inspection.
+% Not human-peer-reviewed. No priority or human authorship attestation claim.
+% See INDEX.md for assumptions, overlap, and supersession status.
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=27mm,top=28mm,bottom=28mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr}
+\definecolor{ink}{RGB}{25,62,80}
+\definecolor{linkblue}{RGB}{13,83,111}
+\usepackage[colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue,
+ pdftitle={Common division fields with one geometric type},pdfauthor={}]{hyperref}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\parskip}{1.5pt}
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{One geometric type}}
+\fancyhead[R]{\small\color{ink}Working paper \enspace / \enspace \thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Qb}{\overline{\mathbb Q}}
+\newcommand{\Fr}{\mathrm{Fr}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\fo}{\mathcal O}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\parts}{\mathcal P}
+\newcommand{\Sfam}{\mathcal S}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\zero}{\mathbf 0}
+\newcommand{\ind}[1]{\mathbf 1_{\{#1\}}}
+\newcommand{\blocks}{\mathcal D}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\absg}{\Gamma}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\giso}{\sim_{\rm geom}}
+\newcommand{\disc}{\mathfrak d}
+\newcommand{\mult}{\mathcal M}
+
+\begin{document}
+\thispagestyle{empty}
+\noindent{\small\color{ink}\textsc{Number theory}\hfill Working manuscript}
+\par\smallskip\noindent{\color{ink}\rule{\linewidth}{0.6pt}}
+\begin{center}
+{\LARGE\bfseries\color{ink} Common division fields with one geometric type\par}
+\vspace{5pt}
+{\large Coprime projections for local isogeny distributions\par}
+\end{center}
+
+
+\begin{abstract}
+Can a family have common division fields at every finite level and a
+prescribed distribution of local geometric isogeny partitions without
+mixing several geometric simple types in each member? We prove this
+for approximation on the full admissible simplex over a fixed number
+field. The key is to reconstruct the same change of CM type twice,
+with coprime denominators. One reconstruction uses line sums in a
+finite plane, the other characters of a multiquadratic extension.
+Their integral combination relates all finite kernels. Affine bases
+of characters prevent accidental mergers of local classes, including
+at ramified primes.
+\end{abstract}
+
+\section{The simultaneous assertion}
+
+This note strengthens the density theorem of \cite{Density}. A
+\emph{geometric type} here means an isogeny class of simple abelian
+varieties over an algebraic closure. We ask for just one such class
+per member of a family, allowing the member to be a power up to
+geometric isogeny. The distinction from geometric simplicity matters.
+
+Fix a number field $K$, a nonempty finite label set $I$ and a
+partition $\Pi_0$ of $I$. Let $\Sfam$ consist of coarsenings of
+$\Pi_0$, including $\Pi_0$ itself. Write $\one$ for the one-block
+partition. Require $\one\in\Sfam$ if $K$ contains no CM subfield.
+These are exactly the admissibility conditions of
+\cite[Theorem 1.1]{Support}. For a family $(A_u/K)_{u\in I}$ let
+$\Pi_v$ be the partition by geometric isogeny at a common good
+finite place $v$, and $\delta_P$ the natural density of $\Pi_v=P$
+among prime ideals ordered by norm.
+
+\begin{theorem}\label{thm:main}
+Fix any probability vector $(\mu_P)_{P\in\Sfam}$, any $\epsilon>0$
+and an integer $m\ge2$. There are principally polarized abelian
+varieties $A_u/K$ of common positive dimension with global geometric
+isogeny partition $\Pi_0$, satisfying simultaneously:
+\begin{enumerate}
+\item The positive support is exactly $\Sfam$, the set of all
+      $\Pi_v$ is $\Sfam\cup\{\one\}$, and
+      $\sum_{P\in\Sfam}|\delta_P-\mu_P|<\epsilon$.
+\item Geometrically $A_u\sim C_u^{8k}$ for simple CM varieties
+      $C_u$ with a common CM endomorphism field $E$, and $k$
+      independent of $u$. Across different global blocks the
+      geometric Hom group is zero.
+\item For every $t\ge1$ and all $u,w$,
+      \[
+         K(A_u[t])=K(A_w[t]).
+      \]
+      The polarized $m$-torsion representations are isomorphic.
+\item All local conclusions of \cite[Theorem 1.2]{Density} hold.
+      In particular, at any common good place the Newton polygons
+      coincide, members of each part are isogenous over the residue
+      field, and different parts have zero geometric Hom.
+\end{enumerate}
+\end{theorem}
+
+The local controls include equal inertia representations on rational
+Tate modules away from the residue characteristic, equal conductors,
+and stability of the partition by complete local Euler polynomials
+under every finite local extension. If $\one\in\Sfam$, the family
+can come from $\Q$ with equal Euler polynomials above an arbitrary
+prescribed finite set of rational primes and good reduction there
+outside $m$. The all-level assertion concerns \emph{fields}, not
+module isomorphisms at all levels. The choice of dimension can
+depend on the inputs. We do not claim exact arbitrary probabilities
+or variable geometric endomorphism ranks with this one-type condition.
+
+\paragraph{What is already available.}
+Lombardo~\cite[Theorems 1.1 and 5.1, Section 5.1.1]{Lombardo}
+constructs geometrically simple, geometrically nonisogenous examples
+sharing every division field over suitable number fields, and uses
+integral monomial identities in a dimension-six example. A common
+summand also forces field equality cheaply: adjoining the product
+of the whole family to each member preserves the isogeny partitions
+by cancellation. This creates common geometric Hom everywhere.
+
+A consequence of Chen's results deserves explicit mention.
+Using \cite[Theorem 1.4, (10.1), Corollary 10.3]{Chen}, one can already
+obtain arbitrary positive supports containing both endpoints if the
+base may vary, a density-zero exceptional set is ignored and shared
+factors are allowed. To see this, first pass to the set of global
+blocks. Take a squarefree cyclic order $f$ with at least two and
+sufficiently many prime divisors. For the rows indexed by $b\mid f$,
+take row 1 indiscrete, assign the intermediate partitions to prime
+rows, and take composite rows discrete. Fill excess prime rows by
+either endpoint. Use the same partition in every column of a row.
+In (10.1) the target row is $bc$, so the refinement rule holds.
+After the finite base change realizing the cyclic component group,
+each row has positive mass. Outside the exceptional set the terminal
+column $(f/b)^2$ detects geometric isogeny: equality there gives equal
+traces at all multiples of $(f/b)^2$, hence identical characteristic
+polynomials after that power by Newton's identities. Conversely a
+geometric isogeny gives equality at a multiple of that exponent.
+This uses Chen's stated results for comparison, not as an input to
+the construction. His realization includes a common summand.
+
+In \cite[Theorem 1.3]{Density} the all-level condition was obtained
+with several nonisogenous types per global block. We retain one
+type without giving up the fixed base, support, approximating weights
+or local separation. The simple factors themselves will share all
+division fields over a common field of definition.
+
+\section{Placing one direction at several frequencies}
+
+As in \cite[Sections 1--2]{Density}, quotient by the blocks of $\Pi_0$,
+and at the end repeat the constructed variety throughout its block.
+Thus $\Pi_0=\zero$ is discrete; assume $|I|\ge2$, since a single
+global block can be handled by repeating one entry of a two-label
+example. We recall the fields to specify exactly what is changed.
+
+\paragraph{The initial sign.}
+If $\one\in\Sfam$, use $K_0=\Q$ and an imaginary quadratic $L$
+disjoint from the normal closure of $K$. Take $G=\Gal(L/\Q)$,
+$\chi$ its nontrivial sign, $J=G$ and $E_0=L$. Use the conductorial
+conditions of \cite[Section 6]{Density} for any prescribed primes.
+Otherwise take a minimal CM field $F\subset K$, its normal closure
+$L$, $K_0=K$, $G=\Gal(L/\Q)$ and $J=\Gal(L/(K\cap L))$. Let
+$\chi_0$ be the sign of a CM type on $F$, lifted to $G$. Set
+$\chi(g)=\chi_0(g^{-1})$, and let $E_0$ be the fixed field of the
+right stabilizer of $\chi$. This inverse type is left invariant by
+$\Gal(L/F)$, hence by $J$, even for nonnormal $F$; compare
+\cite[Example 1.19]{Milne}. In either case central complex conjugation
+$c$ satisfies $\chi(cg)=-\chi(g)$.
+
+\paragraph{The finite plane.}
+Take a sufficiently large prime $\ell\ge5$ not dividing $|G|$.
+Let $V=\F_\ell^2$ and let $\blocks$ be its $\ell+1$ lines. Assign
+a partition $P_D\in\Sfam$ to each line $D$, using every partition,
+with multiplicities rounded as in \cite[Section 5]{Density}.
+Choose onto forms $\lambda_D:V\to\F_\ell$ with kernel $D$.
+For each $D$ give each block of $P_D$ a two-element subset of
+$\F_\ell$, in different translation classes for different blocks.
+There are $(\ell-1)/2$ such classes, enough for $\ell$ large.
+Write $S_{D,u}$ for the subset at label $u$ and put
+\[
+ m_{D,u}(v)=2\ind{\lambda_D(v)\in S_{D,u}}-1 .
+\]
+
+\paragraph{The new frequencies.}
+Put $W=W_1\times W_2$, $W_i=\F_2^{r_i}$, and $r=r_1+r_2$.
+Choose $2^{r_2-1}>1+(\ell+1)(r_2+1)$. For each $D$ choose an affine
+basis $\Theta_D$ of the binary dual space $\widehat W_2$ consisting
+of nontrivial characters, written with values in $\{1,-1\}$. Make
+the bases disjoint. This is possible greedily: after excluding all
+previously used characters and the trivial one, more than half the
+dual remains, so the available set is in no proper affine subspace.
+In particular
+\begin{equation}\label{eq:affine}
+ \{\theta(y):\theta\in\Theta_D\}=\{-1,1\}
+       \qquad (D\in\blocks,\ y\ne0).
+\end{equation}
+Indeed a fixed evaluation at nonzero $y$ defines an affine hyperplane.
+
+Take $2^{r_1}>|\Theta|$ for $\Theta=\bigcup_D\Theta_D$, and give
+each $\theta$ a different position $j_\theta\in W_1$. Leave the
+remaining positions unused. Realize $V,W$ by totally real abelian
+fields $R,S$ as in \cite[Section 2.2]{Density}, disjoint from the
+normal closure of $KL$ jointly. Take two independent cyclic fields
+of degree $\ell$ for $R$. For $S$ take real quadratic fields of
+distinct prime conductors $1\bmod8$, each conductor splitting in
+all the other quadratic fields. The pairwise splitting is across
+\emph{both} factors of $W$. Thus the projection of any decomposition
+group into the whole $W$ has order at most two: away from ramification
+it is cyclic, and at a conductor just that one coordinate contributes.
+The additional splitting conditions when $K_0=\Q$ can be imposed
+as in \cite[Section 6]{Density}, successively for all new generators.
+
+Put $L'=LRS$, $E=E_0RS$, $d=[E:\Q]$. On
+$\Gal(L'/\Q)=G\times V\times W_1\times W_2$ use the functions
+\begin{align}
+ \eta_u(v,j,y)&=
+ \begin{cases}
+ \theta(y)m_{D,u}(v),& j=j_\theta,\quad\theta\in\Theta_D,\\
+ -1,&j\ \text{unused},
+ \end{cases}
+ \notag\\
+ f_u(g,v,j,y)&=\tfrac12(1+\chi(g)\eta_u(v,j,y)).\label{eq:types}
+\end{align}
+In particular all the frequencies for one direction use the very
+same subset. Right invariance under the fixing subgroup of $E$ and
+complementation by $c$ give CM types.
+
+\begin{lemma}\label{lem:types}
+The types are primitive and inequivalent for different labels.
+Every conjugate over $K_0$ is equivalent to the original type.
+\end{lemma}
+\begin{proof}
+The mean of $\eta_u$ is $-1+|\Theta|/|W_1|<0$, since every used
+character is nontrivial. Thus any right translation identifying two
+types must preserve $\chi$ in the first coordinate. Fourier projection
+in $y$ at a used character isolates the unique layer $j_\theta$.
+Translation in $y$ multiplies it by a sign, without changing its
+frequency. Hence the $W_1$ shift fixes that layer and is zero.
+Averaging its coefficient over $v$ gives $4/\ell-1\ne0$; it follows
+that every used character evaluates to 1 on the $W_2$ shift. They
+span the dual, so this shift is zero too.
+
+Now the $V$ shift must translate the subsets into one another on
+every line. A discrete line forces the labels equal, and then the
+shift belongs to every $D$ because the two-element subsets have trivial
+translation stabilizer. It is zero. The right stabilizer is precisely
+the fixing group of $E$. This proves the assertions on types by CM
+classification \cite[Sections 3 and 7]{Milne}. Conjugation over $K_0$
+left translates the type. For $K_0=\Q$ the ambient group is abelian;
+in the other case the $G$-component is in $J$ and acts trivially on
+$\chi$. In either case the effect is a right translation by a field
+automorphism.
+\end{proof}
+
+\section{No unintended mergers, even at ramification}
+
+Fix a prolongation of an arbitrary rational prime. Its decomposition
+group $H$ in $L'$ splits by coprime orders as $H_0\times X$ up to
+the order of the factors, with $H_0\le G\times W$ and $X\le V$.
+Do not separate $H_0$ into its two projections. Denote its projection
+in $W$ by $Y$, so $|Y|\le2$. For $s=(s_1,s_2)\in Y$ put
+\begin{align}
+ c_s(g)&=\frac1{|H_0|}\sum_{h:(h,s)\in H_0}\chi(hg),\notag\\
+ M_u(g,v,j,y)&=\frac12\left(1+\sum_{s\in Y}c_s(g)
+     \frac1{|X|}\sum_{x\in X}\eta_u(v+x,j+s_1,y+s_2)\right).
+     \label{eq:profile}
+\end{align}
+Thus $M_u$ is the left $H$-average of $f_u$.
+
+\begin{proposition}\label{prop:rank}
+The partition by equality of $M_u$ is
+\begin{equation}\label{eq:law}
+ \begin{cases}
+   \one,& X=V\text{ or all }c_s\equiv0,\\
+   \zero,& X=0\text{ and some }c_s\not\equiv0,\\
+   P_D,& X=D\text{ a line and some }c_s\not\equiv0 .
+ \end{cases}
+\end{equation}
+Different parts remain distinct even up to arbitrary right translation.
+For every fixed $g,j,y$, the multiset of $M_u(g,v,j,y)$ as $v$ ranges
+over $V$ is independent of the label.
+\end{proposition}
+\begin{proof}
+If $X\not\subseteq D$, averaging $m_{D,u}$ over $X$ gives the
+label-independent mean $4/\ell-1$. This proves equality within the
+indicated parts.
+
+Let $\mathcal L_D$ denote averaging along $D$ minus averaging over
+all of $V$, and let $e_\theta$ be the character projection in $W_2$,
+that is, averaging translates by $y'$ with weights $\theta(y')$.
+Both commute with right translation. For $X\subseteq D$ and
+$\theta\in\Theta_D$ the projection of \eqref{eq:profile} is
+\begin{align}
+ e_\theta\mathcal L_D M_u(g,v,j,y)
+   &=\theta(y)\left(\ind{\lambda_D(v)\in S_{D,u}}-\frac2\ell\right)
+                   a_\theta(g,j),\label{eq:slice}\\
+ a_\theta(g,j)&=
+    \sum_{\substack{s\in Y\\j+s_1=j_\theta}}c_s(g)\theta(s_2).
+    \notag
+\end{align}
+In particular, projection distinguishes two frequencies even when
+the corresponding layers carry the \emph{same} direction.
+
+If some $c_s$ is nonzero, \emph{each} $D$ admits a choice of
+$\theta\in\Theta_D,g,j$ with $a_\theta(g,j)\ne0$. This is clear
+for $|Y|=1$. For $Y=\{0,s\}$ with $s_1\ne0$, the position $j$
+can isolate either term. If $s_1=0$, then $s_2\ne0$ and at
+$j=j_\theta$ the coefficient is $c_0(g)+\theta(s_2)c_s(g)$.
+Choose $g$ where the two coefficients are not both zero.
+Both signs are available on each $D$ by \eqref{eq:affine}; they
+cannot both give zero. This step prevents the loss of only some
+visible lines when the two coefficients cancel.
+
+For different parts take a separating visible $D$, using a discrete
+line when $X=0$. In a nonzero slice \eqref{eq:slice}, a right translate
+from the other label gives either zero or a scalar multiple of
+its own translated centered indicator. On $V/D$ the value occurring
+twice is distinguished from the other value of multiplicity $\ell-2$.
+Equality would force the two subsets to be translates, which they
+are not.
+
+Finally fix $g,j,y$. There are at most two summands in the outer sum
+of \eqref{eq:profile}. Constant summands are label-independent. Two
+nonconstant summands in the same direction share their mask exactly;
+their sum has fixed multiplicities even if it cancels. For two
+different directions the map to their two form values is a bijection
+onto $\F_\ell^2$, so the joint multiplicities depend only on subset
+size. The histogram assertion follows.
+\end{proof}
+
+\section{Two reconstructions with coprime denominators}
+
+Fix a source label $u$ and a target label $w$. Use right translations
+$[v]$ in $V$ and $[y]$ in $W_2$, which give automorphisms of $E$.
+For $D\in\blocks$ let
+\[
+ \pi_D:\Q[V]\longrightarrow\Q[C_\ell],\qquad
+        [v]\longmapsto X^{-\lambda_D(v)}
+\]
+where $Xb(t)=b(t-1)$ acts on functions of the quotient variable $t$.
+Here $X$ is the cyclic generator, not the subgroup of the preceding
+section.
+
+For each $D$ there is an integral group-ring unit $R_D$ of augmentation
+one sending $\mathbf1_{S_{D,u}}$ to $\mathbf1_{S_{D,w}}$.
+Indeed a two-element subset is $X^a(1+X^b)$ applied to the point
+mass at 0, with $b\ne0$ modulo $\ell$. To change $b$ to $b'\ne0$,
+take a positive odd integer $h$ with $hb\equiv b'\bmod\ell$. Then
+\[
+ (1+X^b)(1-X^b+X^{2b}-\cdots+X^{(h-1)b})=1+X^{b'} .
+\]
+The alternating factor has augmentation one, and reversing the two
+choices gives its inverse since $1+X^b$ is invertible over
+$\Q[C_\ell]$. A monomial handles $a$. In particular $R_D$ also
+effects the corresponding change of sign masks.
+
+\begin{lemma}\label{lem:integral}
+There is an element $P_{uw}\in\Z[V\times W_2]$ of augmentation
+one with $P_{uw} f_u=f_w$.
+\end{lemma}
+\begin{proof}
+Write $R_D[t]$ for the coefficient of $X^t$. The plane gives a
+first reconstruction
+\begin{equation}\label{eq:T}
+ T=\frac1\ell\sum_{v\in V}
+    \left(\sum_{D\in\blocks}R_D[-\lambda_D(v)]-1\right)[v].
+\end{equation}
+On a fiber $-\lambda_{D'}(v)=t$ the $D'$-term sums to
+$\ell R_{D'}[t]$. Each of the other $\ell$ directions contributes 1,
+while the constant subtraction contributes $-\ell$. Hence
+$\pi_{D'}T=R_{D'}$ for every $D'$. In particular $T$ has augmentation
+one and $Tf_u=f_w$.
+
+For a second reconstruction choose integral lifts
+$\widetilde R_D\in\Z[V]$ through $\pi_D$. Their augmentations are one.
+In the group algebra of $V\times W_2$ put
+\begin{equation}\label{eq:U}
+ U=1+\sum_{D\in\blocks}\sum_{\theta\in\Theta_D}
+       e_\theta(\widetilde R_D-1),\qquad
+ e_\theta=\frac1{|W_2|}\sum_{y\in W_2}\theta(y)[y].
+\end{equation}
+This also has augmentation one. The projections kill the constants
+and unused layers. On the layer $j_\theta$, the character term in
+\eqref{eq:types} is exactly the term on which $\widetilde R_D$ must
+act. Thus $Uf_u=f_w$.
+
+Choose integers $a,b$ with $a\ell+b|W_2|=1$. The two denominators
+in \eqref{eq:T} and \eqref{eq:U} are now cleared simultaneously by
+\[
+                      P_{uw}=a\ell T+b|W_2|U.
+\]
+This is an integral operator with both claimed properties.
+\end{proof}
+
+Interchanging labels gives the reverse operator. We do not require
+the two operators to be inverse units of the full group ring.
+Clearing the plane denominator alone would only give an identity
+for an $\ell$-th power of the target character. Even at a different
+prime $\lambda$, local units may have $\ell$-torsion, for instance
+when $\lambda\equiv1\bmod\ell$. The integral combination avoids
+any division of an exponent on a finite group.
+
+\section{Arithmetic and proof of Theorem~\ref{thm:main}}
+
+Choose $C_u$ with the full $\OO_E$-action and type $f_u$.
+As in \cite[Sections 4 and 6]{Density}, take a finite Galois field
+$N/K_0$ containing $L'$, defining the CM varieties, actions and
+polarizations, and rationalizing all $mab$-torsion of the varieties
+and their duals, with $a,b$ two distinct odd auxiliary primes.
+Here $a,b$ are unrelated to the preceding integer combination.
+For $K_0=\Q$ use the marked ray field there: the ambient CM field
+is abelian with the same trivial type stabilizers as required in that
+argument. Put
+\[
+ k=[N:K_0],\qquad B_u=(C_u\times C_u^\vee)^4,\qquad
+ A_u=\big(\Res_{N/K_0} B_u\big)_K .
+\]
+The two auxiliary levels kill finite inertia upstairs by choosing
+one odd prime other than the residue characteristic. Thus the
+$C_u$ have everywhere good reduction over $N$. The principal
+polarizations, the $m$-level symplectic comparison and the inertia
+and conductor statements follow by the same induction argument
+of \cite[Section 4.1]{Density}, which uses only $N$, the common
+dimension and the rational level data. Lemma~\ref{lem:types}
+gives $A_u\sim C_u^{8k}$ geometrically.
+
+\paragraph{The partition law.}
+At a chosen prime $\mathfrak P$ of $N$ with residue cardinality $q$,
+write $\mathfrak p=\mathfrak P\cap L'$ and let $\pi_{u,\mathfrak P}$
+be the Frobenius Weil number in $E$. For $z,\sigma\in\Gal(L'/\Q)$,
+the labelled valuation formula \cite[(11)]{Density} gives
+\begin{equation}\label{eq:st}
+ \frac{\ord_{z^{-1}\mathfrak p}(\sigma\pi_{u,\mathfrak P})}
+      {\ord_{z^{-1}\mathfrak p}(q)}=M_u(z\sigma).
+\end{equation}
+This is the local CM dimension formula, including ramification
+\cite[Theorems 2.1 and 3.1]{Blake}. For matching labels identical
+valuations imply equal Weil numbers: the quotient is a root of unity
+by Kronecker and is congruent to 1 modulo a common odd auxiliary
+prime other than the residue characteristic. That full congruence
+excludes nontrivial roots of unity. For different parts no positive
+powers coincide, by Proposition~\ref{prop:rank} and \eqref{eq:st}.
+Conjugate factors merely translate the profiles by Lemma~\ref{lem:types}.
+
+These are precisely the inputs to \cite[Section 4.3]{Density}:
+local induction carries an unramified input polynomial $P(Y)$ to
+$P(Y^f)$ for residue degree $f$, and restriction to any finite
+local extension gives a direct sum of analogous inductions with
+Frobenius powers upstairs. Matching representations therefore
+remain isomorphic, and disjoint positive-power spectra stay disjoint.
+At good places the finite-field isogeny theorem applies. The
+histogram in Proposition~\ref{prop:rank} gives the common Newton
+polygon after passage to a common good extension.
+
+At degree-one places outside a finite set, Chebotarev gives the
+uniform law on $J\times V\times W$. In the quadratic case every
+coefficient is zero just when the first coordinate is $c$ and the
+last is zero. In the CM-containing case the left
+$J$-invariance of $\chi$ prevents cancellation. The calculation
+of \cite[Section 5]{Density} is therefore unchanged: with
+$\alpha=2^{-r-1}$ for $K_0=\Q$ and $0$ otherwise, and
+$n_P=\#\{D:P_D=P\}$,
+\[
+ \delta_P=\alpha\ind{P=\one}+(1-\alpha)
+ \left(\frac{\ind{P=\zero}}{\ell^2}
+       +(1-\ell^{-2})\frac{n_P}{\ell+1}\right).
+\]
+Higher-degree prime ideals have density zero. Rounding after assigning
+every partition one line gives error at most
+$2\alpha+2/\ell^2+3|\Sfam|/(\ell+1)$ in sum norm, tending to zero.
+No other partition besides $\one$ can enter by \eqref{eq:law}.
+Rational Frobenius $(c,0,0)$ yields that partition infinitely often;
+the prescribed primes in the quadratic construction also have pure
+$c$ in their decomposition groups as in \cite[Section 6]{Density}.
+
+\paragraph{All finite levels.}
+Write $P_{uw}=\sum_\sigma n_\sigma[\sigma]$. For every rational
+prime $\lambda$ the rank-one $\OO_E\otimes\Z_\lambda$ Tate module of
+$C_u$ gives a character $\rho_{u,\lambda}$ of $\absg_N=\Gal(\Qb/N)$.
+We have
+\begin{equation}\label{eq:rho}
+    \rho_{w,\lambda}=
+       \prod_\sigma(\sigma\rho_{u,\lambda})^{n_\sigma},
+\end{equation}
+where $\sigma$ acts on the coefficient algebra. Indeed left averaging
+commutes with Lemma~\ref{lem:integral}. Applying \eqref{eq:st} to
+Frobenius away from $\lambda$ gives equal labelled valuations in
+\eqref{eq:rho}. At other finite primes the Weil numbers are units,
+and all complex absolute values agree since $\sum n_\sigma=1$.
+The same auxiliary odd congruence removes the unit root. Continuity
+and Chebotarev on the commutative character images prove
+\eqref{eq:rho}.
+
+Each $\sigma$ preserves the full ideal
+$\lambda^e(\OO_E\otimes\Z_\lambda)$. The exponents in
+\eqref{eq:rho} are integers, so this identity and its reverse give
+equal kernels at every prime power, including powers of 2 and of
+$\ell$. By Chinese remaindering $N(C_u[t])=N(C_w[t])$ for all $t$.
+Passing to $B_u$ intersects the kernel with the action kernel on
+$\mu_t$ by the perfect Weil pairing. For $t>1$ the kernel on the
+restriction of scalars is the $\absg_{K_0}$-core of this subgroup:
+all embedding summands are nonzero, so an element acting trivially
+must fix every summand and then act trivially on every conjugate.
+Intersecting with $\absg_K$ proves the required equality over $K$;
+level 1 is tautological.
+\hfill$\square$
+
+
+\par\medskip
+\noindent\textbf{Research snapshot and disclosure.}
+This research manuscript was prepared primarily using generative AI.
+It is provided for inspection and independent verification. It has not
+received human peer review. No priority claim, human authorship
+attestation, or unrestricted validity beyond the stated hypotheses
+is made. See the collection index for scope and related snapshots.
+\par\medskip
+\begin{thebibliography}{9}
+\small\raggedright
+
+\bibitem{Support}
+\emph{Which local isogeny partitions can occur? A support theorem for
+families of CM type}, companion working manuscript, version 4.
+
+\bibitem{Density}
+\emph{Density laws for local isogeny partitions: Approximating the
+full simplex over a fixed number field}, companion working manuscript,
+version 3, 14 pp.
+
+\bibitem{Blake}
+C.~Blake, \href{https://arxiv.org/abs/1311.5454}{A Deuring criterion
+for abelian varieties}, arXiv:1311.5454.
+
+\bibitem{Chen}
+W.~Chen, \href{https://hexagonmath.org/pdf/2612.04878v1}{Point counts,
+Frobenius powers and isogenies of abelian varieties},
+Hexagon 2612.04878v1.
+
+\bibitem{Lombardo}
+D.~Lombardo, \href{https://arxiv.org/abs/2108.04270}{Non-isogenous
+abelian varieties sharing the same division fields}, arXiv:2108.04270.
+
+\bibitem{Milne}
+J.~S.~Milne,
+\href{https://www.jmilne.org/math/CourseNotes/CM.pdf}{Complex Multiplication},
+course notes, Sections 1, 3 and 7--9.
+
+\end{thebibliography}
+\end{document}

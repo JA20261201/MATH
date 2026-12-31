@@ -1,0 +1,1011 @@
+% Research snapshot, 31 December 2026.
+% Prepared primarily using generative AI for independent inspection.
+% Not human-peer-reviewed. No priority or human authorship attestation claim.
+% See INDEX.md for assumptions, overlap, and supersession status.
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=26mm,top=26mm,bottom=26mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr}
+\definecolor{ink}{RGB}{25,62,80}
+\definecolor{linkblue}{RGB}{13,83,111}
+\usepackage[colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue,
+ pdftitle={Relative division groups at integer levels},pdfauthor={}]{hyperref}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\parskip}{1.5pt}
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Relative division groups at integer levels}}
+\fancyhead[R]{\small\color{ink}Working paper \enspace / \enspace \thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Fr}{\mathrm{Fr}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\OO}{\mathcal O}
+
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\Qp}{\Q_\ell}
+\newcommand{\Zp}{\Z_\ell}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\kt}{k_{\mathrm c}}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\gQ}{G_{\Q}}
+\newcommand{\dell}{\mathcal D_\ell}
+\newcommand{\kn}{k_{\rm n}}
+\newcommand{\Fbar}{\overline{\mathbb F}}
+\newcommand{\rr}{\operatorname{ord}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\MT}{\mathrm{MT}}
+\newcommand{\sat}{\mathrm{sat}}
+\newcommand{\shao}{\mathrm{Sha}^1_\omega}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\small\color{ink}\textsc{Number theory}\hfill Working manuscript}
+\par\smallskip\noindent{\color{ink}\rule{\linewidth}{0.6pt}}
+\begin{center}
+{\LARGE\bfseries\color{ink} Relative division groups at integer levels\par}
+\vspace{5pt}
+{\large Natural densities, exceptional primes and a finite Frobenius law\par}
+\end{center}
+
+\begin{abstract}
+For abelian varieties $A,B$ over a number field $k$, consider the
+Galois group of $k(A[m],B[m])$ over $k(A[m])$ as $m$ runs through
+the positive integers. We prove unconditionally that its order
+tends to infinity in natural density, or it takes finitely many
+isomorphism types, each with a natural density. In the bounded
+case, inclusion of the division fields at infinitely many levels
+is equivalent to inclusion on an arithmetic progression and to
+positive density. We give an exact criterion retaining all
+exceptional prime powers. Under the Mumford--Tate conjecture for
+$A$ alone at one prime, the bounded distribution is periodic up
+to a set of density zero, hence rational. The input for this
+sharpening is a finite Frobenius law for torsion-field intersections,
+obtained from a maximal Hodge cover and torsors of geometric
+conjugacy classes.
+\end{abstract}
+
+\section{Distribution on the original base}
+
+Fix positive-dimensional abelian varieties $A,B$ over a number
+field $k$, put $C=A\times B$ and take all fields inside a fixed
+algebraic closure. Write $G_F$ for the absolute Galois group of a
+number field $F$. For $X=A,C$ set
+\[
+ E_X(m)=k(X[m]),\qquad E_X(1)=k,\qquad
+ E_X(\ell^\infty)=\bigvee_{j\ge1}E_X(\ell^j).
+\]
+We study the relative group
+\[
+                  R(m)=\Gal(E_C(m)/E_A(m)).
+\]
+Its triviality says that $E_B(m)\subseteq E_A(m)$, with
+$E_B$ defined in the same way. A prime factor of $m$ can change
+an obstruction arising at a different prime. We do not exclude
+any prime from the distribution on the positive integers.
+
+We use two auxiliary fields:
+\[
+ I_X=\bigcap_p\bigvee_{\ell\ne p}E_X(\ell^\infty),\qquad
+ T_X=\bigcap_{S\ {\rm finite}}\bigvee_{\ell\notin S}E_X(\ell^\infty).
+\]
+The first is the independence field. We call the second the
+\emph{persistent field}, since it survives every finite deletion.
+Let $k_c(X)$ denote the connectedness field of the Tate
+representations. It is independent of the prime, is contained
+in each full tower, and is the smallest extension over which
+the algebraic monodromy group is connected
+\cite[Sections 1--2]{Zyw}. We have
+\[
+ k_c(X)\subseteq T_X\subseteq I_X,\qquad
+ k_c(A)\subseteq k_*:=k_c(C)\subseteq K:=I_C,\qquad
+ T_A\subseteq T_C\subseteq K.
+\]
+These are finite Galois extensions of $k$, by Serre's almost
+independence theorem \cite[Theorems 1 and $1'$, Section 3.1]{Ind}.
+We use $K$ to analyze the dependence but keep the original base
+$k$ in every $R(m)$.
+
+Let $G_{X,\ell}$ be the algebraic monodromy group on $V_\ell X$.
+Consider the projection
+\[
+          p_\ell:G_{C,\ell}^{\circ}\longrightarrow G_{A,\ell}^{\circ}.
+\]
+The following results use natural density among all positive
+integers. A group order tends to infinity in density if the levels
+below every fixed bound on group order have density zero.
+
+\begin{theorem}[Unconditional dichotomy]\label{th:dich}
+The projection is an isomorphism at some prime if and only if
+it is an isomorphism at every prime. One full-rank Frobenius
+over $K$ tests this condition.
+\begin{enumerate}
+\item If the condition fails, $|R(m)|$ tends to infinity in density.
+\item If it holds, $R(m)$ takes finitely many isomorphism types,
+each with a natural density. Moreover $T_C=k_*T_A$.
+\end{enumerate}
+\end{theorem}
+
+In the second case, for an integer $r$ supported on a finite
+prime set $S$ put
+\[
+                  R^{\sat}(r)=\Gal(T_C E_C(r)/T_A E_A(r)).
+                  \tag{1}
+\]
+The integer $r=1$ is allowed. A property of finite groups below
+is understood to be invariant under isomorphism.
+
+\begin{theorem}[Unconditional progression criterion]\label{th:progress}
+Suppose $p_\ell$ is an isomorphism. There is a finite set $S$
+and positive integers $J_p$ for $p\in S$ with the following
+property. For every subgroup-closed property $\mathcal P$ of
+finite groups, the following conditions are equivalent:
+\begin{enumerate}
+\item[(i)] $R(m)$ has $\mathcal P$ for infinitely many $m$;
+\item[(ii)] these levels contain an infinite arithmetic progression
+of positive step;
+\item[(iii)] these levels have positive natural density;
+\item[(iv)] $R^{\sat}(r)$ has $\mathcal P$ for some $r$ dividing
+$\prod_{p\in S}p^{J_p}$.
+\end{enumerate}
+In particular the test for inclusion is
+$T_C E_C(r)=T_A E_A(r)$, not simply $T_C=T_A$.
+\end{theorem}
+
+For $A$ fix a complex embedding and let $\MT(A)$ denote the
+following \emph{hypothesis}: at one prime the connected
+algebraic monodromy group is the base change of the
+Mumford--Tate group of $H_1(A(\mathbb C),\Q)$ via Betti
+comparison. We do not assert this hypothesis in general.
+
+\begin{theorem}[Periodic approximation]\label{th:period}
+Suppose $p_\ell$ is an isomorphism and $\MT(A)$ holds.
+For a suitable finite $S$ and positive thresholds $J_p$,
+put $r(m)=\prod_{p\in S}p^{v_p(m)}$. Then
+\[
+                R(m)\simeq R^{\sat}(r(m))
+           \quad\text{for a set of $m$ of density one}.            \tag{2}
+\]
+The right side depends only on $m$ modulo
+$\prod_{p\in S}p^{J_p}$. Thus the density of each type is rational.
+No Mumford--Tate assumption on $B$ or $C$ is required.
+\end{theorem}
+
+The unconditional formula in Section~\ref{sec:density} involves
+products over sets of primes; we do not infer rationality from
+that formula alone. The inputs $S,J_p$ and certain finite fields
+are existence data. Given certified such data, the test in
+Theorem~\ref{th:progress} is finite. No algorithm producing
+them from equations for $A,B$ is asserted, and the primes of
+bad reduction alone are not the prescribed data.
+
+\subsection{Relation with earlier work}
+Kowalski \cite[Theorem 3.4 and Section 8]{Kow} related division
+fields over finite fields to the groups generated by Frobenius
+roots. Lombardo \cite[Lemma 3.2 and Proposition 3.4]{Lom}
+relates common division fields to maps of algebraic groups; in
+particular he derives equality of infinite towers after finite
+extension from isomorphic Mumford--Tate projections.
+His examples also show that equality at every integer need not
+imply geometric isogeny. Achter, Duan and Wang
+\cite[Section 1 and Examples 5.6, 5.7, 5.13]{ADW} study
+torsion over torsion fields and exhibit integral obstructions.
+Here we ask for the distribution of the actual finite relative
+groups over the given base, including levels divisible by the
+exceptional primes. The group estimates used in the dichotomy
+are those of Le Fourn, Lombardo and Zywina \cite{LLZ};
+the dependence across primes is handled using Serre \cite{Ind}.
+
+For the conditional sharpening we pass to a maximal Hodge cover.
+Cadoret--Moonen \cite[Theorem 5.3]{CM} prove adelic openness
+for the original group under Mumford--Tate and Hodge-maximality.
+We do not assume the latter. We use their maximal datum,
+Cadoret--Kret on Galois-generic points \cite{CK}, and
+Kisin--Zhou on independence of Frobenius conjugacy classes
+\cite{KZ}. The passage from those inputs to a single finite
+law over the original field occupies Sections~\ref{sec:cover}
+through~\ref{sec:law}. A law valid only up to a prime set of
+density zero would not suffice for our argument.
+
+\section{Independence and the geometric test}
+\label{sec:detect}
+
+\subsection{An exact finite correction}
+For any positive $m$ set \(M_X(m)=K\cap E_X(m)\) and use the same notation for
+infinite prime-power levels. Let \(\Delta=\Gal(K/k)\). By Serre's theorem and the
+independence-field description, the fields \(K E_C(\ell^\infty)\) are jointly
+independent over $K$. In particular, over $K$ independence holds for any choice
+of sublevels of these fields. The version for $A$ follows by passage to
+subfields. We have
+\[
+ M_X(m)=\bigvee_{\ell^j\parallel m}M_X(\ell^j),\qquad
+ |R(m)|=[M_C(m):M_A(m)]
+   \prod_{\ell^j\parallel m}[K E_C(\ell^j):K E_A(\ell^j)].         \tag{3}
+\]
+Indeed, given an automorphism of $K$ over $k$ fixing all the individual
+intersections, lift it to \(G_k\). In each selected tower its action can be
+cancelled by an element of \(G_K\) since the towers are Galois. These corrections
+can be made simultaneously by independence, including for infinitely many towers
+(compactness). This proves the first formula, valid also for arbitrary sets of
+primes with independently chosen depths \(1\le j\le\infty\). Alternatively, with
+arbitrary compatible prescriptions on $K$ and on each selected prime level of
+$C$, the same argument gives a \emph{joint lift}. The degree formula follows by
+dividing the two formulas
+\[
+ [E_X(m):k]=[M_X(m):k]\prod_{\ell^j\parallel m}[K E_X(\ell^j):K].
+\]
+No linear-disjointness over $k$ itself is used.
+
+\subsection{A single Frobenius torus}
+
+Work over $K$, where the groups for \(C,A\) are connected. Choose a place $v$ of
+good reduction at which the group \(\Phi\subset\overline{\Q}^{\,*}\) generated by
+the Frobenius roots of $C$ is free of rank equal to the common absolute rank of
+the connected groups of $C$. Such $v$ have density one by Zywina \cite[Lemma
+2.7(ii) and Proposition 2.8]{Zyw}. Write
+\[
+ \Phi_A=\langle\text{Frobenius roots of $A$ at $v$}\rangle,\qquad Q=\Phi/\Phi_A.
+\]
+This is an \emph{unsaturated} quotient. At every \(\ell\) other than the residue
+characteristic of $v$, evaluation of characters of the Zariski closure of
+Frobenius identifies its geometric character group with \(\Phi\): the
+representation is faithful, the eigencharacters generate the lattice, and
+evaluation is injective by density of the cyclic subgroup. Semisimplicity,
+freeness and rank give a maximal torus. The same argument on its image gives
+\(\Phi_A\). Thus \(Q\) is the character group of the torus kernel. The group
+projection is onto by Zariski density. If \(Q\) has positive rank, the full
+kernel has positive dimension. If \(Q\) is finite, a positive-dimensional
+identity component of the full kernel would be a connected normal reductive
+subgroup with a nontrivial torus, conjugate into our torus. Thus the kernel is
+finite central and is contained in the chosen torus. In particular \(p_\ell\) is
+an isomorphism exactly when \(Q=0\). Taking a second such place of different
+residue characteristic and comparing at a common admissible prime proves the
+assertion also at the omitted prime.
+
+\subsection{Detection in the true images}
+
+We now pass from the geometric kernel to relative groups of the actual Galois
+images. Uniformly for large \(\ell\) and every \(j\ge1\), Le
+Fourn--Lombardo--Zywina \cite[Theorem 2.8 and Lemma 4.4]{LLZ} for the two
+varieties over $K$, give
+\[
+ [K E_C(\ell^j):K E_A(\ell^j)]
+    \asymp_{A,B,K}\ell^{j(\dim G_{C,\ell}^{\circ}-\dim G_{A,\ell}^{\circ})}.
+\]
+The same estimate holds over any fixed field containing \(k_*\). For \(Q=0\) the
+relative group over such a field is a quotient of the kernel of reduction on its
+Tate image of $A$, since projection is an isomorphism of the connected groups.
+Hence it is an \(\ell\)-group, and the uniform bound makes it trivial for all
+large \(\ell\) at every depth. In particular for all large \(\ell\)
+\[
+              E_C(\ell^j)=k_*E_A(\ell^j)\qquad (1\le j\le\infty), \tag{4}
+\]
+since \(k_*\subseteq E_C(\ell^\infty)\) and the full-to-first kernel is
+pro-\(\ell\), so \(k_*\subseteq E_C(\ell)\) for \(\ell>[k_*:k]\).
+
+If \(Q\) has positive rank the estimate gives a nontrivial relative group over
+$K$ for all large \(\ell\). If \(1<|Q|<\infty\), write \(e=\exp Q\) and let $h$
+be the factorial of a uniform bound for the index of the joint Tate image over
+$K$ in \(G_{C,\ell}^{\circ}(\Q_\ell)\cap\operatorname{GL}(T_\ell C)\) (Zywina
+\cite[Theorem 1.2(b)]{Zyw}). Take primes splitting completely in the splitting
+field of the joint Frobenius polynomial enlarged by \(\mu_{eh}\). Omit the fixed
+finite set of small or forbidden primes including those dividing the norm of any
+nonzero difference of distinct roots. The joint Frobenius eigenspace projectors
+are integral by interpolation. For each geometric kernel point, pull the
+character \(Q\to\mu_e\) back to \(\Phi\), then take $h$-th roots on a free basis
+of \(\Phi\), \emph{not in the finite kernel}. This gives a point in the split
+torus over \(\Q_\ell\) with eigenvalues in \(\mu_{eh}\), integral with integral
+inverse by the projectors. The permutation action on cosets puts its $h$-th power
+in the actual image. Thus every kernel point occurs, and nonidentity points
+remain nonidentity mod \(\ell\) away from \(\ell\mid e\). At this
+positive-density set of primes the relative groups over $K$ are nontrivial at
+every depth.
+
+For \(Q\ne0\) take such a set $P$ of positive prime density. By (3),
+\[
+                  |R(m)|\ge 2^{\#\{p\in P:p\mid m\}}.
+\]
+The count tends to infinity in natural density: first use a finite subset of $P$,
+for which divisibility indicators have by CRT the independent Bernoulli laws of
+means \(1/p\); their sum has variance at most its mean. These means can sum
+arbitrarily high by partial summation. Chebyshev's inequality gives the assertion
+for each fixed bound, then enlarge the finite subset. This proves the first
+branch.
+
+\section{The finite data in the bounded case}
+\label{sec:marks}
+
+In this section assume $Q=0$, equivalently that $p_\ell$ is
+an isomorphism. We call $M_X(\ell)$ the \emph{mark} of $\ell$
+for $X$. The point of using a common $K$ is that joins of marks
+retain the relative positions of fields, not just their degrees.
+
+Choose a finite $S$ so that (4) holds outside $S$, all primes \(\le[K:k]\) are
+included, and for \(X=A,C\)
+\[
+          \bigvee_{\ell\notin S}M_X(\ell)=T_X.                    \tag{5}
+\]
+Indeed the pro-\(\ell\) argument gives \(M_X(\ell)=M_X(\ell^j)\) outside $S$ for
+every positive or infinite depth. By (3) the full join of these marks is the
+intersection with $K$ of the compositum of the corresponding towers. These joins
+decrease in the finite lattice of subfields of $K$ as $S$ enlarges, stabilizing
+at their intersection \(T_X\). The equalities persist under further enlargement.
+Write \(m=rn\) with $r$ supported on $S$ and $n$ prime to $S$, allowing either to
+be 1. By (4), for \(n>1\)
+\[
+          E_C(n)=k_* E_A(n),\qquad M_C(n)=k_* M_A(n).
+\]
+The latter follows by the Galois correspondence or the modular law with
+\(k_*\subseteq K\) and all fields Galois over $k$. Taking joins gives
+\(T_C=k_*T_A\).
+
+For every $m$ including \(n=1\),
+\[
+ R(m)\simeq\Gal\big(M_C(n)E_C(r)/M_A(n)E_A(r)\big). \tag{6}
+\]
+In fact \(E_C(n)=M_C(n)E_A(n)\), and \(E_A(n)\cap K E_C(r)=M_A(n)\) by
+independence over $K$. Hence \(E_A(n)\) and \(M_C(n)E_C(r)\) are linearly
+disjoint over \(M_A(n)\). Restriction gives (6).
+
+\subsection{Deep levels with a marked restriction map}
+
+For \(p\in S\) and \(j\ge0\) put
+\[
+ V_{p,j}=\Gal(E_C(p^j)/E_A(p^j)),\qquad
+ \nu_{p,j}:V_{p,j}\longrightarrow\Gal(M_C(p^j)/k)
+\]
+by restriction, with trivial group at \(j=0\). The following assertion retains
+the map to the finite target.
+
+\begin{lemma}\label{lem:deep}
+The data
+\[
+             (M_C(p^j),\,V_{p,j},\,\nu_{p,j})                   \tag{7}
+\]
+stabilize up to isomorphism fixing the marked target. This need not mean that
+transition maps in $j$ are isomorphisms.
+\end{lemma}
+\begin{proof}
+Certainly \(M_C(p^j)\) stabilizes at \(K\cap E_C(p^\infty)\). On the actual
+integral Tate lattice let \(\Gamma=\rho_{C,p}(G_k)\),
+\(D=\ker(\Gamma\to\rho_{A,p}(G_k))\). $D$ is finite: the connected projection is
+injective and there are finitely many components. $D$ centralizes
+\(G_{C,p}^{\circ}\) since conjugation preserves this group and its projection to
+$A$ is injective there. $D$ is not assumed abelian. In the Lie algebra
+\(\mathfrak g=\operatorname{Lie}G_{C,p}^{\circ}\), with \(X_A\) denoting the $A$
+block, put
+\[
+ L_A=\{X\in\mathfrak g:X_A\in\End_{\Z_p}(T_pA)\},
+ \qquad L_C=\mathfrak g\cap\End_{\Z_p}(T_pC).
+\]
+They are full lattices with \(L_C\subseteq L_A\), by injectivity of the
+differential. Bogomolov openness \cite[Section 2]{Zyw}, also for the finite
+extension $K$, gives a sufficiently small joint congruence neighborhood of 1 in
+the connected group contained in \(\rho_{C,p}(G_K)\). Choose it at depth at least
+2, with disjoint $D$-translates, and inside a logarithm chart. In this
+neighborhood log and exp identify the group with the corresponding Lie-algebra
+neighborhood. For instance the path \(\exp(t\log g)\) lies in the group for
+\(t\in\Z_p\) by density of integers, while for sufficiently small $X$ in its Lie
+algebra the invariant derivation preserves the defining ideal, giving the
+converse by Taylor expansion.
+
+By compactness every element of \(\Gamma\) acting trivially on \(A[p^j]\) lies in
+those translates for all large $j$: a contrary convergent subsequence would limit
+to $D$. After translating back, the condition on the logarithm is exactly
+\(X_A\in p^j\End(T_pA)\). Conversely all \(\exp(p^j L_A)\) occur for large $j$ as
+\(L_A\) is bounded. Hence the subgroup is the direct product of $D$ and
+\(\exp(p^jL_A)\), the latter being its intersection with the chosen identity
+neighborhood. Choose \(c\ge0\) with \(L_A\subseteq p^{-c}\End(T_p C)\). For
+\(j\ge 2c+2\), exponential terms of degree \(d\ge2\) have valuation at least
+\(d(j-c)-v_p(d!)\ge j\), also at 2. Products of two linear terms vanish mod
+\(p^j\). The image of this exponential subgroup mod \(p^j\) is therefore
+additively \(L_A/L_C\). It tends uniformly to the identity mod \(p^{j-c}\),
+whereas the finitely many nonidentity elements of $D$ stay separated from 1; $D$
+injects mod \(p^j\) for all large $j$. Consequently
+\[
+                     V_{p,j}\simeq D\times(L_A/L_C)
+\]
+eventually. The exponential factor fixes the stabilized mark because it lies in
+\(\rho_{C,p}(G_K)\). The action of $D$ there is fixed. This proves (7).
+\end{proof}
+
+\subsection{Reconstructing the relative group}
+
+Now let \(N_A=M_A(n)\), \(N_C=M_C(n)\), \(j_p=v_p(r)\). More generally take any
+fixed Galois pair \(k\subseteq N_A\subseteq N_C\subseteq K\). For
+\((g,v)\in\Delta\times\prod_{p\in S}V_{p,j_p}\) write \(v=(v_p)_{p\in S}\), and
+define
+\[
+ \begin{split}
+ \mathcal H&=\{(g,v): g|_{N_A}=1,\quad
+    g|_{M_C(p^{j_p})}=\nu_{p,j_p}(v_p)\ \ (p\in S)\},\\
+ \mathcal H_0&=\{(g,v)\in\mathcal H: v_p=1\ \ (p\in S),
+                                     \quad g|_{N_C}=1\}.
+ \end{split}
+\]
+Then
+\[
+   \Gal(N_C E_C(r)/N_A E_A(r))\simeq\mathcal H/\mathcal H_0.
+                                                              \tag{8}
+\]
+Indeed $\mathcal H$ is the Galois group of \(K E_C(r)\) over \(N_A E_A(r)\), by
+the joint lifting argument in Section~2, and $\mathcal H_0$ is the restriction
+kernel. Formula (7) now supplies thresholds \(J_p\ge1\) such that all these
+groups are determined by the pair and \(\min(j_p,J_p)\). This applies to (6) and
+(1), and gives finite range.
+
+\section{Natural density and arithmetic progressions}
+\label{sec:density}
+
+\subsection{Natural densities without Mumford--Tate}
+
+With $Q=0$ and $S$ as in Section~\ref{sec:marks}, the
+following calculation finishes Theorem~\ref{th:dich}.
+
+Partition the primes outside $S$ by the finitely many marks
+\((M_A(\ell),M_C(\ell))\). The join of the cells hit by $m$ gives the pair in
+(6), with empty join \((k,k)\). For a cell $P$ the miss probability in natural
+density is
+\[
+                            \prod_{\ell\in P}(1-1/\ell).
+\]
+These hit indicators and the truncated valuations in $S$ have mutually
+independent limiting laws. For finite sets this is CRT. For a cell with divergent
+reciprocal sum, the miss set has density zero by finite subsets. For a cell with
+convergent reciprocal sum, truncation errors are bounded in upper density by the
+omitted reciprocal sum, by counting multiples. Finally a truncated \(v_p\) has
+masses \((1-1/p)p^{-j}\) for \(0\le j<J_p\) and \(p^{-J_p}\) at \(J_p\). Together
+with (6) and (8) this gives the claimed formula, not an unconditional assertion
+of rationality. In particular any property of the finitely many types has a
+natural density by summation, independently of the progression argument below.
+
+\begin{proof}[Proof of Theorem~\ref{th:progress}]
+For all sufficiently large $m$ one has
+\[
+                        k_*\subseteq M_C(n)E_C(r).
+\]
+For \(n>1\) this is immediate. For \(n=1\), each \(p\in S\) has \(k_*\subseteq
+E_C(p^\infty)\), hence already \(k_*\subseteq E_C(p^{b_p})\) at some finite
+depth. Only finitely many $S$-supported $r$ avoid all these thresholds. For the
+indicated large $m$, adjoining \(T_A\) to the extension in (6) gives exactly the
+extension in (1), since \(M_A(n)\subseteq T_A\), \(M_C(n)\subseteq T_C=k_*T_A\).
+Thus \(R^{\rm sat}(r)\) embeds in \(R(m)\) by restriction. This proves that (i)
+implies (iv), using (8) to truncate exponents if necessary.
+
+Conversely choose one $r$ as in condition (iv). It suffices to take valuations at
+most \(J_p\) by (8). Fix those valuations of $m$ exactly. Require also that $m$
+be divisible by one finite set of primes outside $S$ whose joined pair is
+\((T_A,T_C)\), possible by (5) and finiteness of $K$. These requirements contain
+a full nonempty arithmetic progression by CRT. For every such $m$ the relative
+group in (6) equals the one in (1) up to isomorphism. This proves (iv) implies
+(ii). A progression of step $d$ supplies lower natural density at least \(1/d\);
+\emph{only by the separate existence proof above} does this give (iii). Positive
+natural density in turn implies (i). If all joined fields are trivial, the set of
+specified joining primes may be empty. Empty prime products are 1, empty field
+joins are $k$; the statements do not replace infinitely many levels by mere
+nonemptiness (in particular \(R(1)=1\) always).
+\end{proof}
+
+\subsection{A sufficient condition for periodic approximation}
+
+Retain $Q=0$.
+If the cells with divergent reciprocal-prime sum have \(A\)-marks generating
+\(T_A\), their $C$-marks generate \(T_C=k_*T_A\) as well (there is at least one
+such cell, and outside $S$ every $C$-mark contains \(k_*\)). They are all hit for
+density one of $m$. This proves (2) of the introduction. In particular the
+criterion holds unconditionally when \(T_A=k_c(A)\), since every sufficiently
+large \(A\)-mark contains that field. Under one-prime $\mathrm{MT}(A)$, apply the
+finite intersection law (13) of the next section to the finite target $K$ with
+base $k$. After enlarging $S$, every $A$-mark is exactly a function of a
+Frobenius conjugacy class in one finite Galois extension of the rationals. The
+$C$-mark is \(k_*\) times it by (4). Every remaining cell thus has positive prime
+density and divergent reciprocal sum by Chebotarev. A mere prime-density-one
+class law would not suffice for this step: a prime set of density zero could
+still have divergent reciprocal sum.
+
+The group in (1) depends only on the residue of $m$ modulo \(\prod_{p\in
+S}p^{J_p}\), by (8). This proves rationality and periodic approximation in the
+stated form. In the unbounded branch every fixed finite type already has density
+zero without any MT hypothesis.
+
+This proves Theorem~\ref{th:period} subject to the finite
+intersection law below.
+
+\subsection{Several pairs and equality}
+
+For a finite list of pairs the existence of joint frequencies for specified
+finite types follows by refining all the finite prime partitions, enlarging their
+sets $S$ to a common finite set, and using the same CRT argument; a fixed type
+for any unbounded pair makes the joint event null. For periodic approximation it
+suffices to have the hypothesis of the preceding subsection for each bounded
+pair. Equality of the two level fields means both directed groups are trivial. In
+the two bounded directions, if equality occurs for infinitely many $m$ then the
+two saturated groups are simultaneously trivial for some common $r$ by the
+large-$m$ embedding. A common progression then follows by requiring the finite
+sets of joining primes for both directions. No stochastic independence between
+different pairs is asserted.
+
+\section{A finite law under one-prime Mumford--Tate}
+\label{sec:finite}
+
+The rest of the paper concerns $A$ alone. Write
+$k_c=k_c(A)$, $I=I_A$, $T=T_A$,
+$E_{\ell,j}=E_A(\ell^j)$, $E_\ell=E_{\ell,\infty}$.
+Fix an embedding of the algebraic closure of $k$ into $\mathbb C$.
+Let $G$ be the Mumford--Tate group of $H_1(A(\mathbb C),\Q)$
+with its Betti lattice. Let
+\[
+                  f:M\longrightarrow G,\qquad Z=\ker f
+\]
+be the maximal connected central isogeny to which the Hodge
+homomorphism lifts, with the corresponding maximal Shimura datum
+upstairs \cite[Sections 2.2--2.3 and 2.7--2.8]{CM}. This is not
+in general the simply connected covering of the derived group.
+We also write $Z$ for $Z(\overline\Q)$ with its finite Galois
+action and $R_0$ for the splitting field of this module of points.
+The field $R$ below is unrelated to the notation $R(m)$.
+
+\begin{theorem}[Finite intersection law]\label{th:finite}
+Under $\mathrm{MT}(A)$ write \(\Pi=\Gal(T/k_c)\). There is a canonical injection
+(for the indicated comparison data)
+\[
+  \Pi\longrightarrow
+ H^1(\Q,Z)/\mathrm{Sha}^1_\omega(\Q,Z),                    \tag{9}
+\]
+where \(\mathrm{Sha}^1_\omega\) is the subgroup locally zero outside a finite set
+of rational primes depending on the class. In particular \(\Pi\) is abelian and
+\(\exp \Pi\mid\exp Z\). There is a finite Galois \(R/\Q\), containing the
+splitting field \(R_0\) of $Z$, and for each \(\sigma\in\Omega=\Gal(R/\Q)\) a
+homomorphism
+\[
+  \lambda_\sigma:\Pi\to Z_\sigma:=Z/(\sigma-1)Z,\qquad
+  L_\sigma=T^{\ker\lambda_\sigma}.                              \tag{10}
+\]
+The maps are evaluations of cocycles representing (9); conjugating \(\sigma\)
+transports the target canonically by the conjugator and does not change the
+kernel. The field \(L_\sigma\) is normal over $k$. We have \(L_1=k_c,\ T=\bigvee_\sigma
+L_\sigma\), and \(L_{\sigma^n}\subseteq L_\sigma\) for \(n\ge1\). At every
+sufficiently large rational prime \(\ell\), simultaneously for all \(1\le
+j\le\infty\),
+\[
+                    E_{\ell,j}\cap T=L_{\Fr_\ell}.
+                                                                    \tag{11}
+\]
+Frobenius here and in the finite group tests is arithmetic at the \emph{torsion
+prime} in \(R/\Q\). Each field in (10) occurs with positive natural prime density
+by Chebotarev. The support contains no additional infinite zero-density
+exceptions.
+
+\emph{Actual images and arbitrary targets.} Write
+\(\Gamma_\ell(F)=\rho_\ell(G_F)\) for Tate images. Spread $M$,$G$,$f$ over
+\(\Z[1/N]\) outside finitely many primes. For every fixed finite \(F/k\) put
+\[
+ \Pi_F=\im(G_{F k_c}\to \Pi)\simeq\Gal(FT/Fk_c).
+\]
+At all large \(\ell\) (threshold allowed to depend on $F$), the unramified
+connecting map \(\partial_\ell:G(\Z_\ell)\to Z_{\sigma_\ell}\),
+\(\sigma_\ell=\Fr_\ell\), is onto and
+\[
+ \Gamma_\ell(Fk_c)=\partial_\ell^{-1}\lambda_{\sigma_\ell}(\Pi_F),
+ \qquad
+ [G(\Z_\ell):\Gamma_\ell(Fk_c)]
+       =\frac{|Z^{\sigma_\ell}|}{[F L_{\sigma_\ell}:F k_c]}.       \tag{12}
+\]
+More explicitly, for any set $S$ of sufficiently large primes the simultaneous
+image over \(F k_c\) is
+\[
+ \left(\prod_{\ell\in S}\partial_\ell\right)^{-1}
+ \left\{ \big(\lambda_{\sigma_\ell}(b)\big)_{\ell\in S}:b\in \Pi_F\right\}.
+\]
+This remains true at independently chosen positive finite or infinite depths,
+using the respective reductions. Over $F$, not necessarily containing \(k_c\),
+the joint image is the full inverse image in the product of its individual images
+of the restriction image of \(\Gal(FT/F)\) on the \(F L_{\sigma_\ell}\).
+
+For every fixed finite extension \(D/F\), not necessarily Galois, at all such
+depths and all $S$ of sufficiently large primes one has
+\[
+        D\cap F\bigvee_{\ell\in S} E_{\ell,j_\ell}
+          = D\cap F\bigvee_{\ell\in S} L_{\sigma_\ell}.           \tag{13}
+\]
+The prime threshold can depend on the fixed fields, not on $S$ or the depths. In
+particular \(T(A_F)=F T\). 
+
+\emph{Controller bound.} The field $R$ can be chosen so that
+\[
+ \Gal(R/R_0)\hookrightarrow\Hom(\Pi,Z)   \tag{14}
+\]
+by evaluation. Over a fixed element \(\delta\in\Gal(R_0/\Q)\) the maps in (10),
+viewed in \(\Hom(\Pi,Z_\delta)\), run uniformly over a coset of the projection of
+this subgroup. For prime distributions this statement is applied to
+conjugacy-invariant events after averaging over lifts (or over the conjugacy
+class of \(\delta\)).
+
+\end{theorem}
+
+The statement about $F,D$ is uniform in the sense that the
+finite Galois field $R$ need not be changed when $F,D$ change.
+Only the prime threshold need change. In particular, in (13)
+one may take $F=k$ and $D=K$ from Section~1. This gives the
+exact assertion used in the proof of Theorem~\ref{th:period}.
+
+\section{Lifting the adelic representation}
+\label{sec:cover}
+
+Assume $\MT(A)$ throughout the proof of Theorem~\ref{th:finite}.
+By Deligne's absolute Hodge cycle theorem (see \cite[Section 5]{CM}) the
+representations over a suitable finite extension land in \(G(\Q_\ell)\) for all
+primes. Therefore the representation over \(k_c\) does too: the connected
+algebraic monodromy is unchanged by further finite extension and is contained in
+$G$. In fact all these connected groups are $G$ under our hypothesis, as also
+follows from the next paragraph. Integral points refer to the actual Tate lattice
+away from finitely many primes.
+
+\begin{lemma}\label{lem:lift}
+There is a finite Galois \(J/k\), containing $I$, and a lift of the adelic action
+over $J$ to $M$ such that its image is compact open in \(M(\mathbb A_f)\).
+\end{lemma}
+\begin{proof}
+We may pass to a finite extension, principal polarization up to isogeny and full
+level 3 structure as in Cadoret--Moonen (CaM) \cite[Section 5.3]{CM}. This
+preserves the rational Hodge and Tate realizations, changing lattices at finitely
+many primes only. With \(h\) the Hodge homomorphism and $X$ its \(G(\mathbb
+R)\)-orbit, use CaM's Shimura datum \((G,X)\) and the point \([h,1]\) over an
+algebraic base. Its adelic tower representation is the usual Tate representation,
+by CaM Remark 3.2(i), Proposition 5.2 and the proof of Theorem 5.3.
+
+The maximal isogeny \((M,Y)\to(G,X)\) exists by CaM Remark 2.8(iii), with generic
+Mumford--Tate group $M$ by Remark 2.8(i). We may take the chosen $h$ to lift: its
+Hodge cocharacter class belongs to the orbit submodule in \(\pi_1(G)\) defining
+the cover. Concretely lift both complex cocharacters of \(\mathbb S_{\mathbb C}\)
+in the torus above a maximal torus containing them, using the central-isogeny
+lattice criterion of CaM Section~2.2. The resulting homomorphism lifts $h$ and
+descends to \(\mathbb R\) by uniqueness (connected source, finite central
+kernel). Choose its real orbit as $Y$. Take compatible neat compact opens
+upstairs and downstairs. The point \([\widetilde h,1]\) at this one upper level
+is algebraic: the fiber over the lower algebraic point has at most countably many
+complex points by the double-coset description, since possible lower
+representatives are in a countable rational orbit, the lifts of homomorphisms are
+unique when they exist, and finite adeles modulo a compact open are countable. A
+finite-type geometric fiber over an algebraic point with countably many complex
+points has dimension zero, and every such point is algebraic. Pass to a finite
+field of definition of the points and components as in CaM Section~3.1. We do not
+require an infinite level structure over a number field.
+
+The upper tower gives the desired lift by CaM Remark 3.2(i), using the compatible
+identity representatives. Under MT at \(\ell_0\) the lower point is
+\(\ell_0\)-Galois-generic by Bogomolov, exactly the argument of CaM Theorem 5.3.
+Cadoret--Kret (CK) \cite[Theorem A and Section 6.3.1]{CK} give adelic
+Galois-genericity of the \emph{lower Hodge-type point}. CK Proposition 6.1.1, the
+equivalence between (1) and (3), applies to \emph{every} Shimura datum: a point
+is Galois-generic iff its adjoint point is. Apply it twice through the common
+adjoint datum and common adjoint point, choosing compatible levels (genericity is
+invariant under finite changes). Hence the upper point is adelically
+Galois-generic too. In particular this argument does not require deducing abelian
+type for $M$ from an isogeny \(M^{\rm der}\to G^{\rm der}\), which points in the
+wrong direction for that deduction. By CaM Corollary 3.7(iii) the \emph{tower}
+image upstairs is open in \(M(\mathbb A_f)\); the \emph{point} image is open in
+that tower image by genericity. Enlarging the number field to $J$ as specified
+preserves openness: compact images of finite-index subgroups are closed of finite
+index.
+\end{proof}
+
+Consequently for every fixed finite \(W/J\), the actual simultaneous image over
+$W$ at any set $S$ outside finitely many primes depending on $W$ is precisely
+\[
+                      \prod_{\ell\in S} f(M(\Z_\ell)).     \tag{15}
+\]
+Indeed a compact adelic subgroup is integral away from finitely many primes and
+an open subgroup contains the full product of integral factors outside a finite
+set, with identity on that set. Apply $f$, not its putative inverse on integral
+points. The same input also implies that all connected algebraic monodromy groups
+are $G$, by local openness and central isogeny. No openness in \(G(\mathbb A_f)\)
+for the original representation is asserted.
+
+\subsection{The local obstruction}
+
+Spread $f$ to a finite \'etale surjection of smooth connected reductive models
+away from finitely many primes, also spreading its central kernel as a finite
+\'etale group. Such models exist by finite presentation and spreading of the
+characteristic-zero reductive groups; shrink so that $G$ embeds as a closed
+subgroup on the actual lattice. For \(t\in G(\Z_\ell)\) the finite \'etale fiber
+is a $Z$-torsor, defining the connecting homomorphism
+\[
+  \partial_\ell:G(\Z_\ell)\longrightarrow
+   H^1_{\rm nr}(\Q_\ell,Z)
+          =H^1(\F_\ell,Z)=Z_{\sigma_\ell}.
+\]
+Here the cocycle convention for a lift $x$ is \(x^{-1}\gamma x\), meaning
+\(x^{-1}\gamma(x)\). The assignment is a homomorphism by centrality. Evaluation
+at arithmetic Frobenius gives the last equality: after fixing the finite action,
+any value in $Z$ defines a continuous cocycle on the procyclic unramified
+quotient (multiply the period by \(\exp Z\)). Reduction gives the same
+obstruction as the finite-field torsor, by the unramified equivalence for finite
+\'etale schemes over a henselian DVR. The map is onto by Lang's theorem for $M$
+over the residue field and smooth lifting on $G$. Its kernel is
+\(f(M(\Z_\ell))\). A rational lift is already integral by properness of the
+finite map. The obstruction factors through the first level. At every positive
+finite level its kernel is the reduction of the integral kernel by smoothness.
+Finally \(|Z_{\sigma_\ell}|=|Z^{\sigma_\ell}|\).
+
+\section{Torsors of geometric conjugacy classes}
+\label{sec:torsors}
+
+Let \(H=\Gal(J/k_c)\). By (15) restriction of \(\partial_\ell\rho_\ell\) to
+\(G_{k_c}\) factors through a homomorphism
+\[
+                       d_\ell:H\longrightarrow Z_{\sigma_\ell}
+                                                                  \tag{16}
+\]
+for all large primes. We globalize its value on each of the finitely many $h$ in $H$.
+
+Choose, for each $h$, a place $v$ of \(k_c\) of good reduction, of odd residue
+characteristic $p$, unramified in $J$, with a prolongation giving arithmetic
+Frobenius $h$ in $H$. In addition require its Frobenius eigenvalues to generate a
+free multiplicative group of rank \(\rk G\). This is possible by Chebotarev and
+Zywina \cite[Lemma 2.7(ii) and Proposition 2.8]{Zyw} applied over the connected
+field \(k_c\); the full-rank condition holds at density one there. One may choose
+a specified conjugate by the prolongation, without assuming $H$ abelian.
+
+By Kisin--Zhou (KZ) \cite[Theorems 1.1 and 6.2.7]{KZ}, applied over \(k_c\), there is a class
+\[
+         \gamma_h\in\operatorname{Conj}_G(\Q)
+\]
+whose geometric conjugacy class at each \(\ell\ne p\) contains the actual
+Frobenius action \(t_\ell\). KZ use geometric Frobenius on cohomology; transport
+to the homological realization by duality and invert for arithmetic Frobenius.
+Both operations are rational and commute with Galois on conjugacy classes.
+Semisimplicity at good reduction also follows because finite-field Frobenius
+belongs to the center of the semisimple rational endomorphism algebra over the
+residue field, hence satisfies a square-free polynomial. KZ Section~5.1.3 takes the
+categorical quotient by \emph{inner conjugation}, not the enlarged quotient by
+diagram automorphisms. This matters in type $D$; using characteristic polynomials
+or the weaker class modulo outer automorphisms would not justify the following
+construction; compare \cite[Section 4, Proposition 4.7]{ZMon}. No element of
+\(G(\Q)\) representing \(\gamma_h\) is required.
+
+Choose a geometric representative \(t\in G(\overline{\Q})\). In a faithful
+representation its cyclic closure is a maximal torus: its character lattice is
+the group generated by its eigenvalues, free of full rank (diagonalize, and
+quotient the ambient character lattice by the monomials equal to one on $t$). Its
+full geometric centralizer is this torus $S$, since centralizing $t$ centralizes
+its entire closure. The preimage \(f^{-1}(S)\) is a torus: a maximal torus above
+$S$ maps onto $S$ and contains the central kernel, so exhausts the preimage.
+
+Define \(X_h\) as the finite set of geometric semisimple $M$-conjugacy classes
+mapping to \(\gamma_h\). This is a Galois set since \(\gamma_h\) is rational. The
+natural map
+\[
+                    f^{-1}(t)(\overline{\Q})\to X_h
+                                                                  \tag{17}
+\]
+is bijective and $Z$-equivariant. Surjectivity follows by lifting a conjugator.
+Any conjugator identifying two lifts lies in \(f^{-1}(S)\), which is commutative,
+hence fixes each lift. Thus \(X_h\) is a genuine $Z$-torsor. Its action is
+continuous since representatives and all lifts are algebraic. The same argument
+over an algebraic closure of any \(\Q_\ell\) identifies the scalar extension of
+\(X_h\) with the analogous geometric class set there: lifts of the base-changed
+$t$ already exhaust it, and the geometric classes stay distinct. Repeating (17)
+with the local rational representative \(t_\ell\) gives a \emph{local
+Galois-equivariant} $Z$-torsor bijection, because mapping an element to its
+conjugacy class is equivariant. This step avoids choosing any globally rational
+representative or comparing rational conjugators.
+
+Let \(x_h=[X_h]\in H^1(\Q,Z)\). For all large \(\ell\), outside the finitely many
+residue characteristics used, we have
+\[
+                    \operatorname{loc}_\ell x_h=d_\ell(h)
+                            \qquad\text{for every }h\in H.        \tag{18}
+\]
+We identify both sides in the unramified group after the same choice of prime.
+Since $H$ is finite the exclusion is one finite set. Equality (18) proves that
+\(h\mapsto x_h\bmod\mathrm{Sha}^1_\omega\) is a homomorphism independent of all
+chosen $v$. Its values are determined by their localizations at almost all
+primes; this also gives compatibility on passage to a larger normalizing $J$.
+
+\section{From cocycles to fields}\label{sec:law}
+
+Choose cocycle representatives \(c_h\) of \(x_h\), and let $R$ be the fixed field
+of the common kernel of the finite homomorphisms
+\[
+  \gamma\longmapsto(c_h(\gamma),\ \gamma|_{R_0})
+                 \in Z\rtimes\Gal(R_0/\Q).
+\]
+Here \(R_0\) is the splitting field of the finite Galois module of \emph{points}
+$Z$, not merely its abstract group or its character module. For
+\(\sigma\in\Omega\) put
+\[
+             d_\sigma(h)=c_h(\sigma)\bmod(\sigma-1)Z .
+\]
+Conjugation of \(\sigma\) by \(\theta\) transports this value by \(\theta\) on
+$Z$, by the cocycle identity. For every \(\sigma\) choose a sufficiently large
+unramified prime and a prolongation giving precisely this Frobenius by
+Chebotarev. Then \(d_\sigma=d_\ell\) by (18), so every \(d_\sigma\) is a
+homomorphism, despite no simultaneous choice of additive representatives.
+
+For large \(\ell\) the image in \(\Gal(J/k)\) of the kernel on \(A[\ell^j]\) is
+exactly \(\ker d_{\sigma_\ell}\subset H\) for every depth. Indeed \(k_c\subset
+E_{\ell,1}\) for \(\ell>[k_c:k]\), since the kernel from the full tower to first
+level is pro-\(\ell\). On \(G_{k_c}\) the necessity at the first level follows
+from the local obstruction in Section~\ref{sec:cover}. Conversely an element with
+zero obstruction has action in \(f(M(\Z_\ell))\); correct it to identity at full
+Tate depth by a single element of \(G_J\) using (15). This proves
+\[
+           E_{\ell,j}\cap J=J^{\ker d_{\sigma_\ell}}.             \tag{19}
+\]
+Every right side occurs at infinitely many primes, hence lies in $T$ and is
+Galois over $k$. Conversely $T$ lies in their compositum. In fact, over $J$ the
+projections at all sufficiently large primes are jointly independent by (15). For
+any set $S$ of these primes, and any depths, the intersection with $J$ of the
+compositum of the selected fields equals the compositum of the individual
+intersections: an automorphism of $J$ fixing all the intersections can be lifted
+and its restrictions to the selected fields canceled simultaneously over $J$. For
+a single field this correction uses the standard Galois identity
+\(\Gal(JE/J)=\Gal(E/E\cap J)\), and the product handles arbitrary $S$. Since
+\(T\subset J\) and \(T\) survives deleting all small primes, the assertion
+follows.
+
+The common kernel of the \(d_\sigma\) is therefore \(\Gal(J/T)\); by (18) and
+Chebotarev this is just the kernel of \(h\mapsto x_h\bmod\mathrm{Sha}^1_\omega\).
+The latter map factors to (9), and the \(d_\sigma\) factor to (10). A different
+normalizing field is compared in a common compositum using (18), so the resulting
+injection on $\Pi$ is independent of that choice. A cocycle vanishing modulo
+\((\sigma-1)Z\) at \(\sigma\) vanishes modulo \((\sigma^n-1)Z\) at \(\sigma^n\)
+by the sum-of-powers identity. This proves the power assertion. In particular the
+field depends only on the conjugacy class of the cyclic subgroup generated by
+\(\sigma\).
+
+\subsection{Base change and joint images}
+
+For any fixed $F$ and $D$ take a finite $W$ Galois over $k$ containing $J$ and
+$D$. Equations (15), (18) and the same correction argument show that the image of
+the selected level kernel in \(\Gal(W/F)\) is exactly the subgroup fixing
+\(F\bigvee_{\ell\in S}L_{\sigma_\ell}\) when $S$ is nonempty: such an
+automorphism fixes \(k_c\), meets every obstruction test, and all its actions can
+be simultaneously canceled by one element of \(G_W\). For empty $S$ the field
+claim is tautological, with empty composita over the relevant base. This proves
+(13) by intersecting with $D$. It also proves that the joint image over $F$ is
+exactly the inverse image of the stated diagonal finite restriction image: any
+compatible tuple has a lift with the right action on \(FT\), and the
+discrepancies are corrected simultaneously by (15), since each discrepancy fixes
+its \(F L_{\sigma_\ell}\). More explicitly the one-prime version with $W$ shows
+\(FE_{\ell,j}\cap W=F L_{\sigma_\ell}\); use the ordinary Galois restriction
+identity with $W$. Restricting to \(F k_c\) proves (12) and the diagonal version
+of that formula at once. The index follows from \(|\lambda_\sigma(\Pi_F)|=[F
+L_\sigma:Fk_c]\).
+
+To see \(T(A_F)=FT\), inclusion of \(FT\) is immediate; take $D$ containing
+\(T(A_F)\), finite by Serre, and apply (13) after deleting all primes up to its
+threshold. Finally, for several varieties one uses the compositum of the
+controllers and the same arithmetic Frobenius. For same-prime mixed depths on a
+product the selected fields contain the first-level product field and lie in its
+full tower, so (13) for that product squeezes the intersection exactly.
+
+\subsection{The relative Galois group}
+
+For \(n\in N=\Gal(R/R_0)\), the value \(d_n(h)=c_h(n)\) has no coinvariant
+quotient. It factors through $\Pi$ as proved above. Since $n$ acts trivially on
+$Z$, the map \(n\mapsto\lambda_n\) is a homomorphism into \(\Hom(\Pi,Z)\),
+injective by the definition of $R$. Moreover \(\lambda_{n\sigma}\) is the sum of
+\(\lambda_\sigma\) and the projection of \(\lambda_n\) into
+\(\Hom(\Pi,Z_\sigma)\). This proves (14) and the coset statement. In particular
+\(R/R_0\) is abelian of exponent dividing \(\exp Z\).
+
+This concludes the proof of Theorem~\ref{th:finite}.
+
+\subsection{A cyclic kernel}
+
+A useful exact consequence is the following. Assume $Z$ is cyclic, of order $e$,
+and \(H^1(\Delta,Z)=0\), \(\Delta=\Gal(R_0/\Q)\). Then (14) is onto. Indeed any
+$b$ annihilated by its image has representing cocycle trivial on $N$, hence
+inflated from \(\Delta\). It is zero by the assumption, so $b$ is zero by (9).
+Since \(\exp \Pi\mid e\), finite duality for cyclic-valued characters implies
+surjectivity. Every kernel of a homomorphism \(\Pi\to Z\) is now normal over $k$
+in the sense of (10), and every subgroup of $\Pi$ is an intersection of such
+kernels. Thus conjugation by \(\Gal(T/k)\) acts by scalar units on $\Pi$ (apply
+the direct cyclic decomposition prime by prime and compare the cyclic subgroups
+generated by sums). The fields $L_\sigma$ are exactly the \(T^U\) for which
+\(\Pi/U\) is cyclic. Given \(\delta\in\Delta\), the law of the kernel is
+uniform-character pushforward under the reduction
+\(\Hom(\Pi,Z)\to\Hom(\Pi,Z_\delta)\), translated by \(\lambda_\sigma\) as above.
+We do not assert that reduction on Hom is onto.
+
+\begin{itemize}
+\item If $Z$ is constant cyclic, \(R_0=\Q\); $R/\Q$ is abelian, and each
+intermediate field of cyclic relative degree $t$ (meaning that its relative
+Galois group is cyclic of order $t$) has density \(\varphi(t)/|\Pi|\). Noncyclic
+relative groups never occur outside finitely many primes.
+\item If $Z$ is cyclic of order an odd prime power \(p^a\), the vanishing holds
+for every action. Indeed the faithful \(\Delta\) is cyclic, generated by a unit
+$u$. If \(u-1\) is a unit then \(H^1=0\). For the trivial action of the trivial
+group this is immediate. In the remaining case \(b=v_p(u-1)\) lies in
+\([1,a-1]\). The order is \(p^{a-b}\), and the cyclic norm
+\(1+u+\cdots+u^{p^{a-b}-1}\) has valuation \(a-b\) by binomial lifting. Its
+kernel on $Z$ is \(p^b Z=(u-1)Z\), proving vanishing. No such blanket vanishing
+is assumed for a general cyclic 2-group.
+
+\end{itemize}
+
+\par\medskip
+\noindent\textbf{Research snapshot and disclosure.}
+This research manuscript was prepared primarily using generative AI.
+It is provided for inspection and independent verification. It has not
+received human peer review. No priority claim, human authorship
+attestation, or unrestricted validity beyond the stated hypotheses
+is made. See the collection index for scope and related snapshots.
+\par\medskip
+\begin{thebibliography}{99}
+\small\raggedright\setlength{\itemsep}{3pt}
+
+\bibitem{ADW}
+J.~D.~Achter, L.~Duan and X.~Wang,
+\href{https://doi.org/10.1017/nmj.2023.19}{On the essential torsion
+finiteness of abelian varieties over torsion fields},
+\emph{Nagoya Math. J.}, doi:10.1017/nmj.2023.19;
+\href{https://arxiv.org/abs/2305.19134}{arXiv:2305.19134}.
+
+\bibitem{CK}
+A.~Cadoret and A.~Kret,
+\href{https://webusers.imj-prg.fr/~anna.cadoret/GG.pdf}{Galois-generic
+points on Shimura varieties}, Theorem A and Proposition 6.1.1.
+
+\bibitem{CM}
+A.~Cadoret and B.~Moonen,
+\href{https://arxiv.org/abs/1508.06426}{Integral and adelic aspects
+of the Mumford--Tate conjecture}, arXiv:1508.06426, Sections 2, 3 and 5.
+
+\bibitem{KZ}
+M.~Kisin and R.~Zhou,
+\href{https://annals.math.princeton.edu/2025/202-3/p03}{Independence
+of $\ell$ for Frobenius conjugacy classes attached to abelian varieties},
+\emph{Ann. of Math.} \textbf{202} (2025), 1077--1156;
+\href{https://arxiv.org/abs/2103.09945}{arXiv:2103.09945},
+Theorems 1.1 and 6.2.7 and Section 5.1.3.
+
+\bibitem{Kow}
+E.~Kowalski,
+\href{https://people.math.ethz.ch/~kowalski/kummer.pdf}{Some local-global
+applications of Kummer theory}, \emph{Manuscripta Math.}
+\textbf{111} (2003), Theorem 3.4 and Section 8.
+
+\bibitem{LLZ}
+S.~Le Fourn, D.~Lombardo and D.~Zywina,
+\href{https://arxiv.org/abs/2208.02345}{Torsion bounds for a fixed
+abelian variety and varying number field}, arXiv:2208.02345,
+Theorem 2.8 and Lemma 4.4.
+
+\bibitem{Lom}
+D.~Lombardo, \href{https://doi.org/10.1090/tran/8767}{Non-isogenous
+abelian varieties sharing the same division fields},
+\emph{Trans. Amer. Math. Soc.} \textbf{376} (2023), 2615--2640;
+\href{https://arxiv.org/abs/2108.04270}{arXiv:2108.04270}.
+
+\bibitem{Ind}
+J.-P.~Serre, \href{https://arxiv.org/abs/1006.2442}{Un crit\`ere
+d'ind\'ependance pour une famille de repr\'esentations $\ell$-adiques},
+arXiv:1006.2442, Theorems 1 and $1'$, Section 3.1.
+
+\bibitem{Zyw}
+D.~Zywina, \href{https://arxiv.org/abs/1910.14171}{An effective open
+image theorem for abelian varieties}, arXiv:1910.14171,
+Theorem 1.2, Lemma 2.7 and Proposition 2.8.
+
+\bibitem{ZMon}
+D.~Zywina, \href{https://arxiv.org/abs/2009.07441}{Determining
+monodromy groups of abelian varieties}, arXiv:2009.07441,
+Section 4 and Proposition 4.7.
+
+\end{thebibliography}
+\end{document}

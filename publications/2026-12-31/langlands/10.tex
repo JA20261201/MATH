@@ -1,0 +1,977 @@
+% Research snapshot, 31 December 2026.
+% Prepared primarily using generative AI for independent inspection.
+% Not human-peer-reviewed. No priority or human authorship attestation claim.
+% See INDEX.md for assumptions, overlap, and supersession status.
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=27mm,top=28mm,bottom=28mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr}
+\definecolor{ink}{RGB}{25,62,80}
+\definecolor{linkblue}{RGB}{13,83,111}
+\usepackage[colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue,
+ pdftitle={Which division fields determine the others?},pdfauthor={}]{hyperref}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\parskip}{1.5pt}
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Comparing division fields}}
+\fancyhead[R]{\small\color{ink}Working paper \enspace / \enspace \thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Qb}{\overline{\mathbb Q}}
+\newcommand{\Fr}{\mathrm{Fr}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\fo}{\mathcal O}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\parts}{\mathcal P}
+\newcommand{\Sfam}{\mathcal S}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\zero}{\mathbf 0}
+\newcommand{\ind}[1]{\mathbf 1_{\{#1\}}}
+\newcommand{\blocks}{\mathcal D}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\absg}{\Gamma}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\giso}{\sim_{\rm geom}}
+\newcommand{\disc}{\mathfrak d}
+\newcommand{\mult}{\mathcal M}
+
+\newcommand{\GC}{G_\ell}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\kerp}{\ker p_{A,\ell}}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\galg}{\mathfrak g_\ell}
+\newcommand{\Kl}{K_{\mathrm c}}
+\newcommand{\LA}{L_A(\ell)}
+\newcommand{\LB}{L_B(\ell)}
+\newcommand{\Tt}{T_\ell}
+\newcommand{\Vv}{V_\ell}
+\newcommand{\Qp}{\Q_\ell}
+\newcommand{\Zp}{\Z_\ell}
+\newcommand{\Finite}{\mathbf F_\ell}
+\newcommand{\GalK}{\operatorname{Gal}(\overline K/K)}
+\newcommand{\GalF}{\operatorname{Gal}(\overline K/F)}
+\newcommand{\MT}{\operatorname{MT}}
+\newcommand{\Div}{\operatorname{Div}}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\small\color{ink}\textsc{Number theory}\hfill Working manuscript}
+\par\smallskip\noindent{\color{ink}\rule{\linewidth}{0.6pt}}
+\begin{center}
+{\LARGE\bfseries\color{ink} Which division fields determine the others?\par}
+\vspace{5pt}
+{\large A Frobenius test, an integral obstruction and CM realizations\par}
+\end{center}
+
+\begin{abstract}
+For abelian varieties $A,B$ over a number field we ask when, after one
+finite extension, the $n$-division field of $A$ contains that of $B$
+at every level. Away from finitely many primes the answer is read
+off at one place whose joint Frobenius generates a maximal torus:
+every eigenvalue for $B$ must be an integral monomial in those for
+$A$. A finite index is not enough. We recover the entire finite
+quotient, up to duality, as the relative Galois group at all powers
+of a positive-density set of auxiliary primes. At the exceptional
+primes we give a direct product formula and an optimal change of
+level using the actual Tate lattices. For products of full-order CM
+varieties the test becomes integral containment of translate lattices.
+We realize any ordered pair of finite abelian obstructions with no
+common geometric simple factor. The results do not require the
+Mumford--Tate conjecture.
+\end{abstract}
+
+\section{The two tests}
+
+Let $A,B$ be positive-dimensional abelian varieties over a number
+field $K$, let $C=A\times B$, and take all algebraic extensions
+inside a fixed algebraic closure. The question is
+\begin{equation}\label{eq:question}
+ \text{Does some finite }F/K\text{ satisfy }
+            F(B[n])\subseteq F(A[n])\quad\text{for every }n\ge1?
+\end{equation}
+The order of the quantifiers matters. Varying $F$ with $n$ would
+make the question vacuous. Requiring both directions amounts to
+potential equality of all division fields, also called the potential
+strongly iso-Kummerian property. The first test below uses only the
+eigenvalues at a suitable good place; the second detects whether there
+is a loss of integral precision at an exceptional prime.
+
+\subsection{The Frobenius test}
+
+Let $\Kl=K_C^{\rm conn}$ be the connectedness field of $C$, common
+to all auxiliary primes. Write $G_\ell$ for the Zariski closure of
+the joint Galois image over $\Kl$ on $\Vv(C)$ and
+\[
+        p_{i,\ell}:G_\ell\longrightarrow G_{i,\ell}
+                         \qquad(i=A,B)
+\]
+for the surjective projections to the connected groups of the two
+varieties. The groups are reductive and $r=\rk G_\ell$ is independent
+of $\ell$. We recall the results used here in Section~\ref{sec:torus}.
+
+At a common good finite place $v$ of $\Kl$ let $\Phi_i(v)$ be
+the multiplicative subgroup of $\Qb^\times$ generated by all the
+roots of the Frobenius characteristic polynomial of $i$, for
+$i=A,B,C$. We use arithmetic Frobenius on covariant Tate modules.
+Choose $v$ for which
+\[
+               \Phi:=\Phi_C(v)=\Phi_A(v)\Phi_B(v)
+              \quad\text{is torsion-free of rank }r.
+\]
+Such places have density one over $\Kl$. Set
+\begin{equation}\label{eq:Q}
+          Q_A=\Phi/\Phi_A(v),\qquad Q_B=\Phi/\Phi_B(v).
+\end{equation}
+These quotients are taken before saturation. Their abstract
+isomorphism types are independent of the permitted choice of $v$.
+
+\begin{theorem}[One maximal joint torus]\label{thm:away}
+The following conditions are equivalent:
+\begin{enumerate}
+\item $Q_A=0$, or equivalently every $B$ root at $v$ is an integral
+      monomial in the $A$ roots there.
+\item $p_{A,\ell}$ is an isomorphism of algebraic groups for some
+      prime $\ell$, equivalently for every prime $\ell$.
+\item There are a finite $F/K$ and an integer $M>0$ such that
+      $F(B[n])\subseteq F(A[n])$ whenever $(n,M)=1$.
+\item For some finite $F/K$, $F(B[\ell])\subseteq F(A[\ell])$
+      for a density-one set of rational primes $\ell$.
+\end{enumerate}
+When these conditions hold one can use $F=\Kl$ in (3).
+\end{theorem}
+
+In particular, to test both directions away from a finite set one
+asks whether $\Phi_A(v)=\Phi_B(v)$. An arbitrary common good place
+does not suffice: the full rank and absence of torsion ensure that
+the cyclic Frobenius closure is a maximal \emph{connected} torus.
+We do not assert an effective procedure for certifying the rank or
+computing every exceptional prime.
+
+\subsection{The integral test}
+
+When $Q_A$ is finite, write $\galg=\Lie(G_\ell)$ and set
+\begin{equation}\label{eq:lattices}
+ L_i(\ell)=\{X\in\galg:
+   dp_{i,\ell}(X)\Tt(i)\subseteq\Tt(i)\}\qquad(i=A,B).
+\end{equation}
+These are the pullbacks of the integral matrix lattices for the
+actual Tate modules. The differential of $p_{A,\ell}$ is injective,
+so $\LA$ is a full lattice. The module $\LB$ contains a full lattice
+but need not be bounded.
+
+\begin{theorem}[All levels and the least change of level]\label{thm:all}
+Given a positive integer $b$, the condition
+\begin{equation}\label{eq:shift}
+ \exists\,F/K\text{ finite}\quad
+     F(B[n])\subseteq F(A[bn])\quad\text{for every }n\ge1
+\end{equation}
+holds if and only if
+\begin{equation}\label{eq:test}
+    Q_A=0,\qquad \ell^{v_\ell(b)}\LA\subseteq\LB
+                          \quad\text{for every prime }\ell .
+\end{equation}
+When $Q_A=0$ the least admissible $b$ under divisibility is
+\[
+ b_{A\to B}=\prod_\ell\ell^{s_\ell},\qquad
+ s_\ell=\min\{s\ge0:\ell^s\LA\subseteq\LB\}.
+\]
+The product is finite. Potential equality at every finite level is
+equivalent to
+\begin{equation}\label{eq:both}
+  \Phi_A(v)=\Phi_B(v),\qquad \LA=\LB\quad\text{for every }\ell .
+\end{equation}
+Under the first condition only finitely many equalities of lattices
+can fail.
+\end{theorem}
+
+Even when $A,B$ are isogenous, the second test can fail in both
+directions. Section~\ref{sec:elliptic} gives a cyclic isogeny of prime
+degree $r_0$ for which the least change of level in each direction
+is $r_0$. Conversely, in the full-order CM setting of
+Section~\ref{sec:cm}, the first test alone suffices even at the
+ramified primes.
+
+\subsection{Where the two obstructions occur}
+
+For any finite extension $F$ of $\Kl$ put
+\[
+ \Gamma_\ell(F)=\rho_{C,\ell}(\GalF),\qquad
+ D_\ell(F)=\Gamma_\ell(F)\cap\kerp.
+\]
+The relative Galois group at a common level is
+\[
+ R_{\ell,n}(F)=\Gal\big(F(C[\ell^n])/F(A[\ell^n])\big).
+\]
+Set $d_\ell=\dim G_\ell-\dim G_{A,\ell}=\dim\kerp$. This is a
+dimension difference, not a rank difference.
+
+\begin{theorem}[The large primes]\label{thm:large}
+For all sufficiently large $\ell$ depending on $F$, and all $n\ge1$,
+\begin{equation}\label{eq:growth}
+ |R_{\ell,n}(F)|=|R_{\ell,1}(F)|\,\ell^{(n-1)d_\ell},
+ \qquad |R_{\ell,1}(F)|\asymp_{C,F}\ell^{d_\ell}.
+\end{equation}
+If $Q_A$ has positive rank, $d_\ell\ge\rk Q_A>0$ for every $\ell$.
+If $Q_A$ is finite, $d_\ell=0$ for every $\ell$, and for all
+sufficiently large $\ell$ and every $n\ge1$,
+\begin{equation}\label{eq:large}
+ R_{\ell,n}(F)\simeq D_\ell(F)
+             \lhook\joinrel\longrightarrow\Hom(Q_A,\mu_\infty).
+\end{equation}
+The injection becomes an isomorphism for all sufficiently large
+primes splitting completely in a single finite Galois extension of
+$\Q$. The splitting extension is independent of $F$; the finite
+exceptional set may depend on $F$. Consequently
+\[
+                  \limsup_{\ell\to\infty}|R_{\ell,1}(F)|=|Q_A|,
+\]
+with both sides read as infinite in the positive-rank case.
+\end{theorem}
+
+When $Q_A$ is finite put
+\[
+      U_\ell(s)=\frac{\ell^s\LA}{\ell^s\LA\cap\LB}
+                            \qquad(s\ge0).
+\]
+This is a finite additive $\ell$-group.
+
+\begin{theorem}[The deep levels]\label{thm:deep}
+If $Q_A$ is finite then for every fixed prime $\ell$, integer $s\ge0$
+and finite $F/\Kl$, and all sufficiently large $n$,
+\begin{equation}\label{eq:deep}
+ \Gal\big(F(A[\ell^{n+s}], B[\ell^n])/F(A[\ell^{n+s}])\big)
+               \simeq D_\ell(F)\times U_\ell(s).
+\end{equation}
+In particular $\LA\subseteq\LB$ automatically outside a finite
+set of primes.
+\end{theorem}
+
+Thus the two obstructions play different roles. At a fixed prime
+one may shrink the image to avoid a finite central kernel, but at
+all primes simultaneously this is impossible when $Q_A\ne0$. A
+nonzero group $U_\ell(0)$, on the other hand, persists at that
+single prime after \emph{every} fixed finite base change.
+
+\subsection{Comparison with earlier results}
+
+Kowalski~\cite[Theorem 3.4(1), Lemma 8.1 and Proposition 8.3]{Kow}
+already characterized equality of division fields away from finitely
+many primes over a finite field by equality of the groups generated
+by the Frobenius roots. He also passed from global equality outside
+a fixed set to local equality almost everywhere, with a converse
+assuming a uniform exceptional set in the local comparisons.
+Theorem~\ref{thm:away} uses one maximal joint torus, permits a finite
+base change and treats inclusion as well as equality.
+
+Lombardo~\cite[Lemma 3.2 and Proposition 3.4]{Lom} relates common
+division fields to isogenies of algebraic groups. From isomorphisms
+of the two Mumford--Tate projections he deduces equality of all
+infinite prime-power towers after one finite extension. His
+Sections 4--5 use integral CM character matrices and prove concrete
+equalities at every finite level. Our projections are those of the
+connected $\ell$-adic groups. Theorems~\ref{thm:large}
+and~\ref{thm:deep} identify what the actual \emph{finite} relative
+groups recover, without identifying those algebraic groups with
+Mumford--Tate groups.
+
+Achter, Duan and Wang~\cite[Section 1 and Corollary 4.14]{ADW}
+study weaker questions about torsion over torsion fields. Their
+Examples 5.6, 5.7 and 5.13 are close precedents for integral
+asymmetry, detection at split primes and the obstruction to a
+uniform base extension. We compare them directly in
+Section~\ref{sec:realize}, where we prescribe both finite directed
+quotients at once. Our use of uniform open image and independence
+is essential to recover the full group in \eqref{eq:large}, rather
+than only a subgroup of bounded index.
+
+
+\section{The quotient at a maximal torus}\label{sec:torus}
+
+We use the standard facts recalled in
+\cite[Sections 1--2]{Zyw}, including the results of Serre,
+Bogomolov, Faltings, Larsen--Pink and Wintenberger. The connectedness
+field is finite and independent of $\ell$. The algebraic groups
+over $\Kl$ are connected reductive and unchanged by further finite
+extension. For each fixed $F/\Kl$ finite, $\Gamma_\ell(F)$ is a
+compact open subgroup of $G_\ell(\Qp)$. Density one of the places
+$v$ specified for \eqref{eq:Q} and independence of the rank are
+\cite[Lemma 2.7 and Proposition 2.8]{Zyw}. For large primes we
+will use the unconditional Theorem 1.2(a),(c) of the same paper.
+Its height-only variant under GRH is not needed.
+
+\begin{lemma}\label{lem:characters}
+The groups $Q_i$ in \eqref{eq:Q} are independent, up to abstract
+isomorphism, of the permitted place. Over an algebraic closure of
+$\Qp$ the kernel of $p_{i,\ell}$ on any maximal torus of $G_\ell$
+is diagonalizable with character group $Q_i$, for every $\ell$.
+\end{lemma}
+\begin{proof}
+Fix a permitted $v$ of residue characteristic $p$ and suppose first
+that $\ell\ne p$. The Zariski closure $T$ of the subgroup generated
+by the semisimple joint Frobenius $t_v$ is of multiplicative type.
+Its weights on $\Vv(C)$ generate its geometric character group
+$X^*(T)$ because the representation is faithful. Evaluation at the
+dense generator identifies this group with $\Phi$, after choosing
+an embedding of the algebraic numbers into an algebraic closure of
+$\Qp$; see also the proof of \cite[Lemma 2.7]{Zyw}. Freeness makes
+$T$ connected and its rank makes it maximal. The weights on the
+$i$-summand correspond to the roots generating $\Phi_i(v)$.
+Characters of the kernel of the torus action on that summand thus
+give exactly the quotient \eqref{eq:Q}. This uses the integral
+character group, not its tensor product with $\Q$.
+
+All maximal tori are conjugate over the algebraic closure. For two
+permitted places, compare at a prime $\ell$ different from both
+residue characteristics. This identifies their abstract quotients.
+Using a second place then proves the statement at $\ell=p$ as well.
+The same reasoning compares places over any further finite extension
+of $\Kl$, since the connected groups have not changed.
+\end{proof}
+
+The image of a maximal torus under a surjection of connected reductive
+groups is maximal. Its kernel in Lemma~\ref{lem:characters} shows
+$d_\ell\ge\rk Q_A$. If $Q_A$ is finite, the identity component of
+$\kerp$ is trivial: a connected normal subgroup of a reductive
+group is reductive and, in positive dimension, contains a nontrivial
+torus. Such a torus would lie in a maximal torus of $G_\ell$, contrary
+to the lemma. Thus the kernel is finite and central by connectedness
+in characteristic zero. It lies in every maximal torus and its
+geometric points are all of $\Hom(Q_A,\mu_\infty)$ up to the chosen
+identifications. In particular $p_{A,\ell}$ is an isomorphism exactly
+when $Q_A=0$. This proves the equivalence of (1) and (2) in
+Theorem~\ref{thm:away} and the claims about $d_\ell$.
+
+\section{The large-prime relative groups}\label{sec:large}
+
+\subsection{Growth from actual integral images}
+
+For $i=C,A$ let $\mathcal G_{i,\ell}$ be the schematic closure of
+the connected group in $\GL(\Tt(i))$ and put $m_i=\dim G_{i,\ell}$,
+where $G_{C,\ell}=G_\ell$. Apply \cite[Theorem 1.2(a),(c)]{Zyw} to
+both varieties over the fixed field $F\supseteq\Kl$. For all
+sufficiently large $\ell$ the two models are reductive over $\Zp$,
+and the indices of the Galois images in their groups of integral
+points are bounded independently of $\ell$.
+
+We recall why a connected reductive group $H$ of dimension $m$ over
+$\F_q$ satisfies $|H(\F_q)|\asymp_m q^m$. Choose a rational Borel and
+a rational maximal torus $T$ in it by Lang's theorem. With $N$ positive
+roots and rank $a$ we have $m=2N+a$. The big cell contributes
+$q^{2N}|T(\F_q)|$. The torus order lies between $(q-1)^a$ and
+$(q+1)^a$ by the determinant formula for Frobenius minus one.
+A nonstable Bruhat cell contributes no rational points, and a stable
+one has a rational lift of its Weyl element by Lang for the torus.
+Its affine root-group factor has dimension at most $N$, so its
+contribution is at most that of the big cell. The Weyl-group order
+is bounded in terms of $m$ by its faithful action on the roots, with
+the torus case immediate. Here $m$ is bounded in terms of $\dim C$.
+
+Smooth lifting and the tangent-space description of the successive
+congruence kernels give
+\[
+ |\mathcal G_{i,\ell}(\Z/\ell^n)|=
+    |\mathcal G_{i,\ell}(\Finite)|\ell^{(n-1)m_i}.
+\]
+Every reduction is surjective from integral points. For large
+$\ell$, the first congruence subgroup is contained in the actual
+Galois image: its index over the intersection with that image is a
+power of $\ell$ bounded by the index of the image, hence is one.
+Thus the actual image has the same growth from level 1 to level $n$
+as the integral points and has order comparable to $\ell^{m_i}$
+at level 1. Dividing the two orders proves \eqref{eq:growth}.
+
+Suppose now $Q_A$ is finite. Since $d_\ell=0$, the groups
+$R_{\ell,n}(F)$ have bounded order for all large $\ell$ and all $n$.
+Under reduction $R_{\ell,n+1}(F)\to R_{\ell,n}(F)$ the kernel is
+an $\ell$-group, being contained in the kernel of joint matrix
+reduction. For sufficiently large $\ell$ it is trivial. The two
+orders agree by \eqref{eq:growth}, so the maps are isomorphisms.
+This does not assume surjectivity of reduction on relative kernels.
+Their inverse limit is $D_\ell(F)$ by compactness of the joint
+image and triviality of the $A$-component at every level. This proves
+\eqref{eq:large}.
+
+\subsection{Uniform roots on a single splitting set}
+
+Bounded index does not itself imply that all points of a finite
+central kernel lie in the Galois image. We now put sufficiently
+high roots of \emph{all} those points in one split torus and use
+the index bound on the roots.
+
+Take a finite extension $F_*/\Kl$ over which the joint Tate
+representations of $C$ are independent:
+\begin{equation}\label{eq:indep}
+ \rho_C(\operatorname{Gal}(\overline K/F_*))
+                              =\prod_\ell \Gamma_\ell(F_*).
+\end{equation}
+This follows from \cite[Theorem 1 and Section 3.1]{Ind}.
+Over this one field let $M\ge1$ bound the indices
+\[
+  [G_\ell(\Qp)\cap\GL(\Tt(C)):\Gamma_\ell(F_*)]
+\]
+for all sufficiently large $\ell$. The ambient group is precisely
+the integral points of the schematic closure. Put $h=M!$.
+The action on cosets shows that the $h$-th power of every element
+of the ambient group belongs to the actual image, with no normality
+assumption.
+
+Let $e$ be the exponent of $Q_A$, taking $e=1$ for the zero group.
+Let $E/\Q$ be the splitting field of the joint Frobenius polynomial
+at the chosen $v$, enlarged by $\mu_{eh}$. Take rational primes
+$\ell$ splitting completely in $E$, omitting the residue characteristic
+at $v$, the divisors of $eh$, the primes dividing the norms of
+nonzero differences of distinct roots and the finite exceptions to
+the index bound. This set has positive density by Chebotarev.
+
+Given any $z:Q_A\to\mu_e$, pull it back to $\Phi$. Choose $h$-th
+roots on a free basis of $\Phi$ to obtain a homomorphism
+$u:\Phi\to\mu_{eh}$ with $u^h=z$ on $\Phi$. The root is taken on
+the free character group; it need not factor through $Q_A$.
+The same field $E$ works for all $z$ and all primes of this set.
+
+Fix an embedding $E\hookrightarrow\Qp$. For each distinct root
+$\alpha$ use the projector
+\[
+ P_\alpha=\prod_{\beta\ne\alpha}
+           \frac{t_v-\beta I}{\alpha-\beta}
+\]
+where the product runs over distinct roots only. Semisimplicity
+makes it the projector onto the full eigenspace, including
+multiplicity. Our exclusions make it integral on $\Tt(C)$. Thus
+\[
+                   t_u=\sum_\alpha u(\alpha)P_\alpha
+\]
+is an integral automorphism, with inverse obtained by replacing each
+value by its reciprocal. It is a point of the Frobenius torus over $\Qp$:
+by Lemma~\ref{lem:characters} the weights in these eigenspaces are
+exactly the elements $\alpha\in\Phi$. Consequently $t_u^h$ belongs
+to $\Gamma_\ell(F_*)$ and induces the desired point $z$ of the
+geometric kernel. This proves equality in \eqref{eq:large} on the
+splitting set for $F_*$.
+
+For any other fixed $F/\Kl$ finite the adelic image over $FF_*$
+is a closed subgroup of finite index in the product
+\eqref{eq:indep}, hence open. It contains the full product outside
+finitely many factors, with identity at the remaining factors.
+It follows that
+\[
+        \Gamma_\ell(F)\supseteq\Gamma_\ell(FF_*)=\Gamma_\ell(F_*)
+\]
+except at finitely many $\ell$ depending on $F$. This proves
+Theorem~\ref{thm:large}, including the independence of the splitting
+set from $F$.
+
+\begin{proof}[Completion of Theorem~\ref{thm:away}]
+If $Q_A=0$, \eqref{eq:large} gives inclusion over $\Kl$ at every
+power of every sufficiently large prime. Division fields for coprime
+levels generate the division field of the product level, proving (3)
+and hence (4). Conversely (4) persists over $F\Kl$. If $Q_A$ has
+positive rank, \eqref{eq:growth} rules out inclusion for all large
+primes. If it is finite nonzero, the splitting set contradicts (4).
+\end{proof}
+
+
+\section{What survives at a fixed prime}\label{sec:deep}
+
+Assume $Q_A$ finite and fix $\ell$ and $F\supseteq\Kl$. Suppress
+them from $p_i,\Gamma,D,L_i$ and write $X_i=dp_i(X)$ for
+$X\in\galg$. The map $p_A$ is a central isogeny. The subgroup $D$
+of the actual image is finite and central, and projects faithfully
+to the $B$-component.
+
+\subsection{A small logarithm neighborhood}
+
+For a Tate lattice $T$, logarithm and exponential give inverse maps
+\begin{equation}\label{eq:log}
+   1+\ell^a\End(T)\ \longleftrightarrow\ \ell^a\End(T)
+        \qquad\left(
+        a\ge a_\ell:=
+        \begin{cases}1,&\ell\ne2,\\2,&\ell=2.\end{cases}\right)
+\end{equation}
+This follows directly from the matrix power series and the valuations
+of factorials. In this neighborhood the logarithm of a group element
+lies in its Lie algebra: differentiate
+$t\mapsto\exp(t\log g)$, whose values on the integers are powers of
+$g$ and hence whose image on $\Zp$ lies in the closed group.
+Conversely, the exponential of a sufficiently small Lie-algebra
+element lies in the group. Indeed the invariant derivation attached
+to a tangent vector preserves the defining ideal of the algebraic
+group, so the Taylor coefficients of each defining equation along
+$\exp(tX)$ vanish at zero. Convergence gives the claim. Openness
+of the actual image implies that the exponential of every sufficiently
+small element of $\galg$ lies in $\Gamma$.
+
+\begin{lemma}\label{lem:decomp}
+For all sufficiently large integers $m$ one has
+\begin{equation}\label{eq:decomp}
+ \{g\in\Gamma:p_A(g)\equiv1\bmod\ell^m\}
+                   =D\cdot\exp(\ell^mL_A)
+\end{equation}
+with unique factorization and commuting subgroups on the right.
+\end{lemma}
+\begin{proof}
+Take a sufficiently deep joint principal congruence neighborhood
+of 1 inside $\Gamma$ whose translates by $D$ are disjoint. By
+compactness, sufficiently deep $A$-congruence forces membership
+in their union. Otherwise a convergent subsequence outside that
+union would have a limit in $D$. After translating back, the
+$A$-congruence is exactly the condition
+$X_A\in\ell^m\End(\Tt(A))$ on the joint logarithm, by \eqref{eq:log}.
+Equivalently $X\in\ell^m L_A$. All these exponentials occur for
+large $m$ because $L_A$ is bounded and $\Gamma$ open. The
+exponential part is a subgroup, being the intersection of the
+left side with the chosen joint neighborhood. Centrality of $D$
+gives commutativity between the two factors.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:deep}]
+The relative group in \eqref{eq:deep} is the mod-$\ell^n$ image
+on the $B$-component of the left side of \eqref{eq:decomp} with
+$m=n+s$. Choose $c\ge0$ with $X_B\in\ell^{-c}\End(\Tt(B))$
+for all $X\in L_A$. For $Y\in\ell^s L_A$ and $n\ge2c+2$,
+\begin{equation}\label{eq:linear}
+ p_B(\exp(\ell^nY))
+          \equiv 1+\ell^nY_B\pmod{\ell^n\End(\Tt(B))}.
+\end{equation}
+The linear term need not vanish because $Y_B$ need not be integral.
+For $j\ge2$ the higher terms have valuation at least
+$j(n-c)-v_\ell(j!)\ge n$. Products of two linear terms vanish
+modulo $\ell^n$ as well. Therefore the image of the exponential
+part is the additive quotient $\ell^sL_A/(\ell^sL_A\cap L_B)$.
+This does not use an additive logarithm on a noncommutative group.
+
+For large $n$ the $B$-image of $D$ injects under reduction. The
+other factor tends uniformly to 1 even modulo $\ell^{n-c}$,
+whereas every nonidentity element of $D$ has a fixed nonidentity
+$B$-image. Thus the two images have trivial intersection. Centrality
+gives the direct product \eqref{eq:deep}.
+
+For every sufficiently large prime, Theorem~\ref{thm:large} shows
+$|R_{\ell,n}(\Kl)|=|D_\ell(\Kl)|$ for every $n$. Comparing with
+\eqref{eq:deep} at $s=0$ and a sufficiently large $n$ for that prime
+gives $U_\ell(0)=0$. This proves the remaining assertion.
+\end{proof}
+
+\subsection{One field for all levels}
+
+\begin{proof}[Proof of Theorem~\ref{thm:all}]
+If \eqref{eq:shift} holds, enlarge $F$ to contain $\Kl$ and the
+coordinates of $A[b]$. Then $F(A[bn])=F(A[n])$ when $(n,b)=1$.
+Theorem~\ref{thm:away} yields $Q_A=0$. For a prime power
+$\ell^n$ the prime-to-$\ell$ part of $b$ is already rational in
+$A$-torsion. Thus the group on the left of \eqref{eq:deep} is
+trivial at $s=v_\ell(b)$ for every $n$, which gives \eqref{eq:test}.
+
+Conversely suppose \eqref{eq:test}. For every sufficiently large
+$\ell$ the unshifted inclusion holds at all powers over $\Kl$
+by Theorem~\ref{thm:large}, and persists over any further extension.
+For the finite set $S$ of remaining primes take the single field
+\[
+              F=\Kl\big(C[\prod_{\ell\in S}\ell^{a_\ell}]\big)
+\]
+with $a_\ell$ as in \eqref{eq:log}. For $\ell\in S$ the whole joint
+image over $F$ is now in the domain of the logarithm. If the
+$A$-component is trivial modulo $\ell^{n+v_\ell(b)}$, its joint
+logarithm belongs to
+$\ell^{n+v_\ell(b)}L_A\subseteq\ell^n L_B$. Hence the $B$-component
+is trivial modulo $\ell^n$ by exponentiation. When $\ell=2,n=1$
+the initial joint congruence modulo 4 already suffices. This proves
+the inclusion at every prime power. Chinese remaindering gives
+\eqref{eq:shift} over this one field.
+
+Existence and minimality of $b_{A\to B}$ follow from boundedness
+of $L_A$, the full lattice contained in $L_B$, and
+Theorem~\ref{thm:deep}. Combining the two directions for $b=1$
+over the compositum of the witnessing fields gives \eqref{eq:both}.
+\end{proof}
+
+\subsection{An obstruction inside an isogeny class}\label{sec:elliptic}
+
+Take a non-CM elliptic curve $E$ and, after a finite extension, a
+cyclic isogeny $E\to E'$ of prime degree $r_0$. By Serre's open
+image theorem \cite{OIT} the joint connected group on the identified
+rational Tate spaces at $r_0$ is the diagonal $\GL_2$. Its Lie
+algebra consists of all $2\times2$ matrices over $\Q_{r_0}$.
+Write $R=\Z_{r_0}$. The elementary divisors of the isogeny give,
+in a common space,
+\[
+       T=Re_1+Re_2,\qquad T'=Rr_0^{-1}e_1+Re_2.
+\]
+The integral lattices at other primes are identified. At $r_0$ the
+two Lie lattices are
+\[
+  \End(T)=\begin{pmatrix}R&R\\ R&R\end{pmatrix},\qquad
+  \End(T')=\begin{pmatrix}R&r_0^{-1}R\\r_0R&R\end{pmatrix}.
+\]
+Neither contains the other; each has index $r_0$ over their
+intersection. Multiplying either by $r_0$ lands in the other.
+
+The Frobenius groups agree and both projection kernels are trivial.
+Nevertheless over every fixed finite extension the deep relative
+groups at $r_0$ have order $r_0$ in both directions, by
+\eqref{eq:deep}. The least change of level is $r_0$ in each direction.
+Here the rational representations and even the infinite prime-power
+towers agree, but no single finite extension makes every finite
+division field agree.
+
+
+\section{A criterion for full-order CM products}\label{sec:cm}
+
+Suppose $A$ and $B$ are geometrically \emph{isomorphic} to products
+of simple CM varieties with full rings of integers acting. Allow
+repetitions and different, possibly nonnormal, CM fields $E_i$.
+Let $L$ be a common Galois CM field containing their normal closures,
+with $G=\Gal(L/\Q)$. Choose the fields inside $\Qb\subset\C$.
+Write
+\[
+      f_i(g)=\mathbf1_{\Phi_i}(g|_{E_i})
+\]
+for the type on the Lie algebra of the $i$-th factor lifted to $G$.
+In this section $\Phi_i$ without a place denotes a CM type.
+Define
+\[
+ \Lambda_A=\sum_{i\text{ in }A}\sum_{\sigma\in G}
+        \Z\,\big(g\longmapsto f_i(g\sigma)\big)\subseteq\Z^G,
+\]
+and similarly for $B$. A right translate lists embeddings and need
+not come from an automorphism of $E_i$. Enlarging $L$ inflates the
+lattices and does not change their relative quotients.
+
+\begin{theorem}\label{thm:CM}
+One has
+\begin{equation}\label{eq:types}
+ Q_A\simeq(\Lambda_A+\Lambda_B)/\Lambda_A,\qquad
+ Q_B\simeq(\Lambda_A+\Lambda_B)/\Lambda_B .
+\end{equation}
+Under the full-order product hypothesis, \eqref{eq:question} holds
+if and only if $\Lambda_B\subseteq\Lambda_A$. In particular, potential
+equality of the fields at every finite level is equivalent to equality
+of the integral translate lattices.
+\end{theorem}
+
+\begin{proof}
+Enlarge the base to contain $L$ and $\Kl$, and to define the
+factors, product isomorphisms, CM actions and polarizations.
+Choose a common good place $v$ of absolute degree one over this
+field for which $\Phi_C(v)$ is free of maximal rank, excluding
+ramification in $L$. Such places have density one and
+Lemma~\ref{lem:characters} permits the change of connected base.
+The rational prime $p$ below $v$ splits completely in $L$.
+
+Frobenius on the reduction of factor $i$ is represented by a Weil
+number $\pi_i\in E_i$. Indeed it centralizes the CM action. At any
+auxiliary prime different from $p$ the specialized rational Tate
+module is free of rank one over the corresponding scalar extension
+of $E_i$, and the geometric endomorphism algebra tensored with
+the auxiliary field injects into its matrix algebra. The centralizer
+therefore has dimension at most $[E_i:\Q]$ over $\Q$ and already
+contains $E_i$. This proves the assertion. The eigenvalues are
+$\sigma\pi_i$ as $\sigma$ ranges over the embeddings.
+
+At the prime $\mathfrak p$ of $L$ beneath $v$, the labelled local
+CM formula gives
+\begin{equation}\label{eq:valuation}
+ \frac{\ord_{g^{-1}\mathfrak p}(\sigma\pi_i)}
+      {\ord_{g^{-1}\mathfrak p}(p)}
+                     = f_i(g\sigma).
+\end{equation}
+This is the split case of Shimura--Taniyama, with trivial
+decomposition group; see \cite[Theorems 2.1 and 3.1]{Blake} and
+\cite[Section 8]{Milne}. In particular the prime of $E_i$ occurring
+on the left is below $(g\sigma)^{-1}\mathfrak p$, which explains
+the order of multiplication even for nonnormal fields.
+
+The joint valuation map in \eqref{eq:valuation} is injective on
+$\Phi_C(v)$. An element in its kernel is a unit at every finite
+prime, as the generators are units away from $p$. Its complex
+absolute values are all equal since the generators are $p$-Weil
+numbers. The product formula makes that common value one.
+Kronecker makes the element a root of unity and freeness makes it
+trivial. The images are exactly the respective translate lattices.
+This proves \eqref{eq:types}, for which geometric isogenies would
+suffice in place of the product isomorphisms.
+
+Necessity in the all-level assertion follows from
+Theorem~\ref{thm:away}. Conversely suppose $Q_A=0$. The connected
+group at each $\ell$ is a torus since it acts through multiplication
+in the product of the $E_i\otimes\Qp$ on the factors. Its projection
+to $A$ is an isomorphism. Hence, over an algebraic closure, every
+$B$ weight is an integral combination of the $A$ weights. For
+$X\in\LA$ the $A$-weight differentials at $X$ are integral, as
+eigenvalues of an integral matrix. All $B$-weight differentials at
+$X$ are therefore integral too.
+
+On each $B$ factor the endomorphism acts by an element of
+$E_i\otimes\Qp$. Integrality at every embedding is equivalent to
+membership in $\OO_{E_i}\otimes\Zp$, the full product of valuation
+rings, even at a ramified prime. This preserves the Tate lattice of
+that factor by the full CM action. The actual product isomorphism
+therefore ensures preservation of the Tate lattice of $B$.
+Thus $\LA\subseteq\LB$ at every prime, and Theorem~\ref{thm:all}
+applies with $b=1$.
+\end{proof}
+
+\section{Prescribing both directed quotients}\label{sec:realize}
+
+\begin{theorem}\label{thm:realize}
+For any ordered pair $P,Q$ of finite abelian groups there are
+equal-dimensional abelian varieties $A,B$ over a number field
+with no common geometric simple factor and
+\[
+                         (Q_A,Q_B)\simeq(P,Q).
+\]
+One can choose the initial field so that over any fixed further
+finite extension $F$ and at all sufficiently large rational primes
+$\ell$ splitting completely in a single fixed finite Galois extension
+of $\Q$, the groups
+\[
+ \Gal\big(F(C[\ell^a])/F(A[\ell^a])\big),\quad
+ \Gal\big(F(C[\ell^a])/F(B[\ell^a])\big)
+\]
+are isomorphic respectively to $P,Q$ for every $a\ge1$.
+If $Q=0$ one can also impose $F(A[n])\subseteq F(B[n])$ for every
+$n\ge1$, and similarly in the reverse direction if $P=0$.
+\end{theorem}
+
+\subsection{Cyclic quotients, including the 2-primary case}
+
+Fix $d\ge2$. Choose an odd $h>4$ satisfying
+\[
+         (h,d)=(h-2,d+2)=(h-4,d+4)=1 .
+\]
+Every odd prime dividing $d(d+2)(d+4)$ divides just one factor,
+so the Chinese remainder theorem allows one to avoid the single
+forbidden residue at each such prime. Put $n=2h+2d$. The three
+lengths $t=h,h-2,h-4$ lie between 0 and $n/2$ strictly, and are
+prime to $n$, since $(h-j,n)=(h-j,2(d+j))$ for $j=0,2,4$.
+
+Use an abelian CM field $E$ with group $C_2\times C_n$ and complex
+conjugation $c=(1,0)$. For example take the compositum of an
+imaginary quadratic field of prime discriminant $-q$, $q\equiv3\bmod4$,
+and the real degree-$n$ subfield of a different prime cyclotomic
+field of conductor $p\equiv1\bmod 2n$. Dirichlet's theorem permits
+both primes to avoid any prescribed finite set. Define
+\begin{equation}\label{eq:interval}
+ S_t=\{0,\ldots,t-1\}\subset C_n,\qquad
+ f_t(e,x)=\mathbf1_{e=0}-(-1)^e\mathbf1_{S_t}(x).
+\end{equation}
+Each binary function is a CM type. Its unequal sector sizes forbid
+a translating stabilizer exchanging the two sectors. The order of
+any period in $C_n$ divides both $t$ and $n$, so it is one.
+The types are therefore primitive and they are inequivalent by
+their unordered sector sizes. Take corresponding geometrically
+simple varieties $X_t$ of dimension $n$ with full CM action over a
+common number field, by CM classification
+\cite[Sections 3 and 7]{Milne}.
+
+Let $\Lambda_t$ be the integral translate lattice of $f_t$. Its
+elements have $f(0,x)+f(1,x)$ constant in $x$. On the ambient
+lattice of such functions use the coordinates
+\[
+       (a,b)=\Big(f(0,x)+f(1,x),\ \sum_{x\in C_n}f(1,x)\Big).
+\]
+The kernel consists of antisymmetric pairs with row sum zero.
+It lies in each of the three lattices. Indeed, identifying one row
+with its coefficient polynomial in $\Z[X]/(X^n-1)$, a difference
+of adjacent translates of \eqref{eq:interval} gives up to sign
+\[
+                (X-1)(1+X+\cdots+X^{t-1})=X^t-1.
+\]
+Its translates span the full augmentation ideal since $t$ generates
+$C_n$. There is no additional factor of 2. Hence $\Lambda_t$ is
+the full inverse image inside the ambient lattice of
+\begin{equation}\label{eq:two}
+ M_t=\Z(1,t)+\Z(1,n-t)=\Z(1,t)+\Z(0,n-2t).
+\end{equation}
+The primitive constant $1=f_t+cf_t$ has coordinates $(2,n)$.
+
+Take the two varieties
+\[
+                    A=X_h^2,\qquad B=X_{h-2}\times X_{h-4}.
+\]
+Their coordinate images are
+\[
+   M_A=\Z(1,h)+\Z(0,2d),\qquad M_B=\Z(1,h)+\Z(0,2).
+\]
+For the latter equality, $(1,h-2)$ and $(1,h-4)$ give $(0,2)$ and
+then $(1,h)$, and all generators of both summands lie in the displayed
+lattice. With the \emph{same} first generator on both sides, this gives
+\begin{equation}\label{eq:cyclic}
+     \Lambda_A\subseteq\Lambda_B,\qquad Q_A\simeq\Z/d,\qquad Q_B=0.
+\end{equation}
+The quotient is the coefficient of $(0,2)$ modulo $d$ after subtracting
+$a(1,h)$. This works also for powers of two.
+
+For odd $d$ one can instead take both varieties geometrically simple:
+choose an odd prime $n>d$ and lengths $(n-d)/2$ and $(n-1)/2$.
+The two images in \eqref{eq:two} have indices $d$ and 1, respectively.
+Comparing indices without containment can be misleading for even
+$d$. For instance, lengths 1 and 3 at $n=10$ give indices 8 and 4,
+but $(1,1)$ is not in the second lattice since $1-3$ is not divisible
+by 4. The joint lattice has second step 2, and the quotients have
+orders 4 and 2, not 2 and 1.
+
+\subsection{Products and the shared constant}
+
+\begin{proof}[Proof of Theorem~\ref{thm:realize}]
+Decompose each of $P,Q$ into cyclic factors of order at least two.
+Use \eqref{eq:cyclic} for each factor, reversing the roles of $A$
+and $B$ for factors of $Q$. Choose all CM fields $E_j$ with disjoint
+sets of rational ramification. They are jointly linearly disjoint:
+the intersection of each with the compositum of the others is
+unramified at every finite prime of $\Q$, hence trivial by Minkowski.
+The group of the compositum is therefore the direct product.
+These fields are pairwise nonisomorphic, since any isomorphism
+between Galois subfields of $\Qb$ would identify their images.
+No geometric simple factor is shared across the two varieties, and
+the dimensions agree in each slot.
+
+Each translate lattice inflates to functions depending on one
+coordinate alone. If a sum of such functions is zero, varying one
+coordinate at a time shows each summand is constant. Consequently
+the kernel of
+\[
+                  \bigoplus_j\Lambda_{C,j}\longrightarrow\Lambda_C
+\]
+consists precisely of the tuples of integral constants with sum zero.
+Since $f_t+cf_t=1$, this kernel is contained in both
+$\bigoplus_j\Lambda_{A,j}$ and $\bigoplus_j\Lambda_{B,j}$. The two
+quotients in \eqref{eq:types} therefore split as the indicated
+direct sums with no extra scalar index.
+
+If both groups are trivial use one neutral slot: at $n=5$ take
+$\{0,1\}$ and $\{0,2\}$ in \eqref{eq:interval}. The second is an
+interval after changing the generator, so both lattices have the same
+kernel and image $\Z^2$ in \eqref{eq:two}. They are not translates,
+and unequal sector sizes exclude complementation.
+
+Take the initial field to contain the connectedness field and the
+fields of definition of the factors and their actions. Where a directed
+quotient vanishes, Theorem~\ref{thm:CM} gives all levels in that
+direction after one further extension. Theorem~\ref{thm:large} and
+the compositum of its two splitting extensions give the simultaneous
+actual relative groups, since finite abelian groups are noncanonically
+isomorphic to their character duals.
+\end{proof}
+
+\begin{remark}
+The abstract $Q_A,Q_B$ may even be any ordered pair of finitely
+generated abelian groups. Start with the finite parts above. Add
+one CM elliptic curve over a fresh imaginary quadratic CM field to
+$B$ alone per free generator desired in $Q_A$, and conversely,
+again with disjoint ramification. Each new coordinate contributes
+$\Z^2/\Z(1,1)\simeq\Z$ modulo the primitive constant already present
+on both sides. Replacing $A,B$ by $A^{\dim B},B^{\dim A}$ equalizes
+dimension without changing the lattices. A positive-rank direction
+has growth \eqref{eq:growth} rather than finite stabilization.
+\end{remark}
+
+\subsection{Comparison with explicit CM precedents}
+
+Achter, Duan and Wang~\cite[Example 5.6]{ADW} exhibit integral
+containment and a quotient $(\Z/2)^2$ for two primitive types on
+$\Q(\zeta_{13})$. Their Example 5.13 for $\Q(\zeta_{11})$ gives
+containment and a reverse relation after multiplying by 3 for
+the primitive one-flip and two-flip types. Thus integral asymmetry
+and small examples are not the point of Theorem~\ref{thm:realize}.
+
+Example 5.7 of \cite{ADW} already uses split primes, cubic roots
+of unity and independence to exhibit an obstruction to a uniform
+finite extension. We record a distinction about its printed
+intersection, since the constant matters for our argument. In the
+integral translate lattices for the whole even sector and the
+one-flip type, both lattices contain the primitive constant. Thus
+the intersection cannot equal three times the first lattice.
+Explicitly let $\sigma$ generate $C_{10}$, and let $E_+$ and $E_-$
+be the sums of the five even and five odd powers respectively.
+The one-flip mask $f$ has four even terms and one odd term, so
+\[
+ E_+ f=4E_++E_-,\qquad f+\sigma^5 f=E_++E_- .
+\]
+Thus both $3E_+$ and $3E_-$ belong to its translate lattice.
+Evaluation at $\sigma=-1$ gives $f(-1)=3$, whereas
+$(aE_++bE_-)(-1)=5(a-b)$. The intersection with the whole-sector
+lattice therefore consists exactly of $aE_++bE_-$ with
+$a\equiv b\bmod3$. Its index there is 3. The split-prime detection
+of an element of order three does not require a larger quotient.
+
+The realization above controls both directions simultaneously at
+all prime-power depths on a common splitting set, over a suitable
+number field. It does not assert those same finite images before
+passing to a connected base.
+
+
+
+\par\medskip
+\noindent\textbf{Research snapshot and disclosure.}
+This research manuscript was prepared primarily using generative AI.
+It is provided for inspection and independent verification. It has not
+received human peer review. No priority claim, human authorship
+attestation, or unrestricted validity beyond the stated hypotheses
+is made. See the collection index for scope and related snapshots.
+\par\medskip
+\begin{thebibliography}{9}
+\small\raggedright
+
+\bibitem{ADW}
+J.~D.~Achter, L.~Duan and X.~Wang,
+\href{https://doi.org/10.1017/nmj.2023.19}{On the essential torsion
+finiteness of abelian varieties over torsion fields},
+\emph{Nagoya Math. J.}, doi:10.1017/nmj.2023.19;
+\href{https://arxiv.org/abs/2305.19134}{arXiv:2305.19134}.
+
+\bibitem{Blake}
+C.~Blake, \href{https://arxiv.org/abs/1311.5454}{A Deuring criterion
+for abelian varieties}, arXiv:1311.5454.
+
+\bibitem{Kow}
+E.~Kowalski,
+\href{https://people.math.ethz.ch/~kowalski/kummer.pdf}{Some local-global
+applications of Kummer theory}, \emph{Manuscripta Math.}
+\textbf{111} (2003), Theorem 3.4 and Section 8.
+
+\bibitem{Lom}
+D.~Lombardo, \href{https://doi.org/10.1090/tran/8767}{Non-isogenous
+abelian varieties sharing the same division fields},
+\emph{Trans. Amer. Math. Soc.} \textbf{376} (2023), 2615--2640;
+\href{https://arxiv.org/abs/2108.04270}{arXiv:2108.04270}.
+
+\bibitem{Milne}
+J.~S.~Milne, \href{https://www.jmilne.org/math/CourseNotes/CM.pdf}{Complex Multiplication},
+course notes, Sections 3, 7 and 8.
+
+\bibitem{OIT}
+J.-P.~Serre, \href{https://doi.org/10.1007/BF01405086}{Propri\'et\'es
+galoisiennes des points d'ordre fini des courbes elliptiques},
+\emph{Invent. Math.} \textbf{15} (1972), 259--331.
+
+\bibitem{Ind}
+J.-P.~Serre, \href{https://arxiv.org/abs/1006.2442}{Un crit\`ere
+d'ind\'ependance pour une famille de repr\'esentations $\ell$-adiques},
+arXiv:1006.2442, Theorem 1 and Section 3.1.
+
+\bibitem{Zyw}
+D.~Zywina, \href{https://arxiv.org/abs/1910.14171}{An effective open
+image theorem for abelian varieties}, arXiv:1910.14171,
+Theorem 1.2, Lemma 2.7 and Proposition 2.8.
+
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,1035 @@
+% Research snapshot, 31 December 2026.
+% Prepared primarily using generative AI for independent inspection.
+% Not human-peer-reviewed. No priority or human authorship attestation claim.
+% See INDEX.md for assumptions, overlap, and supersession status.
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=26mm,top=26mm,bottom=26mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr}
+\definecolor{ink}{RGB}{25,62,80}
+\definecolor{linkblue}{RGB}{13,83,111}
+\usepackage[colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue,
+ pdftitle={Connected tensor diagrams over the original field},pdfauthor={}]{hyperref}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\parskip}{1.5pt}
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Connected tensor diagrams}}
+\fancyhead[R]{\small\color{ink}Working paper \enspace / \enspace \thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Fr}{\mathrm{Fr}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Gal}{\mathrm{Gal}}
+\newcommand{\End}{\mathrm{End}}
+\newcommand{\Nm}{\mathrm N}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\SZ}{\mathsf Z}
+\newcommand{\SSS}{\mathsf S}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\orb}{\mathcal P}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Sw}{\operatorname{Sw}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\LQ}{L_Q}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\small\color{ink}\textsc{Arithmetic geometry}\hfill Working manuscript}
+\par\smallskip\noindent{\color{ink}\rule{\linewidth}{0.6pt}}
+\begin{center}
+{\LARGE\bfseries\color{ink} Connected tensor diagrams from\\[3pt]
+reciprocity over the original field\par}
+\vspace{5pt}
+{\large Artin markers and coherent coefficient change\par}
+\end{center}
+
+\begin{abstract}
+Given a compatible family over a number field $K$, we seek
+actual irreducible labels after restriction to its connectedness
+field $L$. Assuming classical cuspidal reciprocity for genuine
+tensor words with finite Artin factors over $K$, we make this
+transfer without a reciprocity hypothesis over $L$ or an
+automorphic base-change theorem. A character of $G_L$ with a
+free conjugate orbit marks the irreducible restriction types:
+their marked inductions are actual distinct cuspidal inputs
+over $K$. Disjoint root-of-unity phases isolate the connected
+rows from their induced Frobenius polynomials, including
+at nonsplit good places. Overlapping marker choices align the
+labels; cofinite matching already suffices for the connected
+based semiring and marked outer action. Exact retained-place
+matching gives absolute Frobenius compatibility over $L$.
+We also give effective finite data bounds for the connected
+diagram, using a single fixed regular Artin word to compute a
+restriction commutant. The moving markers are used only for
+the existence of the compatible labels, not for effective
+conductor estimates.
+\end{abstract}
+
+\section{The question and the comparison assumptions}
+
+Let $K$ be a number field, $B$ a finite set of its finite
+places, $E_0\subset\overline\Q$ a number field, and let
+$(M_i)_i$ be a finite tuple of pure semisimple families,
+Frobenius-compatible at all coefficient places with
+common good polynomials in $E_0$. Assume finite ramification
+outside $B$ and the coefficient characteristic, and the
+de Rham condition there. Throughout, representations are
+taken over algebraic closures of coefficient completions.
+Set
+\[
+ V=\bigoplus_i M_i,\qquad
+ n=\dim V>0,\qquad
+ G_\ell=\overline{\rho_\ell(G_K)}^{\,\mathrm{Zar}},\quad
+ A_\ell=G_\ell^\circ .
+\]
+A pure word is formed from the original pure $M_i$, their
+duals and tensor products, allowing direct sums within a
+weight and the unit. Its aggregate good polynomials
+are compatible. Its absolute irreducible constituents are
+geometric in the stated sense.
+
+Write $L/K$ for the common actual connectedness extension,
+the fixed field of the inverse image of $A_\ell$, and
+$\Gamma=\Gal(L/K)$. We take its independence of $\ell$ either
+as the standard connectedness theorem for compatible systems
+\cite{Serre,LP}, or as a consequence of
+the full-depth transport of \cite{Fields}, recalled below.
+The restriction of $V_\ell$ to $G_L$ is Zariski dense
+in the connected reductive group $A_\ell$.
+All of its algebraic simple types occur in restrictions of
+the mixed words in $V,V^\vee$, hence in restrictions of
+some pure word from the original tuple.
+
+The desired output is stronger than comparing the full
+restricted polynomials: we want actual irreducible
+rows coherently labeled at every coefficient embedding,
+their tensor multiplication tables, and the action of
+$\Gamma$ on the connected geometric root datum. The
+entire (possibly disconnected) component group
+need not be solvable.
+
+\subsection{The original-base marker input}
+
+For a finite-order one-dimensional character $\chi$ of
+$G_L$, and an original pure word $M$, the actual $G_K$
+representation
+\[
+              M\otimes\operatorname{Ind}_{G_L}^{G_K}\chi
+\]
+is geometric and pure. A finite-order factor is of weight
+zero, and may be viewed as a constituent of degree-zero
+cohomology of a finite \'etale scheme over $K$. We assume
+the following classical reciprocal input on these additional
+true objects.
+\begin{itemize}
+\item[(T)] For every relevant such word, coefficient place
+and comparison embedding into $\C$, each actual absolute
+irreducible constituent has a unitary cuspidal counterpart
+over $K$, whose spectra at almost all places match in the
+normalization dividing arithmetic eigenvalues by $q_v^{w/2}$
+for its pure weight $w$, where $q_v=\Nm v$.
+\item[(T$^+$)] Strengthen the matching and unramifiedness
+in (T) to every place where the word is good, outside
+the coefficient characteristic. In particular the auxiliary
+marker must be unramified at the target places where an
+exact answer is required.
+\end{itemize}
+We use actual cusps, with isobaric strong multiplicity one.
+The hypothesis quantifies over the finite characters used
+as markers and over all relevant coefficient comparisons
+of the actual irreducibles. The complex values of a
+finite marker are fixed when changing comparisons; its
+actual local realization is chosen accordingly. The
+original $E_0$ embedding remains designated.
+
+It is not enough to assume reciprocity just for the
+original words without Artin factors. However general
+classical geometric $\GL_n$ reciprocity over $K$ with
+the usual purity and respectively cofinite or full retained
+good-place matching gives these hypotheses over $K$.
+No reciprocal theorem over $L$, and no principle of automorphic
+induction or base change for this possibly nonsolvable
+extension, is part of the proof.
+
+\begin{theorem}[Transport of the connected diagram]\label{diagram}
+Under \textup{(T)} the connected based representation
+semirings of $A_\ell$ are canonically matched via actual
+irreducible labels and marked occurrences in restrictions of
+the original words. The identifications preserve all finite
+tensor, dual and exterior-power identities. In particular,
+the connected geometric root data with the original
+representation weights, and the marked action
+\[
+                       \Gamma\longrightarrow\mathrm{Out}(A_\ell)
+\]
+are independent of the coefficient realization up to
+simultaneous identification.
+
+Under \textup{(T$^+$)} the matched rows additionally have
+exact common good polynomials at every allowed place of
+$L$, with one finite global Galois coefficient field
+$F_L/E_0$ for all tensor depths. This field is contained
+in the splitting field of one original $V$-Frobenius
+polynomial at a degree-one good place of $K$ split in $L$.
+Thus $\Gal(F_L/E_0)$ is a section of $S_n$.
+\end{theorem}
+
+The first statement does not assert exact target-place
+polynomial matching under merely cofinite (T). Neither
+statement identifies integral lattices, rational inner
+forms or the arbitrary disconnected group $G_\ell$.
+If $C_{\GL(V_\ell)}(A_\ell)\subseteq A_\ell$ the familiar
+normalizer argument gives the stronger geometric conjugacy
+conclusion, as will be noted below.
+
+We will give a finite output procedure whose observation
+bounds, under stated quantitative hypotheses, are computed
+over $K$ only. The auxiliary finite characters in (T)
+may have uncontrolled varying extra ramification; the
+existence theorem for the row labels will be used without
+any bound on their conductors.
+
+\subsection{Previous work}
+
+Finite-character marking is a classical device.
+Cornelissen--de Smit--Li--Marcolli--Smit
+\cite[Lemma 6.8, Proposition 9.1 and Section 10]{Cor}
+mark specified primes by root-of-unity values using
+Grunwald--Wang and use wreath/induced characters in the
+characterization of global fields by Dirichlet $L$-series.
+We use odd-order local prescriptions from Grunwald--Wang
+in this same spirit; Song Wang \cite[Theorem-Definition A
+and Section 2]{Wang} also supplies quantitative versions.
+Our application is to twisted inductions of genuine
+nonabelian connected simple types, followed by spectral
+extraction and alignment, not a new finite-character
+existence theorem.
+
+For connected groups, Larsen--Pink \cite{LP} and Chin
+\cite{Chin} establish important independence results;
+Kazhdan--Larsen--Varshavsky
+\cite[Theorem 1.2]{KLV} show that the based semiring
+determines a connected reductive group. We use that
+rigidity only \emph{after} identifying all the actual
+restriction types. The original-base coefficient transport
+and finite coherent-label procedures are those of
+\cite{Fields,Coh}. The extra step here is to obtain the
+connected labels without assuming general reciprocity
+over the connectedness field.
+
+\section{The common field and an odd-order phase marker}
+
+\subsection{Why the connectedness field can be marked}
+
+For completeness, suppose the exact original-word transport
+of \cite{Fields} has been obtained over $K$.
+Every simple representation of $G_\ell/A_\ell$ inflated
+to $G_\ell$ occurs at some tensor depth. The intersection
+of the kernels of all finite-image types in this category
+is precisely the inverse image of $A_\ell$:
+finite algebraic images kill the identity component,
+and the simple representations of a finite group separate
+its elements.
+
+If a true row has finite image at one coefficient prime,
+its good traces belong to a finite set of algebraic
+numbers. The matched type at another comparison has a
+continuous trace with the same finite image by Frobenius
+density. It too has finite group image: choose a basis
+of group matrices in its semisimple image algebra and
+use the nondegenerate trace pairing there to distinguish
+the group elements by finitely many traces of products.
+Comparing the resulting actual finite characters in
+the common finite quotient cut out by the two kernels
+gives equality of finite representations, hence the same
+marked kernels. Transport in both directions proves the
+claimed equality of connectedness fields. This is a
+consistency proof from \cite{Fields}, not a new assertion
+of connectedness-field independence.
+In any case we use the common marked $L$ throughout.
+It is unramified off $B$ by using a coefficient prime
+different from the residue characteristic of each good
+place.
+
+\subsection{A separating marker for a finite set}
+
+Fix a finite tuple of pure words and a finite set $T$
+of good target places of $L$ away from the two coefficient
+characteristics in a comparison. Choose an odd prime $p$
+with
+\begin{equation}\label{p}
+               p>|\Gamma|,\qquad p-1>[E_0:\Q]\,n!.
+\end{equation}
+A single such $p$ suffices for arbitrary tensor depth and
+arbitrary finite sets $T$; finite characters are valid
+also at the coefficient characteristic. We may choose
+$p$ different from the two comparison primes.
+
+For each $v$ of $K$ below $T$, prescribe distinct values
+in $\mu_p$ at the different primes $w$ of $L$ above $v$,
+with the local marker unramified there. Include one
+additional good degree-one place of $K$ split completely
+in $L$ and prescribe distinct values at its $|\Gamma|$
+primes, at least one nontrivial. In the trivial-group case
+just prescribe a nontrivial value. Grunwald--Wang in
+character form gives an actual global character $\chi$
+of order $p$ of $G_L$ meeting the prescriptions:
+the local characters are trivial on the units and
+assign the desired values to the chosen Frobenius
+convention. There is no exceptional Wang case for odd
+$p$. Additional ramification away from the designated
+places is permitted.
+
+The $\Gamma$-orbit of $\chi$ is free. Indeed, if
+$\chi^\gamma=\chi$, its values at the primes above the
+additional split place would be preserved by $\gamma$.
+They are distinct and $\Gamma$ acts freely on these
+primes. Thus $\gamma=1$. All the conjugate finite characters
+are well-defined independently of the lifts of $\Gamma$.
+
+At any good $w$ over $v$ with residue degree $f$, every
+root of every restricted pure word lies in the splitting
+field of the original polynomial $P_{V,v}$ over $E_0$:
+it is a Laurent monomial in the original $n$ roots
+raised to the power $f$. The absolute degree of that
+splitting field is at most $[E_0:\Q]n!$.
+By \eqref{p} it contains no nonidentity $p$-th root of
+unity. Therefore multiplying any of these nonzero root
+multisets by two different prescribed phases in $\mu_p$
+gives multisets with disjoint support. This is true even
+when eigenvalues repeat, and imposes no generic maximal-torus
+condition at the requested places.
+
+
+\section{True simple inductions at the base}\label{sec:induced}
+
+Let $W$ be one actual irreducible of $A_\ell$ in the
+restricted words, regarded as a representation of $G_L$.
+Define
+\[
+                  Z(W,\chi)=
+                         \operatorname{Ind}_{G_L}^{G_K}(W\otimes\chi).
+\]
+The following is the key distinction between this marking
+and an untagged induction, which could merge the rows in
+a whole conjugate orbit.
+
+\begin{lemma}\label{ind}
+Every $Z(W,\chi)$ is absolutely irreducible, and
+$Z(W,\chi)\simeq Z(W',\chi)$ if and only if
+$W\simeq W'$. If $M|_{G_L}=\bigoplus_W m_WW$, then
+\[
+ M\otimes\operatorname{Ind}\chi
+                  \simeq\bigoplus_W m_W Z(W,\chi)
+\]
+is its actual decomposition over $K$.
+\end{lemma}
+\begin{proof}
+Suppose that
+\[
+                   W\otimes\chi\simeq W'^\gamma\otimes\chi^\gamma
+\]
+for $\gamma\in\Gamma$. On the common kernel of the two
+finite characters the intertwiner is one between
+$W$ and $W'^\gamma$. This kernel has finite index in $G_L$,
+so its image remains Zariski dense in \emph{connected}
+$A_\ell$. Both untwisted representations are algebraic
+ones of that group; conjugation by a lift of $\gamma$
+is an algebraic automorphism of it.
+Thus the same intertwiner is an $A_\ell$-intertwiner
+between the two untwisted representations. The original
+twisted equality now forces $\chi=\chi^\gamma$.
+The free orbit gives $\gamma=1$, and then $W=W'$.
+
+By the Mackey restriction formula and this disjointness
+of conjugate types, the induced representations have scalar
+commutant and are pairwise distinct. They are semisimple:
+their restrictions to $G_L$ are direct sums of semisimple
+representations, and an equivariant projection on an
+invariant subspace can be averaged over the finite
+coset group. Scalar commutant therefore gives absolute
+irreducibility. The projection formula
+\[
+ M\otimes\operatorname{Ind}_{G_L}^{G_K}\chi
+     \simeq \operatorname{Ind}_{G_L}^{G_K}(M|_{G_L}\otimes\chi)
+\]
+gives the actual multiplicities. This holds simultaneously
+for every word, including repeated types appearing
+in different words.
+\end{proof}
+
+The full Artin-tensored words are genuine compatible
+objects over $K$: at their common good places their aggregate
+spectra are the original word spectra multiplied by the
+actual finite Artin spectra of $\operatorname{Ind}\chi$
+from the same complex character. Their corresponding
+realizations have common pure weights. By (T),
+SMO identifies the actual multiset of cusps for their
+irreducible induced rows between any two comparisons.
+Lemma~\ref{ind} therefore gives a simultaneous pairing
+of all the $W$-types in the restricted word list,
+preserving the multiplicity in every word.
+We will show that the pairing does not depend on the
+auxiliary marker, and under (T$^+$) it agrees on every
+desired good polynomial of the restrictions.
+
+\section{Exact phase-sector extraction}\label{sec:extract}
+
+\begin{lemma}[A target need not split]\label{extract}
+Let $w$ be a designated target over $v$ in $K$,
+where the original words are good, $L/K$ is unramified,
+every conjugate of the auxiliary marker is unramified,
+and both coefficient characteristics are excluded.
+Under \textup{(T$^+$)}, the matched induced rows for
+a marker prescribed as in Section~2 have equal
+polynomial profiles for their underlying $W$ at $w$.
+\end{lemma}
+
+\begin{proof}
+Choose a Frobenius $g$ at $v$ using a prolongation of the
+specified $w$. Write $f=f(w/v)$. Its image generates the
+decomposition group $D_w\subset\Gamma$ (of order $f$),
+and $g^f\in G_L$ gives the corresponding Frobenius
+at $w$. We use one consistent Frobenius convention
+throughout, including the local marker prescriptions.
+
+The actual polynomials of the paired $Z(W,\chi)(g)$
+agree by (T$^+$) and the cusp matching. Taking $f$-th
+powers of all the roots gives the actual spectrum of
+$Z(W,\chi)(g^f)$. On restriction one has
+\[
+          Z(W,\chi)|_{G_L}
+               =\bigoplus_{\gamma\in\Gamma}(W\otimes\chi)^\gamma .
+\]
+Its spectrum at $g^f$ consists of the spectra of $W$
+at the conjugate good places of $w$, each multiplied
+by the corresponding prescribed phase of $\chi$,
+with $f$ identical copies for each place above $v$.
+To justify the last assertion, two coset representatives
+giving the same conjugate place differ on the indicated
+side by a lift from $D_w=\langle\bar g\rangle$ and an
+element of $G_L$. One may take the first lift to be
+a power of $g$, which commutes with $g^f$. The resulting
+evaluations on $g^f$ are equal up to conjugation by
+$G_L$; on the unramified factors inertia has no effect.
+Thus the whole repeated polynomial is identical, not
+just a group of $f$ phase values. This uses the
+\emph{good} Frobenius powers and would be false for an
+arbitrary ramified Weil element at that place.
+
+Every $W$-spectrum in this expression is a factor of
+the full enclosing word $M(g^f)$, the same full spectrum
+at all places above $v$ since $M$ came from $K$.
+The sectors obtained from the distinct assigned phases
+and the roots of this enclosing polynomial are disjoint
+by \eqref{p}. From the induced spectrum at $g^f$,
+keep exactly the roots in the sector
+\[
+                    \chi(\Fr_w)\cdot\{\text{roots of }M(g^f)\}.
+\]
+Divide those roots by the phase, and divide their
+multiplicities by $f$. This recovers precisely
+the true polynomial of $W(\Fr_w)$.
+All operations in the comparison embeddings agree, so
+the matched rows have equal polynomial at this target.
+The extraction also works with repeated eigenvalues
+and arbitrary residue degree.
+\end{proof}
+
+\subsection{Removing the marker under full retained matching}
+
+For each finite word list and each pair of coefficient
+comparisons choose a finite set $T_0$ of allowed places
+of $L$ that distinguishes every pair of distinct
+restriction rows in both realizations by their first
+traces. Such a set exists by Chebotarev and character
+rigidity; it can be chosen of absolute degree one
+outside any finite forbidden set. Such places lie over
+split places in $L/K$, although the later output
+targets need not.
+
+Apply the marker construction to $T_0$. Lemmas~\ref{ind}
+and \ref{extract} give a bijection of all the true
+restriction types with their marked occurrences,
+whose polynomial profiles agree there.
+Next let $T$ be an arbitrary finite set of allowed
+good target places and replace the marker by one
+prescribed at $T_0\cup T$.
+The newly obtained pairing agrees on $T_0$, so the
+distinguishing property forces the same bijection.
+It matches all polynomials on $T$. This proves
+the alignment across \emph{every} common allowed
+good place, not merely a generic density-one set.
+When a target is over a reference characteristic,
+choose an alternative reference prime; uniqueness on
+common separating subsets makes the pairings consistent.
+
+Enlarging the word list preserves previous labels by
+the same uniqueness. Changing only the comparison
+embedding permutes actual rows in that realization,
+and to get the conjugate matching use finite local
+characters read via the new comparison from the same
+designated complex phase assignments. The genuine
+Artin-tensor ambient polynomials stay the same
+under those comparisons. Thus all these matchings
+are compatible with the action of algebraic Galois
+conjugation over $E_0$, not just with one chosen
+embedding at each rational coefficient prime.
+
+\section{The cofinite variant}\label{sec:cofinite}
+
+We can retain only (T) for the connected based-ring
+and outer-action conclusions. We cannot use
+Lemma~\ref{extract} at an arbitrarily prescribed
+target under that weaker input; the target might belong
+to the cofinite matching exception of the marker.
+
+\subsection{A single marker on a dense locus}
+
+Fix a marker $\chi$ with the split-prime witness of
+Section~2. Consider the good absolute-degree-one
+places $w$ of $L$ where all the conjugate finite
+characters $\chi^\gamma$ are unramified and have
+pairwise distinct Frobenius values. Call this the
+phase-separated locus. All these places lie above
+split primes of $K$. The condition is $\Gamma$-invariant,
+as the action permutes the characters in the orbit.
+
+The locus contains the split witness's Frobenius
+class in the finite quotient defined by the conjugate
+characters. The corresponding nonempty open coset
+of a finite-index subgroup of $G_L$ is Zariski dense
+under each connected realization: the image of the
+finite-index subgroup is dense in the connected
+algebraic group, and translation preserves density.
+More precisely any nonempty regular open condition
+on that group meets the image of that coset, and
+the inverse image of the regular condition is open
+in the local topology. For conjugation-invariant
+conditions, Chebotarev now gives allowed Frobenii
+satisfying it, even after removing finitely many
+exceptional primes, and of absolute degree one.
+In particular the phase-separated locus is dense
+for the class-function identities in every such
+realization.
+
+Under cofinite (T), match the actual induced cusp
+types of a given finite word list as in
+Lemma~\ref{ind}. Outside finitely many omitted
+places of $K$ the induced polynomials agree.
+On the remaining phase-separated locus they permit
+the same extraction as Lemma~\ref{extract}, here with
+residue degree one. The resulting actual $W$-profiles
+match on this dense locus, so they distinguish the
+true types within each realization. Enlarging the
+finite word list preserves the pairing at this
+fixed marker: take the common locus and delete the
+finite union of exceptions for those words.
+No infinite intersection of cofinite sets is needed.
+
+\subsection{Two different markers}
+
+Suppose $\chi_1,\chi_2$ are two allowed free markers.
+For each choose a good degree-one place of $L$ in its
+phase-separated locus, with the two chosen places
+above different split $K$-places. Prescribe distinct
+phases at every prime above both those original
+places for a third marker $\chi_3$, using
+Grunwald--Wang again with an allowed odd prime.
+Its orbit is free.
+
+For $i=1,2$ the simultaneous phase-separated locus
+of $\chi_i$ and $\chi_3$ contains a class in their
+common finite character quotient, witnessed at the
+chosen place for $\chi_i$. The same coset argument
+makes it dense for the class-function identities
+of each connected realization. Delete the finitely
+many cofinite induced matching exceptions for both
+markers on the finite word list. The extracted
+profiles of the two pairings agree on the remaining
+common dense locus; character uniqueness forces the
+pairings to be identical. Thus both original
+markers give the same actual pairing via $\chi_3$.
+We did not presume that the separated loci of $\chi_1$
+and $\chi_2$ intersect.
+
+For a finite identity among the rows of tensor words,
+use one fixed free marker and the finite union of all
+participating lists to evaluate its trace or polynomial
+identity. On the resulting common dense locus the
+identity transports across coefficient realizations.
+The compatibility on conjugate places can be checked
+there as well: the separation property is
+$\Gamma$-invariant, and the finite omitted sets can be
+replaced by their finite $\Gamma$-orbits.
+This proves the same simultaneous based-ring diagram
+and its marked $\Gamma$-action under (T).
+It does not give exact matching at arbitrary target
+places, a single uniform exceptional set across
+coefficient primes, or the field $F_L$ of
+Theorem~\ref{diagram} at all retained places.
+
+
+\section{Connected root data and a common field}
+\label{sec:root}
+
+We now finish Theorem~\ref{diagram}. In the connected
+group every algebraic simple representation occurs in
+the mixed tensor category of the restricted faithful
+$V$. The preceding matchings provide an isomorphism of
+the whole based representation semirings between any
+two realizations, preserving the original representation
+and its tensor words. Apply
+Kazhdan--Larsen--Varshavsky \cite[Theorem 1.2]{KLV}:
+for connected reductive groups over an algebraically
+closed field of characteristic zero, such an isomorphism
+is induced by a group isomorphism, unique up to
+inner conjugation. This gives the connected geometric
+root data with the tautological representation weights.
+
+The action of $\Gamma$ on simple labels is marked
+by its actual action on places of $L$: the profile of
+a conjugate representation is the profile at the
+conjugate place, with the inverse convention if
+used for the conjugation functor. The cofinite
+dense-locus argument or the all-good comparison
+gives identical permutations of the labels.
+The group isomorphism from the based-semiring identity
+therefore matches the corresponding automorphisms
+modulo inner automorphisms, again by uniqueness in
+\cite[Theorem 1.2]{KLV}.
+This proves the marked outer-action conclusion under
+(T). If $C_{\GL(V_\ell)}(A_\ell)\subseteq A_\ell$, the
+kernel of the outer-action map on the normalizer
+is precisely $A_\ell$; in this case $G_\ell$ is the
+preimage of its finite outer-action subgroup.
+Thus the stronger geometric conjugacy conclusion
+follows under this same centralizer gate as in
+\cite{Coh}; we do not remove that gate.
+
+Under (T$^+$), Section~\ref{sec:extract} also gives the
+full-depth Frobenius-compatible absolute labels over
+$L$, and the actual Galois action on their polynomial
+coefficients in every comparison. We may apply the
+character-ring generation argument of \cite{Fields}
+directly to the connected group $A_\ell$. That
+argument only uses the proved permutation and tensor
+identities, not an additional reciprocity hypothesis
+over the field of restriction. In particular the
+entire compositum of all its good-row coefficient
+fields is generated by the rows in a bounded tensor
+layer and is a finite Galois extension $F_L/E_0$.
+
+For connected $A_\ell$ the sampling theorem there
+needs just one generic Frobenius. It can be chosen
+over an absolute-degree-one good place of $L$,
+avoiding any finite set. Such a place lies above a
+split degree-one place $v$ of $K$.
+All the sampled row coefficients belong to the
+splitting field of the original $V(Frob_v)$
+polynomial over $E_0$ (they arise from mixed-word
+monomials in its roots). Thus the actual field
+$F_L$ is contained in that splitting field.
+The Galois group of the latter is a subgroup of
+$S_n$, and the Galois group of $F_L/E_0$ is a section
+of it. In particular
+\[
+      [F_L:E_0]\mid n!,
+      \qquad
+      \exp\Gal(F_L/E_0)\mid\operatorname{lcm}(1,\ldots,n).
+\]
+This is containment, not equality with the splitting
+field, and no inclusion of $F_L$ in the original
+\emph{disconnected} row field is asserted.
+
+There are important precedents for the use of a
+single original Frobenius splitting field in monodromy
+questions. Chin \cite[Lemma 6.4 and Sections 6.5.1--6.5.6]{Chin}
+uses such a field in constructing split local monodromy
+groups in the finite-field setting; see also
+Amadio Guidi \cite[Section 3]{Guidi}. Our assertion
+here concerns the \emph{actual global row coefficient
+field} of the entire connected tensor category and
+its transported labels, while the auxiliary marker
+reciprocity is imposed over the original number field.
+This completes the proof of Theorem~\ref{diagram}.
+
+\section{Finite data bounds over the original base}
+\label{sec:effective}
+
+We now give a finite observation procedure for these
+diagrams. Its analytic inputs, if used, concern true
+words and one fixed regular Artin representation
+over $K$, not the moving markers. We assume the
+arithmetic rank, cocharacter-box and good-polynomial
+degree bounds of \cite{Coh,Fields}, which hold with
+the stated geometric input hypotheses there.
+In particular let $C_0$ bound $|\Gamma|$ and
+write $R_B=\prod_{v\in B} q_v$ (empty product one).
+The actual marked field $L$ is either given or
+computed by the finite component detector of
+\cite[Lemma 4.1 and Section 4]{Coh}.
+In this section fix reference coefficient prime two
+(or three for targets above two).
+All test word lengths are bounded as prescribed for
+the desired finite diagram.
+
+\subsection{One fixed regular Artin word}
+
+Let $M$ be a sum of the words over $K$ that we wish
+to decompose after restriction to $G_L$. Put
+\[
+ e_L(M)=\dim\End_{G_L}(M|_{G_L}),\qquad
+ R=\operatorname{Reg}\Gamma .
+\]
+Absolute coefficients are understood. The coherent-label
+algorithm of \cite[Theorem 1.1]{Coh} asks for the single
+integer $e_L(M)$ to compute the actual simple types
+of these restricted words simultaneously.
+
+\begin{lemma}\label{comm}
+There is an exact identity
+\[
+          e_L(M)=\frac{1}{|\Gamma|}
+                    \dim\End_{G_K}(M\otimes R).
+\]
+\end{lemma}
+\begin{proof}
+The projection formula identifies $M\otimes R$ with
+$\operatorname{Ind}_{G_L}^{G_K}(M|_{G_L})$.
+By Frobenius reciprocity its endomorphism dimension
+is
+\[
+ \dim\operatorname{Hom}_{G_L}\left(
+ M|_{G_L},\,\operatorname{Res}_{G_L}^{G_K}
+        \operatorname{Ind}_{G_L}^{G_K}(M|_{G_L})\right).
+\]
+The second argument is the direct sum of the
+$|\Gamma|$ conjugates of $M|_{G_L}$, each isomorphic
+to it since $M$ was defined over $G_K$.
+This proves the assertion. If $M$ contains different
+weights, the cross-weight Hom terms vanish over
+both fields by the different good eigenvalue moduli.
+\end{proof}
+
+One may supply the commutant on the right, or compute
+it by the exact diagonal Rankin--Selberg pole test of
+\cite[Proposition 3.1]{Noisy} under its true finite
+analytic hypotheses for the indicated words with
+the fixed factor $R$ over $K$. In the geometric
+specialization this factor is the rational compatible
+degree-zero cohomology of $\operatorname{Spec}L$,
+of rank at most $C_0$ and unramified off $B$.
+The actual regular factor spectra at retained places
+are computable from the marked $L/K$; tensor them
+with the original good word spectra.
+The whole-word conductor transfer using coefficients
+two and three of \cite[Section 6]{Common} applies
+under the named good-place, wild-inertia and
+archimedean hypotheses on those genuine enclosing
+words. The pole extraction then takes place over $K$.
+This is one fixed finite Artin extension of the relevant
+word list. It does not require any conductor bound for
+the varying order-$p$ markers used in the proof of (T).
+
+\subsection{Uniform comparison on split primes}
+
+We next justify a norm bound that remains valid as
+the actual $L$ varies in the known degree and ramification
+bounds. Merely invoking a comparison lemma with constants
+depending on $L$ would not suffice.
+
+\begin{lemma}\label{splitprime}
+Suppose a continuous nonzero class function $f$ on
+$G_L$ has right translate span of dimension at most
+$h$ in a fixed local coefficient field of bounded degree
+over $\Q_2$, and is unramified outside the places
+above $B$ and two. Then there is a place $w$ of $L$
+over an absolute-degree-one good place $v$ of $K$
+split completely in $L$ such that
+\[
+                f(\Fr_w)\ne0,\qquad
+                      q_v\le C'(2R_B)^{a'}
+\]
+for effective constants depending on the fixed bounds.
+All places over one additional arbitrary rational
+prime may be deleted without changing the form of
+this bound.
+\end{lemma}
+\begin{proof}
+The normalized finite translate proof of
+\cite[Lemma 2.2]{Coh} gives a bounded-order normal
+finite quotient $N/L$, unramified outside the indicated
+places, and a class whose full inverse image is
+nonzero for $f$. Recall that after division by a
+value of maximum adic absolute value, reduction
+modulo the maximal ideal gives a nonzero class
+function; its translate span has dimension at most
+$h$ by reducing evaluation determinants. The action
+on that finite residue space gives the required
+finite quotient.
+
+Take the normal closure of $N$ over $\Q$. Adjoin
+the quadratic field $\Q(\sqrt{s})$, where $s$ is
+the positive squarefree product of rational primes
+underlying $B$ and the reference characteristic,
+including two. All these forbidden primes are then
+genuinely ramified in the resulting Galois field
+$\widetilde N/\Q$. Its degree is bounded by the
+known bounds for $[L:K]$, $[N:L]$ and fixed $K$,
+and it ramifies only under $B$ or at the fixed
+reference characteristic, two and primes dividing
+the fixed $D_K$. The usual local different bound
+in bounded degree therefore bounds its discriminant
+polynomially in $2R_B$, uniformly as $L$ varies.
+
+Lift the witnessing element of $\Gal(N/L)$ to an
+element of $\Gal(\widetilde N/L)$. This is possible
+by the restriction map of Galois groups, and the lift
+fixes both $L$ and $K$. Effective Chebotarev over
+$\Q$ supplies an unramified rational prime of
+polynomial norm with that conjugacy class.
+Choose the prime upstairs giving the actual specified
+lift. Its restriction to $K$ has residue degree one
+(the element fixes $K$); its restriction to $L$
+also has residue degree one, so the place of $K$
+splits in the normal extension $L/K$.
+The restrictions of Frobenius then give precisely
+the witnessing class over $L$. Its rational prime
+avoids the genuinely ramified forbidden primes.
+
+If an additional rational prime is omitted, first
+find a witness as above. Only if this is the omitted
+prime, repeat after including that first bounded
+prime in the marked squarefree product, lifting
+the same witness element. The first bound controls
+the enlargement, so the second bound is again
+polynomial in $2R_B$. In this way the possibly huge
+size of an arbitrary omitted prime is never charged.
+\end{proof}
+
+For the fixed tensor format, the bounded local fields
+needed in this lemma can be constructed by
+\cite[Lemma 2.1]{Coh}, now for the restrictions.
+At any good place $w|v$ the full restricted spectra
+are obtained from the original data by raising roots
+to the residue degree $f(w/v)\le C_0$, then forming
+ordinary tensor spectra. The resulting coefficient
+degree bounds remain uniform. The same applies to
+the matrix-coefficient translate dimensions of the
+needed bounded-rank test functions and trace differences.
+
+\subsection{Computing the connected diagram}
+
+Suppose that the commutant of Lemma~\ref{comm}
+is available. Apply the coherent finite-ring search of
+\cite[Theorem 1.1]{Coh} over the known $L$.
+Use as a separating set all its good places over
+split degree-one places of $K$ below the bound of
+Lemma~\ref{splitprime} for the relevant translate
+dimension. All places above such a $v$ are included,
+since one particular place may witness a difference.
+Their full restriction spectra are read from the
+original polynomials. The finite search at each
+congruence depth is effective by bounded-degree
+number-field enumeration, and its uniqueness and
+termination follow from the same commutant constraint
+and compactness as in \cite{Coh}. The constants
+in the observation range do not depend on treating
+the actual changing $L$ as a fixed base.
+
+Additional targets at nonsplit good places use the
+ambient spectrum of $M$ at $v$ raised to $f(w/v)$.
+For places over reference characteristic two use a
+second actual reference realization at three and align
+on a common identifying set avoiding both.
+The exact retained-place transport of Theorem~\ref{diagram}
+supplies the compatibility of the restricted rows.
+Given these profiles, finite tensor multiplication
+tables are computed by comparing the actual product
+traces with candidate nonnegative multiplicity sums,
+on a separating set large enough for the ranks of
+those tests, not just for the individual rows.
+The output labels in the other realization are
+then the canonical ones proved above.
+
+These statements use supplied full ambient target
+polynomials. If only original first traces are
+supplied, their exact target-polynomial recovery
+uses the finite algebraic root-degree, denominator
+and absolute-value bounds of
+\cite[Corollary 3.1]{Coh}, or the unknown-selected-word
+variant \cite[Corollary 6.1]{Fields}, with their
+own explicit hypotheses. In the arbitrary original
+coefficient characteristic computation, omit that
+prime from its observation comparisons; the inferred
+fixed-reference exact target polynomials may then
+be used also on a reference alignment set. There
+is no inference of arbitrary exact target data merely
+from a small polynomial-field sample.
+
+\subsection{An effective one-place coefficient-field sample}
+
+For the full connected coefficient field of
+Theorem~\ref{diagram}, take the effective bounded
+character-generator layer for $A_\ell$ from
+\cite[Section 3]{Fields}. Its degree input now
+comes from the connected cocharacter-box and
+equation bound, so the chosen layers are uniformly
+bounded in the original arithmetic format.
+Using the coherent-row table of this layer and the
+finite comparison set above computes $F_L$ as the
+field generated by its first traces on that set.
+
+The generic one-place sample in the connected
+case of \cite[Section 4]{Fields} can be made
+effective by exactly the same class-function
+comparison. For every nontrivial field permutation
+choose one generating character on which it differs.
+The product of the finitely many character differences
+is nonzero on the connected group. It is a matrix
+coefficient of a tensor product of bounded-rank
+direct sums of the two compared genuine representations.
+The number of factors is bounded by $n!$ since the
+field group is a section of $S_n$. The local field
+bounds and translate-span dimensions depend only on
+the original finite generator layer. Apply
+Lemma~\ref{splitprime} to find a witness over a split
+degree-one place $v$ of $K$ of norm polynomial in
+$2R_B$. At this place the generating-row first traces
+already generate $F_L$. Once $F_L$ is computed one
+can search the finite observation range for such a
+place by testing equality of the generated fields.
+It is a sample for the actual field, not a finite
+list of the entire infinite representation category.
+
+In particular the effective observation bounds here
+do not involve the conductors of the movable
+odd-order markers. We have used a fixed regular
+Artin representation for the optional commutant
+calculation and a finite quotient for trace
+comparison, both controlled by the original data.
+No uniform computational time or congruence-depth
+bound is asserted. The exact across-coefficient
+target computations require (T$^+$); under (T)
+alone we retain the connected semiring/outer-action
+result on the dense marker locus, not that exact
+polynomial-output promise.
+
+\section{Scope of the transfer}
+
+The pure cuspidal inputs in this paper are classical
+conditional assumptions on the actual irreducibles of
+real tensor words with specified Artin factors over the
+original field. The reported formal $\GL_n$ reciprocity
+statement \cite{Gln} quantifies over coefficient
+comparisons and states actual cofinite automorphic
+matching, with separate exact local clauses. We do not
+verify those proofs or silently identify their
+formal parameters with classical ones.
+The distinction between cofinite (T) and all-good
+(T$^+$) matching is necessary in our argument.
+
+Our result obtains absolute Frobenius-compatible labels
+and their diagram. It neither gives a general
+automorphic base-change functor for $L/K$ nor proves
+a reciprocity statement for arbitrary new geometric
+objects over $L$. The phase-sector extraction at
+a nonsplit good prime uses actual conjugate Frobenius
+powers, not arbitrary ramified Weil elements.
+We make no analogous all-bad-place assertion from
+the Artin markers. The simultaneous arithmetic tensor
+decomposition and the connected geometric root datum
+also do not claim common integral lattices, ramified
+Weil--Deligne models or a prescribed global realization
+of the groups' rational inner forms.
+
+
+
+\par\medskip
+\noindent\textbf{Research snapshot and disclosure.}
+This research manuscript was prepared primarily using generative AI.
+It is provided for inspection and independent verification. It has not
+received human peer review. No priority claim, human authorship
+attestation, or unrestricted validity beyond the stated hypotheses
+is made. See the collection index for scope and related snapshots.
+\par\medskip
+\begin{thebibliography}{99}
+\footnotesize\raggedright\setlength{\itemsep}{2pt}
+\bibitem{Guidi} F.~Amadio Guidi,
+\href{https://doi.org/10.1007/s00029-021-00657-y}{Independence of
+algebraic monodromy groups in compatible systems},
+\emph{Selecta Math.} \textbf{27} (2021), article 66, Section 3.
+
+\bibitem{Cor} G.~Cornelissen, B.~de Smit, X.~Li, M.~Marcolli
+and H.~Smit,
+\href{https://d-nb.info/1176381474/34}{Characterization of global
+fields by Dirichlet $L$-series},
+\emph{Res. Number Theory} \textbf{5} (2019), article 7,
+Lemma 6.8, Proposition 9.1 and Section 10.
+
+\bibitem{Wang} S.~Wang,
+\href{https://arxiv.org/abs/1401.0389}{Grunwald--Wang theorem,
+an effective version}, arXiv:1401.0389, Theorem-Definition A
+and Section 2.
+
+\bibitem{JS} H.~Jacquet and J.~A.~Shalika,
+On Euler products and the classification of automorphic forms, I, II,
+\emph{Amer. J. Math.} \textbf{103} (1981), 499--558, 777--815.
+
+\bibitem{KLV} D.~Kazhdan, M.~Larsen and Y.~Varshavsky,
+\href{https://arxiv.org/abs/1006.3864}{The Tannakian formalism and
+the Langlands conjectures}, arXiv:1006.3864.
+
+\bibitem{Chin} C.~Chin,
+\href{https://arxiv.org/abs/math/0206147}{Independence of $\ell$ of
+monodromy groups}, arXiv:math/0206147.
+
+\bibitem{Common} Companion manuscript,
+\emph{A common denominator for anonymous Frobenius data},
+Sections 5--7.
+
+\bibitem{Coh} Companion manuscript,
+\emph{Coherent Frobenius profiles from one commutant dimension},
+Theorem 1.1, Section 2, Corollary 3.1, Lemma 4.1.
+
+\bibitem{Noisy} Companion manuscript,
+\emph{Noisy first traces of mixed-weight systems},
+Proposition 3.1 and Section 5.
+
+\bibitem{Gln} Anonymous,
+\href{https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean}{\texttt{Challenge.lean}},
+\texttt{constantterm/gln}, 9924a353b78b;
+\href{https://math.mit.edu/~drew/gln/challenge/Challenge.lean}{public
+statement mirror}, namespaces
+\texttt{ReciprocityAllWeights.GaloisAwayFromEll},
+\texttt{GaloisConjugates} and \texttt{LocalGlobalCompatibility}.
+
+\bibitem{LP} M.~Larsen and R.~Pink, On $\ell$-independence of
+algebraic monodromy groups in compatible systems of representations,
+\emph{Invent. Math.} \textbf{107} (1992), 603--636.
+
+\bibitem{Serre} J.-P.~Serre, Quelques applications du th\'eor\`eme
+de densit\'e de Chebotarev,
+\emph{Publ. Math. IHES} \textbf{54} (1981), 123--201.
+
+\bibitem{Fields} Companion manuscript,
+\emph{One coefficient field for every tensor depth},
+Theorem 1.1, Proposition 4.3 and Corollary 6.1.
+\end{thebibliography}
+\end{document}

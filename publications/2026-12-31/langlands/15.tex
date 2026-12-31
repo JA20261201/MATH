@@ -1,0 +1,1359 @@
+% Research snapshot, 31 December 2026.
+% Prepared primarily using generative AI for independent inspection.
+% Not human-peer-reviewed. No priority or human authorship attestation claim.
+% See INDEX.md for assumptions, overlap, and supersession status.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage[final]{microtype}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\ord}{\mathop{\mathrm{ord}}}
+\newcommand{\Tr}{\mathop{\mathrm{Tr}}}
+\newcommand{\rk}{\mathop{\mathrm{rank}}\nolimits_{\mathrm{CP},\Q}}
+\newcommand{\Gal}{\mathop{\mathrm{Gal}}}
+\newcommand{\Irr}{\mathop{\mathrm{Irr}}}
+\newcommand{\cp}{\operatorname{rank}_{\mathrm{CP}}}
+\title{\textbf{Local degree partitions and constrained tensor rank of fusion orders}\\[2pt]
+\large Cyclic Sylow subgroups, common coarsenings, and exact nonassociative separation}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study actual integral congruence representatives of multiplication in the ordinary complex representation ring of a finite group. For every prime with cyclic Sylow subgroup and every positive congruence precision, we classify the possible dimension partitions of the local generic Artin algebra. The classification allows nonreduced lifts, and every permissible partition is realized by an \emph{\'etale} lift. The description uses the actual integral \(p\)-regular section decomposition, a monogenic coordinate after unramified descent, and the Newton polygon of its precise root-valuation layers. A terminal quadratic merge is the only additional partition at a critical slope. Each permissible partition coarsens one canonical attainable finest partition. Across arbitrary prescribed mixtures of good and cyclic-Sylow primes this gives, by common coarsenings and integral basis approximation, the exact minimum rational ordinary tensor rank of every multilinear multiplication map under commutative associative unital lifting, even allowing nonreduced generic algebras. We also compute the sharp precision for universal preservation of the full local generic algebra type at cyclic Sylow primes. Finally, an independently developed four-set obstruction, proved here using a compound exterior-power argument and a chain form of Borsuk--Ulam, gives an exact ordinary rank lower bound for \emph{arbitrary} integral binary lifts of many residue products of fields. This produces a fixed-two-prime family with an exact linear gap between the associative and unrestricted minima. The assertions concern literal single-copy integral congruence, not border rank, and do not assert all-prime or all-format unrestricted rank classification.
+\end{abstract}
+
+\section{Problem and main statements}\label{sec:main}
+Let \(G\) be a finite group. Its ordinary representation ring
+\[
+ R(G)=\Z\{[\chi]:\chi\in\Irr(G)\}
+\]
+has the usual product of characters, with nonnegative integral structure
+constants in this distinguished basis. Its rank \(r\) is the number of
+conjugacy classes. We distinguish the trivial character, denoted \(1\).
+The binary multiplication tensor is the integral array of the coefficients
+of this product. For \(s\geq2\) the \(s\)-input multiplication tensor of an
+associative algebra is the array of \(s\)-fold products in its given basis.
+Its ordinary CP rank over an indicated field is the least number of
+decomposable multilinear tensors summing to it, with no symmetry required
+of the decomposition.
+
+Fix an integer \(N\geq2\). An \emph{associative lift} is a commutative
+associative unital algebra on the original free \(\Z\)-lattice, with binary
+structure constants congruent to those of \(R(G)\) modulo \(N\). We allow
+all such lifts, whether or not their generic algebras are semisimple.
+The constructions below have the original distinguished unit exactly.
+An \emph{unrestricted lift} of the binary tensor is any integral tensor
+in the same congruence class, without an associativity or unit condition.
+There is no height constraint. In particular arbitrary rational
+decompositions may have poles at primes dividing \(N\); integrality is
+required of the resulting tensor, not its individual factors.
+
+For a finite-dimensional commutative algebra over a field, its
+\emph{Artin dimension partition} is the multiset of dimensions of its
+local Artin factors. We count the full dimensions, including their
+nilpotent lengths, rather than just the degrees of residue fields.
+For an \'etale algebra this is the usual partition into field degrees.
+A partition \(\mu\) \emph{coarsens} a partition \(\lambda\) if its parts
+are obtained by taking sums of disjoint nonempty collections of parts of
+\(\lambda\), exhausting \(\lambda\). Equal-sized parts are regarded as
+distinct during such grouping.
+
+The finite-congruence perspective is motivated in part by arithmetic
+tensor geometry~\cite{ATG}. Here our input is the particularly rigid
+integral character ring of a finite group. All results are unconditional
+finite-group and arithmetic-algebra statements; no nonabelian
+reciprocity assumption is used.
+
+\subsection{The canonical local partition}
+Fix a rational prime \(p\) whose Sylow \(p\)-subgroup in \(G\) is cyclic,
+possibly trivial, and a positive precision \(\nu\). Partition the
+\(p\)-regular classes into orbits under \([s]\mapsto[s^p]\).
+For each orbit choose a representative \(s\), and let
+\[
+ \begin{split}
+ f&=\text{length of its orbit},\\
+ P_s&\in\operatorname{Syl}_p(C_G(s)),\qquad |P_s|=p^b,\\
+ t&=|N_{C_G(s)}(P_s)/C_{C_G(s)}(P_s)|.
+ \end{split}                                                    \tag{1}
+\]
+The parameters are independent of the representative. If \(b>0\),
+then \(t\mid p-1\); put
+\[
+ m_j=\frac{\varphi(p^j)}{t}\quad(1\le j\le b),\qquad
+ L_s=1+\sum_{j=1}^b m_j=1+\frac{p^b-1}{t}.                       \tag{2}
+\]
+When \(b=0\), this orbit contributes just the integer \(f\) to each
+partition below.
+
+\begin{definition}
+For \(b>0\) the \emph{canonical finest local partition} of this orbit is
+defined, first in units of \(f\), as follows.
+If \(\nu=1\) it consists of \(L_s\) ones.
+Otherwise write
+\[
+ k=\min(b,\nu-1),\qquad j=b-k+1,\qquad
+ T=1+\frac{p^{j-1}-1}{t}.
+\]
+Take the individual parts \(m_b,m_{b-1},\ldots,m_j\) and \(T\) copies
+of \(1\). Multiply all these parts by \(f\).
+Taking the union over all the \(p\)-regular orbits gives a partition
+\(\lambda_{p,\nu}^{\mathrm{fin}}\) of \(r\).
+\end{definition}
+
+In particular, for a good prime \(p\nmid |G|\), all \(b\) vanish. Then
+\(\lambda_{p,\nu}^{\mathrm{fin}}\) is independent of \(\nu\) and is
+exactly the cycle partition of the power permutation
+\([g]\mapsto[g^p]\) on all conjugacy classes.
+
+\begin{theorem}[Exact local dimension partitions]\label{thm:local}
+Let \(B_p\) be any unital commutative associative
+\(\Z_p\)-algebra on the original lattice, with multiplication
+congruent to \(R(G)\otimes\Z_p\) modulo \(p^\nu\).
+Its generic Artin dimension partitions are precisely the union of
+the following independent per-orbit choices from (1).
+\begin{enumerate}
+\item For \(b=0\) take the sole part \(f\). For \(b>0,\nu=1\) take
+any partition of \(L_s\) and multiply all its parts by \(f\).
+\item For \(b>0,\nu\ge2\), retain \(m_b,\ldots,m_j\) individually
+and take any partition of \(T\), then multiply all parts by \(f\).
+\item There is one extra alternative precisely if \(k=\nu-1\) and
+\(T=m_j\): replace the last part \(m_j\) and the entire tail by the
+single part \(2m_j\), retaining the preceding parts and multiplying
+by \(f\). The equality \(T=m_j\) occurs exactly for
+\(p=2\), or for odd \(p\) with \(j=1,t=p-1\).
+\end{enumerate}
+Every listed choice is attained by an actual local lift with
+\'etale generic algebra. Any permissible partition, even for a
+nonreduced generic lift, coarsens
+\(\lambda_{p,\nu}^{\mathrm{fin}}\).
+\end{theorem}
+
+The final sentence of the theorem is crucial: one need not optimize
+over a large family of low-precision choices when several primes are
+imposed simultaneously.
+
+\begin{theorem}[The global associative minimum]\label{thm:global}
+Assume that at every \(p\mid N\) dividing \(|G|\) the Sylow
+\(p\)-subgroup of \(G\) is cyclic. Put \(\nu_p=v_p(N)\), and set
+\[
+ b_*=\max_{\substack{\mu\text{ coarsens every}\\
+                 \lambda_{p,\nu_p}^{\mathrm{fin}},\ p\mid N}}
+             \ell(\mu),
+\]
+where \(\ell(\mu)\) is the number of parts.
+The possible \emph{number-field degree partitions} of the generic
+algebras of \'etale associative lifts are exactly these common
+coarsenings. Among all associative lifts, including those with
+nonreduced generic algebras, the minimum rational ordinary CP rank of
+the \(s\)-input multiplication tensor is
+\[
+                  s r-(s-1)b_*,\qquad s\geq2.                    \tag{3}
+\]
+It is attained by the same actual integral \'etale order for all
+\(s\). No local order is replaced by its maximal order during the
+construction.
+\end{theorem}
+
+A local dimension partition is weaker than the actual isomorphism
+type of the generic algebra. For cyclic Sylow groups we also have
+a separate sharp result at high precision.
+
+\begin{theorem}[Sharp full generic-type rigidity]\label{thm:rigidity}
+Let \(P\) be a nontrivial cyclic Sylow \(p\)-subgroup of \(G\) of
+order \(p^a\), and put \(t=|N_G(P)/C_G(P)|\).
+Every commutative associative unital local lift at precision
+\(p^\nu\) has generic algebra isomorphic to
+\(R(G)\otimes\Q_p\) if and only if
+\[
+                          \nu>a+\frac{t}{p-1}.                  \tag{4}
+\]
+The least positive integral precision is therefore \(a+1\) if
+\(t<p-1\), and \(a+2\) if \(t=p-1\).
+For a trivial Sylow subgroup it is \(1\).
+Necessity is sharp for each fixed \(G\), even if the competing
+generic algebra is required to be \'etale. The sufficiency assertion
+here is about the full generic type, not an isomorphism of integral
+orders at this precision.
+\end{theorem}
+
+The lower bound for unrestricted tensors requires a different
+argument, since the generic algebra may not even be defined.
+We state it in Section~\ref{sec:unrestricted}; it is not used in the
+proofs of Theorems~\ref{thm:local}--\ref{thm:rigidity}.
+
+\section{Actual local sections and an unramified coefficient ring}
+\label{sec:sections}
+We reproduce the integral ingredients, because an isomorphism of
+generic algebras alone would not suffice for the prescribed basis
+congruences.
+
+\subsection{Invariant orders}
+Let \(U/\Q_p\) be a finite unramified extension containing all
+prime-to-\(p\) roots of unity of orders dividing \(\exp G\). Write
+\(\mathcal O_U\) for its integer ring.
+For \(p\)-regular \(s\) use the notation (1), and put
+\(W_s=N_{C_G(s)}(P_s)/C_{C_G(s)}(P_s)\).
+For a finite abelian group \(P\), write \(\widehat P\) for its
+ordinary character group.
+
+The following section decomposition is a standard consequence of
+the character-ring restriction theory in Bonnaf\'e~\cite{Bonnafe}
+and Fritzsche~\cite{Fritzsche}. We give an integral proof over just
+the unramified coefficient ring that will be used in descent.
+\begin{lemma}\label{lem:order}
+If the Sylow \(p\)-subgroups of \(G\) are abelian, restriction of
+character functions gives an isomorphism of integral orders
+\[
+ R(G)\otimes\mathcal O_U\ \simeq\
+ \prod_{s\text{ p-regular class representatives}}
+       \mathcal O_U[\widehat P_s]^{W_s},\qquad
+ \chi\longmapsto\big(u\mapsto\chi(su)\big)_s.                     \tag{5}
+\]
+\end{lemma}
+\begin{proof}
+Every element of \(G\) has commuting prime-to-\(p\) and \(p\)-power
+parts. The classes with prime-to-\(p\) part conjugate to \(s\) are
+the \(C_G(s)\)-conjugacy classes of \(p\)-elements \(u\), via
+\(su\). Each may be taken in \(P_s\). Moreover fusion within an
+abelian Sylow \(P_s\) is controlled by its normalizer: if an element
+of \(C_G(s)\) takes \(u\in P_s\) to \(v\in P_s\), its conjugate of
+\(P_s\) and \(P_s\) itself are both Sylow subgroups of
+\(C_{C_G(s)}(v)\). Adjustment by an element centralizing \(v\)
+normalizes \(P_s\) and preserves the image \(v\).
+Thus the classes in the section correspond to \(W_s\)-orbits on
+\(P_s\). The order of \(W_s\) is prime to \(p\): \(P_s\) is Sylow
+in its normalizer and centralizes itself.
+
+Restriction of an ordinary representation to
+\(\langle s\rangle\times P_s\), followed by evaluation at \(s\),
+has coefficients in \(\mathcal O_U\) in the ordinary linear
+character basis of \(P_s\). Normalizer invariance makes these
+coefficients constant on dual orbits. This gives the actual
+integral algebra map (5), injective since all classes are reached.
+The number of dual and element orbits agrees: for a finite group of
+automorphisms of an abelian group \(P\), the fixed-character count
+and fixed-element count of each automorphism are equal, because
+\[
+ |\operatorname{Fix}_{\widehat P}(w)|
+ = |P/(w-1)P|=|\ker(w-1)|.
+\]
+Orbit counting proves the equality. Thus the two orders have equal
+rank and the injection is a generic isomorphism.
+
+For integrality of its inverse, use trace discriminants. Each class
+\(su\) in section \(s\) has centralizer \(p\)-part of order
+\(p^{b_s}=|P_s|\): it centralizes \(s,u\), and contains \(P_s\).
+For the usual character table \(E=(\chi(C))_{C,\chi}\),
+ordinary orthogonality gives
+\[
+ (\det E)^2=\pm\prod_C |C_G(C)| .
+\]
+Indeed the conjugated table permutes dual-character columns and
+weighted orthogonality supplies the product of centralizer
+orders. The trace Gram matrix for the split generic algebra in
+the character basis is \(E^{\mathsf t}E\). Hence its discriminant
+valuation is \(\sum_s b_s r_s\), with \(r_s\) the section size.
+
+For the invariant factor take orbit sums of dual characters
+\(f_i\), and representatives of element orbits \(u_j\).
+Writing \(A_{ji}=f_i(u_j)\), ordinary abelian orthogonality gives
+\[
+ A^* \operatorname{diag}_j(|W_su_j|) A
+       = |P_s|\operatorname{diag}_i(|W_s\widehat u_i|),
+\]
+where \(W_s\widehat u_i\) denotes the corresponding dual orbit.
+All orbit sizes are \(p\)-units. Conjugation permutes dual
+character orbits, so the trace discriminant of this invariant
+factor also has valuation \(b_s r_s\). The total discriminants
+of the two full lattices therefore have equal valuation. The
+discriminant changes by the square of the inclusion determinant,
+which must be a unit. The inclusion is an integral isomorphism.
+\end{proof}
+
+\subsection{One tame monogenic section}\label{sec:mono}
+Assume the Sylow subgroup is cyclic. In a nontrivial section
+write \(P=P_s\), \(b=\log_p|P|\), \(t=|W_s|\).
+The faithful action \(W_s\hookrightarrow\operatorname{Aut}(C_{p^b})\)
+reduces injectively to \((\Z/p)^\times\), because the kernel of
+reduction is a \(p\)-group. Hence \(t\mid p-1\).
+Let \(g\) generate \(\widehat P\), \(x=g-1\), and write
+\(w(x)=(1+x)^{a_w}-1\). Let
+\(\widetilde\lambda:W_s\to\mu_t\) be the Teichm\"uller lift of
+the faithful reduced character (using the action on \(\widehat P\)).
+Define the actual integral polynomial
+\[
+ y=\frac1t\sum_{w\in W_s}\widetilde\lambda(w)^{-1}w(x),
+ \qquad z=y^t.                                                  \tag{6}
+\]
+Reindexing gives \(w(y)=\widetilde\lambda(w)y\); its constant
+coefficient is zero and its linear coefficient is a unit.
+Modulo \(p\) the group algebra is \(k_U[x]/(x^{p^b})\);
+\(y\) gives a triangular coordinate change with invertible linear
+coefficient. Since \(t\) is a unit, averaging commutes with scalar
+reduction. Thus the invariant mod-\(p\) algebra has basis
+\(1,z,\ldots,z^{L_s-1}\) and relation \(z^{L_s}=0\).
+The same powers form an actual \(\mathcal O_U\)-basis by Nakayama.
+
+At the point \(u\in P\) of order \(p^j>1\) the value of \(x\)
+is a primitive \(p^j\)-th root minus \(1\), of valuation
+\(1/\varphi(p^j)\) when \(v(p)=1\). The unit linear term in
+(6) makes \(v(y(u))=v(x(u))\). Consequently
+\[
+                 v(z(u))=1/m_j.
+\]
+The action of \(W_s\) is free on nonidentity elements, since every
+nonidentity reduced automorphism has \(a_w-1\) a unit. There
+are exactly \(m_j\) points of this valuation in the invariant
+section. The identity point has \(z=0\).
+
+\subsection{Descent of an orbit, including nonsplit \texorpdfstring{\(p\)}{p}-regular fields}
+Each residual invariant factor in (5) is local, with nilpotent
+augmentation ideal and residue \(k_U\). On its augmentation
+character \(\chi\mapsto\chi(s)\bmod p\), unramified Frobenius
+acts by \(s\mapsto s^p\), and the distinct factors are exactly
+the primitive section idempotents. They therefore permute in
+the actual \(p\)-regular orbits. Lifting idempotents in the
+complete ring, orbit sums descend to \(\Z_p\). The corresponding
+blocks are local and have residual field \(k_f=\F_{p^f}\):
+after extending the residue field to \(k_U\) their semisimple
+quotient is the product of the \(f\) labelled copies of \(k_U\),
+permuted transitively by Frobenius. The nilpotent radical
+descends, and the quotient is finite \'etale. No assumption of
+complete splitting of the \(p\)-regular character field is made.
+
+Write \(A_s\) for one such local descended block. For a competing
+algebra \(B_p\) at precision \(p^\nu\), the actual original
+basis map \(B_p/p^\nu\simeq R(G)/p^\nu\) identifies the units
+and idempotents, so these orbit-block idempotents lift uniquely
+to \(B_p\) and the resulting corresponding blocks have the
+same ranks and same residual algebras. Let \(B_s\) denote one.
+
+There is a matched unramified coefficient ring \(\mathcal O_f\)
+in both \(A_s,B_s\), with degree \(f\) over \(\Z_p\). To see
+this directly, choose a primitive element of \(k_f\) and a
+monic integral lift of its irreducible polynomial. The root
+with prescribed residue lifts uniquely by Hensel in the two
+local rings: their Jacobson radical topologies agree with the
+\(p\)-adic topology by residual nilpotence, and the derivative
+is a unit. This gives an injective unramified scalar ring,
+and its two embeddings coincide modulo \(p^\nu\) under the
+given original-basis identification, by uniqueness of the
+simple-root lift over the nilpotent residual ideal. Each block
+is finite free over this DVR. On base-changing along one embedding
+\(\mathcal O_f\to\mathcal O_U\), the block is the single selected
+factor of (5); the \(f\) embeddings select the \(f\) orbit
+members. In particular its relative rank is \(L_s\) (or \(1\)
+if \(b=0\)).
+
+When \(b=0\) the unit already spans the rank-one block over
+\(\mathcal O_f\). For \(b>0\), faithful extension of scalars
+shows that \(A_s/p\) has cotangent dimension one at its
+nilpotent maximal ideal, and residue \(k_f\). A lift of a
+generator class in that maximal ideal modulo its square
+generates the entire local algebra: Nakayama gives a principal
+maximal ideal and nilpotence gives the spanning powers.
+Its powers through degree \(L_s-1\), including \(1\), lift to
+an actual \(\mathcal O_f\)-basis of \(A_s\).
+
+We choose the generator \(z_0\) with augmentation exactly zero.
+Indeed, after \(\mathcal O_U\) extension the evaluation at the
+identity \(p\)-element in the selected section is the scalar
+augmentation. Those evaluations on the \(f\) factors are
+Frobenius-compatible (conjugating representatives never changes
+the identity \(p\)-element), so descend to \(A_s\to\mathcal O_f\),
+restricting to the labelled scalar embedding. Subtract the
+augmentation of the chosen lift, which belongs to \(p\mathcal O_f\).
+In the section basis (6), its expression after extension to
+\(\mathcal O_U\) has constant zero and unit linear term. All
+computed valuations at nonidentity points thus remain exactly
+\(1/m_j\), including when this valuation is \(1\).
+
+We have obtained
+\[
+       A_s=\mathcal O_f[X]/(F(X)),\qquad
+       F\bmod p=X^{L_s},\quad F(0)=0,                            \tag{7}
+\]
+with a monic polynomial \(F\) in an actual power basis.
+For \(B_s\) lift the image of the same generator modulo
+\(p^\nu\). Its powers are again a basis, and its monic
+relation \(F'\) satisfies
+\[
+                         F'\equiv F\pmod{p^\nu}.                \tag{8}
+\]
+This follows either by its monic power relation in that basis
+or by its multiplication characteristic polynomial. Conversely,
+each such monic \(F'\) gives an actual algebra in the same
+power basis whose multiplication is congruent modulo \(p^\nu\).
+Taking products of blocks and returning by the actual
+\(\Z_p\)-unit basis transformation to the initial character
+basis preserves every required congruence. Theorem
+\ref{thm:local} has therefore been reduced to an exact polynomial
+calculation over the unramified DVR \(\mathcal O_f\).
+
+\section{All precisions in the cyclic sections}\label{sec:newton}
+
+\subsection{Exactly the retained Newton layers}
+Use \(v(p)=1\) throughout the unramified and ramified extensions.
+In a block with \(b>0\), the polynomial \(F\) in (7) has one root
+\(0\) and, for each \(1\le j\le b\), exactly \(m_j\) roots of
+valuation \(1/m_j\). Their nonzero layers in order of increasing
+valuation are \(b,b-1,\ldots,1\), with successive strictly
+increasing slopes. Put
+\[
+ M_h=\sum_{j=b-h+1}^b m_j\quad(0\le h\le b),\qquad M_0=0.
+\]
+In Newton coordinates \((\ell,v(a_{L_s-\ell}))\), where
+\(F(X)=\sum_i a_iX^i\), the vertices with finite height are exactly
+\((M_h,h)\). At those vertices the elementary symmetric coefficient
+has a unique minimum-valuation product: take all of the
+\(M_h\) roots of the strictly lowest valuations. Their sum of
+valuations is \(h\), and every other product has higher valuation.
+All other coefficient points lie on or above this polygon, by
+the corresponding lower bound on root-product valuations.
+Since the coefficient DVR is unramified, the coefficient valuations
+are integral.
+
+If \(\nu=1\), any monic polynomial with reduction \(X^{L_s}\)
+is permissible, and no nontrivial high layer is forced. Suppose
+\(\nu\ge2\), and keep the notation \(k,j,T\) from
+Theorem~\ref{thm:local}. The first \(k\) vertex heights are
+less than \(\nu\), so they remain exact in every \(F'\) satisfying
+(8). We must ensure that a far-left modified coefficient
+cannot skip one of these vertices.
+
+At vertex \(h\le k\) let its last layer be
+\(j_h=b-h+1\). The total remaining horizontal distance beyond
+this vertex is
+\[
+ T_h=L_s-M_h=1+\frac{p^{j_h-1}-1}{t}\le
+ m_{j_h}=\frac{(p-1)p^{j_h-1}}{t}.                              \tag{9}
+\]
+The inequality follows from
+\(t-1\le(p-2)p^{j_h-1}\).
+Every changed coefficient with a lower valuation after perturbation
+still has valuation at least \(\nu\), since (8) preserves all
+states of valuation less than \(\nu\).
+Thus the slope of any new chord from vertex \(h\) to such a point
+beyond the vertex is at least
+\((\nu-h)/T_h\ge1/m_{j_h}\).
+It is strictly greater than the preceding slope unless
+\(h=\nu-1\) and \(T_h=m_{j_h}\).
+Unaltered subsequent points obey the original strictly greater slopes,
+and new points before this vertex cannot lie below its preceding
+segments (a potentially changed point has valuation at least
+\(\nu>h\)). This checks all abscissae, not just adjacent candidates.
+
+The sole possible nonstrict case occurs at \(h=k=\nu-1\).
+Equality in (9) reads
+\((p-2)p^{j-1}=t-1\), which is exactly \(p=2,t=1\), or \(p>2,j=1,t=p-1\).
+All intermediate points beyond \(M_k\), having height at least \(\nu\)
+and horizontal distance less than \(m_j\), still lie strictly above
+the supporting line. Only the terminal coefficient at
+\(\ell=L_s=M_k+m_j\) can be collinear, and exactly when
+\(v(a'_0)=\nu\). If its valuation is greater than \(\nu\), including
+\(+\infty\), the last retained layer is unchanged. If
+\(v(a'_0)=\nu\), the last segment instead extends all the way to the
+constant term, with the same slope and doubled length \(2m_j\).
+All previous segments remain exact.
+
+By the Newton polygon theorem, each unmerged layer gives exactly
+\(m_j\) geometric roots of valuation \(1/m_j\), counted with
+multiplicity. Its roots must form a \emph{single irreducible field
+factor} of degree \(m_j\): any root's field has ramification index
+divisible by the denominator \(m_j\), so has at least that degree.
+Its conjugate roots account for the entire layer. In characteristic
+zero this factor is separable and occurs exactly once.
+It is totally ramified over \(\Q_{p^f}\), not merely a multiset of
+\(m_j\) unspecified roots. Any unmerged remaining tail has exactly
+\(T\) roots with strictly greater valuations (possibly infinity);
+its full Artin factor dimensions can only be a partition of \(T\).
+
+\subsection{The residual quadratic at the critical merge}
+Assume we are at the exceptional collinear end:
+\(k=\nu-1\), \(T=m=m_j\), \(v(a'_0)=\nu\). The last segment has
+degrees \(2m,m,0\) at heights \(k-1,k,k+1\), respectively.
+Set
+\[
+ R(Y)=A Y^2+B Y+C,\quad
+ A=\overline{p^{-(k-1)}a'_{2m}},\quad
+ B=\overline{p^{-k}a'_m},\quad
+ C=\overline{p^{-(k+1)}a'_0}.                                   \tag{10}
+\]
+All three residues in \(k_f\) are nonzero. The first two are
+fixed by the original congruence.
+For each root \(\alpha\) on this slope,
+\(\overline{\alpha^m/p}\ne0\) and satisfies \(R\), by substituting
+and dividing by \(p^{k+1}\). We need more than this root
+condition to determine actual local fields.
+
+Choose a finite splitting field also containing \(\tau\) with
+\(\tau^m=p\). Substitution \(X=\tau X_0\) and division by \(p^{k+1}\)
+gives a polynomial with integral coefficients and reduction
+\(R(X_0^m)\). Roots of \emph{lower} valuation than the terminal
+slope become \(\beta=\alpha/\tau\) with negative valuation.
+After absorbing constants, their factors
+\(1-X_0/\beta\) reduce to \(1\).
+The \(2m\) roots on this slope instead give unit values \(\beta\)
+and monic factors \(X_0-\beta\); no further roots occur.
+The overall scalar is a unit since the reduced constant in
+(10) is nonzero. Thus the reduced polynomial equals a nonzero
+scalar times the product of these \(2m\) linear factors, with
+multiplicities. Each simple residual root \(Y\) of \(R\) accounts
+for exactly \(m\) original roots: the roots of
+\(X_0^m-Y\) have total multiplicity \(m\), whether or not
+\(p\mid m\). Their \(Y=\overline{\alpha^m/p}\) is independent
+of \(\tau\) and has the intrinsic residual Galois action.
+
+If \(R\) splits into two distinct roots over \(k_f\), the two
+sets of \(m\) roots are separately Galois-stable. The denominator
+argument again forces each to be a single totally ramified
+degree-\(m\) field over \(\Q_{p^f}\).
+If \(R\) is irreducible, \(\alpha^m/p\) is integral in the
+field of any such \(\alpha\), and its residue has degree two
+over \(k_f\). The ramification index is divisible by \(m\)
+and residue degree by two, so the field has degree at least
+\(2m\). The entire merged layer is one irreducible field of
+relative degree \(2m\), with residue degree two and
+ramification index \(m\).
+
+A double residual root is possible only in odd characteristic
+since \(B\ne0\), and then \(T=m\) implies \(j=1,t=p-1,m=1\).
+The merged block has degree two; its full Artin dimension
+partition is either \((1,1)\) or \((2)\). In the latter case a
+quadratic field or a length-two local algebra could occur.
+The residual repeated root \emph{alone} does not determine
+this finer choice. At \(p=2\) no repeated-root issue occurs,
+even when \(m\) is highly divisible by \(2\).
+If also \(f=1\), the merged residual polynomial is necessarily
+the irreducible \(Y^2+Y+1\). Over larger residual fields
+it may split or remain irreducible according to the actual
+coefficient \(C\).
+
+The split alternative is already in the earlier tail list
+(take the last retained degree \(m\) and tail of degree \(m\)).
+Thus the only additional \emph{dimension} partition is a
+single degree \(2m\). Degrees over the original \(\Q_p\)
+are these degrees multiplied by \(f\), since \(\mathcal O_f\)
+was an actual scalar subring in the descended block. This
+establishes the necessity claimed in Theorem~\ref{thm:local}.
+
+\subsection{Realizing every listed partition in an \'etale algebra}
+For \(\nu=1\), choose any requested partition of \(L_s\).
+We may choose distinct monic irreducible polynomials of these
+degrees whose roots have sufficiently large positive valuation:
+choose primitive integral generators of finite extensions of
+the respective degrees, scale them by a sufficiently large
+power of \(p\), and translate or vary scales to distinguish
+polynomials even when the degrees repeat. Their product has
+all nonleading coefficients divisible by \(p\), as required.
+One can do so to any desired higher depth.
+
+For \(\nu\ge2\), truncate the original high part:
+\[
+                  G_0(X)=\sum_{i=T}^{L_s}a_i X^{i-T}.            \tag{11}
+\]
+It is monic, and its Newton polygon consists exactly of the first
+\(k\) high layers, since all their coefficient points are retained
+and the lower-degree points discarded. It is consequently a
+product of the \(k\) simple field factors of the listed degrees,
+with no other roots. All original coefficients \(i<T\)
+are divisible by \(p^\nu\): if \(k<b\), then \(k=\nu-1\)
+and their original polygon ordinates are \(>k\); if \(k=b\),
+then \(T=1\) and the original constant is zero.
+Choose a monic separable polynomial \(H_0(X)\) of degree \(T\)
+with the requested tail degree partition, all its roots of
+valuation \(>1/m_j\), and all nonleading coefficients divisible
+by \(p^\nu\), using the preceding scaled-root construction.
+Its roots are disjoint from those of \(G_0\), and
+\[
+                 F'=G_0H_0\equiv X^T G_0\equiv F\pmod{p^\nu}.
+\]
+Thus every ordinary alternative is realized by an \'etale
+generic lift. This does not require that the high fields in
+(11) have their original \emph{isomorphism types} at
+insufficient precision.
+
+For the additional merged alternative, take
+\(F'=F+c p^\nu\) with \(c\) a unit.
+In (10), the original constant was zero, so \(C\) can be any
+nonzero residue. Over odd \(k_f\), choose it so that
+\(B^2-4AC\) is a nonsquare; over characteristic two,
+normalize to \(Y^2+Y+C'\) and choose \(C'\) of nonzero
+absolute trace. Such a choice gives an irreducible quadratic
+and necessarily \(C\ne0\).
+The preceding factorization argument realizes a simple
+degree-\(2m\) field together with the other simple high fields.
+Finally use the matched actual scalar and power bases of
+Section~\ref{sec:sections} to restore the full original table.
+All listed alternatives are realized independently over the
+different orbit blocks, by genuine congruent orders.
+
+Every alternative is evidently a coarsening of the canonical
+one: merge tail ones as desired; in the extra case merge also
+the last high part with the \(T=m_j\) tail ones. The canonical
+one itself is attainable. This completes the proof of
+Theorem~\ref{thm:local}.
+
+\section{Exact generic algebra type at cyclic Sylow primes}
+\label{sec:rigidity}
+The degree partitions do not identify the individual fields.
+We now prove Theorem~\ref{thm:rigidity}, using the more refined
+geometric separation of evaluation characters. This is a
+generic-algebra statement, rather than an integral-order
+rigidity theorem.
+
+Choose a finite Galois splitting extension containing \(U\) and all
+needed roots of unity, with integer ring \(S\); use \(v(p)=1\)
+also on this extension. Write \(e_C\) for the geometric primitive
+idempotent indexed by a conjugacy class \(C\), and
+\[
+ D_C=\min\{v(c):0\ne c\in S,\ ce_C\in R(G)\otimes S\},\quad
+ \ell_{CC'}=\min_{x\in R(G)\otimes S} v(x(C)-x(C'))\;(C\ne C').
+\]
+For a singleton set the empty maximum is zero. Character
+orthogonality gives
+\[
+ e_C=\frac1{|C_G(C)|}\sum_{\chi\in\Irr(G)}
+                    \chi(C^{-1})[\chi].
+\]
+The trivial-character coefficient realizes the denominator, so
+\(D_C=v_p(|C_G(C)|)=b_s\) in its section.
+Different sections have separation exponent zero by (5).
+Inside a nontrivial section, all functions are polynomials in \(z\),
+so
+\(\ell_{CC'}=v(z(u)-z(v))\) for the distinct orbit representatives
+\(u,v\). In (6) the unit linear coefficient implies
+\[
+ v(y(u)-y(v))=v(x(u)-x(v))
+\]
+whenever \(u\ne v\): factor the difference of polynomials, and the
+remaining factor is a unit since both inputs have positive
+valuation. Equivariance gives
+\[
+ z(u)-z(v)=\prod_{w\in W_s}\big(y(u)-\widetilde\lambda(w)y(v)\big).
+\]
+Each nonzero factor has the valuation of the difference of two
+distinct \(p\)-power roots of unity, at most \(1/(p-1)\).
+Therefore \(\ell_{CC'}\le t_s/(p-1)\), and equality is attained
+between the identity orbit and an order-\(p\) orbit.
+In particular, if \(P\) is cyclic of order \(p^a>1\) and
+\(t=|N_G(P)/C_G(P)|\), the exact geometric bound is
+\[
+ H_0:=\max_C\big(D_C+\max_{C'\ne C}\ell_{CC'}\big)
+          =a+\frac{t}{p-1}.                                    \tag{12}
+\]
+Indeed the identity section has these parameters; any other
+section with \(b_s=a\) has its \(P_s\) conjugate to \(P\), and
+its automorphism group is a subgroup of the normalizer image
+of \(P\), hence \(t_s\le t\).
+Every section of lesser Sylow order contributes at most \(a\).
+For trivial \(P\), \(H_0=0\).
+
+\subsection{Sufficiency by regular traces and geometric matching}
+Let \(B\) be the original lattice endowed with any congruent
+associative commutative multiplication \(*\).
+We work over a valued algebraic closure initially.
+For each \(C\) choose \(b_C=c_C e_C\) integral in the original
+\(S\)-lattice, \(v(c_C)=D_C\).
+The new regular trace of \(b_C\) is congruent to \(c_C\)
+modulo \(p^\nu S\), since the multiplication operators have
+congruent entries. Its valuation is \(D_C\) if \(\nu>H_0\).
+Even if the generic algebra of \(B\) is nonreduced, its
+regular trace over the algebraic closure is the sum of the
+distinct geometric evaluations weighted by their positive
+integer local lengths: on each local algebra, multiplication
+has its residue scalar on the diagonal and a nilpotent
+remainder. Thus there exists at least one evaluation \(f_C\)
+of \(B\) with \(v(f_C(b_C))\le D_C\). All evaluations of
+lattice elements are integral, since that lattice is a finite
+integral algebra over the valuation ring.
+
+For any integral \(x\) in the original extended lattice,
+\[
+              b_C*x=x(C)b_C+p^\nu(\text{integral vector}),
+\]
+so the chosen evaluation satisfies
+\[
+                   v(f_C(x)-x(C))\ge\nu-D_C.                   \tag{13}
+\]
+One evaluation cannot be chosen for two different \(C,C'\):
+otherwise \(\ell_{CC'}\ge\min(\nu-D_C,\nu-D_{C'})\), contrary
+to (12) and \(\nu>H_0\). We have \(r\) disjoint nonempty
+sets of evaluations in an algebra of total dimension \(r\).
+Each set has exactly one, all local lengths are one, and the
+generic algebra is \'etale. The matching defined using these
+valuation inequalities is Galois-equivariant; the condition
+\(v(f(b_C))\le D_C\) is independent of the scalar of specified
+valuation and permutes along the classes. Thus it gives an
+isomorphism of the generic \(\Q_p\)-algebras by descent.
+We explicitly do not use integral interpolation to assert an
+integral isomorphism at this threshold.
+
+\subsection{Sharpness for every fixed group}
+Only the principal \(p\)-section is needed. Its idempotent
+descends over \(\Z_p\) regardless of splitting of the other
+sections, and its monogenic algebra from (6) is defined over
+\(\Z_p\).
+Let \(F(X)\) be its monic polynomial: root zero and
+\(m_j=\varphi(p^j)/t\) roots of valuation \(1/m_j\)
+for \(1\le j\le a\).
+The total valuation of all nonzero roots is \(a\).
+
+If \(t<p-1\), every nonzero root has valuation strictly less
+than one. Then \(F(pY)\) has all coefficients divisible by
+\(p^{a+1}\): the zero root contributes \(pY\) and extracting
+the other roots as constants gives total valuation at least \(a\).
+The perturbation \(F(X)+p^a\) is monic, reduces to a power of
+\(X\) modulo \(p\), but has no \(\Q_p\)-root. Such a root would
+be integral, reduce to zero, and have form \(pY\); its two
+summands then have unequal valuations. The original has the
+root zero, so the generic algebras differ.
+
+If \(t=p-1\), there is also exactly one root \(\alpha\) of
+valuation one from the order-\(p\) orbit; it lies in \(\Q_p\)
+because its orbit is unique. All other nonzero roots have
+valuation \(<1\) and total valuation \(a-1\).
+Writing \(F(X)=X(X-\alpha)g(X)\), the polynomial
+\(g(pY)/p^{a-1}\) is integral and reduces to a nonzero constant
+\(u\): replacing a root factor of valuation \(<1\) by \(pY\)
+strictly increases valuation, and coefficient valuations
+are integers. Thus
+\[
+ \frac{F(pY)}{p^{a+1}}\equiv
+     uY(Y-\overline{\alpha/p})\pmod p.
+\]
+Choose a unit \(c\in\Z_p\) making this reduced quadratic plus
+\(\overline c\) irreducible. For odd \(p\) choose a nonsquare
+discriminant; for \(p=2\) the reduction is \(Y^2+Y\), and add
+\(1\). Then \(F(X)+cp^{a+1}\) has no \(\Q_p\)-root,
+whereas \(F\) has two. This includes \(a=1\).
+In either case the prescribed congruence class of the additive
+constant allows avoiding the finitely many critical values
+\(-F(\beta)\), \(F'(\beta)=0\); hence the perturbed polynomial
+can be taken separable.
+
+Keep the complementary actual descended block unchanged.
+Perturbing the monic polynomial in its original local power
+basis preserves full multiplication congruence at the
+indicated precision, and returning to the literal character
+basis preserves it too. The number of \(\Q_p\)-valued
+characters of the generic algebra differs, so these
+perturbations prove sharpness for the given \(G\). All lower
+positive precisions fail as well. This proves
+Theorem~\ref{thm:rigidity}. For \(a=0\) the preceding trace
+argument already gives rigidity at every positive precision.
+
+Classical order-isomorphism theory provides the context for
+this calculation. Higman's theorem~\cite{Higman1959}
+uses depth of the order and its separability tensor; the
+commutative case is related to the trace-dual denominator,
+which in the representation ring is governed by the
+reciprocal-character invariant studied by Sambale~\cite{Sambale}.
+The geometric denominator mechanism is also present in
+Saito's dilatation bound~\cite{Saito}, Lemma 2.1.4.
+Our proof calculates the exact \emph{per-group} generic-type
+threshold using the geometric separation values in the
+actual cyclic-Sylow section orders, and provides the
+preceding-depth perturbation for each group. It neither
+asserts a new general order-isomorphism theorem nor claims
+integral rigidity at the improved generic threshold.
+
+\section{Global common coarsenings and actual rank realizations}
+\label{sec:global}
+We prove Theorem~\ref{thm:global}. Let \(B\) be any global
+associative lift. Decompose its finite-dimensional commutative
+generic algebra over \(\Q\) into \(q\) local Artin factors of
+dimensions \(d_1,\ldots,d_q\). On completion at a prescribed
+\(p\), each factor becomes a product of local Artin algebras
+whose full dimensions sum to \(d_i\). Therefore \((d_i)\) is
+a common coarsening of the completed partitions. By
+Theorem~\ref{thm:local}, each completed partition is itself a
+coarsening of \(\lambda_{p,\nu_p}^{\mathrm{fin}}\). In particular
+\(q\le b_*\). This argument includes nilpotents: we have used
+actual primitive idempotents and dimensions of the whole local
+Artin blocks rather than degrees of just the residue fields.
+
+Here is the usual unit-substitution proof of the corresponding
+multilinear rank bound, in the form needed for nonreduced
+algebras. It is a classical Alder--Strassen type argument
+(cf.~\cite{BMS}).
+The first-slot forms of a CP decomposition of the multiplication
+span the \(r\)-dimensional dual, by substituting units in the
+other slots. Choose a basis among these forms and its dual basis
+\(v_i\). At most \(q\) of the \(v_i\) suffice to project collectively
+nontrivially to the residue field of each local Artin factor.
+Their span contains a unit: in each factor the nonunits form its
+maximal ideal, and over the infinite field \(\Q\) a finite union
+of the corresponding proper linear subspaces does not cover the
+span. Substituting this unit annihilates at least \(r-q\) summands
+and gives the \((s-1)\)-input multiplication up to an invertible
+output multiplication-by-unit. Starting from \(R_1=r\), induction
+gives
+\[
+              R_s\ge R_{s-1}+r-q
+                    \ge sr-(s-1)q\ge sr-(s-1)b_* .             \tag{14}
+\]
+
+For realization take any common coarsening \(\mu=(d_i)\).
+For each \(p\mid N\) take a genuine \'etale local order
+\(B_p\) realizing \(\lambda_{p,\nu_p}^{\mathrm{fin}}\);
+group its actual local fields into the parts \(d_i\) as prescribed
+by the coarsening. A product of finite extensions of \(\Q_p\)
+of total degree \(d_i\) has a separable monic integral
+polynomial presenting its generic algebra: choose primitive
+integral generators of its factors, and translate them if
+necessary so that their minimal polynomials are distinct.
+Repeated isomorphism classes of local fields cause no
+obstruction. Sufficiently close polynomial coefficient
+approximations preserve the local generic type, by Hensel
+lifting in a common finite normal splitting extension: simple
+roots have disjoint prescribed sufficiently small balls, and
+the matched roots yield the same Galois set. Coefficientwise CRT,
+with Eisenstein at an auxiliary prime, produces one irreducible
+monic integral polynomial of degree \(d_i\) with all these
+local types. (Degree one is immediate.)
+Thus a global product \(D_\Q\) of number fields has the chosen
+degree partition and chosen completions at all prescribed primes.
+
+We must still realize an integral multiplication table in the
+\emph{original labelled basis}. Transport the \(r\) literal
+basis vectors of each \(B_p\) into \(D_\Q\otimes\Q_p\) using
+the chosen local algebra isomorphism, taking the distinguished
+unit exactly to \(1\). Weak approximation in the finite-dimensional
+rational vector space \(D_\Q\) gives one rational basis
+\(1,v_2,\ldots,v_r\) approximating these actual local vectors
+simultaneously. Choose approximation sufficiently fine that
+the multiplication coefficients in this basis are all
+\(p\)-integral and have the prescribed residues modulo
+\(p^{\nu_p}\). This is legitimate because structure constants
+are rational functions of the invertible basis matrix,
+continuous at each given local basis; its determinant need
+\emph{not} be a \(p\)-unit relative to a maximal order. Thus no
+maximal-order assumption at the wild primes is hidden.
+
+Let \(D\) be a common positive integer denominator of the
+resulting rational coefficients, coprime to \(N\) since they
+are integral at all its primes. Choose \(h\) with
+\(D\mid h\), \(h\equiv1\pmod N\) by CRT. In the basis
+\[
+                       1,hv_2,\ldots,hv_r                      \tag{15}
+\]
+the coefficients of a product of two nonidentity basis
+vectors are multiplied by \(h^2\) in the identity coordinate
+and by \(h\) in every other coordinate. They are integral
+and their prescribed residues unchanged. Products with
+the unit remain exact. This gives a true associative integral
+lift in the original character labels, including at wild
+primes where the local order was not maximal.
+
+For a field of degree \(d\) over an infinite field, polynomial
+evaluation and interpolation give the \(s\)-input multiplication
+tensor rank at most \(s(d-1)+1\): represent elements by
+polynomials of degree \(<d\), evaluate at that many distinct
+points, multiply pointwise, interpolate, and reduce the product
+modulo the defining polynomial. Summing algorithms for the
+field factors of \(D_\Q\) gives \(sr-(s-1)\ell(\mu)\).
+Together with (14), choosing \(\mu\) of maximum length proves
+(3), attained by the same order for every arity.
+All common coarsenings have been realized, and necessity for
+\'etale lifts was already proved. Merging parts of a longest
+common coarsening also shows that the \'etale ranks are
+exactly
+\(\{sr-(s-1)b:1\le b\le b_*\}\).
+We do not assert this list exhausts ranks of the nonreduced
+lifts.
+
+\section{Unrestricted binary lifts: a four-set obstruction}
+\label{sec:unrestricted}
+For unrestricted lifts the semisimple-algebra rank formula is not
+a lower bound: the new tensor may fail associativity or even
+commutativity. The following independently developed four-set
+argument, reproduced in full from its accompanying proof note
+\cite{FourSet}, provides a genuine lower bound that also
+permits arbitrary poles in decompositions. Its topological
+ingredient is classical Borsuk--Ulam~\cite{Borsuk}.
+
+\begin{theorem}[Four-set obstruction]\label{thm:four}
+Let an integral binary tensor reduce modulo \(p\) to multiplication
+in a product of finite fields
+\[
+ A=\prod_{i=1}^b\F_{p^{d_i}},\qquad \sum_i d_i=r .
+\]
+If its ordinary CP rank over \(\Q_p\) is less than \(2r-b\),
+then there are four pairwise disjoint nonempty collections of parts
+\(C_1,C_2,C_3,P\), for which, writing \(k\) for their total
+number of parts and \(w(D)=\sum_{i\in D}d_i\),
+\[
+ \min\{w(C_1),w(C_2),w(C_3),w(P)\}
+                 \ \ge\ \left\lceil\frac{k+1}{2}\right\rceil .  \tag{16}
+\]
+Unused parts are permitted. This is a necessary condition for
+improving on local interpolation length, not a sufficient condition.
+\end{theorem}
+
+\subsection{Saturated kernels and compound exterior products}
+If \(b=r\), the residual identity slice already has rank \(r\).
+Otherwise, assume a decomposition padded to \(R=2r-b-1\)
+terms. Use an integral invertible lift of the residue trace
+pairing to turn the output into a third input; the residual
+trilinear tensor is
+\[
+                  (x,y,z)\longmapsto\Tr_{A/\F_p}(xyz).
+\]
+Write \(f_{aj}\) for the \(\Q_p\)-linear form in mode
+\(a\in\{1,2,3\}\) of the \(j\)-th rank-one term. If
+\(D\subseteq[R]\), intersect \(\bigcap_{j\in D}\ker f_{aj}\)
+with the original \(\Z_p^r\) and reduce modulo \(p\), obtaining
+\(X_a(D)\). The intersection lattice is saturated, hence a
+direct summand; \(\dim X_a(D)\ge r-|D|\).
+These spaces decrease with \(D\).
+Let \(S_a(D)\) be the set of residue field components on
+which \(X_a(D)\) projects nontrivially, and write
+\(U(D)=\bigcup_a S_a(D)\).
+
+For distinct modes and complementary term sets we have
+\[
+                   S_a(D)\cap S_c(D^c)=\varnothing
+                        \quad(a\ne c).                          \tag{17}
+\]
+Indeed vectors lifted from the two rational kernels annihilate
+all CP terms between them. In the residue requirement this
+annihilates the product of the two vectors, by the perfect
+trace pairing in the third leg. If both projections on the
+same field were nonzero for some vectors, their product in
+that field could not vanish. The lifts need not make
+individual CP forms integral.
+
+The second constraint is stronger than any one contraction:
+\[
+                         w(U(D))\le R-|D|.                       \tag{18}
+\]
+Choose actual generic lifted vectors from each kernel, with
+independent indeterminates multiplying lattice basis vectors.
+Over the residue rational-function field each field factor
+remains a field, and a generic vector has nonzero projection
+at every component in its support (the relevant norm
+polynomial is nonzero since it is nonzero on some original
+vector there). The three contractions \(M_a\), matrices on
+the other two modes, thus have residual block-diagonal forms
+with precisely these invertible blocks.
+
+Partition the union of supported fields among the three
+contractions, allocating each field to a mode in which it
+is supported, for example the first such mode. Let \(e_a\)
+be the total dimension allocated to mode \(a\). Take the
+\(e_a\)-th compound matrix of each \(M_a\), an element of the
+two exterior powers on the remaining legs, and wedge the
+two incident exterior factors at each of the three legs.
+The resulting tensor is nonzero in reduction.
+In block bases choose in leg \(a\) all indices of the fields
+allocated to the other two contractions. A field allocated
+to contraction \(a\) has no indices in leg \(a\), so block
+diagonality forces it to contribute only to \(M_a\).
+All selected fields then contribute their full invertible
+determinant, a nonzero product up to a sign. There is no
+cross-allocation cancellation in this coordinate.
+This argument uses compound minors, not exterior powers divided by
+factorials, so it applies also at residue characteristic two.
+
+Over \(\Q_p\) each contraction uses terms outside \(D\).
+The minor expansion of a sum of rank-one matrices chooses
+distinct indices within any compound matrix. Repeating an
+index across two compounds wedges the same form with itself
+on their common leg and vanishes. Nonvanishing consequently
+requires \(e_1+e_2+e_3=w(U(D))\) distinct surviving terms
+outside \(D\), proving (18).
+
+\subsection{An odd chain lemma with skipped-vertex control}
+We spell out the finite combinatorial step: merely counting
+the size of a minimal zero simplex would not suffice.
+
+\begin{lemma}\label{lem:chain}
+Let \(h:2^{[R]}\to\Q^b\) satisfy \(h(D^c)=-h(D)\).
+There exists a strictly increasing chain (a single vertex
+is allowed) with endpoints \(I\subseteq J\) and a convex
+combination, all of whose included coefficients are positive,
+of its \(h\)-values equal to zero, such that
+\[
+ |J\setminus I|+|Z|\le b,\qquad
+ Z=\{i:h_i(D)=0\text{ for every }I\subseteq D\subseteq J\}.
+                                                                    \tag{19}
+\]
+\end{lemma}
+\begin{proof}
+Identify subsets with cube vertices and interpolate \(h\)
+affinely using the standard triangulation by nested chains.
+The continuous map \(\bar h\) so obtained satisfies
+\(\bar h(1-x)=-\bar h(x)\) since complementation reverses chains.
+Choose real matrices \(L,G\) with \(b+1\) columns and
+respectively \(R,b\) rows, whose combined entries are
+algebraically independent over \(\Q\).
+We use the following generic property: for every row set
+\(M\) of \(L\), row set \(Z\) of \(G\) and rational linear
+subspace \(V\subset\mathbb R^Z\), the equations
+\[
+              L_M y=0,\qquad G_Zy\in V
+\]
+have rank \(\min(b+1,|M|+|Z|-\dim V)\).
+Indeed a rational quotient map by \(V\) of full rank
+reduces this to ordinary matrix rank. A maximal minor
+can be made nonzero by freely choosing the entries of the
+two matrices, so it is a nonzero rational polynomial.
+Algebraic independence secures its nonvanishing.
+
+For each positive integer \(n\) and \(y\in S^b\), define
+\[
+ x_j(y)=\max(0,\min(1,(1+n(Ly)_j)/2)).
+\]
+Then \(y\mapsto\bar h(x(y))+Gy/n\) is a continuous odd
+map \(S^b\to\mathbb R^b\), hence has a zero \(y_n\) by
+Borsuk--Ulam. Pass to a subsequence such that \(y_n\to y\in S^b\),
+the set \(M\) of strictly interior cube coordinates is
+constant, the fixed boundary coordinates are constant,
+and one maximal chain simplex of that face contains all the
+chosen \(x(y_n)\). There are finitely many such choices.
+The full chain has \(|M|+1\) vertices, adding one
+coordinate at each step. Take a further subsequence so
+all barycentric weights converge. Retain the vertices of
+positive limiting weight; their combination of \(h\)-values
+is zero. Let \(I,J\) be their first and last vertices.
+For each interior coordinate
+\(|(Ly_n)_j|<1/n\), so \(L_M y=0\).
+
+Put \(l=|J\setminus I|\). On the full chain there are
+exactly \(|M|-l\) vertices outside the interval \([I,J]\).
+For the specified \(Z\), let \(V\) be the span of the
+\(h\)-values of these outside vertices, restricted to \(Z\).
+It is rational, of dimension at most \(|M|-l\), and all
+intervening vertices have zero restriction to \(Z\).
+The \emph{exact perturbed} equation gives
+\(G_Zy_n\in V\): even skipped vertices inside the interval
+have zero restriction, so they do not affect this assertion.
+Hence \(G_Zy\in V\).
+The generic rank property and \(y\ne0\) imply
+\[
+ b\ge |M|+|Z|-\dim V\ge l+|Z|,
+\]
+as required.
+\end{proof}
+
+\subsection{The four disjoint field collections}
+Apply Lemma~\ref{lem:chain} with
+\[
+ n_i(D)=\#\{a:i\in S_a(D)\},\qquad
+ h_i(D)=n_i(D)-n_i(D^c).
+\]
+The functions \(n_i\) decrease under inclusion. For the endpoints
+of the positive zero combination we claim
+\[
+             E=U(I)=U(J^c),\qquad
+             C=U(J)=U(I^c)\subseteq E.                          \tag{20}
+\]
+If \(i\) were present in \(U(I)\) and absent in \(U(J^c)\),
+then \(h_i\) would be nonnegative along the chain and
+strictly positive at its first included vertex, contradicting
+the positive zero combination. Reverse and complement to
+get the converse, proving the first equality.
+If \(i\in U(J)\), it belongs also to \(U(J^c)\) by the first
+equality and monotonicity. By (17) it appears on both sides
+of \(J\) in precisely one same mode. Along the chain the
+direct count is at least one and the complementary count at
+most one. Positivity of all included weights forces equality
+at all included vertices, in particular \(I\); monotonicity
+then gives this same exclusive mode on \emph{every} subset
+of the interval \([I,J]\), direct and complementary.
+Thus \(i\in U(I^c)\). Reverse and complement for the converse,
+proving (20).
+
+Split \(C\) into \(C_1,C_2,C_3\) according to that exclusive
+mode; take \(P\) to be the complement of \(E\) among the
+field components. Coordinates in \(C\cup P\) vanish
+identically on the interval: those in \(C\) have identical
+exclusive counts on both sides, those in \(P\) have neither.
+Hence if \(k=|C|+|P|\), (19) gives \(l+k\le b\).
+Put \(x=r-|J|\), \(y=r-|I^c|\); the padding choice gives
+\[
+          x+y=2r-R-l=b+1-l\ge k+1 .
+\]
+For each mode \(a\), at \(J\) and \(I^c\) the kernel dimension
+bounds give \(w(C_a)\ge\max(x,y)\).
+At \(I\) and \(J^c\), (18) gives
+\(w(E)\le\min(|I^c|,|J|)=r-\max(x,y)\);
+therefore \(w(P)\ge\max(x,y)\).
+All four disjoint weights are at least
+\(\lceil (k+1)/2\rceil>0\).
+This is (16) and proves Theorem~\ref{thm:four}.
+
+\begin{corollary}\label{cor:quadratic}
+A local unrestricted binary lift of residue multiplication
+has rank at least \(2r-b\) if all residue degrees are at most two.
+The same conclusion holds if at most one degree is three and
+all others are at most two, if \(b<4\), or for the partition
+\((4,4,4,1,1,1)\).
+\end{corollary}
+\begin{proof}
+In the first case the sum of the four weights is at most
+\(2k\), in the second at most \(2k+1\), whereas (16) requires
+at least \(2k+2\). With fewer than four parts no such sets
+exist. For the last partition one of four disjoint sets
+contains only singletons; its weight is at most
+\(\min(3,k-3)<\lceil(k+1)/2\rceil\) for \(4\le k\le6\).
+\end{proof}
+
+\section{Unrestricted upper bounds and exact linear separation}
+\label{sec:gap}
+Let \(U_s\) be the unrestricted minimum rational CP rank for the
+integral congruence problem on the original \(s\)-input fusion
+tensor. The following construction is useful even without a
+general unrestricted lower bound. At every prescribed prime
+choose the actual \'etale local lift for
+\(\lambda_{p,\nu_p}^{\mathrm{fin}}\), with arbitrary choices
+of its field types as furnished in the proof. If \(b_p\) is
+the number of its field factors, there is an evaluation and
+interpolation CP algorithm over \(\Q_p\) of length
+\(sr-(s-1)b_p\). Put \(b_0=\min_{p\mid N} b_p\).
+Padding with zero terms gives one common length
+\(sr-(s-1)b_0\). Approximate all individual factors
+simultaneously over \(\Q\), as closely as needed
+by weak approximation. Their sum is integral at each
+prescribed prime and congruent to the original \(s\)-input
+table: tensor coefficients are continuous polynomial
+functions of the factors, even when individual local factors
+have poles. A common denominator of the resulting tensor
+entries is coprime to \(N\); multiplying by a nonzero integer
+divisible by that denominator and congruent to \(1\) modulo
+\(N\) clears denominators and preserves its original residues
+and CP length. Thus
+\[
+                      U_s\le sr-(s-1)b_0.                       \tag{21}
+\]
+Associativity was not imposed on this construction.
+
+For binary tensors, if desired, the same upper bound is
+attainable with commutativity and the distinguished unit exact.
+Choose the local interpolation algorithms symmetric in their
+two input forms, and keep those forms equal when approximating.
+The resulting rational symmetric map \(T\) has
+\(L(x)=T(1,x)\equiv x\pmod{p^{\nu_p}}\) at the prescribed primes,
+so \(L\) is invertible over \(\Q\) and \(L^{-1}T\) has the
+exact two-sided unit. It still has the required residues
+and CP length, since the inverse output transformation is
+a rational isomorphism integral at each prescribed prime.
+Now apply a basis pullback with diagonal matrix
+\(\operatorname{diag}(1,h,\ldots,h)\), where \(h\equiv1\pmod N\)
+is divisible by the common denominator of the new coefficients.
+As in (15), this clears the denominators on nonidentity
+products while keeping the unit and all residues exact.
+This does not impose associativity.
+
+\subsection{An exact fixed-two-prime family}
+Consider
+\[
+ G=C_9\times C_3^k,\qquad m=3^k,\quad r=9m,\qquad N=17\cdot13.
+\]
+Both primes are good. At \(17\) the power permutation is inversion
+on this odd-order group, and at \(13\) it has order three on
+the elements of order \(9\), fixing the elements of order
+at most \(3\). Hence the local partitions are exactly
+\[
+ \lambda_{17}=(1,2^{(9m-1)/2}),\qquad
+ \lambda_{13}=(1^{3m},3^{2m}).                                  \tag{22}
+\]
+A common coarsening can have only one odd final part, by the
+first partition. Every even part of a coarsening of the second
+partition consumes an even number of its original odd parts,
+at least two; the one odd part consumes at least one.
+Thus its number of parts is at most \((5m+1)/2\).
+This is attainable: leave one singleton and pair all the
+remaining parts of the second partition into even blocks;
+the first partition groups its twos to realize each of these
+even blocks. Consequently
+\[
+           b_*=\frac{5m+1}{2},\qquad b_0=\frac{9m+1}{2}.
+\]
+The associative minimum from Theorem~\ref{thm:global} for
+binary multiplication is \((31m-1)/2\).
+At \(17\), all residue degrees are at most two,
+so Corollary~\ref{cor:quadratic} gives
+\(U_2\ge 2r-(9m+1)/2=(27m-1)/2\): rational rank cannot
+be smaller than \(\Q_{17}\)-rank.
+The global upper (21) matches this lower exactly.
+We obtain the exact linear separation
+\[
+ \boxed{\
+  R_{\mathrm{assoc},2}^{\min}=\frac{31m-1}{2},\qquad
+  U_2=\frac{27m-1}{2},\qquad
+  R_{\mathrm{assoc},2}^{\min}-U_2=2m=\frac{2r}{9}.\
+ }                                                               \tag{23}
+\]
+The unrestricted minimum here can be achieved by a commutative
+binary operation with the original two-sided unit, so it is
+specifically the missing associative structure that helps.
+The same statements hold with arbitrary prescribed positive
+powers of these two fixed primes, as good-prime local types and
+the constructions do not depend on those powers.
+This is a growing family, not an assertion about a numerical
+search over individual tensors.
+
+For comparison, other good-prime examples directly covered by
+the same obstruction are \(C_7\) at primes \(2,13\) and
+\(C_{15}\) at primes \(7,29\): their local partitions are
+\((1,3,3),(1,2,2,2)\) and
+\((1,1,1,4,4,4),(1,2,2,2,2,2,2,2)\), respectively.
+At the prime with the smaller number of factors the four-set
+obstruction is impossible, respectively by having only three
+parts or by Corollary~\ref{cor:quadratic}.
+This gives unrestricted minima \(11\) and \(24\), whereas
+the common-coarsening minima are \(12\) and \(25\).
+For \(C_7\) the maximum common coarsening is \((1,6)\);
+for \(C_{15}\) it is \((1,2,4,4,4)\).
+The upper bound for the number of parts in the latter follows
+because at most one odd block is allowed by the second
+partition, and the three singleton parts of the first cannot
+remain in separate odd blocks.
+We do not claim the four-set argument is decisive on every
+partition, including growing families of many quartic factors.
+
+\section{Prior scope and limits}
+The long-product recognition theorem of Collier~\cite{Collier},
+Theorem 1.1, relates exact tensor restrictions and Laurent tests
+to subalgebras and special fibers of full orders. That theorem
+recognizes algebra simulation at sufficiently large product length;
+it does not classify ordinary CP rank of actual same-lattice
+integral representatives at prescribed finite prime-power depths.
+The representation-theoretic ingredients in our proof
+are the classical character-table orthogonality,
+\(p\)-regular section and Sylow restriction results
+of Bonnaf\'e~\cite{Bonnafe} and Fritzsche~\cite{Fritzsche},
+and the usual multiplication rank of field products
+(Alder--Strassen and its multilinear counterpart~\cite{BMS}).
+Our actual unramified descent and monogenic coordinate are
+the integral setting for applying classical Newton polygons,
+not a new Newton polygon theory. The arithmetic point is the
+\emph{exact all-depth} Artin dimension partitions compatible
+with the original same-lattice multiplication table, their
+realization by \'etale local orders, and their simultaneous
+global realization in a literal integer basis. The critical
+quadratic end of the Newton polygon is treated by its true
+residue and ramification degrees, not by counting geometric
+roots as field factors. The sharper generic-type threshold
+in Theorem~\ref{thm:rigidity} differs from general
+order-isomorphism bounds of Higman~\cite{Higman1959},
+and does not claim integral rigidity at that threshold.
+The good-prime portion is a special case of the same
+common-coarsening argument.
+
+The nonassociative lower bound is the independent four-set
+argument in the accompanying proof note~\cite{FourSet}, with
+classical Borsuk--Ulam as its finite combinatorial input.
+Our use of it is restricted to necessary conditions and to
+partitions where those conditions are impossible. It is not
+a general sufficient criterion and does not settle all
+unrestricted arithmetic tensor ranks.
+We make no claim of global priority for the classical
+ingredients or of a polynomial-time algorithm for the finite
+coarsening problem. The new claims are specifically the
+combined actual congruence classifications and separation
+statements proved above.
+
+
+\par\medskip
+\noindent\textbf{Research snapshot and disclosure.}
+This research manuscript was prepared primarily using generative AI.
+It is provided for inspection and independent verification. It has not
+received human peer review. No priority claim, human authorship
+attestation, or unrestricted validity beyond the stated hypotheses
+is made. See the collection index for scope and related snapshots.
+\par\medskip
+\begin{thebibliography}{99}
+\bibitem{ATG}
+OpenAI,
+\emph{Arithmetic tensor geometry}, revised archive of
+11 December 2026 (text dated 9 December 2026).
+\url{https://mathcommunity.github.io/oai-math-revised/papers/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}.
+
+\bibitem{Bonnafe}
+C. Bonnaf\'e,
+On the character ring of a finite group,
+\emph{Publ. Math. Besan\c{c}on Alg\`ebre Th\'eorie Nombres}
+(2006), 5--23, especially \S2, Theorems 3.4--3.5,
+Corollary 3.7 and Example 3.8.
+\url{https://www.numdam.org/item/PMB_2006____5_0.pdf}.
+
+\bibitem{Fritzsche}
+T. Fritzsche, The representation type of the character ring,
+\emph{Int. Electron. J. Algebra} \textbf{23} (2018), 47--114,
+especially Lemma 2.7, Remark 2.8 and \S4.
+\href{https://doi.org/10.24330/ieja.373645}{doi:10.24330/ieja.373645}.
+
+\bibitem{BMS}
+M. Bl\"aser, H. Mayer and D. Shringi,
+On the multilinear complexity of associative algebras,
+\emph{40th International Symposium on Theoretical Aspects of
+Computer Science (STACS 2023)}, LIPIcs, Article 12,
+especially Theorems 8 and 19.
+\href{https://doi.org/10.4230/LIPIcs.STACS.2023.12}{doi:10.4230/LIPIcs.STACS.2023.12}.
+
+\bibitem{Collier}
+M. Collier, What one long multiplication tensor determines,
+Hexagon 2612.12620v1 (30 December 2026), Theorem 1.1.
+\url{https://hexagonmath.org/pdf/2612.12620v1}.
+
+\bibitem{Higman1955}
+D. G. Higman, On orders in separable algebras,
+\emph{Canad. J. Math.} \textbf{7} (1955), 509--515.
+\href{https://doi.org/10.4153/CJM-1955-053-1}{doi:10.4153/CJM-1955-053-1}.
+
+\bibitem{Higman1959}
+D. G. Higman, On isomorphisms of orders,
+\emph{Michigan Math. J.} \textbf{6} (1959), 255--257.
+\href{https://doi.org/10.1307/mmj/1028998231}{doi:10.1307/mmj/1028998231}.
+
+\bibitem{Eisele}
+F. Eisele, The Picard group of an order and K\"ulshammer reduction,
+\emph{Algebr. Represent. Theory} \textbf{24} (2021), 505--518,
+Definition 3.1 and Lemma 3.4.
+\href{https://doi.org/10.1007/s10468-020-09957-x}{doi:10.1007/s10468-020-09957-x}.
+
+\bibitem{Saito}
+T. Saito, Ramification groups of coverings and valuations,
+\emph{Tunisian J. Math.} \textbf{1} (2019), 373--426,
+Lemma 2.1.4.
+\href{https://doi.org/10.2140/tunis.2019.1.373}{doi:10.2140/tunis.2019.1.373}.
+
+\bibitem{Sambale}
+B. Sambale, The reciprocal character of the conjugation action,
+\emph{Publ. Math. Debrecen} \textbf{99} (2021), 243--260,
+Proposition 8, Theorem 7.
+\url{https://arxiv.org/abs/2003.06150}.
+
+\bibitem{Borsuk}
+K. Borsuk, Drei S\"atze \"uber die \(n\)-dimensionale
+euklidische Sph\"are,
+\emph{Fund. Math.} \textbf{20} (1933), 177--190.
+
+\bibitem{FourSet}
+\emph{A lower bound for arbitrary lifts, including poles},
+independently developed accompanying research-note proof,
+Section 6 (2026), an accompanying research note, not a published source. Section~\ref{sec:unrestricted}
+reproduces the complete argument, including the chain-endpoint
+correction.
+\end{thebibliography}
+
+\end{document}

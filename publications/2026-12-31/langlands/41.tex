@@ -1,0 +1,541 @@
+% Research snapshot, 31 December 2026.
+% Prepared primarily using generative AI for independent inspection.
+% Not human-peer-reviewed. No priority or human authorship attestation claim.
+% See INDEX.md for assumptions, overlap, and supersession status.
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=26mm,top=26mm,bottom=26mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr}
+\definecolor{ink}{RGB}{25,62,80}
+\definecolor{linkblue}{RGB}{13,83,111}
+\usepackage[colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue,
+ pdftitle={Invisible extension classes in all-open representation diagrams},pdfauthor={}]{hyperref}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\parskip}{1.5pt}
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Invisible extension classes}}
+\fancyhead[R]{\small\color{ink}Working paper \enspace / \enspace \thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\qbar}{\overline{\Q}}
+\newcommand{\QCM}{\Q^{\mathrm{CM}}}
+\newcommand{\Fr}{\mathrm{Fr}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Gal}{\mathrm{Gal}}
+\newcommand{\Nm}{\mathrm N}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\HT}{\mathrm{HT}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\Rep}{\operatorname{Rep}}
+\newcommand{\RR}{\mathsf R}
+\newcommand{\Arch}{\mathsf H}
+\newcommand{\MT}{\mathsf T}
+\newcommand{\cW}{\mathcal W}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\small\color{ink}\textsc{Algebraic groups}\hfill Working manuscript}
+\par\smallskip\noindent{\color{ink}\rule{\linewidth}{0.6pt}}
+\begin{center}
+{\LARGE\bfseries\color{ink} Invisible extension classes in all-open\\[3pt]
+representation diagrams\par}
+\vspace{6pt}
+{\large Semisimple and toric examples with the same marked data\par}
+\end{center}
+\begin{abstract}
+For every odd prime $p$ and $r\geq 3$ we construct nonisomorphic
+algebraic groups with common connected semisimple identity component
+and component group $D=(\Z/p)^r$. Their positive representation
+semirings agree over every subgroup, with exterior powers, restriction,
+conjugation, all component labels and a faithful representation marked.
+This agreement persists for the entire open-subgroup diagrams after
+pullback along any profinite surjection onto $D$. With the identity
+component and quotient rigidified, a space of extension classes of
+dimension $r(r-1)(r-2)/2$ over $\F_p$ is invisible. For rank two we
+give a different obstruction: a symmetry of one diagram which no
+group automorphism induces. A second family with torus identity component hides
+$\binom r3$ independent parameters. The examples concern reconstruction from
+representation data, not comparisons realized by geometric Galois
+representations.
+\end{abstract}
+
+\section{What is and is not reconstructed}
+Let $k$ be algebraically closed of characteristic zero. For a linear
+algebraic group $G$ with connected reductive neutral group $H$ and
+finite component group $D$, and a profinite surjection $\Pi\to D$, set
+\[
+ P=G\times_D\Pi,\qquad P_U=G\times_D U\quad(U\subseteq\Pi\text{ open}).
+\]
+Use algebraic representations of these proalgebraic groups: every
+finite-dimensional one factors through a finite stage in the component
+direction. The marked diagram assigns to $U$ the semiring $K^+(P_U)$
+of actual representation classes, equipped with exterior powers and
+the map from the finite-image representation semiring $K^+(U)$.
+The structure maps are restriction and transport by conjugation
+using lifts in $P$. A change of lift is inner on the relevant neutral
+part and does not affect classes. We also mark the class of a
+representation $V$ inflated from a faithful representation of $G$.
+In particular, its kernel in $P$ remembers the finite stage. We work
+with classes, not a symmetric tensor category with specified
+intertwining maps.
+
+For connected reductive groups, the positive semiring has remarkable
+reconstruction power \cite{KLV}. For disconnected groups one should
+distinguish faithfulness, fullness and detection of isomorphism
+classes. Drinfeld \cite[\S\S 4.3, 4.8 and Appendix C]{Dr} establishes
+strong reconstruction results with genuine hypotheses, notably for
+products of almost-simple neutral factors with the appropriate
+obstruction condition. The examples here do not contradict them.
+They show what can go wrong if one drops the product condition
+without replacing it. The ingredient from finite group theory is a
+family of generalized semifield groups from Lewis \cite{Le}. We use
+them as pinning-preserving extensions, rather than comparing only
+their ordinary character tables. For prior results on matching finite
+character tables together with power maps, see Lewis's work on
+Brauer pairs \cite{Brauer}.
+
+\begin{theorem}\label{th:main}
+For each odd prime $p$ and $r\geq3$, there are a connected semisimple
+$H$, a pinned action of $D=(\Z/p)^r$ on $H$ and a family of extensions
+$G_B$ of $D$ by $H$ inducing this outer action with the following properties.
+\begin{enumerate}
+\item Two members are nonisomorphic even as unmarked algebraic groups.
+For every $\Pi\twoheadrightarrow D$ all members have isomorphic marked
+diagrams as above, including compatible choices of faithful finite-stage
+classes. This includes $\Pi=D$.
+\item With isomorphisms required to be identity on $H$ and $D$, the
+family has $p^b$ classes where $b=r(r-1)(r-2)/2$. Even without markings
+there are at least $p^{b-5r^2}$ classes, a bound useful for large $r$.
+\end{enumerate}
+\end{theorem}
+
+The obstruction is not limited to an unexpected symmetry of the
+diagram. In part (1) no isomorphism of the two finite-stage groups
+exists at all. An isomorphism of the augmented groups inducing the
+marked comparison would identify the kernels of $V$ and thus induce
+just such an impossible isomorphism. We do not need to decide whether
+the augmented groups become isomorphic upon forgetting all markings.
+
+\section{A mechanism for losing a factor set}
+Suppose for this section that $D$ is finite abelian, written additively,
+and acts on $H$ through pinned automorphisms (arbitrary algebraic automorphisms for a torus). Write $Z=Z(H)(k)$ and
+let $W\subset Z$ be fixed pointwise by $D$. Use additive notation for
+these central groups. For an alternating biadditive map $c:D\times D
+\to W$, the formula
+\[
+ (h,d)(h',e)=(h\,{}^d h'\,c(d,e),d+e)
+\]
+defines $G_c$ on $H\times D$, writing the central factor multiplicatively
+in $H$. Indeed $c$ is a normalized cocycle. Compare it with the group
+$G_0$ obtained by setting $c=0$.
+
+\begin{proposition}\label{pr:invisible}
+Suppose $W\subseteq(d-1)Z$ for every $d\ne0$. In the identical
+set coordinates $(h,g)$ on the two pullbacks, equality of character
+functions defines an isomorphism of all-open positive lambda-diagrams
+fixing the component labels. A faithful representation at the split
+finite stage can be chosen to transport to one faithful at the other stage.
+\end{proposition}
+
+\begin{proof}
+For $U$ open take an irreducible representation at one side.
+Its $H$-isotypic spaces are permuted transitively. A chosen block
+of type $\lambda$ is irreducible over the preimage of its stabilizer
+$U_\lambda$ and the full representation is induced from the block.
+Indeed a proper nonzero subrepresentation on the block would give
+a proper nonzero direct sum of its translates. Conversely induction
+of such a simple block is simple since its translates have pairwise
+different $H$-types. This finite-index argument works at every
+finite stage and uses no choice of a linearization of $\lambda$.
+
+If $U_\lambda$ maps trivially to $D$, the two group laws there agree.
+Otherwise the central character of $\lambda$ is invariant under some
+nonzero $d$, hence kills $(d-1)Z$ and in particular $W$. All the
+product discrepancies on the stabilizer are then killed by the block.
+In both cases its matrices in the same coordinates define an actual
+simple block on the other side. Induce it there.
+
+To compare traces at $(h,g)$ write $d$ for the image of $g$. Only
+fixed cosets of $g$ on $U/U_\lambda$ contribute. Choose lifts $(1,t)$
+of coset representatives. If $d\ne0$, any fixed coset forces $d$ into
+the image of $U_\lambda$, because $D$ is abelian. Conjugation by the
+chosen representatives changes the two coordinate formulas only by
+elements of $W$, which this block kills. For $d=0$ the conjugation
+formulas agree exactly: $c(a,0)=c(0,a)=c(a,-a)=0$. Thus induced
+characters agree. Reversing the argument and using independence
+of irreducible characters gives a bijection on simple classes.
+Character independence can be checked at a common finite stage,
+for instance by the density theorem for the algebra acting on a
+finite sum of pairwise inequivalent simple modules.
+
+Pointwise addition and multiplication prove semiring compatibility;
+restriction and the inflated Artin labels are immediate. For
+conjugation between open subgroups use lifts $(1,t)$ with $t\in\Pi$.
+The same two cases apply: on nonzero components each stable block in
+the trace kills $W$, and at zero there is no discrepancy. Since
+$c(d,nd)=0$ for every integer $n$, positive powers agree in the
+two coordinate systems. Newton identities now give compatibility with
+every exterior power. Induction between opens also agrees, by
+Frobenius reciprocity.
+
+Finally take $V=A\otimes k[D]$ at the split stage, where $A$ is
+faithful and $k[D]$ is regular. Its transported class remains faithful
+on $H$ and has trace zero off $H$, so no element off $H$ acts as
+the identity. This proves the assertion.
+\end{proof}
+
+The test is on the center of the neutral group, not the center of the
+whole group. A nonzero central error in multiplication can be invisible
+on precisely those blocks which contribute to a trace.
+
+\section{Realizing and detecting the hidden extensions}
+\subsection{A prescribed center}
+Let $Z$ be any finite elementary abelian $p$-group with a $D$-action.
+Identify its character module $M$ with its linear dual over $\F_p$
+using a fixed primitive $p$th root in $k$. For $m=\dim_{\F_p}M$
+put $J=D\times\{1,\ldots,m\}$. Embed $M$ equivariantly in
+$\F_p^J$ by the function
+\[
+ v\longmapsto (x\longmapsto (-x)\cdot v),
+\]
+expanded in fixed coordinates; the action on functions is by
+translation of the argument, with no action on the values.
+This module is the character module of the center of
+$\widetilde H=(\mathrm{SL}_p)^J$. Form $H$ by quotienting
+$\widetilde H$ by the annihilator of $M$ in that center.
+The full center of $H$ is now $Z$: an element central modulo a
+finite central subgroup has its commutator map into that finite
+subgroup, hence that map is constant on a connected group and
+trivial. The permutation action preserves the standard pinning
+and descends. Every central type $v$ admits a dominant weight
+fixed by its stabilizer: in each coordinate use the fundamental
+weight indexed by the residue $1,\ldots,p-1$, or zero at residue
+zero. The character lies in $M$, so the representation descends;
+the recipe is equivariant.
+
+\subsection{The field pencil}
+Take $F=\F_{p^r}$ and $D=(F,+)$, with
+\[
+ Z=F\oplus F,\qquad {}^d(w,s)=(w+ds,s),\qquad W=F\oplus0.
+\]
+Then $(d-1)Z=W$ for all nonzero $d$. With the group $H$ just
+constructed, take any alternating $\F_p$-bilinear map $B:F\times F\to F$
+and use the notation $G_B$ from now on for the group with cocycle
+$c_B=(B/2,0)$. Proposition~\ref{pr:invisible} applies simultaneously
+to the whole family.
+
+One can read the extension in a subgroup which need not be visible
+in its diagram. For a chosen pinning of $H$, the subgroup $E_B$
+of elements of $G_B$ preserving the pinning by conjugation is exactly
+$Z\times D$ with multiplication
+\[
+ (w,s,d)(w',s',e)=
+ (w+w'+ds'+B(d,e)/2,\ s+s',\ d+e).
+\]
+Indeed the chosen representatives act by pinned automorphisms,
+and an inner automorphism preserving a pinning is trivial.
+Any algebraic group isomorphism transports neutral components and,
+after neutral inner adjustment, their pinnings. It must therefore
+identify the extensions $E_B$ with their kernels $Z$, though it may
+relabel $Z$ and $D$.
+
+The displayed finite group is an instance of Lewis's construction
+\cite[Theorem 3.1]{Le}: take coordinates $a=s$, $b=d$, and replace
+the last coordinate $w$ by $w-ds$. The new cross term is $-se$
+and the extra term is $B(d,e)/2$. The complementary-abelian-subgroup
+test in \cite[Lemma 5.2]{Le} is closely related to the computation
+below. Neither the finite group law nor the general idea of testing
+an abelian complement is claimed as new. In fact the commutator on the $(s,d)$
+coordinates has value $d s'-e s+B(d,e)$ in $W$. With $(s,d)\ne
+(0,0)$ it ranges over $W$ as $(s',e)$ varies. Thus these finite
+groups are Camina groups of class two, with exponent $p$ by the
+product formula and oddness of $p$. For nonisomorphic such members,
+ordinary character-table and power-map agreement is already covered
+by Lewis's Brauer-pair theorem \cite{Brauer}. The issue here is the
+passage to the algebraic groups with all open subgroups marked.
+
+\subsection{A split and a nonsplit member}
+If $E_B\to D$ has a group section, its lifts $(w_d,s_d,d)$ commute.
+Subtracting the two product formulas gives
+\[
+ B(d,e)+d s_e-e s_d=0.
+\]
+Putting $e=1$ and substituting back implies
+\begin{equation}\label{eq:split}
+ B(d,e)=eB(d,1)-dB(e,1).
+\end{equation}
+Take
+\[
+ B_*(d,e)=d^p e^{p^2}-e^p d^{p^2}.
+\]
+The difference of the two sides of \eqref{eq:split} is the
+determinant with rows $(1,1,1),(d,d^p,d^{p^2}),(e,e^p,e^{p^2})$.
+It cannot vanish identically: the functions $x,x^p,x^{p^2}$ on
+$F$ are linearly independent over $F$ by the polynomial root
+bound $p^2<|F|$. Their evaluation rows span three-space and the
+first nonzero row can be completed to a basis. Thus $E_{B_*}$ does
+not split, whereas $E_0$ does. This property is unchanged by
+relabeling the kernel or the quotient. The pinning argument gives
+$G_{B_*}\not\simeq G_0$.
+
+\subsection{The dimension of the hidden family}
+An isomorphism inducing identity on $H$ and $D$ changes each chosen
+pinned lift by a central element $(w_d,s_d)$. Equating the second
+coordinates shows that $s:F\to F$ is additive. Subtracting the
+identities for the ordered pairs $(d,e)$ and $(e,d)$ shows that
+the difference of the forms must belong to the image of
+\[
+ L:\operatorname{End}_{\F_p}(F)\longrightarrow
+ \operatorname{Hom}_{\F_p}(\textstyle\bigwedge^2_{\F_p} F,F),
+ \qquad L(s)(d,e)=d s_e-e s_d.
+\]
+Conversely, if $B-B'=L(s)$, the map from $G_B$ to $G_{B'}$
+fixing $H$ and changing the lift of $d$ by $(d s_d/2,s_d)$
+is an isomorphism: the first-coordinate coboundary is
+\[
+ \tfrac12 d s_d+\tfrac12 e s_e+d s_e
+       -\tfrac12(d+e)(s_d+s_e)=\tfrac12 L(s)(d,e).
+\]
+The kernel of $L$ consists of the maps $s_d=d s_1$. Thus the
+quotient has dimension $r\binom r2-r^2+r=b$. This count is a
+specialization of the additive-map mechanism in
+\cite[Lemma 6.1 and Corollary 6.2]{Le}, now applied to the
+rigidified algebraic extensions.
+
+For unmarked groups any isomorphism gives a pair of linear
+automorphisms on $Z$ and $D$ after pinning adjustment. For fixed
+source and fixed such pair there is at most one target rigidified
+class: composing two pinning-extension isomorphisms inversely
+would identify the targets' pinning extensions with identity on
+$Z$ and $D$, so their forms differ by $L(s)$ as just computed.
+The number of pairs is at most $p^{(2r)^2+r^2}$. This proves
+Theorem~\ref{th:main}.
+
+\begin{corollary}[Detection on three directions]\label{cor:three}
+With the rigidification of Theorem~\ref{th:main}, all the extensions
+become isomorphic upon restriction to each subspace of $D$ of
+dimension at most two. By contrast, their rigidified isomorphism
+classes are determined by their restrictions to the subspaces of
+dimension at most three containing $1\in F$.
+\end{corollary}
+\begin{proof}
+On a plane with basis $a,b$, any alternating difference $C$ equals
+$L(s)$ there: choose $s_a=0$, $s_b=C(a,b)/a$ and extend linearly.
+The isomorphism formula above applies on this plane. On a line the
+difference vanishes. Conversely, if a difference is of the form
+$L(s)$ locally on each $\langle 1,d,e\rangle$, it satisfies
+\eqref{eq:split} there, independently of the local choice of $s$.
+Then the single linear function $s_d=-C(d,1)$ gives $L(s)=C$
+globally. This test uses actual restricted extensions, not just
+their representation diagrams. The isomorphisms on planes need
+not implement the prescribed comparisons or fit together.
+\end{proof}
+
+\section{A different obstruction in rank two}
+For $r=2$ the preceding dimension is zero. Instead we exhibit a
+prescribed diagram symmetry which fails to come from the group.
+Here we keep the extension split.
+
+\begin{theorem}\label{th:ranktwo}
+Let $D=\F_p^2$, with $p$ odd, and $\Pi\twoheadrightarrow D$.
+There is a connected semisimple $H$ with pinned $D$-action for which
+$P=H\rtimes\Pi$ admits an all-open positive lambda-diagram
+automorphism preserving every Artin label and a faithful finite-stage
+class, but not induced by any group automorphism over $\Pi$.
+\end{theorem}
+
+\begin{proof}
+Write $M=\F_p^2\oplus\F_p$, with
+$d\cdot(w,s)=(w,s+d\cdot w)$, the last dot denoting the coordinate
+pairing. Use the center construction of Section~3 with $Z=M^*$.
+For $d=(i,j)\ne0$ put $u_d=(-j,i)$; then $M^d$ consists of all
+$(a u_d,s)$. Fix a line $\ell$ and a generator $d_0$ of it.
+Define linear forms $f_d$ on $M^d$ by
+\[
+ f_{t d_0}(a u_{d_0},s)=t a\quad (t\ne0),\qquad
+ f_d=0\quad (d\notin\ell\text{ or }d=0).
+\]
+They vanish on $S=0\oplus\F_p$ and are invariant under translating
+the input by the $D$-action. For each $m=(w,s)$ the function
+$d\mapsto f_d(m)$ on its stabilizer is additive: if $w=0$ it is
+zero; otherwise the stabilizer is a line. For $n\geq1$ and
+$m\in M^{nd}$ we have
+\begin{equation}\label{eq:norm}
+ f_{nd}(m)=f_d\left(\sum_{a=0}^{n-1}(-ad)\cdot m\right).
+\end{equation}
+If $p\nmid n$ the two fixed spaces agree and the sum is $nm$.
+Otherwise the sum is fixed by $d$ and belongs to $S$, so both
+sides vanish.
+
+Choose arbitrary extensions $z_d\in M^*$ of $f_d$, taking $z_0=0$.
+Use multiplicative notation inside $H$ and form the set map
+$T(h,g)=(z_d h,g)$ for $g$ over $d$. We claim that pulling back
+characters along $T$ gives the asserted symmetry. As before, choose
+an isotypic block with central type $m$ of a simple representation
+over an open subgroup. Twist this block on the stabilizer of its
+$H$-type by the scalar character $g\mapsto\zeta_p^{f_d(m)}$,
+where $\zeta_p$ is the fixed primitive root, and induce back.
+It is simple by the isotypic argument of
+Proposition~\ref{pr:invisible}. In the trace at $(h,g)$ each stable
+block with central type $m'$ acquires exactly the factor
+$\zeta_p^{f_d(m')}$: conjugating $g$ does not change $d$ and
+translating $m$ does not change the evaluation. This is evaluation
+at $T(h,g)$. The negative family gives the inverse.
+
+Pointwise products and restrictions are preserved. For conjugation
+the possible discrepancy on $z_d$ annihilates $M^d$ and hence is
+invisible on every stable block. For powers, the discrepancy between
+$T(x)^n$ and $T(x^n)$ annihilates $M^{nd}$ by \eqref{eq:norm} and
+duality. All characters thus agree there, so Newton identities
+give every exterior power. The component labels are fixed and
+$A\otimes k[D]$ with $A$ faithful at the split finite stage is
+fixed, by its zero trace off $H$ and $z_0=0$.
+
+Suppose a group automorphism over $\Pi$ induced this comparison.
+Every neutral type is seen over $\ker(\Pi\to D)$, where the
+diagram action is trivial, so its restriction to $H$ is inner by
+highest weight theory. After inner adjustment it fixes $H$ pointwise.
+The split lifts must then change by a crossed homomorphism
+$c:\Pi\to Z$. For any $g$ over $d$ and $m\in M^d$ take the
+equivariant highest weight lift of Section~3. On its stabilizer
+the module extends by pinned intertwiners fixing a chosen highest
+vector: these compose by uniqueness. Its two twists, by $c(g)(m)$
+and by $f_d(m)$ in additive notation, have to agree. Indeed an
+equivalence restricts to a scalar on the simple $H$-module. This
+argument does not require a nonzero character value at $g$.
+
+Since $f_0=0$ on all of $M$, the crossed homomorphism descends to
+$D$. It takes values in the annihilator of $S$, a trivial
+$D$-module, so it is linear. Consequently $c(d)(u_d,0)$ is a
+homogeneous binary quadratic in $d$. It vanishes on the $p$ lines
+other than $\ell$ and equals one at $d_0$. A nonzero binary
+quadratic has at most two projective roots, a contradiction.
+\end{proof}
+
+\section{A connected torus also suffices}
+The preceding semisimple examples do not exhaust the obstruction.
+We now use a torus, so the entire neutral group is connected and
+commutative. No finite central quotient of simple groups is needed.
+
+\begin{theorem}
+Let $D=\F_p^r$ for $p$ odd and $r\geq3$. With $T=(\Gm)^D/\Gm$
+modulo the diagonal, acted on by translation, there are at least
+$p^{\binom r3}$ distinct extensions rigidified on $T$ and $D$
+with identical marked diagrams after every pullback $\Pi\twoheadrightarrow D$.
+The split member is nonisomorphic to each nonsplit member below
+even without rigidification.
+\end{theorem}
+\begin{proof}
+Realize the covering torus as functions on $D$ with values in
+$k^\times$, where $({}^d f)(x)=f(x-d)$. Let $W$ be the subgroup of
+$T$ represented by $x\mapsto\zeta_p^{\ell(x)}$ for linear forms
+$\ell$. It is fixed pointwise modulo constants. For any $d\ne0$
+these functions have product one on each translation orbit, since
+\[
+ \sum_{a=0}^{p-1}\ell(x+ad)=p\ell(x)+\tfrac{p(p-1)}2\ell(d)=0
+ \quad\text{in }\F_p.
+\]
+One can therefore solve $f(x-d)/f(x)=\zeta_p^{\ell(x)}$
+recursively on each orbit. In particular $W\subset(d-1)T$ on
+points. For coefficients $a_{ijk}\in\F_p$ use the factor set $c_a$
+represented in the covering torus by
+\[
+ \widetilde c_a(d,e)(x)=
+ \zeta_p^{\sum_{i<j<k} a_{ijk}x_i(d_j e_k-d_k e_j)}.
+\]
+Modulo constants this lands in $W$ and is alternating and biadditive.
+Proposition~\ref{pr:invisible} gives the full comparison.
+
+Take the coboundary of this lift, in the inhomogeneous convention
+$({}^d\widetilde c_a(e,f))\widetilde c_a(d+e,f)^{-1}
+\widetilde c_a(d,e+f)\widetilde c_a(d,e)^{-1}$.
+The constant function obtained is
+\[
+ \omega_a(d,e,f)=
+ \zeta_p^{-\sum_{i<j<k}a_{ijk}d_i(e_j f_k-e_k f_j)}.
+\]
+If $c_a$ were a coboundary, lifting a trivializing one-cochain
+would show that $\widetilde c_a$ differs from a coboundary by a
+constant-valued two-cochain. Thus $\omega_a$ would be a scalar
+three-coboundary for the trivial action. For every such coboundary
+its product over the six permutations of the inputs, raised to
+their respective signs, is one. Indeed the terms involving sums
+cancel under swapping the summands, and the remaining first-pair
+and last-pair terms cancel by cyclic permutation. Evaluating this
+alternating product on the ordered basis triple with indices
+$i<j<k$ gives $\zeta_p^{-2a_{ijk}}$. Thus every coefficient vanishes,
+including when $p=3$. Applying this to differences proves the count:
+rigidified isomorphisms change the factor set by a coboundary.
+Finally the existence of a group section of the quotient by the
+identity component is intrinsic, distinguishing the split member.
+\end{proof}
+
+This is an abstract torus-extension example, not an arithmetic
+example of varying potentially abelian monodromy. In particular one
+cannot ignore common motivic models when they are available; compare
+B\"ockle--Hui \cite[\S5]{BH} for arithmetic results in that direction.
+
+\section{Scope}
+The alternating product in Section~5 is a standard test, not a new
+cohomology computation. See Neshveyev--Yamashita
+\cite[Appendix A, proof of Proposition A.3]{NY} for the signed
+six-term cycle detecting the exterior cube. The point here is
+that its parameters survive as extensions yet disappear from
+the entire marked diagram.
+
+There are two distinct failures. The field pencil conceals a
+multiplication law even with a finite-stage faithful class marked.
+The rank-two construction instead conceals the obstruction to
+realizing a specific comparison on a single group. Neither
+example says that a symmetric tensor equivalence would fail to
+recover the group. Nor do they address only the usual ambiguity
+of an inducing isomorphism up to neutral inner conjugation.
+
+One may take $\Pi$ to be the absolute Galois group of $\Q$: choose
+distinct primes congruent to one modulo $p$ and use the product of
+the degree-$p$ cyclotomic quotients. The split and nonsplit examples
+then still agree over every open subgroup. This is a statement about
+pullback of the component group. It supplies neither dense geometric
+Galois realizations nor a compatible system with these monodromy
+groups. Arithmetic comparison may carry information not captured by
+the abstract diagram. In particular these examples do not disprove
+any arithmetic independence conjecture.
+
+
+\par\medskip
+\noindent\textbf{Research snapshot and disclosure.}
+This research manuscript was prepared primarily using generative AI.
+It is provided for inspection and independent verification. It has not
+received human peer review. No priority claim, human authorship
+attestation, or unrestricted validity beyond the stated hypotheses
+is made. See the collection index for scope and related snapshots.
+\par\medskip
+\begin{thebibliography}{9}
+\bibitem{Dr} V. Drinfeld, \emph{On the pro-semisimple completion of
+the fundamental group of a smooth variety over a finite field},
+\href{https://arxiv.org/abs/1509.06059}{arXiv:1509.06059}.
+\bibitem{KLV} D. Kazhdan, M. Larsen and Y. Varshavsky,
+\emph{The Tannakian formalism and the Langlands conjectures},
+\href{https://arxiv.org/abs/1006.3864}{arXiv:1006.3864}.
+\bibitem{Le} M. L. Lewis, \emph{Semi-extraspecial groups with an
+abelian subgroup of maximal possible order},
+\href{https://arxiv.org/abs/1710.10299}{arXiv:1710.10299}.
+\bibitem{Brauer} M. L. Lewis, \emph{Brauer pairs of Camina $p$-groups of nilpotence class 2}, \href{https://arxiv.org/abs/0809.4695}{arXiv:0809.4695}.
+\bibitem{BH} G. B\"ockle and C.-Y. Hui, \emph{On coefficients, potentially abelian quotients, and residual irreducibility of compatible systems},
+\href{https://arxiv.org/abs/2602.16452}{arXiv:2602.16452}.
+\bibitem{NY} S. Neshveyev and M. Yamashita, \emph{Twisting the $q$-deformations of compact semisimple Lie groups}, \href{https://arxiv.org/abs/1305.6949}{arXiv:1305.6949}.
+\end{thebibliography}
+\end{document}

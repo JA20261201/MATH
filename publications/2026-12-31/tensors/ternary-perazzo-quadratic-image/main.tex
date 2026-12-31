@@ -1,0 +1,1171 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The quadratic image of a ternary Perazzo moment frame},pdfauthor={}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\K}{K}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\rn}{r_n}
+\newcommand{\qn}{q_n}
+\newcommand{\Sym}{\operatorname{SymArr}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\spanK}{\operatorname{span}}
+\newcommand{\D}{\Delta}
+\newcommand{\tens}{\otimes}
+\newcommand{\Lam}{\Lambda}
+\newcommand{\E}{\mathcal E}
+\newcommand{\I}{\mathcal I}
+\newcommand{\G}{\mathcal G}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Xii}{\Xi}
+\title{The quadratic image of a ternary Perazzo moment frame:\\
+exact signatures, one-exception limits and arithmetic}
+\author{}
+\date{Research note (2026) --- not peer reviewed}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study the nonlinear second-order image of one fixed rational
+weighted Cauchy frame used in Perazzo tensor lifting. Every field
+moment frame has a universal invisible space of degree-$d$ node
+powers, of dimension precisely $r-1$. For a ternary Cauchy frame
+the effective moment space therefore has dimension $d-1$.
+We prove that the actual double-disjoint-wedge pairing is injective
+on the entire ordered tensor product of this space, by recovering
+each matrix coefficient from five-node polynomial tests.
+Its consequence is a complete exact field-level criterion for the
+original-slot first-jet quotient: the inverse double-wedge
+signatures must be the tensor products of disjoint directed
+differences of a single moment-point configuration.
+Over finite extensions of $\Q_p$, and over $\mathbb R,\mathbb C$,
+we classify the topological closure of this fixed weighted
+quadratic image. The only additional limit mechanism has one
+exceptional diverging moment position and reciprocal shrinking
+differences among all other positions. Every such limit has an
+explicit Laurent realization in the moment parameters, giving
+an exact deep even-depth lattice-coset criterion. Exact boundary
+membership has a combinatorial description in higher orders and a
+nonsingular elliptic-curve test in order four, including a classical
+Fermat obstruction over $\Q$ despite every local completion in the fixed
+weighted frame. Common weight rescaling removes that arithmetic failure.
+We distinguish this field image from both actual local arithmetic
+certificates and unrestricted tensor rank. All claims concern
+the original positions; they neither classify arbitrary
+projective frames nor rule out unbounded-depth ordinary
+or border-rank representatives.
+\end{abstract}
+
+\section{Moment frames and the universal invisible space}
+
+Let $K$ be a characteristic-zero field, with integers $n\ge2,d\ge3$. Write $X=K^n$ and let
+$\Sym^j X$ be the actual $j$-slot arrays invariant under permutations,
+with their distinct-word basis, not a divided-power convention.
+Common powers span these arrays over $K$. Write $Y=(\Sym^{d-1} X)^*$,
+$q=\binom{n+d-2}{d-1}$ and $r=n+q$.
+All positions are $0,\ldots,d-1$. The full Perazzo tensor $F_{n,d}$
+on $X\oplus Y$ is the sum of the canonical one-$Y$ word arrays
+placed in every original position. Its $Y$ basis is dual to the
+symmetric word basis on the other $d-1$ positions.
+
+For $j=1,2$ let $\D_j(X)$ be the span of original-slot products
+with at most $j$ distinguished arbitrary factors and one common
+vector in the other positions. In particular $\D_1$ is the sum
+of arrays symmetric off one distinguished position.
+Use the top field quotient
+\[
+                    \E=\D_2(X)/\D_1(X).
+\]
+When $X=\Q^n$, the integral lattice in this space is the quotient
+of the intersections of $\D_2,\D_1$ with $(\Z^n)^{\otimes d}$.
+These intersections are saturated, and the resulting lattice is
+primitive in the full first-jet quotient. We extend it to local
+integer rings by scalar extension.
+
+\begin{definition}
+A field moment frame is a list of $r$ nonzero leading vectors
+$a_i\in X$ and nonzero weights $\mu_i\in K$ such that
+\begin{equation}
+    \sum_i\mu_i a_i^{\otimes d}=0,\qquad
+    \rk B=q,\quad B_i=a_i^{\otimes(d-1)},\quad
+    D=\operatorname{diag}(\mu_i).
+    \label{eq:frame}
+\end{equation}
+Here $B_i$ is in the actual symmetric word coordinates.
+Choose $W$ with $BDW^{\mathsf T}=I_q$ and columns $w_i\in Y$.
+For $S\in\Sym^d X$, let $x_i(S)=S w_i$ by contraction.
+The weighted first moment of these transfers is $S$.
+\end{definition}
+
+For moments $S_h$, $h=1,\ldots,d-1$, and $S_0=0$, the actual quadratic
+top coefficient is the sum over actual labels and original positions
+\begin{equation}
+ Q(S)=\sum_i\mu_i\sum_{1\le h<k\le d-1}
+              E_{hk}(x_i(S_h),x_i(S_k);a_i),
+ \label{eq:Q}
+\end{equation}
+where $E_{hk}(u,v;a)$ has $u,v$ in the indicated slots and $a$ elsewhere.
+The quadratic image is the set of classes of these actual coefficients,
+not their linear span or their closure.
+
+\begin{lemma}[Universal node-power quotient]\label{lem:rad}
+For every such frame, the class of each bilinear pair in
+$\E$ is independent of the chosen right inverse.
+The space
+\[
+                  L_0=\spanK_K\{a_i^{\otimes d}\}
+\]
+lies in its left and right radicals, and $\dim L_0=r-1$.
+Consequently the effective moment space
+\begin{equation}
+ V=\Sym^d X/L_0,\qquad
+ \dim V=\binom{n+d-2}{d}-n+1 .
+ \label{eq:eff}
+\end{equation}
+suffices for every actual quadratic image.
+\end{lemma}
+\begin{proof}
+The leading matrix $A$ has rank $n$, for otherwise a hyperplane
+equation, multiplied to degree $d-1$, contradicts the full evaluator.
+The constant moment gives $BD A^{\mathsf T}=0$, hence
+$\ker(BD)=\im A^{\mathsf T}$ by dimensions. Right-inverse changes
+therefore give node-linear transfer differences $L a_i$.
+A single such difference in a quadratic pair applies $L$ in one
+slot to the other symmetric first moment, giving a shear in $\D_1$;
+the double replacement applies two maps to the vanishing constant
+moment. A node-power moment $a_i^{\otimes d}$ can itself be transferred
+by a tuple supported only at $i$, equal there to $\mu_i^{-1}a_i$.
+Its pairing is a shear. This proves the radical inclusion.
+
+Normalize the projective points by a common linear form
+$\ell_0(a_i)=1$, rescaling weights inversely.
+Let $E_j$ denote evaluation of homogeneous degree-$j$ forms on these
+nodes, and use the nondegenerate weight pairing on $K^r$.
+The constant moment and dimensions give $E_{d-1}=E_1^\perp$,
+where $\dim E_1=n$. If $z\in E_d^\perp$, the product relation
+$E_d=\spanK(E_{d-1}E_1)$ gives $z E_1\subset E_1$.
+As $1\in E_1$, $z=\operatorname{eval}(\ell)$ for a linear form $\ell$.
+For any linear form $b$, $\ell b=\ell_0 c$ on the nodes for some
+linear form $c$. Evaluation in degree two is injective: multiply
+a vanishing quadratic by $\ell_0^{d-3}$ and use full evaluation.
+Thus this is a polynomial equality; choose $b$ nonproportional
+to $\ell_0$ to conclude that $\ell_0$ divides $\ell$. So $z$ is
+constant, and constants are indeed orthogonal to $E_d$.
+Hence $\dim E_d=r-1=\dim L_0$, proving the assertion.
+\end{proof}
+
+For $n=2$, $\dim V=0$ and every quadratic class in \eqref{eq:Q}
+is zero for every frame, with no genericity assumption.
+In particular no nonzero exact field first-jet class is attainable
+by such a binary frame. We return to actual arithmetic certificates
+in Section~\ref{sec:arithmetic}.
+
+\section{Cauchy interpolation and the ternary moment gauge}
+
+Fix rational axis nodes $c_1,\ldots,c_n$ and a set $\mathcal T$ of
+$n+d-2$ rational star nodes, all distinct, and a further node $\tau$
+distinct from all of them. Put
+\[
+ g(z)=\prod_j(z-c_j),\quad p(z)=\prod_{t\in\mathcal T}(z-t),
+ \qquad
+ \psi(f)_j=f(c_j)/g'(c_j),\quad
+ A_t(v)=\sum_j\frac{v_j}{t-c_j}.
+\]
+The map $\psi:\operatorname{Poly}_{<n}\to X$ is an isomorphism
+and $A_t(\psi(f))=f(t)/g(t)$ by interpolation (partial fractions).
+For each $(d-1)$-subset $J$ of $\mathcal T$, define
+\[
+ \ell_J=\psi\left(\frac{p(z)}{\prod_{t\in J}(z-t)}\right),\quad
+ H_J=\prod_{t\in J}A_t,\quad
+ \lambda_J=\frac{(-1)^{d-1}}{H_J(\ell_J)}.
+\]
+Products of covectors indicate contraction on distinct symmetric
+positions. Each $H_J(\ell_{J'})$ vanishes exactly for $J\ne J'$,
+so the star powers are a basis in degree $d-1$.
+Include the $n$ coordinate axis vectors $e_j$ with weights
+$-p(c_j)/g'(c_j)$. The classical Cauchy identity
+\begin{equation}
+ \sum_J\lambda_J\ell_J^{\otimes d}
+       -\sum_j \frac{p(c_j)}{g'(c_j)}e_j^{\otimes d}=0 .
+ \label{eq:cauchy0}
+\end{equation}
+follows by contracting with $H_I$ in $d-1$ positions: the star side
+is $(-1)^{d-1}\ell_I$ and the axis side has precisely its
+coordinates by partial fractions and the product formula.
+These contractions span the symmetric dual, proving the original
+array equality. This classical first-order construction is already
+given in \cite[Sec.~J.4, (S35)--(S38)]{epoch}.
+Our transfer inverse uses $w_J=(-1)^{d-1}H_J$ and zero axis
+columns; its right-inverse equality follows from the same
+dual-basis calculation. It has no independent variables.
+
+For each $d$-subset $I$ of $\mathcal T\cup\{\tau\}$ put
+\begin{equation}
+ u_I=\psi\left(\frac{(z-\tau)p(z)}{\prod_{t\in I}(z-t)}\right),
+ \qquad
+ M_I=\frac{u_I^{\otimes d}}{\prod_{t\in I}A_t(u_I)}.
+ \label{eq:momentbasis}
+\end{equation}
+Complement-root evaluation makes these the dual-evaluation basis
+of $\Sym^d X$. The actual star transfer of $M_I$ is zero unless
+$J\subset I$; then it is
+$(-1)^{d-1}u_I/A_t(u_I)$ for $t=I\setminus J$.
+If $\tau\in I$, its only possible star is $I\setminus\{\tau\}$,
+with $u_I=\ell_{I\setminus\{\tau\}}$, so these basis directions
+are actual node powers in $L_0$.
+The remaining $\tau$-free moments interact at a common star
+precisely when equal or when their two subsets are adjacent in the
+Johnson graph (intersection of size $d-1$). This is an exact
+interaction in the original positions, not a prescribed residual term.
+
+Now specialize to $n=3$, $d\ge4$. The original node set has
+$N=d+1$ elements. A $\tau$-free moment basis index is specified by
+its unique omitted node $t\in\mathcal T$; write its coefficient
+$C(t)$. The $q$ star powers with $\tau\in I$ disappear in the quotient.
+The remaining node-power directions have dimension two by
+Lemma~\ref{lem:rad}; they are exactly the affine functions of $t$.
+Indeed the axis power $e_j^{\otimes d}$ has $\tau$-free coefficients
+\[
+ \prod_{s\in\mathcal T\setminus\{t\}}(s-c_j)^{-1}
+   =(t-c_j)\prod_{s\in\mathcal T}(s-c_j)^{-1},
+\]
+and the three distinct $c_j$ span the affine functions this way.
+Hence fix two reference nodes $r_1,r_2$: every class in $V$ has
+a unique representative $C(t)$ vanishing at both. We use
+these $d-1$ active coordinates throughout.
+
+\section{The double-wedge injection}
+
+Place two actual symmetric transfers in different original slots,
+and wedge each with a different one of the remaining common leading
+factors, respecting the indicated order. The resulting pair map is
+\begin{equation}
+ \Xi(S,T)=\sum_i\mu_i
+   (a_i\wedge x_i(S))\otimes(a_i\wedge x_i(T))
+                          \otimes a_i^{\otimes(d-4)}.
+ \label{eq:Xi}
+\end{equation}
+It kills every first-jet shear, since at least one disjoint wedge
+pair has two identical common spectators. By Lemma~\ref{lem:rad}
+it descends to $V\otimes V$, with both ordered inputs retained.
+
+\begin{theorem}[Full ordered injection]\label{thm:Xi}
+For one rational weighted ternary Cauchy frame, in every $d\ge4$,
+\[
+ \Xi: V\otimes V\longrightarrow
+    (\Lambda^2 X)^{\otimes2}\otimes\Sym^{d-4}X
+\]
+is injective over every characteristic-zero extension field.
+\end{theorem}
+
+\begin{proof}
+Work in polynomial coordinates $\psi(1),\psi(z),\psi(z^2)$,
+using this as the volume orientation for
+$\Lambda^2 X\cong X^*$. Write $E_t(f)=\psi^{-1}(f)(t)$.
+The star with complement $\{t,u\}$ in $\mathcal T$ has leader
+$a_{tu}=\psi((z-t)(z-u))$. Put $b_t=\psi(z-t)$ and
+$P_t=\psi((z-\tau)(z-t))$. In the chosen coordinates the cross
+product of $a_{tu}=(tu,-t-u,1)^{\mathsf T}$ with
+$b_t=(-t,1,0)^{\mathsf T}$ equals $(-1,-t,-t^2)$, so
+$a_{tu}\wedge b_t=-E_t$. Also $P_t-a_{tu}=(u-\tau)b_t$.
+The two possible $\tau$-free moments transferring at this star
+have omitted nodes $t,u$ respectively. By \eqref{eq:momentbasis}
+their transfers give
+\[
+ a_{tu}\wedge x_J(S)=
+  \frac{(-1)^d}{u-t}
+        \big(C(t)g(u)E_t-C(u)g(t)E_u\big).
+\]
+Write $G_0=\prod_{s\in\mathcal T}g(s)$, which is nonzero.
+Using $\prod_{s\in J}(s-t)=(-1)^{d-1}p'(t)/(t-u)$ gives
+\[
+  \lambda_J=\frac{(-1)^d G_0(u-t)^2}
+                    {g(t)g(u)p'(t)p'(u)}.
+\]
+Thus for an arbitrary ordered matrix $M_{tu}$ representing
+$V\otimes V$, extended by zero reference rows and columns,
+\begin{align}
+ \Xi(M)=&\ \kappa\sum_{t<u}\frac{1}{p'(t)p'(u)}
+     \bigg[
+       \frac{g(u)}{g(t)}M_{tt}E_t\otimes E_t
+       +\frac{g(t)}{g(u)}M_{uu}E_u\otimes E_u \notag\\[-2pt]
+       &\hspace{37mm}-M_{tu}E_t\otimes E_u-M_{ut}E_u\otimes E_t
+     \bigg]\otimes a_{tu}^{\otimes(d-4)},\label{eq:XiMatrix}
+\end{align}
+where $\kappa=(-1)^dG_0$ and the sum takes one ordering per pair.
+The two factors $u-t$ cancel exactly before summation, not by
+a formal limiting estimate. Axis transfers are zero.
+
+Suppose $\Xi(M)=0$. Choose two distinct active nodes $t,u$ and
+a third active node $v$, possible since $d-1\ge3$.
+Let $S=\{r_1,r_2,t,u,v\}$ and $O=\mathcal T\setminus S$.
+Evaluate the $d-4$ spectator positions at the nodes of $O$,
+one each, retaining the exterior factors. A star with complement
+$\{a,b\}$ now has scalar spectator factor
+\[
+    L_{ab}=\prod_{z\in O}(z-a)(z-b).
+\]
+It vanishes unless $a,b\in S$ and is nonzero there.
+For $d=4$ this is the empty product, with $S=\mathcal T$.
+In the first exterior factor use the test polynomial
+$f(z)=(z-u)(z-v)$, and in the second use
+$h(z)=(z-t)(z-v)$.
+Among the surviving active nodes the first test is nonzero only
+at $t$, the second only at $u$; reference rows and columns are
+zero. Accordingly \eqref{eq:XiMatrix} reduces to precisely
+\[
+    -\frac{\kappa f(t)h(u)L_{tu}}{p'(t)p'(u)} M_{tu}.
+\]
+Its scalar is nonzero, proving $M_{tu}=0$. Reversing the tests
+gives every reverse coefficient. Thus all ordered offdiagonal
+coefficients vanish, without assuming symmetry.
+
+For a diagonal entry $M_{tt}$ choose two other active nodes $u,v$,
+use the same $S$ and spectator test, and now use $f(z)=(z-u)(z-v)$
+in both exterior factors. Only the diagonal at $t$ remains.
+Its coefficient, after removing the nonzero factor
+$\kappa f(t)^2/(g(t)p'(t))$, is
+\[
+             \sum_{b\in S\setminus\{t\}}\frac{g(b)L_{tb}}{p'(b)}.
+\]
+Write $p=p_Sp_O$ for the products on $S,O$. Then
+$L_{tb}=p_O(t)p_O(b)$ and $p'(b)=p'_S(b)p_O(b)$.
+The last sum equals
+$p_O(t)\sum_{b\in S\setminus\{t\}}g(b)/p'_S(b)
+ =-p_O(t)g(t)/p'_S(t)\ne0$.
+The equality is precisely the five-point Lagrange identity
+(comparing the coefficient of degree four for a degree-three
+polynomial $g$). This works with $p_O=1$ in order four.
+Hence $M_{tt}=0$ for every diagonal, proving full injection.
+\end{proof}
+
+A single actual double-wedge signature is therefore attainable
+if and only if it lies in this explicit linear image and its
+unique inverse in $V\otimes V$ has matrix rank at most one.
+But the same moment list must govern all pairs.
+
+\section{The complete field-level top image}
+
+For four distinct original positions, write $D_{ij;kl}$ for
+wedging $(i,j)$ in that order and $(k,l)$ in that order, retaining
+all other positions increasingly. These maps act on the actual
+original arrays, with the two distinct exterior factors kept
+ordered.
+
+\begin{lemma}[Exact double-swap kernel]\label{lem:kernel}
+Over a characteristic-zero field, for $d\ge4$,
+\[
+          \bigcap_{i,j,k,l\text{ distinct}}\ker D_{ij;kl}
+                   =\D_1(X)
+\]
+on the full ordinary tensor space.
+\end{lemma}
+\begin{proof}
+The kernel condition for a pair is equivalently
+$(1-(ij))(1-(kl))T=0$: these are the two alternating projections
+up to nonzero scalars. The intersection is invariant under the
+symmetric group on original positions. We give the characteristic-zero
+argument using classical branching. Upon extension to an algebraic
+closure, Specht modules are absolutely irreducible; the kernel
+decomposes by their isotypic components. The sum of the spaces fixed
+by the subgroups $S_{d-1}$ permuting every complement of one position
+is exactly the sum of the isotypics $(d)$ and $(d-1,1)$, by the
+branching rule. This sum is $\D_1$ by the common-power basis, and
+every such array is killed by the double operators.
+
+If a partition has first row length at most $d-2$, its Young diagram
+contains $(2,2)$ if the second row has at least two boxes, otherwise
+$(2,1,1)$ if the first row has length at least two, or $(1^4)$.
+Restriction to $S_4$ contains the indicated diagram by iterated
+branching (remove outside corners). Each indicated $S_4$ representation
+has a nonzero vector on which both $(12)$ and $(34)$ act by minus:
+for $(2,2)$ take the column-antisymmetric polytabloid with those
+two columns, for $(2,1,1)$ take the sign twist of the standard
+representation and its $(1,1,-1,-1)$ vector before twisting,
+and for $(1^4)$ use the sign representation. Thus the double operator
+is nonzero on every such irreducible. The common kernel on an
+irreducible is invariant, so zero. On an isotypic component the
+group acts on the irreducible factor only, giving the same
+zero kernel on every copy. This proves equality after base change,
+hence over $K$. The classical branching and polytabloid facts are
+as in \cite{etingof,ellers}.
+\end{proof}
+
+\begin{theorem}[Complete fixed weighted field image]\label{thm:full}
+Fix the above ternary Cauchy frame. For $Z\in\D_2(X)$,
+the class of $Z$ lies in the actual quadratic image if and only if:
+\begin{enumerate}
+\item each $D_{ij;kl}(Z)$ belongs to $\im\Xi$;
+\item its unique inverse $B_{ij;kl}$ under $\Xi$ satisfies
+\begin{equation}
+       B_{ij;kl}=(v_j-v_i)\otimes(v_l-v_k)
+       \quad(i,j,k,l\text{ distinct})
+       \label{eq:difference}
+\end{equation}
+for one common list $v_0=0,v_1,\ldots,v_{d-1}\in V$.
+\end{enumerate}
+This is an exact FIELD-level criterion in the full first-jet
+quotient, not a comparison of selected projections.
+\end{theorem}
+\begin{proof}
+For the actual quadratic coefficient \eqref{eq:Q}, let
+$v_h=[S_h]$, with $v_0=0$. A pair term contributes to $D_{ij;kl}$
+exactly when one changed slot is in each wedge pair. A change in
+the second slot of its pair gives plus, in the first gives minus.
+Thus the four possible placements, with terms containing the
+zero transfer absent, sum to
+\begin{equation}
+     D_{ij;kl}(Q(S))
+          =\Xi\big((v_j-v_i)\otimes(v_l-v_k)\big).
+     \label{eq:Qdiff}
+\end{equation}
+Untouched slots all have the same common spectator power, so
+their indicated ordering causes no additional term.
+The conditions are necessary by Theorem~\ref{thm:Xi}.
+Conversely lift each $v_h$ to a symmetric moment, take its actual
+canonical transfers and form \eqref{eq:Q}. Conditions give every
+$D_{ij;kl}(Q-Z)=0$, hence $Q-Z\in\D_1$ by Lemma~\ref{lem:kernel}.
+\end{proof}
+
+\subsection{An exact small scalar reconstruction}
+Condition \eqref{eq:difference} is already a substantive coupled
+rank-one condition, but it has a direct field reconstruction.
+If every datum is zero, use zero points. Otherwise choose a
+nonzero datum $B_{ab;cd'}$ for four distinct positions
+$a,b,c,d'$; factor it as $x\otimes y$ or fail if not rank one.
+Any true realization has
+$v_b-v_a=\lambda x$, $v_{d'}-v_c=\lambda^{-1}y$ for $\lambda\ne0$.
+For $d\ge5$ choose a fifth position $t$ as temporary origin and
+covectors $\xi(x)=1$, $\eta(y)=1$. For $i\ne t$ outside
+$\{c,d'\}$, the disjoint datum $B_{cd';ti}$ forces
+$v_i-v_t=\lambda(\eta\otimes1)B_{cd';ti}$.
+For $i\in\{c,d'\}$ the datum $B_{ab;ti}$ forces
+$v_i-v_t=\lambda^{-1}(\xi\otimes1)B_{ab;ti}$.
+Thus all candidate points are $\lambda A_i+\lambda^{-1}C_i$
+for known vectors $A_i,C_i$. Inserting these into the entire list
+of equations gives, after multiplication by $s=\lambda^2$,
+explicit coordinate polynomials of degree at most two in one
+unknown nonzero square $s\in K$. Success constructs the common
+points; translation restores $v_0=0$. No compatibility checks
+are omitted for pairs used during reconstruction.
+
+For exactly four positions, at least one of
+$B_{ac;bd'}$, $B_{ad';bc}$ must be nonzero in a true realization:
+if both were zero, one of $v_c=v_a,v_{d'}=v_b$ and one of
+$v_{d'}=v_a,v_c=v_b$ would hold, contradicting
+$v_a\ne v_b$, $v_c\ne v_{d'}$.
+Relabel $c,d'$ if necessary and factor
+$B_{ac;bd'}=u\otimes w$ (and keep the correspondingly oriented
+first factorization). With origin $a$, every candidate has
+\[
+ v_a=0,\quad v_b=\lambda x,\quad v_c=\gamma u,\quad
+ v_{d'}=\gamma u+\lambda^{-1}y,
+\]
+where $\lambda,\gamma$ are nonzero. Check the entire list
+\eqref{eq:difference}, including the second product
+$v_{d'}-v_b=\gamma^{-1}w$. Clearing monomial denominators gives
+a finite polynomial criterion in at most two scalars. These
+scalar reductions are exact field tests, not a claim of an
+efficient general-purpose arithmetic solver.
+
+\section{One-exception closure of the actual quadratic quotient}
+
+For this section $K$ is a finite extension of $\Q_p$, or $\mathbb R$
+or $\mathbb C$. In all cases bounded closed subsets of finite-dimensional
+coordinate spaces are compact. Define $\I$ to be the exact
+quadratic quotient image of the fixed weighted frame. Let
+$\E_0\subset\E$ be the linear subspace where all $D_{ij;kl}$
+land in $\im\Xi$, and let
+\[
+  L:\E_0\longrightarrow\prod_{i,j,k,l\ \mathrm{distinct}}
+        (V\otimes V),\qquad
+  L(z)=(\Xi^{-1}D_{ij;kl}(z))
+\]
+be the injective linear map of Theorem~\ref{thm:full}
+and Lemma~\ref{lem:kernel}. Its image is closed and its inverse
+on its image is continuous (choose an invertible row minor).
+Write $\G(v)$ for the list in \eqref{eq:difference}; thus
+$L(\I)=\{\G(v):v_0=0\}$. Simultaneous translation of all the
+moment points does not change the list or the complete quotient.
+
+If a nonconstant configuration has $\G(v)=0$, choose an unequal
+pair $a,b$. All other positions must have one common value,
+because any two outside positions form a disjoint pair.
+There are at least two outside indices. If both $a,b$ differ
+from this common value, disjoint edges from $a,b$ to those
+two outside positions have a nonzero product, contradiction.
+Therefore all points but one are equal. Conversely such a
+one-exception configuration clearly has zero difference list.
+This is the complete base locus, including the constant configurations.
+
+For an exceptional position $e$, choose $w\in V$ and normal points
+$b_i\in V$ for $i\ne e$. Define a list $\B_e(w,b)$ as
+\begin{equation}
+ (\B_e)_{ij;kl}=
+ \begin{cases}
+   (\delta_{je}-\delta_{ie})w\otimes(b_l-b_k),
+       & e\in\{i,j\},\\
+   (b_j-b_i)\otimes(\delta_{le}-\delta_{ke})w,
+       & e\in\{k,l\},\\
+   0,& e\notin\{i,j,k,l\}.
+ \end{cases}
+ \label{eq:B}
+\end{equation}
+All four indices are distinct, so these cases exhaust the list.
+
+\begin{theorem}[Complete topological closure]\label{thm:closure}
+Over each stated local or archimedean field, the topological closure
+of $L(\I)$ is exactly
+\[
+     \{\G(v):v_0=0\}\ \cup\ \bigcup_{e=0}^{d-1}\{\B_e(w,b):w,b\}.
+\]
+Every listed point belongs to $L(\E_0)$, hence gives a unique
+point in the full top quotient closure $\overline{\I}$.
+For a rational frame and rational $w,b$, each $\B_e$ gives a
+rational top quotient class.
+\end{theorem}
+\begin{proof}
+Take a convergent sequence $\G(v^{(j)})$ with $v_0^{(j)}=0$.
+Use the coordinate max norm; on pure products
+$\|x\otimes y\|=\|x\|\|y\|$.
+A bounded tuple subsequence has a convergent subsequence,
+giving an ordinary value by continuity.
+Otherwise use a subsequence with
+$M_j=\max_i\|v_i^{(j)}\|\to\infty$.
+Choose $s_j$ with $|s_j|=M_j^{-1}$; for a nonarchimedean field
+this is the reciprocal absolute value of an actual coordinate.
+The normalized tuple $s_jv^{(j)}$ has max norm one and converges
+along a subsequence to $u$ of norm one with $u_0=0$.
+Homogeneity and bounded products give $\G(u)=0$, so there
+is one exceptional index $e$. Fix a normal reference $t$.
+Then $w_j=s_j(v_e^{(j)}-v_t^{(j)})\to w\ne0$.
+For any two normal indices $k,l$ choose a third normal index $i$
+outside them. The product
+$(v_i^{(j)}-v_e^{(j)})\otimes(v_l^{(j)}-v_k^{(j)})$
+is bounded, and its first factor has norm bounded below by a
+positive constant times $M_j$. Thus normal differences are
+$O(|s_j|)$. The common list
+$b_i^{(j)}=s_j^{-1}(v_i^{(j)}-v_t^{(j)})$, $i\ne e$,
+is bounded and converges along a subsequence to normal points $b_i$.
+After common translation, the tuple is
+$s_j^{-1}w_j$ at $e$ and $s_j b_i^{(j)}$ elsewhere.
+Its disjoint products converge exactly to \eqref{eq:B}:
+normal-normal products tend to zero and exceptional-normal
+products have the displayed shared leading vector. This proves
+necessity without separate per-pair limiting choices.
+
+Conversely let $s\to0$ and take the actual moment point tuple
+$v_e=s^{-1}w$, $v_i=s b_i$ for $i\ne e$, translating to zero at
+slot~0. Its difference products converge to \eqref{eq:B}.
+The closed linear space $L(\E_0)$ contains these limits and its
+continuous inverse gives convergence in the full quotient.
+More explicitly the translated tuple is $s^{-1}a+s b'$, with
+fixed lists $a,b'$ vanishing in slot~0. Here $a$ is a
+one-exception configuration, so its quotient value $q(a)=0$.
+The actual homogeneous quadratic map $q$ therefore gives
+\begin{equation}
+ q(s^{-1}a+s b')=
+                q(a+b')-q(b')+s^2q(b').
+ \label{eq:arc}
+\end{equation}
+The mixed constant term is the exact limit, rational when
+the input and frame are rational. This proves sufficiency.
+\end{proof}
+
+The boundary is not redundant. Choose $w,u$ independent over
+$\Q$, and three distinct normal indices $a,b,c$ with normal
+points $b_a=0,b_b=u,b_c=w$. Take other normal points zero.
+In an exact realization of $\B_e$ the products at each disjoint
+pair $(ei;jk)$ within these four indices would be nonzero.
+The first factors force each of $v_a-v_e,v_b-v_e,v_c-v_e$
+into $Kw$. The second factor at $(ec;ab)$ forces their difference
+$v_b-v_a$ into $Ku\setminus\{0\}$, a contradiction.
+Thus the rational mixed term in \eqref{eq:arc} can be in
+$\overline{\I}\setminus\I$ for every $d\ge4$.
+This is a boundary of the quadratic \emph{signature} image,
+not a border-rank classification of tensors.
+
+\section{Which boundary points already lie in the field image?}
+
+Here the membership proofs work over an arbitrary characteristic-zero
+field $K$, since \eqref{eq:arc} gives the quotient boundary class
+algebraically. Assume $w\ne0$ (otherwise $\B_e=0$).
+The number of normal positions is $d-1$.
+
+\begin{theorem}[Exact boundary membership]\label{thm:boundary}
+For $d\ge5$, the list $\B_e(w,b)$ is in the actual fixed weighted
+image if and only if all the normal points are equal or exactly
+one differs from the common value.
+
+For $d=4$, that same condition is sufficient. If the three
+normal points are pairwise distinct, they must lie on an affine
+line parallel to $w$; after writing $b_i=\beta_iw$ by translation,
+with distinct $\beta_1,\beta_2,\beta_3\in K$, put
+$B=\beta_3-\beta_2$ and $C=\beta_3-\beta_1$.
+Then membership is equivalent to an affine $K$-rational point
+\begin{equation}
+             y^2=c(c-B)(c-C),\qquad y\ne0.
+             \label{eq:elliptic}
+\end{equation}
+\end{theorem}
+\begin{proof}
+If $b_k\ne b_l$ at two normal indices, choose a third normal
+index $i$. Any realization of $\B_e$ has
+\[
+ (v_i-v_e)\otimes(v_l-v_k)=-w\otimes(b_l-b_k)\ne0,
+\]
+so the corresponding normal $v$ difference is nonzero.
+For $d\ge5$, two disjoint unequal normal pairs would therefore
+have nonzero product, whereas the prescribed product of two
+normal pairs is zero. Applying the base-locus argument from
+Theorem~\ref{thm:closure} to the at least four normal points
+shows they are constant or have one exception. Conversely translate
+the normal common value to zero, with sole normal outlier $b_o=u$.
+The ordinary list $v_e=w,v_o=u$, other points zero, has
+exactly \eqref{eq:B}. If neither pair contains $e$, at most one
+contains $o$, so their product is zero. A pair $(e,o)$ leaves a
+zero companion difference; all other exceptional pairs have
+precisely the indicated $w$ factor and true normal difference.
+This also proves sufficiency when there are only three normal points
+with at most two distinct values.
+
+For three pairwise distinct normal points, all three disjoint
+products with an exceptional edge are nonzero.
+They force all $v_i-v_e\in Kw$ and all $b_k-b_j\in Kw$
+by rank-one tensor factor lines. In that parallel-collinear case
+translate and write $v_e=0,v_i=\alpha_iw$.
+The complete list, up to orientation and pair interchange,
+consists of the three equations
+$\alpha_i(\alpha_k-\alpha_j)=-(\beta_k-\beta_j)$.
+Equivalently, with $c=\alpha_1\alpha_2$, they are
+\[
+  \alpha_1\alpha_2=c,\qquad
+  \alpha_1\alpha_3=c-B,\qquad
+  \alpha_2\alpha_3=c-C .
+\]
+All these products are nonzero. They hold if and only if
+$\alpha_1^2=c(c-B)/(c-C)$ has a nonzero square root in $K$:
+then take $\alpha_2=c/\alpha_1$ and
+$\alpha_3=(c-B)/\alpha_1$. With $y=\alpha_1(c-C)$ this is
+exactly \eqref{eq:elliptic}, in both directions. The three
+roots $0,B,C$ are distinct, so this is the affine nonzero-$y$
+locus of a nonsingular elliptic curve, not a condition satisfied
+just by its points of order two or its point at infinity.
+\end{proof}
+
+\begin{corollary}[A weighted-frame arithmetic failure]\label{cor:elliptic}
+There is a rational quartic top quotient class in this single
+fixed weighted ternary rational frame which is attained exactly
+over every finite extension of every $\Q_p$, and over $\mathbb R$
+and $\mathbb C$, but not over $\Q$.
+\end{corollary}
+\begin{proof}
+Choose a rational nonzero $w$ and normal proportions
+$\beta_1=0,\beta_2=1,\beta_3=2$ in \eqref{eq:B}.
+The corresponding quotient class is rational by polarization
+in \eqref{eq:arc}. For any fixed distinct $B,C,0$, over a finite
+extension of $\Q_p$ choose $c=t^2$ for $t$ of sufficiently large
+pole, so $c$ avoids the three roots. Then
+\[
+ \frac{c-B}{c-C}=1+\frac{C-B}{c-C}
+\]
+has a square root by Hensel's criterion: arrange
+$v((C-B)/(c-C))>2v(2)$, applicable also at $2$ and under ramification.
+Hence $c(c-B)/(c-C)$ is a nonzero square and the actual
+finite moment points exist. Over $\mathbb R$ take large positive
+$c$ and over $\mathbb C$ any permitted square root.
+For the given rational proportions, $B=1,C=2$ and $x=c-1$
+transforms \eqref{eq:elliptic} into $y^2=x^3-x$, $y\ne0$.
+This is impossible over $\Q$ by Fermat's classical theorem that
+one is not a congruent number \cite[Observation XLV]{fermat}.
+
+For completeness, a rational solution would give a positive
+rational right triangle of sides
+$|(x^2-1)/y|,|2x/y|,|(x^2+1)/y|$, of area one.
+Clear denominators and choose the least positive hypotenuse of
+an integer right triangle with square area. It must be primitive:
+dividing a common divisor preserves the rational-square area,
+which is an integer for an integer right triangle and hence
+an integer square. Parameterize the primitive triangle by
+$2ab,a^2-b^2,a^2+b^2$ with coprime $a>b>0$ of opposite parity
+(from the coprime half-sum and half-difference with the odd leg).
+Its square area $ab(a-b)(a+b)$ and pairwise coprime factors force
+$a=A^2,b=B_0^2,a-b=C_0^2,a+b=D_0^2$.
+Both $C_0,D_0$ are odd, so $D_0^2-C_0^2=2B_0^2$ implies
+$B_0$ even. Put $u=(D_0+C_0)/2,v=(D_0-C_0)/2$.
+Then $u^2+v^2=A^2$ and $uv/2=(B_0/2)^2$, giving another
+integer right triangle with square area and smaller hypotenuse
+$A$. This contradiction proves the classical negative and hence
+the exact weighted-frame field failure via Theorem~\ref{thm:boundary}.
+\end{proof}
+
+This is deliberately a fixed-\emph{weighted}-frame result.
+For the same projective node set, a common weight scaling
+$\mu\mapsto z\mu$ changes the right inverse and each transfer
+by $z^{-1}$, hence the quadratic image by $z^{-1}$.
+The quartic collinear boundary target then requires
+$\G(v)=z\B_e$ in the original coordinates. The three products
+become $c,c-zB,c-zC$. In fact the elliptic obstruction is
+removed by such freedom: choose any $t\notin\{0,B,C\}$,
+$c=zt$ and $z=(t-C)/(t(t-B))$. Then
+$c(c-zB)/(c-zC)=1$, giving explicit field moments.
+Thus Corollary~\ref{cor:elliptic} is not an obstruction to a
+free choice of weights, nor a local-global failure for actual
+tensor rank. The zero-product and factor-line obstructions in
+the other cases of Theorem~\ref{thm:boundary} are invariant under
+nonzero common scaling.
+
+\section{Arithmetic certificates and their precise scope}\label{sec:arithmetic}
+
+Let $K_0$ be a finite extension of $\Q_p$, $\OO_0$ its integer
+ring and $v(p)=1$ the normalized valuation. A scaled top
+$Z$ is an all-$X$ array over $K_0$ (compatible precision means
+$p^e Z$ integral). By a local geometric rank-sized
+representative we mean an actual tensor
+\begin{equation}
+    T_e = F_{n,d}+p^e Z+p^e B_e,qquad
+    B_e\in(X\oplus Y)_{\OO_0}^{\otimes d},
+    \label{eq:target}
+\end{equation}
+admitting $r=n+q$ ordinary pure components over a finite
+extension of $K_0$. In a primitive factor normalization let
+$u_i$ be minus the valuation of its actual component coefficient.
+An extra-depth bound is a fixed $u_i\le e+C$ for every component
+as $e$ grows. For clarity we include the extraction and
+positive local certificate bridge, so the distinction between
+actual arithmetic points and exact field classes is explicit.
+
+\begin{lemma}[Unit pivot and full-precision factors]\label{lem:primitive}
+For any commutative ring and all-$X$ top $G$, each singleton cut
+of $F_{n,d}+G$ has a unit $r$-square pivot. Its centroid tuples
+(equal single-slot actions) are equal matrices in every slot,
+of form $\ell I+N$, where $N$ maps $Y$ to $X$ and kills $X$.
+In an actual ordinary length-$r$ representative congruent to
+this tensor modulo $t=p^e$, in primitive integral factor
+normalization every coefficient has $u_i\ge e$, and after unit
+normalizations its factors share a primitive $X$-vector
+$a_i$ modulo $t$ in every position.
+\end{lemma}
+\begin{proof}
+For rows $x_j$ select complementary columns with $y_{(d-1)j}$
+and $d-2$ occurrences of $x_j$; for rows $y_\alpha$ select the
+sorted complementary $X$-word of multiset $\alpha$.
+The square submatrix is $\left(\begin{smallmatrix}I_n&*\\0&I_q
+\end{smallmatrix}\right)$.
+For a centroid tuple write blocks
+$P_h=\left(\begin{smallmatrix}A_h&B_h\\C_h&D_h\end{smallmatrix}\right)$.
+For distinct positions $i,j,l$, compare the two actions at
+$i,j$ in the output block with $Y$ at $i,l$. Selecting the
+pure multiset $y_{(d-1)a}$ at $l$ and unchanged $x_a$
+forces $C_i x_a=0$. Hence all $C_i=0$.
+Next in the sole-$Y$ block at $l$ compare the $A_i,A_j$
+actions on every symmetric multiset array. Pure multisets
+force common diagonals, mixed multisets force them equal
+across the coordinate indices, giving one scalar $\ell$.
+Comparing the action at $l$ gives $D_l=\ell I$ using disjoint
+word supports. Subtracting the common scalar action in the
+all-$X$ block shows that the $B_h$ correspond to one fully
+symmetric array: it is symmetric off every position, and
+every transposition omits some position since $d\ge3$.
+Thus these matrices agree, as claimed. These comparisons use
+only coordinate equalities, valid over rings with zero divisors.
+The classical field Perazzo centroid is discussed in
+\cite[Prop.~2.10, Thm.~2.11, Rem.~6.4]{klss}; here the full
+ring equality is needed.
+
+In an actual length-$r$ ordinary decomposition
+$T=\sum_i\lambda_i\bigotimes_h v_{ih}$ normalize integral
+primitive factors in a finite extension. Each factor matrix is
+invertible by the singleton pivot. Its dual row $\varphi_{ih}$
+contracts to $\lambda_i$ times the other primitive vectors;
+the integral singleton unit pivot makes contraction an isometry
+for min-valuations. Hence $v_{\min}(\varphi_{ih})=v(\lambda_i)$.
+The matrices $R_{ih}=\lambda_i^{-1}v_{ih}\varphi_{ih}$
+are integral primitive rank-one matrices, form a centroid tuple
+and have trace $\lambda_i^{-1}$.
+Modulo $t$ they are all the same $\ell I+N$ by the ring statement.
+Their primitive residue rank one forces $\ell=0$ in the residue
+field (an invertible scalar plus square-zero map could not have rank one).
+Some $Y$-to-$X$ entry $N_{a,\alpha}$ is thus a unit.
+Choose an $X$ row $b\ne a$ (here $n\ge2$).
+The minor on rows $a,b$ and columns $y_\alpha,x_b$
+is $\pm N_{a,\alpha}\ell$. Actual rank one forces
+$\ell=0$ in the full quotient modulo $t$, not just the residue
+field. The trace gives $\lambda_i^{-1}\in t\OO$.
+At that shared unit entry all factor columns have a unit
+$a$th coordinate. Make it one in each factor, adjusting the
+coefficient by a unit. The corresponding column of the common
+matrix modulo $t$, divided by its unit entry, is then precisely
+the shared factor vector; its image is in $X$.
+Taking $a_i$ to be the $X$ projection in position zero,
+every factor is $a_i+t b_{ih}$ with integral $b_{ih}$,
+and $u_i\ge e$.
+\end{proof}
+
+\begin{proposition}[Necessary moment frame]\label{prop:necessity}
+If \eqref{eq:target} has actual geometric length-$r$
+representatives at arbitrarily high $e$ with a bounded extra-depth
+cap, some field frame over a finite extension of $K_0$ satisfies
+\eqref{eq:frame} and its actual quadratic class \eqref{eq:Q}
+agrees with $Z$ modulo the integral full first-jet top quotient.
+\end{proposition}
+\begin{proof}
+The actual components at any precision are unique up to order:
+all singleton factor lists are bases, and contraction to any
+two slots has image the span of matching basis pairs (complementary
+products are independent by contraction to any one complementary
+slot). In those two bases the span is diagonal, with precisely
+its individual coordinate rank-one lines. Contract by the dual
+covectors of a matched line to recover its full actual weighted
+component. Hence the Galois orbit of each component has at most
+$r$ elements; its entry field has degree at most $r$ over
+$K_0$. Finiteness of local field extensions of bounded degree
+\cite{krasner} places their finitely many normal closures in a
+common finite field. Unit normalization uses a component
+pivot entry and factor ratios of actual entries, so all the
+normalized data of Lemma~\ref{lem:primitive} may be taken
+in this common field.
+
+Put $t=p^e$, $\mu_i(t)=t\lambda_i(t)$.
+The leaders and $b_{ih}(t)$ are in the compact integer ring and
+$\mu_i(t)$ in a fixed compact nonzero annulus by the extra-depth
+bound and the lemma. Pass to a convergent subsequence with
+nonzero limiting weights. Expand
+\[
+ T_e=t^{-1}W_0(t)+W_1(t)+tW_2(t)+\cdots,
+ \qquad \sum_i\mu_i(t)\bigotimes_h(a_i(t)+s b_{ih}(t))
+                      =\sum_j s^j W_j(t).
+\]
+All coefficient lists are bounded. Multiplying by $t$ gives
+limiting $W_0=0$. The limiting one-$Y$ part of $W_1$ is exactly
+$F$ by \eqref{eq:target}, so the $Y$ transfers in position zero
+give the full evaluator and its right inverse. Applying any
+permutation difference on the all-$X$ block kills $W_0(t)$
+identically and shows the limiting all-$X$ $W_1$ is fully symmetric.
+The saturated first-jet quotient kills both constant and linear
+all-$X$ coefficients at every precision. Divide by $t$ there and
+pass to the limit: the second all-$X$ coefficient agrees with $Z$
+in its integral quotient, since the valuation ring is closed.
+
+Subtract the common $X$ transfer in position zero from each
+$X$ transfer: the change in $W_2$ is a first-jet shear (one common
+replacement summed over all positions outside a distinguished
+old transfer is symmetric off that position, and two common
+replacements are fully symmetric). For the individual first
+$X$ moments, orient each before subtraction as $U_h$ with
+distinguished coordinate at zero. With $P_h=(0,h)$ the fully
+symmetric first array is $\sum_h P_h U_h$.
+Applying $P_h$ fixes other terms and gives
+$(1-P_h)(U_h-U_0)=0$. This difference was already spectator-symmetric
+and is now fully symmetric: it is the first moment of the
+subtracted transfers. Denote it $S_h$. Their canonical counterparts
+$S_hw_i$ have exactly these moments. By the kernel calculation
+in Lemma~\ref{lem:rad} any difference is node-linear, changing
+the quadratic class only by a first-jet shear.
+This yields \eqref{eq:Q} and the necessary agreement.
+\end{proof}
+
+\begin{proposition}[Positive local top certificate]\label{prop:sufficient}
+Over a fixed finite local base field $K$, a field frame and actual
+quadratic moment class meeting the integral top quotient coset of
+$Z$ give ordinary split rank-$r$ integral representatives
+\eqref{eq:target} at every sufficiently high compatible precision,
+with some fixed finite extra-depth bound. The weight normalization
+may change by a common scalar in this construction.
+\end{proposition}
+\begin{proof}
+Rescale each leading vector to primitive integral and its weight
+inversely to the $d$th power; the actual transfers rescale by the
+same leading factor, preserving the quadratic top.
+Start with common $Y$ transfers $w_i$ and the actual symmetric
+$X$ transfers $x_{ih}=S_hw_i$. Choose one sufficiently large
+integer $m$ and replace
+\[
+     \mu_i\mapsto p^{-2m}\mu_i,\qquad
+     w_i\mapsto p^{2m}w_i,\qquad x_{ih}\mapsto p^m x_{ih}.
+\]
+This keeps the constant moment zero, the first one-$Y$
+coefficient $F$, and all the first $X$ moments symmetric.
+The two-$Y$ quadratic block scales by $p^{2m}$ and the mixed
+one-$Y$ block by $p^m$, so they become integral. The actual
+all-$X$ second coefficient is unchanged, exactly.
+Thus the full quadratic coefficient agrees with $Z$ in the
+integral full first-jet quotient: in exactly one-$Y$ blocks
+that quotient kills the symmetric spectator space, and in
+two-or-more-$Y$ blocks it is the full lattice.
+
+Write $b_{ih}=w_i+x_{ih}$ for the resulting transfers, using the
+new weights. Subtract the common $X$ average $d^{-1}\sum_hx_{ih}$
+from each $b_{ih}$. The fully symmetric first $X$ sum becomes
+zero (subtract its symmetrization). The resulting second
+coefficient changes only by a full first-jet shear: one common
+replacement summed off any distinguished old transfer is
+spectator-symmetric, and two are fully symmetric and all-$X$.
+Thus the first total coefficient is exactly $F$ and the
+second coefficient $W_2$ still satisfies the quotient agreement.
+The first-jet lattice is saturated in each original subset of
+$Y$-positions (all-$X$ by saturation, one-$Y$ by equality of
+spectator coordinates), hence the full quotient is free.
+Lift its integral class $[W_2-Z]$ to an integral array $R$.
+The residual $Z-W_2+R$ is in the field first-jet span; full
+row rank of $BD$ permits any one-position first coefficient
+by solving independently for its distinguished vector, giving
+fixed $c_{ih}$ whose first coefficient is this residual.
+Now the actual polynomial family
+\[
+       T(t)=\sum_i\frac{\mu_i}{t}
+              \bigotimes_h(a_i+t b_{ih}+t^2 c_{ih})
+              = F+t(Z+R)+t^2 R_2(t)
+\]
+has fixed field polynomial $R_2$. At $t=p^e$ sufficiently small
+the factors are primitive integral and $tR_2(t)$ integral,
+so \eqref{eq:target} holds with integral correction.
+The singleton unit pivot forces its length-$r$ split
+decomposition to be exact ordinary rank $r$, and the component
+depths are $e-v(\mu_i)$, with bounded extras for these fixed
+data. This is a local base-field construction; no descent of
+non-equivariant extension data or global integer claim is used.
+\end{proof}
+
+For $n=2$, Lemma~\ref{lem:rad} and Proposition~\ref{prop:necessity}
+force the full first-jet class of any bounded-extra scaled top
+to be integral. Conversely if that class is integral, use a
+binary rational Cauchy frame (constructed above) and zero moments
+in Proposition~\ref{prop:sufficient}. Thus there is a complete
+binary fixed-ambient bounded-extra criterion; it is not a statement
+about unrestricted ordinary rank. For ternary frames we have
+instead a highly nonlinear image, and even its topology matters.
+
+\begin{theorem}[Open cosets and deep scaled directions]\label{thm:deep}
+Fix a finite local base field $K$, the weighted ternary rational
+frame and its full integral quotient lattice $\Lambda_K\subset\E$.
+For any $Z\in\E$, membership of its open coset
+$Z+\Lambda_K$ in the sense of intersecting $\I$ is equivalent to
+intersecting $\overline{\I}$. More particularly,
+\[
+ \begin{aligned}
+ Z\in\overline{\I}
+ &\quad\Longleftrightarrow\quad
+ \I\cap(p^{-2H}Z+\Lambda_K)\ne\varnothing
+       \text{ for arbitrarily large }H\\
+ &\quad\Longleftrightarrow\quad
+ \text{the intersection holds for every }H\ge0 .
+ \end{aligned}
+\]
+\end{theorem}
+\begin{proof}
+A closure point in an open coset is approximated by an actual point
+in that coset, proving the first statement.
+If the deep intersections hold along $H\to\infty$, multiply
+each moment list by $p^H$. Its quadratic value is multiplied by
+$p^{2H}$, giving actual image values in $Z+p^{2H}\Lambda_K$
+converging to $Z$. Conversely use an actual value in
+$Z+p^{2H}\Lambda_K$ supplied by the closure condition, and scale
+its moments by $p^{-H}$. This proves every deep intersection.
+Even depths guarantee square homogeneity in this fixed weighted
+normalization.
+\end{proof}
+
+For the rational strict boundary example in Theorem~\ref{thm:closure},
+this gives finite rational certificate choices even though the
+bare exact field equality fails. Indeed choose $C$ with
+$p^{2C}q(b')\in\Lambda_K$ and set $s=p^{H+C}$ in \eqref{eq:arc},
+then scale the moments by $p^{-H}$, giving
+$p^{-2H}Z+p^{2C}q(b')$. For each separate $H$ this meets the
+specified top coset, so Proposition~\ref{prop:sufficient}
+gives actual local ordinary rank-sized lifts at sufficiently high
+compatible original precisions $e$. The cost and later common
+weight normalization may depend on $H$. We do not assert
+a single extra-depth bound across these varying rational targets,
+nor confuse the auxiliary target depth $H$ with original
+precision $e$. The topological closure classification does not
+identify arbitrary non-locally compact or varying-frame limits.
+
+\section{A complementary all-frame obstruction in high order}
+
+The explicit nonlinear image above fixes a particular ternary
+frame; it does not rule out alternative frames in the same
+ambient. There is nevertheless an all-frame obstruction when
+$n\ge3$ is kept fixed and the order grows.
+
+For any $n\ge3$ and original pair $h,k\ge1$, wedge the triple
+$(0,h,k)$ and preserve the other positions. The natural target is
+\[
+ \mathcal H=\spanK\{(a\wedge u\wedge v)\otimes a^{\otimes(d-3)}\}
+       \subset \Lambda^3X\otimes\Sym^{d-3}X .
+\]
+This is the classical hook of shape $(d-2,1,1)$, of dimension
+$h=\binom{d-1}{2}\binom{n+d-3}{d}$.
+Here is a direct dimension check. Identify symmetric powers and
+symmetric arrays in characteristic zero by the common-power map.
+The image of
+$\delta:\Lambda^2X\otimes\operatorname{Sym}^{d-2}X\to
+\Lambda^3X\otimes\operatorname{Sym}^{d-3}X$,
+$\delta(\omega\otimes f)=\sum_j(e_j\wedge\omega)
+\otimes\partial f/\partial e_j$,
+is exactly $\mathcal H$ by applying it to common powers.
+At a fixed total multidegree of support size $l$,
+this is exterior multiplication by the nonzero vector of its
+positive multiplicities, on the exterior algebra of that support.
+The image dimension from exterior degree two to three is
+$\binom{l-1}{2}$. Summing over all positive multisets gives
+\[
+ \sum_l\binom nl\binom{d-1}{l-1}\binom{l-1}{2}
+   =\binom{d-1}{2}\binom{n+d-3}{d}.
+\]
+In particular this is the usual hook kernel of the next
+exterior differential. The specific hook isomorphism of
+Guti\'errez--Mart\'inez--Szwej--Wildon
+\cite[Thm.~1.1, Secs.~4--5]{gutierrez}
+also gives this dimension (parameters $M=d-3,N=3,D=n-1$).
+No new abstract hook theorem is claimed.
+For every pair independently, a two-change generator supported
+exactly at that pair is killed by every other triple operator
+and has the displayed surviving signature. Consequently the
+joint map on $\D_2$ onto the direct sum of
+$\binom{d-1}{2}$ copies of $\mathcal H$ is surjective.
+Call this map $\Gamma$. Select $h$ linearly independent
+coordinate rows on $\mathcal H$ to express it in integer
+coordinates. The same coordinate selection defines an integral
+map on arbitrary original arrays, whether or not their
+spectators are symmetric. It kills $\D_1$.
+
+Its joint target dimension is
+$D_*=\binom{d-1}{2}^2\binom{n+d-3}{d}$.
+On the other hand, for ANY actual field frame,
+Lemma~\ref{lem:rad} gives effective moment dimension
+$v=\binom{n+d-2}{d}-n+1$. Choose a nonzero $q$-column pivot
+of $BD$ to fix its rational right inverse, and choose from a
+fixed coordinate basis $v$ elements complementing $L_0$.
+These finitely many chart choices cover all frames over
+any characteristic-zero field. The selected $d-1$ moments
+have $v$ independent coordinates each. Accordingly the
+actual joint signature map \eqref{eq:Q} on this chart consists of
+rational functions of at most
+\[
+             P=(n+1)r+(d-1)v
+\]
+variables. We may drop all frame equations in the upper-bound
+parameter count, because the same expression with pivot inverse
+is defined wherever the pivot is nonzero. No basis of the radical
+or independent inverse matrix is counted as free variables.
+
+If $D_*>P$, algebraic dependence on each chart produces a
+nonzero polynomial identity over $\Q$, valid after denominator
+clearing over every characteristic-zero field.
+Scale the weights by an independent common scalar $c$: the
+inverse scales $c^{-1}$ and the outputs by $c^{-1}$.
+Comparing powers of $c$ shows each homogeneous part of an
+identity is separately an identity. Take a nonzero homogeneous
+positive-degree component for each chart and their finite
+product, clearing denominators to get a nonzero homogeneous
+integer polynomial $F_*$ annihilating all actual joint outputs.
+
+Choose integral $z\in\D_2$ with $F_*(\Gamma(z))\ne0$ by rational
+surjectivity and homogeneity. For any prime $p$ take
+$H>v_p(F_*(\Gamma(z)))$. The scaled top $Z=p^{-H}z$ cannot
+meet the integral quotient coset of any fixed-ambient actual
+field certificate: if it did, then $p^H\Gamma(Q)\equiv\Gamma(z)$
+modulo $p^H\OO$ in that extension, with $F_*(p^H\Gamma(Q))=0$.
+The congruence contradicts the chosen valuation. By
+Proposition~\ref{prop:necessity} this excludes every bounded-extra
+actual geometric ordinary sequence in the original ambient.
+It is the polynomial identity on the whole arithmetic coset,
+not merely the smaller dimension, that yields the obstruction.
+For fixed $n\ge3$ and growing $d$, $D_*=\Theta_n(d^{n+1})$
+whereas $P=O_n(d^{n-1})$, so the inequality holds in sufficiently
+high orders for every such fixed $n$.
+These tops are genuinely in $\D_2$, the previously studied
+stable second-jet span. The stable enlargement construction is
+separate and is not rederived here; this section establishes the
+complementary universal obstruction in fixed small ambient,
+without a threshold or stabilization-size optimum.
+
+\section{Relation to prior work and limitations}
+
+The divisible-error setting comes from arithmetic tensor geometry
+\cite{atg}. We work with ordinary rank-sized representatives and
+a fixed scaled top, rather than the general arithmetic correction
+norm. The known Perazzo centroid and the field degeneration
+constructions in \cite{klss} and the Cauchy-star first moments
+in \cite{epoch} provide the frame background. The weighted
+annihilator viewpoint is the elementary evaluation/Gale relation
+(see \cite{gale}); here Lemma~\ref{lem:rad} proves exactly the
+needed Hilbert rank without an unproved moduli hypothesis.
+The hook representation and branching are classical or established
+prior \cite{gutierrez,etingof,ellers}, as is the noncongruent
+number-one theorem \cite{fermat}. No priority is claimed for
+these underlying results.
+
+The main new calculation is the explicit injective double-wedge
+moment map for the fixed ternary frame, its full original-top
+difference-product criterion, and its exact one-exception
+closure with the elliptic arithmetic membership at order four.
+The open lattice consequence is stated separately from field
+equality. The universal radical also supplies the fixed-ambient
+high-order all-frame obstruction in the final section.
+The local certificates use actual finite field data; no claim
+of exact rational-split rank lifting for arbitrary frames,
+unbounded denominator ordinary rank, tensor border rank, or
+norm/size minimization is made.
+
+{\small
+\section*{Research provenance}
+These mathematical research notes were prepared primarily with generative AI.
+They have not undergone human peer review. No claim of human proof
+verification, formal certification, or priority is made.
+
+\begin{thebibliography}{10}
+\setlength{\itemsep}{1pt}
+\bibitem{atg}
+OpenAI, \emph{Arithmetic tensor geometry}, 2026, December 9 version.
+\href{https://mathcommunity.github.io/oai-math-revised/papers/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{Primary PDF}.
+\bibitem{klss}
+M. Kassabov, J.~M. Landsberg, V. Souza and P. Speegle,
+\emph{Disjoint and nearly disjoint sums of matrix multiplication
+tensors and their centroids}, arXiv:2608.27434v1 (2026).
+\url{https://arxiv.org/abs/2608.27434v1}.
+\bibitem{epoch}
+B. Guo, A. Mo, R. Li, X. Deng, Y. Li, Y. Fei and G. Su,
+\emph{EPOCH: Reliable Discovery through Evidence-Governed Search},
+arXiv:2610.06986v2 (2026).
+\url{https://arxiv.org/abs/2610.06986v2}.
+\bibitem{gale}
+D. Eisenbud and S. Popescu,
+\emph{The projective geometry of the Gale transform},
+arXiv:math/9807127.
+\url{https://arxiv.org/abs/math/9807127}.
+\bibitem{gutierrez}
+\'{A}. Guti\'errez, \'{A}. L. Mart\'inez, M. Szwej and M. Wildon,
+\emph{Modular isomorphisms of $SL_2(F)$-plethysms for Weyl modules
+labelled by hook partitions}, arXiv:2509.01490v2 (2026).
+\url{https://arxiv.org/abs/2509.01490v2}.
+\bibitem{etingof}
+P. Etingof et al., \emph{Introduction to representation theory},
+arXiv:0901.0827v5, Secs.~4.18--4.19.
+\url{https://arxiv.org/abs/0901.0827v5}.
+\bibitem{ellers}
+H. Ellers and J. Murray, \emph{Branching rules for Specht modules},
+Secs.~1--2. \href{https://archive.maths.nuim.ie/staff/jmurray/Preprints/branch.pdf}{Author manuscript}.
+\bibitem{krasner}
+S. Pauli and X.-F. Roblot, \emph{On the computation of all extensions
+of a $p$-adic field of a given degree}, Math. Comp. 70 (2001),
+1641--1659. \href{https://math.univ-lyon1.fr/~roblot/resources/krasner.pdf}{Author PDF}.
+\bibitem{fermat}
+P. de Fermat, Observation XLV on Diophantus,
+1670 edition, pp.~338--339.
+Reprinted in \emph{\OE uvres de Fermat}, vol.~I,
+Tannery--Henry ed. (1891).
+\href{https://fr.wikisource.org/wiki/%C5%92uvres_de_Fermat_-_I_-_Partie_2}{Primary Latin text}.
+\end{thebibliography}
+}
+\end{document}
