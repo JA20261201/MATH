@@ -10,6 +10,8 @@
 
 ### 已复核 · Checked
 
+- [秩二良素位对应 / Rank-two attachments](publications/2027-01-01/monodromy/quadratic-base-attachments.pdf)：对全实数域的二次扩域，包括混合签名情形，从已有定理推导指定良素位的匹配，固定有限例外集。平行权二、平凡中心特征的情形已有 [Boxer–Calegari–Gee–Pilloni 定理 2.7.3](https://www.ma.imperial.ac.uk/~gboxer/abeliansurfacesmodular.pdf#page=35) 等更强先例。此稿不证明一般互反律，也不推出新的 de Rham 结论。
+
 - [移动变形中的无界坐标差距 / Moving finite covers](publications/2027-01-01/geometry/MovingConfigurationObstructions.pdf)：对给定覆盖和固定目标，连续分离与代数变形所需附加坐标数的差距可以任意大，即便代数族的源和投影都允许变化。使用 [First–Florence–Rosengarten 推论 5.13](https://arxiv.org/pdf/2401.04458v2#page=16) 的既有扭线丛例子。
 
 - [有限 Schur 检验与全部普通张量矩 / Finite Schur tests](publications/2027-01-01/monodromy/schur-obstructions.pdf)：给定任意一张有限的 Schur 维数清单，即使再匹配全部普通混合张量矩，也会有不同根系的几何例子无法区分。清单先固定，例子随之改变；不假设完整维数数据相同。
@@ -50,7 +52,6 @@
 - 不变量数据：保留指定的置换、乘法与收缩映射后，有限层数据恢复导出群根数据的论证通过两路独立 AI 初审。限制的是保留的层数，允许在层内重复运算。高阶 Casimir 的计算已有 [Isaev §4.1.1](https://arxiv.org/pdf/2601.01612#page=30) 等先例。正向重建论证正在整合全文。
 - 正则标记的推广：联合几何例子已通过首轮数学复核。单个辛群因子的大像结论已有 [Weiss 等相关工作](https://arxiv.org/abs/1802.08537)，不另计为发现。当前保留不同几何来源的标记如何联合区分各因子这一问题。
 - 奇素数次覆盖：正在核查所有二元符号线丛都平凡时，多点障碍是否仍能给出无界的坐标差距。
-- 伴随表示：[Boxer–Calegari–Gee–Pilloni 定理 2.7.3](https://www.ma.imperial.ac.uk/~gboxer/abeliansurfacesmodular.pdf#page=35) 已覆盖平行权二、平凡中心特征的二次扩域情形，不计为新结果。混合签名二次扩域的秩二整稿通过两路独立 AI 数学检查，正核对定稿与引文。结论限于固定有限例外集外的良素位匹配及绝对不可约性。不声称已得到目标处的 de Rham 性质。二次扭曲分离已有 [Berger–Harcos](https://arxiv.org/abs/0707.1338) 和 [Mok](https://arxiv.org/abs/1109.5392) 的先例。
 - 跨系数比较：附加条件下排除稀疏例外的论证已通过初审。所构造的歧义只出现在逐个素位选择数据时，不是两个真实全局表示的反例。潜在阿贝尔情形已有 [Johansson 的结果](https://arxiv.org/abs/1307.6478)。
 - 迹匹配密度：对照 Rajan 的强重数一定理，分别检查原基域和扩域后同构的条件。
 - 局部表示：已检查两类几何实现。指定地点的逐元素共轭不等于整体共轭，也不构成同一相容系在不同素数处失配的证明。

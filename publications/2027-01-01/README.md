@@ -39,6 +39,7 @@ These are working manuscripts, not journal publications. Read the hypotheses in 
 | [非正则系统的正则标记组](monodromy/regular-marker-packets.pdf) | Regular Hodge markers · [TeX](monodromy/regular-marker-packets.tex) | 7 | 在指定椭圆曲线张量例族中，区分最高权正则和 Hodge–Tate 权重互异。标记须保留顺序。 |
 | [跨张量层的偏迹](monodromy/tensor-arrows.pdf) | A missing tensor arrow · [TeX](monodromy/tensor-arrows.tex) | 7 | 两个扩张均分裂。每层的代数匹配，不代表层与层之间的指定映射也匹配。 |
 | [有限 Schur 检验与全部普通张量矩](monodromy/schur-obstructions.pdf) | Finite Schur tests · [TeX](monodromy/schur-obstructions.tex) | 8 | 加强[等张量矩](monodromy/equal-tensor-moments.pdf)的反例。每个固定检验范围均有对应例子，不是同一对例子通过所有检验。 |
+| [全实数域二次扩域上的秩二对应](monodromy/quadratic-base-attachments.pdf) | Rank-two attachments · [TeX](monodromy/quadratic-base-attachments.tex) | 10 | 给定正则 C-代数尖点表示，在指定良素位匹配。未给出一般分歧局部参数或几何来源。 |
 
 ### 补录的早期手稿 · Earlier companion manuscripts
 

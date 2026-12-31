@@ -1,0 +1,1052 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\AI}{\operatorname{AI}}
+\newcommand{\BC}{\operatorname{BC}}
+\newcommand{\Br}{\operatorname{Br}}
+\newcommand{\inv}{\operatorname{inv}}
+\newcommand{\rec}{\operatorname{rec}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\sspart}{\mathrm{ss}}
+\newcommand{\FS}{\mathrm{F\text{-}ss}}
+\newcommand{\A}{\mathbb A}
+\title{Good-place rank-two Galois attachments over quadratic extensions of totally real fields}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a deduction of the existence of absolutely irreducible
+two-dimensional \(p\)-adic Galois representations attached at good
+places to regular algebraic cuspidal representations of
+\(\GL_2\) over quadratic extensions of totally real number fields,
+including mixed-signature extensions. We start with a
+norm-descending central character of uniform arithmetic sign:
+weakly regular rank-four attachment and separation by quadratic
+twists suffice. A finite scalar twist reaches this case precisely
+under an explicit local sign criterion, as follows from the
+finite-character Bockstein and local Brauer invariants. Real
+quadratic base changes remove that criterion, and a patching
+argument returns to the original field. The proof keeps the
+excluded good-place set independent of the patching fields and
+twists. This is an application of existing attachment,
+automorphic-induction, character-lifting and patching results;
+it makes no new assertion about Hodge--Tate weights, de Rhamness,
+ramified local parameters or geometric origin.
+\end{abstract}
+
+\section{Statement and scope}
+
+Let \(F\) be a totally real number field and \(K/F\) a quadratic
+extension. Let \(\tau\) denote its nonidentity automorphism
+and \(\kappa\) its quadratic Hecke character on \(F\).
+All norm maps on Hecke characters below are idelic norm maps.
+Let \(\Pi\) be a regular \(C\)-algebraic cuspidal automorphic
+representation of \(\GL_2(\A_K)\).
+Use geometric Frobenius and the local reciprocity convention
+sending a uniformizer to geometric Frobenius.
+At a spherical finite place \(w\) of \(K\), write \(P_w(X)\)
+for the polynomial \(\det(1-X\,\rec(\Pi_w|\det|_w^{-1/2})
+(\Frob_w))\). Thus the eigenvalues defining \(P_w\) are
+\(q_w^{1/2}\) times the normalized Satake eigenvalues, where
+\(q_w\) is the size of the residue field. We apply coefficient
+comparisons to the complete normalized polynomial, not to
+independently chosen square roots.
+
+\begin{theorem}\label{main}
+For each rational prime \(p\) and each field isomorphism
+\(j:\C\xrightarrow{\sim}\overline{\Q}_p\), there exists a
+unique up to isomorphism continuous semisimple representation
+\[
+ \rho_{\Pi,j}:G_K\longrightarrow\GL_2(\overline{\Q}_p)
+\]
+which is unramified almost everywhere and satisfies
+\(\det(1-X\rho_{\Pi,j}(\Frob_w))=jP_w(X)\) at all but
+finitely many \(w\). It is absolutely irreducible.
+
+More specifically, let \(S\) be the following finite set of
+finite places of \(F\): the places above \(2p\), those ramified
+in \(K/F\), and those for which \(\Pi_w\) is nonspherical at
+at least one \(w\mid v\). At \emph{every} place \(w\) of
+\(K\) above a place outside \(S\), the representation is
+unramified and the displayed polynomial equality holds.
+There is no extra central-character or specified-source
+Galois representation hypothesis.
+\end{theorem}
+
+The totally real and CM cases of existence follow already
+from the general regular algebraic attachment theorems of
+Harris--Lan--Taylor--Thorne and Scholze \cite{HLTT,Sch}
+and Varma's local compatibility \cite{Varma}.
+The proof below treats genuinely mixed signature, meaning
+that \(K\) has both real and complex places. The absolute
+irreducibility argument in Lemma~\ref{irreducible} applies
+also to the totally real and CM cases.
+For ordinary parallel weight two (weight zero in algebraic
+highest-weight notation) and trivial central character,
+the mixed-signature case is already covered, with stronger
+local and Hodge--Tate properties, by
+Boxer--Calegari--Gee--Pilloni \cite[Theorem 2.7.3]{BCGP}.
+The aim is the wider regular algebraic and
+central-character range for good-place attachments.
+The rank-four and quadratic-twist method goes back notably
+to Berger--Harcos and Mok \cite{BH,Mok}.
+No priority claim for the enlarged scope is made; it is
+important to distinguish this deduction from those
+established stronger statements in their respective ranges.
+
+We use the standard finite-field-of-coefficients assertion
+for regular \(C\)-algebraic cusps over an arbitrary number
+field, namely Clozel \cite[Th\'eor\`eme 3.13]{Clozel};
+see also \cite[Theorem 2.4.5]{Pat}.
+For the arithmetic normalization used here the good
+characteristic polynomials are in a number field: the
+coefficients are the eigenvalues of rational spherical
+double cosets after the usual integral Satake scaling.
+A specified embedding of this field into \(\overline{\Q}_p\)
+can be extended to a comparison \(j\).
+Only this field and the cofinite good polynomials matter
+for uniqueness at a fixed \(p\), by Chebotarev and
+Brauer--Nesbitt. In particular varying an abstract complex
+comparison introduces no need to compare limits in different
+local topologies.
+
+\section{A norm-descending center of uniform sign}
+
+Write \(\omega_\Pi\) for the central character of \(\Pi\).
+Consider first the hypothesis
+\begin{equation}\label{normal}
+ \omega_\Pi=\xi\circ N_{K/F},\qquad
+ \xi=\xi_f|\cdot|_F^u,\quad u\in\mathbb Z,\quad
+ \xi_f\text{ finite order},\qquad
+ \xi_v(-1)(-1)^u=1\quad(v\mid\infty).
+\end{equation}
+We prove the attachment in this case, in all signatures,
+with precise good places. All character twists of a
+general linear group act through determinant.
+
+\begin{proposition}\label{normal-prop}
+Under \eqref{normal}, the conclusion of Theorem~\ref{main}
+holds at every finite \(w\mid v\) such that \(v\nmid p\)
+is unramified in \(K/F\) and \(\Pi_{w'}\) is spherical
+for every \(w'\mid v\).
+\end{proposition}
+
+\subsection*{Induced rank-four attachments}
+
+Let \(\psi\) run over quadratic finite order Hecke
+characters of \(K\), including \(1\), and put
+\(\pi=\Pi\otimes\psi\). The central character is unchanged.
+If some such \(\pi\) is \(\tau\)-invariant, cyclic descent
+gives a cuspidal \(\sigma\) on \(\GL_2(\A_F)\)
+\cite[Chapter 3, Theorem 4.2]{AC}.
+Its infinitesimal weights are regular \(C\)-algebraic:
+local base change at infinity preserves the labelled
+infinitesimal character (at a nonsplit real place restrict
+the Weil parameter to \(\C^\times\)). The standard regular
+algebraic attachment to \(\sigma\), restricted to \(G_K\)
+and twisted by the inverse avatar of \(\psi\), gives
+the desired cofinite polynomials. We return below to
+exactness at each good place and irreducibility.
+
+Otherwise assume all these quadratic twists are
+noninvariant under \(\tau\). Cyclic automorphic
+induction gives the cusp
+\[
+ B=\AI_K^F(\pi), \qquad
+ \BC_{K/F}(B)=\pi\boxplus\pi^\tau,\qquad B\otimes\kappa\simeq B
+\]
+on \(\GL_4(\A_F)\); see \cite[Chapter 3, Theorems 4.2 and 5.1]{AC}.
+Rank-two duality gives
+\(\pi^\vee\otimes(\xi\circ N_{K/F})\simeq\pi\),
+so \(B^\vee\otimes\xi\simeq B\) by induction.
+The cusp to which the weakly regular attachment theorem
+is applied is
+\[
+ C_\psi=B|\det|,\qquad
+ C_\psi^\vee\otimes(\xi|\cdot|_F^2)\simeq C_\psi .
+\]
+At each archimedean label of \(F\) its infinitesimal
+character is the union of the two regular rank-two
+lists shifted by \(1\). This is true at split real
+places by direct sum, and at nonsplit real places
+by restriction of the induced Weil parameter to
+\(\C^\times\). Every value therefore occurs at most
+twice, and the entries belong to the rank-four
+\(C\)-algebraic coset. In particular this is the
+weak regularity of Fakhruddin--Pilloni \cite[\S9.1]{FP}.
+The shift is essential:
+\(C_\psi|\det|^{-3/2}=B|\det|^{-1/2}\).
+
+Oddness for this rank-four cusp needs an analytic
+check, even if every archimedean value occurs twice.
+The sign of \(\xi|\cdot|^2\) in \cite[\S9.1]{FP}
+is \(+1\) by \eqref{normal}, so their required pole
+is the twisted exterior square at \(s=1\).
+For \(\nu=\xi,\xi\kappa\) put
+\(D(\nu)=L_F^{S_0}(s,\bigwedge^2 B\otimes\nu^{-1})\)
+with a common finite omitted set \(S_0\) of bad places
+and its lifts to \(K\). At unramified places the
+quadratic base change formula and the exterior square
+of the direct sum give
+\begin{equation}\label{pole}
+ D(\xi)D(\xi\kappa)
+   =\zeta_K^{S_0}(s)^2L_K^{S_0}(s,\pi^\vee\times\pi^\tau).
+\end{equation}
+The cross factor is finite and nonzero at \(1\) by the
+cuspidal Rankin--Selberg pole criterion and its
+nonvanishing on the one-line \cite{Brumley}; here
+\(\pi^\tau\not\simeq\pi\). These unitary assertions apply
+after replacing the cusps \(\pi,B\) by their twists
+by \(|\det|^{-u/2}\) and \(\xi\) by
+\(\xi|\cdot|^{-u}\), leaving the displayed functions
+unchanged. For each of the two \(\nu\), the product
+of \(D(\nu)\) and the corresponding twisted
+symmetric square is \(L_F^{S_0}(s,B\times B^\vee)\),
+of pole order one. The two twisted square functions
+are meromorphic and neither can have a cancelling zero
+at \(1\), by Shahidi \cite[Theorem 1.1]{Shahidi}.
+Thus each \(D(\nu)\) has pole order at most one.
+Equation \eqref{pole} forces each to have a simple
+pole at \(1\). Omitting additional finite local factors
+does not change these orders (the inducing real
+exponents for a unitary generic local component
+satisfy the strict \(1/2\) bound).
+In particular \(D(\xi)\) is the requisite pole for
+\(C_\psi\). No uniform sign condition on \(\xi\kappa\)
+was used.
+
+Theorem 9.10 of \cite{FP} (preprint numbering) now attaches a continuous
+rank-four \(p\)-adic representation at \(j\) to \(C_\psi\),
+unramified and with exact arithmetic polynomial at
+every spherical place away from \(p\).
+Restrict to \(G_K\), twist by the finite avatar of
+\(\psi\), and semisimplify. Let \(U_\delta\) denote
+the resulting actual module, where \(\delta=\psi\psi^\tau\).
+Write \(M_w\) for the multiset of the two eigenvalues
+of \(jP_w\). At all but finitely many \(w\) its
+eigenvalues at \(\Frob_w\) are
+\begin{equation}\label{local-mset}
+             M_w\ \sqcup\ \delta(\Frob_w)M_{\tau w}.
+\end{equation}
+The coefficient comparison is fixed throughout.
+At a split place \(v\) of \(F\) spherical for both original
+factors away from \(p\), this equality is exact whenever
+\(\psi\) is unramified at both places of \(K\) above \(v\):
+the local induction is the direct sum, spherical in this
+case. The trivial-twist induction is also spherical at an
+inert place unramified in \(K/F\) and spherical for \(\Pi\).
+
+By cofinite Chebotarev and Brauer--Nesbitt, \(U_\delta\)
+depends only on \(\delta\), and
+\(U_\delta^\tau\simeq U_\delta\otimes\delta\).
+The resulting set \(\mathcal D\) of \(\delta\)'s is infinite:
+at a fresh split finite place prescribe a ramified quadratic
+character at one place of \(K\), the trivial one at the
+other, avoiding the finitely many ramified places of
+earlier \(\delta\)'s. Also at any given split finite pair
+we may prescribe unramified quadratic characters with
+opposite Frobenius signs. Weak approximation on
+square classes and class field theory realize these
+finite local prescriptions. Each \(\delta^\tau=\delta\),
+and \(1\in\mathcal D\).
+
+\subsection*{Separation on actual modules}
+
+We use an elementary variant of the quadratic extraction
+of \cite{BH,Mok}. In the free abelian group on isomorphism
+classes of actual continuous simple almost-everywhere
+unramified \(\overline{\Q}_p\)-representations let
+\(W_\delta=[U_\delta]-[U_1]\). The formula
+\eqref{local-mset} gives, by cofinite comparison separately
+for each pair \(\delta,\eta\) and then Chebotarev,
+\begin{equation}\label{virt}
+     (1-\eta)W_\delta=(1-\delta)W_\eta .
+\end{equation}
+Here characters act by tensor product.
+
+Choose a sequence of distinct \(\delta_i\).
+Passing to a diagonal subsequence, the coefficient of
+each simple class in the countable union of the
+supports of \(U_{\delta_i}\) stabilizes separately.
+The resulting coefficient function \(A\) is effective
+with finite support and dimension at most four,
+because the dimensions of the \(U_{\delta_i}\) are
+four. It therefore defines an actual finite direct
+sum of simple modules, each already occurring in
+the individual \(U_{\delta_i}\)'s.
+
+For any two fixed simple classes \(S,T\), there are
+only finitely many \(\delta_i\) with
+\(T\otimes\delta_i\simeq S\). Otherwise, dividing any
+two such twists gives infinitely many distinct
+self-twist character lines of \(T\) in \(\operatorname{End}(T)\).
+Thus twisting a fixed finite virtual sum by \(\delta_i\)
+eventually contributes zero to the coefficient at
+each fixed simple class. Taking coefficients in
+\eqref{virt} with fixed \(\eta\) gives
+\[
+ [U_\eta]=A+\eta A',\qquad A'=[U_1]-A .
+\]
+The second class is effective as well: a twist
+can move its finite support disjoint from that of \(A\),
+so a negative coefficient would persist in the effective
+\(U_\eta\). The conjugation identity for \(U_\eta\) gives
+\[
+       A^\tau-A'=\eta(A-A'^\tau).
+\]
+The same escaping-coefficient argument forces
+\(A^\tau=A'\). In particular \(A\) is an actual
+semisimple rank-two representation of \(G_K\) and
+a summand of \(U_1\). All operations took place on
+actual finite-dimensional modules; no limit of
+representations in different topologies was used.
+
+\subsection*{Complete the desired polynomial}
+
+At an inert good \(v\), \(A\) is unramified as
+a summand of \(U_1\), and \(A,A^\tau\) have the
+same Frobenius multiset since \(\tau w=w\).
+Equation \eqref{local-mset} for \(U_1\) then gives
+two copies of each multiset, so the polynomial
+of \(A\) agrees with \(jP_w\). At a split good \(v\)
+choose an auxiliary twist whose \(\delta(\Frob_w)=-1\)
+and which is unramified at both places above \(v\).
+Let \(E_w\) be the signed multiset difference of
+the eigenvalues of \(A(\Frob_w)\) and \(M_w\).
+Using \(U_1\) and \(U_\delta\) gives
+\(E_w+E_{\tau w}=0\) and \(E_w+nE_{\tau w}=0\)
+in the free group on nonzero eigenvalues, where
+\(n\) sends an eigenvalue to its negative.
+In particular \(E_w=nE_w\). This proves trace equality.
+A nonzero negative part of \(E_w\) would require an
+opposite pair in the desired multiset. Since the rank
+is two, if the desired trace is nonzero the multisets
+must agree. Indeed, otherwise the invariant signed
+difference would have a negative coefficient whose
+negated partner is also negative.
+
+We know the desired determinant independently of \(A\):
+it is the rank-one avatar \(D\) of the algebraic Hecke
+character \((\xi\circ N_{K/F})|\cdot|_K^{-1}\).
+Set \(\theta=\det(A)/D\).
+The conclusion just obtained implies
+\[
+    (\theta(\Frob_w)-1)\tr A(\Frob_w)=0
+\]
+at all the good places under consideration.
+Chebotarev and Brauer--Nesbitt give
+\(A\otimes\theta\simeq A\), and taking determinants gives
+\(\theta^2=1\).
+If \(\theta=1\), trace and determinant prove all
+desired cofinite polynomials.
+
+If not, class field theory writes \(\theta\) as a finite
+quadratic Hecke character. Applying \(j^{-1}\) to the
+trace identity (its signs are rational), the unramified
+\(\Pi\) and \(\Pi\otimes\theta\) have equal normalized
+traces and determinants, hence equal Satake polynomials,
+cofinally. Strong multiplicity one gives
+\(\Pi\otimes\theta\simeq\Pi\).
+By the quadratic self-twist criterion of
+\cite[Chapter 3, Theorem 5.1]{AC},
+\(\Pi\) is a cuspidal automorphic induction of a
+rank-one Hecke character \(\chi\) from a quadratic
+extension \(L/K\).
+The character \(\chi|\cdot|_L^{-1/2}\) is algebraic:
+restriction of the normalized induced archimedean
+parameter to each complex Weil subgroup gives its
+integral exponents, by \(C\)-algebraicity of \(\Pi\)
+and the arithmetic shift. The \(p\)-adic avatar
+of this algebraic character, induced to \(G_K\),
+gives the full desired polynomials. This replaces
+the candidate \(A\), whose determinant we did not
+prove correct in the nontrivial-\(\theta\) case.
+Neither step requires a pre-existing source Galois row.
+
+\subsection*{Irreducibility and exact good places}
+
+\begin{lemma}\label{irreducible}
+Let \(\Pi\) be a regular \(C\)-algebraic \(\GL_2\) cusp over
+any number field. If a continuous semisimple almost-everywhere
+unramified rank-two representation over
+\(\overline{\Q}_p\) matches its normalized good
+polynomials cofinally at \(j\), it is absolutely
+irreducible.
+\end{lemma}
+
+\begin{proof}
+Clozel's rationality theorem for the cusp gives a number
+field of the normalized polynomials. The actual matching
+representation is therefore \(E\)-rational for some number
+field \(E\subset\overline{\Q}_p\). If it is reducible,
+it is a sum of two characters. By B\"ockle--Hui
+\cite[Theorem 1.1 and \S2.4]{BoHu}, each character,
+an actual and thus weak abelian direct summand of
+this rational semisimple representation, is locally
+algebraic. Each is the avatar of an algebraic
+Hecke character. The isobaric sum of these two
+characters, undoing the common \(|\det|^{-1/2}\)
+normalization, matches \(\Pi\) cofinally.
+Isobaric strong multiplicity one \cite[Theorem 4.4]{JS}
+contradicts cuspidality.
+\end{proof}
+
+This lemma is used only after constructing the full
+polynomial match, not for the candidate \(A\) whose
+determinant may still be ambiguous.
+
+For the noninvariant branch, \(A\) is a summand of
+\(U_1\), hence unramified at all places named in
+Proposition~\ref{normal-prop}, where the original
+induction is spherical. At each such split place the
+auxiliary sign-twist induction used in
+\eqref{local-mset} can itself be chosen spherical.
+The two multiset identities and their consequence
+are therefore exact there, not only on some varying
+cofinite sets. At inert good places \(U_1\) itself
+suffices. If \(\theta=1\) the now-global determinant
+identity deals also with zero traces. If \(\theta\ne1\)
+the replacement dihedral attachment matches at every
+spherical place away from \(p\), by local class field
+theory and the local induction formula.
+
+In the invariant-twist descent case use Varma
+\cite[Theorems 1--2; preprint Corollary 10.3]{Varma}
+on the actual regular algebraic attachment to
+\(\sigma\) over the totally real \(F\). This gives,
+at every finite \(v\nmid p\), the underlying semisimple
+Weil parameter of \(\rec(\sigma_v|\det|^{-1/2})\)
+and bounds the monodromy operator of the Galois
+representation by that of the automorphic parameter.
+At the nominated good \(w\), base change of the
+latter parameter is the parameter of
+\(\Pi_w\otimes\psi_w\), with its arithmetic shift.
+It has \(N=0\), even if the descent twist \(\psi_w\)
+is ramified, being a scalar twist of an unramified
+parameter. Restricting a Weil--Deligne parameter to
+a finite-index Weil subgroup preserves the
+vanishing of \(N\); therefore the monodromy of
+the parameter over \(F_v\) was already zero.
+Varma's bound forces it to be zero on the Galois
+side as well. Restricting to \(K_w\) and tensoring
+by the inverse finite avatar of \(\psi_w\)
+now gives the unramified underlying Weil parameter
+and exact characteristic polynomial of \(\Pi_w\).
+Zero monodromy and trivial finite inertia entail
+actual unramifiedness. The normalization restricts
+correctly by the norm of the extension.
+Thus even a descent twist ramified at a selected good
+place causes no exception. Combining these arguments
+with Lemma~\ref{irreducible} and uniqueness proves
+Proposition~\ref{normal-prop}.
+
+\section{The finite-character obstruction and its repair}
+
+At a real place \(w\) of \(K\) the central norm exponent
+of a regular \(C\)-algebraic cusp satisfies the usual parity.
+Specifically, if \(\omega_\Pi=\omega_f|\cdot|_K^u\)
+with finite \(\omega_f\) and \(u\in\mathbb Z\), then
+\begin{equation}\label{real-sign}
+            \omega_{f,w}(-1)=(-1)^u .
+\end{equation}
+To see this directly, \(\Pi_w\) is generic and becomes
+unitary after the common twist \(|\det|^{-u/2}\).
+A sum of one-dimensional real Weil parameters
+with two distinct half-integral infinitesimal exponents
+would have, in this normalization, real exponent
+difference at least one. This cannot be a
+generic unitary principal-series parameter:
+the complementary series has difference strictly less
+than one, and its finite-dimensional endpoint quotient
+is nongeneric. Equivalently use the usual
+archimedean purity and cohomological discrete-series
+description. The regular parameter is induced from
+\(z^a\overline z^b\) on \(\C^\times\), with
+\(a,b\in\mathbb Z+\tfrac12\), \(a\ne b\).
+Its determinant on \(\mathbb R^\times\) has
+sign \((-1)^{a-b+1}=(-1)^{a+b}\) and norm
+exponent \(a+b\), giving \eqref{real-sign}.
+Reversing parameter reciprocity only reverses the
+norm exponent, not its parity. See the real parameter
+formulas in \cite[\S2.6]{BCGP}, \cite[\S3.1]{Mok},
+and the complementary-series argument in
+\cite[proof of Proposition 2.5.8]{Pat}.
+The original \(C\)-algebraicity is used before the
+unitary twist; the latter need not be algebraic.
+
+For mixed \(K\), the central-character form just used
+is automatic. The center is an algebraic rank-one
+Hecke character, since its infinitesimal exponents
+are sums of two half-integral exponents.
+A field with a real embedding contains no CM subfield.
+Weil--Artin's type \(A\) descent theorem
+\cite[Lemma 2.3.4]{Pat} then gives a finite order
+character times a norm power, and algebraicity
+at a real place implies that power is integral.
+
+\begin{proposition}[Exact twisting criterion]\label{sign}
+Suppose \(\omega=\omega_f|\cdot|_K^u\), with
+\(\omega_f\) finite order, \(u\in\mathbb Z\), and
+\eqref{real-sign} at every real place of \(K\).
+There exist finite order Hecke characters
+\(\lambda\) of \(K\) and \(\xi_f\) of \(F\) such that
+\[
+   \omega\lambda^2=(\xi_f|\cdot|_F^u)\circ N_{K/F},
+   \qquad \xi_{f,v}(-1)=(-1)^u\quad(v\mid\infty)
+\]
+if and only if for every finite place \(v\) of \(F\):
+\begin{itemize}
+\item if \(v\) is nonsplit in \(K\), then
+      \(\omega_{f,w}(-1)=1\) at the unique \(w\mid v\);
+\item if \(v\) splits as \(w,w'\), then
+      \(\omega_{f,w}(-1)=\omega_{f,w'}(-1)\).
+\end{itemize}
+\end{proposition}
+
+\begin{proof}
+Use the group of finite continuous characters
+\(H^1(G_M,\Q/\mathbb Z)\) for a number field \(M\),
+where the coefficients are discrete with trivial action.
+Tate's \(H^2(G_M,\Q/\mathbb Z)=0\) and the sequence
+\(0\to\mathbb Z/2\to\Q/\mathbb Z\xrightarrow{2}
+\Q/\mathbb Z\to0\) identify the cokernel of multiplication
+by two on the character group with \(H^2(G_M,\mathbb Z/2)\);
+see \cite[Remark 1.1]{Conrad}. By Kummer and Hilbert
+90 the latter is \(\Br(M)[2]\).
+Let \(\partial_M\) denote this surjective connecting
+map. Its kernel is the squares of actual continuous
+finite order characters. Compactness gives finite
+image in the discrete target, and class field theory
+identifies these characters with finite order Hecke
+characters. The sequence is for the full absolute Galois
+group, not a prescribed ramification quotient.
+It is natural under restriction of fields, corresponding
+to pullback by norm on characters.
+
+Locally at a finite or real place \(w\) of \(M\),
+a finite character \(\eta_w\) has a square root as a
+finite character exactly when \(\eta_w(-1)=1\).
+Necessity is immediate. Conversely \(x^2\mapsto\eta_w(x)\)
+is well-defined on the square subgroup, which is open
+of finite index, including in residue characteristic
+two. The squaring map is open onto this subgroup, so
+the new character is continuous. Extend it to \(M_w^\times\)
+with values in the divisible group \(\Q/\mathbb Z\)
+(identifying roots of unity with this group).
+It remains continuous by openness and has finite
+image because the subgroup has finite index and its
+image was finite. This is a finite square root.
+At a complex place finite characters are trivial.
+Local exactness and the local Brauer invariant
+accordingly give
+\[
+ \inv_w\bigl(\partial_M(\eta)_w\bigr)=
+ \begin{cases}0,&\eta_w(-1)=1,\\
+              \tfrac12,&\eta_w(-1)=-1.\end{cases}
+\]
+
+Necessity in the proposition also follows by evaluation
+at \(-1\), since the norm of \(-1\) at a nonsplit
+quadratic place is \(1\), and a square twist is
+trivial on \(-1\).
+For sufficiency set \(b_K=\partial_K(\omega_f)\).
+At each split finite \(v\), prescribe a local half
+invariant for \(b_F\in\Br(F)[2]\) equal to the common
+invariant of \(b_K\) at its two lifts. At each real
+place of \(F\) prescribe \(u/2\bmod1\); its restriction
+matches \eqref{real-sign} at split real places and is
+zero at complex lifts. At nonsplit finite places the
+restriction of either half invariant is zero by the
+local degree two, which is the desired restriction
+by hypothesis. Choose zero initially at all such
+places. Correct the global sum of these invariants
+if necessary by \(1/2\) at one nonsplit finite place,
+which exists by Chebotarev (and can avoid any fixed
+finite set). The Albert--Brauer--Hasse--Noether
+exact sequence now supplies \(b_F\) with the stated
+local invariants. Their restrictions multiply by
+local degrees, so global Brauer injectivity implies
+\(\operatorname{res}_{K/F} b_F=b_K\).
+
+Surjectivity of \(\partial_F\) supplies an actual
+finite character \(\xi_f\) with obstruction \(b_F\);
+its real signs are the specified ones.
+The obstruction of \((\xi_f\circ N_{K/F})/\omega_f\)
+is zero on \(K\) by naturality.
+An actual finite square root \(\lambda\) exists by
+kernel exactness. Multiplying by the unchanged norm
+power yields the desired identity.
+\end{proof}
+
+The criterion concerns twisting to the hypotheses
+\eqref{normal}, not a necessary condition for
+arbitrary Galois attachments. For example, a
+finite character may have asymmetric odd-order
+ramification at a split pair: its square need not
+norm descend, while its signs permit the criterion.
+Conversely a negative value at \(-1\) at a nonsplit
+finite place is a genuine obstruction to any such
+scalar twist.
+
+\begin{corollary}\label{gate}
+Under the local criterion of Proposition~\ref{sign},
+for a cusp \(\Pi\) with central character
+\(\omega_f|\cdot|_K^u\), Proposition~\ref{normal-prop}
+holds without assuming \eqref{normal}.
+\end{corollary}
+
+\begin{proof}
+Twist by the finite correcting character \(\lambda\) of
+Proposition~\ref{sign}, apply Proposition~\ref{normal-prop}
+and untwist its actual avatar. This proves
+cofinite equality and absolute irreducibility.
+To obtain exact equality at a \emph{named} good \(v\)
+as in Proposition~\ref{normal-prop}, choose in the
+preceding proof \(\inv_v(b_F)=0\), necessarily so at
+a spherical split pair (the central characters are
+unramified), and freely so at a nonsplit finite place.
+The parity-correcting inert prime may be chosen elsewhere.
+Thus \(\xi_{f,v}\) has an actual finite local square root.
+Grunwald--Wang gives a global finite character \(\alpha\)
+of \(F\) whose local component at \(v\) is its inverse.
+We specifically use the version allowing the global
+exponent to be twice the prescribed local exponent
+in the special case \cite[Theorem 2.2]{Wang}.
+The prescribed local component is exact and no
+global exponent restriction is needed here.
+Replacing \(\xi_f\) by \(\xi_f\alpha^2\) leaves its
+Bockstein and real signs unchanged and makes its
+component at \(v\) trivial.
+
+Now take the global finite square root
+\(\lambda^2=(\xi_f\circ N_{K/F})/\omega_f\).
+At each \(w\mid v\) the ratio is unramified.
+Choose a local unramified square root (take a
+root of unity square root of the uniformizer value).
+The difference with \(\lambda_w\) is a quadratic
+local character. Weak approximation on square classes
+gives a global quadratic correction to \(\lambda\)
+having precisely the inverse of these differences
+at all \(w\mid v\). Its square does not change.
+The resulting \(\lambda\) is unramified at those
+places. Apply Proposition~\ref{normal-prop} to the
+corrected cusp, now spherical at all places above
+the named \(v\), and untwist to obtain exact
+unramifiedness and polynomials there.
+
+The correcting characters may depend on \(v\).
+Each resulting semisimple representation has the
+same full cofinite polynomials of the original cusp.
+Chebotarev and Brauer--Nesbitt in the fixed comparison
+give the \emph{same} representation up to isomorphism.
+This proves the exact-good-place assertion for it at
+each \(v\); no uniform conductor of the auxiliary
+twists or infinite intersection of cofinite sets is used.
+\end{proof}
+
+If the center already norm descends, the finite local
+criterion is automatic: at nonsplit finite places norm
+sends \(-1\) to \(1\), and the two signs agree at split
+ones. This removes the uniform sign restriction in
+\eqref{normal} by a finite twist. There is also a
+classical more specific construction of an order-at-most-four
+twist in that case: use a quaternion Brauer class over
+\(F\) ramified precisely at the nonsplit real places with
+wrong sign, adding one prime inert in both \(K\) and
+\(F(i)\) if needed for parity. Both quadratic extensions
+split the class, so write it as \((d,-1)_F\) using the
+relative Brauer group for \(F(i)/F\).
+The quadratic character of \(F(\sqrt d)/F\) has the
+required real signs, and its restriction to \(G_K\)
+has a square root of order at most four by the cyclic
+quartic embedding criterion \((d,-1)_K=0\).
+This special sign repair is not required in the general
+argument of Proposition~\ref{sign}.
+
+\section{Base change removing the local sign criterion}
+
+We now prove Theorem~\ref{main} for a mixed-signature
+quadratic \(K/F\). Write the algebraic center as
+\(\omega_f|\cdot|_K^u\) as above, and let \(B\) be the
+finite set of finite places \(v\) of \(F\) below finite
+\(w\) where \(\omega_{f,w}(-1)=-1\).
+Then \(B\subset S\), with \(S\) as in the theorem,
+since a spherical component has unramified center.
+
+We describe sufficiently many real quadratic base
+extensions \(F_i/F\), writing \(K_i=KF_i\).
+Choose the defining local square classes of \(F_i\)
+as follows:
+\begin{enumerate}
+\item \(F_i\) is totally real.
+\item At \(v\in B\) split in \(K\), take a nonsplit
+quadratic extension of \(F_v\). At \(v\in B\) nonsplit
+in \(K\), take a quadratic extension of \(F_v\)
+distinct from \(K_w/F_v\). In either case the
+local degree over every relevant completion of \(K\)
+is two. Such a different quadratic local extension
+exists at every finite place of a number field,
+also at places of residue characteristic two.
+\item At any specified \(v\notin S\), we may require
+\(F_i\) split at \(v\).
+\item At each successive step choose a fresh finite
+prime \(q_i\notin S\), split in \(K\) and unramified
+in all previously chosen \(F_j\), different from
+any nominated split target place. Require \(F_i/F\)
+ramified at \(q_i\).
+\end{enumerate}
+Finite Chebotarev supplies \(q_i\) and weak approximation
+on square classes realizes all these prescriptions.
+Because \(K\) is mixed and \(F_i\) is totally real,
+\(F_i\ne K\); also the fresh ramification separates
+their quadratic characters. Each \(K_i/K\) has
+degree two and its character is independent of the
+previous ones: at a place over \(q_i\) it is
+ramified while all the previous characters are
+unramified. It follows that the compositum of any
+finite subset of the \(K_i\)'s is multiquadratic
+with independent quadratic generators.
+
+Let \(\Pi_i=\BC_{K_i/K}(\Pi)\).
+Cyclic base change preserves cuspidality here:
+a failure would mean that the quadratic character
+of \(K_i/K\) was a self-twist of \(\Pi\).
+At \(q_i\), however, the original local component
+is spherical, whereas the twisting character is
+ramified, so its inertial parameter cannot agree.
+The same argument works successively for the
+compositum of any of the chosen finite subsets
+in index order. At the newly selected \(q_i\)
+all preceding extensions are unramified and the
+base-changed original component remains spherical,
+whereas the next extension remains ramified.
+Thus all these base changes are cuspidal and
+regular \(C\)-algebraic. Only cyclic towers with
+their actual local base change are needed.
+
+Restriction of \(\partial_K(\omega_f)\) to \(K_i\)
+has zero finite local invariants: every potentially
+nonzero one was killed by degree two, and restriction
+preserves a zero invariant. The corresponding base
+changed finite central character therefore has
+sign \(+1\) at every finite completion.
+Its norm power \(u\) and real-place parity are
+inherited under totally real base change.
+In particular Proposition~\ref{sign}'s criterion
+holds for \(K_i/F_i\). Corollary~\ref{gate}
+gives an actual absolutely irreducible attachment
+\(\rho_i\) of \(\Pi_i\).
+
+For every needed finite set of indices \(I\), let
+\(F_I\) be the field compositum of the \(F_i\) for
+\(i\in I\), and put \(K_I=KF_I\).
+The corrected norm-character condition for one
+\(K_i/F_i\) remains true under the totally real
+base change to \(F_I\), by pullback of the
+correcting characters and the commuting norm
+identity (the real sign of the downstairs character
+remains uniform). Since the corresponding
+base changed cusp \(\Pi_I\) is cuspidal by the
+fresh-prime argument, the preceding results also
+give actual absolutely irreducible attachments
+\(\rho_I\) on \(G_{K_I}\).
+No irreducibility of restricted representations
+has been presumed here; this auxiliary construction
+will establish it at each needed compositum.
+
+\section{Patching and exactness on the original field}
+
+For clarity we include the elementary irreducible
+quadratic form of the classical patching method;
+compare Sorensen \cite[prime-degree patching lemma]{Sor}.
+Fix the comparison \(j\) and the prime \(p\) throughout.
+Each \(\rho_i\) is invariant up to isomorphism under
+\(\Gal(K_i/K)\) by uniqueness at the base-changed
+cofinite polynomials. Since it is absolutely irreducible,
+it has an actual continuous extension \(R_i\) to \(G_K\).
+Indeed, for \(N=G_{K_i}\) and \(g\notin N\), choose an
+intertwiner \(T\) for conjugation by \(g\).
+Then \(T^2\rho_i(g^2)^{-1}\) is a scalar; rescale \(T\)
+to impose \(T^2=\rho_i(g^2)\).
+This defines a group representation continuous on the
+two open cosets. It is unramified outside the
+ramification sets of \(K_i/K\) and \(\rho_i\):
+there the inertia group is contained in \(G_{K_i}\)
+and acts trivially. Any two extensions differ by
+a character in \(\langle\chi_i\rangle\), where
+\(\chi_i\) is the quadratic character of \(K_i/K\).
+
+For any actual chosen compositum \(K_I\), the
+restrictions \(R_i|_{G_{K_I}}\) for \(i\in I\)
+match the polynomials of \(\Pi_I\) cofinally:
+use the residue-degree power formula at unramified
+places in successive base changes. This is only a
+finite intersection of the cofinite conditions.
+Restriction to a finite-index subgroup preserves
+semisimplicity in characteristic zero, so uniqueness
+identifies these restrictions with the constructed
+\(\rho_I\). They are therefore absolutely irreducible,
+including on the composita used below.
+
+Fix two independent fields \(K_1,K_2\) from the
+construction. By Schur's lemma, their extensions
+satisfy
+\[
+ R_1\simeq R_2\otimes\chi_1^a\chi_2^b
+       \qquad(a,b\in\{0,1\}),
+\]
+since restriction to \(G_{K_1K_2}\) is isomorphic and
+absolutely irreducible. The scalar discrepancy of two
+extensions of an irreducible normal-subgroup module
+is an actual character of the quotient.
+Twisting \(R_1\) by \(\chi_1^a\) and \(R_2\) by
+\(\chi_2^b\) gives a single \(R\) extending both
+\(\rho_1,\rho_2\).
+
+Now take any additional field \(K_3\) chosen independently
+after them using a fresh \(q_3\).
+Pairwise comparison with the extensions \(R_i\)
+as above gives
+\[
+ R\simeq R_3\otimes\eta_{13},
+     \quad\eta_{13}\in\langle\chi_1,\chi_3\rangle,
+ \qquad
+ R\simeq R_3\otimes\eta_{23},
+     \quad\eta_{23}\in\langle\chi_2,\chi_3\rangle .
+\]
+The two characters \(\eta_{13},\eta_{23}\) coincide:
+their ratio is a self-twist trivial on
+\(G_{K_1K_2K_3}\), where \(R_3\) restricts
+absolutely irreducibly. Schur's lemma makes its
+intertwiner scalar, so that self-twist is trivial.
+By independence of the three quadratic characters,
+the intersection of the displayed two spans
+is \(\langle\chi_3\rangle\).
+Thus the one \(R\) fixed by the first two fields
+satisfies \(R|_{G_{K_3}}\simeq\rho_3\).
+The third field may be varied freely subject to
+these conditions.
+
+For each good \(w\) of \(K\) with \(w\mid v\notin S\),
+choose such a third field \(F_3\) split at this \(v\).
+Then \(K_3/K\) splits at \(w\), and one local
+completion of \(K_3\) over \(w\) is identified with
+\(K_w\). At the corresponding \(F_3\)-place the
+extension \(K_3/F_3\) is unramified, the place is
+away from \(p\), and all the local components of
+\(\Pi_3\) above it are spherical.
+Corollary~\ref{gate} supplies exact matching and
+unramifiedness at that nominated place of \(K_3\).
+The isomorphism \(R|_{G_{K_3}}\simeq\rho_3\) gives
+unramifiedness and the same polynomial \(jP_w\)
+over \(K_w\) itself.
+
+The resulting \(R\) is independent of the choice
+of third field used for each \(w\).
+This is where exact-good-place compatibility of
+Corollary~\ref{gate} is crucial: a cofinite assertion
+with an arbitrary new omitted set for every third
+field would not suffice to choose the above
+nominated place. Here the excluded set stays the
+fixed \(S\) of the theorem. Absolute irreducibility
+of \(R\) follows already from its restriction to
+\(G_{K_1}\); continuity and finite ramification
+have been established (the latter also follows
+from that fixed excluded set).
+Uniqueness at the cofinite polynomials completes
+the proof of Theorem~\ref{main}.
+
+\section{Relation to earlier results}
+
+The argument requires a given regular algebraic
+cuspidal automorphic representation. It is not a
+forward theorem that an arbitrary Galois representation
+is automorphic. The deep attachment input is the
+weakly regular essentially self-dual result of
+Fakhruddin--Pilloni \cite[Theorem 9.10, preprint]{FP} over
+totally real fields; it gives exact unramified
+polynomials, but explicitly does not establish
+the general de Rham or labelled Hodge--Tate
+assertions in the singular case. We use no such
+assertion. The source-free separation replaces
+a potential ambiguity at zero traces by a genuine
+quadratic self-twist and rank-one automorphic
+induction; irreducibility uses \cite{BoHu}
+only after the entire polynomial has been lifted.
+The finite-character root and Brauer input is
+classical Tate and class field theory, and the
+base-extension patching is classical
+\cite{Conrad,Sor}.
+
+The very close starting point is
+\cite{Mok}, over CM fields, in general cohomological
+weights with conditions on the central character.
+It already obtains stronger local and Hodge--Tate
+properties by a rank-four lifting and quadratic
+twist method extending \cite{BH}.
+Boxer--Calegari--Gee--Pilloni
+\cite[Theorem 2.7.3, p.35 of the author manuscript]{BCGP}
+adapt this argument to arbitrary quadratic extensions
+of totally real fields at parallel weight two and
+trivial central character. Furthermore Patrikis
+\cite[Proposition 2.4.8 and Remark 2.4.9]{Pat}
+gives descent of the regular \(C\)-algebraic
+infinity type to the maximal CM or totally real
+subfield. For mixed \(K/F\) that subfield is \(F\):
+any totally real subfield generates with \(F\)
+a totally real intermediate field, which cannot be \(K\).
+Thus weights at the two archimedean labels above
+one \(F\)-label agree. This fact facilitates
+extension of Mok's original real local parameter
+method to further weights; we do not claim that
+the earlier method could not also give the scope
+proved here. The present route instead uses the
+weakly regular \(\GL_4\) theorem and removes the
+center gate by finite twists and real base changes.
+
+Recent related work addresses the opposite direction
+for geometric elliptic curves. For instance Whitmore
+\cite[Theorem 1.6 and \S8]{Whitmore} establishes modularity
+lifting results over quadratic extensions of totally
+real fields under its stated hypotheses, including its
+multiplicity-formula caveat, using the BCGP weight-zero
+attachment in the definition of modularity. Goel's recent
+preprint \cite[Theorem A]{Goel} concerns stable
+potential modularity for elliptic curves and abelian
+surfaces, and automorphic realizations after towers
+including mixed-signature fields. Neither statement is
+used here as an attachment theorem for arbitrary
+regular algebraic cusps. The recent preprint is cited
+only to delimit the neighboring scope, not as a
+proof input.
+
+Finally, the conclusion here does not address
+arbitrary nonquadratic mixed-signature bases, nonregular
+cusps, the recovery of archimedean regularity from
+a cofinite cuspidal match, or local parameters at
+the excluded places. A separate argument would be
+needed for de Rhamness and geometric realizations,
+even for the systems constructed here.
+
+\begin{thebibliography}{99}\small
+\setlength{\itemsep}{2pt}
+
+\bibitem{AC} J. Arthur and L. Clozel,
+\emph{Simple algebras, base change, and the advanced theory
+of the trace formula}, Annals of Mathematics Studies 120,
+Princeton University Press, 1989.
+\href{https://www.claymath.org/library/cw/arthur/pdf/30.pdf}{Author text}.
+
+\bibitem{BH} T. Berger and G. Harcos,
+\emph{\(\ell\)-adic representations associated to modular forms
+over imaginary quadratic fields}, Int. Math. Res. Not. (2007),
+Art. ID rnm113.
+\href{https://arxiv.org/abs/0707.1338}{arXiv:0707.1338}.
+
+\bibitem{BoHu} G. B\"ockle and C.-Y. Hui,
+\emph{Weak abelian direct summands and irreducibility of Galois
+representations}, Math. Ann. 393 (2025), 543--569.
+\href{https://doi.org/10.1007/s00208-025-03252-0}{doi:10.1007/s00208-025-03252-0}.
+
+\bibitem{BCGP} G. Boxer, F. Calegari, T. Gee and V. Pilloni,
+\emph{Abelian surfaces over totally real fields are potentially
+modular}, Publ. Math. IHES 134 (2021), 153--501.
+\href{https://www.ma.imperial.ac.uk/~gboxer/abeliansurfacesmodular.pdf}{Author manuscript}.
+
+\bibitem{Brumley} F. Brumley,
+\emph{Effective multiplicity one on \(\GL_n\) and zero-free
+regions of Rankin--Selberg \(L\)-functions},
+Amer. J. Math. 128 (2006), 1455--1474.
+\href{https://arxiv.org/abs/math/0306052}{arXiv:math/0306052}.
+
+\bibitem{Clozel} L. Clozel,
+\emph{Motifs et formes automorphes: applications du principe de
+fonctorialit\'e}, in \emph{Automorphic forms, Shimura varieties,
+and \(L\)-functions}, Vol. I, Perspectives in Math. 10,
+Academic Press, 1990, 77--159.
+
+\bibitem{Conrad} B. Conrad,
+\emph{Lifting global representations with local properties},
+\href{https://math.stanford.edu/~conrad/papers/locchar.pdf}{Author manuscript, 2011}.
+
+\bibitem{FP} N. Fakhruddin and V. Pilloni,
+\emph{Hecke operators and the coherent cohomology of Shimura
+varieties}, J. Inst. Math. Jussieu 22 (2023), 1--69.
+\href{https://arxiv.org/abs/1910.03790v1}{arXiv:1910.03790v1}
+(numbering cited).
+
+\bibitem{Goel} D. Goel,
+\emph{Strong Tate Conjecture Proved for Products of Two Abelian
+Surfaces over Totally Real Fields},
+\href{https://hexagonmath.org/2612.03309v2}{Hexagon 2612.03309v2} (2026), preprint.
+
+\bibitem{HLTT} M. Harris, K.-W. Lan, R. Taylor and J. Thorne,
+\emph{On the rigid cohomology of certain Shimura varieties},
+Res. Math. Sci. 3 (2016), article 37.
+\href{https://doi.org/10.1186/s40687-016-0078-5}{doi:10.1186/s40687-016-0078-5}.
+
+\bibitem{JS} H. Jacquet and J. A. Shalika,
+\emph{On Euler products and the classification of automorphic
+forms II}, Amer. J. Math. 103 (1981), 777--815.
+\href{https://www.math.columbia.edu/~hj/On%20Euler%20products%20II.pdf}{Author text}.
+
+\bibitem{Mok} C. P. Mok,
+\emph{Galois representations attached to automorphic forms
+on \(\GL_2\) over CM fields}, Compos. Math. 150 (2014), 523--567.
+\href{https://arxiv.org/abs/1109.5392v4}{arXiv:1109.5392v4}.
+
+\bibitem{Pat} S. Patrikis,
+\emph{Variations on a theorem of Tate}, Mem. Amer. Math. Soc.
+258 (2019), no. 1238.
+\href{https://people.math.osu.edu/patrikis.1/variationsrevision.pdf}{Author manuscript}.
+
+\bibitem{Sch} P. Scholze,
+\emph{On torsion in the cohomology of locally symmetric varieties},
+Ann. of Math. 182 (2015), 945--1066.
+\href{https://annals.math.princeton.edu/wp-content/uploads/annals-v182-n3-p03-p.pdf}{Article}.
+
+\bibitem{Shahidi} F. Shahidi,
+\emph{On non-vanishing of twisted symmetric and exterior square
+\(L\)-functions for \(\GL(n)\)}, Pacific J. Math. 181 (1997),
+special issue, 311--322.
+
+\bibitem{Sor} C. Sorensen,
+\emph{A patching lemma}, in T. Haines and M. Harris (eds.),
+\emph{Shimura Varieties}, Cambridge University Press,
+2020, 297--305.
+\href{https://www.imj-prg.fr/fa/bpFiles/Sorensen.pdf}{Author manuscript}.
+
+\bibitem{Varma} I. Varma,
+\emph{Local-global compatibility for regular algebraic cuspidal
+automorphic representations when \(\ell\ne p\)},
+Forum Math. Sigma 12 (2024), e21.
+\href{https://doi.org/10.1017/fms.2024.7}{doi:10.1017/fms.2024.7}.
+\href{https://arxiv.org/abs/1411.2520}{arXiv:1411.2520}.
+
+\bibitem{Wang} S. Wang,
+\emph{Grunwald--Wang theorem, an effective version},
+\href{https://arxiv.org/abs/1401.0389v1}{arXiv:1401.0389v1} (2014).
+
+\bibitem{Whitmore} D. Whitmore,
+\emph{The Taylor--Wiles method for reductive groups},
+Adv. Math. 493 (2026), 110915.
+\href{https://arxiv.org/abs/2205.05062}{arXiv:2205.05062}.
+
+\end{thebibliography}
+\end{document}
