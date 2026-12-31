@@ -1,0 +1,132 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\GL}{\operatorname{GL}}
+\title{Frobenius splitting fields of Weil restrictions with independent elliptic factors}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every finite Galois extension \(K/\mathbb Q\) we construct an elliptic curve over \(K\) whose Weil restriction has a prescribed disconnected monodromy group. On the Frobenius class of an element of order \(m\) in \(\Gal(K/\mathbb Q)\), its characteristic polynomial is a product of \(e=[K:\mathbb Q]/m\) rational polynomials of degree \(2m\). We determine, with relative natural density one, its splitting group over any fixed number field: the kernel over the \(m\)-th roots of unity is a product of \(e\) cyclic-by-involution groups of order \(2m\), and the cyclotomic quotient acts explicitly. The calculation includes a uniform finite-residue-field class count for each determinant. The higher-cycle assertion extends the known quadratic exchanging-component phenomenon; it is unconditional and does not assert a Sato--Tate law.
+\end{abstract}
+
+\section{Statement and scope}
+Write \(C_m\) for the cyclic group of order \(m\), including the trivial group for \(m=1\), and set \(D_m=C_m\rtimes C_2\) with inversion action. Thus \(D_2\) is the Klein group. All splitting fields are taken in a fixed algebraic closure of \(\mathbb Q\). We use arithmetic Frobenius on covariant Tate modules.
+
+\begin{theorem}\label{thm:main}
+Let \(K/\mathbb Q\) be finite Galois with group \(\Gamma\) of order \(d\). There exists an elliptic curve \(A/K\) such that the Tate-module algebraic monodromy of \(B=\operatorname{Res}_{K/\mathbb Q}A\), at every rational coefficient prime, is
+\[
+ H\rtimes\Gamma,\qquad
+ H=\{(g_i)\in\GL_2^d:\det g_i=\det g_j\text{ for all }i,j\},
+\]
+where \(\Gamma\) acts regularly on the factors.
+Fix \(c\in\Gamma\), put \(m=|c|\), \(e=d/m\), and let \(M\) be any fixed number field. For a prime \(p\) of good reduction with Frobenius class \([c]\), let \(E_p/\mathbb Q\) be the splitting field of the Tate Frobenius polynomial of \(B\). On a relative natural density-one subset of those primes,
+\[
+ \Gal(ME_p/M)\cong
+ D_m^e\rtimes \Gal(M(\mu_m)/M).
+ \tag{1}
+\]
+The last factor acts through the common cyclotomic exponent on each \(C_m\) and fixes each involution. The roots have \(e\) orbits of size \(2m\), one for each place of \(K\) above \(p\); the action on an orbit consists of rotations of the \(m\)-th roots of the two elliptic eigenvalues, their reciprocal swap, and the cyclotomic exponent. In particular \(\mu_m\subset E_p\) and for every fixed finite normal \(L/\mathbb Q\) containing \(\mu_m\) one has \(E_p\cap L=\mathbb Q(\mu_m)\) on such a density-one subset.
+\end{theorem}
+
+The quantifier on \(M\) is pointwise, not simultaneous over all number fields. The construction and proof below use neither a reciprocity conjecture nor an analytic distribution of normalized eigenangles. Our input concerning elliptic images is Serre's open image theorem. Connected monodromy versions of generic splitting-field laws were established by Zywina \cite{Zywina}. For random elements in disconnected arithmetic groups, the outer Cartan and sieve framework of Lubotzky--Rosenzweig \cite{LR} is closely related. More directly, Goel \cite[Theorem C and Theorem 5.1]{Goel} establishes the quadratic exchanging-component Klein group and its relative fixed-field and simultaneous versions. His \S7.2 employs the cycle-product and residual root-exchange mechanism also for longer marked cycles. We do not claim novelty for those cases or for the finite-product sieve. The assertion here retains the cyclic root-lifting factors at arbitrary cycle length, gives their exact joint splitting group including the common cyclotomic quotient, and realizes it on primes in every component of explicit Weil restrictions over arbitrary finite Galois number fields.
+
+\section{An explicit independent image}
+Choose two distinct rational primes \(r_1,r_2\ge5\) split completely in \(K\). For each choose a distinguished place \(\mathfrak r\) of \(K\) above \(r=r_1,r_2\). By the Chinese remainder theorem select \(b\in\mathcal O_K\) satisfying
+\[
+ b\equiv2+r\pmod{\mathfrak r^2},
+ \qquad b\equiv0\pmod{\mathfrak r'}\quad
+ (\mathfrak r'\ne\mathfrak r,\ \mathfrak r'\mid r).
+\]
+Use \(A:y^2=x^3-3x+b\). Its invariants are \(c_4=144\) and \(\Delta=-432(b^2-4)\). At a distinguished place it has multiplicative reduction with discriminant valuation one, and at the other places above the same rational prime it has good reduction. In particular \(A\) is non-CM, since its \(j\)-invariant is nonintegral. Two different conjugates have different distinguished bad places. They are not geometrically isogenous: potentially good and potentially multiplicative reduction cannot become the same after a finite extension and an isogeny.
+
+Index the conjugate Tate modules by \(\Gamma\) and choose symplectic bases using the same basis of the Tate cyclotomic line. The image on their sum permutes the blocks by \(\Gamma\); each block map has determinant equal to the cyclotomic character. It therefore lies in \(H\rtimes\Gamma\). The group \(H\) is connected, as its common determinant map onto \(\mathbb G_m\) has connected kernel \(\SL_2^d\) and a section given by simultaneous \(\operatorname{diag}(t,1)\).
+
+We record the exact independent image needed for the sieve.
+\begin{lemma}\label{lem:image}
+For every coefficient prime the algebraic image over \(K\) is \(H\). Outside a finite set of rational primes, for every finite set \(\mathcal L\) of distinct coefficient primes, the joint residual image over \(K\) equals \(\prod_{\ell\in\mathcal L}H(\mathbb F_\ell)\). In the augmented residual image over \(\mathbb Q\) retaining the permutation quotient \(\Gamma\), the fiber over any fixed \(c\) is the product of its full component fibers.
+\end{lemma}
+\begin{proof}
+Each elliptic projection is open by Serre's theorem \cite{Serre}, and the individual residual projections are full for every sufficiently large \(\ell\). At a distinguishing place above \(r\), all the other blocks are unramified for \(\ell\ne r\). On the distinguished block, after an unramified quadratic extension if necessary, the Tate parameter has valuation one. The Tate curve description of tame inertia thus gives an entire unipotent subgroup with parameter \(\mathbb Z_\ell\), and for finitely many \(\ell\ne r\) the parameters are jointly onto the product of the \(\mathbb Z_\ell\). Indeed the prime-to-\(r\) part of tame inertia is procyclic, with these independent primary projections; the cyclotomic roots of order prime to \(r\) are unramified at this place.
+
+In characteristic zero conjugating this root subgroup by the dense elliptic projection generates the individual \(\SL_2\) in its block. The two distinguishing rational primes ensure that at every \(\ell\) one can choose \(r\ne\ell\). The common determinant has infinite image, so the resulting algebraic group is \(H\). Its full permutation quotient is \(\Gamma\), giving the claimed algebraic group over \(\mathbb Q\).
+
+Exclude the two distinguishing primes and the finitely many primes where any elliptic residual projection fails to be full. For each selected block and each \(\ell\in\mathcal L\), the joint inertia image contains an elementary unipotent supported on just that block at that prime. Conjugate by the full elliptic projection at that coordinate: the resulting subgroups generate \(\SL_2(\mathbb F_\ell)\) supported there. Hence the joint image contains the product of all these special linear groups. Exclude also the rational primes ramified in \(K\). Then the common determinant is jointly surjective onto \(\prod_{\ell\in\mathcal L}\mathbb F_\ell^\times\), since \(K\) intersects the compositum of the corresponding cyclotomic fields trivially: inertia at each \(\ell\) generates its individual full factor and fixes the intersection. This proves the exact residual equality. The component fiber is a coset of that full kernel and hence the entire indicated fiber.
+\end{proof}
+
+\section{Cycle factors and the upper bound}
+For \(p\) with class \([c]\), every place \(w_i\mid p\) of \(K\) has residue degree \(m\), with \(1\le i\le e\). Exclude finitely many bad primes. The induction formula for the Tate module gives
+\[
+ P_p(X)=\prod_{i=1}^e (X^{2m}-a_iX^m+p^m),
+ \qquad a_i=\operatorname{tr}(\operatorname{Frob}_{w_i}|V_\ell(A))\in\mathbb Z .
+ \tag{2}
+\]
+In fact the product of the block maps around one \(m\)-cycle is the pertinent elliptic Frobenius, and the characteristic polynomial of the corresponding cyclic block is obtained by substituting \(X^m\) into its characteristic polynomial.
+
+Write \(\alpha_i\beta_i=p^m\), \(\alpha_i+\beta_i=a_i\), choose \(u_i^m=\alpha_i\), and put \(v_i=p/u_i\). Fix a primitive \(m\)-th root \(\zeta\) (with \(\zeta=1\) for \(m=1\)). Then
+\[
+ E_p=\mathbb Q(\mu_m,u_1,\ldots,u_e)
+ \tag{3}
+\]
+because the roots in cycle \(i\) are \(\zeta^j u_i,\zeta^j v_i\) and the ratios of roots include \(\zeta\).
+
+Consider the set of primes where each cycle polynomial is separable. An automorphism fixing \(M\) maps a root \(u_i\) to precisely one of the symbols \(\zeta^j u_i,\zeta^j v_i\), because the individual factor in (2) is rational. Its action on \(v_i\) is forced by \(u_iv_i=p\). Together with its cyclotomic exponent this gives an embedding of \(\Gal(ME_p/M)\) into the right side of (1). Indeed each cycle has distinct roots, so the rotation and swap are uniquely specified. Even coincidences between different cycles do not impair the embedding with the cycles labeled. On the set where all roots are distinct this is literally the indicated permutation group on \(2d\) distinct roots. The density-one assertion about distinct roots also follows from the local counts below.
+
+\section{Exact residue-class counts}
+Here and below a class in a coset \(D_m^e s\) means conjugation by \(D_m^e\), not necessarily conjugation by the larger group. Take a large prime \(\ell=q\) outside the exceptions of Lemma~\ref{lem:image}, with \(q\nmid2m\). The notation \(s\) denotes \(q\bmod m\) acting on \(\mu_m\), fixing the formal \(u_i,v_i\); at \(m=1\) its action is trivial.
+
+\begin{lemma}\label{lem:count}
+In a uniform residual matrix in component \(c\), conditional on common determinant \(t\in\mathbb F_q^\times\), the probability of any specified class \(\mathcal C\subset D_m^e s\) is
+\[
+ \frac{|\mathcal C|}{(2m)^e}+O_d(q^{-1}).
+ \tag{4}
+\]
+This describes the action of residue Frobenius on the roots of the cycle polynomials, with the cycles labeled, and with inseparable cycles excluded. The estimate is uniform in \(t\).
+\end{lemma}
+\begin{proof}
+Conditional on \(t\), the individual block maps are independent and uniform among matrices of determinant \(t\). Their products along disjoint cycles are independent and uniform among matrices of determinant \(t^m\). This follows by fixing all but one factor in each cycle.
+
+For a single cycle, a distinct unordered eigenvalue pair \(\{\alpha,\beta\}\) with product \(t^m\) has probability \(1/(q-1)\) in the split case and \(1/(q+1)\) in the nonsplit case. For each such pair there is one conjugacy class in \(\GL_2(\mathbb F_q)\); its centralizer has order \((q-1)^2\) or \(q^2-1\), respectively. Divide its class size by \(|\SL_2(\mathbb F_q)|\). At most two repeated-eigenvalue traces are excluded, each with probability \(O(1/q)\) (the scalar and non-scalar Jordan classes give this immediately).
+
+Fix a primitive \(\zeta\in\overline{\mathbb F}_q\). Lift \(\alpha\) by \(u^m=\alpha\) and set \(v=t/u\). If the pair is split, the residue Frobenius sends \(u\) to \(\zeta^j u\); if nonsplit it sends \(u\) to \(\zeta^j v\). The two equations for a specified \(j\) are respectively
+\[
+ u^{q-1}=\zeta^j,\qquad u^{q+1}=\zeta^j t .
+\]
+They have \(q-1\) and \(q+1\) solutions. In either case at most \(2m\) solutions have \(u^{2m}=t^m\), which are to be excluded. Conversely all the remaining solutions give unordered pairs of the specified kind. For example in the second equation \((u^m)^q=t^m/u^m\), so the distinct pair is necessarily nonsplit. Each unordered pair has exactly \(2m\) choices of \(u\) (the two eigenvalues and their \(m\) lifts). Changing that choice conjugates the marked action by \(D_m\).
+
+A class \(\mathcal C_1\subset D_m s\) therefore has probability \(|\mathcal C_1|/(2m)+O_m(1/q)\): sum the solution counts for its specified rotation exponents and swap type, divide by \(2m\), and multiply by the corresponding pair probability. Independence of the cycle products yields (4). It also shows that the chance of a coincidence between cycle traces is \(O_d(1/q)\), since each trace has probability \(O(1/q)\), uniformly in \(t\). Distinct traces and separability of every cycle suffice for all \(2d\) roots to be distinct.
+\end{proof}
+
+\section{The sieve on rational primes}
+There is a minor labeling issue because the centralizer of \(c\) in \(\Gamma\) may permute cycles. We resolve it before comparing different auxiliary primes. Set \(K_0=K^{\langle c\rangle}\) and consider primes of \(K_0\) whose Frobenius in the cyclic extension \(K/K_0\) is the specified element \(c\). At degree-one primes of \(K_0\) over \(\mathbb Q\), the left \(\langle c\rangle\)-orbits on the block set label the cycle polynomials (2), simultaneously for every coefficient prime. Conjugation by an element of the residual image over \(K_0\) with permutation part in \(\langle c\rangle\) preserves each cycle and conjugates the cycle product. Thus every labeled class test of Lemma~\ref{lem:count} is invariant on conjugacy classes of the finite residual image over \(K_0\).
+
+Fix a finite normal extension \(L/\mathbb Q\) containing \(M\) and \(\mu_m\). Take arbitrarily many distinct large rational coefficient primes \(q\) splitting completely in \(L\), using Chebotarev. Here \(s=1\). For a fixed conjugacy class \(\mathcal C\) of \(D_m^e\), the labeled test of Lemma~\ref{lem:count}, also requiring all roots distinct, succeeds with probability bounded below by some \(\epsilon>0\) independent of those sufficiently large primes. On the specified component the tests at any finite set of auxiliary primes are independent by Lemma~\ref{lem:image}. Finite Chebotarev over \(K_0\) then shows that the relative density of primes missing \(\mathcal C\) at all \(N\) selected auxiliary primes is at most \((1-\epsilon)^N\). One may discard the primes of absolute residue degree \(>1\), as they have natural density zero when counted by norm.
+
+A successful test at a degree-one prime over \(p\) produces an element of \(\Gal(LE_p/L)\) in that class. Indeed the roots of (2) are integral and distinct modulo the selected \(q\), so Hensel lifting gives the same Frobenius action in the local unramified splitting field. Choose the place over \(q\) inducing the prescribed reduction of the global primitive \(\zeta\). Such a choice exists because \(q\) splits in \(L\). Since \(L\) splits at \(q\), the resulting Frobenius fixes \(L\). Changes of the lifted \(u_i\) conjugate the action by \(D_m^e\); therefore the class lies in the image independently of those choices.
+
+Let \(N\) tend to infinity, and take the finite union over the classes of \(D_m^e\). The image over \(L\) meets every conjugacy class on a relative density-one set. A proper subgroup of a finite group cannot meet every class: in the transitive coset action, the mean number of fixed points is one while the identity fixes more than one point, hence some element has no fixed point. Thus \(\Gal(LE_p/L)=D_m^e\). The same tests imply all roots distinct for a relative density-one set.
+
+To descend from \(K_0\) to rational primes, each rational unramified prime of class \([c]\) has exactly \(|C_\Gamma(c)|/m\) degree-one places of \(K_0\) with Frobenius \(c\) in \(K/K_0\). Indeed these correspond to cosets represented by \(g\in\Gamma\) with \(g^{-1}\operatorname{Frob}_p g=c\), modulo right multiplication by \(\langle c\rangle\). The group conclusion is independent of this labeling, so any exceptional rational prime contributes that positive constant number of exceptional degree-one places, of the same norm. Its relative density is zero. This justifies the rational-prime density without treating a component class as a single fixed element.
+
+Finally, the image over \(M\) contains \(D_m^e\) and surjects onto \(\Gal(M(\mu_m)/M)\) by (3). The upper bound of \S3 then forces equality with the stated semidirect product. In particular the group over \(\mathbb Q(\mu_m)\) is exactly \(D_m^e\), and its order is unchanged over fixed normal \(L\supset\mathbb Q(\mu_m)\). The intersection assertion follows. This proves Theorem~\ref{thm:main}.
+
+\section{Two consequences}
+On \([c]\), taking the \(m\)-th powers of the roots in (2) retains just the two elliptic roots in each cycle, with multiplicity \(m\). The generic splitting group of the powered roots over fixed \(M\) is \(C_2^e\), by projecting (1) onto its swaps. This explicitly loses the independent cyclic rotations and the cyclotomic action.
+
+For a quadratic extension and its nonidentity class, the four roots are \(u,-u,v,-v\), with \(uv=p\). The generic group is the regular Klein four on these four roots, whereas the connected Weyl group \(C_2^2\) acts with two orbits of size two. This quadratic phenomenon is already established in \cite{Goel}. For a cyclic cubic extension and a generator class, the generic splitting group over \(\mathbb Q(\mu_3)\) is \(D_3\simeq S_3\); over \(\mathbb Q\) it has order twelve. The connected Weyl group has order eight and the Weyl group fixed by the three-cycle has order two. Neither describes the full arithmetic group. More generally, for every \(m\) the cyclotomic exponent and the \(e\) rotations must be retained in the full unpowered root set.
+
+No estimate uniform in the growing field \(M\) is asserted. The individual factors in (2) are rational, so the extra permutations of cycles arising in a component normalizer are not part of the generic splitting-field action. This explains why replacing the result by an abstract disconnected Weyl group would not suffice.
+
+\begin{thebibliography}{9}
+\bibitem{Goel} D. Goel, \emph{Hidden symmetries quadruple with each independent two-plane abelian surface}, preprint, Hexagon 2612.04533v1 (2026), Theorem C, Theorem 5.1 and \S7.2.
+\bibitem{LR} A. Lubotzky and L. Rosenzweig, \emph{The Galois group of random elements of linear groups}, arXiv:1205.5290, especially \S2--3.
+\bibitem{Serre} J.-P. Serre, \emph{Propri\'et\'es galoisiennes des points d'ordre fini des courbes elliptiques}, Invent. Math. \textbf{15} (1972), 259--331.
+\bibitem{Zywina} D. Zywina, \emph{The splitting of reductions of an abelian variety}, Int. Math. Res. Not. IMRN (2014), 5042--5083, Theorems 1.2 and 1.5.
+\end{thebibliography}
+\end{document}

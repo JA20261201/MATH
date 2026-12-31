@@ -25,6 +25,7 @@ These are working manuscripts, not journal publications. Read the hypotheses in 
 | [有限伴随数据与单标记](monodromy/finite-companions.pdf) | Finite companions · [TeX](monodromy/finite-companions.tex) | 17 | **推荐版本**。用实际对应表示的有限匹配条件恢复共同根数据，密度定理另有假设。 |
 | [单标记与分裂域（前版）](monodromy/single-marker-weyl.pdf) | One trace marker · [TeX](monodromy/single-marker-weyl.tex) | 12 | 共同标记和有限迹域是明确假设；密度一不等于所有素位。 |
 | [张量标记的最优次数](monodromy/separating-tensor-depth.pdf) | Separating tensor depth · [TeX](monodromy/separating-tensor-depth.tex) | 10 | 秩 r 的最坏界为 r(r+1)/2；选到标记不等于得到有理模型。 |
+| [Weil 限制的分裂域](monodromy/weil-cycle-fields.pdf) | Permuted elliptic factors · [TeX](monodromy/weil-cycle-fields.tex) | 5 | 特定构造族、按分量及固定扩域的相对密度一结论，不是一般非连通群定理。 |
 
 ## 复核范围 · Verification
 
