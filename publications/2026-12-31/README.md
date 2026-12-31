@@ -29,3 +29,9 @@ The links open the LaTeX sources. Each is a standalone paper. Save one as `main.
 **AI 使用说明：** ChatGPT 和 Codex 广泛参与了文献检索、命题构造、证明、起草及修订。数学论证和文本主要由 AI 生成。这些手稿未经人类同行评审，AI 检查和数值测试不等于形式化验证，不主张首创。
 
 [License scope / 许可范围](../../LICENSE-SCOPE.md)
+
+## Reproduce the quartic parity examples / 复验四阶奇偶证书
+
+[Three fixed checks](quartic-parity-certificates/README.md) cover the six-dimensional examples and the two local gluing certificates. See the [replay log](quartic-parity-certificates/REPLAY-RESULT.md) for exact scope. These checks do not certify either entire proof.
+
+[三个固定复验入口](quartic-parity-certificates/README.md)覆盖六维例子和两种局部拼接证书。[复验结果](quartic-parity-certificates/REPLAY-RESULT.md)列出范围，不等同于两篇证明的整体验证。
