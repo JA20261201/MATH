@@ -18,7 +18,7 @@
 
 - [有限层收缩与导出群根数据 / Intrinsic contractions](publications/2027-01-01/monodromy/intrinsic-contractions.pdf)：在特征零、连通约化群的忠实表示中，保留指定置换、乘法和直接收缩后，四对向量与对偶位置足以恢复根系，五对足以恢复导出群的整数根数据。层内运算可重复。高阶 Casimir 计算采用 [Isaev §4.1.1](https://arxiv.org/pdf/2601.01612#page=30) 等先例，不声称这些层数最优。
 
-- [秩二良素位对应 / Rank-two attachments](publications/2027-01-01/monodromy/quadratic-base-attachments.pdf)：对全实数域的二次扩域，包括混合签名情形，从已有定理推导指定良素位的匹配，固定有限例外集。平行权二、平凡中心特征的情形已有 [Boxer–Calegari–Gee–Pilloni 定理 2.7.3](https://www.ma.imperial.ac.uk/~gboxer/abeliansurfacesmodular.pdf#page=35) 等更强先例。此稿不证明一般互反律，也不推出新的 de Rham 结论。
+- [秩二良素位对应 / Rank-two attachments](publications/2027-01-01/monodromy/quadratic-base-attachments.pdf)：对全实数域的二次扩域，包括混合签名情形，从已有定理推导指定良素位的匹配，固定有限例外集。修订稿以二元多重集简化零迹情形，补充 [Henniart 定理 4、5](https://numdam.org/item/10.24033/bsmf.2622.pdf#page=7) 的局部相容性出处。平行权二、平凡中心特征的情形（无普通性要求）已有 [Boxer–Calegari–Gee–Pilloni 定理 2.7.3](https://www.ma.imperial.ac.uk/~gboxer/abeliansurfacesmodular.pdf#page=35) 等更强先例。此稿不证明一般互反律，也不推出新的 de Rham 结论。
 
 - [移动变形中的无界坐标差距 / Moving finite covers](publications/2027-01-01/geometry/MovingConfigurationObstructions.pdf)：对给定覆盖和固定目标，连续分离与代数变形所需附加坐标数的差距可以任意大，即便代数族的源和投影都允许变化。使用 [First–Florence–Rosengarten 推论 5.13](https://arxiv.org/pdf/2401.04458v2#page=16) 的既有扭线丛例子。
 
@@ -58,7 +58,6 @@
 ### 复核中 · In review
 
 - 移动分离：采用新的中间环构造，尝试在全部宽度下省去闭嵌入所需的额外坐标。允许改变族的源，不能据此断言一般纤维光滑。构造已过初审，整稿待核。
-- 秩二良素位对应：独立检查确认，三重合成域的不可约性排除了仅两两匹配时可能出现的拼合障碍。正在用迹和行列式简化零迹情形，并澄清平行权二不要求普通性。
 
 - 正则标记的推广：联合几何例子已通过首轮数学复核。单个辛群因子的大像结论已有 [Weiss 等相关工作](https://arxiv.org/abs/1802.08537)，不另计为发现。当前保留不同几何来源的标记如何联合区分各因子这一问题。
 - 跨系数比较：附加条件下排除稀疏例外的论证已通过初审。所构造的歧义只出现在逐个素位选择数据时，不是两个真实全局表示的反例。潜在阿贝尔情形已有 [Johansson 的结果](https://arxiv.org/abs/1307.6478)。
