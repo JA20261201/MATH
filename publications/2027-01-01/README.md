@@ -18,6 +18,7 @@ These are working manuscripts, not journal publications. Read the hypotheses in 
 | [有限覆盖的选择性相容构型](geometry/SelectiveCoherentMonodromy.pdf) | Selective configurations · [TeX](geometry/SelectiveCoherentMonodromy.tex) | 9 | 给定向下封闭的子集族，分类连续相容提升。不是代数变形的充分条件。 |
 | [一个覆盖检验任意有限标签集（补充）](geometry/UniformFiniteWitnesses.pdf) | Uniform finite witnesses · [TeX](geometry/UniformFiniteWitnesses.tex) | 8 | 同一有限群和目标维数上界下，使用同一光滑仿射源检验连续相容性。不要求稳定子忠实作用。 |
 | [移动变形中的无界坐标差距](geometry/MovingConfigurationObstructions.pdf) | Moving finite covers · [TeX](geometry/MovingConfigurationObstructions.tex) | 10 | 固定目标与特殊纤维的覆盖，允许源和投影变化。不涉及任意环境中的嵌入维数。 |
+| [奇素数次覆盖的真子集检验](geometry/PrimeCoverProperSubcoverGaps.pdf) | Prime-degree covers · [TeX](geometry/PrimeCoverProperSubcoverGaps.tex) | 7 | 每个真子集在自己的参数空间上可独立代数分离，不主张能同时相容地选择。 |
 
 补充证明 · [二幂阶核的变形塔分类 / Two-primary towers](geometry/TwoPrimaryTowers.md). This is a supplement to the punctured-curve paper, not a separate submission.
 

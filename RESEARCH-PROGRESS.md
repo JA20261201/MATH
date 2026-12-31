@@ -10,6 +10,8 @@
 
 ### 已复核 · Checked
 
+- [奇素数次覆盖的真子集检验 / Prime-degree covers](publications/2027-01-01/geometry/PrimeCoverProperSubcoverGaps.pdf)：对任意固定奇素数，可构造这一次数的循环覆盖族。每一种真子集的关联覆盖单独只用一个代数坐标即可分离，但完整覆盖的连续分离和代数移动变形所需坐标数差距仍无界。
+
 - [有限层收缩与导出群根数据 / Intrinsic contractions](publications/2027-01-01/monodromy/intrinsic-contractions.pdf)：在特征零、连通约化群的忠实表示中，保留指定置换、乘法和直接收缩后，四对向量与对偶位置足以恢复根系，五对足以恢复导出群的整数根数据。层内运算可重复。高阶 Casimir 计算采用 [Isaev §4.1.1](https://arxiv.org/pdf/2601.01612#page=30) 等先例，不声称这些层数最优。
 
 - [秩二良素位对应 / Rank-two attachments](publications/2027-01-01/monodromy/quadratic-base-attachments.pdf)：对全实数域的二次扩域，包括混合签名情形，从已有定理推导指定良素位的匹配，固定有限例外集。平行权二、平凡中心特征的情形已有 [Boxer–Calegari–Gee–Pilloni 定理 2.7.3](https://www.ma.imperial.ac.uk/~gboxer/abeliansurfacesmodular.pdf#page=35) 等更强先例。此稿不证明一般互反律，也不推出新的 de Rham 结论。
@@ -52,7 +54,6 @@
 ### 复核中 · In review
 
 - 正则标记的推广：联合几何例子已通过首轮数学复核。单个辛群因子的大像结论已有 [Weiss 等相关工作](https://arxiv.org/abs/1802.08537)，不另计为发现。当前保留不同几何来源的标记如何联合区分各因子这一问题。
-- 奇素数次覆盖：即使所有二元排序双覆盖都分裂，坐标差距仍能无界的候选证明已通过初审。正在检查所有真子集上的独立代数分离，不把独立选择视为相容选择。
 - 跨系数比较：附加条件下排除稀疏例外的论证已通过初审。所构造的歧义只出现在逐个素位选择数据时，不是两个真实全局表示的反例。潜在阿贝尔情形已有 [Johansson 的结果](https://arxiv.org/abs/1307.6478)。
 - 迹匹配密度：对照 Rajan 的强重数一定理，分别检查原基域和扩域后同构的条件。
 - 局部表示：已检查两类几何实现。指定地点的逐元素共轭不等于整体共轭，也不构成同一相容系在不同素数处失配的证明。
