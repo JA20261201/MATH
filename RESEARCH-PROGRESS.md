@@ -39,8 +39,8 @@
 
 ### 复核中 · In review
 
-- 伴随表示：秩二混合实嵌入情形的条件构造通过初审。二次扭曲分离已有 [Berger–Harcos](https://arxiv.org/abs/0707.1338) 和 [Mok](https://arxiv.org/abs/1109.5392) 的先例；不据此断言一般的几何来源或新系数处的 de Rham 性质。
-- 流形上的选择性构型：维数至少为 2 的连通光滑流形上的不动点比较通过了独立 AI 数学检查。这是 [Miller 定理](https://math.mit.edu/~hrm/papers/miller-sullivan-conjecture.pdf) 的应用，不是高维任意覆盖的分类。正检查同一有限维仿射覆盖能否处理任意多个标签。相关的 K 理论方法已有[循环群表示球面研究](https://ir.library.osaka-u.ac.jp/repo/ouka/all/67005/ojm54_04_647.pdf)作为先例。
+- 伴随表示：秩二混合实嵌入情形的条件证明通过首轮数学复核，正在检查例子是否满足全部前提。二次扭曲分离已有 [Berger–Harcos](https://arxiv.org/abs/0707.1338) 和 [Mok](https://arxiv.org/abs/1109.5392) 的先例；不据此断言一般的几何来源或新系数处的 de Rham 性质。
+- 流形上的选择性构型：维数至少为 2 的连通光滑流形上的不动点比较通过了独立 AI 数学检查。这是 [Miller 定理](https://math.mit.edu/~hrm/papers/miller-sullivan-conjecture.pdf) 的应用，不是高维任意覆盖的分类。同一有限维仿射覆盖处理任意有限标签集的证明已写出，正在交叉审查。相关的 K 理论方法已有[循环群表示球面研究](https://ir.library.osaka-u.ac.jp/repo/ouka/all/67005/ojm54_04_647.pdf)作为先例。
 - 跨系数比较：已检查一个有限商上的误差判据。它未证明密度一的相等能自动推广到除有限个素位外处处相等。
 - 迹匹配密度：对照 Rajan 的强重数一定理，分别检查原基域和扩域后同构的条件。
 - 局部表示：已检查两类几何实现。指定地点的逐元素共轭不等于整体共轭，也不构成同一相容系在不同素数处失配的证明。
