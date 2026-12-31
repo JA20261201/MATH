@@ -1,0 +1,248 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Sq}{\operatorname{Sq}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\title{Exact separation ranks of finite coverings\\on projective approximations to elementary abelian groups}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For any prime \(p\) and elementary abelian group \(G=(\mathbb Z/p)^s\), we study covers associated to arbitrary finite \(G\)-sets on a smooth projective Godeaux--Serre approximation \(Y=Z/G\). In the explicit range \(2pr<\dim_\C Z\), an arbitrary complex topological bundle of rank \(r\) on \(Y\) can separate the sheets continuously if and only if a complex representation of \(G\) of dimension \(r\) can contain the \(G\)-set equivariantly. The representation gives an actual algebraic separating bundle. The determinant-trivial variant is characterized by one additional character relation. Necessity uses the natural finite-range cohomology of the Godeaux--Serre model, the classical polynomial theorem of Serre for Steenrod-stable ideals, and top Chern obstructions on every relevant cyclic subgroup orbit. It does not assume that the candidate bundle splits or comes from a representation. In particular for the regular covering the minimum is exactly \(s\), or \(s+1\) with trivial determinant, when \(\dim_\C Z>2ps\). The same minima hold for free-choice varying-bundle moving realizations over the proper algebraic base. We also give the real topological analogue.
+\end{abstract}
+\noindent\textbf{2020 Mathematics Subject Classification.} 55R40, 55S10, 14F35, 14D15.\\
+\noindent\textbf{Keywords.} Covering spaces; vector bundles; Steenrod operations; characteristic classes; Godeaux--Serre varieties; monodromy.
+
+\section{Statement and effective range}
+Fix a prime \(p\) and an elementary abelian group \(G\cong(\mathbb Z/p)^s\), \(s\ge1\), written as an \(\F_p\)-vector space. Let
+\[
+             \Lambda=\coprod_{i=1}^m G/H_i
+\]
+be any nonempty finite \(G\)-set. This notation includes arbitrary repetitions of an orbit, as well as singleton orbits \(H_i=G\). Write \(G^\vee=\Hom_{\F_p}(G,\F_p)\). Use a primitive \(p\)-th root of unity to identify its elements with the complex characters of \(G\), and let \(H_i^\perp\subseteq G^\vee\) be the annihilator.
+
+Take a Godeaux--Serre model, a connected smooth projective complete intersection \(Z\) of dimension \(D\) in a projective space with a \emph{linearized} \(G\)-action free on \(Z\). Such varieties exist in arbitrarily prescribed positive dimensions. Put \(Y=Z/G\), a smooth projective variety, and let
+\[
+                        X_\Lambda=Z\times^G\Lambda\longrightarrow Y
+\]
+be the actual associated finite \'{e}tale cover; its orbit components are the \(Z/H_i\). The construction and natural cohomology comparison for all subgroup quotients are reviewed in Section~2.
+
+A separating label in a complex vector bundle \(E/Y\) is a section of its pullback to \(X_\Lambda\) which gives distinct values on distinct geometric sheets. Algebraically this is a relative closed embedding into the total space of the bundle, by interpolation in a geometrically split finite \'{e}tale algebra and Nakayama. In the topological setting we permit \emph{any} complex topological vector bundle on \(Y(\C)\) and a continuous fiberwise injective label of \(X_\Lambda(\C)\). By compactness such a label is an embedding into the total space. The determinant-trivial variant requires an actual trivial determinant line, algebraically or topologically as appropriate.
+
+The following characterization has an explicit finite-dimensional cohomology range.
+\begin{theorem}[Character criterion]\label{thm:main}
+Let \(r\ge1\) and \(2pr<D\). The following are equivalent:
+\begin{enumerate}
+\item a complex topological bundle of rank \(r\) permitting continuous separation of the cover;
+\item an algebraic bundle of rank \(r\) permitting static separation;
+\item a multiset \(\ell_1,\dots,\ell_r\in G^\vee\) satisfying
+\begin{equation}\label{eq:span}
+ \operatorname{span}_{\F_p}\{\ell_j:\ell_j|_{H_i}=0\}=H_i^\perp
+                  \quad\text{for every }i,
+\end{equation}
+and, if at least two labels are fixed by \(G\), containing at least one zero character.
+\end{enumerate}
+For the versions with trivial determinant add the condition
+\begin{equation}\label{eq:det}
+                             \sum_{j=1}^r\ell_j=0.
+\end{equation}
+Equivalently the condition in (3) is the existence of a \(G\)-equivariant injection of \(\Lambda\) into a complex representation of dimension \(r\), with trivial determinant in the corresponding variant.
+\end{theorem}
+
+The upper construction is an actual associated algebraic bundle. The necessity, however, is for arbitrary complex topological bundles, which need not be flat, associated to the finite group, or direct sums of line bundles. Thus the theorem compares a free choice of bundle with a representation-theoretic minimum, not just labels in preassigned targets.
+
+Write \(b_{\rm rep}(\Lambda)\) and \(b_{\rm rep,1}(\Lambda)\) for the two representation minima. The sum over all characters, including the zero character, satisfies the ordinary criterion; adding the inverse determinant character supplies a trivial determinant. Thus the representation minima are finite. On one sufficiently high-dimensional \(G\)-model, for instance \(D>2p(|G|+1)\), Theorem~\ref{thm:main} computes the two free-choice algebraic static minima, and their topological counterparts, as \(b_{\rm rep}(\Lambda)\) and \(b_{\rm rep,1}(\Lambda)\) simultaneously for all nonempty finite \(G\)-sets, regardless of multiplicities. In fact only the ranks below a known upper construction need to be tested. For a cover of degree one the zero bundle separates vacuously.
+
+\begin{corollary}[Regular covers and unbounded free ranks]\label{cor:regular}
+For the regular cover \(\Lambda=G\), it suffices to take \(D>2ps\). The unconstrained minimum complex rank is exactly \(s\); with trivial determinant it is exactly \(s+1\). These minima are also the least ranks for arbitrary algebraic moving realizations, respectively moving closed realizations, into freely chosen actual vector bundle families on \(Y\times\mathbb A^1\) with the same respective determinant conditions.
+\end{corollary}
+Indeed \eqref{eq:span} means the characters span \(G^\vee\), and \eqref{eq:det} further imposes a linear dependence. A basis, respectively that basis with its negative sum as an extra character, realizes these bounds. For the determinant-trivial lower bound only ranks through \(s\) have to be excluded. The moving implication is explained below. In particular at fixed \(p\) and \(D=2ps+1\) these ranks are unbounded as \(s\) grows; this is a restriction on freely chosen targets, not on the Chern classes of a single fixed target bundle.
+
+\section{The projective model and its natural cohomology}
+Here we recall the classical approximation result to fix the naturality used in the proof. For any finite group \(F\), take a complex representation \(V\) consisting of sufficiently many copies of its regular representation. For each nonidentity element of order \(k\ge2\), the projective fixed locus is the union of its eigenspaces, whose vector space dimensions are \(\dim V/k\). Consequently the complement of the projectively free locus in \(\PP(V)\) has arbitrarily large codimension as the number of copies increases.
+
+Choose this codimension greater than \(D\), and take a sufficiently general complete intersection of dimension \(D\) defined by invariant forms of sufficiently divisible degree. Such invariant linear systems are basepoint free: choose a linear form nonvanishing at the orbit of a given point, and multiply its translates. Alternatively use general hyperplane sections in a projective embedding of the finite quotient obtained by sufficiently divisible invariant forms. By dimension, the resulting intersection misses the nonfree locus; by Bertini on the free smooth locus it is smooth. The positive-dimensional complete intersection is connected, and all subgroup quotients \(Z/L\) (\(L\le F\)) are smooth projective. This is the classical construction of Godeaux--Serre varieties, in Serre \cite[\S20, Proposition 15, pp.\ 50--51]{SerreGS}.
+
+In this section cohomology means singular cohomology with \(\F_p\)-coefficients. Since the projective action is induced by a linear representation, the bundle \(\OO_Z(1)\) has an actual \(F\)-linearization. For each \(L\le F\) its descended line on \(Z/L\) has mod-\(p\) first Chern class \(u_L\); these are natural under quotient maps for subgroup inclusions. The classifying maps for the principal \(L\)-torsors \(Z\to Z/L\) are natural as well.
+
+\begin{lemma}[Natural finite-range comparison]\label{lem:cohom}
+For every \(L\le F\), pullback by the classifying map and the class \(u_L\) give an isomorphism in total degrees \(q<D\),
+\begin{equation}\label{eq:cohom}
+              \bigl(H^*(BL;\F_p)[u]\bigr)^q
+                  \longrightarrow H^q(Z/L;\F_p),\qquad u\longmapsto u_L,
+                  \quad |u|=2 .
+\end{equation}
+These isomorphisms respect subgroup pullbacks and products, and Steenrod operations whenever the resulting total degree is below \(D\). The same range holds after product with an auxiliary \(B(\mathbb Z/p)\).
+\end{lemma}
+
+\begin{proof}
+For each subgroup use the Borel model \(EF\times_L Z\simeq Z/L\), the equivalence coming from the free action and contractible fiber. Consider its map over \(BL\) to \(BL\times\mathbf{CP}^\infty\) classifying the descended hyperplane line. On fibers the classifying map \(Z\to\mathbf{CP}^\infty\) for \(\OO_Z(1)\) gives an isomorphism on cohomology below degree \(D\) by weak Lefschetz for smooth complete intersections. In this range fiber cohomology is spanned by hyperplane powers, on which the group action is trivial and which lift to powers of \(u_L\). Comparing the Serre spectral sequence with the product gives~\eqref{eq:cohom}: the low total-degree terms are generated by the base classes times these permanent hyperplane classes, and possible incoming differentials have lower total degree in the same range. The actual map resolves the ring identifications using the specified global \(u_L\). This also gives naturality, since the same projective linearization and principal torsor classifying maps are used for all subgroups and their inclusions. Natural cohomology operations commute with these pullbacks in the asserted range. Finally the K\"unneth isomorphism over the field gives the product assertion.
+\end{proof}
+
+In fact the natural map \(Z/L\to BL\times BS^1\) is \(D\)-connected, the Atiyah--Hirzebruch comparison \cite[Proposition 6.6, p.\ 42]{AH}. Totaro \cite[\S5, p.\ 15]{Totaro} explicitly discusses this map using the principal \(L\)-bundle and the descended \(\OO(1)\) of the linearized action. Only ordinary cohomological comparison is used here, not the separate conjectural comparison of Chow groups in \cite[Conjecture 5.1]{Totaro}.
+
+\section{Projected Chern polynomials of arbitrary bundles}
+Use the model of Section~2 with \(F=G\). We will factor the projected mod-\(p\) Chern polynomial of \emph{any} rank-\(r\) complex topological bundle \(E/Y\), when \(2pr<D\). No separating label is needed for this step.
+
+For \(p\) odd, fix the natural generators
+\[
+ H^*(BG;\F_p)=\F_p[y_1,\ldots,y_s]\otimes
+                \bigwedge(x_1,\ldots,x_s),\qquad
+ |x_j|=1,\quad y_j=\beta x_j,\quad |y_j|=2.
+\]
+The \(y_j\) are mod-\(p\) first Chern classes of the chosen coordinate characters. Use \eqref{eq:cohom} and project to \(u=0\) and the polynomial quotient by the exterior ideal. Write \(f_i(y)\) for the projected \(c_i(E)\), of polynomial degree \(i\), with \(f_0=1\). For \(p=2\), \(H^*(BG;\F_2)=\F_2[x_1,\ldots,x_s]\), \(|x_j|=1\), and use only \(u=0\). Write \(F_i(x)\) for these projected classes, homogeneous of degree \(2i\).
+
+\begin{lemma}[Projected factorization]\label{lem:factor}
+Under \(2pr<D\), there is a multiset \(\ell_1,\ldots,\ell_r\in G^\vee\) such that
+\begin{equation}\label{eq:factor}
+       \sum_{i=0}^r f_i(y)T^{r-i}
+                       =\prod_{j=1}^r(T+\ell_j(y)).
+\end{equation}
+For \(p=2\) this means \(F_i(x)=f_i(x_1^2,\ldots,x_s^2)\); in particular the binary projected Chern classes lie in the square subring with independent degree-two variables \(y_j=x_j^2\). Here and below a character is identified with its linear polynomial in the degree-two generators.
+\end{lemma}
+\begin{proof}
+On \(Y\times B(\mathbb Z/p)\) let \(\tau\) be the universal complex character line from the extra cyclic group. Its first Chern class \(T\) modulo \(p\) is the additional polynomial generator of degree two, \(y_0=\beta x_0\) for \(p\) odd and \(x_0^2\) for \(p=2\). We use the actual top Chern class
+\[
+                     c_r(E\otimes\tau)
+                          =\sum_i c_i(E)T^{r-i}.
+\]
+By the complex splitting principle, writing \(b_j\) for the Chern roots of \(E\otimes\tau\), the total reduced power \(\mathcal P=\sum_{k\ge0}\mathcal P^k\), at an odd prime, satisfies
+\begin{equation}\label{eq:Sq}
+       \mathcal P\bigl(c_r(E\otimes\tau)\bigr)
+              =\prod_j(b_j+b_j^p)
+              =c_r(E\otimes\tau)\prod_j(1+b_j^{p-1}).
+\end{equation}
+The last factor is a symmetric polynomial in the Chern roots, hence a polynomial in the Chern classes. For \(p=2\) the corresponding total square is \(\Sq(c_r)=c_r\prod_j(1+b_j)\), using \(\Sq(b_j)=b_j+b_j^2\) for degree-two first Chern classes. These identities hold for any complex vector bundle; the largest cohomological degree involved is \(2pr\) (thus \(4r\) in the binary case). All these terms lie in the range of Lemma~\ref{lem:cohom} and its product version.
+
+For odd \(p\), setting \(u=0\) and killing the exterior ideal respect the reduced powers: \(\mathcal P(u)=u+u^p\), and the positive reduced powers vanish on degree-one generators, so the two ideals are preserved by Cartan's formula. We do not assume that killing exterior generators respects the Bockstein. On the retained degree-two polynomial algebra the total reduced power is substitution \(z_j\mapsto z_j+z_j^p\). Thus, putting \(Q(T,y)=\sum_i f_i(y)T^{r-i}\), identity~\eqref{eq:Sq} in the actual finite-range cohomology gives the polynomial divisibility
+\begin{equation}\label{eq:divodd}
+                         Q(z)\mid Q(z+z^p),\qquad z=(T,y).
+\end{equation}
+All degrees are in range, so this is a polynomial identity, not only an identity after evaluation at points over \(\F_p\).
+
+For \(p=2\), setting \(u=0\) respects total squares by \(\Sq(u)=u+u^2\). In degree-one polynomial variables set
+\[
+                   P(x_0,x)=\sum_i F_i(x)x_0^{2r-2i}.
+\]
+The binary top-class identity gives
+\begin{equation}\label{eq:divtwo}
+                         P(z)\mid P(z+z^2)
+\end{equation}
+since the total square acts by this substitution on degree-one generators.
+
+We use Serre's classical polynomial theorem \cite[\S2, Proposition (1) and its Corollaire]{SerreTheta}: if a nonzero homogeneous ideal of a polynomial ring over \(\F_p\) is stable under \(\theta(z_j)=z_j+z_j^p\), its irreducible zero-set components over \(\overline{\F}_p\) are \(\F_p\)-linear subspaces; in particular it contains a product of nonzero homogeneous \(\F_p\)-linear forms. For the modern cohomological version see also Bendel \cite[Proposition 3.2]{Bendel}. Only the polynomial form is needed here, not a quotient commuting with the Bockstein. By \eqref{eq:divodd}, the principal homogeneous ideal generated by \(Q\) is \(\theta\)-stable. Therefore \(Q\) divides a product of linear forms, and factors into linear forms by factoriality. It is monic in \(T\) of degree \(r\), so a factor independent of \(T\) would divide its leading coefficient \(1\). Each factor can thus be normalized as \(T+\ell_j(y)\), with a homogeneous linear form \(\ell_j\), possibly zero. This yields \eqref{eq:factor}.
+
+By \eqref{eq:divtwo} the same polynomial theorem gives a factorization of \(P\) into \(2r\) monic linear forms \(x_0+\ell(x)\). Its powers of \(x_0\) are all even, so \(\partial P/\partial x_0=0\). Over the field \(\F_2(x_1,\ldots,x_s)\), every one of these linear factors has even multiplicity (a root of odd multiplicity would leave a nonzero leading derivative at multiplicity minus one). Thus
+\[
+          P=\prod_{j=1}^r(x_0+\ell_j(x))^2
+                   =\prod_{j=1}^r(x_0^2+\ell_j(x_1^2,\ldots,x_s^2)),
+\]
+which proves the binary assertion of the lemma. No assumption that \(E\) itself splits or extends to \(BG\) has entered this argument.
+\end{proof}
+
+\section{Actual orbit tests and the necessary conditions}
+Suppose now that \(E\) of rank \(r\) in the range \(2pr<D\) admits a continuous separating label of \(X_\Lambda\). Lemma~\ref{lem:factor} supplies the multiset \(\ell_j\) in \eqref{eq:factor}. We derive constraints on this same list, using the actual orbits of the cover rather than assuming a classifying-space representation of the bundle.
+
+Fix any orbit \(G/H_i\) and any \(g\notin H_i\). Set
+\[
+         B=H_i+\langle g\rangle\subseteq G,\qquad
+         \alpha\in B^\vee,\quad\alpha|_{H_i}=0,\quad\alpha(g)=1.
+\]
+The quotient \(B/H_i\) is cyclic of order \(p\). Pull the cover to \(Y_B=Z/B\). It is \(Z\times^B\Lambda\), and the \(B\)-orbit of the selected label in \(G/H_i\) gives the \emph{actual} cyclic subcover \(Z/H_i\to Y_B\). This works even for repetitions of that orbit in \(\Lambda\). Restrict the pulled-back separator to this subcover in the pullback \(E_B\) of \(E\). Over each point upstairs take its \(p\) deck translates as a tuple of vectors in the common fiber of \(E_B\) and subtract their average. The resulting sum-zero tuple is never zero because the original labels are distinct. Under deck transformations it has exactly the permutation rule of the reduced regular representation, the sum-zero subspace of the complex regular representation of \(B/H_i\). It therefore descends to an actual nowhere-zero section of
+\[
+                    \bigoplus_{a\in\F_p^\times}E_B\otimes L_{a\alpha}
+\]
+on \(Y_B\), with \(L_{a\alpha}\) the complex character line for the actual \(B\)-torsor. The use of inverse deck conventions just permutes the nontrivial characters.
+
+The top Chern class of this bundle vanishes. The Whitney formula consequently gives
+\begin{equation}\label{eq:cyctest}
+                 \prod_{a\in\F_p^\times}c_r(E_B\otimes L_{a\alpha})=0
+                   \quad \text{in }H^{2r(p-1)}(Y_B;\F_p).
+\end{equation}
+This is an obstruction to the existence of the original full label, irrespective of how any of its individual character components behave. In particular we do not assume that any one Fourier component of the tuple is separately nowhere zero.
+
+Use the natural comparison of Lemma~\ref{lem:cohom} at \(B\) and project as in Lemma~\ref{lem:factor}. All terms have total degree \(2r(p-1)<D\). First Chern classes of actual character lines restrict to the corresponding linear forms in the degree-two polynomial generators, and the hyperplane line is compatible with subgroup pullback. Therefore \eqref{eq:cyctest}, by \eqref{eq:factor}, implies the polynomial identity
+\begin{equation}\label{eq:prod}
+        \prod_{a\in\F_p^\times}\prod_{j=1}^r
+                   (\ell_j|_B+a\alpha)=0
+                   \quad\text{in the polynomial ring for }B.
+\end{equation}
+For \(p=2\) these polynomials in the degree-two variables are in the square subring, which embeds in the full polynomial ring; no information is lost when testing the zero polynomial there. Because that polynomial ring is an integral domain, some factor in~\eqref{eq:prod} vanishes identically: for some \(j,a\ne0\) one has \(\ell_j|_B=-a\alpha\). In particular \(\ell_j|_{H_i}=0\) and \(\ell_j(g)\ne0\).
+
+This holds for every \(g\notin H_i\). If the span of those \(\ell_j\) which annihilate \(H_i\) were smaller than \(H_i^\perp\), its annihilator would contain some \(g\notin H_i\), contrary to this conclusion. This proves \eqref{eq:span}, including its vacuous case for a singleton.
+
+Suppose there are at least two fixed labels, hence two copies of \(Y\). Their two separating sections differ by a nowhere-zero section of \(E\) itself. Therefore \(c_r(E)=0\). Its projected value in~\eqref{eq:factor} at \(T=0\) is \(\prod_j\ell_j\), which must be zero in the polynomial ring, forcing at least one zero character in the list. This proves the additional condition on fixed labels.
+
+If \(\det E\) is trivial then \(c_1(E)=0\); the coefficient of \(T^{r-1}\) in \eqref{eq:factor} is zero, so \(\sum_j\ell_j=0\). This establishes all necessity conditions in Theorem~\ref{thm:main}. The multiple subgroup-orbit tests constrain the Chern polynomial of \emph{any} tested complex rank-\(r\) bundle, not merely of an associated bundle chosen in advance.
+
+\section{Sufficiency, free-choice minima and subgroup bounds}
+Conversely given a multiset satisfying the character conditions, form the actual complex representation
+\[
+                          V=\bigoplus_{j=1}^r\C_{\ell_j}.
+\]
+For each nontrivial orbit \(G/H_i\), choose a vector nonzero in all the character coordinates whose characters vanish on \(H_i\), and zero in the other coordinates. Its stabilizer is the intersection of the kernels of that sublist, exactly \(H_i\) by \eqref{eq:span}, and it is nonzero. Thus its orbit realizes \(G/H_i\) equivariantly. For repeated copies of one orbit, a scalar multiple of the nonzero vector gives a new orbit for all but finitely many scalars, relative to any previously chosen finite list of orbits. Choose scalars inductively to keep the orbits disjoint. Nontrivial orbits can be kept away from fixed vectors. If there is one singleton, the zero vector can serve. If there are several, the zero-character summand guaranteed by the condition supplies arbitrarily many distinct fixed vectors. This gives an equivariant injection of the whole \(\Lambda\).
+
+Its associated algebraic bundle \(Z\times^G V\) has rank \(r\), and the injection gives a genuine global separating section on \(X_\Lambda\). If \eqref{eq:det} holds, its determinant is actually trivial. Conversely any equivariant injection into a complex representation gives these same character conditions by decomposing the representation into characters and considering the stabilizer of each label value. Thus we have proved Theorem~\ref{thm:main}, including the exact representation interpretation for arbitrary finite \(G\)-sets. The proof of sufficiency is valid without a dimension bound, while necessity uses the stated finite cohomology range.
+
+In applying the theorem to minima, the known representation upper bound permits us to choose a model of dimension \(D\) so that every strictly smaller candidate rank is in the tested range. For the simultaneous assertion for all \(\Lambda\), the representation consisting of all characters (plus the inverse determinant character if needed) gives the stated uniform finite upper bound \( |G|+1\), independent of multiplicities. For the regular cover the explicit basis of \(G^\vee\) has \(s\) characters, spanning the whole space; with trivial determinant any spanning list whose sum is zero has at least \(s+1\) entries, attained by adjoining the negative sum to this basis. Taking \(D>2ps\) excludes all lower ranks in the determinant-trivial problem. Thus the two static and continuous minima of Corollary~\ref{cor:regular} hold.
+
+For moving minima, the proper varying-target reduction in the companion paper \cite[Theorem 1]{varying} says that an arbitrary moving realization in a prescribed actual bundle family gives a separator for the fixed cover in the generic bundle, and even an actual static separator on some nonzero closed parameter fiber of that family. Thus with free choice of the family the moving (or moving closed) rank minimum cannot be smaller than the freely chosen static minimum. Conversely the constant associated bundle with its static label multiplied by the parameter gives a moving closed realization with zero special label. For an actual trivial determinant on the parameter product the determinant remains trivial on each parameter fiber. This proves the moving statement of Corollary~\ref{cor:regular}, and the analogous free-choice equalities for arbitrary \(\Lambda\) in the same range. It is not a deformation claim for every preassigned special vector bundle.
+
+\begin{remark}
+The same obstruction gives lower bounds for an arbitrary finite group \(F\). Take a free connected Godeaux--Serre \(F\)-torsor \(Z\to Z/F\) and any finite \(F\)-set. For any elementary abelian \(p\)-subgroup \(G\le F\), pull the candidate bundle and cover to \(Z/G\); the cover is then the one associated to the restriction of that \(F\)-set to \(G\). Application of the necessary character conditions for this restricted set gives a lower bound under the dimension test \(2pr<D\). No sufficiency from these subgroup tests for general non-elementary \(F\) is asserted.
+\end{remark}
+
+\section{The real topological version}
+There is a corresponding result for real continuous bundle targets on the same projective models. This section is purely topological, not a claim about real algebraic bundles over a complex scheme.
+
+\begin{corollary}\label{cor:real}
+In the range \(2pr<D\), the existence of a continuous separating label in a real rank-\(r\) bundle is equivalent to the existence of an equivariant injection of \(\Lambda\) into a real representation of dimension \(r\). For \(p=2\) the character conditions of Theorem~\ref{thm:main} again apply, with \eqref{eq:det} when the real bundle is required orientable. For \(p\) odd the same spanning and fixed-label conditions apply to a multiset of complex characters invariant under \(\ell\mapsto-\ell\), now counted with real dimension \(r\): each nonzero inverse pair is a real rotation plane, and each zero character a real trivial line. The associated real upper construction is automatically orientable at an odd prime. In particular the regular-cover minimum real rank is \(2s\) for \(p\) odd, and \(s\) for \(p=2\) (or \(s+1\) if orientation is required at \(p=2\)), for instance with \(D>4ps\).
+\end{corollary}
+\begin{proof}
+At \(p=2\) use Stiefel--Whitney classes in place of mod-two Chern classes. The top class of \(E\otimes\mathrm{sign}\) on \(Y\times BC_2\), after projecting \(u=0\), is the monic polynomial \(\sum_i w_i(E)x_0^{r-i}\) in degree-one variables. Here the notation means the projected \(w_i(E)\) in the classifying-space variables. By the real splitting principle and \(\Sq(b_j)=b_j+b_j^2\) for degree-one line roots, its total square is divisible by the top class, just as in \eqref{eq:Sq}. Serre's polynomial theorem factors it into \(r\) linear forms \(x_0+\ell_j\); there is no even-multiplicity step. The same orbit obstruction now uses real differences, the sign line, and the vanishing of the top Stiefel--Whitney class of the real tensor product. Two fixed labels give a nowhere-zero section of \(E\) and the zero-character condition. If \(E\) is orientable then \(w_1(E)=0\), imposing the sum-zero condition from the factored polynomial. The upper construction uses actual real sign characters.
+
+For odd \(p\), apply Lemma~\ref{lem:factor} to the complexification \(E_\C\) of the arbitrary real bundle; its complex rank equals the real rank \(r\). The isomorphism \(E_\C\simeq\overline{E_\C}\) makes the odd Chern classes vanish mod \(p\), so the monic polynomial \(Q\) satisfies \(Q(-T)=(-1)^rQ(T)\). By uniqueness of the linear-factor multiset in \eqref{eq:factor}, the characters occur in inverse pairs apart from the zero characters.
+
+For each tested cyclic \(p\)-orbit, subtract the average of the real label vectors. It gives a nowhere-zero section of the pullback real bundle tensored with the real reduced regular representation. The summands of that representation are oriented real rotation planes indexed by the unordered pairs \(\{a,-a\}\) of nonzero characters of \(B/H_i\). Tensoring the real bundle \(E_B\) with such a rotation plane has the natural complex structure from the plane and identifies with the underlying real bundle of \((E_B)_\C\otimes L_{a\alpha}\), using one of \(a,-a\) for each pair. Thus its Euler class, up to orientation sign, is the product of the complex top Chern classes over those representatives. The nowhere-zero centered tuple again forces vanishing. The analogue of \eqref{eq:prod} with those representatives in place of all nonzero \(a\) is still a product in an integral polynomial domain, and forces the same spanning condition. Two fixed labels give a nowhere-zero real section whose complexification is nowhere zero, hence the zero-character condition.
+
+Conversely realize the character pairs as rotation planes, the zero characters as real trivial lines, and choose nonzero vectors in the requisite character blocks: a nonzero vector in a rotation plane has as stabilizer exactly the kernel of its character. Repeated orbits are separated by real scalar choices as above. At an odd prime all finite group characters of real determinant have trivial image in \(\{\pm1\}\), so such an associated real representation is orientable. For the regular label set, spanning \(G^\vee\) requires at least \(s\) nonzero inverse pairs at odd primes, and a basis of characters gives \(s\) rotation planes. As before, taking the cohomology range to include all the smaller tested ranks gives the stated minima.
+\end{proof}
+
+\section{Prior and scope}
+The geometry and the operations used are classical. Godeaux--Serre construction and the Atiyah--Hirzebruch \cite{AH} approximation to classifying spaces underlie Lemma~\ref{lem:cohom}; see also \cite{SerreGS,Totaro}. The polynomial factorization mechanism is Serre's original substitution theorem \cite{SerreTheta}, with the widely used cohomological form in \cite{Bendel}. We do not assert a new Steenrod-stable-ideal theorem or that all candidate bundles are character bundles. The finite-degree factorization of projected Chern classes is extracted using only the displayed finite cohomology range.
+
+The topological embedding of finite coverings into vector bundles has been studied by Duvall--Husch \cite{DH}, Hansen \cite{Hansen} and others. In particular Edmonds \cite[Theorem 1 and Corollary 5]{Edmonds} treats arbitrary oriented bundles permitting such an embedding; disjoint sections on split pullbacks give nonvanishing differences, leading to degree-torsion restrictions on the ordinary Euler class. The present orbit tests retain the \emph{twisted} top classes on each actual subgroup-orbit subcover and impose their simultaneous polynomial constraints on arbitrary candidate bundles, yielding exact rank minima on finite projective models. Related generators of \'{e}tale algebras are studied in \cite{SW} and Arpin--Bozlee--Herr--Smith \cite[Proposition 3.14]{ABHS1}, with the moduli of twisted line and affine monogenerators in \cite[Theorem 4.2 and Corollary 4.6]{ABHS2}. Fixed-model and rank-one questions are distinct from the minimum over arbitrary varying vector bundles. The transfer to algebraic moving families uses the proper-base theorem of \cite{varying}; it is not obtained by assuming an arbitrary nonproper source can be continuously identified with the special cover without that theorem.
+
+The effective dimension bound is sufficient for the finite-range proof. We do not identify minima on arbitrary smaller-dimensional projective models, nor assert an upper bound from the elementary-abelian subgroup tests for arbitrary finite groups. The upper algebraic realizations are actual associated character bundles, not algebraizations of all topological candidate bundles. The real result concerns topological targets only.
+
+\begin{thebibliography}{99}
+\bibitem{ABHS1} S. Arpin, S. Bozlee, L. Herr and H. Smith, \emph{The scheme of monogenic generators I: representability}, arXiv:2108.07185.
+\bibitem{ABHS2} S. Arpin, S. Bozlee, L. Herr and H. Smith, \emph{The scheme of monogenic generators II: local monogenicity and twists}, arXiv:2205.04620v2.
+\bibitem{AH} M. F. Atiyah and F. Hirzebruch, \emph{Analytic cycles on complex manifolds}, Topology 1 (1962), 25--45.
+\bibitem{Bendel} C. P. Bendel, \emph{Cohomology and projectivity of modules for finite group schemes}, \href{https://arxiv.org/pdf/math/0008168}{arXiv:math/0008168v1}, Proposition 3.2.
+\bibitem{DH} P. F. Duvall and L. S. Husch, \emph{Embedding finite covering spaces into bundles}, Topology Proc. 4 (1979), 361--370.
+\bibitem{Edmonds} A. L. Edmonds, \emph{Embedding coverings in bundles}, Canad. Math. Bull. 42 (1999), 52--55, \href{https://doi.org/10.4153/CMB-1999-006-8}{DOI:10.4153/CMB-1999-006-8}.
+\bibitem{Hansen} V. L. Hansen, \emph{Embedding finite covering spaces into trivial bundles}, Math. Ann. 236 (1978), 239--243.
+\bibitem{SerreGS} J.-P. Serre, \emph{Sur la topologie des vari\'et\'es alg\'ebriques en caract\'eristique \(p\)}, Symposium internacional de topolog\'ia algebraica, Mexico (1958), 24--53, \S20, Proposition 15, \href{https://www.math.uchicago.edu/~emerton/prismatic/Serre-mexico.pdf}{scan}.
+\bibitem{SerreTheta} J.-P. Serre, \emph{Sur la dimension cohomologique des groupes profinis}, Topology 3 (1965), 413--420, \S2, Proposition (1) and Corollaire, \href{https://www.college-de-france.fr/media/jean-pierre-serre/UPL3053587626946572809_Serre_Sur_la_dimension_cohom..pdf}{author scan}.
+\bibitem{SW} A. Shukla and B. Williams, \emph{Classifying spaces for \'{e}tale algebras with generators}, Canad. J. Math. 73 (2021), 854--874.
+\bibitem{Totaro} B. Totaro, \emph{The Chow ring of a classifying space}, Proc. Sympos. Pure Math. 67 (1999), 249--281, \S5, \href{https://www.math.ucla.edu/~totaro/papers/public_html/chowBG.pdf}{author manuscript}.
+\bibitem{varying} \emph{Varying vector targets for finite \'{e}tale covers: specialization and determinant-constrained separation}, companion research manuscript, \href{https://github.com/JA20261201/MATH/blob/6e773fcfe7175122be64445b73c3912653b0214b/publications/2027-01-01/geometry/VaryingVectorTargets.pdf}{fixed version}.
+\end{thebibliography}
+\end{document}

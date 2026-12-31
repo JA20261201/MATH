@@ -10,6 +10,8 @@
 
 ### 已复核 · Checked
 
+- [初等阿贝尔群的有效判据 / Effective character criterion](publications/2027-01-01/geometry/ProjectiveRepresentationWidths.pdf)：对 (ℤ/p)ˢ 的正则覆盖，在复维数 D > 2ps 的 Godeaux–Serre 模型上，最小复秩是 s，要求行列式平凡则是 s+1。一般有限标签集的秩 r 判据适用范围是 D > 2pr。这一特例给出了下篇一般 p 群论证未给出的显式充分维数界。
+
 - [有限 p 群覆盖的最小分离秩 / Finite p-group covers](publications/2027-01-01/geometry/FiniteGroupSeparators.pdf)：在充分高维的 Godeaux–Serre 模型上，自由选择连续复向量丛仍不能优于群表示给出的代数构造。对固定的有限 p 群，一个维数门槛适用于所有有限标签集。非交换 Heisenberg 群的连通正则覆盖需要 pᵃ 维，而分别拉回到任意初等阿贝尔子群时至多需要 a+1 维（奇素数 p，不限行列式）。没有给出一般门槛的数值，亦不推广到所有底空间。
 
 - [分次 Lie 模的双支撑与陪集归约 / Graded Lie modules](publications/2027-01-01/monodromy/two-support-modules.pdf)：全局作用有统一幂零界，当且仅当支撑内指定的完整子群陪集块上的对应限制作用都有统一界。只给定单位次作用界时，普遍成立的充要条件是模支撑不含任一允许非单位次数的完整循环轨道。文中与 [Moens 同支撑结果](https://arxiv.org/pdf/1605.05090#page=16) 区分，算术推论需要实际 Frobenius 的信息，不能仅从半单化数据推出。
@@ -73,10 +75,11 @@
 
 ### 复核中 · In review
 
+- 混合素数：检验分离覆盖时，代数与连续目标的最小秩能否分离。尚不能把有限 p 群的结论直接用于一般有限群。
+
 - 非连通单值群：正在核查各分量的实际 Frobenius 半单密度，以及只比较半单化数据时遗漏的信息。
 
 
-- 初等阿贝尔群的有效维数界：用陈类和 Steenrod 运算给出另一条证明，正在核对排版后的手稿。
 
 
 - 半单化与扩张：对照 [Zou 命题 2.2](https://www.math.uni-bielefeld.de/~hzou/papers/semisimplicity/) 和[固定版本的重数定义](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L21822-L21825)，区分合成因子的重数和原表示的不变向量维数。不能仅凭前者断定原扩张分裂。结合同权纯性和 [Newton–Thorne 定义 1.1 附近的局部判据](https://arxiv.org/pdf/1912.11265#page=5)，可以检查局部 Selmer 条件；全局消失性仍需独立论证。

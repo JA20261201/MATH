@@ -24,6 +24,7 @@ These are working manuscripts, not journal publications. Read the hypotheses in 
 | [向量丛中的全局分离与 Stein 下降](geometry/GlobalLaurentBundles.pdf) | Global Laurent separation · [TeX](geometry/GlobalLaurentBundles.tex) | 8 | 固定向量丛，固有基底上移动分离与静态分离等价；扭曲线丛塔允许非约化基底。 |
 | [变动向量丛与行列式约束](geometry/VaryingVectorTargets.pdf) | Varying vector targets · [TeX](geometry/VaryingVectorTargets.tex) | 10 | 区分指定族的特化和延拓；另给出自由选择行列式平凡目标丛时的秩二分类。 |
 | [有限 p 群覆盖的最小分离秩](geometry/FiniteGroupSeparators.pdf) | Finite p-group covers · [TeX](geometry/FiniteGroupSeparators.tex) | 5 | 充分高维射影模型，任意有限 p 群。维数门槛为存在性结论，非显式界。 |
+| [初等阿贝尔群的有效分离秩判据](geometry/ProjectiveRepresentationWidths.pdf) | Effective character criterion · [TeX](geometry/ProjectiveRepresentationWidths.tex) | 9 | 复维数 D > 2pr 时，秩 r 分离等价于一组字符的张成条件，另处理固定标签及行列式。 |
 
 补充证明 · [二幂阶核的变形塔分类 / Two-primary towers](geometry/TwoPrimaryTowers.md). This is a supplement to the punctured-curve paper, not a separate submission.
 
