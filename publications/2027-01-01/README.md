@@ -20,6 +20,7 @@ These are working manuscripts, not journal publications. Read the hypotheses in 
 | [移动变形中的无界坐标差距](geometry/MovingConfigurationObstructions.pdf) | Moving finite covers · [TeX](geometry/MovingConfigurationObstructions.tex) | 10 | 固定目标与特殊纤维的覆盖，允许源和投影变化。不涉及任意环境中的嵌入维数。 |
 | [奇素数次覆盖的真子集检验](geometry/PrimeCoverProperSubcoverGaps.pdf) | Prime-degree covers · [TeX](geometry/PrimeCoverProperSubcoverGaps.tex) | 7 | 每个真子集在自己的参数空间上可独立代数分离，不主张能同时相容地选择。 |
 | [形式 Laurent 生成与移动分离](geometry/FormalLaurentMovingWidths.pdf) | Moving separation · [TeX](geometry/FormalLaurentMovingWidths.tex) | 9 | 在允许更换移动族源的条件下，几何一般纤维单射与闭嵌入所需的最少坐标数均等于形式 Laurent 生成数。 |
+| [有限群作用与拟阵跳变除子](geometry/DivisorialMatroidConstraints.pdf) | Divisorial constraints · [TeX](geometry/DivisorialMatroidConstraints.tex) | 5 | 正规仿射簇上的群作用约束；不声称静态最小生成数无界。 |
 
 补充证明 · [二幂阶核的变形塔分类 / Two-primary towers](geometry/TwoPrimaryTowers.md). This is a supplement to the punctured-curve paper, not a separate submission.
 

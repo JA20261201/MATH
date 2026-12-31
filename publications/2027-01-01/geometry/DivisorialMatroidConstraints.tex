@@ -1,0 +1,184 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\A}{\mathbb A}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Pj}{\mathbb P}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Perm}{\operatorname{Perm}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\ord}{\operatorname{ord}}
+\title{Units, matroid changes and finite-group separation\\on normal affine varieties}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A family of distinct labelled projective points over a normal complex affine variety, compatible with a finite group action, determines a generic matroid and its actual dependence-change divisors. We show that the kernel of the group action on these prime divisors and on the unit group modulo constants acts on the labels through a faithful linear representation of bounded dimension. On elementary abelian subgroups a stronger rank bound is the generic column rank itself, with no connectivity or transitivity restriction on the matroid. Normality suffices even for nonprincipal divisors. The proof applies classical partial-field rescaling and projective representation theory to the actual divisorial changes. For a static generator tuple of a finite \'{e}tale cover, and in particular a power cover of a split torus, this gives a tradeoff between its width and the independent deck directions detected by changes of dependence. It does not bound the number of such divisors for unrestricted Laurent outputs and does not establish an unbounded minimum generator gap.
+\end{abstract}
+\noindent\textbf{2020 Mathematics Subject Classification.} 14L30, 14F35, 05B35, 20C15.
+
+\section{The constraint}
+
+Let $X$ be a normal integral affine variety over $\C$, with an algebraic action of a finite group $G$. Let $\Lambda$ be a finite nonempty left $G$-set. Suppose there are regular columns
+\[
+v_\lambda:X\longrightarrow \C^n\setminus\{0\},\qquad \lambda\in\Lambda,
+\]
+with pairwise distinct labelled projective points at every geometric point, and with covariance
+\begin{equation}\label{cov}
+[v_\lambda(gx)]=[v_{g^{-1}\lambda}(x)]
+\quad (g\in G,\ x\in X(\C)).
+\end{equation}
+Let $N$ be the kernel of the action on labels. Let $r\le n$ be the generic column rank, and let $\mathcal B$ be the collection of generically independent $r$-subsets of labels. Denote by $J$ the union of their closed failure loci and by $U=X\setminus J$ its complement. Thus the matroid on $U$ is the generic one: a generically dependent subset cannot become independent on specialization, since its relevant minors vanish identically. In particular a rank-drop locus is included in $J$. The sets $J,U$ are $G$-invariant by \eqref{cov}.
+
+Let $\mathcal D$ be the finite set of prime divisors that are irreducible components of $J$; they need not be principal, and $J$ need not be purely divisorial. Write
+\[
+L_X=\mathcal O(X)^\times/\C^\times,\qquad
+K=\ker\!\left(G\longrightarrow\Aut(L_X)\times\Perm(\mathcal D)\right).
+\]
+The action on functions is by pullback under inverse group elements. The abelian group $L_X$ is torsion-free: any rational function whose positive power is constant is itself constant. It is also a lattice of finite rank: normalize a projective closure of $X$ and take the divisor of a unit on this proper normal compactification. This embeds $L_X$ in the free abelian group on its finitely many boundary prime divisors, since a rational function with zero divisor on a proper normal integral variety is constant. Finiteness of rank will not be used in the proof.
+
+\begin{theorem}\label{main}
+Let $r_i$ be the ranks of the connected components of the generic labelled matroid.
+\begin{enumerate}
+\item The quotient $K/(K\cap N)$ has a faithful complex linear representation of dimension $\sum_i r_i^2\le r^2$.
+\item For every elementary abelian $p$-subgroup $E\le K$, for any prime $p$,
+\[
+\dim_{\F_p}\bigl(E/(E\cap N)\bigr)\le r.
+\]
+No transitivity of $E$ on the labels or on their matroid components is required.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}\label{rank}
+For an elementary abelian $p$-subgroup $A\le G$, the image of $A$ in the action on $L_X$ and $\mathcal D$ has rank at least
+\[
+\bigl(\dim_{\F_p} A-r-\dim_{\F_p}(A\cap N)\bigr)_+,
+\]
+where $s_+=\max(s,0)$. If every unit on $X$ transforms under $G$ by constant multiples, the unit-lattice action is trivial, and the same bound applies to the actual permutation image on $\mathcal D$. In that case at least $p$ times this lower bound is the number of its prime divisor components moved nontrivially by $A$.
+\end{corollary}
+
+The geometric mechanism is the extension to the constant-matroid open of the eigenvector property of units, followed by projective normalization on that open. The normalization and cycle-product method itself is classical partial-field theory: see Pendavingh--van Zwam \cite[Lemma 2.17, Lemma 2.19(iii), Corollary 2.20, Theorem 2.27]{pvz}. Likewise the scalar-commutator analysis of projective elementary abelian groups is classical \cite[Proposition 7.13]{bjl}, which credits Griess \cite[Theorem 3.1]{griess}. We give direct proofs and focus on the constraint involving the \emph{actual} prime divisors of a given separating family, not the classical rescaling or group classification.
+
+\section{Units and a projectively normalized realization}
+
+\begin{lemma}\label{units}
+Every $f\in\mathcal O(U)^\times$ is a simultaneous eigenvector for $K$. If $q\in\mathcal O(U)^\times$ and $1-q$ is zero or a unit of $\mathcal O(U)$, then $q$ is $K$-invariant.
+\end{lemma}
+\begin{proof}
+View $f$ in the rational function field $\C(X)$. Its divisor on $X$ is supported on $\mathcal D$, and for $k\in K$ that divisor is fixed term by term. Thus $\operatorname{div}_X(kf/f)=0$. Normality implies that $b=kf/f$ is a unit on $X$: both it and its inverse lie in every height-one local ring, whose intersection equals the normal coordinate ring. No principality of the individual divisors is needed.
+
+If $m$ is the order of $k$, then
+\[
+\prod_{j=0}^{m-1}k^j(b)=k^m(f)/f=1.
+\]
+Each factor has the same class as $b$ in $L_X$ by the definition of $K$. Therefore $m[b]=0$; torsion-freeness gives $b\in\C^\times$. This proves the eigenvector assertion.
+
+A constant $q$ is invariant. For nonconstant $q$, the functions $1,q$ are linearly independent over $\C$. Write $kq=a q$ and $k(1-q)=b'(1-q)$ with $a,b'\in\C^\times$. Comparing $1-aq=b'-b'q$ gives $a=b'=1$.
+\end{proof}
+
+Choose one basis $B\in\mathcal B$. On $U$ its columns define a rank-$r$ subbundle of the trivial bundle of rank $n$; their span contains all other columns. The unique coordinates of every other column in this basis are regular, as seen by solving on the opens where an appropriate row minor is invertible and gluing by uniqueness. We obtain a matrix $[I\mid M]$ over $\mathcal O(U)$ whose maximal column minors are all zero or units. Every square minor of $M$ is one of these up to sign, by appending complementary identity columns. In particular every nonzero entry of $M$ is a unit.
+
+Form the bipartite support graph with one vertex per row or nonbasis column, and an edge for each nonzero entry. Choose a spanning forest, and successively scale rows and nonbasis columns by units to make the forest entries one. Rescale the basis columns inversely to retain $I$. The changes are invertible coordinate transformations and projective rescalings; the zero-or-unit property of all minors is preserved.
+
+The alternating product around a chordless even cycle in this graph is the ratio of its two sets of alternating edges. The induced square submatrix has exactly two perfect matchings. Its determinant is a unit factor times $1-q$, up to sign, where $q$ is a signed alternating cycle product. Thus $q$ is a unit, and $1-q$ is zero or a unit. By Lemma~\ref{units}, the cycle product is invariant under $K$. Any cycle with a chord splits into two smaller cycles; orienting these compatibly makes the traversals of the chord cancel multiplicatively. Induction proves invariance of all cycle products. A fundamental cycle for our spanning forest has every edge except its one additional edge normalized to one, so its product is that entry or its inverse. Hence all entries of the normalized matrix are invariant under $K$.
+
+This construction is valid on the actual open $U$ even if it is not affine. It gives in particular the equality of the normalized labelled projective configurations at $x$ and $kx$, for $k\in K$ and $x\in U(\C)$.
+
+\section{A genuine action on component endomorphisms}
+
+Fix $x\in U(\C)$, identify its normalized projective configuration with distinct lines $L_\lambda$ in $V=\C^r$, and let $C_x$ be the basis isomorphism from $V$ onto their original span in $\C^n$, including the row rescalings. By the preceding normalization the lines at $k^{-1}x$ in normalized coordinates are exactly those at $x$. Covariance \eqref{cov} shows the original spans at these two points agree. Consequently
+\[
+T_k=C_x^{-1}C_{k^{-1}x}\in\operatorname{GL}(V)
+\]
+takes $L_\lambda$ to $L_{k\lambda}$. This uses the inverse in the basepoint to obtain a left label action. We do not assert that these chosen linear lifts form a representation.
+
+Let $\Lambda_i$ be the connected components of the matroid, and set $V_i=\sum_{\lambda\in\Lambda_i}L_\lambda$. The decomposition $V=\bigoplus_i V_i$ follows by choosing a column basis: the support of a nonbasis column in the basis, together with that column, is its fundamental circuit and lies in the same component. Thus the span of each component is generated by its own subset of the basis.
+
+The pointwise line stabilizer consists precisely of scalar transformations on each $V_i$. To see this, a circuit has a relation unique up to scalar, with every coefficient nonzero. Applying a transformation fixing all its lines shows that the eigenvalues on those lines agree. Connectivity by circuits implies the same scalar across a component, and independent component scalars conversely fix every line.
+
+Any lift of a label permutation permutes the components and their spans. Its conjugation action on
+\[
+W=\bigoplus_i\End_\C(V_i)\subseteq\End_\C(V)
+\]
+is independent of the lift: two lifts realizing the same permutation differ by block scalars. Since composition of permutations is the group law, conjugation gives a homomorphism $K\to\operatorname{GL}(W)$. Its kernel is exactly $K\cap N$. Indeed, if conjugation is trivial, the block identity projectors force preservation of each block, and a linear automorphism commuting with its full endomorphism algebra is scalar. It then fixes all lines; because the labels give distinct lines, the induced permutation is the identity. The converse is the pointwise stabilizer calculation. Since $\dim W=\sum_i r_i^2\le r^2$, this proves Theorem~\ref{main}(1), including disconnected matroids.
+
+\section{Elementary abelian rank without transitivity}
+
+We recall an elementary consequence of classical projective representation theory.
+\begin{lemma}\label{pgl}
+An elementary abelian $p$-subgroup of $\operatorname{PGL}_m(\C)$ has rank at most $m$.
+\end{lemma}
+\begin{proof}
+The scalar commutators of linear lifts define an alternating bimultiplicative pairing with values in $\mu_p$. The commutators are central, and each lift has scalar $p$th power, giving the asserted $p$-torsion values. Write its rank as $2a$, and choose $a$ symplectic pairs modulo the radical. Normalize their chosen lifts to have $p$th power one. The first generator of each pair commutes with the first generators of all the others. Their joint eigenspaces have equal dimension $q$: the partner of each pair shifts just its respective character by a primitive $p$th root. All $p^a$ joint characters therefore occur, and $m=p^a q$.
+
+The radical lifts commute with all the pair generators and each other. Normalize lifts of a radical basis to have $p$th power one, and simultaneously diagonalize on a chosen joint eigenspace of dimension $q$. If a radical element acts scalar there, it acts by the same scalar on all the eigenspaces, by commutation with the shifting partners. The projectively faithful radical thus embeds into the diagonal projective $p$-torsion on this one eigenspace, of rank at most $q-1$. The total rank is at most
+\[
+2a+q-1\le p^a q=m.
+\]
+For $a=0$ this is immediate, and otherwise use $2a\le p^a$ and $q\ge1$.
+\end{proof}
+
+For $E\le K$ elementary abelian of exponent $p$, write $\bar E=E/(E\cap N)$, its faithful label permutation group. Let $E_0$ be the kernel of its action on the matroid components. List the orbits on components, with representative ranks $s_j\ge1$ and respective sizes $p^{a_j}$, $a_j\ge0$. Because $\bar E$ is abelian, the stabilizer is constant within a single orbit. The intersection of all orbit stabilizers equals $E_0$, whence
+\[
+\dim_{\F_p}(\bar E/E_0)\le\sum_j a_j .
+\]
+On each component, $E_0$ has a well-defined projective representation: restrict any lift to that component, and pass to the projective group so the block scalars disappear. Composition is compatible with the label permutations. The kernels of these representations are equal across components in the same $\bar E$-orbit. In fact a lift carrying one component to the other conjugates the restrictions up to scalar, since the permutations commute. The kernels on a collection of representatives therefore have trivial intersection, by the faithful-label argument of the previous section. Applying Lemma~\ref{pgl} to each projective image,
+\[
+\dim_{\F_p} E_0\le\sum_j s_j,\qquad
+\dim_{\F_p}\bar E\le\sum_j(s_j+a_j)
+       \le\sum_j p^{a_j}s_j=r,
+\]
+where the last inequality follows termwise from $s_j\ge1$ and $p^{a_j}-1\ge a_j$. This proves Theorem~\ref{main}(2).
+
+For Corollary~\ref{rank}, apply the theorem to $E=A\cap K$: its rank is at most $r+\dim(A\cap N)$. This gives the combined-image bound. If the action on $L_X$ is trivial, the combined image is just the permutation image on $\mathcal D$. Each nontrivial orbit has size $p^b$, $b\ge1$; the sum of such $b$ is at least the image rank, by intersecting the orbit stabilizers. Using $p^b\ge pb$ proves the claimed count.
+
+\section{Finite \'{e}tale generation and split tori}
+
+For a connected finite \'{e}tale $G$-torsor $X\to Y=X/G$, with $Y$ affine and $X$ normal, a static output tuple $F:X\to\A^c$ separates all distinct points in each geometric fiber if and only if it generates $\mathcal O(X)$ over $\mathcal O(Y)$. Indeed the coordinate algebra of each geometric fiber is a product of copies of $\C$, and separation gives generation by polynomial interpolation there. Since the algebra is finite, Nakayama applied to the quotient by the generated subalgebra gives global generation. The converse follows on each fiber.
+
+Use $\Lambda=G$ with the left regular action and
+\[
+v_\lambda(x)=(1,F(\lambda^{-1}x))^t .
+\]
+These satisfy \eqref{cov} and the distinct-line hypothesis, with $N=1$ and $r\le c+1$. One may also apply the theorem to an intermediate cover $X/H\to Y$ for a subgroup $H\le G$. Use the left coset set $\Lambda=G/H$ and evaluate an output on the $H$-orbit of $\lambda^{-1}x$ (a lift of the coset gives the same value). The label kernel is then the core $\bigcap_{g\in G}gHg^{-1}$. This can also be used after passage to a connected Galois closure; the theorem itself does not require the label action to be faithful.
+
+In particular consider the coordinatewise $p$th-power cover of the complex torus $X=(\C^\times)^d$ with $G=(\mu_p)^d$. Its unit group consists of constant multiples of Laurent monomials, hence $G$ acts trivially on $L_X$. If a successful static tuple has $c$ outputs, Corollary~\ref{rank} gives the unconditional tradeoff
+\begin{equation}\label{trade}
+c+1+\dim_{\F_p}\operatorname{im}\bigl(G\longrightarrow
+                  \Perm(\mathcal D)\bigr)\ \ge\ d.
+\end{equation}
+In particular, for $d>c+1$ it cannot have constant affine dependence type away only from a closed subset of codimension at least two. Merely introducing individually invariant change divisors does not suffice: their actual permutation action must detect at least $d-c-1$ independent deck directions. This concerns arbitrary Laurent tuples, not only generic supports.
+
+These power covers admit actual monogenic towers, by adjoining the successive roots of the invertible coordinates. A composite monogenic tower can even be separated by a single continuous complex coordinate: combine two successive continuous labels by adding the second, scaled by a positive continuous function sufficiently small relative to the minimum gap of the first and the maximum size of the second on the finite fibers. This gives strict separation within and between the groups of sheets and iterates over the tower. Consequently a lower bound based only on continuous separation width gives no lower bound exceeding one for this class.
+
+The constraint \eqref{trade} concerns the algebraic configuration of any given successful static tuple, not the attained minimum width. There is no degree or number bound here on its possible jumping divisors or on their deck orbits. Thus this structural constraint does not decide whether the minimum static generator count is unbounded among covers having monogenic towers, or whether a uniform upper bound exists.
+
+\begin{thebibliography}{9}
+\bibitem{pvz}
+R.~A. Pendavingh and S.~H.~M. van Zwam,
+\emph{Confinement of matroid representations to subsets of partial fields},
+J. Combin. Theory Ser. B \textbf{100} (2010), 510--545.
+\href{https://www.matroidunion.org/stefan/pdf/pfconfinement.pdf}{Author manuscript}.
+\bibitem{bjl}
+J.~E. Bergner, R. Joachimi, K. Lesh, V. Stojanoska and K. Wickelgren,
+\emph{Classification of problematic subgroups of \(U(n)\)},
+\href{https://sites.math.duke.edu/~kgw/papers/classification-of-problematic-subgps.pdf}{author manuscript}, Proposition~7.13.
+\bibitem{griess}
+R.~L. Griess, Jr.,
+\emph{Elementary abelian \(p\)-subgroups of algebraic groups},
+Geom. Dedicata \textbf{39} (1991), 253--305, Theorem~3.1.
+\end{thebibliography}
+\end{document}
