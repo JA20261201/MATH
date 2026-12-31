@@ -41,8 +41,8 @@
 
 ### 复核中 · In review
 
-- 多余维变形：现有曲线例子已经能说明连续检验通过不保证单坐标代数变形存在，不另计发现。正检查同时增加多个坐标时，代数上的生成条件是否能检出进一步障碍。
-- 伴随表示：[Boxer–Calegari–Gee–Pilloni 定理 2.7.3](https://www.ma.imperial.ac.uk/~gboxer/abeliansurfacesmodular.pdf#page=35) 已覆盖平行权二、平凡中心特征的二次扩域情形，不计为新结果。已写出更一般权与中心特征下不预设来源表示的候选推导，正在核查附着定理的适用条件。二次扭曲分离已有 [Berger–Harcos](https://arxiv.org/abs/0707.1338) 和 [Mok](https://arxiv.org/abs/1109.5392) 的先例。
+- 多余维变形：已找到固定覆盖的候选例。[扭线丛的已有构造](https://webusers.imj-prg.fr/~mathieu.florence/Versal_Torsors.pdf#page=16)覆盖部分存在性问题。待核查的是允许映射随参数变化时，代数障碍能否保留。
+- 伴随表示：[Boxer–Calegari–Gee–Pilloni 定理 2.7.3](https://www.ma.imperial.ac.uk/~gboxer/abeliansurfacesmodular.pdf#page=35) 已覆盖平行权二、平凡中心特征的二次扩域情形，不计为新结果。不预设来源表示的候选推导已通过首轮数学检查，正核查一般权和实位符号条件。二次扭曲分离已有 [Berger–Harcos](https://arxiv.org/abs/0707.1338) 和 [Mok](https://arxiv.org/abs/1109.5392) 的先例。
 - 跨系数比较：已检查一个有限商上的误差判据。它未证明密度一的相等能自动推广到除有限个素位外处处相等。
 - 迹匹配密度：对照 Rajan 的强重数一定理，分别检查原基域和扩域后同构的条件。
 - 局部表示：已检查两类几何实现。指定地点的逐元素共轭不等于整体共轭，也不构成同一相容系在不同素数处失配的证明。
