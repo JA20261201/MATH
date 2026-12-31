@@ -10,6 +10,8 @@
 
 ### 已复核 · Checked
 
+- [有限层收缩与导出群根数据 / Intrinsic contractions](publications/2027-01-01/monodromy/intrinsic-contractions.pdf)：在特征零、连通约化群的忠实表示中，保留指定置换、乘法和直接收缩后，四对向量与对偶位置足以恢复根系，五对足以恢复导出群的整数根数据。层内运算可重复。高阶 Casimir 计算采用 [Isaev §4.1.1](https://arxiv.org/pdf/2601.01612#page=30) 等先例，不声称这些层数最优。
+
 - [秩二良素位对应 / Rank-two attachments](publications/2027-01-01/monodromy/quadratic-base-attachments.pdf)：对全实数域的二次扩域，包括混合签名情形，从已有定理推导指定良素位的匹配，固定有限例外集。平行权二、平凡中心特征的情形已有 [Boxer–Calegari–Gee–Pilloni 定理 2.7.3](https://www.ma.imperial.ac.uk/~gboxer/abeliansurfacesmodular.pdf#page=35) 等更强先例。此稿不证明一般互反律，也不推出新的 de Rham 结论。
 
 - [移动变形中的无界坐标差距 / Moving finite covers](publications/2027-01-01/geometry/MovingConfigurationObstructions.pdf)：对给定覆盖和固定目标，连续分离与代数变形所需附加坐标数的差距可以任意大，即便代数族的源和投影都允许变化。使用 [First–Florence–Rosengarten 推论 5.13](https://arxiv.org/pdf/2401.04458v2#page=16) 的既有扭线丛例子。
@@ -49,7 +51,6 @@
 
 ### 复核中 · In review
 
-- 不变量数据：保留指定的置换、乘法与收缩映射后，有限层数据恢复导出群根数据的论证通过两路独立 AI 初审。限制的是保留的层数，允许在层内重复运算。高阶 Casimir 的计算已有 [Isaev §4.1.1](https://arxiv.org/pdf/2601.01612#page=30) 等先例。八页整稿已编译，正在独立检查有限层运算是否足够。
 - 正则标记的推广：联合几何例子已通过首轮数学复核。单个辛群因子的大像结论已有 [Weiss 等相关工作](https://arxiv.org/abs/1802.08537)，不另计为发现。当前保留不同几何来源的标记如何联合区分各因子这一问题。
 - 奇素数次覆盖：即使所有二元排序双覆盖都分裂，坐标差距仍能无界的候选证明已通过初审。正在检查所有真子集上的独立代数分离，不把独立选择视为相容选择。
 - 跨系数比较：附加条件下排除稀疏例外的论证已通过初审。所构造的歧义只出现在逐个素位选择数据时，不是两个真实全局表示的反例。潜在阿贝尔情形已有 [Johansson 的结果](https://arxiv.org/abs/1307.6478)。

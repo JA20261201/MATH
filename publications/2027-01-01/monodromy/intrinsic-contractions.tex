@@ -1,0 +1,715 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hidelinks,pdftitle={Derived root data from bounded intrinsic contraction diagrams},pdfauthor={}]{hyperref}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ds}{\mathfrak d}
+\newcommand{\ssg}{\mathfrak s}
+\title{Derived root data from bounded intrinsic contraction diagrams}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let a connected reductive algebraic group act faithfully on a
+finite-dimensional vector space in characteristic zero. We consider
+the abstract balanced tensor invariant spaces with their identified
+permutations, products and evaluation contractions, but without the
+underlying vector space. Four pairs of vector and dual slots suffice
+to recover the absolute simple root systems. Five pairs suffice to
+recover the integral root datum of the derived group, including
+central identifications between different simple factors. For
+classical factors they also recover the highest weights on all simple
+summands of the original representation, with a common choice of
+diagram orientation. These conclusions hold with arbitrary multiplicities
+and connected central weights. The proof constructs the derived bracket
+intrinsically and then uses split Casimir operators in bounded
+endomorphism algebras to obtain the needed higher central characters.
+The bound is on tensor levels supplied as data, not on computation
+time, number of successive contractions, or arithmetic precision.
+\end{abstract}
+
+\section{Data and statements}
+
+Let $k$ be an algebraically closed field of characteristic zero.
+Let $G\subseteq\GL(V)$ be a connected reductive algebraic
+group, with $V$ a faithful representation. The integer $N=\dim V$
+is known. No irreducibility or multiplicity assumption is imposed.
+Write
+\[
+ W=V\otimes V^\vee,\qquad C_j=(W^{\otimes j})^G,\qquad C_0=k.
+\]
+The ordering of vector and dual slots is fixed. A \emph{pair} means
+one $V$ slot and one $V^\vee$ slot.
+
+The input through level $s$ consists of the vector spaces
+$C_0,\ldots,C_s$, including the scalar unit, together with the
+following specified maps: permutations among vector slots and
+among dual slots; evaluation contractions between unlike slots
+of a single tensor; and multiplication of two tensors followed
+by any specified set of disjoint evaluations between unlike
+slots, provided the inputs and output individually have at
+most $s$ pairs. This includes ordinary tensor product when its
+output fits the bound. All repeated copies of a space are
+identified. An equivalence of inputs is a collection of
+$k$-linear isomorphisms intertwining the indicated maps,
+with the identity on scalars.
+
+In the last operation the intermediate uncontracted product need
+not fit the cutoff. If the product must first be stored
+and then evaluations performed one at a time, the diagram through
+level $2s$ implements these operations on levels at most $s$.
+Iteration of available multiplication and evaluation maps is
+unrestricted. This distinction is important below.
+
+We recover root data up to absolute isomorphism. The root system
+means the simple types with multiplicities and their root lengths;
+the integral root datum includes the character and cocharacter
+lattices, roots and coroots, and in particular the central quotient
+of the simply connected cover. We do not recover a rational form,
+a Galois descent action, or a kernel already removed in passing to
+the faithful image. The full reductive group with its connected
+central torus is not the target of our integral reconstruction.
+
+\begin{theorem}\label{thm:main}
+For the data just described:
+\begin{enumerate}
+\item If $C_1,C_2$ are given as embedded subspaces of the
+common tensor realization, they determine the embedded connected
+derived subgroup $G^{\mathrm{der}}$ of $\GL(V)$.
+\item The abstract diagram through $C_4$ determines the absolute
+root system of $G^{\mathrm{der}}$.
+\item The abstract diagram through $C_5$ determines the absolute
+integral root datum of $G^{\mathrm{der}}$, including its joint
+central kernel. On every classical simple factor it determines the
+highest weights of the restrictions of all simple $G$-summands
+of $V$, up to one common diagram automorphism of that factor.
+Their joint block labels, with repetitions, are retained.
+\end{enumerate}
+The second and third assertions hold respectively through $C_8$
+and $C_{10}$ in the first-store convention.
+\end{theorem}
+
+These are sufficient cutoffs, not claims of minimality.
+The abstract diagram retains actual operations, not merely
+dimensions. For example Schur--Weyl duality gives the decomposition
+\[
+ (V^{\otimes a}\otimes(V^\vee)^{\otimes b})^G
+ \simeq
+ \bigoplus_{\lambda\vdash a,\,\eta\vdash b}
+ [\lambda]\boxtimes[\eta]\otimes
+ (\mathbb S_\lambda V\otimes\mathbb S_\eta V^\vee)^G ,
+\]
+where $[\lambda],[\eta]$ are the Specht modules. Numerical
+Schur dimensions specify the permutation representation at each
+fixed bidegree separately, but not evaluation and product maps
+between bidegrees. Our input retains such maps at balanced degrees.
+
+\paragraph{Relation to prior work.}
+Larsen--Pink \cite[Theorems 1--3]{LP} recover a connected
+semisimple Lie algebra from its full ambient dimension datum
+and, in the irreducible case, the represented group. Reductive
+dimension data can fail even for the abstract connected group;
+see An--Yu--Yu \cite[Theorems 1.3--1.5]{AYY} and Yu
+\cite{Yu}, whose results also delineate the role of additional
+one-dimensional character tests. The full positive representation
+semiring of a connected reductive group determines it, by
+Kazhdan--Larsen--Varshavsky \cite[Theorem 1.2]{KLV}
+and the earlier works credited there. These data differ from a
+bounded diagram of invariant operations.
+
+The quadratic and higher Casimir calculations use classical
+representation theory. Isaev--Krivonos \cite[Sec. 2.3]{IK}
+describe the split Casimir eigenvalues on highest-weight products.
+Semmelmann--Weingart \cite[Sec. 3, (3.12)]{SW} relate traces of
+powers of an invariant operator to higher enveloping-algebra
+Casimirs; see also the classical eigenvalue formulas of
+Perelomov--Popov \cite{PP}. Isaev \cite[Sec. 4.1.1, (4.9)]{I26} gives the higher
+Casimir eigenvalues of an arbitrary simple module by normalized
+traces of powers of its split Casimir with the adjoint module.
+Our use of these known operators is to construct them inside an
+\emph{intrinsically recovered} bounded invariant diagram, without
+supplying the Lie algebra, its natural representations, or their
+matrix coordinates. Joint central-kernel reconstruction requires
+orienting auxiliary choices consistently across all simple summands.
+
+\section{The derived bracket}
+
+In a realization identify $W$ with $\End(V)$ and use the
+nondegenerate trace form $\langle X,Y\rangle=\Tr(XY)$
+to identify $W^\vee$ with $W$. Thus
+\[
+ A=C_1=\End_G(V),\qquad B=C_2=\End_G(W).
+\]
+Let $b(X,Y)=[X,Y]$ be the matrix commutator. We give an
+embedded construction and then express it solely in terms
+of the prescribed operations.
+
+\begin{lemma}\label{lem:normal}
+Set $\ds=\Lie(G^{\mathrm{der}})$ and define
+\[
+ K=\{X\in W:[X,a]=0\ (a\in A),\quad
+              [\ad_W X,u]=0\ (u\in B)\}.
+\]
+Then $[K,K]=\ds$, where the bracket on subspaces denotes
+the span of all brackets.
+\end{lemma}
+
+\begin{proof}
+Equivariance of $a$ and $u$ implies $\Lie(G)\subseteq K$.
+Reductivity gives an equivariant projection $W\to\ds$
+viewed as an element of $B$. Thus $X\in K$ normalizes
+$\ds$. Every derivation of a semisimple Lie algebra in
+characteristic zero is inner, and this includes the zero algebra.
+We can subtract an element of $\ds$ to obtain $Z\in K$
+centralizing $\ds$.
+
+Write $V=\bigoplus_i U_i\otimes M_i$, with pairwise
+nonisomorphic simple $G$-modules $U_i$ and their multiplicity
+spaces $M_i$. Since $Z$ commutes with $A$, the central
+idempotents of $A$ make $Z$ block diagonal, and commuting
+with $1\otimes\End(M_i)$ forces it to act as $Z_i\otimes 1$
+on that block. The connected center acts by scalars on $U_i$,
+and $G=Z(G)^0 G^{\mathrm{der}}$, so $U_i$ remains irreducible
+on $\ds$. Consequently each $Z_i$ is scalar. All such
+remainders commute with one another and with $\ds$.
+The latter is perfect, proving the claim.
+\end{proof}
+
+A connected algebraic subgroup of $\GL(V)$ in characteristic
+zero is determined by its Lie algebra: intersect two
+candidates with that Lie algebra and compare dimensions of
+their identity components. This proves part (1) of
+Theorem~\ref{thm:main}. The block scalars in the proof are
+not claimed to be the Lie algebra of the actual center.
+
+\subsection*{Intrinsic realization}
+
+We describe the tensor operations explicitly. A connection of
+a $W$ leg to its dual via trace duality is made using two
+evaluations between opposite slot types; it reduces the number
+of balanced pairs by two. The composition $A\times A\to A$
+is a supplied contraction of a product. Its identity $1_V$ is
+recognizable as the unique unit, and its trace is $N$.
+The trace form and its dual tensor, as well as matrix
+multiplication on $W$, are obtained from the given evaluation
+and permutations of powers of $1_V$. For example the
+multiplication tensor in $C_3$ is the cyclic wiring for
+$\Tr(XYZ)$; changing the order of the last two entries
+and subtracting gives $b$. Likewise the tensor for the
+action $W\otimes V\to V$ is the corresponding wiring of
+$1_V^{\otimes2}$ in $C_2$. These are identities in each
+realization and so define intrinsic tensors, not extra
+ambient coordinates.
+
+Via trace duality, equivariant maps $W^{\otimes i}\to
+W^{\otimes j}$ are identified with $C_{i+j}$.
+Composition connects the common $W$ legs, exactly a
+prescribed contraction of a product. Idempotent summands
+can be used as objects, with their maps represented by
+applying the idempotents on appropriate input and output legs.
+
+For $a\in A$ the equation $[X,a]=0$ is the kernel of
+$f_a:W\to W$ obtained by connecting the $C_1$ tensor
+$a$ to a $C_3$ bracket along one $W$ leg, with result
+in $C_2$. The equation $[\ad_W X,u]=0$ for $u\in B$
+similarly gives $g_u:W\to W^{\otimes2}$, the difference
+of two wirings of the bracket with $u\in C_2$,
+connecting one $W$ leg, with result in $C_3$. Here the
+target represents an endomorphism of $W$. Thus the right
+ideal of the semisimple algebra $B$
+\[
+ J=\{v\in B:f_a v=0,\ g_u v=0
+                       \text{ for all }a\in A,\ u\in B\}
+\]
+is determined by intrinsic linear equations. Choose an
+idempotent $e$ with $J=eB$. In a realization $J$ consists
+precisely of equivariant endomorphisms landing in $K$;
+it contains a projection onto $K$. Hence
+$\operatorname{im}(e)=K$.
+
+Precompose the bracket with $e$ on each input leg to form
+$m=b(e\otimes e):W^{\otimes2}\to W$.
+Attach each projector successively, connecting one $W$
+leg and keeping the output in $C_3$. The right ideal
+\[
+ \{m v:v\in\Hom_G(W,W^{\otimes2})\}\subseteq B
+\]
+is precisely the endomorphisms landing in $[K,K]$:
+the surjection onto that image splits equivariantly by
+reductivity. Select an idempotent $p$ generating this ideal.
+Lemma~\ref{lem:normal} gives $\operatorname{im}(p)=\ds$.
+
+The corner $pBp$ is $\End_G(\ds)$. Each simple ideal of
+$\ds$ is a simple $G$-module under the adjoint action;
+distinct ideals have distinct annihilators on $\ds$.
+Connectedness prevents their permutation by $G$.
+Consequently $pBp$ is a product of copies of $k$,
+and its primitive idempotents project onto the simple
+ideals $\ssg$, including when Lie types repeat.
+A choice of such an idempotent together with the
+projected bracket specifies the ideal intrinsically.
+
+Its dimension is the trace of its projector, computed by
+internal contractions. Its Killing form
+$\kappa(X,Y)=\Tr(\ad_{\ssg}X\ad_{\ssg}Y)$ is obtained
+by connecting two projected $C_3$ brackets along two $W$
+legs, with result in $C_2$. The inverse Killing tensor
+is the unique element of $(\ssg\otimes\ssg)^G$ whose
+contraction with the Killing form is $\dim\ssg$.
+Indeed the Killing form of a simple Lie algebra is
+nondegenerate; the indicated one-dimensional space
+contains the true inverse with this contraction. Extract
+the space inside $C_2$ by applying the ideal projector
+on its two output legs. No orthogonality of the preceding
+idempotent choices for the ambient trace form is assumed.
+
+\section{Reading the root system}
+
+For a simple ideal $\ssg$ form the split adjoint Casimir
+\begin{equation}\label{eq:split}
+ \Omega=\sum_i\ad(x_i)\otimes\ad(x^i)
+       \quad\text{on }\ssg\otimes\ssg,
+\end{equation}
+where $x_i,x^i$ are Killing-dual bases. These bases are not
+supplied: connect the inverse Killing tensor in $C_2$
+to a projected bracket in $C_3$ along one $W$ leg, giving
+$C_3$; then connect its remaining dual-basis leg to a
+second $C_3$ bracket, giving $C_4$. This is
+\eqref{eq:split} in the appropriate corner of
+$\End_G(W^{\otimes2})$. The powers and minimal polynomial
+are determined by endomorphism multiplication.
+
+Normalize the root-space inner product to make the long
+roots have squared length $2$, and write $h^\vee$ for
+the dual Coxeter number. For a dominant weight $\lambda$
+the Killing-normalized quadratic Casimir is
+\[
+ c(\lambda)=\frac{(\lambda,\lambda+2\rho)}{2h^\vee},
+\]
+where $\rho$ is the half-sum of positive roots.
+With $\theta$ the highest root, $c(\theta)=1$.
+The Cartan constituent of $\ssg\otimes\ssg$ has highest
+weight $2\theta$. Every other highest weight is strictly
+dominated by it. The Casimir strictly increases with
+dominance on dominant weights: if $\lambda>\mu$,
+then $\lambda-\mu$ is a nonzero nonnegative integral sum
+of simple roots and
+$(\lambda-\mu,\lambda+\mu+2\rho)>0$.
+The diagonal Casimir is $2I+2\Omega$. Using
+$(\theta,\theta)=2$ and $(\theta,\rho)=h^\vee-1$ gives
+\begin{equation}\label{eq:maxad}
+                 \max\operatorname{Spec}(\Omega)=1/h^\vee .
+\end{equation}
+Its eigenvalues are rational; the ordinary order on $\Q$
+is used for this maximum, also over a nonarchimedean
+algebraically closed field. This is the standard split
+Casimir eigenvalue calculation \cite{IK}.
+
+The pair $(h^\vee,\dim\ssg)$ determines the absolute
+simple type. With $h=h^\vee$, the classical formulas are
+\[
+\begin{array}{c|c|c}
+ \text{Type}&h&\dim\ssg\text{ in terms of }h\\ \hline
+ A_r&r+1&h^2-1\\
+ B_r&2r-1&(h+1)(h+2)/2\\
+ C_r&r+1&(h-1)(2h-1)\\
+ D_r&2r-2&(h+1)(h+2)/2 .
+\end{array}
+\]
+The parity of $h$ distinguishes $B$ and $D$.
+Equating different dimension expressions gives only the
+usual low-rank identifications $A_3=D_3$, $A_1=C_1$,
+$B_2=C_2$ in the simple ranges. The exceptional pairs are
+$(4,14),(9,52),(12,78),(18,133),(30,248)$ for
+$G_2,F_4,E_6,E_7,E_8$ respectively; none collides with
+another pair of a different simple type. This recovers
+each simple root system, proving part (2) of the theorem.
+
+\section{Higher central characters within five pairs}
+
+We next recover more than the Lie type. Choose a complete
+set of orthogonal primitive idempotents in $A$, selecting
+the individual simple $G$-summands $U$ of $V$,
+with repetitions. Each restriction of $U$ to a simple
+ideal $\ssg$ is isotypic (possibly trivial); denote its
+highest weight by $\lambda_U$.
+
+Let $P$ be either the adjoint module $\ssg$ or a simple
+summand of $\ssg\otimes\ssg$. Use the operator
+\begin{equation}\label{eq:probe}
+ L_{P,U}=\sum_i\rho_P(x_i)\otimes\rho_U(x^i),\qquad
+ a_m(P,U)=\frac{\Tr_{P\otimes U}(L_{P,U}^{\,m})}{\dim U}.
+\end{equation}
+The dimension of $U$ is the trace of its idempotent. We
+also use linear combinations in the formal variable $P$,
+meaning the corresponding combinations of these scalars.
+
+Here is the full level check. The action of $\ssg$ on $U$
+is the $C_2$ matrix-action tensor described above, projected
+onto its $W$ leg and the indicated $U$ legs. Connect the
+inverse Killing tensor in $C_2$ to an adjoint bracket in
+$C_3$ along one $W$ leg; connect the remaining Killing leg
+to this $C_2$ action. Both outputs are in $C_3$. This
+constructs $L_{\ssg,U}$ as an endomorphism of $\ssg\otimes U$.
+To act on $\ssg^{\otimes2}\otimes U$ multiply by
+$1_W$ in $C_2$ (the copairing for the trace form) and permute the like slots for each
+summand of the action on its two $W$ factors. Add the
+resulting two $C_5$ tensors.
+A projector onto $P$ is an endomorphism in $C_4$.
+Attach it on the two adjoint inputs and outputs successively
+(each attachment connects two $W$ legs), keeping the result in
+$C_5$. This gives $L_{P,U}$ in the stated corner. All its
+powers are products in that corner using composition
+contractions on the two $W$ legs and the $U$ leg, with
+result still in $C_5$. Total trace is an internal
+contraction to $C_0$. Thus $a_m$ is available for every $m$
+without increasing the level. No separate natural-module
+coordinates are used.
+
+\begin{lemma}\label{lem:HC}
+For every auxiliary $P$ as above the scalar $a_m(P,U)$
+is the value at $\lambda_U+\rho$ of a Weyl-invariant
+polynomial of degree at most $m$, with degree-$m$
+homogeneous part $H\mapsto\Tr_P(H^m)$ on a Cartan,
+using the Killing identification. If the leading parts
+of a collection of these polynomials generate the graded
+invariant algebra, the scalars determine the Weyl orbit
+of $\lambda_U+\rho$. The analogous assertion for invariants
+of a larger finite diagram-symmetry group holds if the
+chosen polynomials are invariant under that group.
+\end{lemma}
+
+\begin{proof}
+The element of the enveloping algebra
+\[
+ z_m(P)=(\Tr_P\otimes1)
+             \left(\sum_i\rho_P(x_i)\otimes x^i\right)^m
+\]
+is central: the split sum is diagonally invariant, and
+cyclicity eliminates the action on the traced factor.
+Its value on $U$ is scalar because $U$ is isotypic on
+$\ssg$, and taking its normalized trace gives
+\eqref{eq:probe}. By the PBW filtration its degree-$m$
+symbol is the invariant given by $H\mapsto\Tr_P(H^m)$
+in Killing coordinates. The Harish--Chandra isomorphism \cite{HC}
+(the triangular projection followed by the $\rho$ shift)
+identifies the filtered center with the Weyl-invariant
+polynomials, and has restriction to the Cartan as its
+associated graded map. Hence these are the stated
+leading parts. If the homogeneous generators are in the
+algebra of leading parts, a filtration induction subtracts
+the top part of any invariant polynomial using these
+generators, then repeats in smaller degree. This gives
+every invariant polynomial from the central polynomials.
+Finite-group invariant polynomials separate orbits.
+The same induction applies to the larger finite group
+under the additional invariance hypothesis.
+\end{proof}
+
+The central-element construction is the classical partial
+trace of split Casimir powers; compare \cite{SW,I26}.
+The point here is that the values can be observed in a fixed
+endomorphism corner even for arbitrary high PBW degree.
+The probes below are available from the diagram, not
+external natural modules.
+
+\subsection*{Classical factors}
+We use standard coordinates for each classical type, with
+the low-rank conventions $A_1=C_1$, $D_3=A_3$.
+Write $F_0$ for the natural module in the standard
+simply connected realization of the Lie type. It is a
+theoretical device to compute invariant polynomials;
+it need not be an object of the diagram. For a Cartan
+element $H$ put
+\[
+ f(t)=\Tr_{F_0}(e^{tH}),\qquad n=\dim F_0,\qquad
+ p_m=\Tr_{F_0}(H^m).
+\]
+The normalization of the Cartan variables is fixed by
+the identified simple type and the Killing form.
+
+\paragraph{Types $B$ and $C$.}
+The adjoint is respectively the exterior or symmetric
+square of the vector module. Its exponential character is
+$(f(t)^2-f(2t))/2$ in type $B$ and
+$(f(t)^2+f(2t))/2$ in type $C$.
+Odd vector power sums vanish. For even $m$ its
+degree-$m$ trace is $(n\mp 2^{m-1})p_m$
+plus products of smaller power sums. The coefficient is
+nonzero: in type $B$, $n$ is odd, and in type $C$ the
+sign is positive. Inductively the leading parts generate
+the even power sums through twice the rank, which generate
+the signed-permutation invariants by Newton's identities.
+Lemma~\ref{lem:HC} therefore recovers the dominant
+$\lambda_U$ for each $U$.
+
+\paragraph{Type $A_{n-1}$, $n\ge3$.}
+The adjoint character is $f(t)f(-t)-1$.
+For even $m$ its degree-$m$ power-sum coefficient is $2n$,
+with all other terms products of smaller power sums.
+To access the odd sums use the two nonadjoint
+constituents in the alternating square:
+\[
+ \Lambda^2\ssg=\ssg\oplus P\oplus P^\vee,\qquad
+ \Sym^2 F_0\otimes\Lambda^2F_0^\vee=\ssg\oplus P .
+\]
+For this identity expand the alternating square of
+$F_0\otimes F_0^\vee$ by the two flip eigenspaces. It is
+the sum of $\Sym^2 F_0\otimes\Lambda^2F_0^\vee$ and its
+dual. Pieri's rule for $\Sym^2F_0\otimes\Lambda^{n-2}F_0$
+gives just the adjoint of highest weight
+$\omega_1+\omega_{n-1}$ and the module of highest weight
+$2\omega_1+\omega_{n-2}$, which is $P$ and is different
+from its dual, including for $n=3$. Subtract the adjoint
+from the alternating square of $F_0\otimes F_0^\vee
+=1\oplus\ssg$ to obtain the first identity.
+The adjoint summand is distinguished by the nonzero
+bracket, and the two remaining projections are intrinsic
+as an unordered pair in $C_4$. Choose one \emph{once}
+for the given ideal. The nontrivial diagram automorphism
+interchanges them.
+
+The virtual character difference for $P-P^\vee$ is
+\[
+ \frac{f(2t)f(-t)^2-f(t)^2f(-2t)}{2}.
+\]
+For odd $m\ge3$ its degree-$m$ power-sum coefficient is
+$n^2(2^m-2)$, nonzero, plus products of smaller power
+sums. Indeed each term linear in $p_m$ comes from
+one factor $f(\pm t)$ or $f(\pm2t)$, with the other
+two factors $n$. Since $p_1=0$, the even adjoint and
+odd virtual probes inductively give all $p_2,\ldots,p_n$
+in the leading-part algebra. These generate the
+symmetric-polynomial invariants on the trace-zero diagonal.
+Lemma~\ref{lem:HC} gives $\lambda_U$ for every $U$, up
+to the one common diagram duality fixed by the choice
+of $P$.
+
+\paragraph{Type $D_r$, $n=2r\ge8$.}
+For the vector module with its symmetric form,
+$\ssg=\Lambda^2 F_0$. The symmetric square of the
+adjoint decomposes into
+\[
+ 1,\quad P=\Sym^2_0 F_0,\quad
+ \Lambda^4 F_0,\quad V_{2\theta},
+\]
+with $\Lambda^4F_0$ split into its two halves at $n=8$.
+For instance the wedge maps onto $\Lambda^4 F_0$.
+The curvature-symmetry tensor formed from the metric
+and a symmetric form contracts to a nonzero normalization
+of $(n-2)h+\Tr(h)g$, invertible for $n\ge8$, giving
+a surjection onto $\Sym^2 F_0$ from the kernel of wedge.
+The Cartan constituent occurs and has Weyl dimension
+$n(n+1)(n+2)(n-3)/12$; this exhausts the remaining
+dimension of $\Sym^2(\Lambda^2 F_0)$ after the indicated
+summands, proving the decomposition. Each displayed
+summand is simple, with the stated splitting, by the
+standard exterior and symmetric highest-weight calculations.
+For $n\ge10$, dimension $n(n+1)/2-1$ identifies $P$
+uniquely: the other nonconstant dimensions are
+$\binom n4$ and the larger Cartan dimension. For $n=8$
+the three dimension-$35$ choices are permuted by triality.
+Choose one for the entire simple ideal; this fixes the
+vector node up to its residual diagram involution.
+
+The virtual character $P+1-\ssg$ is $f(2t)$.
+Its polynomials from Lemma~\ref{lem:HC} are invariant
+also under the diagram involution fixing the vector
+node, by naturality of the central-element construction
+and Harish--Chandra projection. Their leading parts
+give the even power sums through $2r$, generating
+the full signed-permutation invariant algebra.
+Thus we know the signed-permutation orbit of
+$\lambda_U+\rho$. Taking a dominant representative,
+the highest weight $\lambda_U$ is known up to the
+last-coordinate sign: the positive chamber in $D_r$
+has $x_1\ge\cdots\ge x_{r-1}\ge|x_r|$, and the
+last coordinate of $\rho$ is zero. A separate sign
+choice on each simple summand would not suffice for a
+joint central kernel. We next recover their relative signs.
+
+For any $U,U'$ consider the split operator $L_{U,U'}$
+of the same ideal on $U\otimes U'$, using the two $C_2$
+action tensors and the inverse Killing tensor. Connect
+the latter to the first action on one $W$ leg and then
+its remaining leg to the second, with result in $C_2$
+at both steps. As in \eqref{eq:maxad}, the maximum is
+attained on the Cartan constituent of highest weight
+$\lambda_U+\lambda_{U'}$, and equals
+\[
+ \frac{c(\lambda_U+\lambda_{U'})-
+ c(\lambda_U)-c(\lambda_{U'})}{2}.
+\]
+This also holds when the restrictions have repeated
+copies, since nonzero multiplicity spaces do not change
+the set of eigenvalues. Thus the exact data give
+\begin{equation}\label{eq:gram}
+ 2h^\vee\max\operatorname{Spec}(L_{U,U'})
+                          =(\lambda_U,\lambda_{U'}).
+\end{equation}
+In standard orthonormal $D$ coordinates the first
+$r-1$ coordinates are already determined, so
+\eqref{eq:gram} fixes the product of the last coordinates
+for every pair. If any is nonzero, choose its sign once
+and determine all other nonzero signs relative to it.
+A simultaneous flip is precisely the remaining diagram
+automorphism. This proves common highest-weight recovery
+for $D_r$, including $D_4$ after the single triality choice.
+
+\subsection*{Exceptional central classes and joint kernel}
+
+The integral datum of the derived group does not require
+full highest weights for the exceptional factors. On each
+simple factor's simply connected cover, an irreducible
+central character is determined by its class in the
+weight lattice modulo the root lattice.
+For $E_6$ and $E_7$ this quotient has order $3$ and $2$
+respectively. These types are simply laced, so the
+inner product modulo $\Z$ on the quotient is perfect,
+by duality of the two lattices (roots have squared
+length $2$). Equation~\eqref{eq:gram}, whose construction
+holds for any simple type, gives the Gram array modulo
+$\Z$ of classes occurring in all $U$.
+If every class is zero the answer is determined.
+Otherwise a nonzero class in a cyclic group of prime
+order generates the quotient and has nonzero self-pairing.
+Choose such a reference; its pairings with all classes
+determine them relative to that generator. For order
+three the only remaining ambiguity is simultaneous
+inversion, realized by the $E_6$ diagram automorphism.
+In order two there is no ambiguity. The other exceptional
+simply connected groups have trivial center.
+
+Let $\widetilde D=\prod_\alpha D^{\rm sc}_\alpha$ be
+the simply connected product with the recovered simple
+types. The classical weights and exceptional classes
+now specify, for each actual block $U$, the characters
+$\chi_{\alpha,U}$ of the simple centers. All the orientations
+chosen above are common to every $U$ within each factor,
+and are transported along any equivalence of the diagram.
+Accordingly the kernel of the actual derived action,
+which is necessarily central, is
+\begin{equation}\label{eq:kernel}
+ K_D=\left\{(z_\alpha)\in Z(\widetilde D):
+      \prod_\alpha\chi_{\alpha,U}(z_\alpha)=1
+                       \text{ for every }U\right\}.
+\end{equation}
+Indeed the true covering map to $G^{\mathrm{der}}$
+has injective differential, and the faithful action of
+$G$ on $V$ detects its kernel on exactly these blocks.
+Thus $G^{\mathrm{der}}\simeq \widetilde D/K_D$.
+Separate unlabeled sets of central characters on the
+individual factors would not suffice for
+\eqref{eq:kernel}, since they could lose simultaneous
+central identifications. Using the same columns $U$
+determines the integral datum, instead of merely the
+semisimple Lie algebra. A common diagram automorphism
+on a factor induces the corresponding isomorphism on
+the simply connected group and carries the kernel with it.
+This proves part (3) of Theorem~\ref{thm:main}.
+We make no full highest-weight claim for exceptional
+factors from five pairs.
+
+\section{Scope of the finite-level result}
+
+The construction used only actual invariant maps at bounded
+levels, direct partial contractions, and iterated
+finite-dimensional endomorphism multiplication.
+The highest-weight and central-character calculations do
+not bound the iteration count by an absolute constant,
+and the dimensions of the diagram spaces grow with $N$.
+The assertion does not give a fixed finite list of numerical
+Schur dimensions or a small arithmetic sampling algorithm.
+
+The connected center may act nonuniformly across distinct
+simple summands of a faithful reductive mother. Our
+normalizer calculation discards extra commuting block
+scalars before recovering the derived bracket; it
+does not determine their true central subtorus.
+Therefore the integral claim concerns the derived group
+only, not its gluing to an unknown connected center.
+Additional central character data or high-degree determinant
+relations can be needed to determine that gluing.
+Connectedness excludes discrete permutation of simple
+ideals, and no component-group or rational-form
+reconstruction is claimed. If $G$ is connected semisimple,
+the recovered derived group is the whole faithful image.
+
+This gives a finite operation-diagram version of a
+structural question motivated by dimension data and tensor
+constructions in arithmetic. It is an absolute algebraic
+result in characteristic zero; applying it to compatible
+systems requires a common identified diagram of actual
+invariant maps at the coefficient realizations.
+Common lists of characteristic polynomials or unlabeled
+invariant dimensions alone are not asserted to supply them.
+
+\begin{thebibliography}{99}
+\bibitem{AYY}
+J.~An, J.-K.~Yu and J.~Yu,
+On the dimension datum of a subgroup and its application
+to isospectral manifolds,
+\emph{J. Differential Geom.} 94 (2013), 59--85.
+\href{https://doi.org/10.4310/JDG/1361889061}{DOI}.
+
+\bibitem{HC}
+Harish-Chandra, On some applications of the universal
+enveloping algebra of a semisimple Lie algebra,
+\emph{Trans. Amer. Math. Soc.} 70 (1951), 28--96.
+\href{https://doi.org/10.1090/S0002-9947-1951-0044515-0}{DOI}.
+
+\bibitem{IK}
+A.~P.~Isaev and S.~O.~Krivonos,
+Split Casimir operator for simple Lie algebras, solutions of
+Yang--Baxter equations, and Vogel parameters,
+\href{https://arxiv.org/abs/2102.08258v2}{arXiv:2102.08258v2}.
+
+\bibitem{I26}
+A.~P.~Isaev, Vogel universality and beyond,
+\href{https://arxiv.org/abs/2601.01612}{arXiv:2601.01612}.
+
+\bibitem{KLV}
+D.~Kazhdan, M.~Larsen and Y.~Varshavsky,
+The Tannakian formalism and the Langlands conjectures,
+\emph{Algebra Number Theory} 8 (2014), 243--257.
+\href{https://doi.org/10.2140/ant.2014.8.243}{DOI}.
+
+\bibitem{LP}
+M.~Larsen and R.~Pink,
+Determining representations from invariant dimensions,
+\emph{Invent. Math.} 102 (1990), 377--398.
+\href{https://people.math.ethz.ch/~pink/ftp/LP1.pdf}{Author PDF}.
+
+\bibitem{PP}
+A.~M.~Perelomov and V.~S.~Popov,
+Casimir operators for semisimple Lie groups,
+\emph{Math. USSR-Izv.} 2 (1968), 1313--1335.
+\href{https://doi.org/10.1070/IM1968v002n06ABEH000731}{DOI}.
+
+\bibitem{SW}
+U.~Semmelmann and G.~Weingart,
+The Weitzenb\"ock machine,
+\emph{Compos. Math.} 146 (2010), 507--540.
+\href{https://doi.org/10.1112/S0010437X09004333}{DOI}.
+
+\bibitem{Yu}
+J.~Yu, Some new results on dimension datum,
+\emph{Bull. Lond. Math. Soc.} 54 (2022), 929--948.
+\href{https://doi.org/10.1112/blms.12605}{DOI};
+\href{https://arxiv.org/abs/2008.00378v2}{arXiv:2008.00378v2}.
+\end{thebibliography}
+\end{document}

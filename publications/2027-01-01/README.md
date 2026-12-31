@@ -40,6 +40,7 @@ These are working manuscripts, not journal publications. Read the hypotheses in 
 | [跨张量层的偏迹](monodromy/tensor-arrows.pdf) | A missing tensor arrow · [TeX](monodromy/tensor-arrows.tex) | 7 | 两个扩张均分裂。每层的代数匹配，不代表层与层之间的指定映射也匹配。 |
 | [有限 Schur 检验与全部普通张量矩](monodromy/schur-obstructions.pdf) | Finite Schur tests · [TeX](monodromy/schur-obstructions.tex) | 8 | 加强[等张量矩](monodromy/equal-tensor-moments.pdf)的反例。每个固定检验范围均有对应例子，不是同一对例子通过所有检验。 |
 | [全实数域二次扩域上的秩二对应](monodromy/quadratic-base-attachments.pdf) | Rank-two attachments · [TeX](monodromy/quadratic-base-attachments.tex) | 10 | 给定正则 C-代数尖点表示，在指定良素位匹配。未给出一般分歧局部参数或几何来源。 |
+| [有限层收缩与导出群根数据](monodromy/intrinsic-contractions.pdf) | Intrinsic contractions · [TeX](monodromy/intrinsic-contractions.tex) | 8 | 按文中指定的收缩运算，四对可恢复根系，五对可恢复导出群的整数根数据，不含完整中心环面。 |
 
 ### 补录的早期手稿 · Earlier companion manuscripts
 
