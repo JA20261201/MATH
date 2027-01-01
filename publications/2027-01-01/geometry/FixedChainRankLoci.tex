@@ -1,0 +1,995 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\VecCat}{\mathrm{Vec}}
+\newcommand{\RefCat}{\mathrm{Ref}}
+\newtheorem{setup}[theorem]{Setup}
+\title{Rank loci on a fixed pinched surface:\\two chains, one source and one quotient}
+\author{}
+\date{January 1, 2027\\\small AI-generated mathematical manuscript; independently AI-checked, not human peer-reviewed}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We fix a projective surface obtained by identifying two complete
+reduced fibers of a ruled surface after blowups. For a fixed
+rank-one reflexive source and quotient the structure sheaf of
+the resulting chain, we describe all rank-one reflexive targets
+with their injections. Their parameter space admits an explicit
+stratification governing rank preservation by the corresponding
+Hom-orthogonality reflectors. Two independent omissions are required:
+neither full fiber may be covered. This gives a combinatorial
+formula for the shortest chain in this model. We construct flat
+families realizing simultaneous changes of rank-preserving
+sublists over prescribed principal closed sets.
+\end{abstract}
+
+\section{A fixed-surface question}
+
+A realization theorem on connected nodal trees
+\cite[Section~6]{c256:surfaces} permits the surface and the tree to
+vary with the desired family of sublists. Here we ask what happens
+after fixing the surface, the source and the quotient. The targets
+must still vary: a fixed target in addition to a fixed source
+would permit only the two extreme complexes
+\cite[Proposition~2.3]{c256:common}. We use the following conventions.
+
+For a finite set \(I\) of labels, consider generically invertible
+maps \(f_i:P_i\to Q_i\) of coherent sheaves on an integral complex
+projective surface \(X\). For \(J\subseteq I\), take all coherent
+reflexive sheaves \(E\) such that the maps
+\[
+        \Hom_X(Q_i,E)\longrightarrow\Hom_X(P_i,E)
+\]
+are bijective for \(i\in J\), by precomposition. These are ordinary
+global Hom spaces; reflexivity uses the ordinary sheaf double dual.
+Each coherent \(W\) has a universal arrow \(W\to R_J(W)\) to this
+class. It is generically surjective \cite[Lemma~2.1]{c256:rank}.
+The \emph{rank-preservation complex} \(\mathcal K\) consists of the
+\(J\) for which \(\rk R_J(W)=\rk W\) for every coherent \(W\).
+It contains the empty set by double duality and is downward closed:
+the universal arrow for a larger sublist factors through that for
+a smaller one. We do not delete labels with missing singletons.
+
+\begin{theorem}[Surface criterion in the smooth-normalization case]
+\label{c256:criterion}
+Suppose \(\nu:Y\to X\) is the normalization with \(Y\) smooth.
+For each test pull back to \(Y\) and divide both terms by their
+torsion. Mark the prime curves at whose generic points this map is
+not an isomorphism. Then \(J\) is a face if and only if the
+intersection matrix of the distinct curves marked by at least
+one \(i\in J\) is negative definite, allowing the empty matrix.
+\end{theorem}
+\begin{proof}
+This is \cite[Theorem~1.1]{c256:common}, using
+\cite[Theorem~4.4]{c256:rank}.
+\end{proof}
+
+\begin{setup}[Double chain]
+\label{c256:model}
+Fix an integer \(s\geq1\). Start with the first projection of
+\(\mathbf P^1\times\mathbf P^1\). At two different fibers perform
+\(s-1\) blowups each, always at a smooth point of an end component
+away from its nodes, starting on the original fiber. Denote the
+resulting smooth surface by \(Y\) and the two complete fibers by
+\(A,B\). Each is a chain of \(s\) smooth rational curves, with
+all multiplicities one. Set \(D=A+B\).
+Identify the two chains componentwise with the same nodal chain
+\(L\), in order, giving \(g:D\to L\). Pinch \(Y\) along \(g\),
+writing \(\nu:Y\to X\) and \(j:L\hookrightarrow X\) for the
+normalization and the closed immersion. Choose a line bundle \(H_Y\)
+on \(Y\) whose restrictions to \(A,B\) correspond to the same
+line bundle \(H\) on \(L\). Set
+\[
+ \begin{gathered}
+ M=\omega_Y\otimes H_Y,\qquad V=\omega_L\otimes H,\\
+ P=\nu_*M,\qquad T=\nu_*(M(D)).
+ \end{gathered}
+\]
+The tests in this model are injections \(P\to Q\) with \(Q\)
+rank-one reflexive and cokernel isomorphic to \(j_*\OO_L\).
+\end{setup}
+
+We detail the construction to make clear which data may be fixed.
+The finite pushout exists by Ferrand \cite[Theorem~5.4]{c256:Ferrand}
+since finite sets in the projective schemes have affine neighborhoods.
+Its structure sheaf is
+\(\nu_*\OO_Y\times_{j_*g_*\OO_D}j_*\OO_L\).
+The scheme is integral, proper and birational to \(Y\), and \(\nu\)
+is finite. The conductor is the ideal of \(L\), corresponding to
+\(\OO_Y(-D)\): modulo this ideal there is no nonzero ideal of
+\(\OO_L\oplus\OO_L\) contained in the diagonal. The hypersurface description in the next section shows that \(X\) is Gorenstein. It is seminormal: a rational element
+whose square and cube are regular belongs to the normalization,
+and its two restrictions to the reduced chain must coincide.
+These are the split local models of \cite[Section~6]{c256:surfaces}.
+
+Any list of integral component degrees on \(L\) can be realized
+by \(H_Y\) simultaneously on the two chains. Start on the original
+surface with fiber degree the sum of the prescribed degrees.
+In reverse blowup order merge the degree on an exceptional end into
+its neighbor. In forward order, subtracting \(t\) times the
+exceptional curve from the pulled-back divisor gives that end
+degree \(t\) and reduces the old degree by \(t\).
+These operations are independent on the two fibers; equal
+multidegrees identify line bundles on a rational tree, as node
+gluing scalars are absorbed successively from the leaves.
+In particular \(V\) can have any prescribed multidegree.
+Separately, choosing positive degrees on all components and twisting
+by a sufficiently positive bundle from the base gives an ample bundle
+on \(Y\), by relative ampleness on fibers. It descends with its common
+restriction to \(L\) by \cite[Section~2.2]{c256:Ferrand}.
+Ampleness descends under the finite surjection, so \(X\) is projective.
+
+By adjunction and finite pushforward,
+\[
+           T/P=j_*(V\oplus V),
+\]
+with the two coordinates indexed by the two complete fibers.
+Both \(P\) and \(T\) are reflexive maximal Cohen--Macaulay sheaves
+by \cite[Lemma~1.2]{c256:surfaces}.
+For either chain with components \(C_a\), the identity
+\[
+   \left(\sum_{a=1}^s x_a C_a\right)^2
+          =-\sum_{a=1}^{s-1}(x_a-x_{a+1})^2
+\]
+follows because the total fiber has zero intersection with each
+component. Thus \emph{each} chain must omit at least one component
+for the marked union to be negative definite. It is not enough
+to omit a component from just one of them.
+
+\section{The space of all arrows with the fixed cokernel}
+\label{c257:parameter}
+
+We work with the folded chain of Setup~\ref{c256:model}. Thus the
+normalization $\nu:Y\to X$ glues the two disjoint, isomorphic reduced
+chain fibers $A$ and $B$ to a single nodal rational chain
+$j:L\hookrightarrow X$. Write $D=A+B$ and let $\mathfrak c=\mathcal I_L$ be the
+conductor, so that $\mathfrak c\OO_Y=\OO_Y(-D)$. Fix the identifications of the
+two copies of $L$ and of the restrictions of $H_Y$. As in the setup, put
+\[
+ M=\omega_Y\otimes H_Y,\qquad
+ P=\nu_*M,\qquad T=\nu_*M(D),\qquad V=\omega_L\otimes H.
+\]
+In particular $T/P=j_*(V\oplus V)$, with the first and second summands
+corresponding to $A$ and $B$ respectively. This first subsection does
+not require the special multidegree of $V$.
+
+\begin{lemma}\label{c257:gorenstein}
+The surface $X$ is Gorenstein. The sheaves $P$ and $T$ are
+maximal Cohen--Macaulay.
+\end{lemma}
+\begin{proof}
+Off $L$ the normalization is an isomorphism onto a smooth surface.
+At a closed point of $L$, the completed normalization consists of
+two copies of the power series ring $C=\C[[x,y]]$. The completed
+conductor curve in each is cut out by $f=x$ at a smooth point of the
+chain and by $f=xy$ at a node. The isomorphism of their quotients
+lifts to a choice of common formal coordinates: in the nodal case,
+lifts of the two coordinate generators have invertible linear
+part and hence are formal parameters; in the smooth case, a lift
+of the parameter of the quotient together with its defining
+parameter gives such coordinates. The completed pushout ring is
+therefore
+\[
+ C\times_{C/(f)}C
+ =\{(a,b):a\equiv b\pmod f\}
+ \simeq \C[[x,y,z]]/(z(z-f)).
+\]
+The isomorphism sends $C$ diagonally to the product and sends $z$ to
+$(0,f)$: every pair is uniquely diagonal plus a multiple of
+$(0,f)$. In particular this is a hypersurface. It follows that the
+local rings of $X$ are Gorenstein (one may check at closed points
+and localize). Both $M$ and $M(D)$ are invertible on the smooth
+normalization. At any closed point of $X$, a system of parameters in
+its local ring pulls back to a system of parameters at each of
+the finitely many maximal ideals of the semilocal normalization.
+It is a regular sequence on the corresponding invertible
+modules. Thus their finite direct images have depth two there,
+and are torsion free of rank one on $X$.
+\end{proof}
+
+Here and below reflexivity means the bidual with respect to
+$\OO_X$. In particular we use the usual maximal Cohen--Macaulay
+duality over a Gorenstein local ring, not the criterion for
+reflexivity on a normal scheme. At every closed point of our
+surface a reflexive sheaf has depth two, since the dual of a
+finite presentation presents it as the kernel of a map between
+finite free modules. Conversely a maximal Cohen--Macaulay module
+over a Gorenstein local ring is reflexive by dualizing-module
+duality. These facts also apply in dimension one at the
+nonclosed points (see \cite{c257:stacks}, Lemmas 15.24.10 and
+47.16.7).
+
+\begin{theorem}[All arrows with the prescribed cokernel]
+\label{c257:all}
+The isomorphism classes of arrows $P\hookrightarrow Q$ in which
+$Q$ is reflexive and the cokernel is isomorphic to $j_*\OO_L$
+are in bijection with the open subset
+\[
+ \mathcal U(V)=
+ \bigl\{[s_1,s_2]\in\mathbf P(H^0(L,V\oplus V)):
+           (s_1,s_2)\text{ is nowhere zero on }L\bigr\}.
+ \tag{2.1}\label{c257:parameteropen}
+\]
+Here projective space parametrizes lines, and isomorphisms of
+arrows are the identity on the fixed source $P$; no trivialization
+of the cokernel is specified. The set is empty if there is no such
+pair. For a point represented by $s=(s_1,s_2)$, the corresponding
+$Q$ is precisely the preimage in $T$ of the line subbundle
+$\OO_L s\subset V\oplus V$. All these sheaves are maximal
+Cohen--Macaulay of rank one. If nonempty, $\mathcal U(V)$ is smooth
+and irreducible.
+\end{theorem}
+\begin{proof}
+By the prescribed torsion cokernel, any arrow under consideration
+is generically an isomorphism. Via that identification both $P$
+and $Q$ can be regarded as lattices in the generic line of $P$.
+The conductor kills $Q/P$, so
+\[
+ Q\subset (P:\mathfrak c)=T.
+ \tag{2.2}\label{c257:colon}
+\]
+Indeed the subsheaf $(P:\mathfrak c)$ of the generic line consists of
+elements $q$ satisfying $Iq\subset P$. On the normalization this
+condition is exactly
+$q\OO_Y(-D)\subset M$, since $\mathfrak c$ is already an ideal of the
+normalization and $P=\nu_*M$. It is therefore equivalent to
+$q\in\nu_*M(D)$. This also identifies
+$\mathcal{H}om_{\OO_X}(\mathfrak c,P)$ with $T$: generically any such
+homomorphism is multiplication by an element of the generic
+line, and equality generically implies equality on every open
+set by torsion freeness.
+
+It follows that an arrow with the prescribed cokernel determines
+an injective map $\OO_L\to V\oplus V$, unique up to automorphisms of
+$\OO_L$. These are precisely the nonzero constants, since $L$ is
+a connected complete reduced rational chain. Hence it determines
+a projective pair $[s_1,s_2]$.
+
+We must check that this pair is nowhere zero, rather than merely
+generically nonzero on all components. Suppose both entries
+vanish in the fiber at some closed point $l\in L$. Over the
+one-dimensional Cohen--Macaulay local ring $S=\OO_{L,l}$ there is
+an exact sequence
+\[
+ 0\longrightarrow S\xrightarrow{(s_1,s_2)}
+ S^2\longrightarrow (T/Q)_l\longrightarrow0,
+\]
+where we have trivialized $V$ locally. This is a free resolution
+of length one and its cokernel is not free: if it were free the
+injection would split, whereas both entries lie in the maximal
+ideal of $S$. The Auslander--Buchsbaum formula gives depth zero
+for $(T/Q)_l$ over $S$ (and thus over $\OO_{X,l}$). On the other
+hand $Q$ is reflexive and $T$ is maximal Cohen--Macaulay by
+Lemma~\ref{c257:gorenstein}. The sequence $0\to Q\to T\to T/Q\to0$
+and the depth lemma force depth at least one for $(T/Q)_l$, a
+contradiction. Thus the section has no zero anywhere on $L$.
+
+Conversely, a nowhere-zero pair gives a line subbundle
+$\OO_L s\subset V\oplus V$ with invertible quotient on $L$.
+Its preimage $Q$ in $T$ is torsion free of rank one and
+$T/Q$ is the direct image of that invertible quotient. The latter
+has depth one at closed points on $L$, since $L$ is a
+Cohen--Macaulay curve. The same depth lemma gives depth two
+for $Q$ there; at the remaining points $Q$ is maximal
+Cohen--Macaulay as well. By Gorenstein duality it is reflexive.
+Its quotient by $P$ is isomorphic to $j_*\OO_L$ as required.
+
+An isomorphism between two such arrows fixing their source is the
+identity on their common generic line. It must therefore identify
+the same sublattice of $T$; conversely equality of the preimages
+identifies the arrows. Finally the simultaneous zero locus of the
+universal projective pair in $L\times\mathbf P(H^0(L,V\oplus V))$
+is closed, and its image on projective space is closed because
+$L$ is proper. Its complement is the claimed open subset.
+\end{proof}
+
+\begin{proposition}[The universal flat family]
+\label{c257:flat}
+There is a universal arrow on $X\times\mathcal U(V)$
+\[
+ P\boxtimes\OO_{\mathcal U(V)}
+ \longrightarrow \mathcal Q
+ \subset T\boxtimes\OO_{\mathcal U(V)}
+\]
+with an exact sequence
+\[
+ 0\longrightarrow P\boxtimes\OO_{\mathcal U(V)}
+ \longrightarrow\mathcal Q
+ \longrightarrow j_*\OO_L\boxtimes
+          \OO_{\mathcal U(V)}(-1)
+ \longrightarrow0.
+ \tag{2.3}\label{c257:universal}
+\]
+The source, target, cokernel and the quotient of
+$T\boxtimes\OO_{\mathcal U(V)}$ by $\mathcal Q$ are flat over
+$\mathcal U(V)$. All these exact sequences commute with arbitrary
+base change. Every geometric fiber of the target is reflexive.
+\end{proposition}
+\begin{proof}
+Write $U=\mathcal U(V)$. Evaluation of the tautological line
+$\OO_U(-1)\subset H^0(L,V\oplus V)\otimes\OO_U$ gives a line
+subbundle
+\[
+ \OO_L\boxtimes\OO_U(-1)\ \subset\
+ (V\oplus V)\boxtimes\OO_U
+\]
+on $L\times U$ by the definition of $U$. Take $\mathcal Q$ to be
+the preimage of its direct image under $j\times\operatorname{id}_U$
+in $T\boxtimes\OO_U$. The quotient of the ambient rank-two bundle
+on $L\times U$ by this line subbundle is an invertible sheaf there,
+so it is flat over $U$. Its direct image by the closed immersion
+is also flat over $U$. The other two fixed direct images in
+\eqref{c257:universal} are flat over $U$, and flatness of its
+middle term follows by extension. The asserted base change
+follows by tensoring these exact sequences with the new base:
+flatness of each quotient term preserves the inclusions and the
+preimage description. Reflexivity of every geometric fiber is
+Theorem~\ref{c257:all}, applied over its geometric residue field.
+\end{proof}
+
+\begin{remark}[Scope of the parametrization]\label{c257:functor}
+Theorem~\ref{c257:all} classifies geometric points with the fixed
+source, and Proposition~\ref{c257:flat} supplies their flat
+family. More precisely, $U$ represents the following restricted
+functor on locally Noetherian $\C$-schemes $S$: injections with source
+$P\boxtimes\OO_S$, target flat over $S$ with reflexive geometric
+fibers, and cokernel isomorphic, on the scheme
+$X\times S$, to $j_*\OO_L\boxtimes\Lambda$ for some invertible
+sheaf $\Lambda$ on $S$. Isomorphisms of arrows fix the source,
+without choosing that cokernel isomorphism. To see this, the
+conductor annihilates the stated cokernel, giving a map
+$\mathcal Q_S\to
+ \mathcal{H}om(\mathfrak c\boxtimes\OO_S,P\boxtimes\OO_S)
+ =T\boxtimes\OO_S$ by multiplication. The equality here follows
+from \eqref{c257:colon} and finite presentations, using flat base
+change from $\C$ to $S$.
+On geometric fibers this map is the inclusion of
+Theorem~\ref{c257:all}. The local criterion for flatness and
+fiberwise injectivity (\cite{c257:stacks}, Lemma 10.99.1) give
+an injection with $S$-flat cokernel. Passing to quotients by the
+fixed source gives
+$\OO_L\boxtimes\Lambda\subset(V\oplus V)\boxtimes\OO_S$.
+All its geometric fibers are line subbundles; thus the map is
+a relative line subbundle. By adjunction it gives a line
+$\Lambda\subset H^0(L,V\oplus V)\otimes\OO_S$ that is nonzero
+on every fiber, hence a unique morphism $S\to U$. The preimage
+construction recovers the arrow. The line $\Lambda$ itself is
+recovered by pushing its cokernel on $L\times S$ to $S$.
+This proves the asserted restricted functor statement also when
+the base is not reduced.
+
+No assertion is being made about arbitrary deformations of the
+cokernel whose geometric fibers have the stated isomorphism type
+but whose scheme-theoretic support in $X\times S$ is allowed to
+move. In particular, the universal quotient
+\eqref{c257:universal} is a tautological twist of the fixed
+cokernel; it is not asserted to be the untwisted constant
+sheaf on the open parameter space. If a trivialization of
+the cokernel is part of the data, the corresponding parameter
+space is instead the open cone of nowhere-zero pairs in the
+vector space $H^0(L,V\oplus V)$.
+\end{remark}
+
+\subsection{Alternating multidegree and the evaluation map}
+
+Now take the multidegree $(0,2,0,2,\ldots,2,0)$ of the model.
+Let $L_1,\ldots,L_{2k-1}$ be the components in chain order, where
+$k\geq1$. Write $U=\mathcal U(V)$. Choose a smooth point on each
+zero-degree component $L_{2j-1}$, $1\leq j\leq k$, and choose
+a trivialization of its fiber of $V$. Since $V$ is trivial on
+this component, evaluation there determines the restriction
+of a section to the entire component. The ratio of two values
+does not depend on the choice of that fiber trivialization.
+
+\begin{theorem}[Smooth evaluation]
+\label{c257:eval}
+In this model $h^0(L,V)=2k-1$, $U$ is a nonempty open subset of
+$\mathbf P^{4k-3}$, and the evaluation morphism
+\[
+ e:U\longrightarrow(\mathbf P^1)^k,\qquad
+ [s_1,s_2]\longmapsto
+ \bigl([s_1|_{L_{2j-1}}:s_2|_{L_{2j-1}}]\bigr)_{j=1}^k
+ \tag{2.4}\label{c257:evaluation}
+\]
+is smooth and surjective with geometrically irreducible fibers of
+dimension $3k-3$.
+\end{theorem}
+\begin{proof}
+Evaluation of $H^0(L,V)$ on the $k$ zero-degree components is
+surjective: any prescribed values on them can be extended over
+each intervening degree-two component by interpolation at its two
+nodes. In the kernel, the zero-degree restrictions vanish, and
+each degree-two section vanishes at both its endpoints,
+independently of all other degree-two sections. The kernel has
+dimension $k-1$, giving the asserted $h^0$.
+
+To verify that every prescribed collection of projective values
+is attained by a nowhere-zero pair, prescribe a nonzero
+two-vector at each zero-degree component. A degree-two component
+has endpoints with prescribed nonzero two-vectors $a,b$,
+after trivializations respecting the gluing. Choose homogeneous
+coordinates $u,v$ with endpoints $[1:0],[0:1]$. If $a,b$ are
+linearly independent, the vector-valued homogeneous quadratic
+$a u^2+b v^2$ has no zero. If they are dependent, choose $c$
+independent of $a$ and take $a u^2+cuv+b v^2$: its $c$ component
+is nonzero off the endpoints, and its endpoint values are
+nonzero. These polynomials glue to the prescribed constant
+sections. Hence \eqref{c257:evaluation} is surjective.
+
+For smoothness, let $W=H^0(L,V\oplus V)$, and regard the
+surjective evaluation as a linear map
+$\epsilon:W\to(\C^2)^k$.
+On $(\mathbf P^1)^k$, its inverse image of the direct sum of the
+$k$ tautological lines in the trivial rank-$2k$ bundle is a
+vector subbundle $\mathcal E$ of rank
+\[
+ \dim W-k=3k-2.
+\]
+The projective bundle $\mathbf P(\mathcal E)$ parametrizes a choice
+of $k$ projective values together with a line in $W$ having
+its evaluations in the indicated tautological lines, possibly
+zero. Delete the closed locus of projective pairs having a zero
+anywhere on $L$. In the remaining open subset all evaluations
+are nonzero, so their projective values are uniquely determined
+by the pair. The resulting open subset is identified with $U$,
+and the projective bundle projection with $e$. This proves
+smoothness and, by the preceding interpolation, every fiber is
+a nonempty open subset of a projective space of dimension
+$3k-3$. The argument works over every algebraically closed
+extension of $\C$. For $k=1$ it simply gives $U=\mathbf P^1$
+and $e$ the identity.
+\end{proof}
+
+\subsection{Axis patterns and the rank-preservation loci}
+
+Use any fixed finite set of labels $[n]=\{1,\ldots,n\}$.
+We parametrize their ordered arrows by the product
+$\mathcal C_n=U^n$ (with the product of zero factors interpreted
+as a point). Pulling back \eqref{c257:universal} along its
+coordinate projections gives the $n$ simultaneous flat families
+with the same fixed source. Each label has the prescribed
+cokernel on every geometric fiber.
+
+For a point $\mathbf s\in\mathcal C_n$, define two disjoint sets
+of labels for each slot $1\leq j\leq k$:
+\[
+ \begin{split}
+ A_j(\mathbf s)&=\{i:e_j(\mathbf s_i)=[1:0]\},\\
+ B_j(\mathbf s)&=\{i:e_j(\mathbf s_i)=[0:1]\}.
+ \end{split}
+\]
+All remaining labels at this slot have both coordinates nonzero.
+An \emph{axis pattern} records these three possibilities for
+each of the $nk$ pairs of a label and a slot.
+
+\begin{theorem}[The axis-pattern stratification]
+\label{c257:strata}
+Every axis pattern occurs. Its stratum is smooth, irreducible
+and locally closed in $\mathcal C_n$, of codimension equal to the
+number of its entries prescribed to be one of the two axes.
+A stratum is contained in the closure of another precisely when
+its pattern is obtained from the other's pattern by retaining
+all fixed axes and replacing some of the both-nonzero entries by
+axes. Closures here are taken within $\mathcal C_n$.
+\end{theorem}
+\begin{proof}
+Take $e^n:\mathcal C_n\to(\mathbf P^1)^{nk}$. In each
+$\mathbf P^1$ the two axes are closed points, and their complement
+is the open torus $\mathbf P^1\setminus\{[1:0],[0:1]\}$.
+Their products give smooth irreducible locally closed strata of
+the indicated codimensions. The incidence-projective-bundle
+description in the proof of Theorem~\ref{c257:eval} identifies
+the inverse image of each such product with an open subset of a
+product, over that stratum, of projective bundles. This open
+subset maps onto the stratum and is smooth and irreducible, with
+the expected codimension. The same reasoning over the closure of
+each product stratum shows that its inverse image is irreducible
+and that the inverse image of the stratum is dense there. Thus
+closures pull back exactly, giving the stated order of
+specialization.
+\end{proof}
+
+\begin{theorem}[The two-axis condition]
+\label{c257:face}
+The rank-preservation complex of the arrows at
+$\mathbf s\in\mathcal C_n$ is
+\[
+ \mathcal K(\mathbf s)=
+ \left(\ \bigcup_{j=1}^k 2^{A_j(\mathbf s)}\ \right)
+ \cap
+ \left(\ \bigcup_{j=1}^k 2^{B_j(\mathbf s)}\ \right),
+ \tag{2.5}\label{c257:complex}
+\]
+where $2^J$ denotes the simplex of all subsets of the label set
+$J$, including the empty subset. In particular, for a nonempty
+subset $S$ of labels, preservation of rank for the tests in $S$
+means that there is a zero-degree slot at which all its labels
+are pure first-axis and another zero-degree slot at which all
+are pure second-axis. The two slots must be distinct.
+\end{theorem}
+\begin{proof}
+We first compute the actual divisorial defect upstairs. Over the
+generic point of a component of $A$ or $B$, pullback to $Y$
+modulo torsion identifies the source with the corresponding
+lattice of $M$, and $T$ with $M(D)$. For the image of $Q$ in
+the generic line, the lattice on that branch is the larger
+lattice $M(D)$ if the corresponding coordinate of $s$ is
+generically nonzero, and is $M$ if that coordinate vanishes
+identically along the component. Indeed on the branch discrete
+valuation ring these are the only intermediate lattices of
+colength at most one, and the quotient image is exactly the
+projection of the line spanned by $s$. Pullback modulo torsion is
+the image in that generic line, so no further divisorial defects
+are present.
+
+On a degree-two component of the chain, neither coordinate of
+a nowhere-zero pair can vanish identically: otherwise a section
+of $\OO_{\mathbf P^1}(2)$ would be nowhere zero. Consequently
+both corresponding components of $A$ and $B$ occur in every
+label's defect. On a zero-degree component, the defect contains
+only its first copy for the first axis, only its second copy for
+the second axis, and both copies for the remaining possibility.
+
+The intersection matrix of a complete reduced chain fiber is
+negative semidefinite, with the all-ones vector as its kernel.
+In fact, since the total fiber intersects each component with
+degree zero, the quadratic form is the negative sum of the
+squares of differences across successive nodes. Every proper
+subset of its components has negative-definite intersection
+matrix: extend a vector on that subset by zero and apply the
+same quadratic form, using connectedness. The two chain fibers
+$A,B$ are disjoint. Therefore, by Theorem~\ref{c256:criterion},
+a selected collection of labels preserves rank if and only if
+its union of defects omits some component of $A$ and some
+component of $B$.
+
+For $S\ne\varnothing$, the omitted components must be at
+zero-degree slots. The omission in $B$ is equivalent to
+$S\subset A_j(\mathbf s)$ for some $j$, while the omission in
+$A$ is equivalent to $S\subset B_l(\mathbf s)$ for some $l$.
+Since $A_j(\mathbf s)\cap B_j(\mathbf s)=\varnothing$,
+the two slots are distinct. The empty selection always
+preserves rank, and belongs to both unions in
+\eqref{c257:complex}. This proves the formula, including $k=1$,
+when no nonempty subset can be a face.
+\end{proof}
+
+\begin{corollary}[Closed face loci and specialization]
+\label{c257:closed}
+For each fixed subset $S\subset[n]$, the locus
+\[
+ Z_S=\{\mathbf s\in\mathcal C_n:S\in\mathcal K(\mathbf s)\}
+\]
+is Zariski closed. In particular specialization within this
+parameter space can only add faces to the rank-preservation
+complex. The generic complex is $\{\varnothing\}$.
+For every prescribed complex $\mathcal K$ on the label set,
+the locus of points with exactly that complex is locally closed
+and is a finite union of the axis-pattern strata.
+\end{corollary}
+\begin{proof}
+For nonempty $S$, equation \eqref{c257:complex} gives
+\[
+ Z_S=\bigcup_{\substack{1\leq j,l\leq k\\ j\ne l}}
+ \ \bigcap_{i\in S}
+ \{\mathbf s:e_j(\mathbf s_i)=[1:0],\
+              e_l(\mathbf s_i)=[0:1]\},
+\]
+a finite union of closed inverse images under evaluation. An
+empty union for $k=1$ gives the empty locus, as it should.
+For $S=\varnothing$, the locus is all of $\mathcal C_n$.
+The all-both-nonzero axis pattern is dense open, and at every
+point of it the only face is the empty subset. Finally the
+exact-complex locus is
+\[
+  \left(\bigcap_{S\in\mathcal K}Z_S\right)
+  \setminus\left(\bigcup_{S\notin\mathcal K} Z_S\right).
+\]
+The stratification and \eqref{c257:complex} give the claimed
+finite union.
+\end{proof}
+
+One can be more precise about the last locus, which need not
+be irreducible. Partially order the patterns by allowing a
+both-nonzero entry to specialize to an axis. The closure within
+$\mathcal C_n$ of an exact-complex locus is the union of all
+strata whose patterns extend at least one pattern giving that
+complex. Its irreducible components \emph{within the locus}
+are the relative closures of the minimal patterns giving the
+complex, each of dimension $n(4k-3)$ minus its number of
+specified axes. This follows directly from the finite
+stratification and Theorem~\ref{c257:strata}; the relative
+closure of each stratum is irreducible and two such closures
+are contained one in the other exactly when their generating
+patterns are comparable in the stated order. For example, with
+one label and $k=2$, the locus where the singleton is a face
+has two disjoint nonempty strata, distinguished by which slot
+has the first axis. Thus this construction gives an irreducible
+ambient family with closed tests for each face, not an
+assertion that all exact-complex loci are irreducible.
+
+
+\section{The two-chain classification and its optimal length}
+\label{c256b:classification}
+
+Let \(I\) be the finite set of test labels. We regard a simplicial complex
+\(\mathcal K\) on \(I\) as a downward-closed collection of subsets of \(I\)
+containing \(\varnothing\); labels whose singleton is not a face are
+allowed. For \(S\subseteq I\), write \(2^S\) for its full simplex.
+
+\begin{definition}
+\label{c256b:invariant}
+For \(k\geq 1\), a presentation by \(k\) disjoint ordered pairs consists
+of subsets \(A_j,B_j\subseteq I\), \(1\leq j\leq k\), with
+\(A_j\cap B_j=\varnothing\). The presented complex is
+\[
+ \mathcal K=\{\varnothing\}\cup
+       \bigcup_{\substack{1\leq j,l\leq k\\j\ne l}}
+       2^{A_j\cap B_l}.
+ \tag{*}
+\]
+Define \(\kappa(\mathcal K)\) to be the least \(k\geq1\) admitting such a
+presentation. In particular \(\kappa(\{\varnothing\})=1\); the explicit
+empty face in (*) is retained even when the index set of the union is
+empty.
+\end{definition}
+
+\begin{theorem}
+\label{c256b:length}
+In the symmetric two-chain model of Setup~\ref{c256:model}, with common
+source \(P=\nu_*M\) and common cokernel \(j_*\OO_L\), a complex
+\(\mathcal K\) can be realized on a chain of length \(s\) for some
+admissible matching restriction \(H_Y|_A=H_Y|_B=H\) if and only if
+\[
+                    s\geq 2\kappa(\mathcal K)-1.
+\]
+For each \(k\geq1\), the model of length \(2k-1\) can moreover be fixed
+independently of \(\mathcal K\): taking the multidegree of
+\(V=\omega_L\otimes H\) to be \(0,2,0,\ldots,2,0\) realizes every complex
+with \(\kappa(\mathcal K)\leq k\) by changing only the tests.
+\end{theorem}
+
+\begin{proof}
+Consider first any realization in the specified model. If there are
+tests, their nowhere-zero pairs of sections of \(V\) determine maps
+\(L\to\mathbb P^1\) with pullback of \(\OO_{\mathbb P^1}(1)\) equal to
+\(V\). Thus every component degree of \(V\) is nonnegative. On a
+positive-degree component each map is nonconstant, so neither of its
+two coordinates vanishes identically. Both normalization components
+above it therefore occur in the defect support of every test.
+
+On a degree-zero component the map is constant. Since adjacent
+degree-zero components meet at a node, the constants agree on each
+maximal consecutive interval of degree-zero components. Number the
+nonempty intervals by \(1,\ldots,q\). Let \(A_j\) consist of labels
+whose constant direction on interval \(j\) is the first coordinate axis
+and \(B_j\) of labels whose constant direction is the second coordinate
+axis. The sets are disjoint for every \(j\). Directions off the two
+axes contribute both normalization components. Consequently, for a
+nonempty subset \(S\subseteq I\), its union of defect supports misses
+some component of the second complete fiber if and only if
+\(S\subseteq A_j\) for some \(j\). It misses some component of the
+first complete fiber if and only if \(S\subseteq B_l\) for some \(l\).
+
+By Theorem~\ref{c256:criterion}, the rank-preserving condition is the
+conjunction of these two omissions: the two fiber matrices are
+orthogonal blocks, and a subset of either fiber has negative definite
+intersection matrix exactly when it is proper. Since \(S\ne\varnothing\),
+the two interval indices cannot agree. This proves (*), with \(q\)
+pairs if \(q\geq1\). If \(q=0\) the complex is just
+\(\{\varnothing\}\). Distinct zero-degree intervals are separated by
+positive-degree components, so \(s\geq 2q-1\) when \(q\geq1\). In all
+cases \(s\geq2\kappa(\mathcal K)-1\). When there are no labels, the
+complex is also \(\{\varnothing\}\) and the same lower bound holds.
+
+Conversely, take a presentation by \(k\) pairs and use the chain of
+length \(2k-1\) with alternating degrees \(0,2,0,\ldots,2,0\).
+At the \(j\)-th zero-degree position, prescribe direction \([1:0]\)
+for labels in \(A_j\), direction \([0:1]\) for those in \(B_j\), and
+direction \([1:1]\) for all other labels. The interpolation construction
+above extends these data to nowhere-zero pairs on the entire chain,
+with both coordinates generically nonzero on every spacer. This uses
+the same \(V\), and hence the same matching \(H\), for all labels.
+The corresponding tests have exactly the ranks prescribed by (*).
+Empty pairs may be appended to a presentation without changing its
+complex, so the same chain and common sheaves work for all
+\(\kappa(\mathcal K)\leq k\).
+
+The matching restriction used here is available on the normalization:
+the restrictions to the two fibers have the same multidegree and the
+same total degree, and the multidegree on each rational chain is
+determined by its component degrees. In the endpoint blowups producing
+the two fibers, the pullback of a line bundle keeps the existing
+component degrees and has degree zero on the new exceptional curve.
+Twisting by the exceptional divisor transfers degrees between this
+curve and the component on which it was created. Induction, starting
+with the prescribed total fiber degree, therefore gives a line bundle
+\(H_Y\) attaining the desired matching multidegrees. The degree
+pattern used above is fixed once \(k\) is fixed.
+
+If a larger length \(s\) is required, extend the chain by additional
+positive-degree components at one end, keeping the preceding degrees.
+For each label extend its pair with both coordinates generically
+nonzero, with the previously prescribed nonzero value at the attachment
+node. For instance on each added component one may take degree two,
+choose at its free end the direction \([1:1]\), and use the same
+interpolation. No new zero-degree interval is created, so the
+complex is unchanged. The matching multidegrees are obtained as
+before.
+\end{proof}
+
+The following equivalent finite model makes the invariant independent
+of the geometry.
+
+\begin{proposition}
+\label{c256b:cells}
+Suppose \(\mathcal K\) has at least one nonempty face, with distinct
+maximal faces \(F_1,\ldots,F_f\). Then \(\kappa(\mathcal K)\) is the
+least \(k\) admitting an assignment of each \(F_a\) to a distinct
+off-diagonal cell \((r_a,c_a)\) of a \(k\)-by-\(k\) array, subject to
+the following conditions. Put
+\[
+ R_j=\bigcup_{a:r_a=j}F_a,\qquad
+ C_l=\bigcup_{a:c_a=l}F_a .
+\]
+Then \(R_j\cap C_j=\varnothing\) for every \(j\), and every nonempty
+off-diagonal intersection \(R_j\cap C_l\) is contained in a maximal
+face of \(\mathcal K\).
+\end{proposition}
+
+\begin{proof}
+From a presentation (*), every nonempty maximal face is an entire
+intersection \(A_j\cap B_l\): it is contained in such an intersection,
+which is itself a face, so maximality implies equality. Distinct
+maximal faces require distinct cells. Assign each to one witnessing
+cell. The respective row and column unions are subsets of the original
+\(A_j,B_l\), hence satisfy the asserted conditions. Conversely, the
+assigned cell for each \(F_a\) contains \(F_a\) in its row-column
+intersection. The diagonal is empty and the other intersections are
+faces by assumption. Thus the row and column unions give (*) and
+recover exactly \(\mathcal K\).
+\end{proof}
+
+\begin{corollary}
+\label{c256b:bounds}
+If \(\mathcal K\) has \(f\geq1\) nonempty maximal faces, then
+\[
+ \left\lceil\frac{1+\sqrt{1+4f}}{2}\right\rceil
+       \leq\kappa(\mathcal K)\leq f+1.
+\]
+The lower bound is attained when the maximal faces are pairwise
+disjoint. If all maximal faces contain a single common label, then
+\[
+                 f\leq\left\lfloor\frac{\kappa(\mathcal K)^2}{4}\right\rfloor.
+\]
+The upper bound is attained by the boundary of the simplex on \(f\)
+labels for every \(f\geq3\).
+\end{corollary}
+
+\begin{proof}
+There are \(k(k-1)\) off-diagonal cells in a \(k\)-by-\(k\) array;
+Proposition~\ref{c256b:cells} therefore implies \(f\leq k(k-1)\).
+When the maximal faces are pairwise disjoint, assign them to any
+distinct off-diagonal cells. The row-column intersections are exactly
+the assigned faces or the empty set, and the diagonal intersections
+are empty. Hence the lower bound is attained. For the upper bound,
+take \(k=f+1\), with \(A_j=F_j\) and \(B_j=\varnothing\) for
+\(1\leq j\leq f\), and \(A_{f+1}=\varnothing\), \(B_{f+1}=I\).
+
+If every maximal face contains a label \(i\), the rows receiving
+assigned cells all contain \(i\) in their row unions and the columns
+receiving them all contain \(i\) in their column unions. The two sets
+of indices must be disjoint by the diagonal condition. If their sizes
+are \(a,b\), then \(f\leq ab\) and \(a+b\leq k\), proving the
+strengthened bound.
+
+Finally, let \(I\) have \(f\geq3\) labels and let the maximal faces be
+\(F_i=I\setminus\{i\}\), \(i\in I\). In any presentation each \(F_i\)
+is an intersection of two slots, a row and a column. Each of the two
+slots contains \(F_i\), so is either \(F_i\) itself or \(I\). Both
+cannot equal \(I\), since \(I\) is not a face. Consequently each of
+the \(f\) different maximal faces must appear as at least one slot.
+Two of these slots cannot be opposite slots of the same ordered pair:
+all the maximal faces intersect one another, including two copies of
+one face. Hence \(k\geq f\). If \(k=f\), each pair has exactly one
+slot occupied by a maximal face, each maximal face occurring once.
+The opposite slot must lie in that face's singleton complement, so
+cannot contain any maximal face (whose size is \(f-1\geq2\)).
+But to witness a maximal face in (*), both the row and the column
+must contain it. They would thus have to be two occupied slots equal
+to that same maximal face, which is impossible because it occurs only
+once. This contradiction proves \(k\geq f+1\).
+\end{proof}
+
+\begin{remark}
+The length statement is an optimum only in Setup~\ref{c256:model},
+allowing the indicated matching twists \(H_Y\) and holding the common
+cokernel equal to \(j_*\OO_L\). It is not a lower bound for arbitrary
+surfaces, support configurations, or common sources. In particular,
+the elementary count of cells alone is insufficient in general:
+intersecting maximal faces impose additional restrictions through
+the empty diagonal.
+\end{remark}
+
+
+\section{Which rank jumps can occur in families?}
+\label{c258:sec}
+
+We work with the alternating model of length \(2k-1\), \(k\geq1\),
+and use the base-point-free parameter space above. Statements about
+face loci are set-theoretic: over a point we test the geometric fiber.
+Equivalently we use the two-axis condition on that fiber.
+All families constructed below have quotient isomorphic to
+the pullback of \(j_*\OO_L\) even over the whole base, by using
+actual pairs of sections rather than only their projective classes.
+
+\begin{theorem}[Local form and converse]
+\label{c258:local}
+Take a family obtained from the parameter space by base change to
+a Noetherian local \(\C\)-scheme \(S=\operatorname{Spec}R\).
+There are elements \(a_{ip},b_{iq}\in R\) for \(i\in I\),
+\(1\leq p,q\leq k\), such that for every nonempty \(J\subseteq I\)
+the locus where \(J\) is a face is
+\begin{equation}
+ \left(\bigcup_{p=1}^k Z(a_{ip}:i\in J)\right)
+ \cap
+ \left(\bigcup_{q=1}^k Z(b_{iq}:i\in J)\right).
+ \label{c258:two}
+\end{equation}
+Here \(Z\) denotes the common zero set of the listed elements.
+For each \(i,p\) at least one of \(a_{ip},b_{ip}\) is a unit.
+Conversely every pair of arrays with this unit condition is
+realized in that fixed model. If the two arrays are given with
+no relation and with respectively \(u,v\geq1\) columns, the same
+formula is realizable with \(k=u+v\) slots.
+\end{theorem}
+
+\begin{proof}
+Trivialize the pulled-back tautological line for each label over
+the local base. At each degree-zero slot choose a frame for \(V\)
+and write the value of the section pair as \((b_{ip},a_{ip})\).
+The two entries generate the unit ideal by the absence of base
+points. The pure first direction is detected by \(a_{ip}=0\)
+and the pure second by \(b_{ip}=0\), so \eqref{c258:two} is exactly
+the two required omissions.
+
+For the converse use the assigned pairs as constant values in the
+chosen frames. For each bridge between endpoint vectors \(v_0,v_1\)
+choose a vector \(w\in R^2\) and use
+\[
+                v_0 x^2+wxy+v_1 y^2 .
+\]
+Over the residue field choose the middle coefficient zero for
+independent endpoint vectors, and independent of the common line
+for proportional endpoint vectors. These pairs have no common zero
+even over the algebraic closure of the residue field. Lift the
+middle coefficient to \(R^2\). The common zero scheme on the
+projective bridge has closed image on the base, missing the closed
+point and hence empty. The pairs glue in the endpoint frames and
+yield the desired family. Finally, to separate the two arbitrary
+arrays, pad the first set of slots with \(b=1\) and the second
+with \(a=1\). These added units contribute no new zeros for
+nonempty \(J\).
+\end{proof}
+
+\begin{corollary}[Codimension bound]
+For a Noetherian base and a family from this parameter space,
+every irreducible component of the face locus for a nonempty
+\(J\) has codimension at most \(2|J|\). The bound is attained
+even with two slots.
+\end{corollary}
+\begin{proof}
+Trivialize near the generic point of a component. Distributing the
+two unions in \eqref{c258:two} expresses the locus as a finite union
+of zero sets of at most \(2|J|\) functions each. Apply Krull's height
+theorem. For sharpness take the local ring of affine \(2|J|\)-space
+at the origin, use the first \(|J|\) coordinate functions as
+\(a_{i1}\), the rest as \(b_{i2}\), and set the other entries to
+one. The locus for \(J\) is precisely the closed point.
+\end{proof}
+
+For example, a singleton cannot first become a face only at the
+origin of a three-dimensional smooth base in such a family. In
+contrast, principal closed conditions allow a global simultaneous
+construction.
+
+\begin{theorem}[Simultaneous principal conditions]
+\label{c258:global}
+Let \(S\) be an affine complex scheme of finite type. For each
+nonempty \(J\subseteq I\), prescribe a principal closed set
+\(Z_J=Z(f_J)\) on \(S\), subject only to
+\(Z_J\subseteq Z_{J'}\) whenever \(\varnothing\ne J'\subseteq J\).
+There is a single fixed double-chain model and a flat family of
+tests over \(S\) whose face loci are precisely the \(Z_J\).
+The model can be chosen using only \(|I|\).
+\end{theorem}
+\begin{proof}
+Take one variable slot for each nonempty subset \(F\subseteq I\).
+Start and end with a constant slot and insert a constant slot
+between consecutive variable slots. Use degree two on every bridge
+and degree zero at every slot as above. The constant value for
+every label is \((1,0)\). At the slot for \(F\), use
+\((h,1)\), with \(h=f_F\) for labels in \(F\) and \(h=1\)
+for labels outside \(F\). A bridge from the constant slot to this
+slot uses the pair
+\[
+                         (x^2+h y^2,\ y^2);
+\]
+reverse the coordinates for the return bridge. These formulas have
+no common zero in any fiber and glue with the prescribed values.
+The first axis is supplied for all labels throughout the base.
+For a nonempty \(J\), the second axis is supplied simultaneously
+for its labels at the slot \(F\) precisely on \(Z_F\) if
+\(J\subseteq F\), and nowhere otherwise. Its face locus is
+therefore \(\bigcup_{F\supseteq J}Z_F=Z_J\). Flatness follows from
+the universal construction.
+\end{proof}
+
+\begin{corollary}
+Any inclusion \(\mathcal K_0\subseteq\mathcal K_1\) of complexes
+on \(I\) occurs as the change from every nonzero parameter to zero
+in a flat family on the affine line, on a fixed model depending only
+on \(|I|\).
+\end{corollary}
+\begin{proof}
+For each nonempty set take \(f_J=0,t,1\) according as \(J\) belongs
+to \(\mathcal K_0\), to \(\mathcal K_1\setminus\mathcal K_0\), or
+to neither.
+\end{proof}
+
+This last statement is an existence result after choosing enough
+slots. It does not say that the closure of an individual stratum
+contains every point with a larger complex.
+
+
+\begin{thebibliography}{99}
+\small\raggedright\setlength{\itemsep}{3pt}
+
+\bibitem{c256:rank}
+\href{https://github.com/JA20261201/MATH/blob/c430128764f4e2f3eefb7abd39f6c67c5fc7ebd9/publications/2027-01-01/geometry/ReflectionAndDivisorSupport.pdf}{\emph{Reflection on singular varieties:
+bundle targets and preservation of rank}}, companion manuscript (2027).
+\bibitem{c256:common}
+\href{https://github.com/JA20261201/MATH/blob/9fdeea8fd7af873817a373df0debcef7b703dfa8/publications/2027-01-01/geometry/RankPreservationComplexes.pdf}{\emph{Rank preservation with a common cokernel:
+realization and a single-branch obstruction}}, companion manuscript (2027).
+\bibitem{c256:surfaces}
+\href{https://github.com/JA20261201/MATH/blob/87bb8aae479a76fdbf64d6c613e50cb3e851615d/publications/2027-01-01/geometry/TwoUniversalSurfaceClasses.pdf}{\emph{Rank-preserving subfamilies on singular surfaces:
+two universal classes and their intersection}}, companion manuscript (2027).
+\bibitem{c256:Ferrand}
+D.~Ferrand,
+\href{https://doi.org/10.24033/bsmf.2455}{Conducteur, descente et pincement},
+\emph{Bull. Soc. Math. France} \textbf{131} (2003), 553--585.
+
+\bibitem{c257:stacks}
+The Stacks Project Authors,
+\emph{The Stacks Project},
+Algebra, Proposition~10.111.1 (Auslander--Buchsbaum) and
+Lemma~10.99.1 (local criterion for flatness);
+More on Algebra, Lemma~15.24.10 (depth of Hom);
+Dualizing Complexes, Lemma~47.16.7
+(Cohen--Macaulay duality).
+\url{https://stacks.math.columbia.edu/tag/090V};
+\url{https://stacks.math.columbia.edu/tag/00MD};
+\url{https://stacks.math.columbia.edu/tag/0AUY};
+\url{https://stacks.math.columbia.edu/tag/0A7M}.
+
+\end{thebibliography}
+\end{document}

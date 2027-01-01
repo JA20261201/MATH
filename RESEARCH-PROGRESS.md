@@ -14,6 +14,8 @@
 
 ### 已复核 · Checked
 
+- [固定双链曲面上的保秩轨迹 / Rank loci on a fixed pinched surface](publications/2027-01-01/geometry/FixedChainRankLoci.pdf)：在对称双链模型中，两条完整纤维必须各自留有缺口。由此分类满足固定源与指定余核的秩一反身层单射，得到这一模型内的最短链长公式。对于固定标签数，选定足够长的一条链，就能在同一曲面上用平坦族同时实现满足包含关系的主闭集保秩条件。
+
 - [两类奇异曲面上的保秩规则 / Rank-preserving subfamilies on singular surfaces](publications/2027-01-01/geometry/TwoUniversalSurfaceClasses.pdf)：整射影复超曲面与半正规 Cohen–Macaulay 曲面分别都能实现全部有限向下封闭保秩规则（包含空集）。同时要求半正规与 Gorenstein 时，共同余核若来自一条光滑整曲线上的向量丛，则至多有两个极大面；多条不相交支撑对应完全二部图的边覆盖。若支撑允许为连通的有理节点树，则即使固定秩一反身源和树上的线丛余核，也能恢复全部规则。
 
 - [同源同余核的保秩复形 / Rank preservation with a common cokernel](publications/2027-01-01/geometry/RankPreservationComplexes.pdf)：在整射影复曲面上，使用相同源和同构余核的秩一反身层单射，能实现任意包含空集的有限向下封闭族作为反射保秩的子族。所有余核支撑于同一直线。若另固定行列式除子类，则只有全部子集或仅空集两种模式。另给出单分支的 Hodge 指标障碍及一般情形所需分支数的指数级下界。
@@ -283,7 +285,7 @@
 
 ### 复核中 · In review
 
-- 反射与分支：下一步检验支撑的相交方式与线丛限制各自造成的障碍。
+- 反射与分支：下一步检查放宽双链模型的对称条件时，族中的保秩轨迹如何改变。
 
 - 数域上的表示比较：正检验带标记的 Hodge 条件能否从各构件的系数下降推进到群的局部内型，并区分局部判据和整体拼接所需的额外条件。
 
