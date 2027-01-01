@@ -10,6 +10,7 @@
 | [节点曲线上的最小秩](geometry/RankCostAtANode/RankCostAtANode.pdf) · The rank cost of branch lengths at a node · [TeX](geometry/RankCostAtANode/RankCostAtANode.tex) | 5 | [范围与命令](geometry/RankCostAtANode/README.md) · [Lean](geometry/RankCostAtANode/manifest.json) · [有限枚举](geometry/RankCostAtANode/replay.py) |
 | [共用商线丛的相容模式](geometry/CommonQuotientNerves/CommonQuotientNerves.pdf) · Common quotient lines at a node · [TeX](geometry/CommonQuotientNerves/CommonQuotientNerves.tex) | 5 | [范围与命令](geometry/CommonQuotientNerves/README.md) · [Lean](geometry/CommonQuotientNerves/manifest.json) · [有限枚举](geometry/CommonQuotientNerves/check_cones.py) |
 | [仿射曲线的行列式判据与五阶障碍](geometry/DeterminantWindows/DeterminantWindows.pdf) · Prescribed block ranks · [TeX](geometry/DeterminantWindows/DeterminantWindows.tex) | 6 | [范围与命令](geometry/DeterminantWindows/README.md) · [Lean](geometry/DeterminantWindows/manifest.json) · [有限复算](geometry/DeterminantWindows/check_widths.py) |
+| [保留除子关系的捏合](geometry/PinchingWithPrescribedSupports/PinchingWithPrescribedSupports.pdf) · Pinching with prescribed supports · [TeX](geometry/PinchingWithPrescribedSupports/PinchingWithPrescribedSupports.tex) | 5 | [范围与命令](geometry/PinchingWithPrescribedSupports/README.md) · [Lean](geometry/PinchingWithPrescribedSupports/manifest.json) · [有限复算](geometry/PinchingWithPrescribedSupports/orbits.py) |
 
 ## Lean 形式化 · Selected formal proofs
 
