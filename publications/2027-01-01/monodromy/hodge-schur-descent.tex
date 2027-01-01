@@ -1,0 +1,1000 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1.08in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Tr}{tr}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\Frob}{Frob}
+\DeclareMathOperator{\gcdop}{gcd}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\setlength{\emergencystretch}{2em}
+\title{Hodge-extremal Schur indices and\\cross-field coefficient descent}
+\author{}\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a local Schur-index bound for Hodge--Tate
+representations with prescribed trace field, using
+the degrees of the actual local factors of the base field
+and the multiplicities of the labelled Hodge--Tate
+weights. This bound is unconditional. Root-regularity
+of the Hodge cocharacter of a connected monodromy
+group supplies a multiplicity-one extremal weight
+in every irreducible algebraic representation,
+even if the original representation is not regular.
+Conditional on the all-constituent comparisons furnished
+by the indicated Langlands reciprocity input, one
+explicit extension of coefficients then suffices for
+strong rationality and common semisimple commutant
+algebras of all mixed tensor constructions, with
+their labelled trace centers. The coefficient extension
+need not contain the base field: a one-sided
+prime-subgroup fixed-point support condition on two
+number fields permits replacing the base field in this
+descent criterion, in particular by an integrally
+equivalent but nonisomorphic field. We distinguish
+the weaker unramified conclusion for weak Kronecker
+equivalence. Quaternionic multiplication gives
+an actual connected geometric example of a
+nontrivial Schur obstruction attaining the bound.
+\end{abstract}
+\noindent{\small\itshape AI-led research draft; not human peer reviewed.}
+
+\section{Introduction}
+
+Strong rationality of a weakly compatible system
+and the fields of definition of its irreducible
+constituents are different questions.
+B\"ockle--Hui \cite[Theorem~1.3 and \S3]{BH}
+obtain simultaneous descent after a finite
+extension of coefficients and split forms of
+monodromy groups without a Hodge hypothesis.
+The regular case has important earlier
+descent results in \cite[Lemma~5.3.1]{BLGGT}.
+Conditional on specific reciprocity assertions,
+Long \cite[Theorem~1 and Corollary~11]{Long}
+goes further: one large field works for
+all mixed tensor constituents and finite base
+changes, with split commutants.
+We will not reprove or strengthen those
+existence statements. Our purpose is to control
+\emph{which} coefficient field suffices for
+descent, even when the individual trace centers
+are retained rather than all being split.
+
+The mechanism on the geometric side is that a
+labelled multiplicity-one Hodge--Tate weight
+in a representation constrains its local Schur class
+over its trace field. On the arithmetic side,
+fixed-point information about two number fields
+ensures that certain greatest common divisors of
+local extension degrees equal one. This uses
+all relevant completions and not merely
+unramified splitting information.
+The relation of Brauer groups and local
+degree divisors is classical; see, in particular,
+Linowitz--McReynolds--Miller \cite[Theorem~1.4
+and \S4.1]{LMM}. Our application to Hodge-controlled
+Schur classes provides an explicit nonembedded
+coefficient replacement, applicable at once
+to all tensor labels.
+
+For a number field \(K\) and a finite extension
+\(k/\Q_\ell\), write
+\[
+ K\otimes_{\Q}k=\prod_{v\mid\ell}\prod_a k_{v,a},
+ \qquad
+ K_v\otimes_{\Q_\ell}k=\prod_a k_{v,a},
+ \qquad
+ b(K,k)=\gcd_{v,a}[k_{v,a}:k].
+\]
+The integer \(b(K,k)\) divides \([K:\Q]\).
+We use total local extension degrees, not just
+residue degrees. A labelled Hodge--Tate weight
+is taken at an embedding of \(K_v\) into the
+algebraic closure of the coefficient field.
+One convention for the sign of the weights
+is fixed throughout; none of the criteria depends
+on that sign.
+
+\section{The local bound}
+
+\begin{theorem}\label{thm:local}
+Let \(U\) be an absolutely irreducible continuous
+representation of \(G_K\) over \(\overline k\),
+defined over a finite extension of \(k\), with
+traces in \(k\). Assume it is Hodge--Tate at every
+place \(v\mid\ell\).
+Let \(d=d_k(U)\) denote its Schur index,
+that is, the least positive integer for which
+\(U^{\oplus d}\) admits a \(k\)-model.
+For an embedding of \(K_v\) belonging to
+factor \(k_{v,a}\), let \(m_{v,a,j}\) denote
+its labelled weight multiplicities.
+They are constant across the embeddings
+belonging to this factor.
+Set \(g_{v,a}=\gcd_{j:m_{v,a,j}>0}m_{v,a,j}\).
+Then
+\begin{equation}\label{eq:local}
+ \frac{d}{\gcd(d,[k_{v,a}:k])}\mid g_{v,a},
+ \qquad
+ d\mid\gcd_{v,a}\bigl([k_{v,a}:k]\,g_{v,a}\bigr).
+\end{equation}
+In particular, if every factor has a labelled
+weight of multiplicity one, then
+\begin{equation}\label{eq:base}
+ d\mid b(K,k)\mid [K:\Q].
+\end{equation}
+A multiplicity-one weight for just one embedding
+gives \(d\mid[k_{v,a}:k]\) for its factor.
+Thus one such linear factor already gives \(d=1\).
+\end{theorem}
+
+\begin{proof}
+Put \(n=\dim U\). Let \(A\) be the \(k\)-linear
+span of the matrices \(U(g)\).
+By absolute irreducibility choose a matrix basis
+over \(\overline k\) from group elements.
+The trace pairing on the full matrix algebra is
+nondegenerate; its matrix on this basis and the
+pairings of every \(U(g)\) with the basis belong
+to \(k\). Thus the coordinates of \(U(g)\)
+in the basis lie in \(k\).
+It follows that \(A\) is a central simple
+\(k\)-algebra of degree \(n\), split over
+\(\overline k\). This is the usual trace-algebra
+argument (compare \cite[Lemma~A.1.5]{BLGGT}
+and \cite[\S3.1]{BH}).
+
+Write \(A=M_{n/d}(D)\), where \(D\) is central
+division of degree \(d\). A simple left
+\(A\)-module \(W\) has dimension \(nd\)
+and becomes \(U^{\oplus d}\) over
+\(\overline k\). Conversely a model of a
+positive number of copies is an \(A\)-module,
+so its dimension is a multiple of \(nd\);
+this proves the Schur-index interpretation of
+\(d\). The representation on \(W\) is
+continuous because each matrix coordinate in the
+chosen trace basis is a fixed linear combination
+of continuous functions \(\Tr(U(g)U(g_i))\).
+Its Galois commutant is \(D^{\rm op}\);
+we may use \(D^{\rm op}\) in place of \(D\),
+as this changes none of the indices below.
+
+The Hodge--Tate period functor is additive
+and compatible with finite coefficient extension.
+This follows, for scalar extension, by taking a
+basis of the finite coefficient field extension,
+and using the ordinary Hodge--Tate comparison
+on the underlying representations.
+The Hodge--Tate property descends under this
+extension, by the dimension criterion for
+the comparison. Hence \(W\) is Hodge--Tate.
+The weight-\(j\) period space
+\[
+ D_{\rm HT}^{j}(W|_{G_{K_v}})
+ =(\C_\ell(j)\otimes_{\Q_\ell} W)^{G_{K_v}}
+\]
+is a module over \(K_v\otimes_{\Q_\ell}k\)
+and is functorial for all Galois endomorphisms.
+Here \(\C_\ell=\widehat{\overline{\Q}_\ell}\).
+Projecting this module to a field factor \(k_{v,a}\)
+gives a \(k_{v,a}\)-vector space of dimension
+\(d m_{v,a,j}\). Indeed, extending coefficients
+to a field splitting the \(K_v\)-labels and the
+trace algebra identifies its dimensions with
+the actual labelled weight multiplicities of
+\(W=U^{\oplus d}\). This also proves constancy
+of \(m_{v,a,j}\) on the embeddings of a factor.
+We use this genuine period module, not descent
+of a chosen basis over \(\C_\ell\).
+
+There is a unital action of
+\(D\otimes_k k_{v,a}\) (or its opposite)
+on each such period module.
+By the multiplication formula for local Brauer
+invariants its index is
+\[
+ d_a=\frac{d}{\gcd(d,[k_{v,a}:k])}.
+\]
+Its degree is \(d\); a nonzero module for this
+central simple algebra has dimension divisible
+by \(d d_a\). Consequently \(d_a\mid m_{v,a,j}\)
+for each positive multiplicity.
+This proves \eqref{eq:local}, and \eqref{eq:base}
+follows since the sum of all factor degrees is
+\([K:\Q]\).
+\end{proof}
+
+The identical argument can use the successive
+graded pieces of the filtered de Rham module
+in the de Rham case.
+The exact tensor and grading properties
+of Hodge--Tate comparison are recalled in
+\cite[\S2.4, just before Example~2.4.13]{BC}.
+In particular the local conclusion only requires the
+Hodge--Tate property, not a de Rham hypothesis
+or a compatible system.
+
+\begin{lemma}\label{lem:root}
+Let \(V\) be a semisimple Hodge--Tate
+representation with connected algebraic
+monodromy \(H\) over an algebraically closed
+coefficient field. Suppose a labelled
+Hodge--Tate cocharacter \(\mu\) is root-regular:
+its pairing with every root of \(H\) is nonzero.
+Then every irreducible algebraic
+representation \(R\) of \(H\) has an extremal
+labelled Hodge--Tate weight of multiplicity one.
+\end{lemma}
+
+\begin{proof}
+The tensor category generated by \(V\) has
+algebraic group \(H\).
+The labelled Hodge--Tate grading is a tensor
+grading, by the Hodge--Tate comparisons, so it
+gives the cocharacter of \(H\) on its algebraically
+closed fiber. In particular it acts on tensor
+words and their direct summands with their
+actual Hodge--Tate weights.
+Choose a torus and positive roots for which
+\(\mu\) is dominant.
+Root-regularity gives strictly positive pairing
+with every simple root.
+The highest weight of \(R\) has multiplicity
+one, and all its other weights differ from it
+by a nonzero nonnegative integral combination
+of simple roots. Hence the highest weight
+has a strictly larger value on \(\mu\) than
+all other weights. This applies also to
+one-dimensional labels. Reversing the sign
+convention exchanges the endpoints.
+\end{proof}
+
+Thus ordinary Hodge--Tate regularity of \(V\)
+is not needed. More importantly, there is no
+bound on the tensor degrees in this observation.
+
+\section{Descent of all labelled constituents}
+
+We now separate the compatibility input from
+the unconditional local argument.
+Let \(K,E\) be number fields. Let
+\(\{V_\lambda\}\) be a semisimple weakly
+\(E\)-rational compatible system of \(G_K\),
+over the algebraic closures of the
+\(E_\lambda\), each member defined over a
+finite local extension. Thus outside a common
+finite set, and away from the coefficient
+characteristic, the good Frobenius
+characteristic polynomials are in \(E[X]\)
+and agree under the indicated embeddings.
+We use geometric Frobenius throughout; replacing
+it everywhere by arithmetic Frobenius makes
+no difference to the arguments.
+Assume connected monodromy and one
+de Rham member.
+
+The following comparison hypothesis is used in
+this section.
+\begin{quote}
+There are common absolute represented-group
+comparisons and compatible systems of the actual
+irreducible algebraic labels, with all coefficient
+embeddings included, respecting multiplicities,
+mixed tensor operations and labelled Hodge--Tate
+weights. This holds in every mixed tensor word,
+and the fields of compatible values of the labels
+are number fields.
+\end{quote}
+It suffices to have these conclusions by any
+method. In particular they are available
+conditionally by Long's
+\cite[Theorem~1, Lemmas~2, 9--10 and \S2]{Long},
+using the companion and arithmetic twist
+assertions of the specified reciprocity
+formalization there. His comparison includes
+all finite coefficient places and comparison
+embeddings. We use the conclusions only for
+connected monodromy here.
+We neither assume that good polynomials alone
+give these comparisons nor assert a proof
+of the reciprocity input.
+
+Assume in addition that the Hodge cocharacter
+of the reference member is root-regular
+at every embedding of \(K\).
+This property propagates at each indicated
+embedding to the other members: the
+weight-zero multiplicity of the actual adjoint
+module on \(\operatorname{Lie}(H)\) is
+the rank of \(H\) if and only if the
+cocharacter is root-regular.
+The adjoint module is an algebraic
+subrepresentation of \(\End(V)\);
+the comparison hypothesis identifies this
+module and its labelled weights.
+In the statements for a particular completion,
+it is enough that each local factor in question
+has one regular embedding.
+
+For an absolute irreducible label \(R\) in
+a fixed algebraic comparison, set
+\[
+ F_R^0=\Q\bigl(\Tr(R(\Frob_v)):v\text{ good}\bigr).
+\]
+Here the notation uses the actual companion
+of \(R\) at each coefficient place.
+It is a number field by the comparison hypothesis.
+It does not change upon omission of a further
+finite set of places: any algebraic coefficient
+conjugation fixing the cofinite traces yields
+an isomorphic label at a comparison place, by
+Chebotarev and Brauer--Nesbitt, hence fixes all
+the good traces. This also shows that the good
+characteristic polynomials have coefficients
+in \(F_R^0\): a conjugation fixing the traces
+fixes the representation at a comparison
+of the two conjugate systems, then its
+characteristic polynomials. The stabilizer
+description works for a nonnormal field by
+considering all its embeddings.
+See also \cite[Lemma~9]{Long} concerning
+one field for all labels; we do not need
+to adjoin that entire field below.
+
+Let \(B/E\) be a number field extension
+inside the chosen coefficient algebraic closure.
+For each label we use the \emph{relative}
+trace field
+\[
+                     F_R=B F_R^0.
+\]
+It need not be \(B\) or the absolute trace
+field \(F_R^0\).
+
+\begin{theorem}\label{thm:labels}
+Under the comparison and root-regularity
+hypotheses just stated, for every label \(R\)
+and every finite place \(\eta\) of \(F_R\)
+its actual companion has Schur index
+\[
+           d_{\eta,R}\mid b(K,F_{R,\eta}).
+\]
+In particular these indices all divide \([K:\Q]\),
+for arbitrary tensor degrees.
+If
+\begin{equation}\label{eq:gate}
+              b(K,B_\lambda)=1
+       \quad\text{at every finite place }\lambda\text{ of }B,
+\end{equation}
+then every label is strongly rational over its
+own relative trace field at all finite places.
+The mother and all its mixed tensor words are
+strongly \(B\)-rational.
+
+More precisely, let \(W\) be any mixed tensor
+word (allowing direct sums, duals and exterior
+powers). Index the coefficient-conjugacy orbits
+\(\mathcal O\) of its absolute constituents
+under \(\Gal(\overline{\Q}/B)\).
+Choose a label \(R\) in each orbit, put
+\(F_{\mathcal O}=BF_R^0\), and let
+\(m_{\mathcal O}\) be its multiplicity.
+Then the \(B\)-algebra
+\begin{equation}\label{eq:commutants}
+           \mathcal A_W=
+             \prod_{\mathcal O}
+                   M_{m_{\mathcal O}}(F_{\mathcal O})
+\end{equation}
+is a common semisimple commutant algebra:
+for each finite \(\lambda\) of \(B\) there is
+an isomorphism
+\[
+     \mathcal A_W\otimes_B B_\lambda
+          \simeq \End_{G_K}(W_\lambda)
+\]
+for the descended model, matching the central
+idempotents indexed by local trace-field factors.
+The conclusions hold with the same \(B\) and
+\(\mathcal A_W\) on restriction to every finite
+extension of \(K\).
+\end{theorem}
+
+\begin{proof}
+The traces of the actual label at \(\eta\)
+belong to \(F_{R,\eta}\) on all elements of
+\(G_K\), because they belong to that complete
+field at a dense set of good Frobenius
+conjugacy classes.
+Lemma~\ref{lem:root} gives the
+multiplicity-one weights at the appropriate
+embeddings, so Theorem~\ref{thm:local} gives
+the asserted index bound.
+There is no restriction on \(R\) in the
+highest-weight argument.
+
+The gcd condition is persistent under
+finite coefficient extension \(k'/k\):
+the degrees over \(k'\) of all the factors
+lying over any fixed factor of \(K\otimes_\Q k\)
+sum to that factor's degree over \(k\).
+It follows that \(b(K,k')\mid b(K,k)\).
+Thus \eqref{eq:gate} implies
+\(b(K,F_{R,\eta})=1\) for all \(R,\eta\),
+and each of these absolute labels has
+an actual model over its local trace center.
+
+The labelled decomposition of \(W\) is preserved
+under coefficient conjugation: its good
+polynomials are obtained by the tensor
+operations from those of the mother, which
+are fixed by \(\Gal(\overline{\Q}/B)\).
+Use the actual comparisons and
+Brauer--Nesbitt to identify the decompositions.
+In particular multiplicities are constant
+on \(\mathcal O\).
+Its labels are indexed by the embeddings of
+\(F_{\mathcal O}/B\), by the trace-field
+stabilizer description.
+At a coefficient place \(\lambda\), the
+local coefficient-conjugacy orbits of
+these labels correspond to the field
+factors of \(F_{\mathcal O}\otimes_B B_\lambda\).
+The already descended model of a label over
+one such factor can be restricted in scalars
+to \(B_\lambda\). Over the algebraic closure
+the resulting representation contains each
+label of the corresponding local orbit
+once. It is irreducible over \(B_\lambda\),
+since its geometric simple factors are
+distinct and form a single Galois orbit.
+Its endomorphism algebra is precisely that
+field factor: the scalar action embeds the
+factor, and after passing to the algebraic
+closure the commutant has dimension the
+number of labels in the orbit.
+
+Summing these models with the prescribed
+multiplicities realizes the actual decomposition
+of \(W_\lambda\) over \(B_\lambda\).
+Applied to the mother this proves its strong
+\(B\)-rationality. Taking a mixed tensor
+word of the mother's descended model then
+has the same actual geometric decomposition;
+its semisimple model is unique up to
+isomorphism by Brauer--Nesbitt.
+The endomorphism computation gives
+\eqref{eq:commutants}, including the claimed
+label of each central idempotent.
+Finally, every open subgroup of \(G_K\)
+has Zariski-dense image in the same
+connected monodromy group. Therefore the
+absolute labels remain irreducible and
+distinct, the commutants are unchanged, and
+the chosen models restrict with the same
+fields of definition. In particular the
+cofinite good trace fields are unchanged
+under finite base restriction, by the
+same density and conjugacy argument.
+\end{proof}
+
+\begin{remark}\label{rem:linear}
+For \(K=\Q\) one may take \(B=E\) in
+\eqref{eq:gate}. For general \(K\), \(B=EK\)
+always suffices, using any fixed embedding
+in the coefficient algebraic closure:
+\(K\otimes_\Q B_\lambda\) has a linear
+factor. In fact for this latter assertion
+it suffices that one fixed labelled embedding
+\(\tau:K\to\overline{\Q}\) has a regular
+cocharacter, and to take \(B=E\tau(K)\).
+That embedding yields a linear factor at
+every coefficient completion, including
+over every further coefficient extension.
+The one-embedding hypothesis is not used
+for arbitrary coefficient replacement
+in the next section.
+\end{remark}
+
+The algebra in \eqref{eq:commutants} is not
+asserted to be split over \(B\): its centers
+are the relative trace fields.
+Nor do these isomorphisms assert a common
+marked tensor diagram of all commutants,
+a common \(B\)-form of the represented
+monodromy group, or a neutral motivic
+fiber functor. In particular individual
+Galois projectors over completions do not
+by themselves produce rational algebraic
+cycle projectors. The comparison hypothesis
+is a statement about actual constituents
+over algebraic closures; the descent here
+gives models at their finite coefficient
+completions. The common represented rational
+pair poses a different question; see
+\cite{LongForms}.
+
+\section{Replacing the base field in the coefficient criterion}
+
+Let \(K,K'\) be subfields of a common
+finite Galois extension \(L/\Q\), with group
+\(G\) and corresponding subgroups \(H,H'\).
+Write \(X=G/H\), \(X'=G/H'\) for their
+embedding sets. Consider the one-sided
+prime-subgroup support condition
+\begin{equation}\label{eq:support}
+       (X')^P\ne\varnothing\ \Longrightarrow\
+       X^P\ne\varnothing
+       \qquad\text{for every prime-power subgroup }P\le G .
+\end{equation}
+Here a prime-power subgroup means a
+finite \(p\)-group for some prime \(p\);
+the trivial subgroup causes no constraint.
+
+\begin{theorem}\label{thm:substitute}
+Under \eqref{eq:support}, for every finite
+place \(w\) of \(K'\) one has
+\[
+                             b(K,K'_w)=1.
+\]
+In particular, under the compatibility
+and labelled regularity hypotheses of
+Theorem~\ref{thm:labels}, the one number
+field \(B=EK'\) satisfies all its conclusions.
+No embedding of \(K\) into \(K'\) is required.
+
+This applies if \(K,K'\) are locally
+integrally equivalent, in particular if
+they are integrally equivalent.
+\end{theorem}
+
+\begin{proof}
+Choose a local embedding of \(K'_w\)
+in a completion of \(L\), and denote
+the decomposition group by \(D\le G\).
+The image \(K'_w\) is fixed by
+the stabilizer \(D'\le D\) of the
+corresponding point in \(X'\).
+The factors of \(K\otimes_\Q K'_w\)
+are indexed by the \(D'\)-orbits on \(X\)
+and their degrees over \(K'_w\)
+are those orbit sizes. This is the
+local finite-\'etale algebra description,
+including ramified factors
+(compare \cite[Lemma~2.14 and
+Proposition~2.19]{Sutherland}).
+For any prime \(p\mid |D'|\) choose
+a Sylow \(p\)-subgroup \(P\le D'\).
+Since \(P\) fixes a point in \(X'\),
+by \eqref{eq:support} it also fixes
+some point in \(X\).
+The \(D'\)-orbit size of this latter
+point is prime to \(p\).
+Any common prime divisor of all \(D'\)-orbit
+sizes must divide \(|D'|\), so none exists.
+This proves the gcd assertion at every \(w\).
+The persistence of the gcd under
+coefficient extension, proved above, gives
+\eqref{eq:gate} for \(B=EK'\).
+
+Local integral equivalence gives equal
+fixed-point marks on the \(p\)-hypoelementary
+subgroups, by Sutherland
+\cite[Proposition~3.1 and Definition~3.2]{Sutherland},
+and hence on all \(p\)-subgroups.
+It implies \eqref{eq:support}, as does
+global integral equivalence.
+\end{proof}
+
+Only fixed-point support was needed, not equality
+of the marks. As a group-theoretic condition,
+\eqref{eq:support} is equivalent to the gcd
+of the \(D'\)-orbit sizes on \(X\) being one
+for \emph{every} subgroup \(D'\le G\) fixing
+a point of \(X'\). One direction is the
+Sylow argument; for the converse take
+\(D'=P\), when every orbit size is a
+power of \(p\) and gcd one forces a
+fixed point. The actual completions
+use only some of these subgroups.
+
+\begin{proposition}\label{prop:weak}
+At a rational prime unramified in \(L\),
+let \(g\in G\) be a Frobenius element,
+and denote the gcds of the orbit lengths
+of \(g\) on \(X,X'\) by \(d_X(g),d_{X'}(g)\).
+If \(d_X(g)\mid d_{X'}(g)\), then
+\(b(K,K'_w)=1\) at every place \(w\) of
+\(K'\) above that prime.
+In particular weak Kronecker equivalence
+suffices for the coefficient replacement
+at the unramified coefficient primes.
+\end{proposition}
+
+\begin{proof}
+The local decomposition group is cyclic.
+If \(K'_w\) has residue degree \(f\),
+the factor degrees for \(K\) over \(K'_w\)
+are the orbit lengths of \(g^f\) on \(X\).
+For the lengths \(l_i\) of the orbits of \(g\),
+their gcd is
+\[
+ \gcd_i\frac{l_i}{\gcd(l_i,f)}
+      =\frac{d_X(g)}{\gcd(d_X(g),f)}=1.
+\]
+The first equality follows by taking prime
+valuations; the second uses
+\(d_X(g)\mid d_{X'}(g)\mid f\).
+In the weak Kronecker case equality of the
+two gcds at almost all unramified primes
+gives equality at every conjugacy class,
+by Chebotarev. This proves the assertion
+at every unramified prime of \(L\).
+\end{proof}
+
+At ramified primes one cannot replace the
+decomposition groups by cyclic groups
+in this proof. Weak Kronecker equivalence
+\cite{Lochter,Lochter2} is not being used
+as a full finite-place descent assertion.
+For that conclusion a separate test
+at the remaining coefficient primes
+would be needed. In contrast
+Theorem~\ref{thm:substitute} includes
+ramified primes.
+
+As a concrete instance where local
+isomorphism is unnecessary, consider
+Sutherland's example \cite[\S4.2]{Sutherland}.
+In the compositum of the Galois closures of
+\[
+         x^4-6x^2-8x+60,\qquad x^5+5x^3+10x-2
+\]
+the group is \(A_4\times S_5\).
+His two nonconjugate, locally integrally
+equivalent subgroups of order \(12\)
+give nonisomorphic degree-\(120\) fields
+\(K_1,K_2\). At \(2\), the first field has
+four \(\Q_2\) factors and the second has none;
+the second has factors of total degrees
+\(2\) and \(3\). Take \(K=K_2,\ K'=K_1\).
+The gcd test succeeds at each of the four
+linear coefficient factors of \(K'\)
+over \(2\), although \(K\otimes_\Q\Q_2\)
+has no linear factor at all. Equal global
+degrees and nonisomorphism preclude an
+embedding of these fields into one another.
+The fields are those of Sutherland, not
+a new number-field construction.
+
+\section{Sharpness and actual geometric examples}
+
+\subsection*{Connected Schur obstruction}
+
+In \cite[Definition~1.1 and Theorem~3.1]{DR},
+Dieulefait--Rotger give explicit
+genus-two Jacobians of the Hashimoto--Tsunogai
+family, with parameters \(t=2\) and
+\(t=2/3\) over
+\(K_0=\Q(\sqrt{-379})\) and
+\(\Q(\sqrt{-19})\), respectively,
+which have all their geometric
+endomorphisms defined over the named fields.
+The endomorphism ring is a maximal
+order in the indefinite quaternion division
+algebra \(D_6/\Q\) of discriminant \(6\).
+Their definition requires the full geometric
+endomorphism algebra to be quaternion division,
+rather than merely containing such an algebra.
+Use either of these abelian surfaces \(A/K_0\).
+
+By Faltings \cite{Faltings}, the Galois
+commutant of \(H^1(A)\) over \(\Q_\ell\)
+is \(D_6\otimes_\Q\Q_\ell\), up to opposite,
+and this equality remains valid after every
+finite base extension since the geometric
+endomorphisms were defined over \(K_0\).
+Over \(\overline{\Q}_\ell\) the rank-four
+cohomology is exactly two copies of an
+absolute irreducible plane \(U_\ell\).
+Already on a connectedness field its
+commutant has the same description.
+On the plane, the connected monodromy
+is reductive and irreducible, so it
+contains \(\SL_2\). Its determinant is
+infinite, since its square is the
+determinant of the full cohomology,
+a nonzero power of the cyclotomic
+character. Hence the connected group
+on the plane is \(\GL_2\). On the
+full cohomology the corresponding
+connected group is the entire
+centralizer \((D_6^{\rm op})^\times\)
+of the quaternion algebra, by dimension.
+As this centralizer is connected,
+the monodromy over \(K_0\) itself
+is connected.
+
+For each labelled embedding the two
+consecutive Hodge--Tate weights of
+\(H^1(A)\) occur twice each; on \(U_\ell\)
+they occur once each. Its Hodge
+cocharacter is root-regular.
+The good Frobenius polynomial of
+\(U_\ell\) is the unique monic square
+root of the rational good polynomial
+of \(H^1(A)\). It is rational,
+as coefficient conjugation must
+preserve that unique root, and
+is independent of the coefficient
+prime. Its absolute trace field
+is thus \(\Q\).
+
+At \(\ell=2,3\), the quaternion
+algebra is locally division, so the
+Schur index \(d_{\Q_\ell}(U_\ell)\)
+is exactly \(2\), by the commutant
+calculation; at every other prime
+it is \(1\).
+Both example base fields have total
+local degree \(2\) at \(2\) and \(3\).
+Consequently the bound \eqref{eq:base}
+is attained, with \(d=2=b(K_0,\Q_\ell)\).
+This is a genuine pure geometric example
+of an obstruction in an absolute label,
+not just a formal representation or an
+abstract local division algebra.
+
+\subsection*{A nonembedded substitute with actual Schur obstruction}
+
+For global integral equivalence one may
+take Scott's pair of nonconjugate
+\(A_5\)-subgroups in \(\operatorname{PSL}_2(29)\)
+and fixed fields \(F,F'\) in a Galois
+realization over \(\Q\).
+They are integrally equivalent of
+degree \(203\) and have no embedding
+one into the other
+(\cite[Theorem~1 and Lemma~1]{Prasad}; see also
+\cite[Theorem~3.9 and Remark~3.11]{Sutherland};
+the realization follows from \cite{Zywina}).
+In fact they are locally isomorphic.
+
+Their common Galois closure, having simple
+nonabelian Galois group, is linearly
+disjoint from either quadratic \(K_0\)
+of the preceding example.
+Set \(K=FK_0,\ K'=F'K_0\).
+The subgroups of the new common Galois group
+\(\operatorname{PSL}_2(29)\times C_2\)
+are \(H_1\times1,H_2\times1\).
+Their permutation modules remain
+integrally equivalent by tensoring
+with the regular \(C_2\)-module;
+the subgroups remain nonconjugate.
+Thus \(K,K'\) are nonisomorphic of
+the same degree and \(K\) does not
+embed into \(K'\).
+Restrict the abelian surface from
+\(K_0\) to \(K\).
+The connected monodromy, its absolute
+labels and their local Schur indices
+are unchanged. The coefficient
+criterion of Theorem~\ref{thm:substitute}
+now permits \(K'\) in place of \(K\).
+Here \(K'\) happens also to contain
+\(K_0\), a smaller sufficient
+coefficient field. This example
+does not assert minimality of the
+replacement field. Its purpose is
+to display a genuine compatible row
+having nontrivial Schur indices
+in the nonembedded setting.
+
+\subsection*{Nonregular mothers and the connectedness hypothesis}
+
+For an illustration of the difference
+between regularity of the mother and
+root-regularity, the preceding
+rank-four quaternionic cohomology
+already has repeated Hodge--Tate
+weights. Another example is the
+tensor of the two \(H^1\)-planes
+of non-CM, geometrically
+nonisogenous elliptic curves over
+a common number field, with
+connected independent derived
+\(\SL_2\)-factors.
+On every labelled simple axis
+the Hodge cocharacter is
+noncentral, and so is root-regular,
+but the tensor weight
+multiplicities are \(1,2,1\).
+There is no requirement in
+Lemma~\ref{lem:root} that the
+mother have distinct weights.
+
+Connectedness, in contrast,
+is important for the all-label
+argument. Let \(U_\ell\) be the
+non-CM elliptic \(H^1\)-plane
+over \(\Q\) with its rational
+\(\ell\)-adic models.
+Let \(T\) be the unique absolute
+two-dimensional representation
+of \(Q_8\), the quaternion group
+of order eight, realized through
+a \(Q_8\)-extension over \(\Q\)
+(for instance by Shafarevich's
+solvable inverse Galois theorem).
+The trace of \(T\) is rational
+and its local Schur class at \(2\)
+is that of the Hamilton division
+quaternion algebra.
+The joint algebraic group of
+\(U_\ell,T\) is \(\GL_2\times Q_8\),
+as restriction to any finite-index
+subgroup preserves Zariski
+density of the elliptic image.
+Thus \(U_\ell\otimes T\) is
+absolutely irreducible.
+It is an actual pure geometric
+constituent of cohomology of a
+product of an elliptic curve
+and a finite \'etale scheme.
+There are rational models of
+two copies of this constituent.
+Its Hodge cocharacter on the
+connected derived group is
+root-regular, but each extremal
+weight of this label has
+multiplicity two.
+Its local Schur class at \(2\)
+is that of \(T\): in the descent
+cocycle the elliptic factor
+already has a \(\Q_2\)-model,
+so only the finite factor
+contributes. It therefore
+does not descend to \(\Q_2\),
+although the base field is
+\(\Q\).
+This shows why root-regularity
+of only the connected derived
+part does not give our
+all-label splitting criterion
+for a disconnected group.
+After restriction to a
+connectedness field one may
+use the connected criterion
+for the restricted labels,
+with the new base field
+in the degree bound.
+
+\section{Scope}
+
+The local bound and the degree-divisor transfer
+are unconditional and do not require automorphy.
+The common commutant conclusion for all
+coefficient primes uses the stated
+actual irreducible-label comparisons,
+which are a separate and explicit conditional
+input when obtained from reciprocity.
+This is distinct from reconstructing
+a monodromy group merely from its
+formal weights or its unlabelled
+good polynomials.
+Nor does common semisimple
+commutant descent decide the
+simultaneous compatibility of all its
+tensor arrows over a number field.
+The example of quaternionic multiplication
+exhibits some genuine Schur obstructions,
+but we make no general realization claim
+for a Schur index obstructing descent at
+an arbitrary specified factor of \(K\).
+
+\begin{thebibliography}{99}\small\raggedright\setlength{\itemsep}{7pt}
+\bibitem{BH}
+G.~B\"ockle and C.-Y.~Hui,
+\emph{On coefficients, potentially abelian quotients,
+and residual irreducibility of compatible systems},
+\href{https://arxiv.org/abs/2602.16452v1}
+{arXiv:2602.16452v1}.
+
+\bibitem{BLGGT}
+T.~Barnet-Lamb, T.~Gee, D.~Geraghty and R.~Taylor,
+\emph{Potential automorphy and change of weight},
+Ann. of Math. \textbf{179} (2014), 501--609;
+\href{https://arxiv.org/pdf/1010.2561v4}
+{arXiv:1010.2561v4}, Lemma~5.3.1
+(PDF pp.~70--71) and Lemma~A.1.5
+(PDF p.~85).
+
+\bibitem{BC}
+O.~Brinon and B.~Conrad,
+\emph{CMI summer school notes on \(p\)-adic Hodge theory},
+\href{https://math.stanford.edu/~conrad/papers/notes.pdf}
+{author notes}, \S2.4.
+
+\bibitem{DR}
+L.~V.~Dieulefait and V.~Rotger,
+\emph{On abelian surfaces with potential quaternionic multiplication},
+Bull. Belg. Math. Soc. Simon Stevin \textbf{12} (2005), 617--624;
+\href{https://web.mat.upc.edu/victor.rotger/docs/PotQM.pdf}
+{author version}, Definition~1.1 and Theorem~3.1
+(PDF pp.~1, 7);
+\href{https://arxiv.org/abs/math/0409357}{arXiv:math/0409357}.
+
+\bibitem{Faltings}
+G.~Faltings,
+\emph{Endlichkeitss\"atze f\"ur abelsche Variet\"aten
+\"uber Zahlk\"orpern},
+Invent. Math. \textbf{73} (1983), 349--366;
+erratum, \textbf{75} (1984), 381.
+
+\bibitem{LMM}
+B.~Linowitz, D.~B.~McReynolds and N.~Miller,
+\emph{Locally equivalent correspondences},
+Ann. Inst. Fourier \textbf{67} (2017), 451--482;
+\href{https://arxiv.org/abs/1505.04755v2}{arXiv:1505.04755v2}.
+
+\bibitem{Lochter}
+M.~Lochter,
+\emph{Weakly Kronecker equivalent number fields and global norms},
+Acta Arith. \textbf{67} (1994), 105--121;
+\href{https://doi.org/10.4064/aa-67-2-105-121}
+{doi:10.4064/aa-67-2-105-121}.
+
+\bibitem{Lochter2}
+M.~Lochter,
+\emph{Weakly Kronecker equivalent number fields},
+Acta Arith. \textbf{67} (1994), 295--312;
+\href{https://doi.org/10.4064/aa-67-4-295-312}
+{doi:10.4064/aa-67-4-295-312}.
+
+\bibitem{Long}
+C.~D.~Long,
+\emph{Independence of \(\ell\) for disconnected monodromy groups
+and recovery of constituents},
+\href{https://hexagonmath.org/pdf/2612.13187v1}
+{Hexagon 2612.13187v1}, 31 December 2026.
+
+\bibitem{LongForms}
+C.~D.~Long,
+\emph{Connected monodromy without a common rational representation},
+\href{https://hexagonmath.org/pdf/2612.13014v1}
+{Hexagon 2612.13014v1}.
+
+\bibitem{Prasad}
+D.~Prasad,
+\emph{A refined notion of arithmetically equivalent number fields,
+and curves with isomorphic Jacobians},
+\href{https://www.math.iitb.ac.in/~dprasad/advances.pdf}
+{Adv. Math. \textbf{312} (2017), 198--208}.
+
+\bibitem{Sutherland}
+A.~V.~Sutherland,
+\emph{Stronger arithmetic equivalence},
+Discrete Anal. (2021), Paper No.~23;
+\href{https://arxiv.org/pdf/2104.01956v4}{arXiv:2104.01956v4}.
+
+\bibitem{Zywina}
+D.~Zywina,
+\emph{The inverse Galois problem for \(\operatorname{PSL}_2(\mathbb F_p)\)},
+Duke Math. J. \textbf{164} (2015), 2253--2292.
+\end{thebibliography}
+\end{document}

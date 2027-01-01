@@ -97,6 +97,7 @@ These are working manuscripts, not journal publications. Read the hypotheses in 
 | [权重二上同调中的联合检验](monodromy/fixed-weight-certificate-places.pdf) | Weight-two certificates · [TeX](monodromy/fixed-weight-certificate-places.tex) | 9 | 每个例子由同一代数对应从一个阿贝尔簇的二次上同调中选出；允许基域和系数域变化。 |
 | [符号环面上的两处判据](monodromy/sign-orbit-certificates.pdf) | Reciprocal sign orbits · [TeX](monodromy/sign-orbit-certificates.tex) | 10 | 指定权重二环面类中无四元符号关系时，有限证书存在便至多需要两处。六维例子达到上界。 |
 | [自乘积的完整有限位极点与四项缺陷](monodromy/complete-tate-pole-defects.pdf) | Complete finite pole defects · [TeX](monodromy/complete-tate-pole-defects.tex) | 8 | 在指定的好位互反假设下，同时记录整体半单性、圈类和坏位单值算子的缺陷。 |
+| [Hodge 极端权与跨数域系数下降](monodromy/hodge-schur-descent.pdf) | Hodge–Schur descent · [TeX](monodromy/hodge-schur-descent.tex) | 10 | 局部整除判据不依赖互反性。全体混合张量的共同系数域结论有附加假设。 |
 | [局部单值与根系识别](monodromy/principal-monodromy-markers.pdf) | Principal monodromy · [TeX](monodromy/principal-monodromy-markers.tex) | 11 | 局部二阶矩达到形式上界时可识别根系，不必预设群型。 |
 | [带标记根系的跨系数比较](monodromy/marked-root-independence.pdf) | Marked root comparison · [TeX](monodromy/marked-root-independence.tex) | 9 | 在所列群型条件下，复数上的表示群共轭，实际阿贝尔部分相容。允许任意多个 A₅ 因子。 |
 | [阿贝尔部分的有理性](monodromy/abelian-rationality.pdf) | Rationality of the abelian part · [TeX](monodromy/abelian-rationality.tex) | 8 | Böckle–Hui 猜想 2.14 的几乎单导出群情形，以及底域无 CM 子域等情形。 |
