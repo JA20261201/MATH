@@ -1,0 +1,247 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\DD}{\operatorname{DD}}
+\title{Fixed-degree projective realization from primary data\\and ordinary retained bundle existence}
+\author{}
+\date{January 1, 2027\\\small AI-generated mathematical manuscript; independently AI-checked, not human peer-reviewed}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a fixed-degree local-to-global existence criterion for projective unitary bundles over arbitrary finite CW complexes. Given a prescribed full special-unitary lifting class in degree two, or a torsion Dixmier--Douady class in degree three, it suffices to realize the required primary classes in the corresponding completed projective unitary spaces. The result preserves the exact requested degree. It need not recover the specified completed maps. The proof makes finite relative perturbations of characteristic coordinates, preserving the low torsion classes, then realizes the perturbed local data over a single integral coordinate map. It combines finitely many primary fibrations and one complementary localization by the primary decomposition of their finite homotopy fibers. Applied to the ordinary-bundle projective multiplicity obstruction, this removes its finite-dimensional bound for prescribed unitary types. For a faithful central scalar determinant-one type it also provides an actual reconstruction by preserving the full central lifting class, not just its Bockstein. The geometric separation consequence is restricted to an explicit collision-connectivity range.
+\end{abstract}
+\noindent\textbf{2020 Mathematics Subject Classification.} 55R40, 55P60, 55S35.\\
+\textbf{Keywords.} projective unitary bundles; primary realization; characteristic classes; retained representations.
+
+\section{The fixed-degree problem}
+
+Let \(Z\) be a finite connected CW complex of dimension \(d\), and let \(k\ge1\) be a fixed integer. Use \(E=BPU(k)\), \(S=BSU(k)\), with \(j:S\to E\) induced by the central covering. Write
+\[
+ w\in H^2(E;\Z/k),\qquad
+ \DD=\beta_k(w)\in H^3(E;\Z)
+\]
+for the full special-unitary lifting class and the integral Dixmier--Douady class, respectively. The latter identity is the natural coefficient boundary of the class of the central extension, as in \cite[Lemma 4.2]{AW}. Both classes are zero for \(k=1\). For a prime \(\ell\), subscript \(\ell\) on a space denotes Bousfield--Kan \(\ell\)-completion. Subscripts on the universal classes signify their natural maps after completion:
+\[
+ w_\ell:E_\ell\longrightarrow K(\Z/\ell^{v_\ell(k)},2),\qquad
+ \DD_\ell:E_\ell\longrightarrow K(\Z_\ell,3).
+\]
+Here \(\Z_\ell\) is the ring of \(\ell\)-adic integers and the coefficient map for \(w_\ell\) is reduction to the indicated primary factor. For a finite set \(J\) of primes, \(A=\Z[J^{-1}]\) denotes the ring obtained by inverting the primes in \(J\), and the subscript \(A\) denotes the corresponding localization of a nilpotent space.
+
+\begin{theorem}[Fixed-degree local-to-global realization]\label{thm:local}
+\begin{enumerate}
+\item For \(\xi\in H^2(Z;\Z/k)\), there exists an actual \(PU(k)\)-bundle with \(w=\xi\) if and only if for every prime \(\ell\) in the support of \(\xi\) there is a map \(v_\ell:Z\to E_\ell\) with \(v_\ell^*w_\ell=\xi_\ell\).
+\item For any torsion class \(\gamma\in H^3(Z;\Z)\), there exists an actual \(PU(k)\)-bundle with \(\DD=\gamma\) if and only if for every prime \(\ell\) dividing the order of \(\gamma\) there is a map \(v_\ell:Z\to E_\ell\) with \(v_\ell^*\DD_\ell\) equal to the coefficient image of \(\gamma\) in \(H^3(Z;\Z_\ell)\).
+\end{enumerate}
+In either statement, given the already existing local maps satisfying the stated classes and any finite precision for their characteristic coordinates (defined below), the actual bundle can be chosen to retain those coordinate residues. It can retain both low classes of the chosen local maps at the indicated primes.
+\end{theorem}
+
+The support of a class in degree two is the set of primes where its coefficient-primary component is nonzero. The tests can also be carried out at any finite set containing the relevant support, with trivial maps at added zero-support primes. In the degree-three case the test itself forces \(k\gamma=0\), since \(\DD\) is killed by \(k\). The theorem concerns actual projective bundles of precisely degree \(k\), not an index defined as a gcd of possible degrees. It does not assert integral realization of a specified completed map. For example, if \(Z=S^4\) and \(k\ge2\), a class in \(\pi_4(E_\ell)=\Z_\ell\) outside the integral subgroup \(\pi_4(E)=\Z\) cannot be recovered by an integral map, despite vanishing of the two low torsion classes.
+
+\section{Integral characteristic coordinates}
+
+Suppose \(k\ge2\). The fibration \(B\mu_k\to S\to E\) gives a rational cohomology equivalence \(S\to E\). By the classical Chern-class calculation for \(BU(k)\) and the determinant fibration,
+\[
+                   H^*(S;\Q)=\Q[c_2,\ldots,c_k].
+\]
+See, for example, the characteristic-class calculation in \cite[Section 3.1]{Hatcher}. Both \(E\) and \(S\) are simply connected and of finite type. Choose integral classes \(u_i\in H^{2i}(E;\Z)\), \(2\le i\le k\), whose rational pullbacks to \(S\) are nonzero integer multiples of \(c_i\). This is possible by the rational isomorphism and finite generation in each integral cohomological degree. Their rational images freely generate. Use the actual maps representing these classes together to define
+\begin{equation}
+                  c:E\longrightarrow B=\prod_{i=2}^k K(\Z,2i).
+ \label{eq:coords}
+\end{equation}
+We choose a based abelian Eilenberg--Mac Lane model of \(B\). The maps \(c\) and \(c\circ j:S\to B\) are rational equivalences by the rational Whitehead theorem. Their homotopy fibers \(F,F^S\) are simply connected since \(E,S\) are simply connected and \(B\) is 3-connected. By the homotopy exact sequences, all the homotopy groups of these fibers are finitely generated and rationally zero, hence finite. No integrally primitive basis is required in \eqref{eq:coords}.
+
+For each prime \(\ell\), completion gives a natural map
+\[
+ c_\ell:E_\ell\longrightarrow B_\ell\simeq\prod_{i=2}^kK(\Z_\ell,2i).
+\]
+The mod-\(\ell\) fiber lemma \cite[Chapter II, Lemma 5.1]{BK} applies to the original homotopy fibration because the base is simply connected. It identifies the homotopy fiber of \(c_\ell\) naturally with \(F_\ell\), whose homotopy groups are the \(\ell\)-primary parts of those of \(F\), by the nilpotent finite-type completion formulas \cite[Chapter VI, Proposition 5.1]{BK}. Similarly localization at \(A=\Z[J^{-1}]\) gives
+\[
+ c_A:E_A\longrightarrow B_A\simeq\prod_{i=2}^kK(A,2i)
+\]
+with fiber naturally \(F_A\), with the complementary primary parts of the finite homotopy groups. One can use the usual nilpotent localization of fibrations \cite{Sullivan}, or compare the homotopy exact sequences after tensoring with the flat coefficient ring \(A\): the actual map from \(F\) to the localized homotopy fiber factors through \(F_A\), since the target is simply connected and \(A\)-local by its exact sequence, and this comparison induces isomorphisms of all homotopy groups. The same arguments apply to \(c\circ j\) and \(F^S\).
+
+We use these natural comparison maps of homotopy fibrations, not an abstract identification of their coefficient groups. The localized universal classes of \(E\) are likewise the natural coefficient images into \(K((\Z/k)\otimes A,2)\) and \(K(A,3)\). Their pullbacks to \(S_A\) are null since the integral classes pull back trivially to \(S\).
+
+\section{Relative characteristic perturbation in bounded degrees}
+
+We require finite perturbations of the characteristic tuples, preserving a specified section on an initial slice. Absolute characteristic realization by power maps is classical; the related relative argument on products with tori occurs in \cite[Theorem 4.5 and Remark 4.6]{BKtorus}. The corrected proof of \cite[Lemma B.1]{BKcurv} uses the absolute characteristic map with finite homotopy fiber and the integral Eilenberg--Mac Lane power maps as in \cite[Lemma 4]{HQ}. We give a bounded-degree argument directly on the localized or completed parameters needed here.
+
+Let \(B_R\) denote either \(B_\ell\) or \(B_A\), and let \(M\) be a finite abelian coefficient group with prime factors among the primes retained: \(\ell\) alone for \(B_\ell\), and primes outside \(J\) for \(B_A\). Multiplication by a suitable positive integer \(N\), with prime factors among those of \(M\), annihilates
+\begin{equation}
+ H^q(Z\times B_R,Z\times\{0\};M)
+ \label{eq:relative}
+\end{equation}
+in any bounded range of degrees. Indeed write \(t\) for one relevant prime. For an integer \(D>0\) choose \(a\) with \(t^a>D\). To compute the \(t^a\)-power map on \(H_*(B_R;\F_t)\), apply the iterated coproduct followed by the iterated product of this commutative \(H\)-space. In positive degree \(q\le D\), group the summands of the iterated coproduct according to the subset of positions in which the tensor factors have positive degree. Each subset has size \(1\le b\le q\). For a given size the resulting contributions after iterated multiplication agree by the counit identities and graded commutativity and cocommutativity (remove the degree-zero units). Their sum is multiplied by \(\binom{t^a}{b}=0\) in \(\F_t\) for \(0<b<t^a\). Thus the \(t^a\)-power map kills reduced mod-\(t\) homology in the range in question. By field-coefficient K\"unneth and duality, it kills \eqref{eq:relative} with \(M=\F_t\), since every relative summand has positive \(B_R\) degree. Induction through a composition series of a finite constant \(t\)-primary module, using the natural exact coefficient sequences, gives annihilation for those coefficients after taking a further power of the multiplier. Combine the primary parts of \(M\), multiplying their chosen multipliers. Multiplication maps of the parameter commute.
+
+\begin{lemma}[Perturbation over a common parametrized base]\label{lem:perturb}
+Consider either \(q=c_\ell:E_\ell\to B_\ell\) or \(q=(c\circ j)_A:S_A\to B_A\), and any map \(v:Z\to U\), where \(U\) is the corresponding source. There is an integer \(N>0\), a power of \(\ell\) in the former case and prime to every prime in \(J\) in the latter, such that for every \(u:Z\to B_R\) there is an actual \(v':Z\to U\) with
+\[
+                          qv'\simeq qv+Nu.
+\]
+In the completed case \(v'^*w_\ell=v^*w_\ell\) and \(v'^*\DD_\ell=v^*\DD_\ell\). The integer \(N\) can be replaced by any multiple with the indicated prime restriction.
+\end{lemma}
+
+\begin{proof}
+Form the actual pair \(D=Z\times B_R,\ D_0=Z\times\{0\}\), and the base map \(a(z,b)=qv(z)+b\). On \(D_0\) fix \(v\) as a specified lift. Use a fibration model and its relative Moore--Postnikov tower with \(U_{\le j/B_R}\) denoting the stage with fiber the \(j\)-type of the actual fiber of \(q\). Both base and fiber are simply connected and so are these stage totals; all coefficient systems for the next lift are constant. At each step, the relative obstruction to carrying the specified \(D_0\) lift and the given previous stage through a layer is in
+\[
+              H^{j+1}(D,D_0;\pi_j(\operatorname{hofib}(q))).
+\]
+The coefficient group is finite and its primes allowed in the given localization. Precompose by \(\mathrm{id}_Z\times[N_j]\) with the multiplier just established for this obstruction. This map fixes \(D_0\) pointwise. Pull back the previous partial lift by it; the next obstruction is the pullback of the original one, hence zero. Choose the next lift relative to the same specified \(D_0\) data. This uses naturality of obstruction classes for the actual relative lifting problem and preserves the lower lift under each indicated pullback.
+
+Repeating up through \(j_0=\max(d,3)\) gives a map
+\begin{equation}
+ V:D\longrightarrow U_{\le j_0/B_R},\qquad
+ qV(z,b)=qv(z)+Nb,\qquad V|_{D_0}=v_{\le j_0/B_R}
+ \label{eq:reldone}
+\end{equation}
+in fibration models, with \(N\) the product of the multipliers. Equalities here can be arranged by relative homotopy lifting, using the indicated homotopies over the base. Only finitely many stages were used even though the parameter space need not be finite-dimensional. For a map \(u:Z\to B_R\), restrict \eqref{eq:reldone} along its graph. The comparison \(U\to U_{\le j_0/B_R}\) has \(j_0\)-connected fiber, so this map from the \(d\)-complex lifts back to \(U\). Its characteristic map is \(qv+Nu\) as required.
+
+In the completed case the same connectivity implies that \(w_\ell\) and \(\DD_\ell\) descend uniquely as cohomology classes to \(U_{\le j_0/B_R}\), since their degrees are at most three. Because \(B_R\) is 3-connected, restriction \(D\to D_0\) in cohomology with these constant coefficients is an isomorphism in degrees two and three, with inverse given by projection to \(Z\). The pullbacks by \(V\) are therefore the projection pullbacks of the two original classes of \(v\). Their restrictions to every graph and then the full lift are those same classes. This proves exact preservation of both, not just congruence. Finally a permitted multiple of \(N\) is obtained by taking a corresponding multiple of \(u\).
+\end{proof}
+
+In particular all characteristic-coordinate tuples in a sufficiently small primary congruence neighborhood of an already existing completed map are realizable in the same degree and with the same two low classes. No unrestricted realization of arbitrary initial characteristic tuples is inferred.
+
+\section{Assembling the actual fibers}
+
+The finite homotopy fiber \(F\) of \eqref{eq:coords} here means a space all of whose homotopy groups are finite, not necessarily a finite CW complex. For a finite prime set \(J\), the natural map
+\begin{equation}
+                         F\longrightarrow
+            \left(\prod_{\ell\in J}F_\ell\right)\times F_A
+ \label{eq:split}
+\end{equation}
+is a weak equivalence. On each homotopy group this is exactly decomposition of a finite abelian group into the primary parts at primes in \(J\) and its complementary parts. All spaces are simply connected. Only a finite product occurs, independently of possible variation of the prime support in higher homotopy groups.
+
+For any \emph{actual} map \(b:Z\to B\), form the homotopy pullback fibrations over \(Z\)
+\[
+ H=b^*E,\qquad H_\ell=b_\ell^*E_\ell,\qquad H_A=b_A^*E_A,
+\]
+where \(b_\ell\) and \(b_A\) denote composition with the coefficient localization maps on \(B\), not a localization of the domain \(Z\). The maps in Section 2 naturally give
+\begin{equation}
+                  H\longrightarrow
+                \left(\prod_{Z,\ell\in J}H_\ell\right)\times_Z H_A .
+ \label{eq:patch}
+\end{equation}
+This map is \eqref{eq:split} on each homotopy fiber, hence a weak equivalence over \(Z\). Using fibrant models it induces a weak equivalence of derived section spaces. Thus sections of these local pullbacks over the \emph{same} actual \(b\) give a section of \(H\) up to homotopy over \(Z\). This includes the specified homotopies making the chosen local maps lifts of \(b_\ell,b_A\), respectively. The conclusion is not that arbitrary selected maps into different completed spaces already have compatible characteristic coordinates. The method avoids having to rationalize any infinite product in an arithmetic-square argument.
+
+\section{Proof of the local-to-global theorem}\label{sec:glue}
+
+Necessity in Theorem~\ref{thm:local} follows by functorial completion. The case \(k=1\) is trivial, since the local tests require the prescribed torsion class to be zero. Otherwise take a finite set \(J\) supporting the required classes, and choose the specified \(v_\ell\) for each \(\ell\in J\) (if the set is empty the zero class is trivially realized). Lemma~\ref{lem:perturb} gives \(N_\ell=\ell^{r_\ell}\) so that all tuples differing from \(c_\ell v_\ell\) by an \(N_\ell\) multiple occur for maps into \(E_\ell\) retaining both of its low classes. Enlarge \(r_\ell\) if desired for any prescribed finite congruence precision.
+
+Apply the other half of Lemma~\ref{lem:perturb} to \((c\circ j)_A:S_A\to B_A\) with constant initial map. Obtain an integer \(N_A\) prime to every prime in \(J\) such that all coordinate tuples divisible by \(N_A\) occur for actual \(S_A\) maps. Their compositions into \(E_A\) have both local classes zero. The choice of \(S_A\), rather than just an arbitrary \(E_A\)-lift, ensures that no unwanted complementary-primary lifting class is introduced.
+
+Set \(L=\prod_{i=2}^k H^{2i}(Z;\Z)\), a finitely generated abelian group. Since the CW complex is finite, flat coefficient change identifies the corresponding characteristic modules with \(L\otimes\Z_\ell\) and \(L\otimes A\). We can find one integral tuple \(b\in L\) satisfying
+\begin{equation}
+ b\in N_A L,\qquad
+ b\otimes1\equiv c_\ell v_\ell\pmod{\ell^{r_\ell}(L\otimes\Z_\ell)}
+                 \quad(\ell\in J).
+ \label{eq:crt}
+\end{equation}
+In fact \(N_A\) is a unit at every indicated \(\ell\), and
+\((L\otimes\Z_\ell)/\ell^{r_\ell}\cong L/\ell^{r_\ell}L\).
+The Chinese remainder theorem gives simultaneous surjectivity of \(L\) to these residue modules, including torsion summands. Choose \(a\in L\) lifting the residues scaled by \(N_A^{-1}\), and set \(b=N_A a\). The displayed differences are genuine multiples in the full coordinate modules, not just on their free parts.
+
+Represent \(b\) by an actual map to \(B\). By Lemma~\ref{lem:perturb} and \eqref{eq:crt}, obtain \(v'_\ell:Z\to E_\ell\) with characteristic map homotopic to \(b_\ell\) and unchanged \(w_\ell,\DD_\ell\). Obtain \(v'_A:Z\to S_A\) with \((c\circ j)_A v'_A\simeq b_A\); use its composition into \(E_A\). These maps with the associated homotopies are sections on the right of \eqref{eq:patch}. Applying that comparison gives an actual \(g:Z\to E\) whose localized maps are homotopic to those chosen local maps.
+
+For the first assertion, coefficient-primary decomposition gives an isomorphism
+\[
+ H^2(Z;\Z/k)\cong
+    \left(\prod_{\ell\in J}H^2(Z;\Z/\ell^{v_\ell(k)})\right)
+     \oplus H^2(Z;(\Z/k)\otimes A).
+\]
+The actual class \(g^*w\) has exactly the indicated primary components of \(\xi\) and zero complementary part, so is \(\xi\). For the second assertion both \(g^*\DD\) and \(\gamma\) are torsion. For each \(\ell\) the coefficient map into \(H^3(Z;\Z_\ell)\) is injective on \(\ell\)-primary torsion and kills other torsion; this follows from finite cellular cochains and flat coefficient change. The coefficient map into \(H^3(Z;A)\) preserves the torsion at primes outside \(J\) and kills the \(J\)-primary part. Therefore equality of all indicated components, including the zero complementary component, gives \(g^*\DD=\gamma\) integrally. This proves exact-degree existence, with the stated preservation of classes and coordinate residues.
+
+\section{Ordinary retained bundles in arbitrary finite dimensions}
+
+We now return to a finite \(p\)-group extension
+\[
+             1\longrightarrow C\longrightarrow G_0
+                       \longrightarrow P_0\longrightarrow1
+\]
+and a finite connected CW complex \(Y\) equipped with \(f:Y\to BP_0\) surjective on fundamental groups. As in \cite{Projective,Brauer}, write \(X=Y\times^h_{BP_0}BG_0\simeq\widetilde Y//G_0\), where \(\widetilde Y\) is the actual principal \(P_0\)-cover with action of \(G_0\) through \(P_0\). An ordinary bundle on \(X\) need not have arisen from a genuine equivariant bundle on \(\widetilde Y\). Fix a fusion-invariant unitary representation \(\rho:C\to U(r)\) as retained type. For each orbit of present irreducible types, a chosen representative \(\sigma\) has multiplicity \(k_\sigma\), inertia subgroup \(P_\sigma\), cover \(Y_\sigma\), and scalar-intertwiner class
+\(\beta_\sigma\in H^3(Y_\sigma;\Z)\) as defined in \cite[Section 1]{Projective}. This last class has \(p\)-power order because it is pulled back from the finite \(p\)-group inertia.
+
+\begin{theorem}[Ordinary unitary existence]\label{thm:unitary}
+The following conditions are equivalent for any such finite CW base, without a bound on its finite dimension:
+\begin{enumerate}
+\item there is an ordinary unitary bundle on \(X\) with retained type \(\rho\);
+\item for each present inertia representative there is a map
+ \(Y_\sigma\to(BPU(k_\sigma))_p\) whose completed Dixmier--Douady class is the image of \(-\beta_\sigma\);
+\item for each such representative there is an actual \(PU(k_\sigma)\)-bundle on \(Y_\sigma\) with integral Dixmier--Douady class \(-\beta_\sigma\);
+\item there is a genuine \(G_0\)-equivariant unitary bundle on \(\widetilde Y\) of the given type.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Theorem 1 of \cite{Projective} gives the necessity of the completed multiplicity condition from the ordinary Borel source, using the all-depth completed transporter comparison and the actual homomorphism of multiplicity groups. It does not presume genuine equivariant structure. Theorem~\ref{thm:local}, applied separately to each finite inertia cover at its exact \(k_\sigma\), now proves the actual projective multiplicity condition. Its class is \(p\)-primary, so only the \(p\)-completed condition is needed. The actual Baer-sum reconstruction of \cite[Section 3.1]{Projective} cancels the scalar class on each inertia cover, after which induction and direct sum give one actual equivariant bundle on \(\widetilde Y\) with the desired type. Such a bundle defines an ordinary bundle on \(X\).
+\end{proof}
+
+This removes the dimension-five bound for the \emph{existence} conclusion of the earlier integral promotion lemma. It does not extend the explicit degree-two plus degree-five tests beyond the range in which the ordinary Postnikov argument proves their sufficiency. Nor does it say that the original ordinary bundle admits an equivariant structure, instead of the existence of a possibly different genuine bundle with the same retained type. Determinant-one constraints for an arbitrary nonscalar type and configuration obstructions remain separate questions here.
+
+\section{A full central scalar determinant-one criterion}
+
+In a special scalar case the stronger degree-two statement in Theorem~\ref{thm:local} gives an actual determinant-one reconstruction. Suppose \(C\) is central cyclic in the finite extension above and
+\(\rho(c)=\chi(c)I_k\) is a prescribed faithful scalar determinant-one type, so \(\chi:C\to\mu_k\) is faithful. Let \(e\in H^2(P_0;C)\) be the actual central extension class and put
+\[
+                         \xi=f^*\chi_*e\in H^2(Y;\Z/k),
+\]
+where the finite center of \(SU(k)\) is identified with \(\Z/k\).
+
+\begin{theorem}[Scalar determinant-one existence]\label{thm:scalar}
+For every finite CW base \(Y\) as above, existence of an ordinary \(SU(k)\)-bundle on \(X\) of this scalar type is equivalent to existence of an actual projective unitary bundle of degree \(k\) on \(Y\) with full \(SU(k)\)-lifting class \(w=\xi\), and is also equivalent to existence of a map \(Y\to(BPU(k))_p\) with \(w_p=\xi_p\). In the affirmative case there is a genuine equivariant determinant-one bundle on \(\widetilde Y\) of the prescribed type. If \(C\ne1\), \(k\ge2\), and the nonempty labels are \(C\)-free, this gives an actual separator on \(X\) whenever \(\dim Y\le2k-1\).
+\end{theorem}
+
+\begin{proof}
+The actual transporter group of the scalar type is
+\[
+ E^{SU}=(G_0\times SU(k))/\{(c,\chi(c)I_k):c\in C\}.
+\]
+It maps to \(P_0\times PU(k)\) by projection onto both factors. This is an actual central \(\mu_k\)-extension, with class
+\begin{equation}
+       w-\chi_*e\in H^2(BP_0\times BPU(k);\Z/k).
+ \label{eq:scalar}
+\end{equation}
+Indeed choosing lifts \(g_q\) of \(q\in P_0\) gives \(g_qg_{q'}=c(q,q')g_{qq'}\). Correcting the actual product by the graph element introduces the scalar \(\chi(c(q,q'))^{-1}\) in the second factor. The \(SU(k)\)-lift of the projective factor already has positive extension class \(w\). This is precisely the central Baer-difference mechanism of \cite[Section 6.1]{Projective}, including its sign. The class \eqref{eq:scalar} pulls back to a nullhomotopic map on \(BE^{SU}\) into \(K(\Z/k,2)\).
+
+For an arbitrary ordinary \(SU(k)\)-bundle of the given retained scalar type on \(X\), the completed transporter comparison of \cite[Theorem 1 and Section 2]{Projective} gives an actual map of spaces \(Y\to(BE^{SU})_p\) over \(f\) up to compatible homotopy. Compose with the completed projection to \((BPU(k))_p\). Completing the entire integral nullhomotopy of \eqref{eq:scalar}, and using that \(BP_0\) is already complete, proves that its full \(w_p\) class equals the coefficient image of \(f^*\chi_*e\). Crucially this retains the degree-two class itself, not merely its degree-three Bockstein. As \(\xi\) is \(p\)-primary (the class \(e\) has coefficients in \(C\)), Theorem~\ref{thm:local} gives an actual projective bundle with \(w=\xi\). Conversely such an actual bundle completes to the required class.
+
+Combine this actual projective bundle with \(f\). Its obstruction \eqref{eq:scalar} to lifting to \(BE^{SU}\) is zero. The classifying central extension fibration has fiber \(B\mu_k=K(\Z/k,1)\), so this is its only obstruction in any dimension. An actual transporter lift follows. Its graph pullback yields a genuine equivariant \(SU(k)\)-bundle of the prescribed type on \(\widetilde Y\), hence an ordinary bundle. No determinant line has been adjoined.
+
+For the geometric clause, the strict \(C\)-equivariant configuration complement in one \(\C^k\) for each retained orbit is \((2k-2)\)-connected: every within-orbit collision is a fixed vector of a nontrivial scalar, hence zero, and a collision across orbits imposes \(k\) independent complex equations. The actual transporter acts by permuting labels and applying the matrix, with graph elements acting trivially. A section of the associated configuration fibration of the chosen actual transporter lift exists by this connectivity when \(\dim Y\le2k-1\). Its graph pullback is an actual separator on \(X\). Above that connectivity range the statement concerns existence of the bundle, not of a separating configuration.
+\end{proof}
+
+\section{Prior results and limitations}
+
+Classical rational approximation and torsion lifting methods underlie our argument. The corrected absolute characteristic realization lemma of Belegradek--Kapovitch \cite[Lemma B.1]{BKcurv}, their relative characteristic realization on products with tori \cite[Theorem 4.5]{BKtorus}, and Hanke--Quast \cite[Lemma 4]{HQ} provide direct antecedents of the effacement mechanism. The relevant completion and localization tools are classical \cite{BK,Sullivan}; related integral-to-rational mapping-class questions are studied in \cite{SullivanInf,MW}. The relative power-map idea itself is not a novelty claim.
+
+In the topological period--index literature, Antieau--Williams \cite[Theorem 3.1 and Corollary 3.2]{AWK} show equality of the prime support of period and index for finite complexes. Their more general theorem \cite[Theorem 6]{AWPrimes} establishes existence of an actual Azumaya representative having only prime divisors of its period. That assertion allows changing degrees, and does not give the fixed-degree completed realization criterion above. Their work on the Postnikov obstructions of \(BPU(k)\) \cite{AW} supplies the low characteristic-class and obstruction formulas used in \cite{Projective}. The present proof combines relative scaling with a common \emph{integral} coordinate map and the decomposition of its finite homotopy fiber, retaining the full degree-two lifting class as well as the integral twisting class at the exact requested degree.
+
+We use this mechanism to strengthen the ordinary-source projective multiplicity bridge, and to solve the stated scalar determinant-one existence problem. We neither claim a new operation computing period or index nor infer that every prescribed completed map is integral. Finite CW dimension and finite generation of the characteristic cohomology tuples are used in the construction. We have not established an unrestricted infinite-base promotion, a general arbitrary-type determinant-one sufficiency theorem, or arbitrary-dimensional and arbitrary-label configuration sufficiency from this result alone.
+
+\begin{thebibliography}{99}
+\footnotesize
+\setlength{\itemsep}{0pt}
+\bibitem{Projective} \href{https://github.com/JA20261201/MATH/blob/1c8b6ded7c0880001c2b6dbecafe00bb81e0adcf/publications/2027-01-01/geometry/ProjectiveMultiplicityBridge.pdf}{Projective multiplicity obstructions and the fifth-dimensional separation jump}, companion manuscript.
+\bibitem{Brauer} \href{https://github.com/JA20261201/MATH/blob/6e7cf2f48ae93360e5ab9e4dbe0f8d0f8994de46/publications/2027-01-01/geometry/OrbitwiseBrauerSeparation.pdf}{Orbitwise Brauer periods and determinant transfer in low-dimensional cover separation}, companion manuscript.
+\bibitem{Hatcher} A.~Hatcher, \emph{Vector Bundles \& K-Theory}, version 2.2 (2017), Section 3.1, \href{https://pi.math.cornell.edu/~hatcher/VBKT/VB.pdf}{author's notes}.
+\bibitem{BK} A.~K. Bousfield and D.~M. Kan, \emph{Homotopy Limits, Completions and Localizations}, Lecture Notes in Mathematics \textbf{304}, Springer, 1972, \href{https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/bk-yellow.pdf#page=67}{Chapter II, Lemma 5.1}, and \href{https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/bk-yellow.pdf#page=188}{Chapter VI, Proposition 5.1 and Example 5.2}.
+\bibitem{Sullivan} D.~Sullivan, Genetics of homotopy theory and the Adams conjecture, \emph{Ann. of Math.} \textbf{100} (1974), 1--79, Section 2, Theorems 2.1 and 2.3, \href{https://www.math.stonybrook.edu/~dennis/publications/PDF/DS-pub-0014.pdf#page=20}{author's scan}.
+\bibitem{BKtorus} I.~Belegradek and V.~Kapovitch, Topological obstructions to nonnegative curvature, \emph{Math. Ann.} \textbf{320} (2001), 167--190, \href{https://arxiv.org/abs/math/0001125v1}{arXiv:math/0001125v1}, Theorem 4.5 and Remark 4.6.
+\bibitem{BKcurv} I.~Belegradek and V.~Kapovitch, Obstructions to nonnegative curvature and rational homotopy theory, \emph{J. Amer. Math. Soc.} \textbf{16} (2003), 259--284, \href{https://doi.org/10.1090/S0894-0347-02-00418-6}{DOI 10.1090/S0894-0347-02-00418-6}, corrected proof of Lemma B.1 in \href{https://arxiv.org/abs/math/0007007v4}{arXiv:math/0007007v4} (2017), pp.~25--27.
+\bibitem{HQ} B.~Hanke and P.~Quast, \(\Gamma\)-structures and symmetric spaces, \emph{Algebr. Geom. Topol.} \textbf{18} (2018), 877--895, \href{https://doi.org/10.2140/agt.2018.18.877}{DOI 10.2140/agt.2018.18.877}; \href{https://arxiv.org/abs/1602.06753}{arXiv:1602.06753}, Lemma 4.
+\bibitem{SullivanInf} D.~Sullivan, Infinitesimal computations in topology, \emph{Publ. Math. IH\'ES} \textbf{47} (1977), 269--331, \href{https://www.numdam.org/item/PMIHES_1977__47__269_0.pdf#page=40}{Theorem 10.2}.
+\bibitem{MW} F.~Manin and S.~Weinberger, Integral and rational mapping classes, \emph{Duke Math. J.} \textbf{169} (2020), 1943--1969, \href{https://arxiv.org/abs/1802.05784v2}{arXiv:1802.05784v2}.
+\bibitem{AWK} B.~Antieau and B.~Williams, The period-index problem for twisted topological \(K\)-theory, \emph{Geom. Topol.} \textbf{18} (2014), 1115--1148, \href{https://arxiv.org/abs/1104.4654}{arXiv:1104.4654}, Theorem 3.1 and Corollary 3.2.
+\bibitem{AWPrimes} B.~Antieau and B.~Williams, The prime divisors of the period and index of a Brauer class, \emph{J. Pure Appl. Algebra} \textbf{219} (2015), 2218--2224, \href{https://doi.org/10.1016/j.jpaa.2014.07.032}{DOI 10.1016/j.jpaa.2014.07.032}; \href{https://arxiv.org/abs/1403.3770v2}{arXiv:1403.3770v2}, Theorem 6.
+\bibitem{AW} B.~Antieau and B.~Williams, The topological period-index problem over 6-complexes, \emph{J. Topol.} \textbf{7} (2014), 617--640, \href{https://arxiv.org/abs/1208.4430v3}{arXiv:1208.4430v3}, Lemma 4.2 and Section 4.
+\end{thebibliography}
+\end{document}
