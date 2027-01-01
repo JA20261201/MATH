@@ -1,0 +1,954 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1.08in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\PGL}{PGL}
+\DeclareMathOperator{\Out}{Out}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Spec}{Spec}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Ql}{\overline{\Q}_\ell}
+\setlength{\emergencystretch}{2em}
+\title{Weak Artin divisors and saturation under permutations\\
+of simple monodromy factors}
+\author{}\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give an exact finite criterion for the weak Artin
+divisors of a Lie-irreducible \(\ell\)-adic
+representation, in terms of the zero-restricted-weight
+spaces of its disconnected projective monodromy.
+For permutation components without closing diagram
+twists, the criterion simplifies completely:
+after scalar normalization, the weak Artin divisors
+are all representations of the projective component
+group of dimension at most the multiplicity of zero
+weight on the connected derived group.
+The proof counts tensor words of full cyclic period
+using an inequality for root multiplicities.
+For general diagram components an exact
+multiplicity formula is given by finite Fourier
+inversion of restricted twining characters and
+tensor-cycle traces. Examples in type \(A_2\) show
+that a description by dimension alone does not
+hold in general, even for a nontrivial permutation
+cycle.
+\end{abstract}
+\noindent{\small\itshape AI-led research draft; not human peer reviewed.}
+
+\section{Statement and normalization}
+
+Let \(K\) be a number field, let \(k=\Ql\), and
+let \(V\) be a nonzero continuous Galois
+representation over a finite extension of
+\(\Q_\ell\) in \(k\), unramified outside a finite
+set of places. We say \(V\) is Lie-irreducible
+if its restriction to every finite extension of
+\(K\) is absolutely irreducible. For two finitely
+ramified representations we use weak divisibility
+\(U\mid_w V\) in the sense that
+\[
+ \det(X-U(\operatorname{Frob}_v))
+       \mid \det(X-V(\operatorname{Frob}_v))
+\]
+on a set of common unramified places of
+Dirichlet density one. An Artin representation
+has finite image.
+
+B\"ockle and Hui~\cite{BH} developed weak abelian
+divisibility and its algebraic criteria, including
+a zero-weight multiplicity description in
+Proposition~2.9 and Corollary~2.10 under
+projective-connectedness conditions on the
+irreducible blocks. We consider arbitrary
+disconnected monodromy for a single
+Lie-irreducible representation, and allow
+nonabelian Artin divisors.
+
+Let \(H\subset\GL(V)\) be the algebraic monodromy
+group over \(k\), \(D=(H^\circ)^{\rm der}\), and
+let \(P\) be the image of \(H\) in \(\PGL(V)\).
+The projective component group is
+\(\Gamma=P/P^\circ\), regarded as a finite group.
+Assume \(V\) has weight zero as a \(D\)-module.
+The companion rank-one result~\cite{Lines}
+shows that \(D\) is adjoint, and that a choice of
+pinning gives
+\[
+       P=D\rtimes\Gamma,\qquad
+       \Gamma\subset\Out(D).
+\]
+The action of \(\Gamma\) preserves the highest
+weight of \(V\). Denote by
+\[
+       S:D\rtimes\Gamma\longrightarrow\GL(V)
+\]
+the extension of the irreducible \(D\)-module
+normalized by fixing a nonzero highest weight
+vector under the pinned diagram group.
+There is an algebraic scalar character
+\(\kappa:H\to\mathbb G_m\) with
+\(h=\kappa(h)S(p(h))\), where \(p:H\to P\).
+By composition, \(S\) and \(\kappa\) will also
+denote the corresponding Galois representations.
+They are finitely ramified, since they are
+algebraic representations of \(H\).
+The normalization is reviewed below.
+
+Fix the maximal torus \(T\) of the pinning and
+put \(c=\dim V^T\). For \(\gamma\in\Gamma\),
+let
+\[
+ T_\gamma=(T^\gamma)^\circ,\quad
+ Z_\gamma=V^{T_\gamma},\quad
+ C_\gamma=S(1,\gamma),\quad m_\gamma=\ord(\gamma).
+\]
+For each \(\zeta\in\mu_{m_\gamma}\), the group
+of \(m_\gamma\)-th roots of unity, put
+\[
+ M_\gamma(\zeta)=
+    \dim\ker\bigl(C_\gamma-\zeta I\mid Z_\gamma\bigr).
+       \tag{1}\label{eq:M}
+\]
+Here the zero weight for \(T_\gamma\) is a
+\emph{restricted} weight, not necessarily a
+zero weight for all of \(T\).
+
+\begin{theorem}\label{thm:criterion}
+Suppose \(V\) is Lie-irreducible and \(D\) has
+zero weight on \(V\). Then the weak Artin
+divisors of \(S\) are exactly the Artin
+representations \(U\) which factor through
+\(\Gamma\) and satisfy
+\[
+ \dim\ker\bigl(U(\gamma)-\zeta I\bigr)
+       \ \le\ M_\gamma(\zeta)
+ \qquad
+ (\gamma\in\Gamma,\ \zeta\in\mu_{m_\gamma}).
+       \tag{2}\label{eq:criterion}
+\]
+One needs only one representative of each
+conjugacy class of \(\Gamma\).
+In particular \(\dim U\le c\).
+If \(H^\circ\) has zero weight on \(V\), then
+\(\kappa\) has finite order and the weak Artin
+divisors of \(V\) are exactly the twists
+\(\kappa\otimes U\) in this description.
+Otherwise \(V\) has no nonzero weak Artin
+divisor.
+\end{theorem}
+
+Thus there is a finite system of inequalities
+for all multiplicities of irreducible
+\(\Gamma\)-representations in \(U\).
+The main result is a dimension-only
+characterization under a structural restriction
+on the component action.
+
+Write \(D=\prod_i D_i\) as a product of its
+adjoint simple factors. A pinned automorphism
+permutes these factors and acts on each by a
+pinned isomorphism. On a cycle of factors, the
+composition of the pinned isomorphisms around
+that cycle is a diagram automorphism of
+the initial simple factor, called its
+closing automorphism. Its order is \(1,2\)
+or \(3\). We say the diagram action is
+\emph{permutation-only} if for every
+\(\gamma\in\Gamma\), every such closing
+automorphism is the identity.
+Equivalently the stabilizer of any simple
+factor acts trivially on its pinned diagram.
+Indeed along each orbit of factors choose
+identifications with a representative using
+pinned maps supplied by group elements.
+The stabilizer condition makes every map
+between the factors identity in these
+identifications. In particular ordinary
+permutations of copies of identical pinned
+simple factors satisfy the condition.
+
+\begin{theorem}[Permutation saturation]\label{thm:saturation}
+Under the hypotheses of Theorem~\ref{thm:criterion},
+if the diagram action is permutation-only, then
+\[
+                 M_\gamma(\zeta)\ge c
+       \quad
+       (\gamma\in\Gamma,\ \zeta\in\mu_{m_\gamma}).
+       \tag{3}\label{eq:saturation}
+\]
+Consequently the weak Artin divisors of \(S\)
+are exactly all \(\Gamma\)-representations of
+dimension at most \(c\). When \(\kappa\) is
+finite the weak Artin divisors of \(V\) are
+precisely their twists by \(\kappa\).
+\end{theorem}
+
+The criterion also makes sense when \(\kappa\)
+has infinite order: it characterizes weak
+divisors of \(V\) of the form \(\kappa\otimes U\)
+with \(U\) Artin, not untwisted Artin divisors
+in that case. If \(D\) lacks weight zero, the
+connected component test already excludes
+nonzero weak Artin divisors.
+We do not need purity, de Rham conditions,
+automorphy or a compatible family; everything
+here is at a single coefficient place.
+
+\section{The exact component criterion}
+
+We recall the scalar normalization. The group
+\(H^\circ\) acts irreducibly by Lie-irreducibility;
+faithfulness then makes its unipotent radical
+trivial. Its connected center acts by scalars,
+so \(D\) also acts irreducibly. A central
+element of \(D\) is scalar by Schur's lemma,
+and fixes the zero-weight space, hence is
+the identity. Thus \(D\) is adjoint. Conversely,
+an irreducible module of an adjoint simple
+group has zero weight in characteristic zero
+by the highest-weight root-lattice criterion
+(\cite{ZS}, Lemma~13), and the same holds
+for products.
+
+The projective connected group identifies with
+\(D\). Conjugation on \(D\) defines an
+injection from \(P\) to \(\Aut(D)\):
+an element centralizing \(D\) projectively
+has commutators with lifts in the scalar
+intersection of \(D\), which is trivial;
+Schur's lemma then makes the lift itself
+scalar. Since \(P\) contains the inner group
+\(D\), the pinned splitting of
+\(\Aut(D)=D\rtimes\Out(D)\) identifies
+the image with \(D\rtimes\Gamma\).
+For each pinned automorphism preserving
+the highest weight, its unique intertwiner
+fixing a chosen highest weight vector is
+multiplicative in the automorphism. This
+defines the representation \(S\).
+The quotient of the two matrices \(h\) and
+\(S(p(h))\) commutes with \(D\), hence is
+an algebraic scalar character \(\kappa(h)\).
+In particular \(\kappa(aI)=a\).
+This includes the rank-one case
+\(D=1\), \(\Gamma=1\). For the stronger
+rank-one spectral theorem with arbitrary
+diagram action, see \cite{Lines}.
+
+Weak divisibility of continuous representations
+as above is equivalent to divisibility at
+all group elements: the failure of polynomial
+divisibility is open and conjugation-invariant
+in the joint compact image; if nonempty
+it contains a conjugacy class in a finite
+quotient's inverse image, contradicting
+density one by Chebotarev.
+Polynomial remainder coefficients show that
+divisibility of monic polynomials is also
+a Zariski closed condition on the joint
+algebraic envelope. This is the
+all-elements principle of \cite{BH},
+Proposition~2.4.
+
+Let \(U\) be a weak Artin divisor of an
+actual representation with algebraic envelope
+\(J\). In the joint algebraic envelope of
+these representations, an element in the
+kernel of projection to \(J\) acts on
+\(U\) with all eigenvalues \(1\).
+As \(U\) has finite image and characteristic
+is zero, this element acts as the identity
+on \(U\). The projection is a surjection
+with trivial kernel, hence an isomorphism
+of algebraic groups in characteristic zero.
+Thus \(U\) factors algebraically through
+\(J\), and is trivial on \(J^\circ\).
+In particular a weak Artin divisor of \(S\)
+must factor through \(\Gamma\).
+The representation \(S\) indeed has
+algebraic envelope \(S(P)\) isomorphic to
+\(P\), since the composition of \(S\) with
+projectivization is the given inclusion of
+\(P\).
+
+For the original \(V\), the same
+argument on \(H^\circ\), where \(U\) acts
+trivially, forces \(\dim U\) to be at
+most the zero-weight multiplicity there.
+If \(H^\circ\) has zero weight, then
+its connected scalar center is trivial,
+so \(H^\circ=D\) and \(\kappa\) is finite.
+Conversely \(\kappa\) is finite only if
+the connected scalar subgroup is trivial,
+which gives \(H^\circ=D\) with zero
+weight. On every scalar \(aI\in H\),
+a weak Artin divisor \(U\) of \(V\)
+must act with eigenvalues all equal
+to \(a\), so acts as \(aI_U\) by
+semisimplicity. Thus when \(\kappa\)
+is finite, \(U\otimes\kappa^{-1}\)
+descends to a finite-image representation
+of \(P\), hence of \(\Gamma\).
+Conversely twisting the polynomial
+divisibility for \(S\) by \(\kappa\)
+gives the corresponding one for \(V\).
+
+\begin{lemma}\label{lem:generic}
+For each fixed \(\gamma\) and
+\(\zeta\in\mu_{m_\gamma}\),
+the integer \(M_\gamma(\zeta)\) in
+\eqref{eq:M} is the minimum multiplicity
+of the eigenvalue \(\zeta\) in
+\(S(h,\gamma)\), \(h\in D\), attained on
+a Zariski open dense subset of \(D\gamma\).
+\end{lemma}
+
+\begin{proof}
+The operator \(C_\gamma\) commutes with
+\(T_\gamma\) and is of finite order.
+The restricted weight decomposition for
+\(T_\gamma\) is \(C_\gamma\)-stable.
+On a space of nonzero restricted weight
+\(\lambda\), the eigenvalues of \(S(z,\gamma)\)
+for \(z\in T_\gamma\) are the eigenvalues
+of \(C_\gamma\) there multiplied by
+\(\lambda(z)\). For generic \(z\),
+none of these is any \(m_\gamma\)-th root
+of unity. On \(Z_\gamma\) the operator
+is \(C_\gamma\) itself. Thus all the
+specified multiplicities are exactly
+\eqref{eq:M} on a nonempty open subset
+of \(T_\gamma\gamma\).
+
+The conjugates by \(D\) of this subset
+are dense in the component.
+Indeed the twisted conjugation map
+\[
+       D\times T_\gamma\longrightarrow D\gamma,\qquad
+       (x,z)\longmapsto xz\gamma(x)^{-1}\gamma
+\]
+is dominant. For generic \(z\),
+\(\Ad(z)\gamma\) has no fixed space
+on any root orbit: the average of the
+orbit's roots is nonzero, because roots
+in the orbit are all positive or all
+negative. Thus their common restricted
+character on \(T_\gamma\) is nontrivial.
+The operator is semisimple, being the
+product of commuting semisimple operators.
+On the Cartan algebra the fixed subspace
+is \(\operatorname{Lie}T_\gamma\).
+Consequently the image of
+\(1-\Ad(z)\gamma\) together with this
+fixed subspace spans \(\operatorname{Lie}D\);
+these are the differential directions of
+the displayed map at \((1,z)\).
+This proves dominance, for products of
+simple factors as well as a single factor.
+The same holds after restricting \(z\)
+to the indicated nonempty open subset.
+
+For a fixed \(\zeta\), having eigenvalue
+multiplicity at least \(M_\gamma(\zeta)\)
+is the closed condition of divisibility
+by \((X-\zeta)^{M_\gamma(\zeta)}\).
+It therefore holds throughout the component.
+The exact multiplicity is attained by
+the generic \(z\) already exhibited.
+The further condition that the
+multiplicity is larger is closed,
+proving the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:criterion}]
+We have shown that a weak Artin divisor
+of \(S\) factors through \(\Gamma\).
+On \(D\gamma\) it has precisely the
+eigenvalues of \(U(\gamma)\), hence
+all in \(\mu_{m_\gamma}\).
+By Lemma~\ref{lem:generic}, polynomial
+divisibility on every element of this
+component holds if and only if
+\eqref{eq:criterion} holds there.
+This proves necessity and sufficiency
+using the all-elements principle.
+For the identity component, \(T_1=T\)
+and \(C_1=1\), so the inequality is
+exactly \(\dim U\le c\).
+The assertions on the original \(V\)
+follow from scalar normalization as above.
+\end{proof}
+
+For example, writing the proposed Artin
+divisor as \(U=\bigoplus_a n_a A_a\)
+using the irreducible representations
+\(A_a\) of \(\Gamma\), the entire
+family is described by the nonnegative
+integral vectors \((n_a)\) satisfying
+\[
+ \sum_a n_a\dim\ker(A_a(\gamma)-\zeta I)
+                 \le M_\gamma(\zeta).
+       \tag{4}\label{eq:polytope}
+\]
+The rank-one result in \cite{Lines}
+also gives \(M_\gamma(\zeta)\ge1\)
+for every \(\gamma,\zeta\); that says
+nothing on its own about higher
+multiplicities.
+
+\section{Full-period tensor words}
+
+We prove the uniform lower bound in
+Theorem~\ref{thm:saturation}.
+First consider one nontrivial irreducible
+module \(W\) of an adjoint simple group.
+Write \(b=\dim W_0\), the zero-weight
+multiplicity for a maximal torus, so
+\(b\ge1\). Let \(\Phi\) denote the root
+system, \(r\) its rank and \(h\) its
+Coxeter number. Write \(m_\alpha\) for
+the multiplicity of the root \(\alpha\)
+as a weight of \(W\), including
+\(m_\alpha=0\) when appropriate.
+
+\begin{lemma}\label{lem:rootcount}
+For \(W\) as above,
+\[
+            B:=\sum_{\alpha\in\Phi} m_\alpha m_{-\alpha}
+                  \ \ge\ b^2+b.
+       \tag{5}\label{eq:B}
+\]
+\end{lemma}
+
+\begin{proof}
+For the simple roots \(\alpha_1,\ldots,\alpha_r\),
+the simple raising operators give
+an injection
+\[
+  W_0\longrightarrow\bigoplus_{i=1}^r W_{\alpha_i},
+                 \qquad w\longmapsto(E_i w)_i .
+\]
+A nonzero vector in the kernel would
+be a highest weight vector of weight
+zero, incompatible with nontrivial
+irreducibility. Hence
+\(\sum_i m_{\alpha_i}\ge b\).
+
+The Weyl group acts transitively on the
+roots of each length, so the multiplicities
+are constant for each root length and
+\(m_{-\alpha}=m_\alpha\).
+The number of roots of a fixed length
+is \(h\) times the number of simple
+roots of that length. For clarity,
+in the simply laced types this is the
+usual total root count \(rh\).
+In each of \(B_r,C_r\) the two counts are
+\(2r\) and \(2r(r-1)\), corresponding
+to \(1\) and \(r-1\) simple roots;
+in \(F_4\) there are \(24\) roots of
+each length and two simple roots of each
+length; in \(G_2\) there are \(6\) and
+one respectively. These are the standard
+irreducible root-system counts.
+Thus
+\[
+                 B=h\sum_i m_{\alpha_i}^{\,2}.
+\]
+Since \(m_{\alpha_i}\) are nonnegative
+integers, their sum of squares is at
+least \(b\), and by Cauchy--Schwarz it
+is also at least \(b^2/r\).
+The Coxeter number satisfies \(h\ge r+1\).
+If \(b\le r\), then
+\(B\ge hb\ge b^2+b\).
+If \(b\ge r\), then
+\[
+      B\ge h b^2/r \ge b^2+b^2/r \ge b^2+b .
+\]
+This proves \eqref{eq:B}.
+\end{proof}
+
+For a cycle of \(t\) identical simple
+factors with identity closing diagram
+map, the normalized diagram action on
+\(W^{\otimes t}\) is the ordinary
+cyclic shift of tensor positions.
+Its connected fixed torus is the
+diagonal torus. The corresponding
+zero-restricted-weight space is spanned
+by tensor words whose weights sum to
+zero. Fix a weight basis of \(W\);
+each orbit of \(t\) different words
+under the shift spans the regular
+representation of the group \(C_t\).
+Thus each orbit of full period \(t\)
+in this weight space contributes
+every \(t\)-th root of unity once.
+
+\begin{lemma}\label{lem:count}
+For each \(t\ge1\), the multiplicity
+of every \(\zeta\in\mu_t\) in this
+zero-restricted-weight space is at
+least \(b^t\).
+\end{lemma}
+
+\begin{proof}
+For \(t=1\), the multiplicity is \(b\).
+For \(t=2\), the pairs of two
+distinct zero-weight basis labels give
+\(b(b-1)/2\) full-period orbits.
+The pairs of opposite root-weight
+basis labels give \(B/2\) more:
+each root pair is counted in both orders
+in the sum defining \(B\).
+The two collections of orbits are
+disjoint. By \eqref{eq:B} we have
+\[
+                 \frac{b(b-1)+B}{2}\ge b^2 ,
+\]
+which proves the assertion for \(t=2\).
+
+For \(t\ge3\), consider the words
+having exactly two nonzero-weight
+labels, of weights \(\alpha,-\alpha\)
+for a root \(\alpha\), and any
+zero-weight label in each remaining
+position. Their number is
+\[
+        \frac{t(t-1)}2\, B\, b^{t-2}.
+\]
+The factor \(1/2\) removes the two
+descriptions obtained by designating
+either one of the two nonzero-weight
+positions first. Every such word
+has full period \(t\), since its
+two nonzero weights are distinct
+and each occurs only once. Dividing
+by \(t\) gives
+\((t-1)B b^{t-2}/2\) disjoint regular
+orbits. For \(t\ge3\) this is at
+least \(b^t\) by \eqref{eq:B}.
+All of these words are in the
+zero-restricted-weight space, so
+the estimate follows.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:saturation}]
+Decompose \(V=\bigotimes_i W_i\) into
+the irreducible modules of the adjoint
+simple factors of \(D\). All factors
+are nontrivial by faithfulness,
+and all have zero weight. Write
+\(b_i\) for the corresponding
+multiplicities, so \(c=\prod_i b_i\).
+Fix \(\gamma\in\Gamma\); use its
+permutation cycles on the simple factors.
+By the hypothesis, after the transports
+of pinned identifications along a cycle,
+its normalized action is just cyclic
+shift of tensor positions, with no
+closing diagram map. The intertwiners
+all take highest weight vector to
+highest weight vector, so there is
+no extra scalar in the tensor action.
+The fixed torus on that cycle
+identifies with the diagonal torus
+of the representative factor. For a
+cycle of length \(t\) with zero-weight
+multiplicity \(b\) of the simple
+factor, Lemma~\ref{lem:count} gives
+each \(\zeta\in\mu_t\) with multiplicity
+at least \(b^t\).
+
+Across distinct cycles the fixed
+tori are independent, and the
+zero-restricted-weight space is the
+tensor product of their zero spaces.
+The product of the cyclic groups
+\(\mu_t\) for the various lengths
+is \(\mu_{m_\gamma}\), because
+\(m_\gamma\) is the least common
+multiple of the cycle lengths.
+For any prescribed \(\zeta\) in
+this product group, choose a
+factorization of \(\zeta\) into one
+element from each of the cycle groups.
+The tensor product of just those
+eigenspaces has dimension at
+least \(\prod b^t=c\).
+This proves \eqref{eq:saturation}.
+If there are no simple factors, then
+\(V\) has rank one, \(\Gamma\) is
+trivial and \(c=1\), with the
+same conclusion. The dimension-only
+classification follows from
+Theorem~\ref{thm:criterion}.
+\end{proof}
+
+The result is a structural description
+of an entire family, rather than a
+construction that increases its
+dimension by adding factors. In
+particular the dimension \(c\)
+is a property of the connected
+representation alone; no further
+independent block is required to
+obtain all the indicated Artin divisors.
+
+\section{Exact cycle multiplicities}
+
+For arbitrary diagram actions,
+equation \eqref{eq:M} is directly
+computable from finite character
+data. Finite Fourier inversion gives
+\[
+ M_\gamma(\zeta)=
+  \frac{1}{m_\gamma}\sum_{j=0}^{m_\gamma-1}
+       \zeta^{-j}\,
+       \tr(C_\gamma^j\mid Z_\gamma).
+       \tag{6}\label{eq:fourier}
+\]
+The trace here equals the constant
+coefficient of the Laurent character
+\[
+        z\longmapsto\tr S(z,\gamma^j),
+        \qquad z\in T_\gamma.
+       \tag{7}\label{eq:twining}
+\]
+In particular the torus for taking
+this coefficient is always
+\(T_\gamma\), not the possibly larger
+\(T_{\gamma^j}\).
+The twining characters appearing in
+\eqref{eq:twining} are classical:
+Jantzen's twining character formula,
+for example \cite{Hopper},
+Theorem~0.1 and equation~(1),
+identifies the trace of a normalized
+pinned automorphism on each invariant
+weight space with a weight multiplicity
+of the appropriate folded representation.
+Non-invariant weight orbits contribute
+zero to the trace. Restricting the
+weights to \(T_\gamma\) and taking
+the constant coefficient gives
+\eqref{eq:fourier}. We do not assert a
+new formula for twining characters
+themselves.
+
+The finite computation can also be
+carried out cycle by cycle. Fix
+a simple-factor cycle of length \(t\)
+whose closing pinned automorphism
+is \(\sigma\) of order \(d\).
+Write \(W\) for its representative
+module and \(A_\sigma\) for the
+highest-vector-normalized map.
+Transport along the pinned
+isomorphisms identifies the diagram
+action with the twisted shift
+\[
+ C=C_t(A_\sigma):\quad
+ w_1\otimes\cdots\otimes w_t
+        \longmapsto
+ A_\sigma w_t\otimes w_1\otimes\cdots\otimes w_{t-1}.
+\]
+The fixed torus is identified with
+the diagonal of
+\(T_0=(T_i^\sigma)^\circ\),
+where \(T_i\) is the pinned torus
+of the representative factor.
+For integers \(e\) define the Laurent
+character on \emph{this} torus
+\[
+                f_e(z)=\tr_W(z A_\sigma^e).
+\]
+Exponents \(e\) can be reduced
+modulo \(d\).
+
+\begin{proposition}\label{prop:cycle}
+For \(j\ge0\), put \(g=\gcd(t,j)\),
+with \(\gcd(t,0)=t\).
+The trace of \(C^j\) on the cycle's
+zero-restricted-weight space is
+\[
+             [0]\,f_{j/g}^{\,g},
+       \tag{8}\label{eq:trace}
+\]
+where \([0]\) extracts the constant
+coefficient on \(T_0\).
+Consequently the exact multiplicity
+of each \(\xi\in\mu_{td}\) there is
+\[
+ \frac1{td}\sum_{j=0}^{td-1}
+       \xi^{-j}[0]\,f_{j/g}^{\,g},
+              \qquad g=\gcd(t,j).
+       \tag{9}\label{eq:cyclicformula}
+\]
+\end{proposition}
+
+\begin{proof}
+The permutation by \(j\) positions
+has \(g\) cycles of length \(t/g\).
+The standard trace contraction
+around one permutation cycle
+multiplies the maps carried by
+the tensor positions and takes the
+trace on \(W\); this follows directly
+by summing the matrix coefficients
+in a tensor product basis.
+The maps \(z\) and \(A_\sigma\)
+commute on \(W\) for \(z\in T_0\).
+Around each of the \(g\) permutation
+cycles, \(j/g\) powers of the closing
+map are accumulated. Indeed \(t/g\)
+successive shifts by \(j\) advance
+by a total of \((j/g)t\) positions.
+Thus
+\[
+       \tr(z^{\otimes t}C^j)
+            = f_{j/g}\bigl(z^{t/g}\bigr)^g .
+\]
+Taking the constant coefficient
+extracts the trace on the zero
+restricted weight space. Since the
+character lattice of the connected
+torus \(T_0\) is torsion-free,
+substitution \(z\mapsto z^{t/g}\)
+does not change the constant
+coefficient. This proves
+\eqref{eq:trace}. The operator \(C\)
+satisfies \(C^t=A_\sigma^{\otimes t}\),
+so \(C^{td}=1\). Fourier inversion
+for this cyclic action gives
+\eqref{eq:cyclicformula}.
+\end{proof}
+
+In the permutation-only case, \(d=1\)
+and \(f_e=f\) is the ordinary character
+of \(W\) for every \(e\). The precise
+cycle multiplicity of \(\xi\in\mu_t\)
+is therefore simply
+\[
+          \frac1t\sum_{j=0}^{t-1}
+           \xi^{-j}[0]f^{\gcd(t,j)} .
+       \tag{10}\label{eq:ordinary}
+\]
+For an arbitrary decorated permutation,
+the fixed torus is the product of
+the respective cycle tori.
+The multiplicity vectors in
+\eqref{eq:cyclicformula} therefore
+combine by multiplicative convolution
+of their roots of unity, inside
+\(\mu_{m_\gamma}\), where \(m_\gamma\)
+is the least common multiple of the
+cycle orders \(td\).
+Equations \eqref{eq:polytope} and
+\eqref{eq:cyclicformula} give an
+exact finite description of the
+family with closing twists as well.
+For permutation-only monodromy,
+\eqref{eq:ordinary} uses only the
+ordinary formal characters of the
+simple factors and their permutation
+action, though the bound proved in
+Section~3 already suffices to
+characterize all weak Artin divisors.
+
+\section{Why closing twists matter}
+
+The following examples are
+characteristic-zero algebraic group
+examples of the multiplicity criterion.
+We do not assert that every such
+represented group is realizable
+as a geometric Galois monodromy group.
+
+\begin{remark}[The single-factor involution]
+Take \(D=\PGL_3\) with its adjoint
+module \(W=\mathfrak{sl}_3\), and let
+\(\Gamma=C_2\) act by the pinned graph
+involution \(\sigma\). On the connected
+fixed torus of \(\sigma\), denote the
+common restricted positive simple root
+by \(x\). The highest root is \(x^2\).
+The pinned Lie algebra automorphism
+interchanges the two positive simple
+root spaces and their negative
+counterparts, and acts by \(-1\)
+on the highest and lowest root
+spaces. For the adjoint module this
+automorphism does not fix the
+highest weight vector. The
+highest-vector-normalized intertwiner
+\(A_\sigma\) is its negative.
+Thus on the fixed torus the
+generic eigenvalue list for the
+\emph{normalized} extension is
+\[
+    1,\ -1,\ x,\ -x,\ x^{-1},\ -x^{-1},
+                         \ x^2,\ x^{-2}.
+       \tag{11}\label{eq:A2}
+\]
+The two Cartan directions provide the
+constant eigenvalues \(1,-1\);
+the pairs with opposite signs arise
+from the exchanged simple-root spaces.
+In particular the connected zero-weight
+multiplicity is \(c=2\), but
+\(M_\sigma(1)=M_\sigma(-1)=1\).
+The criterion for a representation
+of \(C_2\), expressed as a sum of
+the trivial and sign characters, is
+that neither character occur more
+than once. This allows their direct
+sum but not two copies of the
+trivial character. Thus a
+dimension-only characterization fails.
+\end{remark}
+
+\begin{remark}[A twisted cycle of length two]
+Take \(D=\PGL_3\times\PGL_3\),
+\(V=W\otimes W\), and let
+\(\Gamma=C_4\) be generated by a
+decorated permutation \(\gamma\) of
+order four which exchanges the
+factors and closes with one copy
+of \(\sigma\), as above.
+The normalized action is
+\(C_2(A_\sigma)\), and \(\gamma^2\)
+acts by \(A_\sigma\) on both factors.
+
+On the fixed torus of \(\gamma\),
+transport in the tensor cycle
+identifies the action with the
+shift \(C_2(B)\) for a simple
+closing operator \(B\) having
+the generic eigenvalue list
+\eqref{eq:A2}. The parameter can
+be squared in this transport, but
+squaring on the connected torus
+does not affect the generic
+calculation.
+For an eigenbasis of \(B\),
+a word with identical labels
+contributes that label's eigenvalue;
+a pair of distinct labels spans a
+two-dimensional cyclic space with
+characteristic polynomial \(X^2-ab\),
+where \(a,b\) are the two eigenvalues.
+
+The full count of constant
+eigenvalues from \eqref{eq:A2} is
+as follows.
+\begin{itemize}
+\item The identical constant labels give
+one copy each of \(1,-1\).
+The pair of distinct labels
+\(1,-1\) gives one each of \(i,-i\),
+where \(i^2=-1\).
+\item A pair with one label from
+\(\{x,-x\}\) and one from
+\(\{x^{-1},-x^{-1}\}\) has
+product \(1\) for two of the
+pairs, and product \(-1\)
+for the other two.
+These supply two copies each of
+\(1,-1,i,-i\).
+\item The pair \(x^2,x^{-2}\) has
+product \(1\) and supplies one
+copy each of \(1,-1\).
+\end{itemize}
+No other product of two distinct
+labels is constant for generic \(x\).
+Hence the minimum multiplicities on
+the component \(\gamma\) are
+\[
+ M_\gamma(1)=M_\gamma(-1)=4,\qquad
+ M_\gamma(i)=M_\gamma(-i)=3 .
+\]
+The inverse \(\gamma^3\) has the same
+table, by inverting eigenvalues.
+For \(\gamma^2\) the two simple fixed
+tori are independent, so the
+constant roots \(1,-1\) each have
+multiplicity \(2\) by the single
+factor calculation. The connected
+zero-weight multiplicity is \(c=4\).
+
+Writing \(n_j\) for the multiplicity
+of the character of \(C_4\) taking
+\(\gamma\) to \(i^j\),
+the exact family is therefore
+\[
+               n_0+n_2\le2,\qquad n_1+n_3\le2 .
+\]
+These inequalities from \(\gamma^2\)
+imply the remaining inequalities
+from \(\gamma,\gamma^3\) and the
+identity. In particular not all
+dimension-four representations weakly
+divide. This closing twist is
+substantive even on a nontrivial
+permutation cycle.
+\end{remark}
+
+These examples do not challenge
+the existence of weak lines or the
+full-root inclusion in
+\cite{Lines}. They exhibit the
+additional multiplicity obstruction
+which is absent under the permutation
+hypothesis of Theorem~\ref{thm:saturation}.
+The proof supplies an exact test in
+general, but no claim of equality
+between weak divisibility and
+actual subrepresentations, or of
+independence of the resulting family
+over different coefficient places.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{BH}
+G.~B\"ockle and C.-Y.~Hui,
+\emph{Weak abelian direct summands and irreducibility
+of Galois representations},
+Math. Ann. (2025),
+\href{https://doi.org/10.1007/s00208-025-03252-0}
+{doi:10.1007/s00208-025-03252-0}.
+
+\bibitem{Lines}
+\emph{Weak rank-one divisors and disconnected monodromy},
+companion preprint,
+\href{https://github.com/JA20261201/MATH/blob/c2ba6cf83c683d364ba7322d598938b105a99c48/publications/2027-01-01/monodromy/weak-line-cosets.pdf}
+{fixed version}.
+
+\bibitem{Hopper}
+J.~Hopper,
+\emph{The twining character formula for reductive groups},
+J. Ramanujan Math. Soc. 38 (2023), 237--263;
+\href{https://arxiv.org/abs/2204.03600v2}{arXiv:2204.03600v2}.
+
+\bibitem{ZS}
+A.~Zalesski,
+\emph{Fixed point free actions of group elements in
+linear groups and finite group representations},
+\href{https://arxiv.org/abs/2509.24018v1}{arXiv:2509.24018v1}.
+\end{thebibliography}
+\end{document}
