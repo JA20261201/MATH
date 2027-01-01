@@ -91,6 +91,7 @@ These are working manuscripts, not journal publications. Read the hypotheses in 
 | [权重二上同调中的联合检验](monodromy/fixed-weight-certificate-places.pdf) | Weight-two certificates · [TeX](monodromy/fixed-weight-certificate-places.tex) | 9 | 每个例子由同一代数对应从一个阿贝尔簇的二次上同调中选出；允许基域和系数域变化。 |
 | [符号环面上的两处判据](monodromy/sign-orbit-certificates.pdf) | Reciprocal sign orbits · [TeX](monodromy/sign-orbit-certificates.tex) | 10 | 指定权重二环面类中无四元符号关系时，有限证书存在便至多需要两处。六维例子达到上界。 |
 | [自乘积的完整有限位极点与四项缺陷](monodromy/complete-tate-pole-defects.pdf) | Complete finite pole defects · [TeX](monodromy/complete-tate-pole-defects.tex) | 8 | 在指定的好位互反假设下，同时记录整体半单性、圈类和坏位单值算子的缺陷。 |
+| [共同正规闭包与逐对线性无交](monodromy/abelian-closures.pdf) | Transverse abelian extensions · [TeX](monodromy/abelian-closures.tex) | 7 | 固定整对应和任意非平凡有限阿贝尔群，可让两侧共用正规闭包，但跨侧共轭扩张逐对线性无交。 |
 | [二维群中的局部整等价](monodromy/degree-two-integral.pdf) | Equivalence in linear degree two · [TeX](monodromy/degree-two-integral.tex) | 7 | 任意有限二维线性群或射影线性群中的分类，含标量提升与单侧极大子群的半线性推论。 |
 | [保持单位元的迹格等距](monodromy/marked-trace.pdf) | Marked trace isometries · [TeX](monodromy/marked-trace.tex) | 9 | 局部等距可保持 1；有复位时可在整数上整体实现。这样的迹格仍不能确定局部域。 |
 | [野惯性稳定子与整数迹格](monodromy/wild-trace-lattices.pdf) | Wild stabilizers and trace lattices · [TeX](monodromy/wild-trace-lattices.tex) | 4 | 模 p 嵌入置换模决定 p 进整数迹格，包括 p=2。 |
