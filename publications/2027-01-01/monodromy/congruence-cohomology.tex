@@ -1,0 +1,795 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1.08in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\Gal}{Gal}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\Ga}{\mathbb G_a}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\ssr}{\mathrm{ss}}
+\newcommand{\et}{\mathrm{\acute et}}
+\newcommand{\Frob}{\mathrm{Frob}}
+\title{Congruence Densities, Finite-Coefficient Cohomology,\\
+and the Unipotent Radical of Monodromy}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Fix a rational prime $\ell$. For a Hodge--Tate representation
+of a number-field Galois group, the relative degrees of its
+congruence fields over those of its actual semisimplification
+grow, for compatible fixed lattices, as a constant times
+$\ell^{n\dim R_u(G^\circ)}$ at sufficiently large depth $n$,
+where $G$ is the algebraic monodromy group over $\Q_\ell$.
+For the cohomology of a smooth proper variety we give an
+equivalent density test expressed by the cardinalities of the
+finite-coefficient \'{e}tale cohomology groups of good reductions
+over their finite base fields. In semisimple congruence sectors
+a near-maximal cohomology count has decay exponent precisely
+$\dim R_u(G^\circ)$. Torsion in integral cohomology costs only a
+fixed depth shift. The formula also works with any fixed
+lattice in a genuine semisimple companion. Without conditioning
+on a congruence sector the exponent measures the dimension of
+the actual algebraic envelope. A related criterion concerns
+denominators of actual Frobenius splittings of extensions.
+These are asymptotic tests using information beyond
+Frobenius characteristic polynomials; no semisimplicity or
+reciprocity conjecture is assumed or established.
+\end{abstract}
+
+\section{Introduction and statements}
+
+Frobenius characteristic polynomials detect the
+semisimplification of a global $\ell$-adic representation, not
+its extension classes. Even semisimplicity of almost all actual
+Frobenius operators cannot generally be promoted to global
+semisimplicity. For recent discussion see
+Tang--Zou~\cite[Section~1.1]{TZ}.
+Selmer vanishing gives a different approach to extensions, with
+important results under regularity and other hypotheses.
+We consider an independent test involving actual integral
+congruence data at a fixed coefficient prime.
+
+The ingredients are classical: compact $\ell$-adic Lie group
+congruence dimensions, Bogomolov's algebraicity theorem
+\cite{Bog,Lin,Moonen}, Chebotarev density, and finite-field
+Hochschild--Serre. The latter exact sequence appears, for
+example, in Milne~\cite[Theorem~14.9 and Remark~14.10]{Milne}
+and Balkan--Schreieder~\cite[Section~2.3, (2.1)]{BS}.
+We combine them to obtain a relative density formula for the
+unipotent radical, including a version expressed using finite
+cohomology cardinalities, with torsion explicitly controlled.
+For the unipotent part alone we also give a shorter argument
+using the absence of nontrivial unipotent quotients of connected
+Hodge--Tate monodromy, as in
+Ito--Zou~\cite[Proposition~2.2]{IZ}.
+
+Let $K$ be a number field, $\ell$ a fixed rational prime,
+$V$ a finite-dimensional continuous $\Q_\ell$-representation
+of $G_K$, and $\Lambda$ a stable $\Z_\ell$-lattice.
+Assume $V$ is unramified outside finitely many places.
+Let $V_s=V^{\ssr}$ be the actual semisimplification. Choose
+a composition filtration of $V$, and use its induced lattice
+quotients to define a lattice $\Lambda_s$ in $V_s$.
+Let $K_n$ and $K_n^s$ be the finite Galois \emph{fields}
+over $K$ cut out by the actions on
+$\Lambda/\ell^n$ and $\Lambda_s/\ell^n$, respectively.
+Let $G$ be the $\Q_\ell$-Zariski closure of the actual image
+on $V$, and put $U=R_u(G^\circ)$.
+
+\begin{theorem}[Relative congruence degree]\label{thm:degree}
+If $V$ is Hodge--Tate at every place above $\ell$, there is
+a constant $C>0$ such that
+\[
+ K_n^s\subseteq K_n,\qquad
+ [K_n:K_n^s]=C\ell^{n\dim U}\quad(n\gg 0).
+\]
+In particular the relative degrees are bounded if and only if
+$V$ is semisimple. All dimensions here are over $\Q_\ell$;
+no uniformity in $\ell$ or in the lattices is asserted.
+\end{theorem}
+
+For the geometric version take a smooth proper variety $X/K$
+with a smooth proper good-reduction model outside a finite
+set. Fix $i$ and let
+\[
+ V=H^i_\et(X_{\bar K},\Q_\ell),\qquad
+ \Lambda=H^i_\et(X_{\bar K},\Z_\ell)/\text{torsion},
+ \qquad b_i=\operatorname{rank}\Lambda .
+\]
+Use a stable lattice $\Lambda_s'$ in a genuine semisimple
+representation isomorphic to $V_s$; it need not come from
+a composition filtration of $V$. Write $S_n'$ for the good
+places of residue characteristic other than $\ell$ splitting
+completely in the field defined by $\Lambda_s'/\ell^n$.
+For $v$ good, write $X_v$ for the special fiber over
+its finite residue field (not its algebraic closure) and set
+\begin{equation}\label{eq:alternating}
+ a_n(v)=\sum_{j=0}^i(-1)^{i-j}
+             \log_\ell\big|H^j_\et(X_v,\Z/\ell^n)\big|.
+\end{equation}
+For each $n$, let $P_n'$ be the relative natural prime
+density in $S_n'$ of the condition $a_n(v)\ge nb_i$.
+All prime-density limits below are taken at each
+\emph{fixed} $n$ first; only their resulting values are used
+in limits as $n\to\infty$.
+
+\begin{theorem}[Cohomological density]\label{thm:geom}
+With this notation, each $P_n'$ exists, is positive, and
+\[
+             \lim_{n\to\infty}
+             -\frac{\log_\ell P_n'}{n}=\dim U.
+\]
+Indeed $P_n'$ is bounded above and below by positive
+constants times $\ell^{-n\dim U}$ for all sufficiently large
+$n$. Thus $V$ is semisimple if and only if
+$\limsup_n P_n'>0$. If the integral cohomology groups in
+degrees $i$ and $i+1$ are torsion-free and $\Lambda_s'$ is
+the induced $\Lambda_s$, then exactly
+$P_n'=[K_n:K_n^s]^{-1}$ for every $n$.
+\end{theorem}
+
+The formula does not supply the cardinalities in
+\eqref{eq:alternating} from point counts. These are genuinely
+finite-coefficient cohomology groups. Nor does it give a
+finite-depth test or a uniform effective Chebotarev estimate.
+When a classical reciprocity input supplies genuine
+semisimple companions, their cofinite trace matching and
+Chebotarev--Brauer--Nesbitt identify $V_s$. They may therefore
+supply the sectors $S_n'$, using any fixed lattices in the
+actual companions. Reciprocity alone does not supply the
+cohomology counts or their distribution.
+We also give an unconditioned version of the density formula
+and a criterion for bounded denominators of actual extensions.
+
+\section{Congruence indices and actual unipotent directions}
+
+Write $\Gamma,\Gamma_s$ for the actual compact images on
+$V,V_s$. For a composition filtration $0=V_0\subset\cdots
+\subset V_r=V$, the lattices $\Lambda\cap V_j$ are saturated.
+An element acting trivially on $\Lambda/\ell^n$ acts
+trivially on each lattice quotient modulo $\ell^n$.
+The natural maps
+\[
+ \pi:\Gamma\twoheadrightarrow\Gamma_s,\qquad
+ \pi_{\rm alg}:G\twoheadrightarrow H
+\]
+are surjective, where $H$ is the algebraic envelope of
+$\Gamma_s$. The kernel of $\pi_{\rm alg}$ fixes all the
+successive quotients of the filtration, and is a subgroup
+of a unitriangular group. It is connected unipotent in
+characteristic zero. Conversely $R_u(G^\circ)$ maps
+trivially to $H^\circ$, which is reductive because $V_s$
+is faithful and semisimple. Thus the algebraic kernel is
+$U$ and the compact kernel is
+\[
+                  D=\Gamma\cap U(\Q_\ell)=\ker\pi.
+\]
+Denote by $\Gamma^{(n)}$ and $\Gamma_s^{(n)}$ the
+congruence kernels in the two compact images, not fields.
+Set $B_n=\pi^{-1}(\Gamma_s^{(n)})$.
+For the induced lattices $\Gamma^{(n)}\subseteq B_n$,
+so
+\begin{equation}\label{eq:ratio}
+ [K_n:K_n^s]=[B_n:\Gamma^{(n)}]
+      =\frac{[\Gamma:\Gamma^{(n)}]}
+             {[\Gamma_s:\Gamma_s^{(n)}]}.
+\end{equation}
+
+\begin{lemma}[Analytic congruence growth]\label{lem:analytic}
+For a compact subgroup $C\subseteq\GL(W)(\Q_\ell)$
+preserving a lattice $M$, let $C^{(n)}$ be its level
+$n$ congruence kernel, and $d_C=\dim_{\Q_\ell}\Lie C$.
+There is a constant $c(C,M)>0$ such that for $n\gg0$
+\[
+                 [C:C^{(n)}]=c(C,M)\ell^{nd_C}.
+\]
+\end{lemma}
+
+\begin{proof}
+For sufficiently large $n$ the matrix logarithm identifies
+the ambient congruence ball with $\ell^n\End_{\Z_\ell}M$.
+The closed-subgroup theorem for $\ell$-adic Lie groups and
+the local exponential chart identify its intersection with
+$C$ with
+\[
+                  \Lie C\cap \ell^n\End_{\Z_\ell}M .
+\]
+The lattice for level $n+1$ is $\ell$ times this lattice.
+For $n$ sufficiently large, including when $\ell=2$, the
+product law on the quotient is addition. The quotient
+therefore has $\ell^{d_C}$ elements, and
+$[C^{(n)}:C^{(n+1)}]=\ell^{d_C}$.
+Starting from any fixed sufficiently large $n_0$ gives
+the asserted equality, with
+$c(C,M)=[C:C^{(n_0)}]\ell^{-n_0 d_C}$.
+\end{proof}
+
+By the exact Lie sequence of the compact groups,
+$\dim\Lie\Gamma-\dim\Lie\Gamma_s=\dim\Lie D$.
+Consequently without any Hodge assumption
+\begin{equation}\label{eq:analyticrelative}
+       [K_n:K_n^s]=C\ell^{n\dim\Lie D}\qquad(n\gg0).
+\end{equation}
+The exponent is independent of the choice of stable lattices:
+two commensurable lattices give congruence filtrations
+sandwiching one another after shifting $n$ by a fixed
+integer. The exact field inclusion in \eqref{eq:ratio}
+uses the \emph{induced} lattices.
+
+\begin{lemma}\label{lem:openU}
+If $G^\circ$ has no nontrivial unipotent algebraic quotient,
+then $D$ is open in $U(\Q_\ell)$. In particular this holds
+if $V$ is Hodge--Tate at all places above $\ell$.
+\end{lemma}
+
+\begin{proof}
+For the Hodge--Tate case the general algebraicity theorem
+of Bogomolov~\cite{Bog} is stronger: the actual image
+$\Gamma$ is open in $G(\Q_\ell)$. Its formulation with
+the Hodge--Tate hypothesis at every coefficient place,
+without assuming semisimplicity, is recalled explicitly in
+Lin~\cite[Theorem~5.1.5]{Lin}; see also Moonen~\cite{Moonen}.
+We give an independent argument for the narrower statement
+of the lemma.
+
+Let $\mathfrak d=\Lie D\subseteq\Lie U$. Since $U$ is
+unipotent in characteristic zero, exponential and logarithm
+are polynomial inverse maps, and
+$U_d=\exp(\mathfrak d)$ is an algebraic unipotent subgroup.
+The local exponential chart shows $D$ has an open subgroup
+inside $U_d(\Q_\ell)$. Each element of $D$ has a positive
+power in that open subgroup by compactness. Taking its
+logarithm shows the element itself lies in $U_d(\Q_\ell)$.
+Thus the Zariski closure of $D$ is $U_d$, and $D$
+is open there. Normality in $\Gamma$ implies $U_d$ is
+normal in $G$.
+
+Put $G'=G/U_d$, $U'=U/U_d$, and let $\Gamma'$ be the
+actual compact image of $\Gamma$ in $G'(\Q_\ell)$.
+Its map to $\Gamma_s$ has trivial kernel: a preimage
+in $\Gamma$ of an element of the kernel belongs to $D$.
+It follows, by the closed-subgroup Lie correspondence,
+that $\Lie\Gamma'\cap\Lie U'=0$.
+The subspace $\Lie\Gamma'$ is invariant under
+$\operatorname{Ad}(\Gamma')$, hence under the Zariski
+closure $G'$ (preservation of a subspace is a closed
+algebraic condition). Therefore it is an ideal of
+$\Lie G'$. So is $\Lie U'$, and their bracket is zero.
+An exponential neighborhood of the identity in $\Gamma'$
+centralizes $\Lie U'$ and thus $U'$.
+The Zariski closure of the open subgroup it generates
+contains $G'^\circ$. Hence $U'$ is central in $G'^\circ$.
+By Levi decomposition in characteristic zero,
+$G'^\circ$ is the direct product of a reductive Levi
+and $U'$. The hypothesis forbids this nontrivial
+unipotent quotient: it passes from $G^\circ$ to its
+quotient $G'^\circ$. Thus $U'=1$, proving the assertion.
+
+Finally the required hypothesis for actual Hodge--Tate
+$V$ is precisely Ito--Zou~\cite[Proposition~2.2]{IZ}.
+After finite base change, a nontrivial unipotent quotient
+of $G^\circ$ would supply a nonzero additive character.
+Its two-dimensional unipotent representation is a
+subquotient of mixed tensors of $V$, hence Hodge--Tate
+at every place above $\ell$. Their Lemma~2.1 eliminates
+such global additive characters by local Hodge--Tate
+theory and class field theory.
+\end{proof}
+
+Combining Lemma~\ref{lem:openU} with
+\eqref{eq:analyticrelative} proves Theorem~\ref{thm:degree},
+since $\dim\Lie D=\dim U$ and $V$ is semisimple if and
+only if $G^\circ$ is reductive. The arguments work for
+disconnected envelopes: an open subgroup of a compact
+Zariski-dense group has Zariski closure containing the
+identity component, and finite-component averaging
+preserves semisimplicity in characteristic zero.
+
+For a finite coefficient extension $E/\Q_\ell$ the theorem
+can be applied to the underlying $\Q_\ell$-representation
+and its $\Z_\ell$-lattice. Semisimplicity over $E$ is
+equivalent to semisimplicity after forgetting $E$
+(by separability and descent). Dimensions must then be
+computed in the underlying $\Q_\ell$-Zariski closure,
+or equivalently the closure in the restriction of scalars
+of $\GL_E$; they are not automatically $[E:\Q_\ell]$
+times the dimension of an $E$-envelope.
+
+\begin{remark}[Why the Hodge hypothesis matters]
+Take the cyclotomic character $\chi_\ell$ over $\Q$ and an
+$\ell$-adic logarithm on its compact image killing torsion.
+The nonsplit representation
+\[
+     g\longmapsto\chi_\ell(g)
+     \begin{pmatrix}1&\log\chi_\ell(g)\\0&1\end{pmatrix}
+\]
+has semisimplification $\chi_\ell\oplus\chi_\ell$ and the
+projection of the actual image onto the latter is injective.
+It has zero relative growth exponent in
+\eqref{eq:analyticrelative}, but is not Hodge--Tate
+(the Sen operator has a nonzero nilpotent part).
+It has pure weight $-2$ good Frobenius polynomials in
+geometric convention. Its Zariski closure is
+$\Gm\times\Ga$, not its one-dimensional analytic image.
+This is not a geometric counterexample.
+\end{remark}
+
+\section{Relative prime densities and actual splittings}
+
+For each fixed $n$, let $S_n$ be the places splitting
+completely in $K_n^s$, excluding the finite ramified set.
+Its natural density is $1/[K_n^s:K]$.
+By Chebotarev the fraction of $S_n$ splitting in $K_n$
+is exactly $[K_n:K_n^s]^{-1}$. More generally, for any
+integer $t\ge0$ the relative density of places in $S_n$
+whose Frobenius is identity on $\Lambda/\ell^t$ equals
+\begin{equation}\label{eq:upper}
+ [B_n:B_n\cap\Gamma^{(t)}]^{-1}
+ \ \le\ [D:D\cap\Gamma^{(t)}]^{-1}.
+\end{equation}
+The first expression is the finite Chebotarev fraction,
+using the compositum of the two finite level fields;
+the inequality uses $D\subseteq B_n$.
+In the Hodge--Tate case the upper bound for $t\gg0$
+is $C'\ell^{-t\dim U}$, with fixed $C'>0$, by
+Lemmas~\ref{lem:analytic} and \ref{lem:openU}.
+If a more restrictive condition is not known to be a
+finite Chebotarev condition, its upper relative natural
+density is nonetheless bounded by \eqref{eq:upper}.
+
+\begin{proposition}[Actual local retractions]\label{prop:retr}
+Suppose $0\to A\to V\to B\to0$ is a Hodge--Tate
+extension of actual semisimple representations.
+Use the induced lattices $\Lambda_A=\Lambda\cap A$
+and $\Lambda_B=\Lambda/\Lambda_A$.
+At a place of $S_n$ an actual Frobenius-equivariant
+retraction $R:V\to A$, identity on $A$, such that
+$\ell^sR(\Lambda)\subseteq\Lambda_A$, implies
+$\Frob$ acts trivially on $\Lambda/\ell^{n-s}$ for
+$0\le s\le n$.
+
+If the extension is nonsplit and $0\le s_n\le n$
+with $n-s_n\to\infty$, the upper relative density
+in $S_n$ of places admitting such a retraction of
+denominator at most $\ell^{s_n}$ tends to zero.
+Conversely a global splitting gives a single retraction
+with fixed denominator bound at every place.
+\end{proposition}
+
+\begin{proof}
+Use an integral linear splitting of the lattice sequence
+(not necessarily equivariant) and write
+\[
+ F=\begin{pmatrix}F_A&C_F\\0&F_B\end{pmatrix},\qquad
+ R=(I,f).
+\]
+Then $RF=F_AR$ gives
+\[
+ C_F=(F_A-I)f-f(F_B-I).
+\]
+On $S_n$ both $F_A-I$ and $F_B-I$ are divisible by
+$\ell^n$. If $\ell^sf$ is integral, $F-I$ is divisible by
+$\ell^{n-s}$. When nonsplit, $U\ne1$; the claim follows
+from \eqref{eq:upper}. The converse follows by taking a
+global equivariant retraction and clearing its fixed
+denominator.
+\end{proof}
+
+For any length, use instead a filtered local isomorphism
+$J:V_s\to V$ inducing the identity on the graded
+quotients, if it exists. If $\ell^sJ$ and $\ell^sJ^{-1}$
+are integral for the fixed lattices, then
+$F-I=J(F_s-I)J^{-1}$ is divisible by $\ell^{n-2s}$.
+The same argument applies with $n-2s_n\to\infty$.
+Global semisimplicity supplies one filtered equivariant
+$J$ with a fixed bound. For a fixed $s$, a positive
+relative fraction bounded below along infinitely many
+depths is therefore sufficient for semisimplicity.
+
+An actual local splitting may have a large denominator,
+notwithstanding generic Frobenius semisimplicity.
+The local retraction condition is not the existence
+of an algebraic correspondence. An algebraic correspondence
+on a special fiber inducing such a retraction with a
+uniform integral denominator would be an independent
+sufficient geometric input; neither rational Tate
+surjectivity nor mere characteristic-polynomial
+factorization provides that integral bound.
+
+There is also a version without Hodge--Tate for length two,
+with a different, stronger gate: suppose bounded retractions
+exist on a dense set of actual Frobenius conjugacy classes
+in $\Gamma$. The compact ball of allowed $f$ and continuity
+give retractions for every $g\in\Gamma$. In particular
+the extension cocycle vanishes on $D$, so $D=1$.
+As in Lemma~\ref{lem:openU}, $\Lie\Gamma$ is an ideal of
+$\Lie G$ commuting with $\Lie U$, and $U$ is central in
+$G^\circ$. Choose a Levi splitting to identify its
+action in the extension and write $M=\Hom(B,A)$.
+Then $U$ is an $H^\circ$-trivial submodule of the
+additive group $M$. A reductive $H^\circ$-equivariant
+projection $M\to U$ kills $(h-1)M$ for $h\in H^\circ$.
+For $g\in\Gamma\cap G^\circ$, the local retraction
+condition says its extension cocycle is in $(h-1)M$.
+In Levi coordinates the $U$-coordinate must therefore
+be zero. Zariski density forces $U=1$, so the extension
+splits. This does not replace bounded by unbounded
+local splittings. The use of local triviality on
+one-generator subgroups is classical; compare Jossen
+\cite[Lemma~3.3]{Jossen} and the Lie cohomology comparison
+there.
+
+\section{Finite cohomology of good reductions}
+
+For a smooth proper $X/K$ as in Theorem~\ref{thm:geom},
+the full $V$ is de Rham, hence Hodge--Tate, at all
+places above $\ell$. At good $v$ of residue characteristic
+other than $\ell$, use actual smooth proper base change
+also for the integral cohomology. Write $Y=X_v$,
+$\bar Y=Y\times_{k_v}\overline{k_v}$ and $F$ for
+Frobenius (either direction gives the same fixed
+and coinvariant cardinalities). The finite-field
+Galois group has cohomological dimension one for
+these coefficients, and Hochschild--Serre gives
+\[
+ 0\longrightarrow H^{j-1}_\et(\bar Y,\Z/\ell^n)_F
+ \longrightarrow H^j_\et(Y,\Z/\ell^n)
+ \longrightarrow H^j_\et(\bar Y,\Z/\ell^n)^F
+ \longrightarrow0 .
+\]
+This is the standard finite-field exact sequence
+\cite[Section~2.3, (2.1)]{BS}.
+For any finite abelian group with an automorphism $F$, the
+kernel and cokernel of $F-I$ have the same cardinality.
+Consequently the alternating sum in
+\eqref{eq:alternating} telescopes to
+\begin{equation}\label{eq:finites}
+ a_n(v)=\log_\ell|H^i_\et(\bar Y,\Z/\ell^n)^F|.
+\end{equation}
+
+Put $T^j=H^j_\et(X_{\bar K},\Z_\ell)_{\rm tors}$ and
+$c_i=\log_\ell(|T^i|\,|T^{i+1}|)$, which is constant
+at these reductions. Write
+\[
+               q_n(v)=\log_\ell|(\Lambda/\ell^n)^F|.
+\]
+We claim
+\begin{equation}\label{eq:torsion}
+                     0\le a_n(v)-q_n(v)\le c_i .
+\end{equation}
+In fact, for an equivariant short exact sequence of
+finite $F$-modules $0\to A\to B\to C\to0$, there is an
+exact sequence of fixed parts and coinvariants
+\[
+                       0\to A^F\to B^F\to C^F\to A_F .
+\]
+Since $|A_F|=|A^F|$, the possible loss of lifts of
+invariant classes in $C$ is bounded by exactly the
+size of the invariant subgroup of $A$.
+Thus
+\[
+ |C^F|\le |B^F|\le |A|\,|C^F|,\qquad
+ |A^F|\le |B^F|\le |A^F|\,|C|.
+\]
+Apply the first pair of inequalities to the sequence
+\[
+ 0\to T^i/\ell^nT^i\to
+ H^i_\et(\bar Y,\Z_\ell)/\ell^n\to\Lambda/\ell^n\to0
+\]
+and the second pair to the universal-coefficient sequence
+\[
+ \begin{split}
+ 0\to H^i_\et(\bar Y,\Z_\ell)/\ell^n
+  &\to H^i_\et(\bar Y,\Z/\ell^n)\\
+  &\to H^{i+1}_\et(\bar Y,\Z_\ell)[\ell^n]\to0 .
+ \end{split}
+\]
+Their combined bounds are precisely
+\eqref{eq:torsion}. In particular the lower bound
+does not assume that every individual invariant
+in $\Lambda/\ell^n$ lifts.
+
+If the Smith elementary divisors of $F-I$ on the
+free lattice $\Lambda$ have valuations
+$e_1,\ldots,e_{b_i}\in\Z_{\ge0}\cup\{\infty\}$, then
+\[
+  q_n(v)=\sum_{j=1}^{b_i}\min(n,e_j),\qquad
+  nb_i-q_n(v)=\sum_{j=1}^{b_i}\max(0,n-e_j).
+\]
+It follows that
+\begin{equation}\label{eq:sandwich}
+ \{\!F=1\bmod\ell^n\text{ on }\Lambda\!\}
+ \ \subseteq\ \{a_n(v)\ge nb_i\}
+ \ \subseteq\
+ \{\!F=1\bmod\ell^{\max(0,n-c_i)}\text{ on }\Lambda\!\}.
+\end{equation}
+When $c_i=0$, certainly if both integral cohomology
+groups are torsion-free, both inclusions are equalities.
+
+For the induced semisimple lattice, write $P_n$ for the
+density of the middle event relative to $S_n$.
+This relative density exists: for each fixed $n$,
+\eqref{eq:finites} is a conjugacy-invariant condition
+on the actual finite action on
+$H^i_\et(X_{\bar K},\Z/\ell^n)$, and $S_n$ is another
+finite Chebotarev condition. The lower event in
+\eqref{eq:sandwich} gives positive density.
+By \eqref{eq:ratio}, \eqref{eq:upper}, and
+\eqref{eq:sandwich},
+\begin{equation}\label{eq:densitybound}
+ [K_n:K_n^s]^{-1}\le P_n
+ \ \le [D:D\cap\Gamma^{(\max(0,n-c_i))}]^{-1}.
+\end{equation}
+Theorem~\ref{thm:degree} and Lemma~\ref{lem:openU}
+give the claimed exponential bounds, and the assertion
+of exact equality for the torsion-free case.
+
+Now take the arbitrarily chosen genuine semisimple
+companion lattice $\Lambda_s'$.
+Transport it to $V_s$ by a representation isomorphism.
+It is commensurable with $\Lambda_s$, so there is a fixed
+$c\ge0$ such that the inverse image $B_n'$ of its level-$n$
+congruence subgroup contains $\Gamma^{(n+c)}$
+for every sufficiently large $n$. The congruence fields
+at the \emph{same} depth need not be nested.
+The sharper split condition $F=1\bmod\ell^{n+c}$
+on $\Lambda$ implies the middle condition in
+\eqref{eq:sandwich}, and the semisimple companion test.
+It therefore gives the lower bound
+\[
+ P_n'\ge [B_n':\Gamma^{(n+c)}]^{-1}
+       =\frac{[\Gamma_s:(\Gamma_s')^{(n)}]}
+                    {[\Gamma:\Gamma^{(n+c)}]}.
+\]
+Here $(\Gamma_s')^{(n)}$ denotes the congruence
+kernel in the same abstract compact group $\Gamma_s$
+using $\Lambda_s'$. By Lemma~\ref{lem:analytic}
+the quotient on the right is a positive constant
+times $\ell^{-n\dim U}$ for $n\gg0$.
+Since $D\subseteq B_n'$, the upper bound
+in \eqref{eq:densitybound} also holds for $P_n'$.
+Theorem~\ref{thm:geom} follows. Notice that this
+version needs no knowledge of the induced integral flag
+lattices when the genuine semisimple representation
+is already supplied.
+
+\begin{corollary}[Unconditioned exponent]\label{cor:unconditioned}
+Let $\delta_n$ be the natural density of good places
+with $a_n(v)\ge nb_i$, without conditioning on a
+semisimple sector. Then
+\[
+          \lim_{n\to\infty}
+             -\frac{\log_\ell\delta_n}{n}
+                   = \dim\Lie\Gamma
+                   = \dim G .
+\]
+Thus if the algebraic dimension of the actual semisimple
+envelope $H$ is known independently, subtracting $\dim H$
+recovers $\dim U$ from this single unconditioned exponent;
+no semisimple congruence fields need be specified.
+\end{corollary}
+
+\begin{proof}
+By \eqref{eq:sandwich}, $\delta_n$ lies between
+$[K_n:K]^{-1}$ and $[K_{\max(0,n-c_i)}:K]^{-1}$.
+Lemma~\ref{lem:analytic} gives the analytic exponent
+without any algebraicity assertion.
+For actual geometric $V$ the second equality is
+Bogomolov's open-image theorem in its Hodge--Tate
+form~\cite{Bog,Lin,Moonen}.
+It uses that full algebraicity statement, not merely
+Lemma~\ref{lem:openU}.
+The algebraic equality $\dim G-\dim H=\dim U$ completes
+the proof.
+\end{proof}
+
+The dimension of $H$ is not automatically supplied by
+a common Frobenius polynomial or by bare equality of
+formal rank. For a genuine semisimple companion it can
+instead be obtained from its algebraic monodromy group
+if that is known. Even without full openness, subtracting
+$\dim\Lie\Gamma_s$ from the unconditioned analytic
+exponent gives $\dim U$ by Lemma~\ref{lem:openU}.
+
+For an elementary explanation of the integral information
+in \eqref{eq:finites}, consider the matrices (for $n\ge1$)
+\[
+ \begin{pmatrix}1&0\\0&1+\ell^n\end{pmatrix},\qquad
+ \begin{pmatrix}1&1\\0&1+\ell^n\end{pmatrix}.
+\]
+They are conjugate semisimple matrices over $\Q_\ell$
+with the same characteristic polynomial, but their
+fixed parts on $(\Z/\ell^n)^2$ have sizes
+$\ell^{2n}$ and $\ell^n$, respectively.
+This is an abstract integral-lattice example, not a
+geometric counterexample. At a fixed place a nonzero
+determinant of $F-I$ can control the final total Smith
+length; the truncated levels as the place varies do not
+follow from that determinant alone.
+
+\section{Relation to arithmetic vanishing inputs}
+
+The preceding tests are independent of regular
+automorphic adjoint hosts. They do not produce Selmer
+vanishing for an arbitrary pair of nonisomorphic
+weight-one factors. A few precise distinctions are useful.
+
+Nonregular Selmer vanishing has substantial existing
+cases. For example Calegari--Geraghty--Harris
+\cite[Theorem~1.1 in the author manuscript]{CGH}
+prove, for a semistable modular abelian surface over
+$\Q$ with endomorphism ring $\Z$, the vanishing of
+the torsion-coefficient Bloch--Kato group
+$H^1_f(\Q,\operatorname{asp}^0(r)\otimes\Q_p/\Z_p)$
+at sufficiently large ordinary primes satisfying
+their specified unit-root congruences; these primes
+have density one. The row is the ten-dimensional
+polarized adjoint of $\mathrm{PGSp}_4$, not the full
+matrix endomorphism row.
+
+For equal-weight modular factors, Beilinson--Flach
+Euler systems provide another route, with genuinely
+different hypotheses. Loeffler--Zerbes
+\cite[Theorem~5.1, Proposition~6.2 and Proposition~6.7]{LZ}
+discuss weight-two tensor products and the rank-one
+local-condition method. Their full dual finite-Selmer
+conclusion in Proposition~6.7 needs finite local
+conditions at all auxiliary fields, a nontorsion bottom
+class and additional technical hypotheses (compare
+\cite[Appendix~B, Corollary~B.1.5 and Theorem~B.2.2]{LLZ15}).
+It does not follow merely from strict Selmer finiteness.
+The earlier Rankin--Selberg result
+\cite[Assumption~7.4.1(iii) and Theorem~7.4.2]{LLZ14}
+requires nontrivial product of nebentypus characters
+and concerns the strict group.
+
+This matters for two elliptic curves with the same
+determinant: on the cyclotomic kernel the two
+two-dimensional matrices have determinant one.
+The semisimple tensor eigenvalues are
+$ab,a/b,b/a,1/(ab)$, and if $1$ occurs its
+multiplicity is at least two. For the actual fixed
+space the same obstruction holds even for
+nondiagonalizable matrices: when one factor is
+nondiagonalizable, eigenvalue $1$ forces both factors
+to have equal scalar eigenvalues $\pm1$; a single
+Jordan block tensored with a scalar has fixed dimension
+two, and two size-two blocks tensor to Jordan sizes
+$3,1$ in characteristic zero. Thus the usual simple-$1$
+quotient hypothesis in that Euler-system machinery
+cannot be repaired just by finite restriction.
+This is a method obstruction, not a failure of
+Selmer vanishing.
+
+For a mixed CM/non-CM pair a genuine independent
+conditional route is already given by
+\cite[Theorem~7.4.2 and the introduction]{LLZ15}.
+For a weight-two non-CM modular form twisted by a
+Hecke character of an imaginary quadratic field of
+infinity type $(-1,0)$, under the split-ordinary,
+coefficient, conductor and other stated local
+conditions, and nonvanishing of one of the two
+specified noncritical $p$-adic $L$-values, it gives
+finiteness of the full finite Selmer group of the
+Tate-normalized tensor row over that quadratic field.
+For the cross Hom with a CM weight-one representation,
+the other branch is its conjugate; restriction and
+corestriction then give rational finite-Selmer
+vanishing over the original base. If all actual
+local Weil--Deligne representations of the factors
+are pure of their common weight, including the
+coefficient places, the local genericity criterion
+for the endomorphism representation
+\cite[Definition~1.1 and the discussion that follows]{NT} identifies the relevant
+$H_g^1$ and $H_f^1$ conditions.
+Neither the noncritical $p$-adic nonvanishing nor
+the local hypotheses are asserted automatically.
+
+The cohomological density tests above do not require
+these Euler-system or automorphy-lifting inputs.
+Conversely those inputs do not automatically yield
+the finite-coefficient counts in \eqref{eq:alternating}.
+The results here give a numerical interface between
+actual geometric cohomology, genuine semisimple
+companions when available, and detection of
+nonsemisimplicity. They make no claim of solving
+the general semisimplicity conjecture; for the first
+cohomology of abelian varieties semisimplicity is
+already Faltings's theorem.
+
+\begin{thebibliography}{99}
+\bibitem{BS}
+S.~Balkan and S.~Schreieder,
+Cycle conjectures and birational invariants over finite fields,
+\emph{Selecta Math. (N.S.)} \textbf{32} (2026), article~37.
+\href{https://doi.org/10.1007/s00029-026-01142-0}{DOI}.
+
+\bibitem{Bog}
+F.~Bogomolov,
+Sur l'alg\'ebricit\'e des repr\'esentations $\ell$-adiques,
+\emph{C. R. Acad. Sci. Paris S\'er. A--B}
+\textbf{290} (1980), A701--A703.
+
+\bibitem{CGH}
+F.~Calegari, D.~Geraghty and M.~Harris,
+Bloch--Kato conjectures for automorphic motives,
+appendix to \emph{Duke Math. J.} \textbf{169} (2020),
+801--896.
+\href{https://arxiv.org/abs/1907.08694}{arXiv:1907.08694}.
+
+\bibitem{IZ}
+K.~Ito and H.~Zou,
+Semisimplicity, purity and Mumford--Tate conjecture for
+hyper-K\"ahler varieties, preprint (6 October 2026).
+\href{https://www.math.uni-bielefeld.de/~hzou/papers/semisimplicity/}{Author version}.
+
+\bibitem{Jossen}
+P.~Jossen,
+On the second Tate--Shafarevich group of a $1$-motive,
+\emph{Algebra Number Theory} \textbf{7} (2013),
+2511--2544.
+\href{https://doi.org/10.2140/ant.2013.7.2511}{DOI}.
+
+\bibitem{LLZ14}
+A.~Lei, D.~Loeffler and S.~L.~Zerbes,
+Euler systems for Rankin--Selberg convolutions of modular forms,
+\emph{Ann. of Math.} \textbf{180} (2014), 653--771.
+\href{https://arxiv.org/abs/1212.4056}{arXiv:1212.4056}.
+
+\bibitem{LLZ15}
+A.~Lei, D.~Loeffler and S.~L.~Zerbes,
+Euler systems for modular forms over imaginary quadratic fields,
+\emph{Compos. Math.} \textbf{151} (2015), 1585--1625.
+\href{https://doi.org/10.1112/S0010437X14008033}{DOI}.
+
+\bibitem{Lin}
+A.~Lin, Finiteness of heights in isogeny classes of motives
+with semistable reduction, preprint (2025).
+\href{https://arxiv.org/abs/2510.10403v1}{arXiv:2510.10403v1}.
+
+\bibitem{LZ}
+D.~Loeffler and S.~L.~Zerbes,
+Euler systems with local conditions,
+\emph{Adv. Stud. Pure Math.} \textbf{86} (2020), 1--26.
+\href{https://arxiv.org/abs/1710.04956v2}{arXiv:1710.04956v2}.
+
+\bibitem{Milne}
+J.~S.~Milne,
+\emph{Lectures on \'{E}tale Cohomology},
+course notes.
+\href{https://www.jmilne.org/math/CourseNotes/LEC.pdf}{Author version}.
+
+\bibitem{Moonen}
+B.~Moonen, Families of motives and the Mumford--Tate conjecture,
+\emph{Milan J. Math.} \textbf{85} (2017), 257--307.
+\href{https://www.math.ru.nl/~bmoonen/Papers/FMMTC.pdf}{Author version}.
+
+\bibitem{NT}
+J.~Newton and J.~A.~Thorne,
+Adjoint Selmer groups of automorphic Galois representations
+of unitary type,
+\emph{J. Eur. Math. Soc.} \textbf{25} (2023), 1919--1967.
+\href{https://arxiv.org/abs/1912.11265v3}{arXiv:1912.11265v3}.
+
+\bibitem{TZ}
+Z.~Tang and H.~Zou, Monodromy rank and the semisimple
+Mumford--Tate conjecture for hyper-K\"ahler varieties,
+preprint (2026).
+\href{https://www.math.uni-bielefeld.de/~hzou/papers/mthk/}{Author version}.
+\end{thebibliography}
+\end{document}
