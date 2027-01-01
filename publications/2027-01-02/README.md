@@ -62,6 +62,10 @@
 
 ## Lean 形式化 · Selected formal proofs
 
+**[第十三批：正次数的群阶湮灭 / Annihilation by a homogeneous contraction](verification/lean-13/README.md)** · [Lean](verification/lean-13/Annihilate.lean) · [有限复算](verification/lean-13/check_contraction.py) · [清单](verification/lean-13/manifest.json)
+
+[有限覆盖分离](https://hexagonmath.org/2701.00270v1)：从交错删点和等变轨道求和构造余边界原像，推出给定齐次表示下的湮灭公式。具体群上同调模型与拓扑拼接仍需外部论证。
+
 **[第十二批：从余循环构造转移 / Transfer on cocycles](verification/lean-12/README.md)** · [Lean](verification/lean-12/Transfer.lean) · [一阶复算](verification/lean-12/check_transfer.py) · [清单](verification/lean-12/manifest.json)
 
 [有限覆盖分离](https://hexagonmath.org/2701.00270v1)：在明确的余循环表示假设下推导限制与转移的两条复合公式，接回联合零检测和同时对齐。具体 EG 上链模型及拓扑拼接未完整形式化。
