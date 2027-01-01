@@ -10,6 +10,8 @@
 
 ### 已复核 · Checked
 
+- [普通与几何边界子秩的严格差距 / Ordinary versus border subrank](publications/2027-01-02/verification/lean-09/README.md)：Lean 在词基坐标中验证 Hexagon 2612.13386v1 的有序自由词定理。对 b、a、m ≥ 1，任意域上单因子普通子秩为 b，直积普通子秩至少 mb、严格小于 m(b+1)。实际限制中的标量轴归属、满宽掩码及移动单位的矛盾均由证明导出。结合 b ≥ 3 的几何等式即得严格差距。有限基域的几何读法须转到无限代数闭包；未验证普通可加性或论文全文。
+
 - [有序词乘法的几何边界子秩等式 / Exact geometric width for ordered words](publications/2027-01-02/verification/lean-08/README.md)：对应 Hexagon 2612.13386v1 中相同截断自由词代数直积的几何等式。Lean 在统一的矩阵限制闭包定义下证明 m(b+1) 可达、所有更大宽度不可达。上界使用逐行展开、空词列碰撞与交替多项式分离。无限域、b ≥ 3、a ≥ 1；不包括普通子秩、代数闭包的构造和全文形式化。
 
 - [相同因子直积的几何下界 / Lower bound for identical factors](publications/2027-01-02/verification/lean-07/README.md)：对照 Hexagon 2612.13386v1 的有序词定理，Lean 在无限域上证明宽度 m(b+1) 的对角张量属于 m 个相同分量的矩阵限制闭包。证明覆盖混合坐标消失及多项式拉回。138 项指定声明含 123 项复用；不是上界、普通子秩或整篇论文的形式化。

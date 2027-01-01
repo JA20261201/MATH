@@ -16,6 +16,10 @@
 
 ## Lean 形式化 · Selected formal proofs
 
+**[第九批：有序词的普通与几何边界子秩 / Ordinary versus border subrank](verification/lean-09/README.md)**
+
+[主证明](verification/lean-09/OrdinaryAndBorder.lean) · [清单](verification/lean-09/manifest.json) · [复验](verification/lean-09/verify.py) · [预期输出](verification/lean-09/expected.txt)。每个分量有 b 个字母，单因子的普通子秩恰为 b。对 m 个相同分量，普通子秩至少 mb，严格小于 m(b+1)；b ≥ 3 时几何边界子秩为 m(b+1)。没有断言普通子秩可加。
+
 **[第八批：有序词乘法的几何边界子秩等式 / Exact geometric width for ordered words](verification/lean-08/README.md)**
 
 [主证明](verification/lean-08/WordEquality.lean) · [标量轴计数](verification/lean-08/SlotCount.lean) · [清单](verification/lean-08/manifest.json) · [复验](verification/lean-08/verify.py) · [预期输出](verification/lean-08/expected.txt)。无限域、b ≥ 3、a ≥ 1，m 个相同分量的几何最大宽度为 m(b+1)。主证明同一坐标下核实上下界，不含普通子秩。
