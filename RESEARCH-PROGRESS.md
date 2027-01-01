@@ -14,6 +14,8 @@
 
 ### 已复核 · Checked
 
+- [循环检验与整体分离 / Cyclic scalar compatibility and Veronese frames](publications/2027-01-01/geometry/CyclicScalarFrameSeparation.pdf)：在文中固定表示类型的有限基底上，各循环覆盖可分别分离，却未必能共用一个标量。另有例子即便使用同一标量，各循环覆盖都能分离，但任何标量都无法实现整体分离。给出了二元齐次二次型铅笔的分类。
+
 - [多方向的整系数分离障碍与标量选择 / Integral collision obstructions and scalar choices](publications/2027-01-01/geometry/IntegralCollisionSeparation.pdf)：这是下列整系数障碍稿的加强版，并非两项独立发现。对文中指定的忠实不可约核表示和自由标签，首障碍维数范围内的分离可用稳定子覆盖上的整系数欧拉类判定。在奇素数情形的 extraspecial 群上，对文中的各向同性内作用族，每个方向的条件都不可省略；另一个外作用例子中，原平坦丛无法分离，而对它作标量扭曲后得到的丛允许常值分离。
 
 - [表示延拓后的整系数分离障碍 / Collision Euler obstructions](publications/2027-01-01/geometry/CollisionEulerSeparation.pdf)：对文中固定忠实不可约类型的奇素数 Heisenberg 群例子，有限基底上的分离必有整系数类 u^(p−1) 为零；维数不超过 2p−2 时此条件也充分。一个有限例子说明只将该类模 p 化会漏掉障碍。AI 生成并经独立 AI 复核，未经人类同行评议。
@@ -261,7 +263,7 @@
 
 ### 复核中 · In review
 
-- 循环覆盖的局部与整体选择：在同一有限基底上，四个循环覆盖分别允许分离，却没有共同的标量选择。这个固定表示类型的例子已通过两路 AI 初审，正核查哪些条件能推广到其他奇素数。
+- 真子群覆盖：在任意奇素数、秩至少四的初等阿贝尔商群上，已有所有真子群共用同一提升仍无法整体分离的构造。固定核表示和有限基底的证明已通过两路 AI 初审，正在核查低秩边界。
 
 - 数域上的表示比较：正检验带标记的 Hodge 条件能否从各构件的系数下降推进到群的局部内型，并区分局部判据和整体拼接所需的额外条件。
 

@@ -42,6 +42,7 @@ These are working manuscripts, not journal publications. Read the hypotheses in 
 | [中心扩张下的有限同调判据](geometry/FiniteHomologySeparation.pdf) | Finite homology criterion · [TeX](geometry/FiniteHomologySeparation.tex) | 10 | 奇素数、非平凡中心循环核自由作用及指定秩三商。可用整数矩阵或预定层的第二陈类判断。 |
 | [三变量同余与四轨道检验](geometry/ThreeVariableOrbitCriteria.pdf) | Three-variable orbit criteria · [TeX](geometry/ThreeVariableOrbitCriteria.tex) | 10 | 在前篇的中心循环核假设下，只需检验至多四个原始标签轨道，且三个不够。 |
 | [任意商秩下的交换子块判据](geometry/CommutatorBlockSeparation.pdf) | Commutator blocks · [TeX](geometry/CommutatorBlockSeparation.tex) | 12 | 允许每个素数。离散模型下适用于任意轨道数，有限高模型下对单轨道得到充要条件。 |
+| [循环检验与整体分离](geometry/CyclicScalarFrameSeparation.pdf) | Cyclic scalar compatibility and Veronese frames · [TeX](geometry/CyclicScalarFrameSeparation.tex) | 12 | 区分逐个循环覆盖可分离、共用标量通过全部循环检验和整体分离；给出二元二次型族的分类。 |
 | [多方向的整系数分离障碍与标量选择](geometry/IntegralCollisionSeparation.pdf) | Integral collision obstructions and scalar choices · [TeX](geometry/IntegralCollisionSeparation.tex) | 14 | 下篇 10 页稿的加强版。首障碍维数范围内，逐方向条件不可删；外作用例中标量扭曲可以恢复分离。 |
 | [表示延拓后的整系数分离障碍](geometry/CollisionEulerSeparation.pdf) | Collision Euler obstructions · [TeX](geometry/CollisionEulerSeparation.tex) | 10 | 奇素数 Heisenberg 群例子中，表示已有平坦延拓，连续分离仍有独立的整系数障碍。 |
 | [普通分离与等变分离的二面体群例子](geometry/CompletedDihedralSeparation.pdf) | Dihedral separation · [TeX](geometry/CompletedDihedralSeparation.tex) | 11 | 固定群和四个标签，普通、等变、平坦三种最小秩可以分别为 2、3、3。 |
@@ -155,6 +156,20 @@ These are working manuscripts, not journal publications. Read the hypotheses in 
 | [一、二阶上同调的仿射约束](monodromy/affine-packets-early.pdf) | Affine descent · [TeX](monodromy/affine-packets-early.tex) | 17 | 一阶优先读[后续重数一稿](monodromy/affine-packets.pdf)；本稿保留二阶构造与固定投影判据。 |
 
 局部参数一稿的配套依赖 / Companion texts for *Local reconstruction*, references [14]–[17]: [Common denominator](../2026-12-31/langlands/31.tex), [Coherent profiles](../2026-12-31/langlands/32.tex) (cited under an alternate title; see §§2–3 for the comparison and finite-ring search), [Noisy first traces](../2026-12-31/langlands/33.tex), [One coefficient field](../2026-12-31/langlands/35.tex).
+
+## 版本对照 · Edition links
+
+以下工作稿的 TeX 校验值与各复算仓库标注的 Hexagon 投稿版不同。引用及核验请按具体版本，不要把文件差异视为数学结论发生变化。
+
+These working files and the submitted sources have different checksums. Cite the specific edition used. Code replays cover examples, not entire proofs.
+
+| 主题 · Topic | 工作稿 · Draft | 预印本 · Preprint | 期刊 · Journal | 复算 · Code |
+| --- | --- | --- | --- | --- |
+| 极化行列式判据 | [PDF](monodromy/unbounded-certificate-places.pdf) | [Hexagon v1](https://hexagonmath.org/2701.00268v1) | [certXiv v1](https://certxiv.org/abs/certxiv:2701.00001v1) | [GitHub](https://github.com/JA20261201/replay-polarized-determinants/tree/3347f1173226fe96367a80a5b99321d1086cac4f) |
+| 有限覆盖的两种分离 | [PDF](geometry/AlgebraicContinuousSeparators.pdf) | [Hexagon v1](https://hexagonmath.org/2701.00270v1) | [certXiv v1](https://certxiv.org/abs/certxiv:2701.00002v1) | [GitHub](https://github.com/JA20261201/replay-finite-covers/tree/43377154f5b0028cc5bee5013abec6935f9edf11) |
+| 固定素数下的平方判据 | [PDF](monodromy/fixed-prime-heights.pdf) | [Hexagon v1](https://hexagonmath.org/2701.00271v1) | [certXiv v1](https://certxiv.org/abs/certxiv:2701.00003v1) | [GitHub](https://github.com/JA20261201/replay-fixed-prime-heights/tree/a73b1c3e74f4790911b5cd56ea5fe90a7019585d) |
+| 仿射超曲面的单生成塔 | [PDF](geometry/AffineMonogenicDeformations.pdf) | [Hexagon v1](https://hexagonmath.org/2701.00272v1) | [certXiv v1](https://certxiv.org/abs/certxiv:2701.00004v1) | [GitHub](https://github.com/JA20261201/replay-monogenic-towers/tree/9fc2c1140fc04d9c0a8cfd8acbfd134e3c0f6e8e) |
+| 有限欧拉极点与四重自积 | [PDF](monodromy/weight-monodromy-pole-edge.pdf) | [Hexagon v1](https://hexagonmath.org/2701.00273v1) | [certXiv v1](https://certxiv.org/abs/certxiv:2701.00005v1) | [GitHub](https://github.com/JA20261201/replay-euler-poles/tree/c9792e564ae61ca28a2b0f8b0ec31a1d7027eab7) |
 
 ## 复核范围 · Verification
 
