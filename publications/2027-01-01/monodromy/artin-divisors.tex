@@ -1,0 +1,313 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1.08in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Sp}{Sp}
+\DeclareMathOperator{\GSp}{GSp}
+\DeclareMathOperator{\PSp}{PSp}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Res}{Res}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\G}{\Gamma}
+\setlength{\emergencystretch}{2em}
+\title{All Artin divisors up to a dimension bound\\in one Lie-irreducible geometric system}
+\author{}\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Given a finite Galois extension \(L/K\) of number fields of degree
+\(n\) and an integer \(a\ge2\), we construct a pure weight-zero
+rational compatible system over \(K\). Its representations remain
+absolutely irreducible over every finite extension. Its weak Artin
+divisors are exactly the representations factoring through
+\(\Gal(L/K)\) of dimension at most \(a^n\), with no restriction on
+their multiplicities beyond that bound. None of the nonzero divisors
+is an actual summand. The construction uses a single genus-two
+Jacobian over \(L\). At the identity component the zero-weight
+multiplicity gives the upper bound; on every other component, pairs
+of opposite weights supply enough copies of each cyclic eigenvalue
+to attain the entire bound.
+\end{abstract}
+\noindent{\small\itshape AI-led research draft; not human peer reviewed.}
+
+\section{Local factors and finite quotients}
+Let \(\G_K\) denote the absolute Galois group of a number field \(K\).
+For an \(\ell\)-adic representation \(V\) write
+\(P_V(g,T)=\det(TI-V(g))\). Work over
+\(\overline{\Q}_\ell\) when comparing representations.
+An Artin representation is a continuous representation of finite
+image in characteristic zero. Call such a representation \(U\)
+a \emph{weak Artin divisor} of \(V\) if
+\[
+ P_U(\mathrm{Frob}_v,T)\mid P_V(\mathrm{Frob}_v,T)
+\]
+at a density-one set of common unramified places of \(K\).
+We use geometric Frobenius. This condition is equivalent to
+divisibility for every \(g\in\G_K\): the coefficients of the remainder
+on division by a monic polynomial are polynomial in the input
+coefficients. A nonempty open conjugacy-invariant failure set
+contains the inverse image of a conjugacy class in a finite quotient,
+contrary to Chebotarev.
+
+Weak divisibility and the distinction from actual summands are
+established notions. Calegari--Gee \cite[Definition 4.6 and the
+following example]{CG} give a symmetric-power example with no
+corresponding splitting. B\"ockle--Hui \cite[Definition 2.3 and
+Proposition 2.4]{BH} give the all-element test and discuss the
+trivial divisor of the standard \(\mathrm{SO}_3\) representation.
+Their treatment of weak abelian parts under connectedness hypotheses
+is distinct from the question here. We ask which \emph{entire
+families} of finite-image representations, possibly nonabelian, can
+be realized on a single disconnected monodromy group. The construction
+will prescribe both the finite quotient and the exact dimension cut.
+
+\begin{theorem}\label{main}
+Let \(L/K\) be finite Galois, \(G=\Gal(L/K)\), \(n=|G|\).
+There exists an abelian surface \(A/L\) such that, for every
+\(a\ge2\), setting \(k=a-1\), there is a rational compatible system
+\(V_{a,\ell}\) over \(K\), of rank
+\(\binom{2k+3}{3}^{n}\), with the following properties for every
+prime \(\ell\).
+\begin{enumerate}
+\item The representation is pure of weight zero and absolutely
+irreducible on every open subgroup of \(\G_K\).
+For \(X=\Res_{L/K} A\), it is a direct summand of
+\(H^{2kn}_{\rm \acute et}((X^{2kn})_{\overline K},\Q_\ell)(kn)\).
+\item The connected monodromy field is \(L\), and the identity
+component of the algebraic monodromy group over
+\(\overline{\Q}_\ell\) is isomorphic to \(\PSp_4^n\).
+\item For every Artin representation \(U\) of \(\G_K\),
+\[
+ U\text{ weakly divides } V_{a,\ell}
+ \quad\Longleftrightarrow\quad
+ U|_{\G_L}\text{ is trivial and }\dim U\le a^n .
+\]
+\end{enumerate}
+\end{theorem}
+
+The parameter \(a\) changes the representation, not the abelian
+surface. The assertion is simultaneous for all divisors of a given
+system, but does not say their direct sum still divides it.
+
+\begin{corollary}
+For \(G\ne 1\) there is no greatest weak Artin divisor under
+direct-summand inclusion. There is no nonzero actual Artin
+subrepresentation. Already for \(a=2\), the regular representation
+of \(G\) weakly divides the system.
+\end{corollary}
+\begin{proof}
+Both the trivial representation repeated \(a^n\) times and the
+regular representation padded to dimension \(a^n\) by trivial
+summands qualify, since \(n\le 2^n\). They are nonisomorphic and
+cannot both be summands of an object of dimension at most \(a^n\).
+An actual finite-image subrepresentation would give a fixed vector
+over an open subgroup, contrary to the first assertion of the
+theorem and rank greater than one.
+\end{proof}
+
+\section{Independent conjugates by a parity test}
+
+\begin{lemma}\label{ind}
+One can choose a genus-two Jacobian \(A/L\) such that for every
+\(\ell\) the connected joint algebraic monodromy of the \(n\) conjugate
+\(H^1\)'s over \(L\) has derived group \(\Sp_4^n\).
+\end{lemma}
+\begin{proof}
+Choose two places of \(K\) splitting completely in \(L\), of
+distinct residue characteristics greater than five, by Chebotarev.
+Above each choose one distinguished place of \(L\).
+By the Chinese remainder theorem choose a monic integral quintic
+\(f\) over \(L\) whose reduction is irreducible at each distinguished
+place and splits with five distinct roots at all other places over
+the selected two. At one further place of sufficiently large residue
+field prescribe squarefree factor degrees \(2,1,1,1\).
+The polynomial is irreducible and its Galois group contains a
+5-cycle and a transposition by Frobenius factorization. Conjugating
+the transposition by the cycle gives edges of a connected graph on
+five vertices, hence generates \(S_5\).
+Let \(A\) be the Jacobian of the smooth projective curve \(y^2=f(x)\).
+Zarhin \cite[Theorem 2.1]{Z} gives geometric endomorphism ring
+\(\Z\). Pink \cite[Theorem 5.14]{P} gives connected monodromy
+\(\GSp_4\) for every \(\ell\): here \(2\dim A=4\) is neither
+an odd power with exponent greater than one nor a central
+binomial coefficient \(\binom{2j}{j}\) for odd \(j>1\).
+Passing from Tate modules to their duals does not affect this conclusion.
+
+Fix \(\ell\). Use a selected place of \(K\) of characteristic
+different from \(\ell\). At a place above it, each conjugate has
+good reduction. Exactly one conjugate quintic is irreducible there,
+the rest split, and as the place varies each conjugate is singled out
+once. This follows from the regular action on places over a completely
+split place. The trace of geometric Frobenius on \(H^1\) has different
+parity in the two cases: over the residue field of odd size \(q\)
+the point count is congruent modulo two to one plus the number of
+roots, by pairing \(y\) and \(-y\) and counting the point at infinity.
+The trace equals \(q+1\) minus this count.
+
+Let \(H\) be the identity component of the joint closure. It is
+reductive: its faithful direct sum consists of irreducible blocks
+since it projects onto each connected factor. Its derived Lie algebra
+is subdirect in the sum of the \(n\) simple symplectic Lie algebras.
+If not the full sum, two projections share a simple ideal
+diagonally. Indeed each projection receives exactly one simple
+ideal isomorphically, and none can be killed by all projections.
+All automorphisms of \(\mathfrak{sp}_4\) are inner. Hence the two
+standard blocks are isomorphic on the connected derived group.
+On \(Z(H)^\circ\) the two scalar actions also agree: their squares
+are the common similitude given by the polarization and the torus
+is connected. The blocks are thus isomorphic on \(H\).
+
+On the open normal subgroup of \(\G_L\) mapping to \(H\), both
+blocks are absolutely irreducible by Zariski density. Their
+one-dimensional intertwiner space is preserved by \(\G_L\).
+Consequently they differ on \(\G_L\) by a character whose fourth
+power is trivial, by equality of determinants. At each of the
+selected good places away from \(\ell\), this character is unramified
+and the two integral traces differ by a root-of-unity factor. Such
+integers are equal up to sign, including the case of two zero traces.
+This contradicts the parity test at a place distinguishing the pair.
+The derived Lie algebra, hence the connected derived group, is full.
+\end{proof}
+
+\section{The system and its connected weights}
+
+Write \(W_i=H^1_{\rm \acute et}(A^{i}_{\overline K},\Q_\ell)\)
+for the conjugate blocks indexed by the embeddings \(i\) over \(K\).
+On restriction to \(\G_L\),
+\(H^1_{\rm \acute et}(X_{\overline K},\Q_\ell)=\bigoplus_i W_i\).
+The multidegree \((2k,\ldots,2k)\) summand of its \(2kn\)-th
+symmetric power, twisted by \(kn\), is \(V_{a,\ell}\).
+It and the sum of the other multidegrees are stable under \(\G_K\).
+The ordinary symmetric power is a direct summand of the tensor
+power in characteristic zero, and the latter occurs by K\"unneth
+in the stated cohomology. All permutations here act on the ordinary
+tensor spaces; no signed permutation is used in defining the
+representation.
+
+Equivalently this is the tensor induction from \(L\) to \(K\) of
+\[
+ W=\Sym^{2k} H^1_{\rm \acute et}(A_{\overline K},\Q_\ell)(k).
+\]
+The twist cancels the scalar action since the similitude on
+\(H^1\) is the inverse cyclotomic character. The representation
+of \(\Sp_4\) on the symmetric power of its standard space is
+irreducible: the highest weight \(2k\omega_1\) occurs and the Weyl
+dimension formula for that weight gives \(\binom{2k+3}{3}\), the
+whole dimension. The center acts trivially, so the resulting
+representation of \(\PSp_4\) is faithful. Its zero-weight space has
+dimension \(a\): for basis weights \(e_1,-e_1,e_2,-e_2\) a monomial
+has weight zero exactly for exponents \(i,i,k-i,k-i\),
+\(0\le i\le k\).
+
+By Lemma~\ref{ind} the closure of the image of \(\G_L\) is precisely
+the product of the \(n\) adjoint factors in their external tensor
+representation. Indeed every block action after twisting factors
+through the projective symplectic similitude group, which over the
+algebraic closure is \(\PSp_4\), and the connected derived group
+already fills that product. The tensor action is faithful since
+only scalars could cancel and the factors have trivial center.
+It is irreducible, and the same holds on every open subgroup of
+\(\G_L\) by connectedness, hence on every open subgroup of \(\G_K\).
+The quotient \(G\) permutes these simple factors regularly. Thus
+no element outside \(\G_L\) maps into the connected product,
+proving the assertion on the monodromy field.
+
+At places unramified in \(L\), of good reduction throughout and
+away from \(\ell\), Frobenius acts by cycles on the embeddings.
+In each cycle, transporting a basis around the cycle puts all
+but the closing map equal to the identity. The closing map is the
+action on \(W\) of the Frobenius at the corresponding place of \(L\),
+up to a change of basis. Its eigenvalues have weight zero and
+characteristic polynomial over \(\Q\) independent of \(\ell\)
+by the corresponding facts for \(H^1\) of an abelian variety.
+The trace on a tensor cycle is the trace of the closing product,
+as follows by summing diagonal entries in a tensor basis. For
+the \(j\)-th power, a cycle of length \(t\) becomes \(\gcd(j,t)\)
+cycles whose closing products are conjugate to the original one
+raised to \(j/\gcd(j,t)\). Multiplying traces across cycles thus
+gives rational, \(\ell\)-independent traces of every positive power.
+Newton's identities give rational compatibility. Taking a power
+killing the permutation proves purity of weight zero.
+
+\section{Filling the bound away from the identity}
+
+If \(U\) weakly divides the system, the image of
+\(\ker U\cap\G_L\) is Zariski dense in the connected product.
+Every coset of this subgroup in \(\G_L\) therefore has dense image
+as well. On that coset \(U\) is constant. Extending divisibility
+to the identity matrix of the product forces every eigenvalue of
+that constant to be one. Finite order gives the identity, so
+\(U\) factors through \(G\). On a generic point of a maximal torus
+of the product, the multiplicity of one is the zero-weight
+multiplicity \(a^n\), by independence of the factors. Thus
+\(\dim U\le a^n\). Conversely this multiplicity suffices on the
+whole connected product by density of semisimple elements and
+closedness of divisibility.
+
+Consider now an element \(g\) with image of order \(t>1\) in \(G\).
+The regular permutation has \(n/t\) cycles of length \(t\).
+Each closing map belongs to the adjoint group in the representation
+\(W\). We show that on one tensor cycle the characteristic polynomial
+is divisible by
+\[
+                         (T^t-1)^{a^t}.
+\]
+It suffices to check semisimple closing maps by Zariski density
+and closedness, and we may diagonalize one in a torus. Use a
+weight basis, retaining separate labels for repeated weights.
+Write \(b_\lambda\) for the multiplicity of a weight \(\lambda\).
+The number \(B\) of ordered pairs of basis labels of opposite
+nonzero weights is
+\[
+ B=\sum_{\lambda\ne0}b_\lambda b_{-\lambda}
+   =\sum_{\lambda\ne0} b_\lambda^2
+   \ \ge\ \binom{2k+3}{3}-a
+   =\frac{4a k(k+2)}3 \ \ge\ 2a^2 ,
+\]
+using weight symmetry and \(k\ge1\).
+Consider basis words of length \(t\) with exactly two nonzero-weight
+letters, of opposite weights, and arbitrary zero-weight letters
+elsewhere. There are \(\binom t2 B a^{t-2}\) such words.
+Each has full cyclic orbit length \(t\): each of the two
+distinct nonzero weights occurs just once.
+On its orbit the weighted shift has product of scalars one,
+since the weights sum to zero. The orbit contributes \(T^t-1\).
+The number of disjoint orbits is
+\[
+             \frac{t-1}{2} B a^{t-2}\ \ge\ a^t.
+\]
+This also works for \(t=2\), where the opposite letters are distinct.
+
+In the tensor product over the cycles, take any prescribed
+\(t\)-th root in the first cycle and the eigenvalue one in the
+others. Thus each \(t\)-th root occurs with algebraic multiplicity
+at least \((a^t)^{n/t}=a^n\); eigenvalue multiplicities multiply
+for the selected choices by triangularization. This covers every
+polynomial \(P_U(g,T)\) of the asserted dimension factoring through
+\(G\). Together with the identity component calculation this proves
+Theorem~\ref{main}.
+
+\begin{thebibliography}{9}
+\bibitem{BH} G.~B\"ockle and C.~Y.~Hui,
+\emph{Weak abelian direct summands and irreducibility of Galois
+representations}, Math. Ann. (2025),
+\href{https://doi.org/10.1007/s00208-025-03252-0}{doi:10.1007/s00208-025-03252-0}.
+\bibitem{CG} F.~Calegari and T.~Gee,
+\emph{Irreducibility of automorphic Galois representations of
+\(\mathrm{GL}(n)\), \(n\) at most 5},
+\href{https://www.math.uchicago.edu/~fcale/papers/Irr.pdf}{author's version}.
+\bibitem{P} R.~Pink, \emph{\(\ell\)-adic algebraic monodromy groups,
+cocharacters, and the Mumford--Tate conjecture}, J. Reine Angew.
+Math. \textbf{495} (1998), 187--237, Theorem 5.14,
+\href{https://people.math.ethz.ch/~pink/ftp/AMT-v3.pdf}{author's version}.
+\bibitem{Z} Yu.~G.~Zarhin, \emph{Hyperelliptic Jacobians without
+complex multiplication}, Math. Res. Lett. \textbf{7} (2000), 123--132,
+\href{https://arxiv.org/abs/math/9909052}{arXiv:math/9909052}.
+\end{thebibliography}
+\end{document}

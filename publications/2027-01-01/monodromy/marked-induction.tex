@@ -1,0 +1,976 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1.08in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Ind}{Ind}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\PGL}{PGL}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Ql}{\overline{\Q}_\ell}
+\setlength{\emergencystretch}{2em}
+\title{Recognizing base fields by weak Euler overlap\\of a single marked Galois representation}
+\author{}\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We consider the rational-prime Euler polynomials of
+finite-dimensional, absolutely Lie-irreducible Galois
+representations over number fields. A single suitably
+ramified order-\(r\) character, for a prime \(r\ge5\),
+marks the conjugate summands of the induced source.
+With a bound on the competing base degrees and
+target rank strictly less than \(3^r\), either direction
+of pointwise Euler-polynomial divisibility, or even
+a common eigenvalue at a density-one set of primes,
+forces an embedding of the base field. There is no
+source rank bound. The rank threshold for common-root
+recognition is sharp: already for a quadratic source
+and a rational target, tensor induction of elliptic
+adjoint representations produces a weight-zero
+counterexample of rank \(3^r\).
+For connected projective monodromy of the competitor,
+the rank bound can be omitted.
+A genuine common constituent gives the exact restricted
+marked row by the usual Frobenius reciprocity.
+No discriminant bound or common coefficient number field
+is imposed. We distinguish weak field recognition from
+earlier results recognizing individual twisted
+representations by equality of their \(L\)-series.
+\end{abstract}
+\noindent{\small\itshape AI-led research draft; not human peer reviewed.}
+
+\section{One marker and three comparison tests}
+
+Fix an algebraic closure of \(\Q\) and a coefficient
+prime \(\ell\). Write \(G_K\) for the absolute Galois
+group of a number field \(K\).
+All representations are continuous, finite-dimensional
+over \(\Ql\), and finitely ramified.
+We call a representation absolutely Lie-irreducible
+if its restriction to the absolute Galois group of
+every finite extension of its base field is absolutely
+irreducible, as in the structural theory of
+\cite[Proposition~3.4.1]{Pat}.
+For a representation \(W\) over \(K\), let
+\[
+ I_K(W)=\Ind_{G_K}^{G_{\Q}}W,\qquad
+ Q_{K,W,v}(T)=\det(1-T\,I_K(W)({\rm Frob}_v))
+\]
+at rational primes \(v\) unramified in the data.
+Induction is ordinary additive induction. At unramified
+places the block-cycling formula gives
+\[
+ Q_{K,W,v}(T)=
+ \prod_{w\mid v}
+   \det(1-T^{f(w/v)}\,W({\rm Frob}_w)).
+ \tag{1}
+\]
+Thus these are the usual rational-prime Euler
+polynomials of \(W\).
+All comparisons take place over the same algebraically
+closed coefficient field, without passing to eigenvalue
+absolute values or their projective classes.
+
+One well-chosen Dirichlet character can recognize a
+number field by its \(L\)-series
+\cite[Proposition~9.1 and Theorem~10.1]{C}.
+Smit extends the character theory to homomorphisms
+of fields and gives a single-character recognition result
+involving reverse divisibility of Euler polynomials
+\cite[Theorems~A and B]{Sm}.
+A particularly close precedent is Chapter~8 of
+Smit's thesis \cite[Theorems~8.3.1, 8.3.3 and 8.5.1]{Th}.
+It recognizes both the base field and a twisted
+Galois representation from equality of a single
+well-chosen twisted \(L\)-series, under rationality and
+semisimplicity hypotheses, a bound on the discriminants
+of the competing fields and an appropriate large prime.
+The thesis also gives information separating the twist
+from the underlying representation.
+Its introduction, Section~1.4, discusses the issue of
+removing the discriminant bound.
+Our hypotheses on the representations are more
+restrictive in a different respect, but we do not
+impose those discriminant or rationality bounds.
+Our main question is what can be concluded from the
+substantially weaker data of root intersection.
+
+\begin{theorem}\label{main}
+Let \(K\) be a number field of degree \(n\), let
+\(\rho:G_K\to\GL_d(\Ql)\) be absolutely Lie-irreducible,
+and choose an odd prime \(r\ne\ell\).
+There is an order-\(r\) character \(\chi\) of \(G_K\),
+depending only on \(K,\rho,r\), with the following properties.
+
+Fix any \(D\ge n\), and consider any \(K'\) with
+\([K':\Q]\le D\) and absolutely Lie-irreducible
+\(\tau:G_{K'}\to\GL_m(\Ql)\). Put
+\[
+             R=I_K(\rho\otimes\chi),\qquad S=I_{K'}(\tau).
+\]
+\begin{enumerate}
+\item If \(r>D\) and \(R,S\) share a genuine irreducible
+constituent, there exists an embedding \(x:K\hookrightarrow K'\)
+such that
+\[
+       \tau\simeq (\rho\otimes\chi)^x|_{G_{K'}} .
+       \tag{2}
+\]
+In fact \(R\) itself is irreducible.
+Conversely, (2) for such an embedding gives a common
+constituent.
+\item If \(r\ge5\), \(r>D\), \(m<3^r\), and, in either
+direction, the characteristic polynomial of one of
+\(R({\rm Frob}_v),S({\rm Frob}_v)\) divides that of the
+other for a density-one set of rational primes \(v\),
+then \(K\) embeds in \(K'\).
+Here the chosen direction is fixed for the comparison.
+\item If \(r\ge5\), \(r>D^2\), and \(m<3^r\), the same field
+embedding follows merely from the existence of a common
+eigenvalue of \(R({\rm Frob}_v),S({\rm Frob}_v)\) at a
+density-one set of rational primes \(v\).
+\end{enumerate}
+If the algebraic monodromy group of \(\tau\) in
+\(\PGL_m\) is connected, the field conclusions in
+parts (2) and (3) hold without the rank bound or the
+restriction \(r\ge5\), with \(r>D\) and \(r>D^2\),
+respectively.
+\end{theorem}
+
+For the weak statements, a prescribed upper bound on
+\(m\) allows the prime \(r\) to be chosen in advance.
+There is no bound on the source rank \(d\), the
+discriminants, or the coefficient number fields of the
+Frobenius polynomials. Part (1) is the classical exact
+comparison after our labelling of the induced blocks.
+Parts (2) and (3) recover a base field, not in general
+an underlying representation. The strict rank bound
+in the common-root assertion cannot be relaxed to
+\(m\le3^r\) (see Section~\ref{sharp}).
+We make no assertion of sharpness for divisibility.
+
+\begin{corollary}\label{equal}
+For any prime \(r>nd\), \(r\ne\ell\), with \(r\) odd,
+the same choice of \(\chi\) recognizes \(K\) and the
+marked row \(\rho\otimes\chi\) by equality of
+\(Q_{K,\rho\otimes\chi,v}\) with \(Q_{K',\tau,v}\) on
+a density-one set of primes, among all absolutely
+Lie-irreducible competitors of arbitrary base degrees
+and ranks. If the competitor is required to have rank
+\(d\), then \(r>n\), with the same restrictions on \(r\),
+already suffices.
+\end{corollary}
+
+This concerns recovery of the \emph{marked} row,
+not a unique decomposition of the competitor into
+a separate twist and untwisted representation.
+In particular, the additional conclusions about
+the two characters in \cite[Theorems~8.3.1 and 8.3.3]{Th}
+are not part of our assertion.
+
+\section{The ramification marker and exact descent}
+
+Let \(E_0/\Q\) be the normal closure of \(K\).
+Choose a rational prime \(p\ne r,\ell\) splitting
+completely in both \(E_0\) and \(\Q(\mu_r)\), avoiding
+the bad primes of \(\rho\). Choose one place \(w_0\mid p\)
+of \(K\). By odd-prime Grunwald--Wang
+(cf.\ \cite[Proposition~2.1 and Theorem~2.2]{GW})
+and local class field theory, take an order-\(r\)
+character \(\chi\) of \(G_K\) with exact order \(r\)
+on inertia at \(w_0\) and trivial locally at every
+other place above \(p\).
+The tame local prescription is possible because
+\(p\equiv1\bmod r\). We allow other ramified places
+of \(\chi\).
+
+For an arbitrary competitor as in Theorem~\ref{main},
+put \(E=E_0(K')^{\rm nor}\), where \((K')^{\rm nor}\)
+denotes the normal closure of \(K'\) over \(\Q\).
+Let
+\[
+ G=\Gal(E/\Q),\qquad
+ X=\operatorname{Hom}_{\Q}(K,E),\qquad
+ Y=\operatorname{Hom}_{\Q}(K',E).
+\]
+Conjugate representations restricted to \(G_E\) will
+have labels \(x\in X\) or \(y\in Y\).
+We choose representatives of the embeddings once;
+different choices give isomorphic matrix blocks.
+When \(r>D\), the degree \([E:E_0]\) is prime to \(r\),
+since it divides \([(K')^{\rm nor}:\Q]\), which divides
+\([K':\Q]!\).
+The order-\(r\) tame ramification at the designated
+prime cannot disappear after this base change:
+in a tower with a degree-\(r\) totally ramified
+extension and another extension of degree prime to
+\(r\), the ramification index in the compositum over
+the latter extension is still divisible by \(r\).
+Consequently the conjugate characters on \(G_E\)
+satisfy
+\[
+          (\chi_x)_{x\in X}:G_E\twoheadrightarrow\mu_r^X.
+          \tag{3}
+\]
+More precisely, for every \(x\) there is an element
+of inertia in \(G_E\) on which \(\chi_x\) takes a
+primitive \(r\)-th root, all other \(\chi_{x'}\)
+are trivial, and the actions of \emph{all} untwisted
+\(\rho_{x'}\) are identity.
+Indeed at a prime of \(E_0\) above the completely
+split \(p\), exactly one embedding label has marked
+ramification. Varying the prime permutes that label
+transitively. All \(\rho_{x'}\) are unramified
+there by the original choice of \(p\).
+Passing to a prime of \(E\) above it preserves the
+marker by the coprimality just noted.
+
+On \(G_E\) the induced source and target are the
+direct sums of the respective summands
+\[
+ V_x=(\rho\otimes\chi)^x|_{G_E},
+       \qquad T_y=\tau^y|_{G_E}.
+\]
+These summands are absolutely irreducible.
+Moreover, the \(V_x\) are pairwise inequivalent:
+for distinct labels the inertia element in (3)
+distinguishes their scalar actions.
+Using just \(E_0\) in this argument also gives
+irreducibility of \(R\). An invariant subspace of
+its restriction to \(G_{E_0}\) is a sum of some
+of the inequivalent irreducible summands; the
+full Galois group acts transitively on their
+labels. Thus \(R\) has no nonzero proper invariant
+subspace. The induced target \(S\) is semisimple
+as well: its restriction to a finite-index normal
+subgroup of the full Galois group is semisimple,
+and an invariant splitting on that subgroup can
+be averaged over a finite quotient to obtain a
+splitting on the full Galois group.
+
+Suppose there is a common irreducible constituent.
+Since \(R\) is irreducible, Frobenius reciprocity
+gives a nonzero \(G_{K'}\)-map
+\[
+                  R|_{G_{K'}}\longrightarrow\tau .
+\]
+On restriction to \(G_E\) this map is nonzero on
+precisely one \(V_x\), since the target restriction
+is irreducible and the source summands are pairwise
+inequivalent. Equivariance forces \(x\) to be fixed
+by \(G_{K'}\). Thus \(K^x\subset K'\), and the
+corresponding block of the induced source is an
+actual \(G_{K'}\)-subrepresentation identified with
+\((\rho\otimes\chi)^x|_{G_{K'}}\).
+The map on it is an isomorphism by irreducibility.
+Conversely such an embedding and isomorphism
+supply a nonzero map, by the same reciprocity.
+This proves part (1) of the theorem. In particular,
+no additional finite twist is needed in (2).
+
+\begin{proof}[Proof of Corollary~\ref{equal}]
+Chebotarev and Brauer--Nesbitt give an isomorphism
+of the two semisimple induced rows under the assumed
+polynomial equality. Their equal degrees give
+\(nd=[K':\Q]\dim\tau\), in particular
+\([K':\Q]\le nd\). Hence \(r>nd\) permits the
+constituent argument just proved, without an external
+bound on the competing degree. It gives (2),
+which implies \(\dim\tau=d\); the degree equality
+then gives \([K':\Q]=n\). The base field embedding
+is an isomorphism. If the ranks are assumed equal
+at the outset, then the total degree equality
+already gives \([K':\Q]=n\), so \(r>n\) suffices.
+\end{proof}
+
+\section{The joint algebraic group and the rank threshold}
+
+For the joint restriction to \(G_E\), let
+\[
+ J=\overline{\operatorname{im}
+       \big((\rho_x)_{x\in X},(\chi_x)_{x\in X},
+                (\tau_y)_{y\in Y}\big)}^{\,\rm Zar},
+ \qquad H=J^\circ .
+ \tag{4}
+\]
+Here \(\rho_x\) denotes the \emph{untwisted} source
+block, not \(V_x\). The full sum is faithful on
+\(J\). Each individual block is irreducible on \(H\):
+the preimage of \(H\) corresponds to a finite
+extension of \(E\), so this follows from absolute
+Lie-irreducibility. Hence \(H\) is connected reductive,
+because its unipotent radical acts trivially on
+each irreducible block.
+
+For fixed-degree monic characteristic polynomials,
+divisibility is a closed condition on the coefficients:
+all the coefficients of the remainder on monic
+division must vanish. Existence of a common root
+is the vanishing of the resultant, also a closed
+condition. Both tests are conjugation-invariant
+on the full Galois group. If such a closed condition
+holds on Frobenius elements at a density-one set of
+rational primes, it holds on the full Galois image.
+Indeed an open complement, if nonempty, contains a
+coset of an open normal subgroup, and by conjugacy
+invariance it contains all the conjugates of that
+coset. Chebotarev then contradicts density one.
+Restricting to \(G_E\) and using Zariski closure gives
+the condition on \(J\), where the induced block
+polynomials are algebraic functions. One can use
+monic characteristic polynomials instead of the
+reciprocal convention (1) since the eigenvalues
+are nonzero. This is the usual all-element test for
+weak divisibility (cf.\
+\cite[Definition~2.3 and Proposition~2.4]{BH}).
+
+Fix a maximal torus \(T_H\) in \(H\).
+All the \(\chi_x\) are trivial on \(H\).
+At any element of \(T_H\), the weak comparison
+condition, including either direction of divisibility,
+implies an equality between the values of a source
+weight and a target weight. A torus is irreducible
+as an algebraic variety, so a finite union of proper
+closed subvarieties cannot cover it. Some weight of
+some target block therefore agrees identically with
+a source weight. This holds in fact for
+\emph{each} target block, possibly with different
+source labels and weights. Indeed conjugation
+by the ambient \(G_{\Q}\) transports the whole
+joint group through the block-permuting actions on
+the induced sums, and permutes the target labels
+transitively. After transporting the matching
+weights to the conjugate torus, an inner adjustment
+in \(H\) transports them back to \(T_H\).
+
+Call a simple factor of the simply connected cover
+of \(H^{\rm der}\) invisible to the source if it
+acts trivially on every untwisted source block.
+We may pull back all representations through
+\[
+             Z(H)^\circ\times H^{{\rm der},{\rm sc}}
+                                \longrightarrow H ,
+\]
+so that individual simple factors and their maximal
+tori are well-defined. The matching weight of each
+target block just established is trivial on the
+maximal tori of all the source-invisible factors.
+
+\begin{lemma}\label{inner}
+Assume \(r\ge5\), \(m<3^r\), and that the weak
+comparison holds on \(J\). Let \(u\in J\) be an
+element of finite \(r\)-power order whose projection
+to every untwisted source block is identity.
+Then \(u\) induces on \(H\) conjugation by an
+element \(h\in H^{\rm der}\) whose projection to
+every untwisted source block is identity.
+\end{lemma}
+\begin{proof}
+Conjugation by \(u\) acts trivially on the connected
+center of \(H\), by blockwise Schur's lemma and
+faithfulness of the combined representation.
+It permutes the simple ideals of
+\(\operatorname{Lie}(H^{\rm der})\).
+If some ideal moves, then its orbit has size at
+least \(r\).
+Every ideal in that orbit is invisible to the
+source. In fact the differentials of the untwisted
+source representations intertwine the action of
+\(u\) with the identity, so the images of consecutive
+ideals in the orbit under each differential coincide.
+But images of distinct ideals commute.
+A common image is then both perfect and abelian,
+so is zero. Thus each of these connected simple
+factors acts trivially on the whole untwisted source.
+
+By faithfulness at least one target block acts
+nontrivially on some factor in the moving orbit,
+and it acts nontrivially on every factor in that
+orbit since \(u\) preserves the labelled target
+block. The irreducible representation of \(H\) on
+that block pulls back to an exterior tensor product
+of irreducible representations of the simply
+connected simple factors, tensored with a central
+character. Its matching weight described above
+is zero on all source-invisible factors.
+Consequently each of the at least \(r\) nontrivial
+factor representations in the moving orbit has
+a zero weight. Any nontrivial irreducible
+representation of a connected simple group with
+a zero weight has dimension at least three.
+Indeed a one-dimensional representation is trivial;
+in dimension two the weights sum to zero by
+triviality of the determinant character, so one
+zero weight forces both weights zero and hence
+trivial action of the maximal torus, and of the
+connected simple group. The target dimension
+would therefore be at least \(3^r\), a contradiction.
+
+It follows that \(u\) preserves every simple ideal.
+The outer automorphisms of a simple Lie algebra in
+characteristic zero are the automorphisms of its
+Dynkin diagram, whose orders have prime divisors
+only \(2\) and \(3\). Since \(r\ge5\), the \(r\)-power
+order action of \(u\) is inner on each simple ideal.
+On any source-visible ideal the action is actually
+identity: one source differential is injective
+on it by simplicity, and intertwines the action
+with the identity. We may thus implement the inner
+automorphisms by an element \(h\in H^{\rm der}\)
+using only the source-invisible factors on the
+simply connected cover. They act trivially on
+the untwisted source, so \(h\) has the required
+identity projection. After this inner adjustment
+the action on the entire Lie algebra of \(H\)
+is identity. The fixed closed subgroup of the
+adjusted automorphism in characteristic zero
+then has full dimension, so the action on the
+connected group \(H\) is identity as well.
+This proves the assertion.
+\end{proof}
+
+\section{Finite scalar characters and field recovery}
+
+Define the following algebraic subgroup of \(J\):
+\[
+ C=Z_J(H)\cap
+    \ker\Big(J\longrightarrow\prod_{x\in X}\GL(\rho_x)\Big),
+ \tag{5}
+\]
+where \(Z_J(H)\) denotes the centralizer of \(H\)
+in \(J\), and the displayed map is the combined
+untwisted source action. By Schur's lemma the
+centralizer acts by scalars on each individual
+matrix block. Thus \(C\) is a diagonalizable
+algebraic group.
+Write \(C[r^\infty]\) for its subgroup of finite
+\(r\)-power-order elements.
+
+We will use the elementary fact that if a
+diagonalizable algebraic group over an algebraically
+closed field of characteristic zero maps onto a
+finite elementary abelian \(r\)-group, its
+\(r\)-primary torsion subgroup already maps onto
+the same group. Indeed the diagonalizable group
+is a product of a torus and a finite group
+(by the structure theorem for its finitely
+generated character group). The connected torus
+maps trivially to a finite group, and the
+\(r\)-primary part of the finite group surjects.
+
+\begin{lemma}\label{scalars}
+Under the hypotheses of Lemma~\ref{inner},
+with \(r>D\), we have
+\[
+        (\chi_x)_{x\in X}:C[r^\infty]
+                                  \twoheadrightarrow\mu_r^X .
+ \tag{6}
+\]
+\end{lemma}
+\begin{proof}
+Take a marked inertia element as in (3), viewed
+in the joint group (4). We may replace it by
+an element \(u\) of finite \(r\)-power order,
+still with its primitive character value on the
+chosen coordinate, trivial on the other
+characters, and with trivial projection to
+all untwisted source blocks.
+In fact first take its semisimple part in \(J\);
+its images in these prescribed groups are unchanged
+by functoriality of Jordan decomposition. The
+cyclic subgroup generated by that semisimple
+element has diagonalizable Zariski closure.
+By the elementary fact above its \(r\)-primary
+torsion maps onto the cyclic order-\(r\) marker
+group and gives the desired \(u\).
+This does not assume that the inertia image
+on the competitor is finite.
+
+Lemma~\ref{inner} gives \(h\in H^{\rm der}\)
+implementing the same conjugation on \(H\) as
+\(u\) and having identity source projection.
+Consequently \(uh^{-1}\in C\), and it has exactly
+the same marker values as \(u\), since \(h\in H\).
+There is no need to raise this element to a power
+depending on the source rank. Doing this for
+each labelled coordinate proves that
+\(C\) surjects onto \(\mu_r^X\).
+The elementary diagonalizable-group fact
+then proves (6). The adjusted elements need
+not lie in the original compact Galois image;
+they lie in its algebraic closure, which suffices
+for the spectral tests.
+\end{proof}
+
+\subsection*{The character covering argument}
+
+We now use weak comparison on \(J\) to identify
+the labelled characters on the scalar subgroup.
+For \(c\in C\), set
+\[
+ \alpha_x(c)=\chi_x(c),\qquad
+ \tau_y(c)=\beta_y(c) I_m .
+\]
+The \(\beta_y\) are characters of \(C\) by Schur's
+lemma. The eigenvalues of the marked induced
+source on \(c\) are \(\alpha_x(c)\) with multiplicity
+\(d\) for \(x\in X\); the target eigenvalues are
+\(\beta_y(c)\) with multiplicity \(m\) for \(y\in Y\).
+In particular Lemma~\ref{scalars} says the
+\(\alpha_x\) are pairwise distinct as characters of
+\(C[r^\infty]\).
+
+If the source polynomial divides the target
+polynomial, fix one label \(x\). For every \(c\)
+the source eigenvalue \(\alpha_x(c)\) must occur in
+the target. Thus on restriction to \(C[r^\infty]\),
+\[
+      C[r^\infty]=\bigcup_{y\in Y}
+                               \ker(\beta_y/\alpha_x).
+ \tag{7}
+\]
+In the reverse divisibility direction, fix one
+\(y\in Y\), giving the analogous covering with
+the union over \(X\).
+If instead the only information is a common
+eigenvalue, we obtain
+\[
+      C[r^\infty]=\bigcup_{(x,y)\in X\times Y}
+                               \ker(\beta_y/\alpha_x).
+ \tag{8}
+\]
+These coverings involve at most \(D\), or at most
+\(D^2\), terms respectively.
+
+An abelian \(r\)-primary torsion group cannot be
+the union of fewer than \(r\) proper subgroups.
+Indeed for each proper subgroup choose an element
+outside it, and consider the finite abelian
+\(r\)-group generated by the finitely many
+chosen witnesses. Every intersection is proper
+in this finite group and has index at least \(r\).
+The union has size strictly smaller than the group.
+We conclude from (7), or (8), under the appropriate
+bound, that there is a pair of labels with
+\[
+                  \beta_y=\alpha_x
+                \quad\hbox{on }C[r^\infty].
+ \tag{9}
+\]
+The point here is that the equality holds on the
+entire torsion subgroup, not merely on a single
+element or at a chosen prime.
+
+Conjugation by \(G_{\Q}\) on the joint group (4)
+is given by the block-permuting actions on the
+induced sums of untwisted sources, characters
+and targets. It preserves \(H\), the untwisted
+source kernel, \(C\), and \(C[r^\infty]\). In
+particular it permutes the \(\alpha_x,\beta_y\)
+with the natural actions on their labels.
+The subset of \(Y\) for which a matching \(x\)
+as in (9) exists is nonempty and invariant. Since
+\(Y\) is transitive, every \(y\) has such a match;
+the match is unique because the \(\alpha_x\)
+are distinct. We have produced a \(G\)-equivariant
+map \(Y\to X\) (the label actions factor through
+\(G\)). Hence the stabilizer of the inclusion
+\(K'\hookrightarrow E\) fixes its matched label
+\(x\); its fixed field contains \(K^x\).
+This proves \(K^x\subseteq K'\), completing parts
+(2) and (3) of Theorem~\ref{main} under the rank
+hypotheses of the theorem.
+
+This argument replaces recovery of actual
+representation constituents by extraction of
+finite scalar characters. No ordering or labelling
+of the eigenvalues at the observed Frobenius places
+was used. The labels in (9) arise inside the
+proof, from the algebraic groups and the marked
+source.
+
+\section{Connected projective monodromy}
+
+We complete the last assertion of Theorem~\ref{main}.
+Suppose now that \(\tau\) has connected projective
+algebraic monodromy and \(r>D\).
+We can obtain (6) without the rank bound or the
+restriction \(r\ge5\), using a different inner-action
+argument for each one-hot marker \(u\).
+
+The marker acts trivially on all the untwisted source
+blocks, hence induces trivial automorphisms on their
+projected connected groups. On each target block
+its projective image belongs to the image of that
+block's connected algebraic monodromy group:
+the identity component of the algebraic envelope is
+unchanged after a finite-index restriction,
+and connectedness of the projective image identifies
+it with the projective image of the identity
+component. Thus \(u\)'s action on each target
+connected group is inner, since it differs from
+an element of that group by a scalar.
+
+As before, every simple ideal of
+\(\operatorname{Lie}(H^{\rm der})\) survives in at least
+one projection. The action on that ideal must
+preserve it and be inner, since the corresponding
+projected automorphism is inner and distinct
+nonzero images of simple ideals in any one
+projection commute and are distinct.
+On source-visible ideals its action is identity,
+as the injective source differential intertwines
+it with the identity.
+Since conjugation is also trivial on the connected
+center, we can implement the automorphism of \(H\)
+by an element \(h\in H^{\rm der}\) supplied by just
+the source-invisible simple factors, using the
+central isogeny from the simply connected cover.
+Then \(uh^{-1}\) belongs to \(C\) with the same
+marker and identity source projection.
+Equation (6) follows as before.
+The character coverings and base recovery of
+Section~4 now require only their respective bounds
+on the number of labels, giving the remaining
+assertion of the theorem.
+
+\begin{remark}
+The classical elementary rank gate can also be
+used when \(r=3\), if all block dimensions are
+less than \(r\). In fact for any element of finite
+\(r\)-power order normalizing \(H\), adjust its
+automorphism by inner conjugation to stabilize
+a Borel-torus pair. The resulting action on the
+character lattice has \(r\)-power order, since
+the corresponding power is inner and stabilizes
+the pair. It permutes the weights in each block
+and fixes each one when their numbers are less
+than \(r\). As the weights of the faithful sum
+generate the torus character lattice, the adjusted
+automorphism fixes the torus pointwise and is
+inner (the simple-root scalars can be realized
+simultaneously by conjugation by a torus element).
+As in Lemma~\ref{inner}, we then need only
+source-invisible simple factors to implement the
+inner action of a one-hot marker with identity
+source projection. This also gives (6) in the
+small-rank range for \(r=3\).
+The main bound \(3^r\) instead uses the weight
+matching on \(H\) to exclude permutation of
+simple factors and the restriction \(r\ge5\)
+to exclude their diagram automorphisms.
+\end{remark}
+
+\section{Sharpness for common-root recognition}\label{sharp}
+
+The exponential rank bound is not just a
+sufficient estimate for common-root recognition:
+the equality case already permits Lie-irreducible
+geometric competitors over \(\Q\) when the
+source field is quadratic.
+
+\begin{theorem}\label{example}
+For every prime \(r\ge5\), \(r\ne\ell\), every
+quadratic \(K/\Q\) and every order-\(r\)
+marker \(\chi\) constructed in Section~2 for
+\(\rho=1\), there exists a finitely ramified,
+absolutely Lie-irreducible weight-zero Galois
+representation \(\tau\) of \(G_{\Q}\) of rank
+\(3^r\), such that the spectra of
+\(\Ind_{G_K}^{G_{\Q}}\chi\) and \(\tau\)
+have a common root at every common good
+rational prime. In particular \(K\) does
+not embed into the target base \(\Q\).
+\end{theorem}
+\begin{proof}
+Let \(\sigma\) be the nontrivial automorphism of
+\(K/\Q\), and choose the integer \(b\) inverse
+to \(2\) modulo \(r\). The character
+\[
+  \psi=\big(\det(\Ind_{G_K}^{G_{\Q}}\chi)/
+                           \varepsilon_K\big)^b
+\]
+of \(G_{\Q}\) takes values in \(\mu_r\);
+here \(\varepsilon_K\) is the sign of the permutation
+representation on the two embeddings of \(K\).
+Indeed the induced matrices are monomial
+with their nonzero entries in \(\mu_r\).
+On \(G_K\) its restriction is
+\((\chi\chi^\sigma)^b\).
+Put \(\nu=\chi/(\psi|_{G_K})\).
+Then \(\nu^\sigma=\nu^{-1}\).
+It has exact order \(r\): at the marked split
+place its restriction to inertia is the
+\((1-b)\)-th power of the primitive character,
+where \(1-b\not\equiv0\bmod r\).
+
+The extension \(L/\Q\) fixed by \(\ker\nu\)
+is Galois with dihedral group of order \(2r\).
+Over \(K\) it is cyclic of order \(r\), and
+each lift of \(\sigma\) inverts this cyclic
+group by the relation for \(\nu\). Such a lift
+has square in the cyclic group and commutes
+with its own square; the square is therefore
+fixed by inversion and must be trivial
+since \(r\) is odd. Fix a reflection and let
+\(F\subset L\) be its degree-\(r\) fixed field.
+The dihedral action on the embeddings of \(F\)
+is the usual permutation action on the \(r\)
+vertices. By construction,
+\[
+          \Ind_{G_K}^{G_{\Q}}\chi
+            =\psi\otimes\Ind_{G_K}^{G_{\Q}}\nu .
+ \tag{10}
+\]
+
+Select a non-CM elliptic curve \(B/F\) whose
+\(r\) conjugates over \(L\) are pairwise
+geometrically nonisogenous. Here is an explicit
+existence argument. Choose a rational prime
+splitting completely in \(L\); by weak approximation
+choose \(j\in F\) with negative valuation at
+precisely one place of \(F\) above this prime
+and integral at the others, and realize it
+as an elliptic \(j\)-invariant. The curve is
+non-CM since a CM \(j\)-invariant is integral
+\cite[Chapter~II, Section~6]{SilAdv}.
+For different embeddings of \(F\), the sets
+of primes of \(L\) above the chosen prime
+where their respective \(j\)'s have negative
+valuation are nonempty and disjoint: at each
+such prime of \(L\), the different embeddings
+give the different primes of \(F\).
+Potential good reduction of an elliptic
+curve is equivalent to integrality of \(j\)
+\cite[Chapter~VII, Section~5]{Sil}, and is
+preserved by geometric isogeny, by the
+N\'eron--Ogg--Shafarevich criterion after a
+finite extension. Hence none of these curves
+is geometrically isogenous to another.
+
+Let \(W=H^1(B,\Ql)\) be its two-dimensional
+Galois representation, and
+\[
+                  V=\operatorname{Sym}^2 W\otimes
+                                      (\det W)^{-1}.
+\]
+This is the adjoint row of rank three.
+Use ordinary unsigned tensor induction from \(F\)
+to \(\Q\), meaning the tensor product of the \(r\)
+conjugate fibres with the natural
+permutation of the factors and the corresponding
+linear maps between them. Set
+\[
+              \tau=\psi\otimes
+                   \operatorname{TensorInd}_{G_F}^{G_{\Q}}V .
+ \tag{11}
+\]
+This is an actual finitely ramified row of rank \(3^r\).
+The product of the \(r\) geometric elliptic
+conjugates has connected derived monodromy
+\(\SL_2^r\): the non-CM, geometrically
+nonisogenous hypotheses give the usual open image
+in the product with equal determinants
+\cite[Theorem~1.1]{Lom}, applied over \(L\).
+The restriction of the tensor-induced row
+to \(G_L\) is the exterior tensor product
+of the irreducible adjoint representations
+of these independent factors, hence is irreducible
+on the connected derived group and remains
+irreducible after every finite extension.
+Tensoring with the finite character \(\psi\)
+does not change this. The row has weight
+zero, since the adjoints have weight zero:
+a suitable power of every common good Frobenius
+lies in \(G_L\), where its tensor eigenvalues
+have all conjugates of absolute value one.
+Taking roots and the finite twist preserves
+this property.
+
+It suffices to compare the spectra without
+the common character \(\psi\) in (10)--(11).
+Let \(g\in G_{\Q}\) and consider its permutation
+of the tensor factors via \(\Gal(L/\Q)\).
+On each cycle of factors its action on the tensor
+product is conjugate by changes of bases to
+cyclic shift with one closing \(V\)-matrix.
+Indeed transport the basis successively around
+the cycle until the last transition; the product
+of transitions is the image under \(V\) of a
+group element and is an adjoint of an invertible
+two-by-two matrix. This closing matrix has
+eigenvalues \(1,\lambda,\lambda^{-1}\), counted
+with multiplicity, and has a fixed vector.
+
+If \(g\) projects to the identity or to a
+reflection of the dihedral group, the additive
+induction of \(\nu\) has eigenvalue one
+(a reflection is a swap of square one).
+Choosing a fixed vector of the closing matrix
+throughout each cycle gives eigenvalue one
+also in the whole tensor-induced representation.
+
+If \(g\) projects to a nonidentity rotation,
+its permutation of the factors is one \(r\)-cycle.
+First consider the case in which the closing
+two-by-two matrix is regular semisimple, so the
+closing adjoint has an eigenbasis with labels
+\(+, -, 0\), of eigenvalues \(\lambda,\lambda^{-1},1\).
+A tensor word with a single \(+\), a single \(-\),
+and all remaining labels \(0\), has \(r\) distinct
+cyclic translates.
+Their span is invariant, and the induced
+weighted \(r\)-cycle has product of weights
+\(\lambda\lambda^{-1}=1\). On their span its
+characteristic polynomial is \(T^r-1\).
+Thus the full tensor cycle contains every
+\(r\)-th root of unity as an eigenvalue.
+This remains true for any invertible closing
+two-by-two matrix: the assertion is monic
+polynomial divisibility, a Zariski-closed condition
+in that matrix, and regular semisimple matrices
+are Zariski dense.
+As the two eigenvalues of the additive induction
+of \(\nu\) are \(r\)-th roots of unity for such a
+rotation, the spectra have common roots.
+Retwisting by \(\psi\) proves the claim, in
+particular at every common good Frobenius.
+\end{proof}
+
+For the example \(D=2\) and \(r\ge5\), so \(r>D^2\).
+Thus it is exactly the equality-rank boundary
+of Theorem~\ref{main}(3), not a failure caused
+by relaxing the prime bound on the base degrees.
+It does not give a counterexample to an
+unbounded-rank \emph{divisibility} test:
+on the connected derived group, the additive
+source has a trivial two-dimensional action,
+whereas the tensor product of adjoints has just
+one zero weight. Generically its eigenvalue one
+has multiplicity one, not two.
+Nor does it contradict the result about actual
+constituents. The obstruction here is the
+permutation of simple factors by disconnected
+components of the target group.
+
+\section{Field recognition versus row recognition}
+
+We specialize the symmetric-power example following
+Calegari--Gee \cite[Definition~4.6]{CG}.
+Take a non-CM elliptic curve over
+\(\Q\) and its two-dimensional Galois row \(\rho\)
+with determinant \(\delta\). Let
+\[
+       \tau=\operatorname{Sym}^3(\rho)\otimes
+                       \delta^{-1}\otimes\chi .
+\]
+Both rows are absolutely Lie-irreducible:
+the connected derived image for the non-CM
+elliptic curve is \(\SL_2\), and its symmetric
+powers are irreducible. At a common good prime
+with eigenvalues \(a,b\) of \(\rho\), the eigenvalues
+of the target are
+\[
+       \chi\, a^2/b,\quad \chi\,a,\quad
+       \chi\,b,\quad \chi\,b^2/a
+\]
+(with the character evaluated at that Frobenius).
+Thus the marked two-dimensional source polynomial
+divides the target polynomial everywhere good.
+Both representations have weight one with the
+usual geometric cohomological convention after
+the displayed determinant normalization.
+There is no common irreducible constituent, nor
+an isomorphism of the rows. This is a genuine
+weak-divisor example (cf.\ the warning in
+\cite[Section~2]{BH}), not a failure of the
+base-field theorem.
+
+The exact descent method is the ordinary
+Mackey and Clifford method, once the conjugate
+rows have been distinguished by ramification.
+Related exact recovery and twist descent
+principles are treated by Rajan
+\cite[Lemma~2.1, Theorem~2.4 and Section~3]{Raj},
+and the Lie-irreducible induction decomposition
+is treated by Patrikis
+\cite[Proposition~3.4.1]{Pat}.
+We emphasize the distinct weak step:
+the finite scalar characters carried by the
+marked induced source can be recovered from
+common eigenvalues alone inside the joint
+algebraic monodromy group, without obtaining
+actual constituents from a weak divisor.
+
+Finally, formula (1) gives a direct Galois-side
+criterion for rational-prime polynomials of
+standard \(L\)-functions wherever actual
+Galois representations realizing those Euler
+factors are available. Any application conditional
+on a general \(\GL_n\) correspondence must supply
+such rows, their absolute Lie-irreducibility
+and the required weak spectral comparison.
+Nothing here assumes arbitrary automorphic
+induction or establishes the existence of
+a Galois realization of every automorphic
+representation. No conclusion is asserted from
+overlap on merely a positive-density subset:
+such a subset can omit entire components used
+for the scalar tests.
+
+\begin{thebibliography}{99}\small\raggedright
+\bibitem{CG}
+F.~Calegari and T.~Gee,
+\emph{Irreducibility of automorphic Galois representations of
+\(\mathrm{GL}(n)\), \(n\) at most 5},
+\href{https://www.math.uchicago.edu/~fcale/papers/Irr.pdf}{author's version}.
+\bibitem{BH} G. B\"ockle and C.-Y. Hui,
+\href{https://doi.org/10.1007/s00208-025-03252-0}
+{Weak abelian direct summands and irreducibility of Galois representations},
+Math. Ann. (2025).
+\bibitem{C} G. Cornelissen, B. de Smit, X. Li, M. Marcolli and H. Smit,
+\href{https://doi.org/10.1007/s40993-018-0143-9}
+{Characterization of global fields by Dirichlet \(L\)-series},
+Research in Number Theory 5 (2019), Paper No.~7.
+\bibitem{Lom} D. Lombardo,
+\href{https://arxiv.org/pdf/1501.04600v2}
+{An explicit open image theorem for products of elliptic curves},
+arXiv:1501.04600v2.
+\bibitem{Pat} S. Patrikis,
+\href{https://arxiv.org/abs/1207.6724}{Variations on a theorem of Tate},
+arXiv:1207.6724.
+\bibitem{Raj} C. S. Rajan,
+\href{https://arxiv.org/abs/math/0410387}
+{Recovering modular forms and representations from tensor and symmetric powers},
+arXiv:math/0410387.
+\bibitem{Sil} J. H. Silverman,
+\href{https://doi.org/10.1007/978-0-387-09494-6}
+{The Arithmetic of Elliptic Curves}, second edition,
+Graduate Texts in Mathematics 106, Springer, 2009.
+\bibitem{SilAdv} J. H. Silverman,
+\href{https://doi.org/10.1007/978-1-4612-0851-8}
+{Advanced Topics in the Arithmetic of Elliptic Curves},
+Graduate Texts in Mathematics 151, Springer, 1994.
+\bibitem{Sm} H. Smit,
+\href{https://arxiv.org/pdf/1910.12321v2}
+{\(L\)-series and homomorphisms of number fields},
+arXiv:1910.12321v2.
+\bibitem{Th} H. J. Smit,
+\href{https://dspace.library.uu.nl/bitstream/1874/397204/1/5ebc68431f568.pdf}
+{Relating Galois representations via \(L\)-series and dynamical systems},
+Ph.D. thesis, Utrecht University, 2020, Chapter~8.
+\bibitem{GW} S. Wang,
+\href{https://arxiv.org/pdf/1401.0389}
+{Grunwald--Wang theorem, an effective version}.
+\end{thebibliography}
+\end{document}
