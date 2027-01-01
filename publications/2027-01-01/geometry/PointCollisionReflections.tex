@@ -1,0 +1,626 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Ac}{\mathcal A}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\QQ}{\mathcal Q}
+\newcommand{\mumin}{\mu_{\min}}
+\newcommand{\mumax}{\mu_{\max}}
+\title{Point-collision reflections in vector bundles:\\
+a dimension boundary and detection on fixed curves}
+\author{}
+\date{January 1, 2027\\\small AI-generated mathematical manuscript; independently AI-checked, not human peer-reviewed}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let \(P\) be a nonzero vector bundle on a smooth connected projective complex variety \(Y\), and prescribe finitely many nonzero fiber vectors of \(P\) at specified points. Consider the full subcategory of vector bundles \(E\) such that every map \(P\to E\) annihilates the prescribed vectors. On a curve this subcategory is reflective in the category of finite-rank vector bundles: a combination of inverse elementary modifications and a forced Harder--Narasimhan cutoff produces the finite-rank universal target. In every projective dimension at least two the same subcategory has the opposite property. Every vector bundle occurs as a sheaf kernel of an arrow between two of its objects, so the subcategory is neither reflective nor a right Hom-orthogonality class, even if the defining arrows are allowed to be coherent-sheaf arrows. The construction uses an actual codimension-two Koszul extension with prescribed evaluation kernels. We apply the curve theorem to separation of finite \'etale covers in one specified bundle and detection by actual subgroup pullbacks. For a fixed torsor on a curve a bundle fails to separate the full label set in every positive direct sum if and only if some pair has a common collision; otherwise two copies suffice. The universal targets give an exact criterion for such persistent failures. More generally every unrestricted detector failure has a witness of explicitly bounded rank and Harder--Narasimhan slopes, whether or not a common collision exists. An exact finite-type formulation using Quot schemes follows, and determinant-one detection is equivalent to unrestricted detection. All curve results hold on the original curve, without a hypothesis of a nonmoving torsor fiber.
+\end{abstract}
+\noindent\textbf{2020 Mathematics Subject Classification.} 14F06, 14H60, 14E20, 18A40.\\
+\textbf{Keywords.} Vector bundles; reflective subcategories; point collisions; finite \'etale covers; Harder--Narasimhan slopes; elementary transformations; Quot schemes.
+
+\section{Introduction and the two questions}
+\label{sec:intro}
+
+We work over \(\C\). Throughout, vector bundles are finite-rank locally free sheaves, and their morphisms are ordinary sheaf morphisms. We allow the zero bundle. Let \(Y\) be smooth, connected and projective. Given a nonzero vector bundle \(P\) and a finite nonempty list
+\[
+ \CC=\{(y_j,v_j):\ y_j\in Y,\ 0\ne v_j\in P_{y_j}\},
+\]
+write \(\Ac_\CC\) for the full subcategory of vector bundles \(E\) satisfying
+\begin{equation}
+ f_{y_j}(v_j)=0
+ \quad\text{for all }f\in\Hom_Y(P,E)\text{ and all }j.
+ \label{eq:pointconditions}
+\end{equation}
+The fiber vectors need not have any distinguished origin, and several of the points may coincide. We ask whether the inclusion \(\Ac_\CC\subseteq\operatorname{Vec}(Y)\) has a left adjoint: is there an actual bundle \(R_\CC(U)\) and a map from each \(U\) to it through which all maps into these collision targets factor uniquely?
+
+This is a concrete instance of the classical abstract problem of right Hom-orthogonality and reflectivity \cite[Section~1]{AHS}. The category here consists of finite-rank bundles, not an ambient category in which arbitrary colimits can be taken. Our first result is a dimension boundary in this particular category. On any smooth connected projective curve, including genus zero, \(\Ac_\CC\) is reflective. In dimensions at least two, every vector bundle can be realized as a kernel of an arrow between two members of \(\Ac_\CC\); consequently the subcategory is not reflective and cannot be defined by right Hom-orthogonality to any family of arrows. The latter assertion is stronger than the failure of a particular modification procedure.
+
+The geometric application concerns a second question. Let \(p:T\to Y\) be a connected finite \'etale torsor of smooth projective curves under a finite group \(G\), with the left-action convention. Let \(\Lambda\) be a finite left \(G\)-set and form
+\[
+ X=(T\times\Lambda)/G,\qquad
+ P=(T\times\C[\Lambda])/G ,
+\]
+where \(\C[\Lambda]\) has the distinguished permutation basis of labels. For a bundle \(E\) on \(Y\), a map \(X\to E\) over \(Y\) is equivalent to a sheaf map \(P\to E\). Indeed it is an equivariant assignment of a section of \(p^*E\) to each label. Such a map is a \emph{separator} if it is injective on each geometric fiber of \(X\to Y\).
+
+We fix a finite family \(\HH\) of test subgroups \(H\le G\). For \(q_H:Y_H=T/H\to Y\), put \(X_H=X\times_Y Y_H\), \(P_H=q_H^*P\) and \(E_H=q_H^*E\). The test on \(Y_H\) uses the \emph{entire} restricted label set \(\Lambda|_H\), with every actual orbit. The family detects separation if, for every one fixed root bundle \(E\), existence of a separator \(X_H\to E_H\) on each test implies existence of a separator \(X\to E\) on \(Y\). The local maps may be different; their bundles are pullbacks of the same root bundle, not simply bundles of the same rank. We study this implication for algebraic, not continuous, maps.
+
+For two distinct sheets \(a,b\in X_y\), the vector \(e_a-e_b\in P_y\) is intrinsic up to ordering. We call \((y,e_a-e_b)\) a \emph{common collision} for \(E\) if it satisfies \eqref{eq:pointconditions}. This means that all candidate global maps identify these same two points, not merely that each candidate somewhere identifies a pair.
+
+\paragraph{Relation to the higher-dimensional detector criterion.}
+In the companion work \cite[Theorems~1 and~3]{DetectorGaps} we studied detection for associated representation bundles and for arbitrary algebraic bundles. On every fixed connected smooth projective torsor of dimension at least two, an exact criterion for arbitrary bundles is expressed by inclusions of translated pair-difference subspaces in the complex regular representation. The same criterion is necessary on certain curves by an inverse modification construction, if one can find a point \(y\) with
+\begin{equation}
+ h^0\bigl(T,\OO_T(p^{-1}(y))\bigr)=1.
+ \label{eq:nonmoving}
+\end{equation}
+That construction should not be assumed to work on every fixed curve.
+
+In fact \eqref{eq:nonmoving} is a substantive restriction. Landesman--Litt \cite[Question~1.1, Theorem~1.2 and Remark~1.3]{LL} construct, for every complex curve \(Y\) of genus two, a connected \'etale cover \(X'\to Y\) of degree \(36\) with \(h^0(\OO_{X'}(f^{-1}(y)))\ge2\) for every \(y\). Taking a connected \'etale Galois closure \(T\to Y\) preserves this inequality, since pullback injects the sections of every such fiber divisor. This is a genuine limitation in the torsor setting. It does \emph{not} by itself show that the regular-representation criterion is unnecessary on any particular exceptional torsor.
+
+For contrast, a connected unramified abelian cover of a curve of genus at least two does have a nonmoving general fiber (the cyclic case is classical; see Mohan Kumar \cite[Proposition~2]{MK}). Indeed decompose \(p_*\OO_T\) into its finite-order line summands. If a nontrivial torsion line \(\eta\) has sections in \(\eta(y)\) for infinitely many \(y\), translation by \(\eta\) preserves the Abel-embedded curve in \(\operatorname{Pic}^1(Y)\). This induces a free automorphism of finite order acting trivially on \(H^0(Y,K_Y)\): translation acts trivially on invariant differentials and the Abel map identifies them with the holomorphic differentials of \(Y\). The quotient therefore has the same genus, contrary to Riemann--Hurwitz. Each nontrivial summand hence contributes sections at only finitely many \(y\); the trivial summand contributes exactly one for a general point. This proves the assertion.
+
+The present work replaces the nonmoving-fiber input by results on the actual fixed curve. We do not claim a group-theoretic classification of arbitrary-bundle detectors on every curve. The reflection theorem of Section~\ref{sec:reflect} is entirely independent of finite torsors. Sections~\ref{sec:collision}--\ref{sec:det} apply it to the geometric detection problem, derive bounded witnesses even when there is no common collision, and give a finite-type characterization of unrestricted detection. Finally Section~\ref{sec:dimension} proves the higher-dimensional kernel and nonreflection theorem, and gives a separate warning concerning the category of coherent sheaves on curves.
+
+\section{Universal collision targets on a curve}
+\label{sec:reflect}
+
+In this section \(Y\) is any smooth connected projective curve of genus \(g\), and \(P\ne0\) is an arbitrary vector bundle. For a nonzero bundle \(E\), write \(\mumax(E)\) and \(\mumin(E)\) for its extreme Harder--Narasimhan slopes. Use the bound
+\begin{equation}
+ M_P=\mumax(P)+2g-1.
+ \label{eq:MP}
+\end{equation}
+Recall that if the minimum slope of a bundle is greater than the maximum slope of another, then there is no nonzero homomorphism from the first to the second. This follows by considering the slope of a torsion-free image. We use the ordinary Harder--Narasimhan filtration on the original curve \cite[Proposition~1.3.4 and Lemma~1.3.7]{HN}.
+
+\begin{lemma}[Uniform upper slope]
+\label{lem:max}
+Every nonzero \(E\in\Ac_\CC\) satisfies \(\mumax(E)\le M_P\).
+\end{lemma}
+
+\begin{proof}
+If \(L\subset E\) is the first Harder--Narasimhan subbundle and \(\mu(L)>M_P\), then for any marked point \(y_j\), Serre duality gives
+\[
+ H^1(Y,L\otimes P^\vee(-y_j))^\vee
+ \simeq\Hom_Y(L,P\otimes K_Y(y_j))=0.
+\]
+The equality to zero follows from semistability of \(L\), since
+\(\mumax(P\otimes K_Y(y_j))=M_P\).
+The evaluation map from \(\Hom_Y(P,L)\) to \(\Hom_\C(P_{y_j},L_{y_j})\) is therefore surjective. Since \(v_j\ne0\), some map sends \(v_j\) to a nonzero vector in \(L_{y_j}\subset E_{y_j}\), contrary to \eqref{eq:pointconditions}.
+\end{proof}
+
+There is a useful equivalent dual viewpoint for the slope estimate. For one marked pair \((y,v)\), the trace-annihilator of the image of the evaluation map
+\(\Hom(P,E)\to\Hom(P_y,E_y)\)
+is the image of the residue map
+\[
+ H^0(Y,K_Y\otimes E^\vee\otimes P(y))
+       \longrightarrow E_y^\vee\otimes P_y .
+\]
+This follows by duality of the evaluation sequence. If every global map kills \(v\), the residue image contains every tensor \(\eta\otimes v\), \(\eta\in E_y^\vee\). Let \(F_v\subset K_Y\otimes P(y)\) be the inverse modification of \(K_Y\otimes P\) allowing residues in \(\C v\) only. Choosing a basis of \(E_y^\vee\) and lifts under the residue map gives a map \(E\to F_v^{\oplus\rk E}\) whose composite with the residue quotient in each component is jointly injective at \(y\). The map is generically injective. Since \(F_v^{\oplus\rk E}\) is a subsheaf of \((K_Y\otimes P(y))^{\oplus\rk E}\), it gives the same upper slope estimate. The proof below does not require this second argument.
+
+\begin{theorem}[Finite-rank reflection]
+\label{thm:reflect}
+For every vector bundle \(U\) on \(Y\) there is a vector bundle \(R_\CC(U)\in\Ac_\CC\) and a generically surjective map \(c_U:U\to R_\CC(U)\) such that for every \(E\in\Ac_\CC\), composition induces a bijection
+\begin{equation}
+ c_U^*:\Hom_Y(R_\CC(U),E)
+                  \xrightarrow{\ \sim\ }\Hom_Y(U,E).
+ \label{eq:reflection}
+\end{equation}
+The bijections are natural in the target. The universal target is unique up to unique isomorphism respecting the universal map, is functorial in \(U\), and has rank at most \(\rk U\). If \(U\ne0\) and \(R_\CC(U)\ne0\), then
+\begin{equation}
+ \mumin(U)\le\mumin(R_\CC(U))\le
+ \mumax(R_\CC(U))\le M_P .
+ \label{eq:bounds-reflection}
+\end{equation}
+In particular, \(\Ac_\CC\) is reflective in \(\operatorname{Vec}(Y)\).
+\end{theorem}
+
+\begin{proof}
+We describe two operations under which all the Hom sets into members of \(\Ac_\CC\) are preserved.
+
+\smallskip
+\noindent\emph{High-slope quotient.}
+Write \(U_{>M_P}\) for the initial Harder--Narasimhan subbundle whose graded pieces have slopes \(>M_P\). It may be zero or all of \(U\). For any \(E\in\Ac_\CC\), Lemma~\ref{lem:max} shows that every map \(U_{>M_P}\to E\) is zero. Thus every map \(U\to E\) factors uniquely through
+\[
+ U\longrightarrow U/U_{>M_P}.
+\]
+The quotient is locally free; if it is nonzero its minimum slope is no smaller than that of \(U\).
+
+\smallskip
+\noindent\emph{Inverse modification.}
+For a current bundle \(U\) and a marked pair \((y,v)\), let
+\[
+ L(U;y,v)=\{f_y(v):f\in\Hom_Y(P,U)\}
+ \ \subseteq U_y .
+\]
+If this subspace is nonzero, define \(U^+\subset U(y)\) to allow a simple pole at \(y\) with principal part in \(L(U;y,v)\), using the canonical one-dimensional normal factor at \(y\). More explicitly, in a local parameter \(z\) lift a basis of \(L(U;y,v)\) to a basis segment of \(U\). The sheaf \(U^+\) has generators \(z^{-1}\) times this segment and the remaining original basis elements. This definition of the inverse elementary transformation is independent of these choices \cite[opening sequences, pp.~1--2]{Mar}. It produces a vector bundle and a sheaf injection \(U\to U^+\) which is an isomorphism away from \(y\), with
+\[
+ \deg U^+=\deg U+\dim_\C L(U;y,v).
+\]
+
+For a map \(h:U\to E\) with \(E\in\Ac_\CC\), every composite \(h\circ f:P\to E\) kills \(v\) at \(y\). Consequently \(h_y\) kills \(L(U;y,v)\). In the local parameter description the images of the relevant original basis elements are divisible by \(z\). There is a unique extension \(U^+\to E\), agreeing with \(h\) off \(y\) under the indicated isomorphism; uniqueness also follows from agreement on a dense open set. Conversely restriction along \(U\to U^+\) gives a map \(U\to E\). This is a bijection of Hom sets into each such \(E\). The preservation of these Hom sets follows from the divisibility at the modified point; we make no assertion that the spaces of maps \emph{from} \(P\) into the intermediate bundles stay unchanged at other points.
+
+Also \(\mumin(U^+)\ge\mumin(U)\). Indeed, for any nonzero locally free quotient \(Q\) of \(U^+\), the composite \(U\to Q\) is generically surjective. Its image \(I\) is a torsion-free quotient of \(U\), hence a bundle on the curve, and \(Q/I\) is torsion. Thus \(\mu(Q)\ge\mu(I)\ge\mumin(U)\). Applying this to the final Harder--Narasimhan quotient of \(U^+\) proves the inequality.
+
+\smallskip
+\noindent\emph{Termination.}
+The assertion for \(U=0\) is immediate. Otherwise first take the high-slope quotient. If it is zero, stop. If all the subspaces \(L(U;y_j,v_j)\) vanish, stop. Otherwise choose any unsatisfied pair, perform the inverse modification and again take the high-slope quotient. Throughout, all the maps to the next bundle are generically surjective, and the induced maps on Hom sets into each \(E\in\Ac_\CC\) are bijections. Rank does not increase.
+
+For each nonzero bundle after the high-slope quotient let \(\alpha=\mumin(U_{\mathrm{initial}})\). Its slopes all lie in \([\alpha,M_P]\); if \(\alpha>M_P\) there is no such nonzero intermediate bundle. At fixed rank \(r>0\) the degree is an integer in the bounded interval \([\alpha r,M_Pr]\). Each modification-quotient step either decreases rank, or leaves rank unchanged and strictly increases the degree. There are only finitely many steps of either kind before the procedure stops. Its terminal bundle satisfies \eqref{eq:pointconditions} and the composite universal map satisfies \eqref{eq:reflection}. The inequalities \eqref{eq:bounds-reflection} and the rank and generic-surjectivity assertions have been proved along the way. Generic surjectivity to the zero bundle is vacuous.
+
+Finally, any two terminal choices represent the same Hom functor on \(\Ac_\CC\), with the displayed universal maps, so they are uniquely isomorphic compatibly with these maps. Given \(U\to U'\), apply \eqref{eq:reflection} with target \(R_\CC(U')\) to obtain the unique compatible arrow \(R_\CC(U)\to R_\CC(U')\). Its compatibility with identities and compositions follows from uniqueness. This proves the universal property and functoriality.
+\end{proof}
+
+For an arrow \(h:U\to V\), an object \(E\) is \emph{right Hom-orthogonal} to \(h\) if precomposition \(\Hom(V,E)\to\Hom(U,E)\) is a bijection. Applying the same local divisibility calculation to \(P\to P^{+v_j}\), the inverse modification along the single line \(\C v_j\subset P_{y_j}\), gives an exact categorical description.
+
+\begin{corollary}
+\label{cor:orthog}
+On a curve the subcategory \(\Ac_\CC\) is the right Hom-orthogonality class of the finite list of arrows \(P\to P^{+v_j}\) in \(\operatorname{Vec}(Y)\). Theorem~\ref{thm:reflect} gives a finite-rank reflection into this class.
+\end{corollary}
+
+In particular this is not a claim about general locally presentable categories, nor about perpendicularity defined using both Hom and Ext (compare \cite{GL}). The inverse transformation and the slope filtration are classical. A particularly relevant use of successive inverse modifications (inflations) on a fixed curve is in Deopurkar--Patel \cite[Propositions~2.3--2.5 and Corollary~2.6]{DP}, where the choices are used to reduce higher cohomology and increase positivity; their main theorem constructs varying branched covers with prescribed positively twisted Tschirnhausen bundles. Here the modifications are forced by prescribed Hom-evaluation conditions, and the high-slope quotient preserves all maps into the collision class. The assertion is their joint finite-rank universal construction, applying the transformations to the image of the \emph{whole} Hom space at each marked vector. Different choices of the order of unsatisfied pairs yield the same universal object up to its uniquely specified isomorphism. No efficiency or decision-complexity conclusion is claimed.
+
+\section{Exact witnesses for persistent common collisions}
+\label{sec:collision}
+
+Return to the fixed connected finite \'etale \(G\)-torsor of curves \(p:T\to Y\) and its label permutation bundle \(P\) from Section~\ref{sec:intro}. Until Section~\ref{sec:det}, assume \(|\Lambda|\ge2\), a nonempty test family \(\HH\), and \(g=g(Y)\ge1\). All bundles associated to finite \(G\)-representations have slope zero and are semistable: after pulling up to \(T\) they are trivial, and a positive-slope subbundle would contradict semistability of the trivial bundle. In particular \(\mumax(P)=0\). We write
+\[
+ M=2g-1 .
+\]
+
+\subsection{Universal targets for marked collisions}
+
+For finite \'etale \(q_H:Y_H\to Y\), the trace pairing identifies the right adjoint \(q_H^!\) of direct image with the ordinary pullback \(q_H^*\). Hence there is a natural bijection
+\begin{equation}
+ \Hom_Y\bigl((q_H)_*P_H,E\bigr)
+         \simeq \Hom_{Y_H}(P_H,q_H^*E).
+ \label{eq:adj}
+\end{equation}
+In particular it records genuine local maps and not just their values at a single fiber. Put
+\begin{equation}
+ U_0=\bigoplus_{H\in\HH}(q_H)_*P_H,
+ \qquad R=\rk U_0=|\Lambda|\sum_{H\in\HH}[G:H].
+ \label{eq:U0}
+\end{equation}
+Each summand is an associated bundle, corresponding to induction from \(H\) of the restricted permutation representation, so \(U_0\) is semistable of slope zero. Let \(\CC\) be any finite nonempty list of nonzero marked vectors of \(P\). By Theorem~\ref{thm:reflect}, the map \(c:U_0\to R_\CC(U_0)\) determines, using \eqref{eq:adj}, a distinguished map
+\[
+ X_H\longrightarrow q_H^*R_\CC(U_0)
+\]
+for every \(H\in\HH\). These are actual maps over the test curves, with full label set.
+
+\begin{corollary}[Marked-collision witnesses on the fixed curve]
+\label{cor:marks}
+There exists a bundle \(E\in\Ac_\CC\) admitting a separator on each test pullback if and only if the distinguished maps into the pullbacks of \(R_\CC(U_0)\) are themselves all separators. In that case the terminal bundle itself is a witness, of rank at most \(R\), generically generated by \(U_0\), and satisfying
+\begin{equation}
+ 0\le\mumin(R_\CC(U_0))\le
+ \mumax(R_\CC(U_0))\le M,\qquad
+ 0\le\deg R_\CC(U_0)\le MR .
+ \label{eq:terminal}
+\end{equation}
+If the list contains even one genuine pair difference \(e_a-e_b\) at a fiber, then every such witness fails to separate the full label set on \(Y\).
+\end{corollary}
+
+\begin{proof}
+Select the local maps into any proposed \(E\in\Ac_\CC\); by \eqref{eq:adj}, their adjoints combine to a map \(U_0\to E\). This factors through \(c\) by \eqref{eq:reflection}. Under \eqref{eq:adj} the factorizations on the test curves are the distinguished maps followed by the respective pullbacks of the same homomorphism \(R_\CC(U_0)\to E\). A collision of distinct sheet values cannot be repaired by any such factorization. Conversely, if all distinguished maps are separators, the terminal target itself has the desired property. Its numerical bounds follow from Theorem~\ref{thm:reflect} with \(\mumin(U_0)=0\) and \(M_P=M\). It has positive rank because the nonempty test family admits separators of a label set with at least two elements. A genuine marked pair condition makes every global tuple collide at that pair.
+\end{proof}
+
+In particular, for any chosen marked points and pair differences there is one universal target for testing the existence of a common-collision counterexample. No choice of separate root bundles on the tests enters into this property.
+
+\subsection{The two-copy criterion}
+
+For any bundle \(E\), let \(W=H^0(T,p^*E)\), with its actual \(G\)-action. Write
+\(\mathcal U=\Hom_G(\C[\Lambda],W)\)
+for the space of equivariant assignments, and, for \(a\ne b\) in \(\Lambda\), put
+\begin{equation}
+ D_E(a,b)=\{u(a)-u(b):u\in\mathcal U\}\subseteq W .
+ \label{eq:D}
+\end{equation}
+A global separator exists if and only if each such difference space contains a section nowhere zero on \(T\). The forward implication is immediate. For the converse, for each pair take the incidence of parameters \(u\) for which the corresponding difference vanishes somewhere on \(T\). The incidence upstairs is closed in \(T\times\mathcal U\), and proper projection gives a closed subset of the affine space \(\mathcal U\). This subset is proper by the pairwise hypothesis. A finite union of proper closed subsets of \(\mathcal U\) cannot exhaust it. Thus there is one simultaneous assignment avoiding all collisions.
+
+This argument also identifies common collisions exactly: there is a common collision if and only if, for some pair \(a\ne b\) and some \(t\in T\), the evaluation of all of \(D_E(a,b)\) at \(t\) is zero. The description is invariant under the actual \(G\)-action on sheets and points.
+
+\begin{proposition}[Persistent failure and duplication]
+\label{prop:copies}
+For any bundle \(E\) on the fixed curve, the following are equivalent:
+\begin{enumerate}
+ \item \(E\) has a common collision;
+ \item no separator exists in \(E^{\oplus m}\) for any positive integer \(m\);
+ \item no separator exists in \(E\oplus E\).
+\end{enumerate}
+In particular, if there is no common collision, two copies suffice for global separation.
+\end{proposition}
+
+\begin{proof}
+If the full space of differences for a particular pair vanishes at a point, the same is true in every direct sum, since the spaces of equivariant assignments, their difference maps and evaluation are coordinatewise. This proves \(1\Rightarrow2\Rightarrow3\).
+
+For the converse, assume that no common collision exists. For every pair and every \(t\in T\), the evaluation rank of \(D_E(a,b)\) is at least one. In \(E\oplus E\) the difference space is \(D_E(a,b)\oplus D_E(a,b)\), whose evaluation rank is at least two at every point. The zero-incidence now has codimension at least two in the linear space of assignment parameters over each \(t\). Since \(T\) is a curve, the incidence has dimension less than the dimension of that parameter space. Its image is closed and proper. Taking the complement of the finitely many pair incidences gives an assignment separating all labels in \(E\oplus E\).
+\end{proof}
+
+There is no assertion that a separating assignment in two copies restricts to a separator in one copy. Even for the trivial connected torsor with two labels, a generated line bundle of positive degree has no common collision but admits no separator: its nonzero sections all have zeros. This is a separation example, not a counterexample to a nontrivial subgroup detector implication. Failure in one copy, in the absence of a common collision, will require a different argument below.
+
+\begin{corollary}[Strong detector failure]
+\label{cor:strong}
+For the original fixed torsor, the following conditions are equivalent:
+\begin{enumerate}
+ \item there is one bundle \(E\) admitting separators on all tests such that \(E^{\oplus m}\) fails globally for every \(m\ge1\);
+ \item for some point of the ordered distinct-sheet pair cover
+ \((X\times_Y X)\setminus\Delta_X\), let \(\CC\) consist of that pair's difference at its base point. The distinguished local maps into the pullbacks of \(R_\CC(U_0)\) are all separators.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Use Proposition~\ref{prop:copies} to obtain the genuine marked pair from the first condition and then Corollary~\ref{cor:marks}. Conversely the latter supplies a common-collision witness, and Proposition~\ref{prop:copies} applies again.
+\end{proof}
+
+\section{Bounded witnesses for arbitrary detector failure}
+\label{sec:witness}
+
+The preceding reflection describes precisely the common-collision part of the problem. We now prove a bound for all failures of the same-bundle detector implication, without assuming a common collision. The key additional fact is that a difference space which has no common zero but contains no nowhere-zero section must generate a positive-degree line subbundle on a curve.
+
+\subsection{Representation detection and saturation}
+For a complex \(G\)-representation \(V\), a separator in its associated bundle is an equivariant injection \(\Lambda\hookrightarrow V\): its pullback is trivial and all sections on the connected projective \(T\) are constant. The corresponding representation detector condition on \(\HH\) is the implication, for every finite-dimensional \(V\),
+\begin{equation}
+ \bigl(\Lambda|_H\hookrightarrow V|_H
+           \text{ equivariantly for all }H\in\HH\bigr)
+ \ \Longrightarrow\
+ \bigl(\Lambda\hookrightarrow V
+           \text{ equivariantly}\bigr).
+ \label{eq:repdet}
+\end{equation}
+We use this only as the stated implication, not any group-theoretic classification of it.
+
+If \eqref{eq:repdet} fails, choose one local injection for each test in a failing \(V\). Let \(V_0\subseteq V\) be the span of all \(G\)-translates of their values. For an assignment on \(H\), taking \([G:H]\) translates of its \(|\Lambda|\) values suffices, because the assignment is \(H\)-equivariant. Thus \(\dim V_0\le R\). Each local injection persists in \(V_0\), and global failure persists by inclusion in \(V\). Its associated bundle gives a degree-zero detector failure which is generated by \(U_0\): the combined maps from \eqref{eq:U0} have image the entire spanning subrepresentation.
+
+Suppose now that \eqref{eq:repdet} holds. If an arbitrary algebraic bundle \(E\) fails globally and has separators on each test, choose these separators and form by \eqref{eq:adj} the map \(U_0\to E\). Let \(F\) be the saturation of its sheaf image in \(E\). Since the base is a smooth curve, \(F\) is locally free and \(E/F\) is locally free, so \(F\to E\) is a genuine subbundle inclusion on every fiber. The map from \(U_0\) factors through it, hence the chosen local assignments take values in \(q_H^*F\) by adjunction. Their separating property persists there. Conversely any global separator into \(F\) would compose to one into \(E\), so \(F\) fails. The use of saturation is essential: the unsaturated image need not inject on fibers.
+
+Moreover \(\rk F\le R\), and \(F\) is generically generated by \(U_0\). The latter has slope zero and is semistable. Every nonzero bundle quotient \(Q\) of \(F\) receives a generically surjective map from \(U_0\); its image is a torsion-free quotient of \(U_0\) of nonnegative slope, and has rank \(\rk Q\). The further torsion quotient in \(Q\) cannot decrease the degree. It follows that
+\begin{equation}
+ \mumin(F)\ge0 .
+ \label{eq:lower-slope}
+\end{equation}
+If \(F\) has a common collision, Lemma~\ref{lem:max} already gives \(\mumax(F)\le M\). It remains to bound the maximum slope in the absence of a common collision.
+
+\subsection{A bad pair generates a line}
+\begin{lemma}
+\label{lem:badline}
+Let \(F\) be a bundle on the fixed curve without a common collision and without a global separator. There is a pair \(a\ne b\) in \(\Lambda\) for which the image of
+\[
+ D_F(a,b)\otimes\OO_T\longrightarrow p^*F
+\]
+is a generated line subbundle \(M_D\) of strictly positive degree.
+\end{lemma}
+
+\begin{proof}
+Choose a pair \(a,b\) whose difference space \(D=D_F(a,b)\) contains no nowhere-zero section, using the finite-open criterion before Proposition~\ref{prop:copies}. The evaluation rank is at least one everywhere since there is no common collision. If its generic rank were at least two, on the dense open locus of that rank the zero-incidence in the parameter space \(D\) would have dimension at most \(\dim D-1\). The complement of the open locus is a finite set of points; at each of them the zero condition is one proper linear subspace of \(D\). The closure of the first incidence's image and these finitely many proper subspaces cannot exhaust \(D\). This gives a nowhere-zero section, a contradiction.
+
+The generic rank is therefore one. The rank at a special point cannot exceed one, and by assumption cannot be zero. A map of bundles of constant rank one on a smooth curve has a line subbundle as its image; here it is generated by the displayed sections. A generated line bundle has nonnegative degree. In degree zero any nonzero section is nowhere zero. This would again contradict the choice of pair, so its degree is positive.
+\end{proof}
+
+\subsection{Excluding unbounded upper slope}
+For the saturated failure \(F\) above, assume there is no common collision, and choose \(D,M_D\) from Lemma~\ref{lem:badline}. Suppose for contradiction that \(\mumax(F)>M\), and let \(L\subset F\) be the first Harder--Narasimhan subbundle. Reuse the Serre-duality calculation of Lemma~\ref{lem:max}: for every \(y\in Y\),
+\[
+ H^1(Y,L\otimes P^\vee(-y))^\vee
+      \simeq\Hom_Y(L,P\otimes K_Y(y))=0.
+\]
+Thus \(\Hom(P,L)\) evaluates surjectively onto all homomorphisms of the fibers at every point. For the particular pair \(a,b\), its difference at a point of \(T\) is intrinsically a nonzero vector of the corresponding \(P_y\), up to the trivialization along the torsor. Composing the maps \(P\to L\) with inclusion in \(F\), we see that the entire fiber of \(p^*L\) at each point lies in the evaluation image of \(D\). That image has rank one, so \(L\) has rank one and
+\begin{equation}
+ p^*L=M_D
+ \label{eq:LMD}
+\end{equation}
+as subbundles of \(p^*F\). In particular the line \(p^*L\) has positive degree.
+
+Let \(Q=F/L\). Every map \(P\to Q\) lifts to \(F\), since
+\[
+ \Ext^1_Y(P,L)=H^1(Y,L\otimes P^\vee)=0
+\]
+by Serre duality and \(\Hom(L,P\otimes K_Y)=0\). Accordingly all global differences of the chosen pair become zero as sections in \(p^*Q\), by \eqref{eq:LMD}. The finite-dimensional representation
+\[
+ W_Q=H^0(T,p^*Q)
+\]
+has no \(G\)-equivariant injection from \(\Lambda\), since every equivariant assignment gives a map \(P\to Q\) and identifies this pair.
+
+On the other hand, projecting each chosen \(H\)-local separating assignment for \(F\) into \(p^*Q\) gives an injection of \(\Lambda|_H\) into the vector space \(W_Q\). If two projected sections were identical, their original difference would be a nowhere-zero section of \(p^*L\), impossible by its positive degree. These projected assignments need not separate in the fibers of \(Q\), and no such claim is used. Their injectivity as assignments of sections suffices to contradict representation detection \eqref{eq:repdet}. This rules out \(\mumax(F)>M\).
+
+\begin{theorem}[Bounded unrestricted witnesses]
+\label{thm:witness}
+Let \(T\to Y\) be any fixed connected finite \'etale \(G\)-torsor of smooth projective curves, with \(g(Y)\ge1\) and \(|\Lambda|\ge2\). Fix a nonempty family of tests \(\HH\). If the family fails unrestricted algebraic-bundle detection, then there is a failure witnessed by a generically \(U_0\)-generated bundle \(F\) of positive rank at most \(R\) such that
+\begin{equation}
+ 0\le\mumin(F)\le\mumax(F)\le 2g-1 .
+ \label{eq:slope-bound}
+\end{equation}
+In particular \(0\le\deg F\le M\rk F\), with \(R,M\) depending only on the indicated label set, test indices and genus, not on the original failing target.
+\end{theorem}
+
+\begin{proof}
+If representation detection fails, use the bounded associated bundle constructed above. Otherwise use saturation, \eqref{eq:lower-slope}, and the maximum-slope argument, with Lemma~\ref{lem:max} when a common collision exists and Lemma~\ref{lem:badline} otherwise. All local separators remain in the stated bundle and it still fails globally.
+\end{proof}
+
+The theorem does not require that every failing bundle become one with a common collision by the saturation step. This distinction is precisely why the proof for unrestricted failures uses a line bundle of positive degree in addition to the reflection.
+
+\section{An exact finite-type formulation on the fixed curve}
+\label{sec:Quot}
+
+The boundedness of Theorem~\ref{thm:witness} yields an exact geometric formulation of unrestricted detection. It is separate from the marked-collision reflection and includes failures without any common collision.
+
+Choose a very ample line bundle \(A\) on \(Y\) and an integer \(n\) with \(n\deg A>2g-1\). For a witness \(F\) in Theorem~\ref{thm:witness}, let \(r=\rk F\in[1,R]\) and \(d=\deg F\in[0,Mr]\), both integers. Serre duality and the lower slope estimate give
+\[
+ H^1(Y,F\otimes A^n(-y))^\vee
+   \simeq\Hom_Y(F\otimes A^n(-y),K_Y)=0
+   \qquad(y\in Y).
+\]
+In particular \(F\otimes A^n\) is globally generated and \(H^1(Y,F\otimes A^n)=0\). Riemann--Roch specifies the dimension of its sections as
+\[
+ h=r(1-g)+d+rn\deg A .
+\]
+Thus \(F\otimes A^n\) occurs as a locally free quotient of \(\OO_Y^{\oplus h}\) with fixed Hilbert polynomial (with respect to \(A\)). The corresponding Grothendieck Quot scheme is projective; its open locus of locally free quotients carries the universal family. We use the original projective representability of Quot, as in Grothendieck \cite[Section~3, Theorems~3.1--3.2]{Gr} and Nitsure \cite[Section~5, Theorems~5.1--5.3]{Ni}. For the finitely many rank and degree pairs above take the disjoint union of these open loci, denoted \(\QQ\), and twist the universal quotients back by \(A^{-n}\).
+
+We do not require that every bundle so parameterized satisfy the slope bound. The larger family is harmless for the criterion: every failure inside it is still a genuine failure on the same original torsor, and every possible detector failure has a representative in it.
+
+For each fixed \(H\in\HH\) and also \(H=G\), pull the universal family to \(Y_H\). Stratify \(\QQ\) into finitely many reduced locally closed strata on which the spaces
+\[
+ \Hom_{Y_H}(P_H,q_H^*F)
+\]
+form a vector bundle with the indicated fiber identification. Here \(F\) denotes the member of the universal family at the parameter in question, and \(P_G=P\), \(q_G=\mathrm{id}_Y\). For clarity, this is ordinary proper cohomology and base change for a fixed curve: the flat vector bundle \(P_H^\vee\otimes q_H^*F\) on the product with a parameter chart gives a bounded complex of finite projective modules representing its derived direct image and compatible with base change \cite[Section~30.22]{Stacks}. Stratification by the ranks of the differentials, using reduced strata, makes the cohomology in degree zero a locally free sheaf with arbitrary fiber identification. Taking finitely many charts and a common refinement for all the tests gives the asserted finite stratification.
+
+Over a stratum \(B\), the total space of each of these Hom bundles carries the universal tuple. Evaluation of a pair difference is algebraic on
+\[
+ (X_H\times_{Y_H}X_H)\setminus\Delta_{X_H},
+\]
+the finite \'etale cover of \(Y_H\) of ordered distinct pairs, which is proper over \(\C\). The diagonal is an open and closed component, so its complement is still proper. The incidence of zeros of the universal differences is closed, and its projection to the total space of the Hom bundle is proper. Hence the separator locus in that total space is open. Its image in \(B\), denoted \(B_H^{\mathrm{sep}}\), is constructible by Chevalley's theorem.
+
+\begin{corollary}[Finite-type unrestricted detector criterion]
+\label{cor:finite-type}
+On the fixed torsor of Theorem~\ref{thm:witness}, the family detects in every algebraic vector bundle if and only if, on every stratum \(B\) in the finite parameter family above,
+\begin{equation}
+ \left(\bigcap_{H\in\HH}B_H^{\mathrm{sep}}\right)
+       \setminus B_G^{\mathrm{sep}}=\varnothing .
+ \label{eq:constructible}
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+A point of the constructible set in \eqref{eq:constructible} is a concrete target admitting some separator on every test but none on the root. Conversely, if there is any failure in an arbitrary bundle, Theorem~\ref{thm:witness} supplies a witness parameterized in \(\QQ\). It lies in the constructible difference on its stratum.
+\end{proof}
+
+One can also mark the common-collision part of this criterion. Over a stratum, pull the root Hom bundle to the product with the root ordered distinct-sheet pair cover. There is a universal evaluation at the marked difference vector. Requiring this linear map from the entire Hom fiber to be zero gives a closed condition on this product, and intersection with the test-separator loci and projection gives a constructible parameter locus. By Proposition~\ref{prop:copies}, this marked condition detects precisely those witnesses which remain failures in every positive direct sum. The unmarked condition \eqref{eq:constructible} is not restricted to these witnesses.
+
+Corollary~\ref{cor:finite-type} is an exact criterion through finite-type algebraic parameter spaces for the original fixed complex curve and its actual covers. We make no algorithm, complexity, or effective arithmetic assertion. The representability and stratification inputs are classical; the special rank and slope bounds and the point-collision reflection are what allow these inputs to address the stated detector problem. In particular, the criterion applies without the nonmoving-fiber hypothesis and does not purport to answer Prill's problem or characterize the exceptional torsors in it.
+
+\section{Determinant-one witnesses and edge cases}
+\label{sec:det}
+
+\begin{proposition}
+\label{prop:det-one}
+In the setting of Theorem~\ref{thm:witness}, unrestricted algebraic-bundle detection is equivalent to detection among bundles with trivial determinant. Every detector failure has a determinant-trivial witness of rank at most \(2R\), with all slopes in \([-MR,M]\). The same equivalence and bounds hold for the existence of a witness with all local tests separating and a fixed nonempty list of common collisions given by genuine label differences at specified points.
+\end{proposition}
+
+\begin{proof}
+Only one direction needs proof, since the determinant-trivial bundles form a subclass. Choose the bounded generically \(U_0\)-generated failure supplied by Theorem~\ref{thm:witness}. In the case of specified common collisions choose instead the witness of Corollary~\ref{cor:marks}. In either case write it as \(F\), so \(0\le\deg F\) and its slopes lie in \([0,M]\).
+
+If \(\deg F>0\), the line \((\det F)^{-1}\) has strictly negative degree, and its pullback to \(T\) has no sections. The bundle
+\[
+ F\oplus(\det F)^{-1}
+\]
+has trivial determinant and exactly the same section tuples upstairs, with a zero component appended. This preserves every test-separation property, every global failure, and all the marked linear collision conditions. The rank is at most \(R+1\) and all slopes lie in \([-MR,M]\).
+
+If \(\deg F=0\), the generically surjective map from \(U_0\) pulls up to a map from a trivial bundle. Choose \(\rk F\) of the resulting generically independent sections of \(p^*F\). Their determinant is not identically zero and has degree zero, so it vanishes nowhere. These sections trivialize \(p^*F\) on \(T\). The actual \(G\)-linearization in this trivialization has constant matrix entries, since \(T\) is connected and projective. Thus \(F\) is the associated bundle of an actual representation \(W\).
+
+A finite complex \(G\)-module \(W\) and \(W^\vee\) are anti-linearly equivariantly isomorphic by an invariant Hermitian metric. Consequently if \(W^\vee\) has an equivariant assignment for a label set, conjugating its values gives one in \(W\). In particular a pair-difference subspace vanishes in \(W^\vee\) if and only if it vanishes in \(W\). The same conclusion holds for each test subgroup and its restricted full label set. More precisely, for any such group and label set, an equivariant injection into \(W\) exists if and only if for each distinct pair some equivariant assignment in \(W\) distinguishes it. Each forbidden equality cuts out a linear subspace of the finite-dimensional assignment space, so if every equality is avoidable they are simultaneously avoidable over \(\C\). The anti-linear equivalence preserves these linear equality tests, as does taking \(W\oplus W^\vee\): if both component assignments identify a given pair, then their direct sum identifies it; if either can distinguish a pair, then so can the sum. Thus the existence or nonexistence of equivariant injections for every test and for the root is unchanged.
+
+For a genuine marked label difference at a point of \(Y\), use a point of the torsor to identify the fiber with the permutation module. The vector is \(e_a-e_b\), with real coefficients in that distinguished basis. The anti-linear equivalence preserves the condition that every global tuple kills this vector, including after replacing \(W\) by \(W\oplus W^\vee\). Thus all genuine marked common collisions persist as well. This explains the role of genuine label differences in the statement. The associated bundle of \(W\oplus W^\vee\) has determinant trivial and slope zero, with rank at most \(2R\).
+\end{proof}
+
+\paragraph{Arbitrary marked complex vectors.}
+Corollary~\ref{cor:marks} allows any nonzero \(v_j\in P_{y_j}\), not only genuine differences of labels. In the positive-degree case of the preceding proof the argument is unchanged for these vectors. In the degree-zero case the conjugation used in dualizing \(W\) need not preserve such marked conditions: it may instead conjugate their complex coefficients. To obtain a determinant-one witness with all original marked conditions in this case use \(W^{\oplus |G|}\), of rank at most \(|G|R\). Its determinant character is \((\det W)^{|G|}=1\); linear equations imposed on every assignment hold coordinatewise in any number of copies. Local separators persist by inclusion in the first copy. Whenever the marked conditions include a genuine common collision, global failure also persists. This gives the determinant-trivial version of marked-collision existence with the corresponding enlarged rank bound for arbitrary complex vectors. It is not a statement about an arbitrary source bundle \(P\) in Theorem~\ref{thm:reflect}, and not a determinant-one universal property for the reflector itself.
+
+These bounds yield a finite-type formulation for the determinant-one witnesses as well, if desired, by the same Quot argument with the enlarged slope interval and rank bound. In particular \([-MR,M]\), rather than necessarily \([0,M]\), is the asserted slope interval after the determinant correction. The existence equivalence does not rely on a classification of determinant-trivial Quot points.
+
+\paragraph{Degenerate cases.}
+If \(|\Lambda|\le1\) there is nothing to separate. For \(|\Lambda|\ge2\) and an empty test family, unrestricted and determinant-one detection both fail on any curve of positive dimension: take \(E=B\oplus B^{-1}\) for an ample line \(B\) on \(Y\). After pullback to \(T\) the negative summand has no sections, and every nonzero section of the positive-degree line has a zero somewhere. Thus no two labels can be distinguished everywhere. This particular bundle is not asserted to be slope-zero semistable. A family containing \(G\) detects tautologically. In genus zero connected finite \'etale implies \(G=1\) by Riemann--Hurwitz, so a family restricted to proper subgroups is empty. These cases require no numerical extension of Theorem~\ref{thm:witness}. The reflection theorem, however, applies in genus zero to any \(P\) and any marked list.
+
+\section{The higher-dimensional kernel obstruction}
+\label{sec:dimension}
+
+We now drop the torsor assumption and return to arbitrary \(P\ne0\) and \(\CC\) as in Section~\ref{sec:intro}. The failure of the curve construction in higher dimension is categorical, and is not merely the absence of a slope estimate of the same form.
+
+\begin{theorem}[Kernel realization and nonreflection]
+\label{thm:boundary}
+Let \(Y\) be a smooth connected projective complex variety of dimension \(d\ge2\), \(P\ne0\) a vector bundle, and \(\CC\) a finite nonempty list of nonzero marked fiber vectors. Then:
+\begin{enumerate}
+ \item Every vector bundle \(B\) is the sheaf kernel of an arrow \(E\to E_1\) between two objects of \(\Ac_\CC\). This is an existing kernel in \(\operatorname{Vec}(Y)\), since the sheaf kernel in question is locally free.
+ \item The inclusion \(\Ac_\CC\subseteq\operatorname{Vec}(Y)\) is not reflective.
+ \item The subcategory \(\Ac_\CC\) is not the right Hom-orthogonality class of any family of vector-bundle arrows. In fact any vector-bundle arrow right Hom-orthogonal to every member of \(\Ac_\CC\) is already an isomorphism. Even allowing a family of coherent-sheaf arrows and restricting its right orthogonality class to vector bundles cannot cut out \(\Ac_\CC\).
+\end{enumerate}
+\end{theorem}
+
+The geometric ingredient is a bundle containing a given vector bundle as a subsheaf, but annihilating every fiber of that subsheaf at the prescribed points. The containment is a sheaf injection and is not a subbundle inclusion at those points.
+
+\subsection{An actual extension with prescribed evaluation kernels}
+
+Take any nonzero vector bundle \(B\), let \(b=\rk B\), and fix a very ample line bundle \(A\). Choose an integer \(a>0\) so large that
+\(\Hom(P,A^{-a})=0\).
+Such an \(a\) exists by the vanishing of sections of sufficiently negative twists of a fixed bundle (for example embed \(P^\vee\) into a finite sum of fixed positive line twists). Put
+\[
+ F=(A^{-a})^{\oplus f},\qquad B'=B\oplus F,
+ \qquad f\ge d .
+\]
+Let \(S\subset Y\) be the nonempty finite set of actual marked points, forgetting repetitions. For sufficiently large \(m\), there exist sections \(s,t\) of \(A^m\), both vanishing on \(S\), forming a regular sequence. Indeed the linear system with these prescribed zeros has no other base points, by products of point-separating sections of the very ample line. Choose the first section nonzero and take the second avoiding the finitely many irreducible divisor components of the first zero locus. All these components have positive dimension since \(d\ge2\), so none is contained in the finite base locus. As \(Y\) is smooth, it is Cohen--Macaulay; the two sections therefore define a codimension-two complete intersection \(Z\) containing \(S\). We do not need \(Z\) to be smooth.
+
+The Koszul resolution, tensored by \(A^{-a}\otimes\C^b\), is
+\begin{equation}
+\begin{split}
+ 0\longrightarrow A^{-a-2m}\otimes\C^b
+ &\xrightarrow{\ (-t,s)\ } (A^{-a-m}\otimes\C^b)^{\oplus2}\\
+ &\longrightarrow I_Z\otimes A^{-a}\otimes\C^b
+ \longrightarrow0 .
+\end{split}
+\label{eq:koszul}
+\end{equation}
+We seek a map
+\[
+ \beta:A^{-a-2m}\otimes\C^b\longrightarrow B'
+\]
+whose image equals \(B_y\subseteq B'_y\) on each \(y\in S\) and whose fiber rank is \(b\) everywhere on \(Z\).
+
+Here is a direct interpolation argument ensuring its existence. For large enough \(m\), global sections of \(B'\otimes A^{a+2m}\) interpolate arbitrary fiber vectors simultaneously on \(S\) and any one other point \(x\notin S\). To see this uniformly in \(x\), begin with a fixed globally generated twist \(B'\otimes A^h\), and use products of \(|S|\) very ample sections to isolate each of the prescribed points and the extra point. Further section factors nonzero at the particular evaluation point can increase the total degree to \(a+2m-h\). Thus at any such finite set the simultaneous evaluation map is surjective. Applying this to each of the \(b\) columns permits us to prescribe any full-rank matrix with image \(B_y\) at all \(y\in S\). In the nonempty affine space of maps meeting these prescriptions, the evaluation of a matrix at each other \(x\) is unrestricted.
+
+At a point with unrestricted evaluation, the condition that its \((b+f)\)-by-\(b\) matrix have rank less than \(b\) has codimension
+\(f+1>d\).
+The incidence of this rank drop over \(Y\setminus S\) has dimension strictly less than the affine parameter dimension, so its projected image has closure of dimension strictly less also. Choose one map outside that closure. At each point of \(S\) full rank already holds; in particular the desired \(\beta\) has full rank on all of \(Z\). This is an existence statement on the given \(Y\), not a change of the base variety.
+
+\begin{lemma}
+\label{lem:extension}
+There is a vector bundle \(E\) and a sheaf injection \(B'\to E\) in an exact sequence
+\begin{equation}
+ 0\longrightarrow B'\longrightarrow E
+   \longrightarrow I_Z\otimes A^{-a}\otimes\C^b
+   \longrightarrow0 .
+ \label{eq:extension}
+\end{equation}
+The evaluation kernel of \(B'_x\to E_x\) is zero off \(Z\), and equals \(\im(\beta_x)\) for \(x\in Z\). In particular the fiber of the subsheaf \(B\to E\) maps to zero at every point of \(S\). Also \(E\in\Ac_\CC\) and \(Q=E/B\) is torsion-free.
+\end{lemma}
+
+\begin{proof}
+Define \(E\) as the cokernel of the combined map
+\begin{equation}
+ A^{-a-2m}\otimes\C^b
+ \xrightarrow{\,((-t,s),\beta)\,}
+ (A^{-a-m}\otimes\C^b)^{\oplus2}\oplus B' .
+ \label{eq:combined}
+\end{equation}
+Off \(Z\) the component \((-t,s)\) has full fiber rank \(b\); on \(Z\) the component \(\beta\) does. The map therefore has full column rank everywhere, so the cokernel is locally free. The map \(B'\to E\) is injective as a map of sheaves because the first component of \eqref{eq:combined} is sheaf-injective by \eqref{eq:koszul}. The quotient is the last nonzero term of \eqref{eq:koszul}, proving \eqref{eq:extension}. The claimed fiber kernel follows immediately from the same displayed combined map: it is zero when \((-t,s)\) is injective on the fiber and \(\im\beta_x\) when \((-t,s)\) vanishes. Our prescribed matrices identify the latter with \(B_y\) at all \(y\in S\).
+
+The ideal-sheaf quotient in \eqref{eq:extension} is a subsheaf of \(A^{-a}\otimes\C^b\), so it receives only the zero map from \(P\). It follows that every map \(P\to E\) factors through \(B'\). Since \(\Hom(P,F)=0\), such a factorization takes values in \(B\), whose entire fibers at the marked points map to zero in \(E\). This shows \(E\in\Ac_\CC\), and in fact it satisfies the stronger condition that all homomorphisms from \(P\) vanish at every marked point. Finally
+\[
+ 0\longrightarrow F\longrightarrow Q
+     \longrightarrow I_Z\otimes A^{-a}\otimes\C^b
+     \longrightarrow0
+\]
+is exact, with both endpoints torsion-free. Thus \(Q\) is torsion-free.
+\end{proof}
+
+This proof is a Koszul pushout (with an immaterial choice of sign in the extension map). Codimension-two ideal-sheaf extensions and dependency constructions are classical; compare the Hartshorne--Serre correspondence as presented by Arrondo \cite[Section~1, equations~(1)--(2) and Theorem~1]{Ar}. Here the quotient is a prescribed direct sum of the same ideal sheaf with a negative twist. The actual local fiber condition and the everywhere-full-rank combined matrix give a locally free middle term without imposing the auxiliary cohomological existence hypothesis of that usual rank-one ideal-sheaf formulation.
+
+\subsection{The categorical consequences}
+
+\begin{proof}[Proof of Theorem~\ref{thm:boundary}]
+For the kernel assertion, the zero bundle is the kernel of an identity arrow of a local object. For \(B\ne0\), use Lemma~\ref{lem:extension}. The torsion-free quotient \(Q=E/B\) embeds in its double dual \(Q^{\vee\vee}\). For large \(n\) the coherent sheaf \(Q^\vee\otimes A^n\) is globally generated; dualizing a chosen generating surjection gives an injection
+\[
+ Q^{\vee\vee}\lhook\joinrel\longrightarrow
+ B_1=(A^n)^{\oplus k}
+\]
+for some \(k\). Apply the same construction to \(B_1\) to obtain a sheaf injection into another bundle \(E_1\in\Ac_\CC\). The composite
+\begin{equation}
+ E\longrightarrow Q\lhook\joinrel\longrightarrow
+ B_1\lhook\joinrel\longrightarrow E_1
+ \label{eq:kernel-arrow}
+\end{equation}
+has sheaf kernel exactly \(B\). It is also the kernel in the full vector-bundle category because \(B\) is locally free. This proves assertion~1.
+
+For assertion~2, take \(B=P\). This is not an object of \(\Ac_\CC\) since its identity does not kill the prescribed nonzero vectors. If a reflection \(u:B\to R_\CC\) existed, with \(R_\CC\in\Ac_\CC\), the kernel inclusion \(i:B\to E\) in \eqref{eq:kernel-arrow} would factor as \(j\,u\) for a map \(j:R_\CC\to E\). For the arrow \(h:E\to E_1\) in \eqref{eq:kernel-arrow}, we have \(hju=hi=0\). The injectivity of precomposition by \(u\) on \(\Hom(R_\CC,E_1)\) implies \(hj=0\). Therefore \(j\) factors uniquely through \(i\), as \(i\,r\) for \(r:R_\CC\to B\). From \(i\,r\,u=i\) and the fact that \(i\) is a monomorphism we obtain \(ru=\mathrm{id}_B\). The maps \(ur\) and \(\mathrm{id}_{R_\CC}\) agree after precomposition by \(u\), so by the universal property with target \(R_\CC\), \(ur=\mathrm{id}_{R_\CC}\). This makes \(P\simeq R_\CC\) an object of \(\Ac_\CC\), a contradiction. Notice that this argument uses only the existing kernels just constructed, not the existence of limits of arbitrary diagrams in \(\operatorname{Vec}(Y)\).
+
+Finally for an arbitrary arrow \(f:M\to N\) of coherent sheaves, right Hom-orthogonality to \(f\) is preserved under taking a sheaf kernel of an arrow between two right-orthogonal objects. Indeed Hom out of either \(M\) or \(N\) is left exact, so an isomorphism between the respective Hom sets on each of the two objects induces an isomorphism on their kernels. If all members of \(\Ac_\CC\) are orthogonal to \(f\), assertion~1 therefore makes every vector bundle \(B\) orthogonal to \(f\). In particular if \(f\) is an arrow of vector bundles, Yoneda in the vector-bundle category makes \(f\) an isomorphism. Any family of coherent-sheaf arrows having \(\Ac_\CC\) among its right-orthogonal objects thus has all vector bundles as right-orthogonal objects; it cannot cut out the prescribed subcategory among them, since \(P\notin\Ac_\CC\). This proves assertion~3. We make no claim that a coherent-sheaf arrow orthogonal to all vector bundles is necessarily an isomorphism of coherent sheaves.
+\end{proof}
+
+\subsection{A separate warning on coherent sheaves over curves}
+
+The dimension boundary is a statement in the finite-rank vector-bundle category. The curve reflection does not in general extend to all coherent sheaves, even though its defining orthogonality condition still makes sense there.
+
+For example, take \(Y=\mathbb P^1\), \(P=\OO_Y\), and a single nonzero marked vector at \(y\in Y\). A coherent sheaf \(E\) belongs to the corresponding collision class if and only if its finite-length torsion is supported away from \(y\) and its locally free quotient has no nonzero global sections. To see this, the extension of the locally free quotient by the torsion splits, because the \(\Ext^1\) in question is the \(H^1\) of a finite-length sheaf. For the torsion summand, the vanishing at \(y\) condition requires its fiber there to vanish (global sections of a finite-length sheaf generate it). For the vector-bundle quotient, every line summand of nonnegative degree in the usual splitting on \(\mathbb P^1\) gives a section nonzero at \(y\); all negative summands have no sections. This proves the stated characterization.
+
+If \(\OO_Y\to R\) were a reflection in the category of coherent sheaves, its image would be contained in the finite-length torsion of the proposed local target \(R\). Choose \(z\ne y\) outside the support of this torsion. The skyscraper sheaf \(k_z\) is itself local for the collision condition and receives a nonzero map from \(\OO_Y\). Such a map cannot factor through \(\OO_Y\to R\), because the image of the latter has support disjoint from \(z\). This contradicts the reflection property. In the vector-bundle category the reflector for this particular source is the zero bundle, since every local vector-bundle target has no sections. Thus both the dimension and the category matter in the asserted universal property.
+
+\section{Scope of the results}
+
+The reflection of Theorem~\ref{thm:reflect} and the kernel obstruction of Theorem~\ref{thm:boundary} concern arbitrary source bundles and finite lists of point-vector constraints on the actual fixed projective variety. They do not depend on a finite covering. In the curve detector application the source is a permutation bundle; the local tests are full label covers and pullbacks of a single target. Proposition~\ref{prop:copies} identifies the additional persistent obstruction exactly, while Theorem~\ref{thm:witness} includes failures that can disappear after duplication. The resulting finite-type formulation holds on every fixed curve in the stated range, including Prill-exceptional torsors, and does not require choosing a new geometric model of the same group action.
+
+We distinguish these assertions from the companion regular-representation criterion for high-dimensional torsors and particular curves \cite{DetectorGaps}, and from the classical theorems concerning elementary transformations, slope filtrations, general orthogonality, Quot schemes and the Hartshorne--Serre construction. No new Prill theorem, general group-theoretic characterization on every curve, classification of ordinary continuous separation, or complexity claim is made. The literature cited establishes the classical inputs and related questions; no assertion of priority based on an exhaustive literature review is intended.
+
+\begin{thebibliography}{99}
+\small\raggedright
+
+\bibitem{AHS}
+J. Ad\'amek, M. H\'ebert and L. Sousa,
+\href{https://emis.de/ft/36326}{A logic of orthogonality},
+\emph{Arch. Math. (Brno)} \textbf{42} (2006), 309--334,
+Section~1, Observation~2.3, Example~2.5 and Section~3.
+
+\bibitem{Ar}
+E. Arrondo,
+\href{https://arxiv.org/pdf/math/0610015v1\#page=3}{A home-made Hartshorne--Serre correspondence},
+\emph{Rev. Mat. Complut.} \textbf{20} (2007), 423--443,
+Section~1, equations~(1)--(2) and Theorem~1 (arXiv:math/0610015v1, p.~3).
+\href{https://doi.org/10.5209/rev_REMA.2007.v20.n2.16502}{doi:10.5209/rev\_REMA.2007.v20.n2.16502}.
+
+\bibitem{DP}
+A. Deopurkar and A. Patel,
+\href{https://doi.org/10.1017/fms.2022.19}{Vector bundles and finite covers},
+\emph{Forum Math. Sigma} \textbf{10} (2022), e40,
+Theorem~1.1, Propositions~2.3--2.5 and Corollary~2.6.
+
+\bibitem{GL}
+W. Geigle and H. Lenzing,
+\href{https://doi.org/10.1016/0021-8693(91)90107-J}{Perpendicular categories with applications to representations and sheaves},
+\emph{J. Algebra} \textbf{144} (1991), 273--343, Sections~2--3.
+
+\bibitem{Gr}
+A. Grothendieck,
+\href{https://www.numdam.org/article/SB_1960-1961__6__249_0.pdf\#page=12}{Techniques de construction et th\'eor\`emes d'existence en g\'eom\'etrie alg\'ebrique IV: les sch\'emas de Hilbert},
+S\'eminaire Bourbaki, 13e ann\'ee (1960--1961), exp.~221, 249--276,
+Section~3, Theorems~3.1--3.2.
+
+\bibitem{HN}
+G. Harder and M. S. Narasimhan,
+\href{https://www.math.uni-bielefeld.de/~sek/sem/stability/Harder.pdf\#page=6}{On the cohomology groups of moduli spaces of vector bundles on curves},
+\emph{Math. Ann.} \textbf{212} (1975), 215--248,
+Proposition~1.3.4 and Lemma~1.3.7 (pp.~219--220).
+
+\bibitem{LL}
+A. Landesman and D. Litt,
+\href{https://api.algebraicgeometry.nl/Article/20170/2024-2-009.pdf}{Prill's problem},
+\emph{Algebraic Geometry} \textbf{11} (2024), 290--295,
+Question~1.1 and Theorem~1.2 (p.~290), Remark~1.3 (p.~291).
+\href{https://doi.org/10.14231/ag-2024-009}{doi:10.14231/AG-2024-009}.
+
+\bibitem{Mar}
+M. Maruyama,
+\href{https://seminariomatematico.polito.it/rendiconti/cartaceo/44-4/1.pdf}{On a generalization of elementary transformations of algebraic vector bundles},
+\emph{Rend. Sem. Mat. Univ. Politec. Torino} \textbf{44}, special issue (1986), 1--13,
+equation~(0.1) and inverse vertical sequence (pp.~1--2).
+
+\bibitem{MK}
+N. Mohan Kumar,
+\href{https://www.math.wustl.edu/~kumar/papers/prill.pdf}{Some remarks on Prill's problem},
+in \emph{Affine Algebraic Geometry} (2007),
+introduction and Proposition~2 (pp.~287--288 in the linked author copy).
+
+\bibitem{Ni}
+N. Nitsure,
+\href{https://arxiv.org/pdf/math/0504590v1\#page=24}{Construction of Hilbert and Quot schemes},
+arXiv:math/0504590v1, Section~5, Theorems~5.1--5.3 (p.~24 of this version).
+
+\bibitem{Stacks}
+The Stacks Project Authors,
+\href{https://stacks.math.columbia.edu/tag/07VJ}{The Stacks Project, Section~30.22: Cohomology and base change, III},
+Tag~07VJ, Lemma~30.22.1 and Remark~30.22.2.
+
+\bibitem{DetectorGaps}
+\href{https://github.com/JA20261201/MATH/blob/d4db5a750687842a8f9ac67af33b40d56ce7767c/publications/2027-01-01/geometry/AlgebraicBundleDetectorGaps.pdf}{Universal subgroup detection for algebraic separation: the gap between representation bundles and semistable bundles},
+companion mathematical manuscript, fixed public version, Theorems~1 and~3 (Sections~2--3).
+
+\end{thebibliography}
+\end{document}

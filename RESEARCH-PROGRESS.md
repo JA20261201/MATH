@@ -14,6 +14,8 @@
 
 ### 已复核 · Checked
 
+- [点碰撞反射与高维分界 / Point-collision reflections in vector bundles](publications/2027-01-01/geometry/PointCollisionReflections.pdf)：在固定光滑射影曲线上，有限步构造处理指定点向量消失条件的通用目标。若同一个丛取任意多份直和都不能分离标签，必有一对标签在某个固定点始终重合。若没有这样的点和标签对，两份直和就够。一般检测失败也有秩和斜率有界的见证。维数至少为 2 时，同样的点条件不再定义反射子范畴。
+
 - [关联丛与半稳定丛的检测差异 / Universal subgroup detection for algebraic separation](publications/2027-01-01/geometry/AlgebraicBundleDetectorGaps.pdf)：对维数至少为 2 的固定光滑射影自由群作用模型，给出任意代数丛的检测充要条件。若不满足，可用行列式平凡、对每个极化都斜率半稳定的同一个丛见证失败。文中两族例子把关联丛的最少测试次数与一般代数丛作对比：从 q+1 次变为所有真子群都不够，或从 q+1 次变为 q²+q+1 次。这里比较的是子群数量，不是丛的秩。
 
 - [二步幂零群的联合检测与仿射关联 / Universal subgroup detection and affine incidence sets](publications/2027-01-01/geometry/ClassTwoDetectorIncidence.pdf)：对于幂零类至多为 2 的有限群及其忠实传递作用，给出了子群族检测每个给定表示的充要条件。构造中，奇素数域上有限组二次方程的解对应指定测试族中不可省略的非中心方向。代数结论针对指定关联丛；连续情形限定于有限 p 群、指定秩上限与充分高维模型。
@@ -273,7 +275,7 @@
 
 ### 复核中 · In review
 
-- 固定曲线上的检测：核查同一对标签在某一点始终碰撞的判据、一般反例的有界性及高维情形的差异。
+- 反身层与向量丛：分别核查泛点满射与一般映射所定义的右正交类在什么条件下具有反射。
 
 - 数域上的表示比较：正检验带标记的 Hodge 条件能否从各构件的系数下降推进到群的局部内型，并区分局部判据和整体拼接所需的额外条件。
 
