@@ -42,6 +42,7 @@ These are working manuscripts, not journal publications. Read the hypotheses in 
 | [中心扩张下的有限同调判据](geometry/FiniteHomologySeparation.pdf) | Finite homology criterion · [TeX](geometry/FiniteHomologySeparation.tex) | 10 | 奇素数、非平凡中心循环核自由作用及指定秩三商。可用整数矩阵或预定层的第二陈类判断。 |
 | [三变量同余与四轨道检验](geometry/ThreeVariableOrbitCriteria.pdf) | Three-variable orbit criteria · [TeX](geometry/ThreeVariableOrbitCriteria.tex) | 10 | 在前篇的中心循环核假设下，只需检验至多四个原始标签轨道，且三个不够。 |
 | [任意商秩下的交换子块判据](geometry/CommutatorBlockSeparation.pdf) | Commutator blocks · [TeX](geometry/CommutatorBlockSeparation.tex) | 12 | 允许每个素数。离散模型下适用于任意轨道数，有限高模型下对单轨道得到充要条件。 |
+| [射影重数与五维跃迁](geometry/ProjectiveMultiplicityBridge.pdf) | Projective multiplicities · [TeX](geometry/ProjectiveMultiplicityBridge.tex) | 10 | 在同一族例子中，五维普通分离秩仅为 p²，平坦秩随参数无界增长。 |
 | [逐轨道 Brauer 周期与分离](geometry/OrbitwiseBrauerSeparation.pdf) | Orbitwise Brauer periods · [TeX](geometry/OrbitwiseBrauerSeparation.tex) | 14 | 三维普通分离判据。一般有限三维复形上，普通秩与基本秩之比无界。 |
 | [混合定向与平坦分离](geometry/MixedInertiaSeparation.pdf) | Mixed inertia · [TeX](geometry/MixedInertiaSeparation.tex) | 15 | 非中心核也适用。普通稳定秩至多为基本秩的两倍，平坦秩与基本秩之比无界。 |
 | [不可定向曲面上的二元障碍](geometry/TorsionNormalLineSeparation.pdf) | Torsion normal lines · [TeX](geometry/TorsionNormalLineSeparation.tex) | 13 | 中心 2 群核下的稳定判据。两倍上界可达，增加平凡维度未必足够。 |
