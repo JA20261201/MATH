@@ -10,6 +10,8 @@
 
 ### 已复核 · Checked
 
+- [用集合交集排除局部取等 / Obstructing local equality](publications/2027-01-02/tensors/ObstructingEquality/README.md)：在节点充足的指定求值模型中，用非均匀 Fisher 不等式为不同输入位置挑选互不重叠的样本子集，同时迫使多个局部估计不能取等。由此确定 n=bq+1（b,q≥2）时的最优样本数，连同前稿覆盖 b≤3 的所有情形。19 项 Lean 声明及有限域复算只覆盖部分步骤。AI 生成并经独立 AI 复核，未经人类同行评议。
+
 - [互不重叠的样本约束 / Disjoint sample constraints](publications/2027-01-02/tensors/DisjointSamples/README.md)：在有足够互异节点的指定拉格朗日模型中，最少样本数与标量插值门槛的比值由前稿的上下界收紧为极限 2。给出最终精确公式，以及标签数能被 b 整除时的最优张量分类。部分有限情形仍未解决。30 项 Lean 声明和三份有限复算覆盖部分步骤。
 
 - [插值与逐标签支撑分配 / Interpolation beyond scalar support packing](publications/2027-01-02/tensors/EvaluationRigidity/README.md)：在具有足够不同节点的指定求值模型中，逐标签分配的名额需求与可实现容量之比可以无界。b=1 时最少样本数为 2a(n−1)+1，并分类取等时的最高次分量张量。一般 b 下给出多项式判据和样本数界。25 项 Lean 声明及两份有限验算不代表完整形式化。

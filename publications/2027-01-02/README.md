@@ -16,6 +16,10 @@
 
 ## 有序乘法张量 · Ordered multiplication tensors
 
+**[用集合交集排除局部取等 / Obstructing local equality by nonuniform Fisher](tensors/ObstructingEquality/ObstructingEquality.pdf)** · 4 页 · [TeX](tensors/ObstructingEquality/ObstructingEquality.tex) · [范围与命令](tensors/ObstructingEquality/README.md) · [Lean](tensors/ObstructingEquality/manifest.json) · [有限复算](tensors/ObstructingEquality/check_obstructions.py)
+
+指定拉格朗日求值模型中，n=bq+1 且 b,q≥2 时旋转构造达到最优。结合前稿，解决 b≤3 的全部标签数。
+
 **[互不重叠的样本约束与精确渐近式 / Disjoint sample constraints and sharp asymptotics](tensors/DisjointSamples/DisjointSamples.pdf)** · 6 页 · [TeX](tensors/DisjointSamples/DisjointSamples.tex) · [范围与命令](tensors/DisjointSamples/README.md) · [Lean](tensors/DisjointSamples/manifest.json) · [模检验](tensors/DisjointSamples/check_modules.py) · [轮换](tensors/DisjointSamples/check_rotations.py) · [框架](tensors/DisjointSamples/check_frames.py)
 
 指定求值模型最少样本数与标量门槛之比趋于 2。固定 a、b 后给出所有充分大 n 的精确值；b 整除 n 时分类最优最高次张量。

@@ -1,0 +1,276 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\VecCat}{\mathrm{Vec}}
+\newcommand{\RefCat}{\mathrm{Ref}}
+\newtheorem{setup}[theorem]{Setup}
+\theoremstyle{definition}
+\newtheorem{exampleblock}[theorem]{Example}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\A}{\mathbb A}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathrm Q}
+\newcommand{\Qb}{\underline{\mathrm Q}_{\rm geom}}
+\newcommand{\codim}{\operatorname{codim}}
+\title{Obstructing local equality by nonuniform Fisher:\\a residue class of exact evaluation lengths}
+\author{}
+\date{January 2, 2027\\\small AI-generated mathematical manuscript; independently AI-checked, not human peer-reviewed}
+\begin{document}
+\maketitle
+\begin{abstract}
+In the prescribed Lagrange model for ordered multiplication,
+a sharp local deficit estimate need not be sharp for a judicious
+choice of samples. We show that local equality forces every
+smaller sample set of a certain size to span a coordinate
+subspace. Nonuniform Fisher's inequality then allows us to
+obstruct equality simultaneously in many modes. The resulting
+lower bound matches rotating interpolation for $n=bq+1$ with $b,q\ge2$,
+where $b$ bounds the tangent dimension. In particular
+it gives exact lengths for all label counts when that bound is at
+most three.
+\end{abstract}
+
+\section{Setup and results}
+Let $a,b\ge1$, $n\ge2$ and $m\ge1$ be integers. Put
+\[
+ r=ab,\qquad k=a+r,\qquad D=a(n-1),\qquad K=D+1 .
+\]
+Over a field $\F$, take $n+m$ pairwise distinct nodes
+$x_1,\ldots,x_n,t_1,\ldots,t_m$. On $V=\F^n$ let $\epsilon_h$
+be the coordinate forms and $e_h$ the coordinate vectors. Write
+\[
+ \lambda_h(z)=\prod_{i\ne h}\frac{z-x_i}{x_h-x_i},
+ \qquad s(z)=\sum_{h=1}^n\lambda_h(z)\epsilon_h .
+\]
+Thus $s(x_h)=\epsilon_h$. The first $a$ input positions in component
+$c$ have prescribed scalar row $s(t_c)$; the last $r$ have zero
+scalar. We ask whether these scalar rows can be completed to linear
+maps $X_j:V\to A$ and a linear readout $L:A\to V$ satisfying
+\begin{equation}\label{eq:diag}
+ L\big(X_1(y_1)\cdots X_k(y_k)\big)
+ =\sum_h e_h\prod_{j=1}^k\epsilon_h(y_j)
+\end{equation}
+for some product $A=\prod_{c=1}^m A_c$ of finite-dimensional
+associative unital algebras with
+\[
+ A_c=\F1_c\oplus J_c,\qquad J_c^{r+1}=0,\qquad
+ \dim B_c\le b,\quad B_c=J_c/J_c^2 ,
+\]
+where $J_c$ is a two-sided ideal. We call this realization.
+The order of the inputs is fixed throughout. Results involving a
+choice of sample size assume the field contains enough nodes.
+
+For the minimum $\mu$ we may fix any ordered supply of distinct
+sample points disjoint from the targets and take its shortest
+realizable prefix. All our bounds hold for every choice of the
+nodes, assuming the indicated upper counts are available.
+Adding samples never hurts: give the new factors the prescribed
+scalars and ignore them at readout.
+
+For $n\ge b$ write $n=bq+c$, $0\le c<b$, and set
+\[
+ B=K+a(n-b),\qquad U=B+\left\lceil\frac{ac(b-c)}{n}\right\rceil .
+\]
+The disjoint-sample argument \cite[Theorem~1.1]{disjoint} gives
+$B+\mathbf 1_{c>0}\le\mu\le U$. In particular this settles every
+sufficiently large $n$ at fixed $a,b$. We address a regime where
+the ceiling term can be arbitrarily large.
+
+\begin{theorem}\label{thm:residue}
+If $n=bq+1$ with $b,q\ge2$, then $\mu=U$ for every $a\ge1$.
+\end{theorem}
+For example, at $(a,b,n)=(4,3,7)$ the previous interval $[42,43]$
+reduces to $43$. The argument uses no characteristic assumption
+beyond the availability of distinct nodes. It concerns a prescribed
+table and not unrestricted ordinary subrank.
+
+\begin{theorem}\label{thm:loss}
+Let $a,q\ge2$, $1\le c<b$. For any realization with $m<2qr$,
+write $A=2qr-m$. Then
+\[
+ nK+(bq+1)A\le brq(q+1).
+\]
+\end{theorem}
+The extra $A$ on the left is the total loss forced below. For
+$c>1$ this need not exhaust the gap to the construction.
+
+\section{The local equality case}
+We recall the results of \cite[Sections 2--4]{disjoint} that will
+be used. Put $e=m-K$. In each of the $r$ radical input modes $j$,
+each sample $u$ has a subspace $E_{ju}\subseteq V^*$ of dimension
+at most $b$. There are polynomial tensors $M_h(z)$ of degree at
+most $e$ with $M_h(x_h)=\epsilon_h^{\otimes r}$ and all their
+mode-$j$ columns at $t_u$ in $E_{ju}$. Thus in each mode
+\begin{equation}\label{eq:pool}
+ \sum_{u\in P}E_{ju}=V^* \quad\text{whenever } |P|>e:
+\end{equation}
+indeed each column polynomial can be interpolated from those
+points and the target values supply every coordinate axis.
+
+Assign pairwise disjoint sets of samples to the modes. In a mode
+assigned $S$ of size $L$, take the polynomial vectors
+$v(z)\in\F[z]^n$ with $v(t_u)\in E_{ju}$ for all $u\in S$.
+Choose a module basis $u_1(z),\ldots,u_n(z)$ with linearly
+independent leading vectors, of degrees $d_1\le\cdots\le d_n$.
+The basis is invertible at target points. Let $w_j(h)$ be the
+largest degree of a basis column used with nonzero coefficient in
+the expansion of $\epsilon_h$ at $x_h$. By disjointness,
+$\sum_j w_j(h)\le e$ for every $h$.
+The prefix estimate of \cite[Lemma~4.1]{disjoint} yields, for
+$0\le t<L$,
+\[
+ \#\{h:w_j(h)\le t\}\le
+ \sum_{\substack{i\le b\\d_i\le t}}(d_i+1).
+\]
+Consequently, writing $g(L)=\lfloor(L+1)^2/4\rfloor$,
+\begin{equation}\label{eq:local}
+ \sum_h(L-w_j(h))_+
+ \le\sum_{i\le b}(d_i+1)(L-d_i)_+\le b g(L).
+\end{equation}
+
+\begin{lemma}\label{lem:perfect}
+If $q\ge2$, $L=2q-1$ and equality holds between the ends of
+\eqref{eq:local}, then for \emph{every} $q$-subset $T$ of $S$
+the sum $\sum_{u\in T} E_{ju}$ is a coordinate subspace of
+dimension $bq$.
+\end{lemma}
+\begin{proof}
+Each of the first $b$ degrees is $q-1$, the unique integer
+maximizer. Each threshold count used in the sum is exact. At
+$t=q-1$ it follows that $bq$ distinct axes lie in the span of
+the coefficient vectors of the basis columns of degree at most
+$q-1$. No column beyond the first $b$ can have that degree or
+less: the untruncated prefix estimate would subtract at least
+$L-q>0$ for each such extra column, contradicting the count.
+Here $q\ge2$.
+
+Each of the first $b$ polynomial vectors has degree at most
+$q-1$. Its coefficients are linear combinations of its values
+at any $q$ distinct nodes, hence belong to $\sum_{u\in T}E_{ju}$.
+This sum contains the $bq$ axes and has dimension at most $bq$.
+\end{proof}
+
+\section{A forbidden subset in a large pool}
+\begin{lemma}\label{lem:fisher}
+Suppose $n=bq+c$ with $q\ge2$ and $1\le c<b$.
+Fix a mode and a pool of $p>n+q-2$ samples whose spaces jointly
+span $V^*$. Some $q$ of the spaces do not span a coordinate
+subspace of dimension $bq$.
+\end{lemma}
+\begin{proof}
+Suppose every $q$-set spans such a subspace. Fix $q-2$ anchors
+in the pool, possibly none. For each remaining sample $u$ let
+$Z_u$ be the set of coordinate indices on which its space and
+all anchor spaces vanish identically. Then
+$|Z_u\cap Z_v|=n-bq=c$ for distinct $u,v$. Every $Z_u$ has
+size greater than $c$: otherwise its $c$ indices would be
+common to all samples and contradict joint spanning, since
+$c>0$.
+
+Apply the nonuniform Fisher inequality; we include the classical
+Gram argument to specify the field issue. Take the indicator
+vectors of the $Z_u$ over the \emph{reals}, regardless of the
+original field. Their Gram quadratic form is
+\[
+ \sum_u (|Z_u|-c)\alpha_u^2+c\left(\sum_u\alpha_u\right)^2 .
+\]
+It is positive definite, so the $p-q+2$ vectors in $\RR^n$
+are independent, which is impossible.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:loss}]
+We have $m\ge B+1=K+a(n-b)+1$, and $K\ge qr$ since $c\ge1$.
+Thus $A\le r$ and $qA\le K$. Moreover
+$e\ge a(n-b)+1\ge n+1$ since $a\ge2$ and $n\ge2b$.
+
+Take $A$ different modes. For each in turn reserve a forbidden
+$q$-subset from the as yet unused samples, as in
+Lemma~\ref{lem:fisher}. Before each choice the pool size is at least
+\[
+ m-q(A-1)\ge m-K+q=e+q>n+q-2.
+\]
+It spans by \eqref{eq:pool}. Complete each of these $A$ sets to
+$2q-1$ samples and give each remaining mode $2q$ samples, disjointly.
+There are exactly enough samples by the definition of $A$.
+By Lemma~\ref{lem:perfect}, each of the $A$ modes loses at least
+one integer unit in \eqref{eq:local}. The total left sides sum
+to at least $nK$ since every label contributes at least
+$m-e=K$. Hence
+\[
+ nK\le b\big[Aq^2+(r-A)q(q+1)\big]-A ,
+\]
+as claimed.
+\end{proof}
+
+\section{Exact lengths}
+\begin{proof}[Proof of Theorem~\ref{thm:residue}]
+For $a=1$, $c=1$, the earlier bounds already agree.
+For $a\ge2$ and $m<2qr$ use $bq+1=n$ in
+Theorem~\ref{thm:loss} to get
+\[
+ m\ge K+2qr-\frac{brq(q+1)}{n}
+   = B+\frac{ac(b-c)}n .
+\]
+If $m\ge2qr$ the same bound follows by assigning $2q$ samples
+to each mode and leaving the others unused: each label contributes
+at least $2qr-e$ to the total left sides of \eqref{eq:local}.
+Taking ceilings and applying the rotating upper bound proves
+the result.
+\end{proof}
+
+\begin{corollary}
+For $b\le3$ the minimum is given for all $n\ge2$ by
+\[
+ \mu=\begin{cases}
+ K,&n\le b,\\
+ \min\{\lceil nK/b\rceil,U\},&b<n<2b,\\
+ U,&n\ge2b.
+ \end{cases}
+\]
+\end{corollary}
+\begin{proof}
+The first case is immediate by assigning a letter to each label,
+or by \cite{disjoint}. For $q=1$ the same reference gives both
+upper bounds (sample packing and rotation). If $m\le2r$,
+a balanced allocation with $L_j\le2$ gives $nK\le bm$ since
+$g(L)=L$ there. If $m\ge2r$ the unused-sample argument above
+gives $m\ge U$.
+For $q\ge2$ the divisible case was settled in \cite{disjoint},
+and $c=1$ is Theorem~\ref{thm:residue}. The only further case is
+$b=3,c=2$. Here $nK\ge brq(q+1)$ since
+$(3q+2)(3q+1)>9q(q+1)$, so \cite[Corollary~5.1]{disjoint}
+applies.
+\end{proof}
+
+\paragraph{Scope.}
+The Lean files verify the indicator independence argument over
+integer weights and selected integer inequalities. The finite program checks examples of
+the local obstruction. Polynomial module arguments and the full
+choice of disjoint sets are not formalized end to end.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{disjoint} \href{https://github.com/JA20261201/MATH/tree/a4ac3b183c462652971b941b5f86af85feac9752/publications/2027-01-02/tensors/DisjointSamples}{Disjoint sample constraints and sharp asymptotics for prescribed evaluation tensors}, research manuscript (2027).
+\end{thebibliography}
+\end{document}
