@@ -70,6 +70,10 @@
 
 特征 2、模维数不超过 n 时，在次数 2n 用截断环上的代数限制恢复全部非投射块。任意正次数的两点联合检验还给出恰好不可区分的部分。
 
+**[有限限制检验的盲点与共享系数 / Monodromy on a triangle and shared scalars](groups/TriangleMonodromy/TriangleMonodromy.pdf)** · 6 页 · [TeX](groups/TriangleMonodromy/TriangleMonodromy.tex) · [复验说明](groups/TriangleMonodromy/README.md) · [Lean 清单](groups/TriangleMonodromy/manifest.json) · [共享系数复算](groups/TriangleMonodromy/check_repair.py)
+
+在特征 2 的初等阿贝尔 2 群中，秩从二升到三后，所有正次数的原域限制余核维数也不足以辨认稳定类型。在构造的三角形模族里，让三组测量共用截断环上的系数，可恢复矩阵相似类。
+
 ## Lean 形式化 · Selected formal proofs
 
 **[第十七批：补群作用与不变类提升 / Lifting fixed classes](verification/lean-17/README.md)** · [Lean](verification/lean-17/Compare.lean) · [非互素例子](verification/lean-17/Nonlift.lean) · [有限复算](verification/lean-17/check_compare.py) · [清单](verification/lean-17/manifest.json)

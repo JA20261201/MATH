@@ -10,6 +10,8 @@
 
 ### 已复核 · Checked
 
+- [有限限制检验的盲点与共享系数 / Limits of finite tests and a shared-scalar remedy](publications/2027-01-02/groups/TriangleMonodromy/README.md)：对秩至少为三的初等阿贝尔 2 群，构造了两种维数相同、但添加投射模后仍不能同构的模。即使遍历全部有限维交换系数代数、增广平坦映射和正次数，它们在原域上的限制余核维数仍相同。共享截断环系数在所构造的模族中可恢复全部初等因子，并非对任意模的分类。附 78 项局部 Lean 声明与三套 Python 复算。
+
 - [从限制余核恢复稳定模 / Recovering stable Klein modules](publications/2027-01-02/groups/RestrictionProfiles/README.md)：对特征 2 的 Klein 四元群模，截断环上的限制余核维数在一个足够高的次数就能确定稳定同构类。任意固定正次数 m 的两点联合检验能区分所有非投射块，唯独长度超过 m 的右奇异块只看到总数。这不是只用三个实际子群的结论。附 63 项局部 Lean 证明及两套 Python 复算；分块公式的上同调推导未形式化。
 
 - [固定循环作用下的一阶限制缺陷 / Restriction with a fixed cyclic action](publications/2027-01-02/groups/FixedAction/README.md)：对特征 p 上的两个非平凡循环 p 群，固定第二因子作用，缺陷恰可取 0 到满长 Jordan 块数之间的每个整数；两个二阶因子则以满长块数的一半下取整为上界且全部可达。附条件性 Lean 独立性证明及 1,029 组有限复算。AI 生成并经独立 AI 复核，未经人类同行评审，不主张已确认首创。

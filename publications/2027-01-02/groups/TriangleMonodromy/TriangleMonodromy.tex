@@ -1,0 +1,441 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[hmargin=26mm,vmargin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\HH}{\mathrm H}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\title{What finite restriction tests miss:\\monodromy on a triangle and a shared-scalar remedy}
+\author{}
+\date{January 2, 2027\\\small AI-generated mathematical manuscript; independently AI-checked, not human peer-reviewed}
+\begin{document}
+\maketitle
+\begin{abstract}
+For an elementary abelian $2$-group of rank at least three, we construct
+nonisomorphic modules, even stably, with the same numerical restriction
+data in every positive degree. We allow all finite commutative coefficient
+algebras and all augmented flat maps from their dual numbers, including
+nonlinear maps. The source consists of the original global classes.
+In a family built from a triangle of lines the measurements see the
+dimensions of rational eigenspaces of the gluing matrix but not its
+Jordan lengths. We recover its full similarity class in any one positive
+degree by changing the source: allow coefficients in a single truncated
+ring shared across three tests, rather than independent coefficients
+or just ground-field scalars.
+\end{abstract}
+
+\section{The three sources}
+Fix a field $k$ of characteristic two. For $G=(C_2)^d$ with fixed
+generators write $A=kG=k[T_1,\dots,T_d]/(T_i^2)$, where $T_i$ is the
+$i$th generator minus one. Let $R$ be a nonzero finite-dimensional
+commutative $k$-algebra. A test is a flat augmented $R$-algebra map
+\[
+ \phi:R[w]/(w^2)\longrightarrow A_R=R\otimes_k A .
+\]
+For a finite-dimensional $A$-module $M$ and $m\ge1$, extend scalars
+on a class and restrict along $\phi$, obtaining
+\begin{equation}\label{eq:test}
+ \rho:\HH^m(G,M)\longrightarrow
+ L=\Ext^m_{R[w]/(w^2)}(R,R\otimes_k M).
+\end{equation}
+Given a unital $k$-subalgebra $B\subseteq R$, put
+\[
+ F_m^B(\phi,M)=\dim_k L-\dim_k(B\cdot\im\rho).
+\]
+The ordinary numerical test here is $B=k$. In particular a product of
+rings tests several restrictions of the \emph{same} class jointly.
+Taking $B=R$ allows the full span. We will need a third choice, intermediate
+scalars. These are algebra restrictions, not just subgroup restrictions.
+The data record dimensions, not the individual maps or a functor on tests.
+
+\begin{theorem}\label{thm:main}
+Let $d=3+t$, $t\ge0$. For every $r\ge1$ there is a family $M_J$ of
+dimension $6r\,2^t$, indexed by $J\in\mathrm{GL}_r(k)$ with $I+J$
+invertible, with the following properties for fixed $r$.
+\begin{enumerate}
+\item Stable isomorphism, isomorphism, and similarity of the matrices
+are equivalent within the family.
+\item Fix \emph{any} $m\ge1$. Equality of $F_m^k$ for every test is
+equivalent to equality of $\dim_k\ker(J-\lambda I)$ for every
+$\lambda\in k^\times$. In particular equality in one degree implies
+equality in every positive degree. All $F_m^R$ are independent of $J$.
+\item In that same degree, the shared-scalar tests of
+Section~\ref{sec:repair} determine the entire similarity class.
+\end{enumerate}
+\end{theorem}
+Here stable isomorphism means isomorphism after adding projectives
+on either side. The numerical tests are unchanged by such additions:
+projectives over $A$ are free and remain projective on restriction by
+finite flatness. The periodic complex for a free module over the dual
+numbers has zero positive cohomology.
+
+\paragraph{Contrast and precedents.}
+For two generators, a family of single-point truncations with the
+original $k$-source already detects stable types in one degree fixed
+from a dimension bound \cite[Theorem 1.1]{RP}. The rank-one case follows
+from the two Jordan blocks of sizes one and two: the identity test with
+the dual-number generator sent to $T_1$ alone has zero defect, but taking
+it twice jointly counts the trivial summands. Thus the failure here
+starts at rank three.
+
+The periodic tensor resolution and the global linear operator are
+classical; see \cite{DP,BP}. Compare \cite[Section 5]{FP} for vanishing
+of individual classes at field-valued $\pi$-points; we do not identify
+our maps modulo equivalence of $\pi$-points. The dependence of section
+counts on bands on cycles of rational curves, including the exceptional
+zero-multidegree case, is already explicit in
+\cite[Theorems 2.1--2.2]{DGK}. The node calculation below is the
+classical ideal dichotomy of \cite[Theorem 1(i)]{Ran}.
+Our question is what survives after taking numerical images in
+\eqref{eq:test}, including over nonreduced rings, and which change of
+scalars restores the missing data. We make no priority claim.
+
+\section{A presentation on the triangle}
+Write $T_1,T_2,T_3$ as the first three variables, and the remaining ones
+as $\epsilon_1,\dots,\epsilon_t$. Let $U=V=k^{3r}$. On $N_J=U\oplus V$
+the first three variables kill $V$ and map $U$ to $V$ by the
+coefficients of
+\begin{equation}\label{eq:pencil}
+ P_J(x,y,z)=
+ \begin{pmatrix}
+ xI&zI&0\\
+ 0&yI&xI\\
+ yJ&0&zI
+ \end{pmatrix}.
+\end{equation}
+All pairwise products act by zero. Set
+$S_0=k[\epsilon_1,\ldots,\epsilon_t]/(\epsilon_i^2)$ and
+$M_J=N_J\otimes_k S_0$, with the last variables acting by multiplication.
+This is induction from the first three factors, not inflation. Write
+$\omega=\prod_i\epsilon_i$, with empty product one.
+
+Let $C$ be $xyz=0$ in $\PP^2_k$ with inclusion $\iota$.
+The determinant is $(xyz)^r\det(I+J)$ by elimination. Hence we have
+\begin{equation}\label{eq:bundle}
+ 0\longrightarrow U\otimes\OO(-1)
+ \xrightarrow{P_J}V\otimes\OO\longrightarrow
+ \iota_*\EE_J\longrightarrow0 .
+\end{equation}
+Indeed the cokernel is a rank $r$ bundle on $C$. To see this even
+at the nodes, whenever one coordinate is a unit the matrix is equivalent
+to $\mathrm{diag}(I_{2r},xyz I_r)$. For example at $x$ use columns
+one and three to eliminate the first two block rows; the residual
+coefficient is $yz(I+J)/x$. At $y$ and $z$ the residual coefficients
+are $xz(I+J^{-1})/y$ and $xy(I+J)/z$, up to invertible factors.
+These operations work over arbitrary commutative $k$-algebras.
+
+On the components $x=0,y=0,z=0$, in that order, the quotient to
+$\OO(1)^r$ is given respectively on $v=(v_1,v_2,v_3)$ by
+\begin{equation}\label{eq:rows}
+ yv_1+zv_2,\qquad zv_2+xv_3,\qquad xv_3+yJv_1 .
+\end{equation}
+Each row kills the specialized pencil and is surjective, hence gives
+the asserted identification by equal ranks. Use coordinates
+$(a,b)=(y,z),(z,x),(x,y)$ on these lines. Traversing each from
+$[1:0]$ to $[0:1]$, the first two terminal values equal the next
+initial values and the last terminal value equals $J$ times the
+first initial value. The values are taken in the indicated coordinate
+frames. Since automorphisms on each $\OO(1)^r$ are constant, an
+isomorphism over the fixed triangle requires conjugacy of $J$.
+
+The radical of $N_J$ is exactly $V$ by the displayed coefficient
+matrices. An isomorphism therefore induces an equivalence of the
+pencils on top and radical and thus an isomorphism of bundles.
+Conversely simultaneous change of basis in the six blocks realizes
+any conjugacy. No $N_J$ has a free summand since the square of the
+augmentation ideal annihilates it. Restricting a stable isomorphism
+of the $M_J$ to the first three factors gives a stable isomorphism of
+$2^t$ copies of each $N_J$. Krull--Schmidt cancels the free summands
+and then the common multiplicity. This proves part 1.
+
+\section{From arbitrary tests to subschemes}
+\subsection{Admissibility and comparison}
+\begin{lemma}\label{lem:cone}
+Let $H$ be a square-zero operator and $P$ commute with it.
+On two copies take $(u,v)\mapsto(Hu,Pu+Hv)$. If $H$ is exact
+(kernel equals image), so is this operator. If $P^2=0$, the converse
+holds as well.
+\end{lemma}
+\begin{proof}
+For a cycle write $u=Hu'$; then $v+Pu'$ is killed by $H$, so equals
+$Hv'$, giving the desired preimage. Conversely if the homology of
+$H$ is nonzero, the induced square-zero $P$ kills a nonzero class.
+Take a representative $u$ and solve $Pu=Hv$. Then $(u,v)$ is a
+cycle but its first coordinate prevents it from being a boundary.
+\end{proof}
+
+Work locally on the Artinian ring $R$. Write $D=\phi(w)$ in the
+augmentation ideal. Flatness is equivalent to some linear coefficient
+of $D$ being a unit. Indeed, with such a coefficient one can substitute
+$D$ for that generator: writing $D=a+bT_i$ in the other variables,
+$b$ is a unit and the substitution has an inverse. Conversely reduce
+a flat map to the residue field. Multiplication by $D$ on the regular
+module must there be exact. An element of the square of the augmentation
+ideal cannot act exactly: induct on the number of variables, with the
+zero-variable case immediate. Splitting off the last variable gives
+Lemma~\ref{lem:cone} with $H$ multiplication by $a$ in the square
+of the smaller augmentation ideal and $P$ multiplication by $b$ in
+that ideal. In characteristic two $b^2=0$.
+
+Tensor the nonnegative periodic resolutions of the factors over $k$,
+then augment. This resolves $k$ by K\"unneth. In degree $m$ the free
+generators $e_\nu$ have multi-indices of sum $m$ and differential
+$\sum_{i:\nu_i>0}T_i e_{\nu-\mathbf e_i}$. On cochains this is
+multiplication by the linear pencil in homogeneous polynomial notation.
+The extra factors have coefficients in their regular module, with
+cohomology only in degree zero, generated there by $\omega$.
+For the first three factors the polynomial kernel on $U$ is zero by
+the determinant. Thus all global classes are represented by
+$V$-valued forms of degree $m$ in three variables times $\omega$.
+Modulo boundaries, twisting \eqref{eq:bundle} and using
+$H^1(\PP^2,\OO(m-1))=0$ gives
+\begin{equation}\label{eq:sections}
+ \HH^m(G,M_J)\simeq H^0(C,\EE_J(m)),\qquad
+ \dim_k\HH^m(G,M_J)=3r(m+1).
+\end{equation}
+
+Write $D=\sum_i T_i b_i$ with $b_i\in A_R$ and denote the first
+three linear coefficients of $D$ by $x,y,z\in R$. The periodic
+resolution over $R[w]/w^2$ maps into the restricted base-changed
+resolution by sending the degree $m$ generator to
+$\sum_{|\nu|=m} b^\nu e_\nu$. The differential gives the factor $D$
+and the augmentation is the identity. Since $V\omega$ is killed by
+all $T_i$, only the augmentations of the $b_i$ enter evaluation.
+Thus a representative $v$ maps to $v(x,y,z)\omega$ in
+$L=\ker D/\im D$ on $R\otimes M_J$. Higher terms can still change
+the boundaries.
+
+\subsection{Removing the extra variables}
+Put $S=R\otimes_k S_0$. Since any term with at least two of the first
+three variables acts trivially, the test operator is
+\[
+ (u,v)\longmapsto (Hu,\ P_J(X,Y,Z)u+Hv),\qquad
+ H\in(\epsilon_i)S,\quad X,Y,Z\in S ,
+\]
+where $X,Y,Z$ reduce to $x,y,z$ modulo the extra variables.
+If an extra variable has unit linear coefficient in $H$, substitution
+makes multiplication by $H$ exact and Lemma~\ref{lem:cone} gives $L=0$.
+Otherwise some $X,Y,Z$ coordinate is a unit. Apply the independent
+basis changes of Section 2 over $S$ on the top and bottom. Both
+commute with scalar multiplication by $H$. The resulting operator,
+and hence the isomorphism type of $L$ as an $R$-module, is independent
+of $J$: it uses only unit blocks and the scalar $c=XYZ$.
+
+\begin{lemma}\label{lem:bottom}
+On this local factor define the ideal
+\[
+ I_*=\{a\in R:\ a\omega\in c\Ann_S(H)+HS\}.
+\]
+It contains $xyzR$. The image of the bottom $V_R\omega$ in $L$,
+where $V_R=R\otimes_k V$, identifies with the pullback of the triangle
+quotient to $\Spec(R/I_*)$ at $[x:y:z]$ in the indicated frame.
+In particular its dimension is $r\dim_k(R/I_*)$.
+\end{lemma}
+\begin{proof}
+A bottom vector is a boundary just when it is $P_Ju+Hv$ with $Hu=0$.
+Unit blocks therefore kill every bottom multiple of $\omega$, because
+$H\omega=0$. In each remaining coordinate the condition is exactly
+membership of its coefficient in $I_*$. Also $c\omega=xyz\omega$.
+The row changes on multiples of $\omega$ reduce to their values
+modulo $(\epsilon_i)$, which are precisely row changes for the
+specialized pencil. Reducing further modulo $I_*$ leaves its unit
+blocks and a zero block. The resulting quotient of $V_R$ is therefore
+the cokernel of the pencil over $R/I_*$, as claimed.
+\end{proof}
+
+For product rings discard zero targets and take the disjoint union
+of the resulting finite schemes over $C$. Let $D_0\subset C$ be its
+scheme-theoretic image, possibly empty. A section of a locally free
+sheaf vanishes after pullback exactly when it vanishes on this image:
+in local frames apply the definition of scheme image coordinatewise.
+Consequently, with $\mathcal I_{D_0}$ the ideal on $C$,
+\begin{equation}\label{eq:master}
+ F_m^k=\dim_k L-3r(m+1)+
+ h^0(C,\EE_J(m)\otimes\mathcal I_{D_0}).
+\end{equation}
+Both $D_0$ and the first two terms are independent of $J$. Here
+$h^0$ denotes $k$-dimension. For the full $R$-span the bottom image
+in Lemma~\ref{lem:bottom} is all that is reached: each local factor
+has a unit coordinate whose $m$th power times arbitrary constant
+vectors generates $V_R$, and idempotents separate factors. This
+proves the assertion about $F_m^R$.
+
+\section{Exactly one loop can survive}
+\begin{lemma}\label{lem:loop}
+For every finite subscheme $D_0$ of $C$, the section count in
+\eqref{eq:master} depends on $J$ only through $r$ and the dimensions
+of its eigenspaces at $k$-rational scalars.
+\end{lemma}
+\begin{proof}
+Normalize the three lines. At a node the completed local ring is
+$k[[a,b]]/(ab)$. For a proper finite-colength ideal its two projections
+are $(a^i),(b^j)$ with $i,j\ge1$. Multiplying lifts by $a$ and $b$
+shows it contains both pure next powers. Thus after removing those
+orders, the leading pair is either unrestricted or lies on a line
+of nonzero ratio: its subspace in $k^2$ projects onto each factor.
+This is also sufficient, as the higher terms are free. At a node
+outside $D_0$ one simply retains the original matching of values.
+All computations may be made after completion since the quotient
+by the ideal has finite length.
+
+For bundle-valued sections apply this in a common local frame. Returning
+to the two branch frames inserts the original transition matrix in
+the leading relation; derivatives of frame changes do not enter.
+On each line subtract the projected orders at nodes and the divisor
+at smooth points from $\OO(m+1)$. The remaining sections are $r$
+copies of sections of $\OO(b_i)$ for an integer $b_i$ on that line,
+since every line is a split $\PP^1$. Choices of trivializations
+multiply the endpoint relations by nonzero elements of $k$.
+This includes non-rational smooth support.
+
+If $b_i<0$ both endpoints are zero; if $b_i=0$ they are tied by
+the constant section; if $b_i>0$ they are freely and independently
+prescribed, with kernel dimension $r(b_i-1)$. Link endpoints by the
+retained node relations, and tie the pairs of a degree-zero line.
+This is a subgraph of a six-cycle. Unless the entire cycle remains,
+it is a forest: propagate changes of bases from a root in each tree
+to remove all invertible transitions. Forced zeros stay zero.
+In the full cycle the only freedom is a vector fixed by $\gamma J$
+for a scalar $\gamma\in k^\times$, by \eqref{eq:rows} and traversal
+in the displayed order. This proves the lemma.
+\end{proof}
+
+\section{Shared scalars restore the missing lengths}\label{sec:repair}
+Let $B$ be a finite nonzero commutative $k$-algebra and $\tau$ a unit
+in it. Put $a_0=m+1$, and form a single test with
+\[
+ R=\prod_{i=1}^3 B[q]/(q^{a_0}-u_i),\qquad
+ (u_1,u_2,u_3)=(\tau^{-1},1,1).
+\]
+Embed $B$ diagonally. On line $i$ use its coordinates $(a,b)=(1,q)$
+as in Section 2, setting the other coordinate to zero. Use the linear
+test with these three coefficients and extra coefficients zero. It is
+flat, and the test scheme lies off the nodes because $q$ is a unit.
+There is no requirement that the polynomials have distinct roots.
+
+\begin{proposition}\label{prop:repair}
+For this test,
+\[
+ F_m^B=(2^{t+1}-1)3r a_0\dim_k B+
+       \dim_k\ker(J-\tau I:B^r\to B^r).
+\]
+\end{proposition}
+\begin{proof}
+Here $H=0$ and $XYZ=0$. There are $r$ residual pairs with zero
+differential over $S$, so $\dim_k L=2^{t+1}r\dim_k R$. The $B$-span
+is the image of $B\otimes_k H^0(C,\EE_J(m))$, of source dimension
+$3r a_0\dim_k B$. Scalar extension from $k$ preserves the gluing
+equations. A section in its kernel on line $i$ must be
+$(b^{a_0}+u_i a^{a_0})v_i$, $v_i\in B^r$, by monic division in the
+coordinate $q$. Its initial value is $u_iv_i$, its terminal value $v_i$.
+Hence $v_1=u_2v_2$, $v_2=u_3v_3$, $v_3=Ju_1v_1$.
+The last vector is arbitrary in $\ker(J-\tau I)$ and determines
+the others. Subtracting the image dimension proves the formula.
+\end{proof}
+
+With $B=k$ and $\tau$ varying, this proves the necessity in part 2
+of Theorem~\ref{thm:main}; sufficiency follows from
+Lemma~\ref{lem:loop} and \eqref{eq:master}.
+For part 3 take $B=k[T]/f^s$ and $\tau=\bar T$ for each monic
+irreducible $f\ne T$ and $s\ge1$. Write $k^r_J$ for the $k[T]$-module on which $T$ acts by $J$.
+A vector in $B^r$ killed by $J-\bar T$ is equivalently a homomorphism
+$B^\vee\to k^r_J$, using the dual multiplication action. The pairing
+given by the top coefficient of the product modulo $f^s$ identifies
+$B^\vee$ with $B$ as a module: multiply any nonzero representative
+of degree $i$ by $T^{s\deg f-1-i}$ to see nondegeneracy.
+A map from $B$ to $k^r_J$ is determined by the image of one, which may be any vector killed by $f(J)^s$.
+Thus, for elementary-divisor counts $c_{f,l}$,
+\begin{equation}\label{eq:diff}
+ K_f(s)=\dim_k\ker(J-\bar T I)=(\deg f)\sum_l c_{f,l}\min(s,l).
+\end{equation}
+Indeed a primary cyclic summand for another polynomial contributes
+zero, and on $k[T]/f^l$ the annihilator of $f^s$ has the indicated
+dimension. With $K_f(0)=0$, the quantity
+$2K_f(s)-K_f(s-1)-K_f(s+1)$ equals $(\deg f)c_{f,s}$.
+The elementary-divisor theorem now gives similarity over $k$.
+For $f=T-\lambda$ this reduces to a chain:
+writing $\bar T=\lambda+\eta$, $\eta^s=0$, the coefficients of a
+kernel vector satisfy $(J-\lambda I)v_0=0$ and
+$(J-\lambda I)v_i=v_{i-1}$ for $1\le i<s$. The last coefficient
+determines the chain. This proves Theorem~\ref{thm:main}.
+
+\section{Examples and limits}
+\begin{corollary}\label{cor:pair}
+In every rank $d\ge3$ there are equal-dimensional, stably nonisomorphic
+modules giving identical $F_m^k$ on all tests in all positive degrees,
+even if one first extends the ground field arbitrarily and repeats
+the ground-field tests there.
+\end{corollary}
+\begin{proof}
+If $\lambda\in k\setminus\{0,1\}$, take Jordan sizes $(1,3)$ and
+$(2,2)$ at $\lambda$. The eigenspace dimensions agree after any field
+extension. The nilpotent parts may be written
+\[
+ (a,b,c,d)\longmapsto(0,c,d,0),\qquad
+ (a,b,c,d)\longmapsto(c,d,0,0).
+\]
+Their squares have ranks one and zero. The modules have dimension
+$24\cdot2^t$. For a construction over every $k$, take multiplication
+by $T$ on $k[T]/f\oplus k[T]/f^3$ and on $(k[T]/f^2)^{\oplus2}$
+with $f=T^2+T+1$. The polynomial is separable, excludes zero and
+one, and over a splitting field gives the two patterns at each root.
+They remain nonsimilar and have equal eigenspace dimensions over every
+extension, since ranks are unchanged on passing to a splitting field.
+\end{proof}
+
+The shared tests separate the first pair already at $s=2$: the two
+kernel dimensions are three and four. There is no contradiction with
+field extension or arbitrary finite targets. The source now includes
+nilpotent coefficients, constrained to be the \emph{same} across all
+three components. Independent local coefficients would again erase
+the difference. More generally, partitions of the same integer into
+the same number of parts yield indistinguishable families of unbounded
+cardinality at a fixed allowed eigenvalue.
+
+\paragraph{Verification boundary.}
+Lean certificates address the cone argument and bottom boundary test,
+the endpoint reduction after the component degrees are supplied,
+the four-coordinate eigenvector comparison, and the numerical
+reconstruction from \eqref{eq:diff}. They do not derive the sheaf
+presentation, comparison of resolutions, node reduction or the full
+theorem. Finite matrix checks cover examples of ordinary, nonlinear
+and shared-scalar tests. Neither is a substitute for the general proof.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{BP} D. Benson and J. Pevtsova,
+\href{https://arxiv.org/abs/1007.3827}{A realization theorem for modules
+of constant Jordan type and vector bundles}, arXiv:1007.3827.
+\bibitem{DGK} Y. A. Drozd, G.-M. Greuel and I. Kashuba,
+\href{https://arxiv.org/abs/math/0202158}{On Cohen--Macaulay modules
+over surface singularities}, arXiv:math/0202158.
+\bibitem{DP} Y. A. Drozd and A. I. Plakosh,
+\href{https://arxiv.org/abs/1709.05616}{Cohomologies of finite abelian
+groups}, arXiv:1709.05616.
+\bibitem{FP} E. M. Friedlander and J. Pevtsova,
+\href{https://arxiv.org/abs/1106.4354}{Generalized support varieties
+for finite group schemes}, arXiv:1106.4354.
+\bibitem{Ran} Z. Ran,
+\href{https://arxiv.org/abs/math/0410037}{A note on Hilbert schemes of
+nodal curves}, arXiv:math/0410037.
+\bibitem{RP}
+\href{https://github.com/JA20261201/MATH/tree/1adc2a0b3a228eb4197cec97c6275acdd08d8335/publications/2027-01-02/groups/RestrictionProfiles}{One cohomological degree detects stable Klein modules through restrictions
+over truncated rings}, companion research manuscript, 2027.
+\end{thebibliography}
+\end{document}
