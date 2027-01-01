@@ -42,6 +42,7 @@ These are working manuscripts, not journal publications. Read the hypotheses in 
 | [中心扩张下的有限同调判据](geometry/FiniteHomologySeparation.pdf) | Finite homology criterion · [TeX](geometry/FiniteHomologySeparation.tex) | 10 | 奇素数、非平凡中心循环核自由作用及指定秩三商。可用整数矩阵或预定层的第二陈类判断。 |
 | [三变量同余与四轨道检验](geometry/ThreeVariableOrbitCriteria.pdf) | Three-variable orbit criteria · [TeX](geometry/ThreeVariableOrbitCriteria.tex) | 10 | 在前篇的中心循环核假设下，只需检验至多四个原始标签轨道，且三个不够。 |
 | [任意商秩下的交换子块判据](geometry/CommutatorBlockSeparation.pdf) | Commutator blocks · [TeX](geometry/CommutatorBlockSeparation.tex) | 12 | 允许每个素数。离散模型下适用于任意轨道数，有限高模型下对单轨道得到充要条件。 |
+| [指定绕数与曲面标签分离](geometry/StableAnnularCentralSeparation.pdf) | Stable annular lifts · [TeX](geometry/StableAnnularCentralSeparation.tex) | 11 | 任意有限 p 群中心扩张，亏格充分大时有精确判据，门槛只依赖标签数。 |
 | [曲面上的一般标签分离](geometry/CentroidStabilizerSeparation.pdf) | Centered stabilizer obstructions · [TeX](geometry/CentroidStabilizerSeparation.tex) | 14 | 指定中心扩张类中的任意有限标签作用；普通、平坦两类判据，另述秩一例外。 |
 | [超平面标签与质心障碍](geometry/HyperplaneCentroidSeparation.pdf) | Hyperplane labels and centroid obstructions · [TeX](geometry/HyperplaneCentroidSeparation.tex) | 10 | 对指定的非自由标签族，字符至少需要出现一次还是两次，取决于超平面是否包含指定中心元素。 |
 | [同一有限群的三种分离秩](geometry/CrossCommutatorSeparation.pdf) | Cross-commutator multiplicities · [TeX](geometry/CrossCommutatorSeparation.tex) | 9 | 固定初始群和标签，比较自由群、曲面群和自由群直积三座塔的平坦秩。 |
