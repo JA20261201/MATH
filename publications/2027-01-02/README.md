@@ -16,6 +16,10 @@
 
 ## 有序乘法张量 · Ordered multiplication tensors
 
+**[自适应补点与最优求值长度 / Adaptive padding and sharp evaluation lengths](tensors/AdaptivePadding/AdaptivePadding.pdf)** · 6 页 · [TeX](tensors/AdaptivePadding/AdaptivePadding.tex) · [范围与命令](tensors/AdaptivePadding/README.md) · [Lean](tensors/AdaptivePadding/manifest.json) · [有限复算](tensors/AdaptivePadding/check_adaptive.py)
+
+指定求值模型中，从不能张成全空间的最大样本池构造残余张量，按剩余次数预算自适应选点。证明一段非零余数范围内的轮换构造最优。
+
 **[用集合交集排除局部取等 / Obstructing local equality by nonuniform Fisher](tensors/ObstructingEquality/ObstructingEquality.pdf)** · 4 页 · [TeX](tensors/ObstructingEquality/ObstructingEquality.tex) · [范围与命令](tensors/ObstructingEquality/README.md) · [Lean](tensors/ObstructingEquality/manifest.json) · [有限复算](tensors/ObstructingEquality/check_obstructions.py)
 
 指定拉格朗日求值模型中，n=bq+1 且 b,q≥2 时旋转构造达到最优。结合前稿，解决 b≤3 的全部标签数。

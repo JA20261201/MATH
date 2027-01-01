@@ -10,6 +10,8 @@
 
 ### 已复核 · Checked
 
+- [自适应补点 / Adaptive padding](publications/2027-01-02/tensors/AdaptivePadding/README.md)：在节点充足的指定拉格朗日求值模型中，用残余张量的次数控制补点开销，证明 n=bq+c、q≥6、1≤c<b 且 c≤⌊q/2⌋ 等范围内的精确最优长度。未覆盖全部余数。22 项 Lean 声明与有限域复算核对了部分步骤。AI 生成并经独立 AI 复核，未经人类同行评议。
+
 - [用集合交集排除局部取等 / Obstructing local equality](publications/2027-01-02/tensors/ObstructingEquality/README.md)：在节点充足的指定求值模型中，用非均匀 Fisher 不等式为不同输入位置挑选互不重叠的样本子集，同时迫使多个局部估计不能取等。由此确定 n=bq+1（b,q≥2）时的最优样本数，连同前稿覆盖 b≤3 的所有情形。19 项 Lean 声明及有限域复算只覆盖部分步骤。AI 生成并经独立 AI 复核，未经人类同行评议。
 
 - [互不重叠的样本约束 / Disjoint sample constraints](publications/2027-01-02/tensors/DisjointSamples/README.md)：在有足够互异节点的指定拉格朗日模型中，最少样本数与标量插值门槛的比值由前稿的上下界收紧为极限 2。给出最终精确公式，以及标签数能被 b 整除时的最优张量分类。部分有限情形仍未解决。30 项 Lean 声明和三份有限复算覆盖部分步骤。
