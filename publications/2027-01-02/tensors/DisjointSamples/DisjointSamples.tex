@@ -1,0 +1,466 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\VecCat}{\mathrm{Vec}}
+\newcommand{\RefCat}{\mathrm{Ref}}
+\newtheorem{setup}[theorem]{Setup}
+\theoremstyle{definition}
+\newtheorem{exampleblock}[theorem]{Example}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\A}{\mathbb A}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathrm Q}
+\newcommand{\Qb}{\underline{\mathrm Q}_{\rm geom}}
+\newcommand{\codim}{\operatorname{codim}}
+\title{Disjoint sample constraints and sharp asymptotics\\for prescribed evaluation tensors}
+\author{}
+\date{January 2, 2027\\\small AI-generated mathematical manuscript; independently AI-checked, not human peer-reviewed}
+\begin{document}
+\maketitle
+\begin{abstract}
+In the Lagrange evaluation model for ordered multiplication we
+determine the exact sample count for every sufficiently large
+number of labels at fixed input parameters. The limiting ratio
+to the scalar interpolation threshold is two. We impose sample
+conditions on polynomial vector modules in different tensor
+modes at disjoint sets of points. This avoids counting a local
+rank loss more than once. A truncated degree estimate, summed
+over modes, matches a construction that rotates the label
+partitions. When the number of labels is divisible by the tangent
+dimension bound, we also classify every optimal top tensor by
+polynomial frames.
+\end{abstract}
+
+\section{The model and the result}
+Let $a,b\ge1$, $n\ge2$ and $m\ge1$ be integers. Put
+\[
+ r=ab,\qquad k=a+r,\qquad D=a(n-1),\qquad K=D+1 .
+\]
+Over a field $\F$, take $n+m$ pairwise distinct nodes
+$x_1,\ldots,x_n,t_1,\ldots,t_m$. On $V=\F^n$ let $\epsilon_h$
+be the coordinate forms and $e_h$ the coordinate vectors. Write
+\[
+ \lambda_h(z)=\prod_{i\ne h}\frac{z-x_i}{x_h-x_i},
+ \qquad s(z)=\sum_{h=1}^n\lambda_h(z)\epsilon_h .
+\]
+Thus $s(x_h)=\epsilon_h$. The first $a$ input positions in component
+$c$ have prescribed scalar row $s(t_c)$; the last $r$ have zero
+scalar. We ask whether these scalar rows can be completed to linear
+maps $X_j:V\to A$ and a linear readout $L:A\to V$ satisfying
+\begin{equation}\label{eq:diag}
+ L\big(X_1(y_1)\cdots X_k(y_k)\big)
+ =\sum_h e_h\prod_{j=1}^k\epsilon_h(y_j)
+\end{equation}
+for some product $A=\prod_{c=1}^m A_c$ of finite-dimensional
+associative unital algebras with
+\[
+ A_c=\F1_c\oplus J_c,\qquad J_c^{r+1}=0,\qquad
+ \dim B_c\le b,\quad B_c=J_c/J_c^2 ,
+\]
+where $J_c$ is a two-sided ideal. We call this realization.
+The order of the inputs is fixed throughout. Results involving a
+choice of sample size assume the field contains enough nodes.
+
+For the minimum $\mu$ we may fix any ordered supply of distinct
+sample points disjoint from the targets and take its shortest
+realizable prefix. All our bounds hold for every choice of the
+nodes, assuming the indicated upper counts are available.
+Adding samples never hurts: give the new factors the prescribed
+scalars and ignore them at readout.
+
+\begin{theorem}\label{thm:main}
+For $n\ge b$ write $n=bq+c$ with $0\le c<b$. Put
+\[
+ B=K+a(n-b),\qquad
+ U=B+\left\lceil\frac{ac(b-c)}{n}\right\rceil .
+\]
+Then
+\begin{equation}\label{eq:bounds}
+ B+\mathbf 1_{c>0}\ \le\ \mu\ \le\ U .
+\end{equation}
+In particular if $n\ge ac(b-c)$, then
+$\mu=B+\mathbf 1_{c>0}$. For fixed $a,b$,
+\[
+ \lim_{n\to\infty}\frac{\mu}{a(n-1)+1}=2.
+\]
+For $n\le b$ the exact answer is $K$.
+\end{theorem}
+
+The asymptotic statement allows the field to grow with $n$.
+The divisible case $n=bq$ has $\mu=K+r(q-1)$, and
+Theorem~\ref{thm:frames} describes the optimal component tensors.
+We give additional exact ranges in Section~\ref{sec:round}.
+We do not claim an exact answer for all remaining parameters.
+
+The earlier estimate in \cite{eval} bounded the limiting ratios
+between the golden ratio and two and treated one letter exactly.
+Here we work with the same prescribed scalar rows. We make no
+claim about an unrestricted subrank formula. The proof uses
+classical polynomial interpolation and reduced bases
+\cite{forney}. For related perspectives on multiplication
+algorithms and coordinatewise products see \cite{rand,mz}.
+The distinction here is between constraints imposed on a common
+set of samples and the weaker constraints that can be assigned
+to different modes without sharing a point. No priority claim
+is made.
+
+\section{A polynomial model with one output at a time}
+Identify each covector space with $\F^n$ in the specified basis.
+Write $\theta_u(z)$ for the Lagrange basis at the samples, so
+$\theta_u(t_v)=\mathbf 1_{u=v}$. We reserve $c$ for the remainder
+of $n$ modulo $b$. For $n<b$ put $c=n$.
+In a realization let $T_{u,h}$ be the $r$-linear form obtained
+from component $u$ on the radical slots at output $h$, with the
+first $a$ factors replaced by units. Only the scalar parts at those
+first slots matter, since the last $r$ are already radical. The
+last inputs can be read modulo $J_u^2$.
+
+\begin{proposition}\label{prop:model}
+Realization requires $m\ge K$. For $m\ge K$, possible top tensors
+are precisely
+\begin{equation}\label{eq:tops}
+ T_{u,h}=\theta_u(x_h)M_h(t_u),
+ \qquad \deg M_h\le e:=m-K,\quad
+ M_h(x_h)=\epsilon_h^{\otimes r},
+\end{equation}
+where $M_h(z)$ are polynomial tensors and, for every input
+mode $j$ among the last $r$ and sample $u$, the mode-$j$ column
+spaces of $M_h(t_u)$ together span a space $E_{ju}$ of dimension
+at most $b$. The factors may always be taken to be free associative
+algebras on $b$ letters truncated beyond length $r$.
+\end{proposition}
+\begin{proof}
+The products of the first $a$ scalar inputs span the polynomials of
+degree at most $D$: split every monomial into $a$ factors of degrees
+at most $n-1$. Thus the conditions at output $h$ are
+\[
+ \sum_u f(t_u)T_{u,h}=f(x_h)\epsilon_h^{\otimes r}
+ \quad(\deg f\le D).
+\]
+If $m\le D$, use the sample vanishing polynomial for a contradiction.
+Otherwise interpolate the values $T_{u,h}/\theta_u(x_h)$ by a
+polynomial tensor $M_h$ of degree at most $m-1$.
+The constant test gives the target value. Inductively for
+$i=1,\ldots,D$ suppose $\deg M_h\le m-i$. The interpolant of
+$z^i M_h(z)$ at the samples agrees with it also at $x_h$ by
+the $i$th monomial test. The difference has degree at most $m$
+and $m+1$ distinct roots, so is zero. Thus $\deg M_h\le m-i-1$.
+Conversely the degree bound in \eqref{eq:tops} makes interpolation
+exact for $fM_h$.
+
+A mode column space means the span of the vectors in that
+mode obtained by contracting all the others. At each sample
+the common space bound follows by factoring through the input
+map to $B_u$. Conversely take a basis of each $E_{ju}$ as
+the letter coordinates of the corresponding radical input,
+padding by zeros. Every $T_{u,h}$ lies in the tensor product of
+these spaces, by applying projections in each mode. The free
+factor reads its coefficient array on words of length $r$, in
+the original order, with a separate linear readout per output.
+\end{proof}
+
+\section{Assigning a sample to at most one mode}
+Write $R=\F[z]$. Give mode $j$ a set $A_j$ of $L_j$ samples, the
+sets being pairwise disjoint. They need not exhaust the samples.
+Use the full-rank submodule
+\[
+ H_j=\{v\in R^n:v(t_u)\in E_{ju}\text{ for }u\in A_j\}.
+\]
+It contains $\prod_{u\in A_j}(z-t_u)R^n$. Choose a basis
+$u_{ji}$ with independent leading coefficient vectors, of sorted
+degrees $d_{j1}\le\cdots\le d_{jn}$. Such a basis exists over the
+polynomial principal ideal domain: for a dependence among leading
+vectors, replace a participating column of maximum degree by
+the corresponding combination with degrees aligned by monomials.
+The pivot coefficient is a nonzero constant, so the operation is
+invertible and decreases the sum of degrees.
+
+\begin{lemma}\label{lem:split}
+Each $M_h$ lies in $\bigotimes_{j=1}^r H_j$ over $R$.
+Write $w_j(h)$ for the greatest degree among basis columns used
+with nonzero coefficient to express $\epsilon_h$ at $x_h$ in
+the specialized basis of $H_j$. Then
+\begin{equation}\label{eq:weight}
+ \sum_j w_j(h)\le m-K.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For one mode, each column polynomial satisfies the assigned
+conditions and so belongs to $H_j$. Express $M_h$ in the tensor
+product of all the chosen bases, initially over $\F(z)$.
+The inverse basis matrix at mode $j$ can have poles only at
+points assigned to $j$, because multiplying it by the product
+of the assigned linear factors gives a polynomial matrix.
+At any possible pole, apply the inverse in its assigned mode
+first; that operation is polynomial on $M_h$ by the single-mode
+observation. The other inverses are regular there. Thus the full
+coefficient array is polynomial. In particular this argument
+does not infer tensor-product membership from simultaneous
+conditions at the same prime.
+
+All bases specialize invertibly at the target nodes.
+At $x_h$ the core array is the pure product of the corresponding
+coordinate vectors of $\epsilon_h$. Choose in each mode a largest
+degree index with nonzero coordinate. The resulting core entry
+is nonzero at $x_h$. Independence of leading coefficient vectors
+in each mode gives independence of their tensor products.
+Consequently no top-degree cancellation between distinct basis
+tuples is possible. Since the core entries have nonnegative
+degree when nonzero, \eqref{eq:weight} follows.
+\end{proof}
+
+\section{The truncated deficit}
+Suppress $j$, write $L=L_j$, and put $g(L)=\lfloor(L+1)^2/4\rfloor$.
+For $t\ge0$ let $s$ be the number of basis columns of degree at
+most $t$.
+\begin{lemma}\label{lem:prefix}
+For every integer $t\ge0$,
+\[
+ \#\{h:w(h)\le t\}
+ \ \le\ \sum_{i=1}^s(d_i+1)-L(s-b)_+ .
+\]
+\end{lemma}
+\begin{proof}
+The case $s=0$ is immediate. Saturate the span of the first
+$s$ columns, that is, intersect their $\F(z)$-span with $R^n$.
+This gives a rank-$s$ direct summand because its quotient is
+torsion-free. Take a reduced basis of this summand, of degrees
+$\delta_i$. The original $s$ columns equal the new basis times
+a square polynomial matrix $B_0$ of nonzero determinant.
+The wedge of the original columns has degree $\sum_{i\le s}d_i$
+and the new wedge has degree $\sum_i\delta_i$ by leading
+independence. The difference is $\deg\det B_0$.
+At each assigned point the original columns have rank at most
+$b$, while the new basis specializes injectively by the summand
+property. Thus $\det B_0$ vanishes there to order at least
+$(s-b)_+$, as is seen by constant column operations making that
+many columns vanish at the point.
+Each target axis counted on the left is in the span over $\F$
+of the coefficient vectors of the new columns. Their number is
+at most $\sum_i(\delta_i+1)$, proving the estimate.
+\end{proof}
+
+For $0\le t<L$, the contribution of every index after the first
+$b$ is nonpositive in this estimate. Summing these thresholds
+gives
+\begin{equation}\label{eq:deficit}
+ \sum_h (L-w(h))_+
+ \le\sum_{i=1}^{\min(b,n)} (d_i+1)(L-d_i)_+
+ \le b\,g(L).
+\end{equation}
+The last step maximizes an integer product of two nonnegative
+integers with sum $L+1$ when $d_i\le L$.
+This positive-part inequality is important: some targets can use
+columns whose degrees are as large as the entire assigned sample
+count.
+
+Summing across modes and using \eqref{eq:weight}, we conclude for
+\emph{any} nonnegative integral allocation $L_1,\ldots,L_r$ with
+$M=\sum L_j\le m$ that
+\begin{equation}\label{eq:master}
+ nK\ \le\ n(m-M)+b\sum_j g(L_j).
+\end{equation}
+Indeed each label contributes at least $M-(m-K)$ to the sum of
+the positive parts.
+
+\section{Balancing and rotating}\label{sec:round}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Use $M=m$ and make the $L_j$ differ by at most one.
+For integers $L\ge0$,
+\[
+ g(L)=\max_{p\in\mathbb Z_{\ge1}}\{p(L+1)-p^2\},
+\]
+with $p$ optimal on $2p-2\le L\le2p$. Consecutive integers have
+a common maximizer. For such a common $p$ we obtain
+\[
+ nK\le b[p(m+r)-rp^2],\qquad
+ m\ge r(p-1)+\frac{nK}{bp}.
+\]
+This uses one active branch, not all branches at once.
+The last lower bound minus $B$ equals
+\[
+ \frac{(bp-n)\big(a(bp-n)+a-1\big)}{bp}.
+\]
+It is nonnegative for every positive integer $p$ and strictly
+positive when $bp\ne n$. Integrality proves the lower estimate.
+
+For $n\le b$ use one letter per label, with the label coordinate
+multiplying its letter in every radical slot, and interpolate the
+first $a$ slots at each target using $K$ samples. Now let $n\ge b$.
+At each of the $r$ radical slots independently partition the
+labels into $c$ groups of size $q+1$ and $b-c$ of size $q$.
+For the large groups use the next $c(q+1)$ labels in a cyclic
+repetition of all $n$ labels, continuing from the previous slot.
+These are distinct within each slot. The remaining labels fill
+the small groups. Each label occurs in a large group at most
+$\lceil rc(q+1)/n\rceil$ times.
+
+At radical slot $j$ and sample $t_u$, use one letter for each
+group, multiplied by the evaluation at $t_u$ of the Lagrange
+interpolant on that group of the input coordinates. Use pure
+scalars at the first $a$ slots. For target $h$, read the word
+listing its group letter in each radical slot in order. Its
+coefficient is an evaluation of a polynomial of degree at most
+\[
+ D+r(q-1)+\lceil rc(q+1)/n\rceil=U-1 .
+\]
+Indeed a group of size $v$ contributes degree at most $v-1$.
+At $x_h$ each interpolated factor recovers its own input's
+$h$-coordinate. Interpolate this coefficient from $U$ samples.
+Unlike a fixed grouping, the word need not be a power of one
+letter. This proves the upper estimate. The exact and limiting
+claims follow from \eqref{eq:bounds} since $c(b-c)\le b^2/4$.
+\end{proof}
+
+\begin{corollary}\label{cor:more}
+For $n\ge b$, if $nK\ge brq(q+1)$ then $\mu=U$.
+For $b\le n<2b$, if $nK\le 2br$ then
+$\mu=\lceil nK/b\rceil$.
+\end{corollary}
+\begin{proof}
+If $m<2qr$, a balanced full allocation has
+$\sum_j g(L_j)<r g(2q)$ by strict increase. Thus under the first
+hypothesis $m\ge2qr$. Set $L_j=2q$ for all modes, leaving excess
+samples unassigned in \eqref{eq:master}. This gives
+\[
+ m\ge K+2qr-\frac{brq(q+1)}{n}
+ =K+r(q-1)+\frac{rc(q+1)}{n},
+\]
+whose ceiling is $U$.
+In the second case $m\le2r$ would imply $nK\le bm$, as $g(L)=L$
+for $L=0,1,2$. A larger $m$ also satisfies the required bound.
+At $m=\lceil nK/b\rceil\ge K$ assign each label $K$ distinct
+samples in consecutive groups from a cyclic repetition of the
+sample list. Each sample receives at most $b$ labels. Give those
+labels distinct letters within the sample and use their coordinates
+as letter coefficients in every radical slot. Interpolate each
+label's scalar product on its assigned samples, reading the
+corresponding pure power. This realizes the bound.
+\end{proof}
+
+For example $a=4,b=3,n=7$ still gives the interval $42\le\mu\le43$
+by Theorem~\ref{thm:main}. The extra corollary does not close it.
+
+\section{Optimal tensors when $b$ divides $n$}
+Write $v_q(z)=(1,z,\ldots,z^{q-1})^{\mathsf T}$ and identify
+the target coordinate axes with the standard basis of $\F^n$.
+\begin{theorem}\label{thm:frames}
+Suppose $n=bq$ and $m=K+r(q-1)$. The following construction gives
+exactly all possible top tensors in \eqref{eq:tops}.
+For each mode $j$ choose $y_{jh}\in\F^b$ for $h=1,\ldots,n$
+such that the matrix with columns $v_q(x_h)\otimes y_{jh}$ is
+invertible. Let $G_j$ be its inverse. Then
+\[
+ M_h(z)=\bigotimes_{j=1}^r
+         G_j\big(v_q(z)\otimes y_{jh}\big).
+\]
+Different frame choices may give the same tensors. No claim of
+uniqueness of the original algebra maps is intended.
+\end{theorem}
+\begin{proof}
+The formula has degree at most $r(q-1)$ and the right values
+at the targets. Each sample mode is contained in the image of
+$G_j(v_q(t_u)\otimes I_b)$, so Proposition~\ref{prop:model}
+gives sufficiency. Such choices exist, for instance by assigning
+a different basis vector to each of $b$ disjoint groups of
+$q$ targets, constant within each group, using the Vandermonde determinant.
+If $q=1$, the $M_h$ are constant and the formula is immediate.
+If $b=1$, the formula follows from \cite[Theorem~5.1]{eval}:
+in each input mode the normalized factor is a diagonal rescaling
+of $\lambda(z)=(\lambda_i(z))_i$, divided by its $h$th scaling
+factor. These are precisely the displayed frames with $y_{jh}$
+the reciprocal of the corresponding scaling factor. We prove
+the remaining case $b,q\ge2$.
+
+\paragraph{All small sample sets force a frame.}
+We have $m=r(2q-2)+r-a+1$. For a fixed mode we may assign
+\emph{any} set of $L=2q-1$ or $2q$ samples and distribute the
+rest so that every length belongs to $[2q-2,2q]$ and $M=m$.
+Indeed the total excess over the lower endpoint is $r-a+1$,
+between $2$ and $r$. For all these allocations $p=q$ is active
+at every mode. Substituting in \eqref{eq:master} gives equality
+since $b[q(m+r)-rq^2]=nK$. Thus each mode attains equality in
+\eqref{eq:deficit}, including every threshold bound summed there.
+
+In the fixed mode each of the first $b$ degrees must maximize
+$(d+1)(L-d)_+$. For $L=2q-1$ this forces $d=q-1$. For $L=2q$
+the choices are $q-1,q$, but the threshold $t=L-1$ gives equality
+of an axis count at most $n$ with the sum of $d_i+1$ for these
+$b$ columns, excluding any degree $q$. The threshold $t=q-1$
+therefore includes all $n$ axes. There is no further basis column
+of degree at most $q-1$: by Lemma~\ref{lem:prefix} each such extra
+column would contribute at most $q-L<0$ beyond the first $b$.
+
+Consequently the polynomial vectors of degree at most $q-1$
+satisfying this sample set form a vector space of dimension $b$,
+spanned by the first $b$ columns over $\F$. Indeed leading
+independence makes the degree of any polynomial combination the
+maximum of the contributing degrees, including coefficient degrees.
+The $bq$ coefficient vectors of these $b$ columns span all $n$
+axes by the target test, so they form a basis.
+
+\paragraph{Gluing and recovery.}
+Two sets of $2q-1$ samples differing in one element have union of
+size $2q$. The spaces just found for these three sets coincide by
+inclusion and dimension. Single exchanges connect all such sets;
+hence there is one common space of polynomials for all samples
+at this mode. Choosing its basis gives a matrix
+$U_j(z)=G_j(v_q(z)\otimes I_b)$ with $G_j$ invertible, by the
+coefficient-vector conclusion. At each sample $U_j(t_u)$ has
+rank $b$ and its image equals $E_{ju}$.
+
+Apply $G_j^{-1}$ to mode $j$ of every $M_h$. At each sample the
+resulting $q$ successive blocks obey the recurrence that each block
+after the first is $z$ times the previous one. These identities hold
+polynomially because each difference has degree at most
+$e+1<m$ ($K\ge2$). Applying the inverses in all modes preserves
+each recurrence. Thus the transformed tensor is determined by its
+all-first-block subarray, and its all-last-block subarray equals
+$z^{r(q-1)}$ times that first subarray. Since $e=r(q-1)$, the
+first subarray is constant.
+At $x_h$ the transformed tensor is the nonzero pure tensor with
+factors $G_j^{-1}\epsilon_h$. Each of those factors must lie in
+$v_q(x_h)\otimes\F^b$ by the recurrences, so write it as
+$v_q(x_h)\otimes y_{jh}$. The first subarray is therefore
+$\bigotimes_j y_{jh}$. Undoing the inverses proves the formula
+and the required column identities.
+\end{proof}
+
+\paragraph{Scope of verification.}
+Lean checks selected counting and rounding implications with
+explicit polynomial inputs. Finite tests cover module dimensions,
+rotations and frames in bounded cases. The polynomial module
+and general rigidity arguments remain written proofs.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{eval} \href{https://github.com/JA20261201/MATH/tree/0f8ef0967bc9b56df1da428844c0427b7b608f9f/publications/2027-01-02/tensors/EvaluationRigidity}{Interpolation beyond scalar support packing for ordered multiplication}, research manuscript (2027).
+\bibitem{forney} G. D. Forney, Jr.,
+\href{https://epubs.siam.org/doi/10.1137/0313029}{Minimal bases of rational vector spaces, with applications to multivariable linear systems}, SIAM J. Control (1975).
+\bibitem{mz} D. Mirandola and G. Z\'emor,
+\href{https://arxiv.org/abs/1501.06419}{Critical pairs for the Product Singleton Bound}, arXiv:1501.06419.
+\bibitem{rand} H. Randriambololona,
+\href{https://arxiv.org/abs/1912.06627}{The quadratic hull of a code and the geometric view on multiplication algorithms}, arXiv:1912.06627.
+\end{thebibliography}
+\end{document}

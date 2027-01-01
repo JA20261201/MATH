@@ -10,6 +10,8 @@
 
 ### 已复核 · Checked
 
+- [互不重叠的样本约束 / Disjoint sample constraints](publications/2027-01-02/tensors/DisjointSamples/README.md)：在有足够互异节点的指定拉格朗日模型中，最少样本数与标量插值门槛的比值由前稿的上下界收紧为极限 2。给出最终精确公式，以及标签数能被 b 整除时的最优张量分类。部分有限情形仍未解决。30 项 Lean 声明和三份有限复算覆盖部分步骤。
+
 - [插值与逐标签支撑分配 / Interpolation beyond scalar support packing](publications/2027-01-02/tensors/EvaluationRigidity/README.md)：在具有足够不同节点的指定求值模型中，逐标签分配的名额需求与可实现容量之比可以无界。b=1 时最少样本数为 2a(n−1)+1，并分类取等时的最高次分量张量。一般 b 下给出多项式判据和样本数界。25 项 Lean 声明及两份有限验算不代表完整形式化。
 
 - [不可替代分量的容量上界 / Ordered transfer and capacity](publications/2027-01-02/verification/lean-11/README.md)：Lean 已在有序乘积坐标模型中证明容量定理。由实际行张成条件和对角展开推出，在给定条件下 b+1 个标签中必有一个可省去指定分量。49 项声明含前稿 4 项，非全文或外部抽象代数库的形式化。

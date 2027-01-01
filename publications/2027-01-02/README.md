@@ -16,6 +16,10 @@
 
 ## 有序乘法张量 · Ordered multiplication tensors
 
+**[互不重叠的样本约束与精确渐近式 / Disjoint sample constraints and sharp asymptotics](tensors/DisjointSamples/DisjointSamples.pdf)** · 6 页 · [TeX](tensors/DisjointSamples/DisjointSamples.tex) · [范围与命令](tensors/DisjointSamples/README.md) · [Lean](tensors/DisjointSamples/manifest.json) · [模检验](tensors/DisjointSamples/check_modules.py) · [轮换](tensors/DisjointSamples/check_rotations.py) · [框架](tensors/DisjointSamples/check_frames.py)
+
+指定求值模型最少样本数与标量门槛之比趋于 2。固定 a、b 后给出所有充分大 n 的精确值；b 整除 n 时分类最优最高次张量。
+
 **[插值如何突破逐标签分配 / Interpolation beyond scalar support packing](tensors/EvaluationRigidity/EvaluationRigidity.pdf)** · 6 页 · [TeX](tensors/EvaluationRigidity/EvaluationRigidity.tex) · [范围与命令](tensors/EvaluationRigidity/README.md) · [Lean](tensors/EvaluationRigidity/manifest.json) · [构造检验](tensors/EvaluationRigidity/check_interpolation.py) · [刚性复算](tensors/EvaluationRigidity/check_rigidity.py)
 
 指定拉格朗日标量行时，单字母情形得到精确最少样本数及取等分类。一般参数给出多项式张量判据和样本数界。
