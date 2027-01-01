@@ -13,6 +13,10 @@
 
 ## Lean 形式化 · Selected formal proofs
 
+**[第五批：任意大小的有序词构造 / Ordered-word certificate](verification/lean-05/README.md)**
+
+[合并证明](verification/lean-05/OrderedDegeneration.lean) · [版本](verification/lean-05/manifest.json) · [复验](verification/lean-05/verify.py) · [预期输出](verification/lean-05/expected.txt)。从实际四标签初始表推导任意字母数、任意正块长的单因子系数判据。
+
 **[第四批：四篇预印本的局部证明 / Four preprints](verification/lean-04/README.md)**
 
 [有限指标转移](verification/lean-04/CoarseTransfer.lean) · [秩二障碍](verification/lean-04/RankTwo.lean) · [混合秩稳定性](verification/lean-04/MixedStability.lean) · 有序词：[起点](verification/lean-04/WordSeed.lean)、[扩充](verification/lean-04/AlphabetStep.lean)、[拉伸](verification/lean-04/OrderedWords.lean)

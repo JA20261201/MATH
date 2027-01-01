@@ -10,6 +10,8 @@
 
 ### 已复核 · Checked
 
+- [从实际字母表到对角系数 / Ordered-word certificate](publications/2027-01-02/verification/lean-05/README.md)：对照 Hexagon 2612.13386v1 的 §4.1–4.3，Lean 已连通四标签起点、扩张、任意正整数拉伸、实际截断基词乘法和归一化。任意合法输入产生的非零项指数非负，恰在对角线上为零。已核验 72 项指定声明；不是整个几何边界子秩定理的形式化。
+
 - [仿射曲线的行列式判据 / Prescribed block ranks](publications/2027-01-02/geometry/DeterminantWindows/README.md)：任意秩向量丛上的分块生成判据包括奇异参数曲线。嵌入维数至多 2 时理想幂足够，从 3 起五阶截断即可给出反例。允许整体改选同一向量丛后，局部行列式条件可被共同幂吸收。Lean 检查双对角展开、五阶系数推导与离散最优性；整体几何证明未形式化。
 
 - [第四批 Lean 证明 / Four preprints](publications/2027-01-02/verification/lean-04/README.md)：核对 2612.13377、13379、13382、13386 的 Hexagon v1 源稿，补上转移数组的群运算与回路条件、秩二修正、公共补空间计数以及有序词的起点和一般成本推导。六个模块、69 项指定声明。两批共十篇预印本现均有局部 Lean 证明，未宣称全文验证或平台认证变更。
