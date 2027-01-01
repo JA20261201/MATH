@@ -16,6 +16,10 @@
 
 ## 有序乘法张量 · Ordered multiplication tensors
 
+**[不可替代的标量积与容量判据 / Indispensable scalar products in ordered multiplication](tensors/IndispensableProducts/OneGate.pdf)** · 5 页 · [TeX](tensors/IndispensableProducts/OneGate.tex) · [范围与命令](tensors/IndispensableProducts/README.md) · [Lean](tensors/IndispensableProducts/manifest.json) · [支撑检验](tensors/IndispensableProducts/check_supports.py) · [标记反例](tensors/IndispensableProducts/check_markers.py)
+
+在命中数、坐标张成和不可替代支撑假设下，截断自由词上的实现等价于容量条件。任意域上构造缺少张成条件时的反例。
+
 **[混合标量的分离判据与反例 / Separating mixed scalar rows in ordered multiplication](tensors/ScalarJetSeparation/ScalarJetSeparation.pdf)** · 6 页 · [TeX](tensors/ScalarJetSeparation/ScalarJetSeparation.tex) · [范围与命令](tensors/ScalarJetSeparation/README.md) · [Lean](tensors/ScalarJetSeparation/manifest.json) · [分离检验](tensors/ScalarJetSeparation/check_jets.py) · [反例复算](tensors/ScalarJetSeparation/check_boundary.py)
 
 给出一类混合标量表的实现判据。对所有 a,b≥3，在任意域上构造反例，说明仅凭全部命中位置的一阶分离无法推出局部容量界。

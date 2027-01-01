@@ -1,0 +1,328 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\VecCat}{\mathrm{Vec}}
+\newcommand{\RefCat}{\mathrm{Ref}}
+\newtheorem{setup}[theorem]{Setup}
+\theoremstyle{definition}
+\newtheorem{exampleblock}[theorem]{Example}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\A}{\mathbb A}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathrm Q}
+\newcommand{\Qb}{\underline{\mathrm Q}_{\rm geom}}
+\newcommand{\codim}{\operatorname{codim}}
+\title{Indispensable scalar products in ordered multiplication:\\a capacity criterion and a missing hypothesis}
+\author{}
+\date{January 2, 2027\\\small AI-generated mathematical manuscript; independently AI-checked, not human peer-reviewed}
+\begin{document}
+\maketitle
+\begin{abstract}
+For diagonal restrictions of ordered multiplication we study the
+components that are indispensable in the scalar tensor expansion of
+a label. Under a condition on the scalar row spans, at most $b$
+threshold labels can require the same component of tangent dimension
+at most $b$. A rank count first forces a partition of the input
+positions, then permits a transfer of entire ordered radical lists.
+We obtain an exact realization criterion when the indispensable
+columns already span each target. The span condition on the input
+slots cannot simply be dropped: over every field we construct
+examples using periodic letters and marked deletions in which
+$b+1$ labels admit isolating inputs through the same component.
+\end{abstract}
+
+\section{Scalar data}
+Fix positive integers $a,b,m$, put $q=b+1$, $r=ab$, $k=qa$, and let
+\[
+ A=\prod_{c=1}^m A_c,\quad A_c=\F 1_c\oplus J_c,\quad
+ J_c^{r+1}=0,\qquad B_c=J_c/J_c^2,\quad \dim B_c\le b.
+\]
+Here $\F$ is any field; the factors are finite-dimensional associative
+unital algebras with two-sided ideals $J_c$. Write $T$ for ordered
+$k$-input multiplication with an additional output mode.
+Ordinary subrank $\Q_\F(T)$ is the largest width $n$ with linear
+maps $X_j:\F^n\to A$ and $L_h:A\to\F$ satisfying
+\begin{equation}\label{eq:restriction}
+ L_h(X_1(x_1)\cdots X_k(x_k))=\prod_{j=1}^k x_j(h)
+ \qquad (h\in[n],\ x_j\in\F^n).
+\end{equation}
+
+Write $V=\F^n$, and let $\epsilon_h$ denote the coordinate covectors.
+We prescribe the scalar rows $s_{ic}\in V^*$ of $X_i$ in $A_c$,
+without restricting their supports. Put
+\[
+ S_i=\Span\{s_{ic}:1\le c\le m\},\quad U_i=\bigcap_c\ker s_{ic},\qquad
+ I_h=\{i:\epsilon_h\in S_i\}.
+\]
+A hit is a member of $I_h$. Off $I_h$ one can choose $x_i\in U_i$
+with $\epsilon_h(x_i)=1$, by separation. Using these inputs and
+$e_h$ at hits in \eqref{eq:restriction} gives $|I_h|\ge a$:
+$r+1$ radical positions kill every component, even when interspersed
+with arbitrary factors. A label is \emph{tight} if $|I_h|=a$.
+
+For a tight label $h$ put, in increasing slot order,
+\[
+ p_h=\bigotimes_{i\in I_h}\epsilon_h,\qquad
+ w_{hc}=\bigotimes_{i\in I_h}s_{ic},\qquad
+ C_h=\{c:p_h\notin\Span\{w_{hd}:d\ne c\}\}.
+\]
+In any realization $p_h$ is in the span of all $w_{hc}$. Indeed,
+fix the normalized joint radical inputs at the $r$ non-hits and
+vary the remaining inputs. Only scalar parts at hits contribute;
+readout $h$ gives the stated linear combination. Thus $C_h$ consists
+exactly of the components needed in every such representation.
+Membership means there is a linear test $F$ with
+$F(p_h)=1$ and $F(w_{hd})=0$ for all $d\ne c$.
+
+A useful special case is a \emph{gate}: at one hit $i$ an input
+$x$ has $x(h)=1$, $s_{ic}(x)\ne0$, and $s_{id}(x)=0$ for $d\ne c$.
+Evaluation there and at $e_h$ at the other hits shows $c\in C_h$.
+The general linear test need not be a single input tuple.
+
+Say a set $G$ of labels is clean if for all $j$
+\begin{equation}\label{eq:clean}
+ S_j\cap\Span\{\epsilon_h:h\in G\}
+ =\Span\{\epsilon_h:h\in G,\ j\in I_h\}.
+\end{equation}
+Equivalently, the coordinates of labels in $G$ not hit at $j$
+restrict to independent forms on $U_j$, whose annihilator is $S_j$.
+In particular all subsets are clean if each $S_j$ is spanned by
+coordinate covectors.
+
+\begin{theorem}\label{thm:capacity}
+In any realization, if a clean set $G$ of tight labels has a common
+indispensable component, then $|G|\le b$. In particular when each
+$S_j$ is a coordinate span and all labels are tight,
+$\sum_h |C_h|\le mb$.
+\end{theorem}
+
+The scalar count goes back here to \cite{ju}. The prescribed
+single-coordinate criterion of \cite{pattern} uses a matching
+among owners, even when no individual owner is indispensable.
+The first-jet test of \cite{jets} requires vanishing on one-position
+variations of rival products but allows arbitrary scalar spans.
+Here we impose structure on the spans and need only vanishing on
+the rival products themselves. These results do not settle general
+ordinary subrank additivity. No priority claim is made.
+
+\section{Counting and transfer}
+\begin{proof}[Proof of Theorem~\ref{thm:capacity}]
+Suppose there are $q=b+1$ such labels for component $c$, restricting
+$G$ to that size. Condition \eqref{eq:clean} passes to subsets.
+For each $h\in G$ fix a test $F_h$ as above for $c$. Use arbitrary
+joint radical inputs $x_j\in U_j$ outside $I_h$, and contract the
+remaining slots with $F_h$. This means a finite linear combination
+of input tuples, by finite dimensionality. Only the scalar parts
+at hits can matter, and every rival component is killed. Thus
+\begin{equation}\label{eq:reduced}
+ \prod_{j\notin I_h} x_j(h)
+ =F_h(w_{hc})\, L_{h,c}\left(
+       \prod_{j\notin I_h}^{\longrightarrow} R_j x_j\right),
+ \qquad R_j:U_j\to B_c,\quad R_jx=X_j(x)_c\bmod J_c^2,
+\end{equation}
+where $L_{h,c}$ restricts $L_h$ to factor $c$. The ordered product
+of $r$ classes means the product of any lifts in $J_c$; one extra
+radical degree gives zero. In particular $F_h(w_{hc})\ne0$ by
+normalizing the non-hits.
+
+Let $t_j$ count members of $G$ hit at $j$. Whenever $j\notin I_h$,
+vary just $x_j$ in \eqref{eq:reduced}, normalizing all other
+non-hits. The coordinate $x_j(h)$ factors linearly through $R_j$.
+These $q-t_j$ coordinates are independent on $U_j$ by cleanliness.
+Consequently
+\[
+ q-t_j\le\rk R_j\le b=q-1,\qquad
+ \sum_j t_j=qa=k.
+\]
+Every slot is hit at least once, hence exactly once. All $R_j$
+are onto, and the $q$ hit sets partition the slots.
+
+Choose two different labels $h,g\in G$. Use a normalized test
+for $h$, and record the $r$ ordered radical classes in
+\eqref{eq:reduced}. For the test $F_g$ choose joint radical inputs
+off $I_g$ realizing precisely this list in order, by surjectivity
+at every slot. Read \emph{coordinate $h$} on this second test.
+The result is zero because the slots in $I_h$ are now joint radical
+positions, where $x_j(h)=0$. On the other hand only $c$ contributes,
+giving the same nonzero number as for $h$ up to the ratio
+$F_g(w_{gc})/F_h(w_{hc})$. This contradiction proves the claim;
+summing over components gives the stated consequence.
+\end{proof}
+In fact the independence assumption in this proof is used only at
+positions with $t_j\le1$: first exclude zero hits, then apply the
+count. No basis change between the two ordered products is needed.
+
+\section{A criterion for mixed tables}
+\begin{theorem}\label{thm:criterion}
+Suppose every label is tight, every $S_j$ is a coordinate span,
+and
+\begin{equation}\label{eq:support}
+ p_h\in\Span\{w_{hc}:c\in C_h\}\qquad\text{for every }h.
+\end{equation}
+The table is realizable for some factors as above if and only if
+each component belongs to at most $b$ of the sets $C_h$.
+In the positive case it is realizable on free associative factors
+on $b$ letters truncated beyond length $r$.
+\end{theorem}
+\begin{proof}
+Necessity follows from Theorem~\ref{thm:capacity}.
+Choose coefficients $\alpha_{hc}$ in \eqref{eq:support}. In each
+component assign distinct letters to the labels using it. Keep
+every scalar row, and for $c\in C_h$ add the assigned letter
+multiplied by $x(h)$ to the radical part at each slot outside $I_h$.
+Sum all these assigned terms. In component $c$ the coefficient of
+the pure $r$th power of this letter is
+\[
+ \left(\prod_{j\notin I_h}x_j(h)\right)
+ \prod_{i\in I_h}s_{ic}(x_i),
+\]
+since only the $r$ non-hit slots can supply the letter.
+Weighting these coefficients by $\alpha_{hc}$ and summing over
+$c\in C_h$ gives \eqref{eq:restriction}. This construction also
+works for any chosen representing supports of capacity $b$ without
+the coordinate-span or indispensability assumptions.
+\end{proof}
+
+Condition \eqref{eq:support} includes linearly independent
+nonzero product columns spanning the target. If the target is
+outside the span of all columns, realization is impossible.
+When representations exist but \eqref{eq:support} fails,
+the capacity test alone is not asserted to decide feasibility.
+
+\begin{corollary}\label{cor:pivot}
+Keep tightness and coordinate spans. Suppose for each $h$ one
+can choose a hit $i$ such that $\epsilon_h$ is a linear combination
+of rows $s_{ic}$ each outside the span of all other rows at that
+slot. Let $P_h$ be the support of that combination. Realizability
+on the free factors is equivalent to:
+\begin{enumerate}
+\item each $c\in P_h$ has nonzero multiples of $\epsilon_h$
+at all other hits of $h$;
+\item each component occurs in at most $b$ sets $P_h$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+For $c\in P_h$, isolate its pivot row by an input pairing to one
+there and zero at the other rows. The $h$-coordinate is the nonzero
+pivot coefficient, so rescaling gives a gate. Thus $P_h\subseteq C_h$.
+In a realization use this gate, joint radical normalized non-hits
+and $e_h$ at all other hits. Varying any one of those other hits
+preserves the isolation and proves (1). The capacity bound gives
+(2). Conversely (1) supplies a representation of $p_h$ on $P_h$:
+divide each pivot coefficient by the product of its other nonzero
+hit weights. The preceding construction applies.
+\end{proof}
+
+\section{What fails without clean spans}
+\begin{theorem}\label{thm:failure}
+For every field, $a\ge3$ and $b\ge a+1$, there is a restriction
+on a finite product of the truncated free factors with $q=b+1$
+tight labels, each admitting a gate through the same component.
+\end{theorem}
+\begin{proof}
+Use the correction principle of \cite{jets}, but protect a specific
+position in each block rather than bounding the number of own-block
+rows. Index positions and labels from zero. Partition the $k$
+positions into consecutive blocks $I_l$ of size $a$ and mark the
+interior position $la+1$ of each. Denote the set of markers by $M$.
+Use a periodic sequence of letters $v_i=z_{i\bmod(a+1)}$ from
+the $b$ available letters, and let $W(J)$ be the word obtained by
+deleting an $a$-set $J$. Write $W_h=W(I_h)$.
+
+\paragraph{The marked deletion bound.}
+For $J\ne I_h$,
+\begin{equation}\label{eq:distance}
+ \operatorname{dist}_{\rm Ham}(W(J),W_h)\ge |J\cap M|.
+\end{equation}
+Indices aligned in the two surviving lists differ by at most $a$,
+since each list deletes just $a$ entries. Different aligned indices
+therefore give different letters. Every index in $J\setminus I_h$
+survives in $W_h$ and gives one mismatch. This suffices unless
+$J$ contains the marker of $I_h$ and all indices of
+$J\setminus I_h$ are markers. In this last case choose such an
+outside marker (one exists), and take its immediate neighbor
+towards $I_h$. That neighbor is still outside $I_h$ and is an
+unmarked survivor in both words. If to the left of $I_h$, it has
+more deletions before it in $J$ than in $I_h$; if to the right it
+has more deletions after it. Thus its position changes, providing
+the extra mismatch. In particular the centers $W_h$ are distinct.
+
+\paragraph{Main term.}
+At slot $i$ in block $l$ use scalar $\epsilon_l$ and a degree-one
+map $R_i$ killing $e_l$, mapping the complementary coordinate space
+isomorphically onto the letter space and taking
+$u_l=\sum_{h\ne l}e_h$ to $v_i$. This is possible by basis extension.
+The main readout for $h$ is the coefficient of $W_h$.
+Expand each input covector space in the basis consisting of
+$\epsilon_l$ and the $b$ letter coordinates of $R_i$. All but the
+$v_i$-coordinate among these letter covectors vanish on $u_l$.
+
+Write $Y_h$ for the main contribution and $\Delta_h$ for the desired
+diagonal. Split the expansion of $\Delta_h-Y_h$ by the positions
+$J$ using the scalar basis vector of the corresponding block.
+Only $|J|=a$ occurs: $Y_h$ is read in degree $r$ and $\Delta_h$
+uses exactly $I_h$. At $J\ne I_h$, the only possible term comes
+from $Y_h$, with letter coordinates prescribed by $W_h$ in order.
+It has at least $|J\cap M|$ off-baseline letter coordinates
+(those different from $v_i$) by \eqref{eq:distance}.
+At $J=I_h$ the baseline coefficient cancels: evaluating at $e_h$
+there and $u_l$ at each other slot gives one for both outputs.
+Thus each remaining term has at least one off-baseline coordinate,
+again enough since $|I_h\cap M|=1$.
+
+\paragraph{Correction.}
+For each nonzero residual monomial and output, use one additional
+component. Assign its scalar positions to $J\setminus M$ and
+$|J\cap M|$ off-baseline letter coordinates of the monomial.
+This makes $a$ scalar positions. Use precisely their covectors
+as scalar rows, and at every other slot use the monomial covector
+times one fixed letter, with no scalar part. Reading the pure
+$r$th power with its signed residual coefficient corrects the
+monomial exactly.
+
+Every correction scalar at a slot of block $l$ annihilates $u_l$,
+so the only coordinate axis in the scalar span there is
+$\epsilon_l$, supplied by the main component. At the marker of
+block $l$ all correction scalars also annihilate $e_l$, since an
+own-block scalar is never assigned there. Therefore $e_l$ is a gate
+through the main component. The hit sets are exactly the stated
+blocks, proving the claim.
+\end{proof}
+
+This contradicts the common-component capacity bound without
+the span hypothesis, not an unrestricted direct-sum bound:
+the correction uses additional components.
+
+\paragraph{Verification scope.}
+The Lean files check selected incidence and marker counting steps
+under explicit hypotheses, and the finite program tests small
+instances of the correction. The full argument is a written proof.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{ju} A. Ju, \href{https://hexagonmath.org/2612.13386v1}{Symmetry, ordered words and arithmetic at scalar saturation of multiplication tensors}, Hexagon 2612.13386v1 (2026).
+\bibitem{pattern} \href{https://github.com/JA20261201/MATH/tree/f86906095948e36a1b2862254b88686d121bc41e/publications/2027-01-02/tensors/ScalarPatterns}{A Hall criterion for prescribed scalar patterns in ordered multiplication}, research manuscript (2027).
+\bibitem{jets} \href{https://github.com/JA20261201/MATH/tree/f4cfa578e71f9f1a2bebe8512518fdcdfd2f46df/publications/2027-01-02/tensors/ScalarJetSeparation}{Separating mixed scalar rows in ordered multiplication: a capacity criterion and its failure without deletion}, research manuscript (2027).
+\end{thebibliography}
+\end{document}

@@ -10,6 +10,8 @@
 
 ### 已复核 · Checked
 
+- [不可替代的标量积 / Indispensable scalar products](publications/2027-01-02/tensors/IndispensableProducts/README.md)：若每个标签恰命中 a 次、每个位置的标量行张成坐标空间，且不可替代的标量积足以表示各自目标，则容量 b 给出截断自由词上的精确实现判据。缺少张成条件时，a≥3、b≥a+1 有任意域反例，只否定局部容量界。14 项 Lean 声明与有限复算覆盖部分步骤。
+
 - [混合标量的分离判据与反例 / Separating mixed scalar rows](publications/2027-01-02/tensors/ScalarJetSeparation/README.md)：在规定的命中数与分离假设下，给出截断自由词的实现判据。任意域、a,b≥3 时，仅有全部命中位置的一阶分离，仍能让同一主分量承担 b+1 个标签。反例使用辅助分量，不是普通子秩非可加性的反例。23 项 Lean 声明和两个有限复算程序仅覆盖部分证明。
 
 - [给定标量表的 Hall 判据 / A Hall criterion for prescribed scalar patterns](publications/2027-01-02/tensors/ScalarPatterns/README.md)：有序 (b+1)a 输入乘法，在单标签标量、每个标签限于 a 个指定位置的模型中，任意重叠都允许。对截断自由词，存在对角限制当且仅当标签能匹配给完整读取它们的分量，每个分量至多 b 个。一般分裂局部情形在文中根基条件下有必要性。7 项 Lean 声明及有限域程序覆盖部分步骤。
