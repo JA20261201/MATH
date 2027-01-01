@@ -1,0 +1,302 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\VecCat}{\mathrm{Vec}}
+\newcommand{\RefCat}{\mathrm{Ref}}
+\newtheorem{setup}[theorem]{Setup}
+\theoremstyle{definition}
+\newtheorem{exampleblock}[theorem]{Example}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\A}{\mathbb A}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathrm Q}
+\newcommand{\Qb}{\underline{\mathrm Q}_{\rm geom}}
+\newcommand{\codim}{\operatorname{codim}}
+\title{A uniform gap for ordered multiplication\\via simultaneous scalar cancellation}
+\author{}
+\date{January 2, 2027\\\small AI-generated mathematical manuscript; independently AI-checked, not human peer-reviewed}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove a deficit of at least $m/6$ from the scalar upper bound
+$m(b+1)$ for ordinary subrank of ordered multiplication of $m$
+split local factors with tangent dimensions at most $b$,
+radical powers $J_c^{ab+1}=0$ and $(b+1)a$ inputs. The bound holds
+over every field, with an absolute constant independent of both
+the input scale $a$ and the number of generators $b$.
+We contract dense sets of scalar columns and apply independent
+representatives to impose simultaneous zero coordinates.
+The cost of exceptional labels is then paid from a single rank
+budget instead of charging the same rank loss to every incident label.
+\end{abstract}
+
+\section{A gap independent of the slot scale}
+Fix positive integers $a,b,m$, put $q=b+1$, $r=ab$, $k=qa$, and let
+\[
+ A=\prod_{c=1}^m A_c,\quad A_c=\F 1_c\oplus J_c,\quad
+ J_c^{r+1}=0,\qquad B_c=J_c/J_c^2,\quad \dim B_c\le b.
+\]
+Here $\F$ is any field; the factors are finite-dimensional associative
+unital algebras with two-sided ideals $J_c$. Write $T$ for ordered
+$k$-input multiplication with an additional output mode.
+Ordinary subrank $\Q_\F(T)$ is the largest width $n$ with linear
+maps $X_j:\F^n\to A$ and $L_h:A\to\F$ satisfying
+\begin{equation}\label{eq:restriction}
+ L_h(X_1(x_1)\cdots X_k(x_k))=\prod_{j=1}^k x_j(h)
+ \qquad (h\in[n],\ x_j\in\F^n).
+\end{equation}
+
+\begin{theorem}\label{thm:main}
+For any restriction \eqref{eq:restriction}, set $d=mq-n$. Then
+\[
+ m\le 6d,\qquad
+ m\le \left(1+\frac1q+\frac{2a}{a-3}\right)d\quad(a\ge 6).
+\]
+\end{theorem}
+
+For context, \cite{move} gives $d\ge\max\{m/(a+1),bm/(b+a+2)\}$,
+which can be better for small $a$ or large $b$ but tends to zero
+as a fraction of $m$ for fixed $b$ and increasing $a$.
+Reference \cite{own} excludes $d=1$ for $b,m\ge2$, $(m-1)b\ge3$,
+and proves two-copy additivity for truncated free words with $b\ge3$.
+Here the new point is a positive \emph{uniform} fraction, not
+an optimal constant or a claim of general additivity.
+
+For example, let $U_{a,b}$ be the ordered multiplication tensor
+for the free associative algebra on $b$ letters truncated at length
+$ab$, with $k$ inputs. For every $b\ge3$ and all $a,m\ge1$,
+\[
+ \frac{\Q_\F(U_{a,b}^{\oplus m})}{m}
+ \le b+1-\frac16
+ =\Qb(U_{a,b})-\frac16 ,
+\]
+using the geometric border value over an algebraic closure from
+\cite{ju}. This is about direct sums, not tensor powers. It holds
+even when $a$ varies with $m$. For general tensors, direct sums
+need not behave additively \cite{cui}.
+
+\section{Incidence and contraction}
+Let $S_j:\F^m\to\F^n$ have columns
+$S_{j,c}$ representing the scalar coordinates of $X_j$ in the
+standard pairing. Write $U_j=\ker S_j^{\mathsf T}$ and
+\[
+ H_j=\{h:e_h\in\im S_j\},\quad u_j=m-|H_j|,\quad
+ \delta_j=m-\rk S_j.
+\]
+Then $\delta_j\le u_j$. Say that $h$ hits $j$ if $h\in H_j$,
+and write $I_h$ for the set of these slots. At a non-hit there
+exists $x_j\in U_j$ with $x_j(h)=1$, by linear separation. Use such
+inputs at all non-hits and $e_h$ at hits. The right hand side
+of \eqref{eq:restriction} is one, so at most $r$ inputs are radical.
+Indeed radical degrees add even with other elements interspersed.
+Consequently, with $s_h=|I_h|-a$ and $E=\sum_h s_h$,
+\[
+ s_h\ge0,\qquad E+\sum_j u_j=ad .
+\]
+This is the scalar-incidence count of \cite{ju,move}; in particular
+$d\ge0$. If $a\le5$, the bound $m\le(a+1)d$ of
+\cite[Theorem 1.1]{move} suffices. Assume henceforth $a\ge6$.
+
+At slot $j$, start with all $m$ scalar columns. While some nonempty
+subset has size $l$ and rank $R$ with $2l\ge3R$, discard that
+subset and pass to the quotient by its span, retaining the images
+of the other columns. This process terminates. Denote the discarded
+indices by $D_j$ and the span of their original columns by $W_j$.
+At each step the current nullity (number of columns minus rank)
+drops by $l-R$, whereas the dimension contracted increases by
+$R\le2(l-R)$. Thus
+\begin{equation}\label{eq:peel}
+ \dim W_j\le 2\delta_j,\qquad
+ 2|C|<3\rk(C)
+\end{equation}
+for every nonempty set $C$ of remaining columns, with rank taken
+modulo $W_j$. In particular those columns are nonzero and pairwise
+nonproportional in the quotient.
+
+For a fixed label $h$, call a hit usable if $e_h\notin W_j$.
+Let $p_h$ count the other hits. Coordinate axes are independent, so
+\begin{equation}\label{eq:loss}
+ \sum_h p_h\le 2\sum_j\delta_j .
+\end{equation}
+This estimate does not require a separate contraction for each label.
+
+\section{Simultaneous cancellation}
+At a usable hit require $x_j(h)=1$ and $x_j$ to annihilate $W_j$.
+This zeros every scalar in $D_j$. For the other components use
+their columns modulo $W_j+\F e_h$. For each discarded index include
+instead its own independent formal basis vector in a separate direct
+summand. Write $\rho_j(C)$ for the rank of a subset of this new
+list indexed by $[m]$. Any independent sublist can be zeroed
+simultaneously in the actual scalar entries: the selected original
+columns outside $D_j$ are independent modulo $W_j+\F e_h$, so the
+required functional exists by basis extension. No formal vector is
+used in the algebra.
+
+\begin{lemma}\label{lem:half}
+At most one singleton has rank zero at a usable hit. For every
+$C\subseteq[m]$ of size at least two, $2\rho_j(C)\ge|C|$.
+\end{lemma}
+\begin{proof}
+The singleton assertion follows from pairwise nonproportionality
+before quotienting by the nonzero image of $e_h$.
+If $t=|C\setminus D_j|\ge2$, the rank of these $t$ columns before
+that quotient is strictly greater than $2t/3$, hence at least
+$t/2+1$ (check $t=2,3,4,5$ by integrality; for $t\ge6$ use
+$2t/3\ge t/2+1$). At most one rank is lost. The other $|C|-t$
+indices contribute their full number. For $t\le1$ these alone
+suffice.
+\end{proof}
+
+\begin{lemma}\label{lem:quota}
+On a set $N$ of usable hits one can simultaneously zero each
+component of a set $M\subseteq[m]$ at least $\ell$ times if
+\[
+ \sum_{j\in N}\rho_j(C)\ge\ell |C|\qquad(C\subseteq M).
+\]
+In particular if $|N|\ge2\ell$, only singleton tests need checking.
+\end{lemma}
+\begin{proof}
+Use the linear independent representatives theorem of Rado
+\cite{rado}. In the direct sum of the slot spaces provide each
+component $\ell$ identical lists of candidates: its vectors in the
+individual slots, each embedded in its own summand. Any subfamily
+using components $C$ has union rank $\sum_{j\in N}\rho_j(C)$
+and contains at most $\ell|C|$ lists. Thus we can choose independent
+representatives. No component can use a slot twice, and the chosen
+sublist at each slot is independent. Apply the preceding functional
+construction and Lemma~\ref{lem:half}.
+
+For completeness the linear theorem follows by induction on the
+number of lists under the condition that each subfamily has union
+rank at least its size. The empty and one-list cases are immediate.
+For a nonempty proper subfamily with equality, solve it first, then
+solve the remainder modulo its span: adjoining the tight subfamily
+gives the needed quotient bounds. Otherwise take a nonzero candidate
+from the first list and quotient by its line; all remaining nonempty
+subfamilies had at least one rank to spare.
+\end{proof}
+
+\section{Identifying a component}
+Call $h$ good if $a-p_h\ge2(s_h+2)$. A scalar column is pure for
+$h$ if it is a nonzero multiple of $e_h$. Put $s=s_h$, $p=p_h$.
+We always normalize the inputs to have $h$-coordinate one, taking
+jointly radical inputs at non-hits. Killing a scalar at $s+1$ hits
+in one component makes its product zero: at most $a-1$ scalar
+entries can remain nonzero there.
+
+\begin{proposition}\label{prop:owner}
+Each good label has an owner $c$ with at least $a$ pure slots.
+If there are exactly $a$ pure slots there, inputs can be chosen
+so that in $c$ only these slots have nonzero scalar, while each
+other component has at most $a-2$ nonzero scalars.
+\end{proposition}
+\begin{proof}
+There are $a+s-p$ usable hits. Apply Lemma~\ref{lem:quota} to all
+components with $\ell=s+1$. Success would make every component's
+product vanish, contradicting \eqref{eq:restriction}. Consequently
+some $c$ has positive singleton rank in at most $s$ usable hits.
+Every other component has singleton rank zero at most $s$ times
+among usable hits, by Lemma~\ref{lem:half}.
+
+If $c$ has fewer than $a$ pure slots, reserve $s+1$ hits that are
+not pure there. At each of them kill its scalar directly, possible
+since the column is not a nonzero multiple of $e_h$. The usable
+hits left number at least $a-p-1\ge 2(s+1)$. On these, every other
+component has positive singleton rank at least $2(s+1)-s$ times.
+The quota lemma therefore zeros each other component $s+1$ times,
+a contradiction. Unused inputs throughout can be filled arbitrarily
+subject to normalization at hits and radicality at non-hits.
+
+If $c$ has exactly $a$ pure slots, reserve all $s$ remaining hits
+and kill its scalar there directly. At least $a-p\ge 2(s+2)$
+usable hits remain; each other component has positive singleton
+rank at least $2(s+2)-s$ times there. Now use quota $s+2$ on the
+other components. This gives the claimed inputs.
+\end{proof}
+
+\section{Full groups and the uniform estimate}
+Fix one owner per good label. A component owns at most $q$ labels
+since distinct pure sets there are disjoint. Let $F$ count full
+components, those owning $q$. At each such component $c$ the pure
+sets of its group $D(c)$ partition the slots into sets of size
+exactly $a$. Use the inputs from Proposition~\ref{prop:owner}.
+We recall the movement argument of \cite{own}, keeping track of
+all full groups together.
+
+Fix any slot $j$. Let $V_{j,c}$ be the row space of
+$x\mapsto X_j(x)_c\bmod J_c^2$. In each label's selection just
+described, freeing the input at $j$ cannot revive another component.
+There are at least $r-1$ fixed radical inputs in $c$, so the readout
+factors through this low-order map. It equals the label coordinate.
+Hence $V_{j,c}$ contains all the $q$ axes of $D(c)$ and has dimension
+at most $1+\dim B_c\le q$. It is exactly their span, and $\dim B_c=b$.
+
+In fact $\dim(V_{j,c}\cap\im S_j)\ge2$. Otherwise the first-order
+map $U_j\to B_c$ has rank at least $q-1=b$, by restricting the row
+space to $U_j$. For the label pure at $j$ in $c$, take a nearest
+slot $t$ outside its pure set. Its scalar column in $c$ is nonzero
+since the partition covers all slots. At $j$ insert a jointly
+radical input with the old first-order class at $t$ in $c$, and
+at $t$ realize the old scalar from $j$ in $c$. All other components
+still vanish because only $t$ can add a scalar there. In $c$,
+the $r$ radical classes occur in unchanged order, as only scalar
+factors intervene, and terms of higher degree vanish. Thus the
+readout stays one despite the new input at $j$ having zero label
+coordinate, impossible.
+
+The groups are disjoint. Write $A_j=\Span\{e_h:h\in H_j\}$.
+The intersections $V_{j,c}\cap\im S_j$ for full $c$ have independent
+images modulo $A_j$ in the sense of a direct sum: they occupy
+disjoint coordinate sets after deleting $H_j$. Hence
+\[
+ 2F\le \sum_{c\ {\rm full}} |D(c)\cap H_j|+\rk S_j-|H_j|.
+\]
+Summing over $j$ gives $2kF\le kF+E+\sum_j(u_j-\delta_j)$, so
+$qF\le d$. Finally the number $X$ of labels not good satisfies
+\[
+ (a-3)X\le\sum_h(2s_h+p_h)\le2ad
+\]
+by integrality and \eqref{eq:loss}. The other labels number at most
+$mb+F$, so $m\le d+F+X$. This proves the second estimate of
+Theorem~\ref{thm:main}; since $a\ge6$ it gives $m\le(1+1/2+4)d$,
+which suffices.
+
+\paragraph{Scope.}
+The accompanying Lean proofs cover selected rank and counting
+implications under explicit hypotheses. The finite program checks
+small instances, not the general result. The algebra and transversal
+arguments are written proofs, not end-to-end formalizations.
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{rado} R. Rado, \href{https://doi.org/10.1093/qmath/os-13.1.83}{A theorem on independence relations}, Quart. J. Math. Oxford Ser. 13 (1942), 83--89.
+\bibitem{own} \href{https://github.com/JA20261201/MATH/tree/0e951480d6379cd551da498ea52e513d55dad671/publications/2027-01-02/tensors/ScalarOwners}{Compulsory scalar slots and two-copy additivity for ordered multiplication}, research manuscript (2027).
+\bibitem{move} \href{https://github.com/JA20261201/MATH/tree/d4561b3e420a0ace864fb01fc84be56755b969a6/publications/2027-01-02/tensors/MovingUnits}{Moving units below scalar saturation: a linear deficit for ordered multiplication}, research manuscript (2027).
+\bibitem{cui} K. Cui,
+\href{https://hexagonmath.org/2612.10002v2}{Prescribing Tensor Subrank Growth under Direct Sums},
+Hexagon 2612.10002v2 (2026).
+\bibitem{ju} A. Ju,
+\href{https://hexagonmath.org/2612.13386v1}{Symmetry, ordered words and arithmetic at scalar saturation of multiplication tensors},
+Hexagon 2612.13386v1 (2026), Sections 1--2, 4 and 6.
+\end{thebibliography}
+\end{document}

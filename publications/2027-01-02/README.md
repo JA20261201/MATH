@@ -16,6 +16,10 @@
 
 ## 有序乘法张量 · Ordered multiplication tensors
 
+**[有序乘法的统一缺口 / A uniform gap via simultaneous scalar cancellation](tensors/UniformDeficit/UniformDeficit.pdf)** · 4 页 · [TeX](tensors/UniformDeficit/UniformDeficit.tex) · [范围与命令](tensors/UniformDeficit/README.md) · [Lean](tensors/UniformDeficit/manifest.json) · [有限验算](tensors/UniformDeficit/check_quotas.py)
+
+在相应根基条件下，m(b+1) 减普通子秩至少为 m/6。这个下界对所有正整数 a、b、m 统一成立。
+
 **[两份截断自由词乘法的普通子秩可加性 / Compulsory scalar slots and two-copy additivity](tensors/ScalarOwners/ScalarOwners.pdf)** · 4 页 · [TeX](tensors/ScalarOwners/ScalarOwners.tex) · [范围与命令](tensors/ScalarOwners/README.md) · [Lean](tensors/ScalarOwners/manifest.json) · [有限验算](tensors/ScalarOwners/check_owners.py)
 
 任意域，b≥3，任意 a≥1：两份普通子秩恰为 2b。一般 m,b≥2 且 (m−1)b≥3 时，在相应根基条件下普通子秩至多 m(b+1)−2。

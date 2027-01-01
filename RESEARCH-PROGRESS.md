@@ -10,6 +10,8 @@
 
 ### 已复核 · Checked
 
+- [有序乘法的统一缺口 / Uniform deficit for ordered multiplication](publications/2027-01-02/tensors/UniformDeficit/README.md)：m 个分裂局部因子，每个根基 J 满足 J 的 ab+1 次幂为零、J/J² 维数至多 b。对 (b+1)a 输入乘法，普通子秩至多 m(b+1)−m/6，适用于任意域和正整数 a、b、m。12 项 Lean 声明和有限复算覆盖部分步骤，非全文形式化。
+
 - [强制标量位置与双份可加性 / Compulsory scalar slots and two-copy additivity](publications/2027-01-02/tensors/ScalarOwners/README.md)：有序 (b+1)a 输入乘法，b≥3，a≥1。截断至长度 ab 的自由词代数在任意域上的两份普通子秩恰为 2b，取消了前稿双份结论中的 b>a+2 条件。另给出多分量的亏二界，不等于一般可加性。9 项 Lean 声明和独立有限复算覆盖部分步骤。
 
 - [移动单位与线性缺口 / Moving units below scalar saturation](publications/2027-01-02/tensors/MovingUnits/README.md)：k=(b+1)a 个输入，m 个分裂局部代数的直积，每个根基 J 满足 J 的 ab+1 次幂为零，J/J² 维数至多 b。在任意域上，m(b+1) 减普通子秩至少为 max{m/(a+1), bm/(b+a+2)}。对截断自由词，推出 b>(m−1)(a+2) 时的普通可加性，以及 b≥3 时直和率与几何边界子秩的严格差距。19 项 Lean 声明与有限域复算覆盖部分步骤，非全文形式化。
