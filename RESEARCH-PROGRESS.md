@@ -18,7 +18,7 @@
 
 - [阿贝尔部分的有理性 / Rationality of the abelian part](publications/2027-01-01/monodromy/abelian-rationality.pdf)：在 [Böckle–Hui 猜想 2.14](https://arxiv.org/pdf/2404.08954v2#page=12) 的连通单值群假设下，原表示的 E 有理性可以传给实际阿贝尔部分的情形包括：导出群几乎单（不限类型和同源型），或者底域不含 CM 子域（例如有实嵌入）。两条都不要求 de Rham、相容系或一般互反猜想。另给出用无穷型和分解群检验的充分条件；在指定实系数嵌入和纯性假设下可再用复共轭。没有解决一般猜想。
 
-- [任意有限 p 群核的稳定分离 / Constrained collision blocks](publications/2027-01-01/geometry/ConstrainedBlockSeparation.pdf)：去掉核须交换的条件。在秩至少二的范围，先满足不变性、行列式一、基本分离和受约束分块的周期条件，再加上行列式次数方程，普通稳定分离所需最小秩至多增加一。文中给出确实必须增加一的例子。充分大亏格的门槛只取决于标签数，未断言任意小亏格均有同一判据。
+- [任意有限 p 群核的稳定分离 / Constrained collision blocks](publications/2027-01-01/geometry/ConstrainedBlockSeparation.pdf)：**第 3 节勘误**：辅助扩张的乘法应使用乘子 α，不是 α⁻¹；核特征仍取逆，故用该特征作坐标时读到的才是 α⁻¹。行列式方程的可解性与文中结论不变。Corrected the extension law in §3, retaining the inverse kernel character. 去掉核须交换的条件。在秩至少二的范围，先满足不变性、行列式一、基本分离和受约束分块的周期条件，再加上行列式次数方程，普通稳定分离所需最小秩至多增加一。文中给出确实必须增加一的例子。充分大亏格的门槛只取决于标签数，未断言任意小亏格均有同一判据。
 
 - [高维 Artin 弱因子的重数判据 / Weak Artin divisors and permutation saturation](publications/2027-01-01/monodromy/artin-saturation.pdf)：在一维弱因子定理的条件下，去掉共同的标量特征后，逐个分量检查单位根的重数就能判断任意有限像表示是否弱整除。若分量只置换单因子、每个循环绕完后不附加图自同构，那么对经投影分量群分解的表示，只需检查维数不超过连通部分的零权重数。文中给出带图自同构时的抽象反例，不声称已作算术实现。
 

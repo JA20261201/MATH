@@ -43,7 +43,7 @@ These are working manuscripts, not journal publications. Read the hypotheses in 
 | [三变量同余与四轨道检验](geometry/ThreeVariableOrbitCriteria.pdf) | Three-variable orbit criteria · [TeX](geometry/ThreeVariableOrbitCriteria.tex) | 10 | 在前篇的中心循环核假设下，只需检验至多四个原始标签轨道，且三个不够。 |
 | [任意商秩下的交换子块判据](geometry/CommutatorBlockSeparation.pdf) | Commutator blocks · [TeX](geometry/CommutatorBlockSeparation.tex) | 12 | 允许每个素数。离散模型下适用于任意轨道数，有限高模型下对单轨道得到充要条件。 |
 | [不可定向曲面上的二元障碍](geometry/TorsionNormalLineSeparation.pdf) | Torsion normal lines · [TeX](geometry/TorsionNormalLineSeparation.tex) | 13 | 中心 2 群核下的稳定判据。两倍上界可达，增加平凡维度未必足够。 |
-| [任意有限 p 群核的稳定分离](geometry/ConstrainedBlockSeparation.pdf) | Constrained collision blocks · [TeX](geometry/ConstrainedBlockSeparation.tex) | 14 | 在基本表示与周期条件满足后，行列式方程最多再需一个平凡维度。 |
+| [任意有限 p 群核的稳定分离](geometry/ConstrainedBlockSeparation.pdf) | Constrained collision blocks (corrected §3) · [TeX](geometry/ConstrainedBlockSeparation.tex) | 14 | 在基本表示与周期条件满足后，行列式方程最多再需一个平凡维度。 |
 | [非中心交换核的标签分离](geometry/InertiaCharacterSeparation.pdf) | Inertia-character phases · [TeX](geometry/InertiaCharacterSeparation.tex) | 11 | 障碍须在特征稳定子对应的覆盖上检验。平坦与普通最小秩之比可以无界。 |
 | [指定绕数与曲面标签分离](geometry/StableAnnularCentralSeparation.pdf) | Stable annular lifts · [TeX](geometry/StableAnnularCentralSeparation.tex) | 11 | 任意有限 p 群中心扩张，亏格充分大时有精确判据，门槛只依赖标签数。 |
 | [曲面上的一般标签分离](geometry/CentroidStabilizerSeparation.pdf) | Centered stabilizer obstructions · [TeX](geometry/CentroidStabilizerSeparation.tex) | 14 | 指定中心扩张类中的任意有限标签作用；普通、平坦两类判据，另述秩一例外。 |
