@@ -16,6 +16,10 @@
 
 ## 有序乘法张量 · Ordered multiplication tensors
 
+**[两份截断自由词乘法的普通子秩可加性 / Compulsory scalar slots and two-copy additivity](tensors/ScalarOwners/ScalarOwners.pdf)** · 4 页 · [TeX](tensors/ScalarOwners/ScalarOwners.tex) · [范围与命令](tensors/ScalarOwners/README.md) · [Lean](tensors/ScalarOwners/manifest.json) · [有限验算](tensors/ScalarOwners/check_owners.py)
+
+任意域，b≥3，任意 a≥1：两份普通子秩恰为 2b。一般 m,b≥2 且 (m−1)b≥3 时，在相应根基条件下普通子秩至多 m(b+1)−2。
+
 **[未满宽时移动单位 / Moving units below scalar saturation](tensors/MovingUnits/MovingUnits.pdf)** · 4 页 · [TeX](tensors/MovingUnits/MovingUnits.tex) · [范围与命令](tensors/MovingUnits/README.md) · [Lean](tensors/MovingUnits/manifest.json) · [有限域验算](tensors/MovingUnits/check_shift.py)
 
 在分裂局部代数直积上给出随分量数线性增长的普通子秩缺口。截断自由词在 b>(m−1)(a+2) 时普通子秩可加。未断言所有参数下可加。

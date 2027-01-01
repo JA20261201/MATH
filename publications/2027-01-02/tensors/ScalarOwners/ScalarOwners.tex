@@ -1,0 +1,287 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\VecCat}{\mathrm{Vec}}
+\newcommand{\RefCat}{\mathrm{Ref}}
+\newtheorem{setup}[theorem]{Setup}
+\theoremstyle{definition}
+\newtheorem{exampleblock}[theorem]{Example}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\A}{\mathbb A}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathrm Q}
+\newcommand{\Qb}{\underline{\mathrm Q}_{\rm geom}}
+\newcommand{\codim}{\operatorname{codim}}
+\title{Compulsory scalar slots and two-copy additivity\\for ordered multiplication}
+\author{}
+\date{January 2, 2027\\\small AI-generated mathematical manuscript; independently AI-checked, not human peer-reviewed}
+\begin{document}
+\maketitle
+\begin{abstract}
+For $b\ge3$ the ordinary subrank of two copies of the ordered
+$(b+1)a$-input multiplication tensor of the free algebra on $b$
+letters truncated at length $ab$ is exactly $2b$ over any field,
+uniformly in $a$. More generally we exclude width $m(b+1)-1$
+for $m$ split local factors under the corresponding radical bounds
+when $b,m\ge2$ and $(m-1)b\ge3$.
+We force coordinate columns by varying sparse scalar choices one
+slot at a time. A full group of such labels exhausts a component's
+first-order space, whereas moving units forces a defect there.
+A separate count covers labels not controlled by these choices.
+\end{abstract}
+
+\section{The missing width}
+Fix positive integers $a,b,m$, put $q=b+1$, $r=ab$, $k=qa$, and let
+\[
+ A=\prod_{c=1}^m A_c,\quad A_c=\F 1_c\oplus J_c,\quad
+ J_c^{r+1}=0,\qquad B_c=J_c/J_c^2,\quad \dim B_c\le b.
+\]
+Here $\F$ is any field; the factors are finite-dimensional associative
+unital algebras with two-sided ideals $J_c$. Write $T$ for ordered
+$k$-input multiplication with an additional output mode.
+Ordinary subrank $\Q_\F(T)$ is the largest width $n$ with linear
+maps $X_j:\F^n\to A$ and $L_h:A\to\F$ satisfying
+\begin{equation}\label{eq:restriction}
+ L_h(X_1(x_1)\cdots X_k(x_k))=\prod_{j=1}^k x_j(h)
+ \qquad (h\in[n],\ x_j\in\F^n).
+\end{equation}
+
+\begin{theorem}\label{thm:main}
+Suppose $b,m\ge2$ and $(m-1)b\ge3$. Then $\Q_\F(T)\le mq-2$.
+\end{theorem}
+\begin{corollary}
+For $b\ge3$, let $U$ be ordered $k$-input multiplication of the
+free associative algebra on $b$ letters modulo words of length
+$ab+1$ and above. Then $\Q_\F(U\oplus U)=2b=2\Q_\F(U)$.
+\end{corollary}
+\begin{proof}
+For width $b$ assign each letter its own disjoint block of $a$ slots.
+Send its basis vector to the unit there and to that letter elsewhere.
+Test the coefficient of the corresponding pure power of length $ab$:
+only its own label can occupy its assigned slots without introducing
+another letter, and all remaining slots must supply that letter.
+Two disjoint copies give the lower bound. Apply the theorem with $m=2$
+and use $\Q_\F(U\oplus U)\ge 2\Q_\F(U)$.
+\end{proof}
+
+The one-copy value and the strict inequality $\Q_\F(T)<mq$ in
+the full tangent dimension case are treated in \cite{ju}. The
+linear deficit estimate in \cite{move} gives two-copy additivity for
+$b>a+2$; here the restriction on $a$ disappears. For many factors
+the linear estimate can still be stronger. This is an ordinary,
+not a border, statement. General direct sums behave differently
+\cite{cui}; neither general additivity nor priority is claimed.
+
+\section{An incidence budget}
+It suffices to exclude $n=mq-1$, since larger restrictions can be
+trimmed. Assume this width. Let $S_j:\F^m\to\F^n$ have columns
+$S_{j,c}$ representing the scalar coordinates of $X_j$ in the
+standard pairing. Write $U_j=\ker S_j^{\mathsf T}$ and
+\[
+ H_j=\{h:e_h\in\im S_j\},\quad u_j=m-|H_j|,\quad
+ \delta_j=m-\rk S_j,\quad z_j=\#\{c:S_{j,c}=0\}.
+\]
+Then $z_j\le\delta_j\le u_j$. Say that $h$ hits $j$ if $h\in H_j$,
+and write $I_h$ for the set of these slots. At a non-hit there
+exists $x_j\in U_j$ with $x_j(h)=1$, by linear separation. Use such
+inputs at all non-hits and $e_h$ at hits. The right hand side
+of \eqref{eq:restriction} is one, so at most $r$ inputs are radical.
+Indeed radical degrees add even with other elements interspersed.
+Consequently, with $s_h=|I_h|-a$ and $E=\sum_h s_h$,
+\[
+ s_h\ge0,\qquad E+\sum_j u_j=a
+\]
+by counting the incidences. Call a label tight if $s_h=0$.
+
+For $J=\prod_c J_c$, put
+\[
+ R_j:U_j\to\bigoplus_c B_c,\qquad x\mapsto X_j(x)\bmod J^2.
+\]
+Let $P_j$ be the coordinate support of $\ker R_j$, that is, the set
+of labels nonzero on some kernel vector. Set $p_j=|P_j|$ and
+$w_h=\#\{j:h\in P_j\}$. These slots are non-hits and can each
+contribute degree at least two instead of one, with $x_j(h)=1$.
+Thus
+\begin{equation}\label{eq:rank}
+ w_h\le s_h,\qquad
+ \codim\im R_j\le 1+p_j-\delta_j .
+\end{equation}
+For the latter use $\dim\ker R_j\le p_j$ and
+$\dim U_j=mb-1+\delta_j$. In particular the number of components
+$c$ for which $R_{j,c}:U_j\to B_c$ is not onto is at most
+$1+p_j-\delta_j$, by summing the individual projection defects.
+
+For $a=1$ we recall the local estimate of \cite[Section 3]{move}.
+Writing $f_j$ for the number of non-tight hits at $j$, it gives
+\[
+ m-u_j-f_j\le 1+p_j-\delta_j+\sum_{t\ne j}\delta_t .
+\]
+If $E=0$, either one slot has $\delta_j=u_j=1$ (use that slot)
+or all $\delta_j=0$ (use a slot with $u_j=0$), both impossible.
+If $E=1$, all $u_j=0$ and just one label is non-tight, hitting
+twice. At every other slot $m\le1+p_j$, while $\sum_jp_j\le1$.
+Hence $m=2$ and $k\le3$, excluded. Below assume $a\ge2$.
+
+\section{Sparse choices force an owner}
+Set $\eta_j=\delta_j-z_j$. Call a label good when
+\begin{equation}\label{eq:good}
+ s_h+\sum_{j\in I_h}\eta_j-2w_h\le a-2 .
+\end{equation}
+The remaining labels are exceptions. A column is pure for $h$
+when it is a nonzero multiple of $e_h$.
+
+\begin{lemma}\label{lem:owner}
+Every good label $h$ has a component $c$ with at least $a+w_h$
+columns pure for $h$ across the slots.
+\end{lemma}
+\begin{proof}
+At hits choose $x_j(h)=1$ with at most $1+\eta_j$ nonzero scalar
+entries. Indeed take a basis of the column span from the nonzero
+columns, expand $e_h$ in it, and prescribe the pairings to be zero
+except on one basis member with nonzero coefficient, normalized
+to give one. There are $\eta_j$ further nonzero columns outside
+this basis. Moreover any specified column not pure for $h$ can be
+made zero in the pairing: if nonzero include it in the basis
+and select another member with nonzero coefficient.
+
+At non-hits fix the radical inputs above, choosing degree at least
+two whenever $h\in P_j$. In any selection of the sparse hit inputs
+let $N_c$ count nonzero scalar entries in component $c$. The total
+degree there is at least $k-N_c+w_h$. Some component must therefore
+have $N_c\ge A_h:=a+w_h$, since the readout is one. But
+\[
+ \sum_c N_c\le a+s_h+\sum_{j\in I_h}\eta_j\le 2A_h-2 .
+\]
+The large component is unique and cannot change in a single-slot
+edit: a new large component would previously have had count at least
+$A_h-1$. All selections are connected by such edits. In this fixed
+component simultaneously kill every scalar column not pure for $h$,
+using the freedom just proved independently at each hit. This proves
+the claim.
+\end{proof}
+
+Assign each good label to such a component, its owner. Each component
+owns at most $q$ labels by disjointness of pure sets. We next rule
+out equality and record what happens at individual pure slots.
+
+\section{Moving a unit and excluding a full component}
+Suppose a good $h$ has $w_h=0$ and exactly $a$ pure slots in its
+owner $c$. Use the last selection of Lemma~\ref{lem:owner}.
+In $c$ the other $r$ inputs are radical. All other components
+together have at most $a-2$ nonzero scalar entries. Even freeing
+one slot arbitrarily leaves each of them with fewer than $a$,
+so their products vanish.
+
+\begin{lemma}\label{lem:move}
+Let $j$ be a pure slot as above. If there is a non-pure slot $t$
+with $S_{t,c}\ne0$ and only pure slots strictly between $j$ and $t$,
+then $R_{j,c}$ is not onto.
+\end{lemma}
+\begin{proof}
+Otherwise put at $j$ an input in $U_j$ giving the old first-order
+class at $t$ in $B_c$. At $t$ choose an input giving the old nonzero
+scalar at $j$ in $c$. All other components still vanish: at $j$
+no scalar was added, and at $t$ at most one per component was added.
+In $c$ the same ordered list of $r$ radical classes is multiplied
+with the same scalar factors. Indeed terms with even one extra
+radical degree vanish, and only scalar factors intervene in the move.
+Thus the readout remains one, whereas the new $j$ input has
+$h$-coordinate zero by purity. This contradicts \eqref{eq:restriction}.
+\end{proof}
+
+Suppose now that $c$ owns a group $D$ of $q$ good labels.
+Their pure sets partition all slots, so each has exactly $a$
+and $w_h=0$. At every $j$ the image $V_j$ of the dual of
+$x\mapsto X_j(x)_c\bmod J_c^2$ contains all $e_h$ for $h\in D$.
+Indeed free just the input at $j$ in the selection for $h$.
+Other components vanish. At least $r-1$ radical inputs remain in
+$c$, so the readout factors through this map and equals $x_j(h)$.
+It follows that $V_j=\Span\{e_h:h\in D\}$ and its dimension is $q$.
+In particular $\dim B_c=b$.
+
+At every $j$ apply Lemma~\ref{lem:move} to its pure label, using
+a nearest slot outside that label's pure set (all columns in $c$
+are nonzero). Hence
+$\dim(V_j\cap\im S_j)\ge2$: restriction of $V_j$ to $U_j$
+has dimension $\rk R_{j,c}\le b-1$, and its kernel is the stated
+intersection. Thus either $H_j$ contains at least two labels in $D$
+or $\rk S_j-|H_j|\ge1$. Summing over slots yields
+\[
+ k\le \sum_j(|H_j\cap D|-1)+\sum_j(u_j-\delta_j)
+ \le E+\sum_j u_j=a,
+\]
+impossible. Each component therefore owns at most $b$ good labels.
+
+\section{Paying for exceptions}
+Write $L=m-1$. There are at least $n-mb=L$ exceptions; write their
+number as $L+W$. Let $G$ and $B$ be the sums of $s_h$ over good
+labels and exceptions respectively, $P$ the sum of $w_h$ over
+exceptions, and $Z=\sum_j z_j$. Each slot with $\eta_j>0$ has
+at most $L$ hits. Summing the failure of \eqref{eq:good} gives
+\[
+ (a-1)(L+W)+2P\le B+L\sum_j\eta_j\le B+L(a-G-B-Z).
+\]
+In particular
+\begin{equation}\label{eq:budget}
+ (a-1)W+L(G+Z)+(L-1)B+2P\le L .
+\end{equation}
+As $P\le B$, a positive $P$ would cost at least $L+1$. Thus
+$P=0$, $\sum_jp_j\le G\le1$, $Z\le1$, and $W+G+Z\le L$.
+
+At least $mb-W-G$ good labels are tight. Each has exactly $a$
+pure slots in its owner, since it has only $a$ hits. With no zero
+column, every such slot forces failure of surjectivity by
+Lemma~\ref{lem:move}. A single zero column can exempt at most one
+label: only its component is affected, and the consecutive run of
+pure slots containing an exempt slot must have no nonzero neighbor
+outside the run. Hence it fills one whole side of the zero position.
+Both sides cannot have length at most $a$, since $k-1>2a$.
+Pure sets of different labels in the same component are disjoint.
+
+The charged pairs $(j,c)$ are distinct. Summing \eqref{eq:rank}
+and dropping the rank savings $\delta_j$ thus gives
+\[
+ (mb-W-G-Z)a\le k+\sum_jp_j\le (b+1)a+G .
+\]
+Therefore $(Lb-1-L)a\le G\le1$, impossible since $Lb\ge3$,
+$b\ge2$ imply $Lb-1-L\ge1$ and $a\ge2$. This proves
+Theorem~\ref{thm:main}.
+
+\paragraph{Verification and scope.}
+The accompanying Lean proofs cover the concentration argument
+on a connected graph and the final budget implications under
+explicit hypotheses. Finite tests check selected combinatorial
+steps. The tensor argument is not fully formalized. The proof
+does not establish additivity for arbitrary numbers of copies.
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{move} \href{https://github.com/JA20261201/MATH/tree/d4561b3e420a0ace864fb01fc84be56755b969a6/publications/2027-01-02/tensors/MovingUnits}{Moving units below scalar saturation: a linear deficit for ordered multiplication}, research manuscript (2027).
+\bibitem{cui} K. Cui,
+\href{https://hexagonmath.org/2612.10002v2}{Prescribing Tensor Subrank Growth under Direct Sums},
+Hexagon 2612.10002v2 (2026).
+\bibitem{ju} A. Ju,
+\href{https://hexagonmath.org/2612.13386v1}{Symmetry, ordered words and arithmetic at scalar saturation of multiplication tensors},
+Hexagon 2612.13386v1 (2026), Sections 1--2, 4 and 6.
+\end{thebibliography}
+\end{document}
