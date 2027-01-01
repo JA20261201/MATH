@@ -1,0 +1,884 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\VecCat}{\mathrm{Vec}}
+\newcommand{\RefCat}{\mathrm{Ref}}
+\title{Two boundaries for reflection\\in finite-rank vector bundles}
+\author{}
+\date{Revised manuscript (v2), January 1, 2027\\\small AI-generated mathematical manuscript; independently AI-checked, not human peer-reviewed}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let \(X\) be a smooth integral complex projective variety. We ask when imposing unique extension along a set of bundle maps defines a reflective subcategory of finite-rank vector bundles. There are two different answers. The property holds for all sets of generically surjective maps exactly when \(\dim X\leq 2\). It holds for all sets of arbitrary maps exactly when \(X\) is a point or a projective line. In each negative case a single map suffices. For the first classification we construct epireflections in coherent reflexive sheaves on integral Noetherian schemes. In dimension at least three we prove a stronger rigidity statement: a finite set of bundle maps defines a reflective class only if every map in the set is an isomorphism. Moreover, the only epireflective subcategories in these dimensions are zero and the full category. The proof constructs a nonfree reflexive sheaf representing the required functor on local bundles and rules out a different bundle representative. For the second classification we use a universal extension on curves of positive genus and a family of local bundles with infinitely many spectral parameters in higher dimension. We also classify the full replete reflective subcategories on the projective line.
+\end{abstract}
+
+\noindent\textbf{2020 Mathematics Subject Classification.} 14F06, 14J60, 18A40.\\
+\textbf{Keywords.} Reflexive sheaves; vector bundles; reflection; orthogonality; epireflection.
+
+\section{Two extension problems}
+Let \(f:P\to Q\) be a morphism of algebraic vector bundles on \(X\). Given a map \(P\to E\), must it factor uniquely through \(f\)? We call \(E\) \emph{\(f\)-local} if the answer is yes for every such map. For a set \(\Sigma\) of arrows, the corresponding right orthogonality class is
+\[
+ \Sigma^\perp=\left\{E:\ f^*\colon\Hom(Q,E)\longrightarrow\Hom(P,E)
+       \text{ is bijective for every }(f:P\to Q)\in\Sigma\right\}.
+\]
+We regard this as a full replete subcategory. The maps are ordinary global homomorphisms of sheaves. We do not impose vanishing of higher extension groups, nor do we pass to a derived category.
+
+A \emph{reflection} of \(U\) is a map \(u:U\to R\) with \(R\) local such that
+\[
+ u^*:\Hom(R,E)\longrightarrow\Hom(U,E)
+\]
+is bijective for every local \(E\). If every \(U\) has such a reflection, the subcategory is reflective: the universal property gives a left adjoint to the inclusion. We write \(\VecCat(X)\) for the category of finite-rank algebraic vector bundles, including the zero bundle. An arrow is \emph{generically surjective} if it is surjective on the generic fiber.
+
+\medskip
+\noindent The question below is uniform in the set of arrows. A negative answer means there is an object with no universal map to the local category, not that this category is empty. In fact the zero object is always local.
+\par\vfill\newpage
+\begin{theorem}[The two boundaries]\label{main}
+Let \(X\) be a smooth integral projective variety over \(\C\).
+\begin{enumerate}
+\item The following property is equivalent to \(\dim X\leq 2\): for every set \(\Sigma\) of generically surjective arrows in \(\VecCat(X)\), the class \(\Sigma^\perp\) is reflective in \(\VecCat(X)\).
+\item The analogous universal property for arbitrary arrows holds if and only if \(X\) is a point or \(X\simeq\mathbb P^1\).
+\end{enumerate}
+More strongly, if \(\dim X\geq3\) and \(\Sigma\) is any \emph{finite} set of bundle maps, then \(\Sigma^\perp\) is reflective if and only if every member of \(\Sigma\) is an isomorphism. In those dimensions the only reflective classes defined by sets of generically surjective tests, even infinite sets, are zero and the whole category. Outside the two positive cases of part~(2), a single monomorphism with locally free cokernel already suffices to give a nonreflective class.
+\end{theorem}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Part~(1) follows from Corollary~\ref{a:cor:surface} and Theorem~\ref{a:thm:dimension}, applied in the negative direction to the inclusion \(\OO_X\to\OO_X(D)\) for a hyperplane section \(D\). Theorem~\ref{b:thm:boundary} proves part~(2), including the restriction to a single subbundle inclusion in the negative cases.
+\end{proof}
+
+A generically surjective subbundle inclusion with locally free quotient is already an isomorphism. By contrast, on a smooth projective surface every set of generically surjective arrows admits reflection, but the class defined by a single line subbundle of a trivial bundle need not be reflective.
+
+\paragraph{Why finite rank matters.}
+General orthogonality theorems in locally presentable categories give an important comparison \cite{AHS}. The category here is not locally presentable: even a countable coproduct of copies of \(\OO_X\) cannot be represented by a bundle, as one sees by mapping to \(\OO_X\). Orthogonality to maps is also distinct from the perpendicular categories of objects defined using both \(\Hom\) and \(\Ext\); compare \cite{GL}.
+
+Our first approach keeps the generic rank under control. We work in \(\RefCat(X)\), the category of coherent reflexive sheaves, and enlarge an image inside a fixed finite direct sum of local objects. Noetherianity then gives termination. On a smooth surface the resulting sheaf is a bundle. In higher dimension failure of local freeness alone would not answer the question in \(\VecCat(X)\): a smaller collection of test objects might allow another representative. We show how to recover the nonfree sheaf as the kernel of a map between local bundles. This forces any bundle representative to agree with it.
+
+Our second approach allows arrows of increasing rank. On a curve of positive genus, a supply of acyclic line bundles puts incompatible requirements on the slopes and the quotients of a proposed universal target. In dimension at least two, a family of bundles of one fixed rank makes a natural operator exhibit infinitely many eigenvalues. Were the relevant functor represented by a finite-rank bundle, a single nonzero polynomial would annihilate that operator on the whole family.
+
+\paragraph{Point conditions.}
+The distinction between a point condition and a condition on an arrow is important. On a smooth curve, requiring all maps out of a given bundle to annihilate a specified nonzero fiber vector is an extension condition along an inverse elementary modification. The finite-rank construction in \cite[Theorem~2]{Point} gives explicit slope control in this case. In dimension at least two, the analogous point condition does not even define a right orthogonality class of bundle arrows \cite[Theorem~11]{Point}. Here every negative example in Theorem~\ref{main} is, by construction, the right orthogonality class of a single arrow. Neither of the two classifications depends on the results of \cite{Point}.
+
+
+\section{Generic epimorphisms and the reflexive category}
+\label{a:sec:epi}
+
+Let \(X\) be an integral Noetherian scheme, with generic point \(\xi\)
+and function field \(k(X)=\kappa(\xi)\).
+We use \(\RefCat(X)\) for the full category of coherent reflexive sheaves and
+\(\VecCat(X)\) for that of finite-rank vector bundles, in both cases including
+the zero object. All morphisms and all Hom spaces are ordinary sheaf
+morphisms, not derived ones. For a coherent sheaf \(F\) put
+\(F^*=\mathcal Hom_{\OO_X}(F,\OO_X)\), \(F^{**}=(F^*)^*\).
+An arrow \(f:P\to Q\) is generically surjective if its map on generic
+fibers is surjective. Here the testing arrows may be arbitrary coherent sheaf maps, even when the objects tested for locality are required to be reflexive. A reflection is an \emph{epireflection} if its universal map is a categorical epimorphism in the original category.
+
+\subsection{An epireflection theorem over integral Noetherian schemes}
+
+We first recall the required facts about reflexive hulls, taking care
+that no normality assumption is in force. Coherent duals are coherent
+and torsion-free. The natural evaluation \(F^*\to F^{***}\) is an
+isomorphism: its composition with the dual of \(F\to F^{**}\) is the
+identity. Both terms have the same generic rank. The complementary
+direct summand is therefore torsion and, being a subsheaf of a
+torsion-free sheaf, zero. In particular \(F^{**}\) is reflexive. If
+\(F\) is coherent and torsion-free, \(F\to F^{**}\) is a sheaf
+injection. Locally, a finite torsion-free module over a domain embeds
+in a finite free module by choosing generic coordinates and clearing
+denominators of finitely many generators. Its coordinate
+homomorphisms thus separate its elements.
+
+A morphism into a torsion-free sheaf is determined by its germ at
+\(\xi\): the image of the difference of two maps agreeing there would
+be a torsion subsheaf of the target. Consequently every map \(F\to L\)
+with \(L\) reflexive factors uniquely through \(F\to F^{**}\).
+Existence follows by taking double duals, and uniqueness holds since
+\(F\to F^{**}\) is a generic isomorphism. If \(F\subset E\) with \(E\)
+reflexive, the induced arrow \(F^{**}\to E\) is a sheaf injection
+because it is generically injective and its source is torsion-free.
+It contains the indicated copy of \(F\).
+These facts are also part of the standard theory of reflexive
+modules; see \cite[Lemmas~31.13.4 and~31.13.7--31.13.8,
+Remark~31.13.9]{a:SP}.
+In particular \(\RefCat(X)\) is additive and has sheaf kernels and
+reflexive hulls of sheaf cokernels as its categorical cokernels.
+Indeed, if \(K\) is the sheaf kernel of a map \(E\to E_1\) of
+reflexives, \(K^{**}\) embeds in \(E\), and its composite to \(E_1\)
+vanishes by generic vanishing. Thus \(K^{**}=K\).
+The cokernel assertion follows from the factorization through the
+double dual just proved.
+
+A categorical epimorphism in \(\RefCat(X)\) is precisely a generically
+surjective arrow. One direction is cancellation on generic fibers.
+For the other, if an arrow is not generically surjective, its coherent
+cokernel has positive generic rank, and passage to the reflexive hull
+of that cokernel yields a nonzero morphism annihilating the arrow.
+In particular the epimorphisms under discussion need not be
+surjections of sheaves. A generic isomorphism of bundles may at once
+be a sheaf monomorphism and a categorical epimorphism without being
+invertible.
+
+\begin{theorem}[Finite-rank epireflection]
+\label{a:thm:epi-ref}
+Let \(X\) be integral Noetherian and let \(\Sigma=\{f_i:P_i\to Q_i\}_{i\in I}\)
+be any set of generically surjective coherent sheaf arrows on \(X\).
+Write \(\mathcal L=\Sigma^\perp\) in \(\RefCat(X)\).
+For every coherent sheaf \(U\) there is an object \(R(U)\in\mathcal L\)
+and a generically surjective map \(u:U\to R(U)\) for which
+\begin{equation}
+ \Hom_X(R(U),L)\xrightarrow{\ \sim\ }\Hom_X(U,L)
+ \qquad (L\in\mathcal L)
+ \label{a:eq:epi-universal}
+\end{equation}
+by precomposition. In particular \(\rk R(U)\leq\rk U\).
+On \(\RefCat(X)\) this gives an epireflection into \(\mathcal L\).
+Thus every right Hom-orthogonality class defined by a set of
+categorical epimorphisms in \(\RefCat(X)\) is epireflective.
+\end{theorem}
+
+\begin{proof}
+For torsion-free targets the maps given by precomposition with
+\(f_i\) are automatically injective. Locality asks only for the
+existence of the extensions along these arrows. Finite direct sums of
+local objects are local.
+
+\smallskip
+\noindent\emph{A finite common target.}
+In the finite-dimensional vector space \(U_\xi\), intersect the
+generic kernels of all maps from \(U\) to members of \(\mathcal L\).
+This intersection is attained by some finite list
+\(a_j:U\to L_j\), \(L_j\in\mathcal L\): whenever an intersection
+obtained so far is too large, it can be made strictly smaller by
+adding another member of the collection. Dimension bounds the
+number of these strict decreases. The zero object is local; an
+empty list has zero direct sum.
+Take the common local target \(E=\bigoplus_jL_j\), let \(a=(a_j)\),
+and put \(F=\im(a)\subset E\).
+Every map \(b:U\to L\) to a local object kills the sheaf kernel of
+\(a\), since it kills that kernel generically and \(L\) is
+torsion-free. It therefore factors uniquely through \(F\).
+Let \(V_0=F^{**}\subset E\) using the injection into \(E\) established
+above. The map \(U\to V_0\) is generically surjective and
+\[
+ \Hom_X(V_0,L)\xrightarrow{\ \sim\ }\Hom_X(U,L)
+ \qquad (L\in\mathcal L)
+\]
+by the factorization through the double dual.
+
+\smallskip
+\noindent\emph{Enlarging inside the fixed target.}
+Suppose \(V\subset E\) is a coherent reflexive subsheaf with
+\(V_\xi=(V_0)_\xi\). For every \(i\) and every map
+\(\varphi:P_i\to V\), the composite into \(E\) extends uniquely to
+\(\psi_\varphi:Q_i\to E\). This uses the locality of \(E\).
+The generic image of \(\psi_\varphi\) is in \(V_\xi\) because
+\((f_i)_\xi\) is surjective. Let
+\[
+ S=V+\sum_{i,\ \varphi:P_i\to V}\im(\psi_\varphi)\ \subset E,
+ \qquad V^+=S^{**}\subset E.
+\]
+The sum defining \(S\) is attained by a finite subsum since \(E\) is
+coherent over a Noetherian scheme. This follows, for example, from
+ascending chain termination on a finite affine cover. Consequently
+\(S\) is coherent. The hull \(V^+\) is a coherent reflexive subsheaf
+of \(E\), contains \(V\), and has the same generic fiber.
+
+We check that this enlargement preserves the required universal
+property, not just the generic rank. Given \(b:V\to L\) with
+\(L\in\mathcal L\), for every \(\varphi\) there is a unique
+\(\chi_\varphi:Q_i\to L\) extending \(b\varphi\).
+At the generic point,
+\((\chi_\varphi)_\xi=b_\xi(\psi_\varphi)_\xi\)
+because both maps extend \(b_\xi\varphi_\xi\) through the surjection
+\((f_i)_\xi\). Choose a finite subsum realizing \(S\).
+On the corresponding finite direct sum of \(V\) and the \(Q_i\),
+take the map to \(L\) given by \(b\) and the \(\chi_\varphi\).
+It kills all sheaf relations in the map onto \(S\): they are killed
+generically, and \(L\) has no torsion. Hence it descends to a map
+\(S\to L\) extending \(b\). Passing to the hull gives a unique
+extension to \(V^+\). Uniqueness can also be seen at the generic
+point, since \(V\to V^+\) is a generic isomorphism.
+Thus restriction identifies \(\Hom_X(V^+,L)\) with \(\Hom_X(V,L)\)
+for every \(L\in\mathcal L\).
+
+\smallskip
+\noindent\emph{Termination.}
+Iterate the enlargement \(V\mapsto V^+\), beginning with \(V_0\).
+This is an ascending sequence of genuine coherent subsheaves of
+the same \(E\), so it terminates by the Noetherian ascending chain
+condition. At equality \(V=V^+\), every extension
+\(\psi_\varphi\) has image inside \(S\subset V^+=V\). Its
+factorization through \(V\) supplies the desired extension into
+\(V\). Thus \(V\) is itself local. Put \(R(U)=V\) at this stage.
+The composite \(U\to R(U)\) is generically onto and the successive
+Hom bijections give \eqref{a:eq:epi-universal}.
+The universal property gives uniqueness up to unique compatible
+isomorphism and functoriality in \(U\). This proves the theorem.
+\end{proof}
+
+\paragraph{Relation to the classical orthogonal subcategory problem.}
+The enlargement mechanism is classical. In particular,
+Freyd--Kelly's orthogonal subcategory theorem
+\cite[Theorem~4.1.3 and its proof, pp.~185--186]{a:FK}
+uses the image of a map to a local target and successively adjoins
+the images of the required extensions. Their general result uses
+completeness, cocompleteness, boundedness, co-well-poweredness
+and a proper factorization system. See also \cite{AHS}.
+In our finite coherent category one cannot simply take arbitrary
+sums to produce the universal target. Theorem~\ref{a:thm:epi-ref}
+instead chooses a finite common local target by its generic kernels;
+generic surjectivity keeps the generic fiber fixed, the reflexive
+hull gives actual compatible sheaf extensions, and the
+Noetherian property terminates the enlargement inside that target.
+It is this geometric specialization, without normality and without
+the general categorical hypotheses, which we establish. No new
+general adjoint functor theorem is claimed.
+
+For another aspect of the ambient category, Bodzenta--Bondal
+\cite[Theorem~4.2, Corollary~4.3 and Proposition~4.10 of the cited
+version]{a:BB} study the quasi-abelian category of reflexive sheaves
+on a normal surface, its right abelian envelope, and the
+reconstruction of the surface. Hanihara
+\cite[Theorem~3.7 and Corollary~3.15 of the cited version]{a:Han}
+gives quasi-abelianity for reflexive modules under an Auslander-type
+condition that in particular applies to commutative Noetherian
+normal domains. We do not assume quasi-abelianity or identify
+\(\mathcal L\) with an orthogonal class in an abelian envelope.
+Theorem~\ref{a:thm:epi-ref} concerns right orthogonality to arbitrary
+sets of generically surjective arrows \emph{inside} the finite
+reflexive category on an integral scheme.
+
+\begin{corollary}
+\label{a:cor:surface}
+On an integral regular Noetherian scheme of dimension at most two,
+every right Hom-orthogonality class in \(\VecCat(X)\) defined by a set
+of generically surjective coherent arrows is epireflective.
+In particular the assertion applies to any set of categorical
+epimorphisms of vector bundles.
+\end{corollary}
+
+\begin{proof}
+On these schemes every coherent reflexive sheaf is locally free,
+by the reflexive-freeness theorem over regular local rings of
+dimension at most two
+\cite[Lemma~31.13.15]{a:SP}. Thus \(\RefCat(X)=\VecCat(X)\)
+and Theorem~\ref{a:thm:epi-ref} applies.
+\end{proof}
+
+On a regular curve, the existence of the point-collision reflector
+from \cite{Point} can in particular be obtained from this result:
+its defining arrows are inverse elementary modifications at
+points, hence generic isomorphisms. Its explicit construction with
+slope bounds is not supplied by our finite common target argument.
+In higher dimension its point-collision conditions do not in
+general define an arrow-right-orthogonality class at all.
+There is therefore no contradiction with the present theorem.
+
+It is useful also to record that on an integral projective complex
+variety, in any dimension, categorical epimorphisms in \(\VecCat(X)\)
+are exactly the generically surjective bundle morphisms.
+Cancellation gives one direction as before. For the other, take the
+coherent cokernel of an arrow not generically surjective and divide
+by its torsion. The resulting nonzero torsion-free sheaf embeds in a
+finite sum of positive line twists: embed it in its double dual and
+dualize a generating surjection onto a sufficiently high positive
+twist of its dual. The composite map to this vector bundle is
+nonzero and annihilates the initial arrow. This latter assertion
+uses projectivity, and is not inferred for arbitrary schemes
+without enough vector bundles.
+
+\subsection{An individual-bundle criterion on a threefold}
+\label{a:sec:kernel}
+
+Let now \(X\) be a smooth integral projective complex variety, and
+\(\Sigma=\{f_i:P_i\to Q_i\}\) a \emph{finite} list of coherent sheaf arrows, not necessarily
+generically surjective. Retain \(\mathcal L\) as the local
+subcategory in \(\RefCat(X)\), and write
+\(\mathcal L_{\mathrm{vb}}=\mathcal L\cap\VecCat(X)\).
+The finite-list restriction matters in the next lemma, because we
+will impose simultaneous vanishing conditions for all the sources
+and targets of the arrows.
+
+\begin{lemma}[A diagram of actual local bundles]
+\label{a:lem:kernel}
+If \(R\in\mathcal L\) is locally free off a finite set of closed
+points, then \(R\) is the coherent sheaf kernel of an arrow
+\(E\to E'\) between two objects of \(\mathcal L_{\mathrm{vb}}\).
+The sheaf \(R\) is not required to be locally free.
+\end{lemma}
+
+\begin{proof}
+If \(R\) is locally free, it is the kernel of \(R\to0\) and
+there is nothing to prove. Thus we may assume \(\dim X>0\).
+Fix a very ample line bundle \(A\). Choose a generating surjection
+\(W^*\twoheadrightarrow R^*\), with
+\(W=(A^a)^{\oplus N}\) for some \(a,N\).
+On dualizing, \(R=R^{**}\) embeds in \(W\). If \(K_0\) is the
+kernel of the generating surjection, left-exact dualization
+identifies \(R\) with the kernel of \(W\to K_0^*\).
+Therefore \(T=W/R\) is torsion-free, being a subsheaf of
+\(K_0^*\). Wherever \(R\) is locally free the original generating
+surjection splits locally, so \(T\) is locally free as well.
+Let \(Z_0\) be a finite closed set outside which both are locally
+free. If \(T=0\), \(R=W\) is already a local bundle and is the
+kernel of \(R\to0\). Otherwise choose a sheaf injection
+\(T\to B\) into a finite sum of positive line twists, as above.
+
+For \(h\) sufficiently large, take a divisor
+\(H\in |A^h|\) disjoint from \(Z_0\); this amounts to choosing a
+section nonzero at each of finitely many given points.
+By multiplication with that section, \(T(-H)\) is a subsheaf of
+\(T\), since \(T\) is torsion-free.
+Let \(E\subset W\) be the preimage of this subsheaf. We obtain
+\begin{equation}
+ 0\longrightarrow R\longrightarrow E
+ \longrightarrow T(-H)\longrightarrow0 .
+ \label{a:eq:preimage}
+\end{equation}
+The sheaf \(E\) is a vector bundle. Off \(H\) it equals \(W\).
+Near a point of \(H\) the sequence
+\(0\to R\to W\to T\to0\) has locally free ends and splits
+locally; the indicated preimage is locally isomorphic to
+\(R\oplus T(-H)\). Notice that the inclusion of \(R\) into this
+bundle need not be a subbundle at \(Z_0\).
+
+Choose \(h\) large enough that for each \(i\)
+\begin{equation}
+ \begin{aligned}
+ \Hom_X(P_i,B(-H))&=0,&
+ \Hom_X(Q_i,B(-H))&=0,\\
+ \Hom_X(P_i,T(-H))&=0,&
+ \Hom_X(Q_i,T(-H))&=0.
+ \end{aligned}
+ \label{a:eq:negative}
+\end{equation}
+Indeed the sheaf Hom from any fixed coherent source into \(B\)
+is coherent and torsion-free, hence embeds in a finite sum of
+positive line twists. Sufficiently high negative twists have no
+global sections. The two vanishings with \(T(-H)\) then follow by
+the injection \(T(-H)\to B(-H)\).
+One value of \(h\) suffices since the list is finite.
+The bundle \(E'=B(-H)\) is local, its relevant Hom spaces being
+zero. Also every map from \(P_i\) or \(Q_i\) to \(E\) factors
+uniquely through \(R\), by \eqref{a:eq:preimage} and
+\eqref{a:eq:negative}. Thus \(E\) is local by locality of \(R\).
+The composite
+\begin{equation}
+ E\longrightarrow T(-H)\lhook\joinrel\longrightarrow E'
+ \label{a:eq:kernel-arrow}
+\end{equation}
+has precisely \(R\) as its coherent sheaf kernel.
+\end{proof}
+
+The above construction does not claim such a diagram for arbitrary
+positive-dimensional nonfree loci: one cannot in general choose
+an ample divisor avoiding such a locus.
+
+\begin{theorem}[Testing whether a reflection remains locally free]
+\label{a:thm:individual}
+For \(U\in\VecCat(X)\), let \(u:U\to R\) be a map to an object of
+\(\mathcal L\) such that precomposition gives a bijection
+\(\Hom_X(R,E)\to\Hom_X(U,E)\) for every \(E\in\mathcal L_{\mathrm{vb}}\). Suppose \(R\) is locally free off a
+finite set of closed points. Then \(U\) has a reflection into
+\(\mathcal L_{\mathrm{vb}}\) in \(\VecCat(X)\) if and only if \(R\)
+is locally free. In that case its vector-bundle reflection is the
+same reflection \(u\).
+In particular, on a smooth integral projective complex threefold
+and for a finite list of generically surjective coherent arrows,
+\(U\) has a reflection among bundles if and only if its reflexive
+reflection from Theorem~\ref{a:thm:epi-ref} is locally free.
+\end{theorem}
+
+\begin{proof}
+If \(R\) is locally free, its universal property gives the assertion
+by restricting the test objects to the local bundles.
+Conversely suppose \(v:U\to V\) is a universal map into
+\(\mathcal L_{\mathrm{vb}}\).
+Use Lemma~\ref{a:lem:kernel}, with \(R\) the kernel of
+\eqref{a:eq:kernel-arrow}. The composite \(U\to R\to E\)
+factors through \(v\) by a morphism \(j:V\to E\).
+Composing \(j\) to \(E'\) gives zero after precomposition by \(v\),
+and this precomposition is injective by the universal property of
+\(v\) for the local bundle \(E'\).
+Thus \(j\) factors through the coherent sheaf kernel \(R\) by a
+morphism \(t:V\to R\) with \(tv=u\).
+On the other hand, the hypothesis on \(u\) gives \(s:R\to V\)
+with \(su=v\). Let \(i:R\hookrightarrow E\) be the kernel inclusion.
+Then \(itsu=itv=iu\), so \(its=i\) by the hypothesis on \(u\)
+with the \emph{bundle} \(E\) as target. Since \(i\) is monic,
+\(ts=\mathrm{id}_R\). This step does not test \(u\) against a
+possibly nonfree target.
+Similarly \(stv=su=v\) implies \(st=\mathrm{id}_V\)
+by that of \(v\) into \(V\). Consequently
+\(R\simeq V\) is a vector bundle. We have not assumed that the
+kernel of \eqref{a:eq:kernel-arrow} exists in \(\VecCat(X)\).
+It is precisely its coherent sheaf kernel that the universal
+properties force to be locally free.
+
+Finally, on a smooth threefold a reflexive sheaf is locally free
+in codimensions at most two, since the local rings there are
+regular of dimension at most two. Its nonfree locus is therefore
+finite, giving the last assertion.
+\end{proof}
+
+\subsection{Rigidity from generation at a point}
+\label{a:sec:counterexample}
+
+The next obstruction is intrinsic to a reflective subcategory. It does not require specified testing arrows. Fix a very ample line bundle \(A\), and write \(F(t)=F\otimes A^t\). We say a coherent sheaf is generated at \(x\) if its global sections span its fiber there.
+
+\begin{theorem}[High-dimensional rigidity]\label{a:thm:dimension}
+Let \(X\) be a smooth integral projective complex variety of dimension \(d\geq3\).
+\begin{enumerate}
+\item Let \(\mathcal D\) be a full replete reflective subcategory of \(\VecCat(X)\). Suppose that for every closed point \(x\) and arbitrarily large positive integers \(n\) there is a nonzero \(B\in\mathcal D\) such that \(B^*(-n)\) is generated at \(x\). Then \(\mathcal D=\VecCat(X)\). In particular it suffices that \(\mathcal D\) contain \(A^{-n}\) for an unbounded set of positive integers.
+\item For a finite set of coherent sheaf arrows, the class of local bundles is reflective if and only if every bundle is local. For tests between bundles this is equivalent to every test being an isomorphism.
+\item For an arbitrary set of generically surjective coherent sheaf arrows, the class of local bundles is reflective if and only if it is zero or all of \(\VecCat(X)\). The only full replete epireflective subcategories of \(\VecCat(X)\) are those two.
+\end{enumerate}
+\end{theorem}
+
+The bundle \(B\) in part~(1), even its rank, may vary with \(x\) and \(n\). We do not require generation away from the chosen point. We require the \emph{whole} dual fiber after twisting to be spanned, not just a nonzero functional.
+
+\begin{proof}[Proof of part~(1)]
+A full replete reflective subcategory contains zero and is closed under finite direct sums, since these are finite products. Recall the argument of Theorem~\ref{a:thm:individual}. Suppose \(R\) is the sheaf kernel of an arrow between objects of \(\mathcal D\), and \(w:U\to R\) from a bundle induces bijections
+\[
+ \Hom_X(R,E)\longrightarrow\Hom_X(U,E)\qquad(E\in\mathcal D).
+\]
+Then \(R\) must be a bundle: compare \(w\) with the reflection of \(U\), using the kernel diagram. The argument there uses only the indicated bijections and the two objects of the diagram, not membership of \(R\) in \(\mathcal D\).
+
+Suppose that a reflection \(u:P\to L\) is not injective on every fiber. Choose a closed point \(x\) and \(0\ne v\in\ker(u_x)\), with the subscript denoting the fiber map.
+
+\paragraph{An isolated nonfree sheaf.}
+Choose sections \(s_1,\ldots,s_N\) generating \(\mathcal I_x(1)\); the hyperplanes through \(x\) in a very ample embedding do this. Put \(s=(s_1,\ldots,s_N)^t\) and form
+\begin{equation}\label{r:point}
+ 0\longrightarrow\OO_X(-1)\xrightarrow{s}
+ \OO_X^{\oplus N}\longrightarrow T_0\longrightarrow0.
+\end{equation}
+The column is injective as a sheaf map. The cokernel is locally free off \(x\), but its fiber at \(x\) has dimension \(N\), one greater than its rank. By the depth lemma its depth at \(x\) is at least \(d-1\geq2\). Its torsion subsheaf is zero, since it would be supported at \(x\) and have finite length there. Thus \(T_0\) is reflexive by the torsion-free \(S_2\) criterion \cite[Lemma~31.13.13]{a:SP}. As in Lemma~\ref{a:lem:kernel}, choose
+\[
+ 0\longrightarrow T_0\longrightarrow\OO_X(h)^{\oplus a}
+       \longrightarrow Q\longrightarrow0,\qquad
+ Q\hookrightarrow\OO_X(h')^{\oplus b}
+\]
+by dualizing a generating surjection onto a twist of \(T_0^*\) and then embedding the torsion-free quotient.
+
+\paragraph{Two generation requirements.}
+Fix a nonzero \(E_0\in\mathcal D\), which exists by hypothesis. Define
+\[
+ J=\ker\left(
+ P(h+1)\oplus L(h)^{\oplus N}\longrightarrow L(h+1)
+ \right),
+ \qquad (p,\ell_i)\longmapsto u(p)-\sum_i s_i\ell_i ,
+\]
+where the rule describes the map inside the kernel. Trivialize the relevant line fibers at \(x\). Some element \(j_v\) of the fiber of \(J\) maps to \(v\) under the first projection. Indeed, choose a germ lifting \(v\). Its image under \(u\) vanishes at \(x\), so it can be expressed in the stalk as a sum of the \(s_i\) times germs in the indicated twists of \(L\). Take the fiber of the resulting germ in \(J\). This does not assume that taking a fiber preserves kernels.
+
+Take \(n\) sufficiently large that \(J(n)\) and \(E_0(n+h-h')\) are globally generated, with \(B\) as in part~(1) at this \(x,n\). Products of sections show that
+\[
+ B^*\otimes J\qquad\text{and}\qquad B^*\otimes E_0(h-h')
+\]
+are both generated at \(x\). The large twists were chosen on fixed sheaves before \(B\) was selected.
+
+\paragraph{A kernel with both terms in \(\mathcal D\).}
+The second condition gives a map \(B(h'-h)\to E_0^{\oplus c}\) injective on the fiber at \(x\), by choosing enough maps to separate that fiber. It is therefore injective at the generic point and hence as a sheaf map. Tensoring the presentation of \(Q\) by \(B(-h)\) and using the two injections gives
+\[
+ T:=T_0\otimes B(-h)\simeq\ker\left(B^{\oplus a}\longrightarrow E_0^{\oplus bc}\right).
+\]
+Both terms belong to \(\mathcal D\), and \(T\) is not locally free at \(x\) because \(B\) has positive rank.
+
+\paragraph{The universal map.}
+Let \(r=\rk B\), and choose a basis \(\varphi_1,\ldots,\varphi_r\) of the dual fiber of \(B\) at \(x\). Using generation of \(B^*\otimes J\), choose \(r\) maps \(B\to J\) whose fiber values are \(\varphi_j\otimes j_v\). Their first components, after twisting, give
+\[
+ \beta:B(-h-1)\longrightarrow P^{\oplus r}.
+\]
+This is injective on the fiber at \(x\), where it sends \(z\) to \((\varphi_j(z)v)_j\). The remaining components give
+\(\ell:B(-h)^{\oplus N}\to L^{\oplus r}\) with
+\[
+ u^{\oplus r}\beta=\ell s_B,\qquad
+ s_B:B(-h-1)\longrightarrow B(-h)^{\oplus N},
+\]
+where \(s_B\) is the column in \eqref{r:point} tensored by \(B(-h)\).
+
+Set
+\[
+ \begin{aligned}
+ U&=\operatorname{coker}\bigl((s_B,\beta):
+ B(-h-1)\to B(-h)^{\oplus N}\oplus P^{\oplus r}\bigr),\\
+ R&=\operatorname{coker}\bigl((s_B,u^{\oplus r}\beta):
+ B(-h-1)\to B(-h)^{\oplus N}\oplus L^{\oplus r}\bigr).
+ \end{aligned}
+\]
+The first column is injective on every fiber, by \(s_B\) off \(x\) and by \(\beta\) at \(x\), so \(U\) is locally free. In the second presentation the automorphism \((b,l)\mapsto(b,l-\ell b)\) of the target changes the column to \((s_B,0)\). Thus \(R\simeq T\oplus L^{\oplus r}\) is not locally free, but is a kernel between objects of \(\mathcal D\): adjoin \(L^{\oplus r}\) to the source of the kernel diagram for \(T\), with zero map on that summand.
+
+The induced map \(w:U\to R\) is the pushout of \(u^{\oplus r}\) along \(P^{\oplus r}\to U\) in coherent sheaves, directly from the two presentations. For \(E\in\mathcal D\), every map \(U\to E\) restricts to a map on \(P^{\oplus r}\) factoring uniquely through \(u^{\oplus r}\). Hence precomposition by \(w\) induces the bijection at the start of the proof. This forces \(R\) to be locally free, a contradiction.
+
+Every unit \(u:P\to L\) is therefore injective on every fiber and has a bundle cokernel \(C\). Injectivity of precomposition with \(u\) gives \(\Hom_X(C,E)=0\) for all \(E\in\mathcal D\). Consequently \(C\to0\) is itself a reflection and must be fiberwise injective. Thus \(C=0\), and every unit is an isomorphism. This proves part~(1).
+\end{proof}
+
+\begin{proof}[Proof of parts~(2) and (3)]
+For a finite list of coherent tests, all sufficiently negative powers \(A^{-n}\) are local: both Hom spaces vanish for each test, as in \eqref{a:eq:negative}. Apply part~(1) and, for bundle arrows, Yoneda. Conversely the full category is reflective.
+
+For any set of generically surjective tests, suppose a nonzero bundle \(E\) is local. Then finite direct sums of \(E\) are local, as is any subbundle with locally free quotient of such a sum. Indeed, given a map from a test source to the subbundle, first extend to the test target with values in the sum. Its composite to the quotient vanishes at the generic point, and hence everywhere since the quotient is torsion-free. Uniqueness is inherited from the sum. This is the strong-subobject argument for epireflections; compare \cite[Propositions~2.1(a) and~2.3(a)]{BCM}.
+
+For \(n\) large, global generation of \(E(n)\) supplies a fiberwise injective map \(A^{-n}\to E^{\oplus c}\), by taking the tuple of generating sections. Thus \(A^{-n}\) is local. Part~(1) proves the claimed alternative if the class is reflective. The zero subcategory and the full category are both epireflective.
+
+Finally, any full replete epireflective subcategory is the right orthogonality class of its units, which are generically surjective in \(\VecCat(X)\). Indeed each local object is orthogonal to every unit; conversely an object orthogonal to its own unit is a retract of its reflection and the unit is then an isomorphism by uniqueness. One may take the units on a skeleton. This proves the last assertion.
+\end{proof}
+
+The alternatives are distinct. For example, all arrows \(A^{-n}\to0\), \(n\geq0\), together cut out the zero subcategory by global generation after positive twisting. A finite list never does. Also, the full subcategory of trivial bundles is proper, nonzero and reflective: the coevaluation
+\(U\to\Hom_X(U,\OO_X)^*\otimes_\C\OO_X\)
+is a reflection by \(\Hom_X(\OO_X,\OO_X)=\C\). This subcategory is not epireflective. Thus one cannot drop the hypothesis in part~(1).
+
+In particular, for any nonzero effective Cartier divisor \(D\), the single inclusion \(\OO_X\to\OO_X(D)\) gives a nonreflective orthogonality class in \(\VecCat(X)\). It is a categorical epimorphism, invertible at the generic point. Its right orthogonality class in \(\RefCat(X)\) is epireflective by Theorem~\ref{a:thm:epi-ref}.
+
+\section{The boundary for arbitrary arrows in vector bundles}
+\label{b:sec:boundary}
+
+We now ask when all sets of maps, without a generic surjectivity assumption, give reflections. We return to the setting of Theorem~\ref{main}: $X$ is smooth, integral and projective over $\C$, and the ambient category is $\VecCat(X)$. The second assertion of that theorem admits a more precise formulation.
+
+\begin{theorem}\label{b:thm:boundary}
+For a smooth integral projective variety $X$ over $\C$, the following are equivalent:
+\begin{enumerate}
+\item Every set of arrows in $\VecCat(X)$ has a reflective right Hom-orthogonal subcategory.
+\item Every single subbundle inclusion with locally free quotient in $\VecCat(X)$ has a reflective right Hom-orthogonal subcategory.
+\item $X$ is a point or is isomorphic to $\mathbb P^1$.
+\end{enumerate}
+For a curve of positive genus, the arrow disproving {\rm(2)} can be chosen to have a rank-one quotient. For $\dim X\geq 2$, the arrow can be chosen as an inclusion of a line bundle into a trivial bundle, with locally free quotient.
+\end{theorem}
+
+The implication (1)$\Rightarrow$(2) is immediate. We prove the remaining implications in the following subsections. The two negative constructions use different mechanisms: a universal extension on curves, and an infinite-spectrum obstruction on higher-dimensional varieties.
+
+\subsection{A point and the projective line}
+\label{b:sec:p1}
+
+For a point, the category is that of finite-dimensional complex vector spaces. Precomposition with a nonisomorphism fails to be bijective on every nonzero target, by rank-nullity. Thus a right Hom-orthogonal class is either the entire category (all the arrows are isomorphisms) or the zero class. Both are reflective.
+
+On $\mathbb P^1$ every bundle is a finite direct sum of line bundles $\OO(n)$, by the Birkhoff--Grothendieck splitting theorem \cite[Theorem~2.1]{b:Grothendieck}, together with algebraic--analytic comparison \cite{b:GAGA}. Right orthogonality to any set of arrows is preserved under finite direct sums and direct summands. Hence such a class is determined by its set $T\subseteq\mathbb Z$ of local line degrees.
+
+\begin{lemma}\label{b:lem:twopoint}
+Let $f:A\to B$ be a bundle arrow on $\mathbb P^1$. If $t<t'$ and both $\OO(t)$ and $\OO(t')$ are $f$-local, then $\OO(n)$ is $f$-local for every $n\leq t$.
+\end{lemma}
+\begin{proof}
+Choose splittings of $A$ and $B$. Write $A_{\mathrm{lo}}$ and $B_{\mathrm{lo}}$ for the sums of summands of degree at most $t$, and $A_{\mathrm{hi}}$ and $B_{\mathrm{hi}}$ for the remaining sums. Because
+\[
+ \Hom(A_{\mathrm{hi}},B_{\mathrm{lo}})=0,
+\]
+the low-target component of $f$ factors through $A_{\mathrm{lo}}$ to define $f_{\mathrm{lo}}:A_{\mathrm{lo}}\to B_{\mathrm{lo}}$. Neither high sum has a map to $\OO(t)$. Locality of $\OO(t)$ therefore implies that precomposition with $f_{\mathrm{lo}}$ is an isomorphism on Hom into $\OO(t)$. Both $B_{\mathrm{lo}}^*\otimes\OO(t)$ and $A_{\mathrm{lo}}^*\otimes\OO(t)$ are globally generated. Surjectivity on global sections of the dual map twisted by $\OO(t)$ consequently implies surjectivity of that bundle map, and
+\[
+ \rk B_{\mathrm{lo}}\geq\rk A_{\mathrm{lo}}.
+\]
+
+The equality of the two Hom dimensions at $t$ and the formula for Hom between line bundles give
+\begin{align*}
+ &\dim\Hom(B_{\mathrm{lo}},\OO(t'))
+ -\dim\Hom(A_{\mathrm{lo}},\OO(t'))\\
+ &\hspace{2cm}=(t'-t)(\rk B_{\mathrm{lo}}-\rk A_{\mathrm{lo}}).
+\end{align*}
+If the rank inequality were strict, this difference would be positive, yielding a nonzero kernel of precomposition with $f_{\mathrm{lo}}$ at $t'$. Extending a map in that kernel by zero on $B_{\mathrm{hi}}$ gives a nonzero kernel of precomposition with $f$ because the $A_{\mathrm{hi}}\to B_{\mathrm{lo}}$ component is zero. This contradicts locality at $t'$. Thus the ranks agree, the surjective dual bundle map is an isomorphism, and $f_{\mathrm{lo}}$ is an isomorphism. For every $n\leq t$, the high summands still have no Hom to $\OO(n)$; the same low isomorphism proves locality.
+\end{proof}
+
+The two-point property of Lemma~\ref{b:lem:twopoint} persists under intersections. Equivalently, for every $n\notin T$ there is at most one member of $T$ strictly above $n$. We can construct reflections explicitly. If $n\in T$, use the identity of $\OO(n)$. If $n\notin T$ and there is no higher local degree, use the zero map $\OO(n)\to 0$: all its Hom spaces into local targets vanish. Otherwise let $b>n$ be the unique higher local degree. With
+\[
+ V=\Hom(\OO(n),\OO(b)),
+\]
+use the canonical coevaluation map
+\[
+ \OO(n)\longrightarrow V^*\otimes\OO(b),
+\]
+corresponding to the identity in $\operatorname{End}(V)$. Its precomposition on Hom into $\OO(b)$ is the identity under the canonical identifications. Into every other local line $\OO(t)$, necessarily $t<n$, both Hom spaces vanish. Since all local targets split into local lines, this coevaluation is a reflection. Taking finite direct sums of these arrows reflects any bundle. The universal property provides the functor, independent up to canonical isomorphism of the chosen splittings. This establishes Theorem~\ref{b:thm:boundary}(1) on $\mathbb P^1$.
+
+\begin{proposition}\label{b:prop:p1classification}
+The full replete reflective subcategories of $\VecCat(\mathbb P^1)$ are precisely the classes of finite direct sums of line bundles whose degree sets consist of a downward initial interval of $\mathbb Z$, possibly with one additional point above the interval. The empty interval and the entire interval $\mathbb Z$ are allowed. Each such subcategory is the right Hom-orthogonal subcategory of a set of arrows.
+\end{proposition}
+\begin{proof}
+Any full replete reflective subcategory is closed under finite products and retracts in the ambient category, by the universal property of reflection. It therefore contains zero and is closed under finite direct sums and summands. By splitting, it is determined by a degree set $T$.
+
+Suppose $n\notin T$ and there are two local degrees $b<c$ strictly above $n$, with $b$ chosen least above $n$ (replace the originally chosen smaller degree if necessary). Let $R$ be a reflection of $\OO(n)$. No line summand of $R$ can have degree $a\leq n$: it would be local, hence $a<n$, and the projection $R\to\OO(a)$ would be a nonzero map to a target for which $\Hom(\OO(n),\OO(a))=0$. The multiplicity of $\OO(b)$ in $R$ must then be $b-n+1$ by the dimension of $\Hom(R,\OO(b))$, since higher summands do not contribute. But this gives
+\[
+ \dim\Hom(R,\OO(c))
+ \ \geq\ (b-n+1)(c-b+1)
+ \ >\ c-n+1,
+\]
+contradicting the universal property. Thus $T$ has the two-point property, which is exactly the interval-plus-point condition in the statement. The coevaluation construction above proves the converse.
+
+For arrow realization, the interval $n<a$ is defined by $0\to\OO(a)$. The whole category is defined by the empty family, and the zero class by $0\to\OO(a)$ for all integers $a$. To realize the interval $n<a$ together with an isolated point $b\geq a+1$, choose a nonzero extension
+\[
+ 0\longrightarrow\OO(a)\xrightarrow{f}Q
+ \longrightarrow\OO(b+1)\longrightarrow0.
+\]
+Such an extension exists because $H^1(\OO(a-b-1))\ne0$. By the long exact Hom sequence, locality of $\OO(n)$ requires $n<b+1$ and the vanishing of the connecting map
+\[
+ \Hom(\OO(a),\OO(n))\longrightarrow\Ext^1(\OO(b+1),\OO(n)).
+\]
+It vanishes for $n<a$ (zero domain) and for $n=b$ (zero codomain). For $a\leq n\leq b-1$ it does not vanish: Serre duality identifies its pairings with the pairings of the nonzero extension class against products in the surjective multiplication map
+\[
+ H^0(\OO(n-a))\otimes H^0(\OO(b-n-1))
+ \longrightarrow H^0(\OO(b-a-1)).
+\]
+Both degrees on the left are nonnegative, so surjectivity follows directly from homogeneous monomials. These pairings cannot all vanish. For $n\geq b+1$, locality already fails on injectivity because $\Hom(\OO(b+1),\OO(n))\ne0$. Thus the local set is exactly $n<a$ or $n=b$. An isolated singleton $\{b\}$ is the intersection of these classes for $a$ tending to minus infinity. An additional point immediately above the initial interval just gives another initial interval. This proves all assertions.
+\end{proof}
+
+\subsection{Positive genus: a universal-extension obstruction}
+\label{b:sec:curve}
+
+Let $C$ be a smooth integral projective curve of genus $g\geq1$, and let $K$ be its canonical line bundle. Choose a line bundle $P$ of degree at most $-5g$, put $N=h^1(P)>0$, and choose a basis $e_1,\ldots,e_N$ of $H^1(P)$. Consider the extension
+\begin{equation}\label{b:eq:univext}
+ 0\longrightarrow P^{\oplus N}\xrightarrow{f}Q
+ \longrightarrow \OO_C\longrightarrow0
+\end{equation}
+whose class has coordinates $e_1,\ldots,e_N$. This is the usual universal extension \cite[Section~3]{b:HillePerling}. The middle term is a vector bundle, and $f$ has a rank-one locally free quotient.
+
+\begin{proposition}\label{b:prop:curve}
+The line bundle $P$ has no reflection into $f^\perp$ for the arrow in \eqref{b:eq:univext}.
+\end{proposition}
+\begin{proof}
+Applying $\Hom(-,E)$ to \eqref{b:eq:univext} shows that $E$ is $f$-local if and only if $H^0(E)=0$ and every map $p:P\to E$ induces zero on $H^1(P)\to H^1(E)$. Indeed, the connecting map sends a tuple $(p_1,\ldots,p_N)$ to $\sum_i(p_i)_*e_i$, so its vanishing is precisely that condition. By Serre duality the second condition is equivalent to
+\begin{equation}\label{b:eq:compositezero}
+ P\longrightarrow E\longrightarrow K
+ \quad\text{being zero for all such pairs of maps.}
+\end{equation}
+
+Let $L$ be any degree $g-1$ line with $H^0(L)=0$. Such lines form a nonempty open subset of $\operatorname{Pic}^{g-1}(C)$: the effective locus is the image of $\operatorname{Sym}^{g-1}(C)$, of dimension at most $g-1<g$ (for $g=1$ it is the single trivial line). Riemann--Roch gives $H^1(L)=0$, so every such $L$ is $f$-local.
+
+Suppose $u:P\to R$ is a reflection with $R$ local. Fix one such $L$. The line $L\otimes P^{-1}$ has degree at least $6g-1$ and is globally generated by Serre duality applied after subtracting a point. Every map $P\to L$ factors through $u$. Hence $u$ is nonzero on every fiber and is a line subbundle; put $A=R/u(P)$, a vector bundle. The injectivity of $\Hom(R,L)\to\Hom(P,L)$ says $\Hom(A,L)=0$. If $A\ne0$, it follows that its minimum Harder--Narasimhan slope satisfies $\mu_{\min}(A)\geq0$: otherwise the negative-degree last Harder--Narasimhan quotient $D$ satisfies
+\[
+ \chi(D^*\otimes L)=-\deg D>0,
+\]
+so there is a nonzero map $D\to L$ and hence $A\to L$, a contradiction.
+
+By \eqref{b:eq:compositezero}, every map $R\to K$ kills $u(P)$ and factors through $A$. If $A=0$, it is zero. Otherwise choose a line $M$ of degree $2g$. The bundle $A\otimes M$ is globally generated: for every point $y$,
+\[
+ H^1(A\otimes M(-y))^*\simeq\Hom(A\otimes M(-y),K)=0
+\]
+by the slope inequality, since the source has minimum slope at least $2g-1>2g-2=\deg K$. If $\delta:A\to K$ is nonzero, global generation gives $s\in H^0(A\otimes M)$ with $\delta(s)\ne0$. Multiplying $s$ by sections of $P^{-1}\otimes M^{-1}$ gives maps $P\to A$ whose images under postcomposition by $\delta$ span at least
+\[
+ h^0(P^{-1}\otimes M^{-1})\geq2g+1>g
+\]
+dimensions: multiplication by the nonzero section $\delta(s)$ is injective on global sections over an integral curve, and Riemann--Roch gives the indicated bound from degree at least $3g$.
+
+On the other hand, the liftable subspace
+\[
+ \im\bigl(\Hom(P,R)\longrightarrow\Hom(P,A)\bigr)
+\]
+has codimension at most $\dim\Ext^1(P,P)=h^1(\OO_C)=g$. All maps in that subspace are killed by $\delta$, by \eqref{b:eq:compositezero} applied to their lifts. The image dimension under $\delta$ on $\Hom(P,A)$ is therefore at most $g$, a contradiction. Hence every $R\to K$ is zero, and Serre duality gives $H^1(R)=0$.
+
+Locality also gives $H^0(R)=0$. The bundle $R$ has positive rank, since it contains $P$, and Riemann--Roch yields $\mu(R)=g-1$. A subbundle of larger slope would have positive Euler characteristic and consequently a nonzero section, impossible; hence $R$ is semistable. If $R$ has a nonzero map to a degree $g-1$ line $L$, its torsion-free image is a quotient line bundle of $R$ of degree at least $g-1$, while its inclusion in $L$ forces degree at most $g-1$. Thus the map is surjective, and $L$ is a stable Jordan--H\"older factor of $R$ in the abelian category of semistable bundles of slope $g-1$. Only finitely many isomorphism classes of lines can occur this way. Choose an acyclic degree $g-1$ line outside this finite set, possible because the acyclic open subset of $\operatorname{Pic}^{g-1}(C)$ has positive dimension. Then $\Hom(R,L)=0$ but $\Hom(P,L)\ne0$ by Riemann--Roch, contradicting the reflection property.
+\end{proof}
+
+\subsection{Higher dimension: a spectral obstruction with a line source}
+\label{b:sec:higher}
+
+Throughout this subsection $X$ is a smooth integral complex projective variety of dimension $d\geq2$.
+
+\begin{lemma}[Spectral criterion]\label{b:lem:spectral}
+Let $f,h:P\to B$ be two bundle arrows. For each $f$-local $E$, the formula
+\[
+ T_E=(f_E^*)^{-1}h_E^*\in\operatorname{End}_{\C}\Hom(B,E)
+\]
+defines a natural endomorphism of the covariant functor $\Hom(B,-)$ on $f^\perp$. If $B$ admits a reflection into $f^\perp$, some nonzero polynomial $p\in\C[z]$ satisfies $p(T_E)=0$ for every $E\in f^\perp$.
+\end{lemma}
+\begin{proof}
+Naturality holds because both precomposition maps are natural and $f_E^*$ is invertible on the local subcategory. Suppose $u:B\to R$ is a reflection. Since $\Hom(B,R)$ is finite-dimensional by properness and coherence, take a nonzero annihilating polynomial of $T_R$ (use $p=1$ if that space is zero). Given $v\in\Hom(B,E)$, express it as $v=au$ for a map $a:R\to E$. Naturality gives $p(T_E)v=a\,p(T_R)u=0$.
+\end{proof}
+
+Thus it suffices to find fixed $f,h$ and $f$-local bundles $E_t$ on which $T_{E_t}$ has a nonzero eigenvector of eigenvalue $t$, for infinitely many $t\in\C$.
+
+\begin{proposition}\label{b:prop:higher}
+There exists a line subbundle inclusion $f:P\to B$ with $B$ trivial, and with locally free quotient, for which $B$ has no reflection into $f^\perp$.
+\end{proposition}
+\begin{proof}
+\emph{The interpolation data.}
+Choose a sufficiently ample line bundle $L$ such that $H^1(L)=0$ and
+\[
+ m=h^0(L)>\max(d,1),
+\]
+by Serre vanishing and the Hilbert polynomial. Fix a nonzero section $\sigma$ of $L$. Choose $m$ distinct points $y_1,\ldots,y_m$ outside its zero locus such that evaluation is an isomorphism
+\[
+ H^0(L)\xrightarrow{\ \sim\ }\bigoplus_{i=1}^{m}L_{y_i}.
+\]
+To do so inductively, if the kernel of the evaluations already chosen is nonzero, choose a nonzero section in it. This section is nonvanishing somewhere outside the zero locus of $\sigma$ and the previous finite set, because $X$ is integral. Evaluation there decreases the kernel dimension by one.
+
+Choose a very ample line bundle $A$ sufficiently high so that:
+\begin{enumerate}
+\item $A\otimes L^{-1}$ is globally generated, has at least $m+1$ independent sections, and its sections interpolate arbitrary values at $y_1,\ldots,y_m$;
+\item $K_0=L\otimes A^{-1}$ satisfies $H^0(K_0)=H^1(K_0)=0$;
+\item sections of $A$ interpolate at every set of at most $m+1$ distinct closed points.
+\end{enumerate}
+For the first condition use global generation of high twists, Serre vanishing applied to the ideal of the finite point set, and the Hilbert polynomial. For the second, Serre duality and $d\geq2$ reduce it to vanishing of $H^d$ and $H^{d-1}$ of the sufficiently positive line $\omega_X\otimes A\otimes L^{-1}$. For the third, take $A$ a sufficiently high power of a fixed very ample line. Given any $k\leq m+1$ distinct points and one of them distinguished, take $k-1$ hyperplane sections, each vanishing at one of the other points but not the distinguished point. Their product, increased to the chosen power by a section nonvanishing at the distinguished point, realizes the required single-coordinate evaluation. These conditions hold simultaneously for every sufficiently high power.
+
+Choose nonzero fiber identifications $A_{y_i}\simeq\C$, and let
+\[
+ \lambda:H^0(A)\longrightarrow\C
+\]
+be the sum of the evaluation functionals at the $y_i$. Its kernel $W$ is a basepoint-free hyperplane in $H^0(A)$. Indeed evaluation at any point in the selected list is not proportional to $\lambda$, by independence of the $m\geq2$ evaluations; evaluation at any point outside the list is independent of all of them by property (3). Thus the restriction of evaluation to $W$ is nonzero everywhere. Put $b=\dim W$, choose a basis $w_1,\ldots,w_b$ of $W$, and define
+\[
+ P=A^{-1},\qquad B=\OO_X^{\oplus b},\qquad
+ f:P\longrightarrow B
+\]
+by these basis sections. Basepoint freeness makes $f$ a line subbundle inclusion with locally free quotient.
+
+\emph{A fixed projection and a second arrow.}
+Put $V=H^0(A\otimes L^{-1})$. Multiplication by $\sigma$ gives an injective map $V\to H^0(A)$, as $X$ is integral. Define
+\[
+ \Psi:V\longrightarrow H^0(L)^*,\qquad
+ \Psi(\alpha)(s)=\lambda(\alpha s).
+\]
+The map $\Psi$ is surjective: the values of $\alpha$ at the $m$ points can be prescribed independently, and evaluation of sections $s$ of $L$ at them is a basis of linear functionals after choosing fiber identifications. The equation $\lambda(\alpha\sigma)=0$ thus cuts out a codimension-one subspace of $V$, of dimension at least $m$. Choose $m$ linearly independent elements $\alpha'_1,\ldots,\alpha'_m$ in this subspace, and define $g_1:K_0\to\OO_X^{\oplus m}$ by them. The products $\alpha'_i\sigma$ belong to $W$ and are linearly independent. They specify a constant surjective map
+\[
+ \pi:B\longrightarrow\OO_X^{\oplus m}
+\]
+such that $\pi f=g_1 j$, where $j:P\to K_0$ is multiplication by $\sigma$. A fixed constant splitting of $\pi$ exists.
+
+Choose $\alpha_1,\ldots,\alpha_m\in V$ satisfying both:
+\begin{enumerate}
+\item[$(\mathrm a)$] $\Psi(\alpha_1),\ldots,\Psi(\alpha_m)$ are a basis of $H^0(L)^*$;
+\item[$(\mathrm b)$] the sections $\alpha_1,\ldots,\alpha_m$ have no common zero on $X$.
+\end{enumerate}
+These properties define nonempty Zariski open subsets of the affine space $V^m$. For $(\mathrm a)$ use surjectivity of $\Psi$. For $(\mathrm b)$ use global generation of $A\otimes L^{-1}$: the common-zero incidence in $X\times V^m$ has dimension at most $d+\dim(V^m)-m<\dim(V^m)$ because at each point the $m$ independent vanishing conditions have codimension $m$. Its projection is closed by properness of $X$. Since the affine parameter space is irreducible, the two nonempty opens intersect. Let $g_0:K_0\to\OO_X^{\oplus m}$ be given by the chosen tuple. Use the fixed splitting of $\pi$ to choose $h:P\to B$ lifting $g_0j$.
+
+\emph{The local bundles.}
+For $t\in\C$, put $g_t=g_0-tg_1$. The tuple of its entries
+\[
+ \alpha_i(t)=\alpha_i-t\alpha'_i
+\]
+continues to satisfy $(\mathrm a)$ and $(\mathrm b)$ except for finitely many $t$: the inverse images of their open conditions in the affine $t$-line are open and contain $0$. For every such $t$, $g_t$ is a line subbundle inclusion, and the exact sequence
+\begin{equation}\label{b:eq:family}
+ 0\longrightarrow K_0\xrightarrow{g_t}\OO_X^{\oplus m}
+ \xrightarrow{q_t}E_t\longrightarrow0
+\end{equation}
+has vector bundle quotient $E_t$ of rank $m-1$.
+
+From $H^0(K_0)=H^1(K_0)=0$, the map $q_t$ identifies $H^0(E_t)$ with $\C^m$, using $H^0(\OO_X)=\C$. Twisting \eqref{b:eq:family} by $A$, and using $K_0\otimes A=L$ and $H^1(L)=0$, gives the exact sequence
+\[
+ 0\longrightarrow H^0(L)
+ \xrightarrow{(A\otimes g_t)_*} H^0(A)\otimes\C^m
+ \longrightarrow H^0(A\otimes E_t)\longrightarrow0 .
+\]
+Denote the image of $H^0(L)$ by $R_t$; its elements are tuples $(\alpha_i(t)s)_i$ with $s\in H^0(L)$. The map $\lambda\otimes\mathrm{id}_{\C^m}$ takes $R_t$ isomorphically onto $\C^m$ by $(\mathrm a)$. Its kernel on the whole space is $W\otimes\C^m$. Therefore
+\[
+ H^0(A)\otimes\C^m=(W\otimes\C^m)\oplus R_t.
+\]
+Precomposition $f_{E_t}^*:\Hom(B,E_t)\to\Hom(P,E_t)$ is exactly the quotient isomorphism just obtained: in the chosen basis of $W$, a map $B\to E_t$ is a tuple of constant sections in $\C^m$, whose composites with $f$ are the corresponding linear combinations of the basis sections $w_j$, modulo $R_t$. Hence $E_t$ is $f$-local. In particular the cohomology vanishing used here is $H^1(L)=0$, not $H^1(\OO_X)=0$; there is no restriction on the irregularity of $X$.
+
+\emph{The eigenvalues.}
+The equations defining the fixed maps give
+\[
+ q_t\pi(h-tf)=q_t(g_0-tg_1)j=q_tg_tj=0 .
+\]
+The bundle map $v_t=q_t\pi:B\to E_t$ is nonzero, since both factors are surjections and $\rk E_t=m-1>0$. Thus $h_{E_t}^*(v_t)=t f_{E_t}^*(v_t)$ and, by $f$-locality, $T_{E_t}(v_t)=t v_t$. The allowed parameters form a nonempty Zariski open subset of $\C$ and so give infinitely many distinct eigenvalues. Lemma~\ref{b:lem:spectral} excludes a reflection of $B$ into $f^\perp$.
+\end{proof}
+
+Propositions~\ref{b:prop:curve} and \ref{b:prop:higher} establish the failure of Theorem~\ref{b:thm:boundary}(2) for every excluded $X$. A smooth integral projective complex variety of dimension zero is a point, and a smooth integral projective curve of genus zero over $\C$ is $\mathbb P^1$. Together with the positive cases this completes the proof of Theorem~\ref{b:thm:boundary}.
+
+\subsection{Relation to ordinary perpendicularity and localization}
+\label{b:sec:relation}
+
+The orthogonal subcategory problem itself is classical. In a locally presentable category, right orthogonality to a set of arrows gives a reflective subcategory; see \cite[Section~1 and Notation~2.2]{AHS}. That ambient hypothesis fails for finite-rank bundles, which lack even arbitrary products of trivial lines. The perpendicular categories of Geigle--Lenzing \cite{GL} involve vanishing of Hom and Ext from specified objects in abelian categories. This differs from the single-arrow, ordinary Hom condition considered here. Universal localization of rings likewise supplies a classical parallel: one inverts a set of maps between projective modules in a category allowing arbitrary modules, as in \cite[Section~2 and Theorem~2.5]{b:Schofield} and \cite[Theorems~1.4--1.5]{b:AngeleriArchetti}. The infinite-spectrum mechanism of Lemma~\ref{b:lem:spectral} is already visible in the elementary Kronecker example: requiring the first of two parallel arrows between vector spaces to be invertible identifies the localized representations with vector spaces carrying an endomorphism. The one-dimensional representations with every scalar eigenvalue rule out a finite-dimensional free object at the vertex; in the unrestricted category the free polynomial module exists. In particular the classical localization of the Kronecker algebra at a quasi-simple regular module is explicitly identified with $M_2(k[x])$ in Marks \cite[published Example~3.11]{b:Marks}. The abstract spectral mechanism is therefore not new. Proposition~\ref{b:prop:higher} realizes it using a single genuine line subbundle of a trivial bundle and actual fixed-rank local targets on every smooth integral complex projective variety of dimension at least two, without assuming realization of arbitrary quiver representations by global Hom.
+
+Similarly, Section~\ref{b:sec:curve} starts from a standard universal extension. The argument uses Riemann--Roch and the Jordan--H\"older filtration, rather than a general criterion for semistability. The genus distinction in the derived-category semiorthogonal decomposability theorem of Okawa \cite[Theorem~1.1]{b:Okawa} is a different statement: derived admissibility neither asserts ordinary Hom reflectivity nor provides the specific single-arrow examples above.
+
+Both negative constructions here use arrows of strictly increasing rank with locally free cokernel. This is precisely where the hypothesis on the generic fiber in Theorem~\ref{a:thm:epi-ref} fails.
+
+
+\begin{thebibliography}{99}
+\small\raggedright\setlength{\itemsep}{3pt}
+\bibitem{AHS}
+J. Ad\'amek, M. H\'ebert and L. Sousa,
+\href{https://emis.de/ft/36326}{A logic of orthogonality},
+\emph{Arch. Math. (Brno)} \textbf{42} (2006), 309--334.
+\bibitem{BCM}
+J. Bagaria, C. Casacuberta and A. R. D. Mathias,
+\href{https://doi.org/10.1016/j.jpaa.2008.11.046}{Epireflections and supercompact cardinals},
+\emph{J. Pure Appl. Algebra} \textbf{213} (2009), 1208--1215,
+\href{https://www.ub.edu/topologia/casacuberta/articles/bcm.pdf\#page=4}{Section~2}.
+
+\bibitem{GL}
+W. Geigle and H. Lenzing,
+\href{https://doi.org/10.1016/0021-8693(91)90107-J}{Perpendicular categories with applications to representations and sheaves},
+\emph{J. Algebra} \textbf{144} (1991), 273--343.
+\bibitem{Point}
+\href{https://github.com/JA20261201/MATH/blob/da800ff168adc65c952af888a3922d40ff0275c6/publications/2027-01-01/geometry/PointCollisionReflections.pdf}{Point-collision reflections in vector bundles: a dimension boundary and detection on fixed curves}.
+Companion manuscript, Theorems~2 and 11 (2027).
+
+
+\bibitem{a:FK}
+P.~J. Freyd and G.~M. Kelly,
+\href{https://people.math.rochester.edu/faculty/doug/otherpapers/Freyd-Kelly.pdf\#page=17}
+{Categories of continuous functors, I},
+\emph{J. Pure Appl. Algebra} \textbf{2} (1972), 169--191,
+Theorem~4.1.3 and its proof (printed pp.~185--186).
+\href{https://doi.org/10.1016/0022-4049(72)90001-1}{doi:10.1016/0022-4049(72)90001-1}.
+
+\bibitem{a:SP}
+The Stacks Project Authors,
+\href{https://stacks.math.columbia.edu/tag/0AVT}{The Stacks Project, Section~31.13: Reflexive modules},
+Lemmas~31.13.4, 31.13.7--31.13.8, 31.13.13, 31.13.15,
+and Remark~31.13.9.
+
+\bibitem{a:BB}
+A. Bodzenta and A. Bondal,
+\href{https://arxiv.org/pdf/2302.04635v3}
+{Reconstruction of a surface from the category of reflexive sheaves},
+\emph{Adv. Math.} \textbf{434} (2023), 109338.
+Theorem~4.2, Corollary~4.3 and Proposition~4.10 of arXiv:2302.04635v3.
+\href{https://doi.org/10.1016/j.aim.2023.109338}{doi:10.1016/j.aim.2023.109338}.
+
+\bibitem{a:Han}
+N. Hanihara,
+\href{https://arxiv.org/pdf/2412.19625v2}{Reflexive modules and Auslander-type conditions},
+arXiv:2412.19625v2, Theorem~3.7 and Corollary~3.15.
+
+
+
+\bibitem{b:AngeleriArchetti}
+L.~Angeleri H\"ugel and M.~Archetti,
+\emph{Tilting modules and universal localization},
+\href{https://arxiv.org/abs/0908.1985v1}{arXiv:0908.1985v1} (2009).
+
+\bibitem{b:Grothendieck}
+A.~Grothendieck,
+\emph{Sur la classification des fibr\'es holomorphes sur la sph\`ere de Riemann},
+Amer. J. Math. \textbf{79} (1957), 121--138.
+
+\bibitem{b:HillePerling}
+L.~Hille and M.~Perling,
+\emph{Tilting bundles on rational surfaces and quasi-hereditary algebras},
+Ann. Inst. Fourier (Grenoble) \textbf{64} (2014), 625--644,
+\href{https://doi.org/10.5802/aif.2860}{doi:10.5802/aif.2860}; \href{https://arxiv.org/abs/1110.5843}{arXiv:1110.5843}.
+
+\bibitem{b:Marks}
+F.~Marks,
+\emph{Universal localisations and tilting modules for finite dimensional algebras},
+J. Pure Appl. Algebra \textbf{219} (2015), 3053--3088,
+\href{https://doi.org/10.1016/j.jpaa.2014.10.003}{doi:10.1016/j.jpaa.2014.10.003}.
+
+\bibitem{b:Okawa}
+S.~Okawa,
+\emph{Semi-orthogonal decomposability of the derived category of a curve},
+Adv. Math. \textbf{228} (2011), 2869--2873,
+\href{https://arxiv.org/abs/1104.4902v2}{arXiv:1104.4902v2}.
+
+\bibitem{b:Schofield}
+A.~Schofield,
+\emph{Universal localisations of hereditary rings},
+\href{https://arxiv.org/abs/0708.0257v1}{arXiv:0708.0257v1} (2007).
+
+\bibitem{b:GAGA}
+J.-P.~Serre,
+\emph{G\'eom\'etrie alg\'ebrique et g\'eom\'etrie analytique},
+Ann. Inst. Fourier (Grenoble) \textbf{6} (1956), 1--42.
+
+\end{thebibliography}
+\end{document}

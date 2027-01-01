@@ -14,6 +14,8 @@
 
 ### 已复核 · Checked
 
+- [有限秩向量丛反射的两条分界 / Two boundaries for reflection in finite-rank vector bundles, v2](publications/2027-01-01/geometry/TwoReflectionBoundaries.pdf)：在光滑整射影复簇上，每组泛点满射的右正交类都可反射，当且仅当维数不超过 2。允许任意映射时，只剩点和射影直线。在维数至少为 3 时，任意组泛点满射若定义可反射的局部丛类，该类只能为零或整个向量丛范畴；对有限组向量丛映射，可反射当且仅当每条都是同构。
+
 - [点碰撞反射与高维分界 / Point-collision reflections in vector bundles](publications/2027-01-01/geometry/PointCollisionReflections.pdf)：在固定光滑射影曲线上，有限步构造处理指定点向量消失条件的通用目标。若同一个丛取任意多份直和都不能分离标签，必有一对标签在某个固定点始终重合。若没有这样的点和标签对，两份直和就够。一般检测失败也有秩和斜率有界的见证。维数至少为 2 时，同样的点条件不再定义反射子范畴。
 
 - [关联丛与半稳定丛的检测差异 / Universal subgroup detection for algebraic separation](publications/2027-01-01/geometry/AlgebraicBundleDetectorGaps.pdf)：对维数至少为 2 的固定光滑射影自由群作用模型，给出任意代数丛的检测充要条件。若不满足，可用行列式平凡、对每个极化都斜率半稳定的同一个丛见证失败。文中两族例子把关联丛的最少测试次数与一般代数丛作对比：从 q+1 次变为所有真子群都不够，或从 q+1 次变为 q²+q+1 次。这里比较的是子群数量，不是丛的秩。
@@ -275,7 +277,7 @@
 
 ### 复核中 · In review
 
-- 反身层与向量丛：分别核查泛点满射与一般映射所定义的右正交类在什么条件下具有反射。
+- 奇点与反射：正在检验奇点对反射性质的影响，以及曲面上退化除子的交矩阵能否给出判据。
 
 - 数域上的表示比较：正检验带标记的 Hodge 条件能否从各构件的系数下降推进到群的局部内型，并区分局部判据和整体拼接所需的额外条件。
 
