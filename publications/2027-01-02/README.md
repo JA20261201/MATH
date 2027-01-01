@@ -15,6 +15,10 @@
 
 ## Lean 形式化 · Selected formal proofs
 
+**[第六批：从有序词到一般矩阵限制的闭包 / Word restriction closure](verification/lean-06/README.md)**
+
+[Lean 源码](verification/lean-06/WordClosure.lean) · [清单](verification/lean-06/manifest.json) · [复验](verification/lean-06/verify.py) · [预期输出](verification/lean-06/expected.txt)。任意无限域上的单因子下界，含所有基词求和及多项式闭包；不包括上界和多因子情形。
+
 **[第五批：任意大小的有序词构造 / Ordered-word certificate](verification/lean-05/README.md)**
 
 [合并证明](verification/lean-05/OrderedDegeneration.lean) · [版本](verification/lean-05/manifest.json) · [复验](verification/lean-05/verify.py) · [预期输出](verification/lean-05/expected.txt)。从实际四标签初始表推导任意字母数、任意正块长的单因子系数判据。

@@ -10,6 +10,8 @@
 
 ### 已复核 · Checked
 
+- [一般矩阵限制与闭包 / Word restriction closure](publications/2027-01-02/verification/lean-06/README.md)：对照 Hexagon 2612.13386v1 的单因子下界，在无限域上证明宽度 b+1 的对角张量属于有序乘法的一般矩阵限制闭包。Lean 从全词基求和证明稀疏构造的合法性，再通过多项式专化与有限根论证处理零参数。123 项指定声明包含已复用引理；不含相应上界、普通子秩和多因子结论。
+
 - [有理节点曲线与单位秩 / Rational nodes and unit rank](publications/2027-01-02/geometry/RationalNodesAndUnitRank/README.md)：只用分裂普通节点与有理开曲线即可实现任意有限相容复形，特征零扩域不改变模式。n 对互异节点构成极小不相容族时，所需最少有限闭点数是 2n²+O(n)，按有理数域计。Lean 检查商见证与直和独立性，另有四个有理数构造复算；非整体形式化。
 
 - [单点支撑与整数关系 / Pinching with prescribed supports](publications/2027-01-02/geometry/PinchingWithPrescribedSupports/README.md)：在正亏格曲线上，有限次辅助删点允许将每组支撑合为一点，同时保留标记点的全部整数类关系。半正规曲线上每侧一个例外点就能实现任意有限相容复形，分支数不限。Lean 核对稳定子平均与抽象群中的关系保持，非完整几何形式化。
