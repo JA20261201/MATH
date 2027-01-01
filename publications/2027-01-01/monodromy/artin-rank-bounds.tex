@@ -1,0 +1,811 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1.08in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Sp}{Sp}
+\DeclareMathOperator{\GSp}{GSp}
+\DeclareMathOperator{\PSp}{PSp}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\radsol}{Rad}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Ql}{\overline{\Q}_\ell}
+\newcommand{\Z}{\mathbb Z}
+\setlength{\emergencystretch}{2em}
+\title{Rank bounds for Lie-irreducible representations\\with prescribed weak Artin divisors}
+\author{}\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We bound the rank of a Lie-irreducible \(\ell\)-adic
+representation which weakly contains a faithful Artin
+representation. For a finite quotient \(G\) with trivial
+solvable radical, the rank is at least
+\(3^{\mu(G)}\) times the dimension of the Artin
+representation, where \(\mu(G)\) is the minimal faithful
+permutation degree. This follows from an elementary
+zero-weight multiplicity inequality and the
+Kov\'acs--Praeger theorem on permutation degrees
+of quotients.
+Conversely, for any finite Galois extension \(L/K\) with
+group \(G\) and any \(b\ge2\), we construct a pure
+weight-zero rational compatible system of rank
+\(3^{\mu(G)}b(2b+1)\), absolutely irreducible
+on every open subgroup, whose weak Artin divisors
+are exactly those factoring through \(G\) of dimension
+at most \(b\). For \(b=1\) the construction has rank
+\(3^{\mu(G)}\). The finite quotient acts on a minimal
+faithful permutation set of independent elliptic
+adjoint factors, and a single symplectic adjoint
+factor controls the exact dimension bound.
+We distinguish the minimum rank for an individual
+faithful Artin divisor from the minimum rank
+for an entire prescribed family.
+\end{abstract}
+\noindent{\small\itshape AI-led research draft; not human peer reviewed.}
+
+\section{The minimum-rank problem}
+
+Let \(G_K\) denote the absolute Galois group of
+a number field \(K\).
+Work over \(\Ql\) to compare representations.
+A row is Lie-irreducible if it remains absolutely
+irreducible on every open subgroup of \(G_K\).
+Representations are continuous, finite-dimensional,
+and finitely ramified.
+Write \(P_V(g,T)=\det(TI-V(g))\) for any row \(V\).
+An Artin representation is a finite-image
+representation in characteristic zero.
+It is a \emph{weak Artin divisor} of \(V\) if
+\[
+      P_U({\rm Frob}_v,T)\mid P_V({\rm Frob}_v,T)
+ \tag{1}
+\]
+at a density-one set of common unramified places.
+We use geometric Frobenius.
+Weak divisibility is an established condition
+\cite[Definition~2.3 and Proposition~2.4]{BH}, and
+does not require the existence of a subrepresentation.
+By Chebotarev, (1) is equivalent to divisibility
+for all elements of \(G_K\): monic division has
+polynomial remainder coefficients, and a nonempty
+open conjugacy-invariant failure set contains the
+inverse image of a conjugacy class in a finite
+quotient.
+
+For a finite group \(G\), let \(\mu(G)\) denote its
+minimal faithful permutation degree, taking
+\(\mu(1)=0\).
+Write \(\radsol(G)\) for its solvable radical
+(the largest solvable normal subgroup).
+A group has trivial solvable radical if and only if
+it has no nontrivial abelian normal subgroup.
+The obstruction to monotonicity of \(\mu\) under
+arbitrary quotients is well known \cite{EP}.
+We will use the different assertion of
+Kov\'acs--Praeger \cite[Theorem~1]{KP}: if \(G\) is
+a quotient of a finite group \(Q\) and \(G\) has
+trivial solvable radical, then \(\mu(G)\le\mu(Q)\).
+
+The construction in the companion \cite{Div}
+uses all conjugates of a genus-two Jacobian under a
+regular action of \(G=\Gal(L/K)\) to realize precisely
+the Artin divisors of dimensions at most \(a^{|G|}\),
+for \(a\ge2\). Here we ask about the number of simple
+factors actually necessary, and how to prescribe
+\emph{every} positive integer cutoff \(b\).
+We will replace the regular permutation action
+by an arbitrary faithful permutation action of \(G\).
+The zero-weight multiplicity inequality enables
+a comparison with the necessary rank.
+
+\begin{theorem}\label{lower}
+Let \(U\) be an Artin divisor of a Lie-irreducible
+row \(V\) over \(K\), in the weak sense.
+Suppose \(U\) has dimension \(d>0\) and image \(G\).
+Then
+\[
+          \dim V\ \ge\
+             d\,3^{\mu(G/\radsol(G))}.
+ \tag{2}
+\]
+In particular, if \(G\) has trivial solvable radical,
+the lower bound is \(d\,3^{\mu(G)}\).
+If \(d>1\), equality in (2) is impossible.
+\end{theorem}
+
+In (2) the Artin image is the actual faithful quotient
+of \(G_K\) acting on \(U\). We do not need to assume
+that the other Artin representations of that quotient
+are also weak divisors.
+
+\begin{theorem}\label{upper}
+Let \(L/K\) be an arbitrary finite Galois extension
+of number fields with group \(G\), let \(X\) be a
+finite faithful \(G\)-set, and put \(s=|X|\).
+For any integer \(b\ge1\) there is a pure weight-zero
+rational compatible system \(V_\ell\) over \(K\)
+with the following properties for every coefficient prime:
+\begin{enumerate}
+\item It occurs as a direct summand of appropriately
+Tate-twisted cohomology of a product of abelian
+varieties, and it is absolutely Lie-irreducible.
+Its rank is \(3^s B(b)\), where
+\[
+ B(1)=1,\qquad B(b)=b(2b+1)\quad (b\ge2).
+ \tag{3}
+\]
+\item Its connected monodromy field is \(L\).
+The identity component over \(\Ql\) is
+\(\PSp_2^s\) if \(b=1\), and
+\(\PSp_2^s\times\PSp_{2b}\) if \(b\ge2\),
+in their external tensor representation.
+Here \(\PSp_2=\GL_2/Z(\GL_2)\) as an algebraic
+group over the algebraic closure.
+\item For every Artin row \(U\) of \(G_K\),
+\[
+ U\text{ weakly divides }V_\ell
+     \quad\Longleftrightarrow\quad
+     U|_{G_L}=1\ \text{ and }\ \dim U\le b.
+ \tag{4}
+\]
+\end{enumerate}
+For \(s=0,b=1\) the row is simply the trivial row.
+Otherwise no nonzero Artin divisor is an actual
+subrepresentation.
+\end{theorem}
+
+In particular we can take \(s=\mu(G)\).
+The last assertion concerns nonzero divisors and
+rank greater than one.
+The rank bound (2) and construction (3)--(4) have
+different proofs; below we formulate them as bounds
+on the same minimum-rank quantities. We do not claim
+that the upper bound is attained as an optimum or
+that (2) alone determines that optimum.
+
+\section{Connected zero weights and component quotients}
+
+\begin{lemma}\label{zero}
+Let \(V\) be Lie-irreducible with algebraic monodromy
+group \(H\subseteq\GL(V)\) over \(\Ql\), and suppose
+that \(V\) has a nonzero weak Artin divisor \(U\).
+Then \(U\) factors through \(H/H^\circ\), via the
+component homomorphism from \(G_K\).
+The dimension of \(U\) is bounded above by the
+zero-weight multiplicity of \(V|_{H^\circ}\).
+Moreover \(H^\circ\) is semisimple.
+\end{lemma}
+\begin{proof}
+Let \(N\) be the preimage in \(G_K\) of the
+identity component \(H^\circ\).
+The subgroup \(N\cap\ker U\) has finite index in
+\(N\); its image in the connected group \(H^\circ\)
+is Zariski dense, and hence the same is true of
+each of its cosets in \(N\).
+For any \(g\in N\), the matrix \(U\) is constant
+on the coset \(g(N\cap\ker U)\). Weak divisibility
+extends to all Galois elements, so the fixed monic
+polynomial \(P_U(g,T)\) divides \(P_V(h,T)\)
+for a Zariski-dense subset of \(h\in H^\circ\),
+and therefore for all \(h\in H^\circ\).
+Taking \(h=1\) forces all eigenvalues of \(U(g)\)
+to be one. Since \(U(g)\) has finite order,
+it is identity. Thus \(U\) factors through the
+component group.
+
+For a generic point of a maximal torus of
+\(H^\circ\), the multiplicity of the eigenvalue
+one in \(V\) is precisely the multiplicity of
+the zero weight. The same divisibility now gives
+the claimed dimension bound.
+The faithful representation \(V|_{H^\circ}\)
+is irreducible, by Lie-irreducibility.
+Thus \(H^\circ\) is reductive: a connected unipotent
+normal subgroup acts trivially on an irreducible
+module. Its connected center acts by scalars.
+The existence of a zero weight forces this
+scalar character to be trivial on the connected
+center. Faithfulness then implies that the
+connected center is trivial, and \(H^\circ\)
+is semisimple.
+\end{proof}
+
+The next elementary weight estimate keeps track
+of multiplicities rather than just the occurrence
+of the zero weight.
+
+\begin{lemma}\label{three}
+Let \(A\) be a connected simple algebraic group over
+an algebraically closed field of characteristic zero,
+and let \(W\) be a nontrivial irreducible representation
+with zero-weight multiplicity \(c>0\).
+Then
+\[
+                          \dim W\ge3c .
+ \tag{5}
+\]
+Equality holds only for an adjoint representation
+of type \(A_1\), for which \(c=1\).
+\end{lemma}
+\begin{proof}
+Choose a maximal torus, simple roots \(\alpha_i\),
+and raising and lowering root operators \(E_i,F_i\).
+The map
+\[
+              W_0\longrightarrow\bigoplus_i W_{\alpha_i},
+               \qquad w\longmapsto(E_iw)_i
+\]
+is injective: a nonzero vector in its kernel
+would be a highest-weight vector of weight zero,
+which is impossible in a nontrivial irreducible
+representation. The analogous map given by
+the \(F_i\) into the negative simple-root spaces
+is also injective, by the lowest-weight
+description. These two sums of weight spaces
+and \(W_0\) are mutually disjoint, giving (5).
+
+In the equality case all weights must belong
+to \(\{0,\alpha_i,-\alpha_i\}\).
+Some \(\alpha_i\) is a weight since \(c>0\).
+If the simple root system has rank at least
+two, that simple root has an adjacent simple
+root \(\alpha_j\). Its reflection in \(\alpha_j\)
+is \(\alpha_i+k\alpha_j\) with \(k>0\), a
+nonsimple positive root, hence a weight by
+Weyl invariance. This contradicts the
+equality condition. In rank one, irreducibility
+and the zero weight give \(c=1\), and equality
+gives the three-dimensional adjoint
+representation.
+\end{proof}
+
+Let \(H^\circ\) be the connected monodromy of \(V\)
+as in Lemma~\ref{zero}, and put \(\Gamma=H/H^\circ\).
+Denote by \(s\) the number of simple factors
+on the simply connected cover of \(H^\circ\).
+Every factor acts nontrivially, by faithfulness.
+The pullback of the irreducible representation
+to that cover is an external tensor product
+\(\bigotimes_{i=1}^s W_i\).
+If \(s=0\) we use empty products equal to one.
+Writing \(c_i\) for the zero-weight multiplicity
+of \(W_i\), we have
+\[
+ \dim V=\prod_i\dim W_i,\qquad
+ c(V):=\dim V_0=\prod_i c_i .
+\]
+The existence of the zero weight implies all
+\(c_i>0\). Consequently Lemma~\ref{three} gives
+\[
+                  \dim V\ \ge\ 3^s c(V).
+ \tag{6}
+\]
+This estimate is independent of the finite
+quotient and holds in any characteristic-zero
+Lie-irreducible realization with a zero weight.
+
+\begin{lemma}\label{perm}
+The homomorphism of component groups
+\[
+     \Gamma\longrightarrow\mathfrak S_s
+\]
+given by the permutation of the simple ideals
+of \(\operatorname{Lie}(H^\circ)\) has solvable kernel.
+\end{lemma}
+\begin{proof}
+Conjugation by the whole algebraic group acts
+on the simple ideals. Inner automorphisms
+from the identity component preserve them
+individually. On the kernel of the indicated
+permutation map the induced outer actions
+give a homomorphism to a product of Dynkin
+diagram automorphism groups, all solvable
+(of order at most six). An element of the
+kernel of this latter homomorphism has
+inner conjugation on \(H^\circ\), since
+the identity component is semisimple.
+Indeed we may realize the inner action on all
+simple ideals simultaneously by an element of
+the connected derived group; agreement of the
+differential implies agreement of the
+automorphisms of a connected group in
+characteristic zero.
+After this inner adjustment the original
+element centralizes \(H^\circ\).
+Because \(V\) is irreducible on \(H^\circ\),
+the centralizer is scalar by Schur's lemma.
+Its image in \(\Gamma\) is abelian. Thus
+the kernel of the permutation action is
+an extension of a subgroup of a product of
+solvable diagram automorphism groups by an
+abelian group, and is solvable as claimed.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{lower}]
+By Lemma~\ref{zero}, the faithful Artin quotient
+\(G\) is a quotient of \(\Gamma\). The finite
+group \(G/\radsol(G)\) has trivial solvable radical.
+By Lemma~\ref{perm}, the image in this quotient
+of the normal kernel of
+\(\Gamma\to\mathfrak S_s\) is solvable and normal,
+so is trivial.
+Consequently \(G/\radsol(G)\) is a quotient of the
+permutation image \(Q\le\mathfrak S_s\).
+The Kov\'acs--Praeger theorem
+\cite[Theorem~1]{KP} applies to precisely
+this case and gives
+\[
+        \mu(G/\radsol(G))\le\mu(Q)\le s .
+\]
+It does not assert monotonicity under arbitrary
+quotients; the absence of a nontrivial solvable
+normal subgroup of the quotient is essential
+for its use here.
+Combining this inequality, (6), and
+\(d\le c(V)\) from Lemma~\ref{zero} gives (2).
+
+If equality holds in (2), all factor inequalities
+in (6) must be equalities, and \(c(V)=d\).
+By Lemma~\ref{three} each \(c_i=1\), so
+\(c(V)=1\), also when \(s=0\).
+This forces \(d=1\); thus equality is impossible
+when \(d>1\).
+\end{proof}
+
+\section{Realizing a prescribed faithful permutation action}
+
+Fix \(L/K\), \(G\) and \(X\) as in
+Theorem~\ref{upper}. Split \(X\) into nonempty
+orbits \(X_i=G/H_i\), and write \(F_i=L^{H_i}\).
+Thus the embeddings of \(F_i\) into \(L\)
+are indexed by \(X_i\).
+For each orbit we choose a non-CM elliptic curve
+\(E_i/F_i\), in such a way that \emph{all} their
+conjugates over \(L\), across as well as within
+orbits, are pairwise geometrically nonisogenous.
+
+This can be achieved by weak approximation.
+Choose distinct finite places \(v_i\) of \(K\)
+splitting completely in \(L\).
+For each \(i\), take \(j_i\in F_i\) with
+negative valuation at just one chosen place
+of \(F_i\) above \(v_i\) and integral at all
+others above it, and integral at all places
+above the other \(v_j\)'s.
+Choose an elliptic curve over \(F_i\) with
+\(j\)-invariant \(j_i\). It is non-CM since CM
+\(j\)-invariants are integral
+\cite[Chapter~II, Section~6]{SilAdv}.
+For different embeddings of \(F_i\) into \(L\),
+the loci above the split \(v_i\) where the
+respective \(j\)'s have negative valuation
+are nonempty and disjoint: at any fixed
+place of \(L\) above \(v_i\), the embeddings
+correspond bijectively to the primes of
+\(F_i\) above \(v_i\).
+Across different orbits, all the curves from
+orbit \(j\ne i\) have integral \(j\) at every
+place of \(L\) above \(v_i\), while each
+curve from orbit \(i\) has a pole somewhere
+above it.
+Potential good reduction is equivalent to
+integrality of \(j\) for elliptic curves
+\cite[Chapter~VII, Section~5]{Sil}, and is
+preserved by geometric isogeny using
+N\'eron--Ogg--Shafarevich after a finite extension.
+These different loci therefore rule out all
+the asserted geometric isogenies.
+
+For each orbit put
+\[
+       W_i=H^1_{\rm \acute et}
+                    ((E_i)_{\overline K},\Q_\ell),
+       \qquad U_i=\Sym^2 W_i(1).
+\]
+The row \(U_i\) is the elliptic adjoint,
+of rank three, since \(\det W_i=\Q_\ell(-1)\).
+The non-CM, pairwise geometrically nonisogenous
+conjugates have joint open image in the
+product of equal-determinant two-dimensional
+groups over \(L\), by the product open image
+theorem (in particular \cite[Theorem~1.1]{Lom}).
+Hence their connected joint derived group
+is the full product of \(s\) copies of
+\(\SL_2\) at every coefficient prime. For \(s=1\)
+this is the usual non-CM elliptic open image
+theorem of Serre \cite{Ser}; for \(s=0\) the
+product is vacuous.
+Passing to the adjoints gives the full
+connected product of \(s\) copies of
+\(\PSp_2\).
+
+For \(b\ge2\) take also a principally polarized
+abelian variety \(B/K\) of dimension \(b\)
+with connected derived group \(\Sp_{2b}\)
+at every coefficient prime. Such varieties
+exist in every dimension: use the density-one
+existence assertion of
+Landesman, Swaminathan, Tao and Xu
+\cite[Theorem~1.2]{LSTX} for the standard
+even-degree hyperelliptic family over
+\(\Q\), and then extend the base to \(K\).
+Finite base change does not affect the
+connected monodromy group.
+The connected joint derived monodromy
+of this block and the elliptic conjugates
+is the product. Indeed the derived
+Lie algebra is subdirect in the sum of the
+simple symplectic Lie algebras; the elliptic
+projections already fill their product and
+\(\mathfrak{sp}_{2b}\) is not isomorphic
+to \(\mathfrak{sl}_2\) for \(b\ge2\).
+The simple-factor Goursat argument thus
+gives the full product.
+
+Put
+\[
+              A_b=\Sym^2H^1_{\rm \acute et}
+                         (B_{\overline K},\Q_\ell)(1) .
+\]
+This is the symplectic adjoint of dimension
+\(b(2b+1)\). The identification
+\(\Sym^2(\mathrm{Std})\simeq\mathfrak{sp}_{2b}\)
+on the symplectic group, with the similitude
+twist on the ambient similitude group,
+identifies it with the faithful adjoint
+representation of \(\PSp_{2b}\).
+Its zero-weight multiplicity is exactly \(b\):
+the zero-weight subspace in the adjoint is
+the Cartan subalgebra. Set \(A_1\) equal to
+the trivial one-dimensional row, instead
+of adjoining another elliptic factor.
+
+Define the row over \(K\) by
+\[
+ V_\ell=A_b\otimes\bigotimes_i
+                       \operatorname{TensorInd}_{G_{F_i}}^{G_K} U_i ,
+ \tag{7}
+\]
+where tensor induction uses ordinary unsigned
+permutation of the conjugate fibres. In
+particular its restriction to \(G_L\) is
+the indicated tensor product of all the
+conjugate elliptic adjoints and \(A_b\).
+Its rank is \(3^s B(b)\).
+
+For the geometric realization, take
+\(Y_i=\Res_{F_i/K} E_i\).
+Over \(L\) the representation
+\(H^1(Y_i,\Q_\ell)\) decomposes as the direct
+sum of the conjugate elliptic \(H^1\)'s.
+The multidegree \((2,\ldots,2)\) component
+of its symmetric power of degree \(2|X_i|\),
+twisted by \(|X_i|\), is precisely the
+tensor-induced row in (7). This multidegree
+component, and the direct sum of the
+other multidegrees, are stable under \(G_K\).
+The ordinary symmetric power is a direct
+summand of the tensor power in characteristic
+zero, the latter being realized by K\"unneth
+in cohomology of a product of copies of
+\(Y_i\). Tensoring all these summands
+and the fixed factor \(A_b\) gives a
+direct summand of
+\[
+ H^{2s+2e}_{\rm \acute et}
+ \Bigl(\Bigl(\bigl(\prod_i Y_i^{\,2|X_i|}\bigr)
+                   \times B^{2e}\Bigr)_{\overline K},
+                       \Q_\ell\Bigr)(s+e),
+ \qquad e=\begin{cases}0&b=1,\\1&b\ge2.\end{cases}
+\]
+We omit \(B^{2e}\) when \(b=1\).
+This describes an actual direct summand of
+the Galois representation; it is not an
+assertion about idempotence in a Chow
+correspondence ring.
+
+The monodromy over \(L\) is the full
+connected group \(\PSp_2^s\), with the extra
+factor \(\PSp_{2b}\) when present, in the
+exterior tensor representation. Indeed the
+connected derived group already gives these
+factors, and the normalized adjoint actions
+factor through the respective projective
+similitude groups. The tensor representation
+is faithful because each adjoint factor has
+trivial center, so scalar images cannot
+cancel nontrivially. It is irreducible.
+Every finite-index subgroup of the Galois
+group over \(L\) still has dense image in
+this connected group, proving absolute
+Lie-irreducibility on all open subgroups
+of \(G_K\). Finally conjugation by any
+Galois element outside \(G_L\) permutes the
+elliptic simple factors according to its
+nontrivial faithful permutation in \(X\);
+such an action cannot lie in the connected
+group. Thus the connected monodromy field
+is exactly \(L\), as asserted.
+
+\section{Exact weak divisors of the constructed system}
+
+First note rational compatibility and purity of
+(7). At a common good prime unramified in \(L\)
+the Frobenius acts by a permutation on the
+conjugate elliptic factors. On each cycle
+one can transport bases around the cycle to
+make all but the closing map identity.
+The closing map is conjugate to the actual
+Frobenius action at the corresponding prime
+of \(F_i\), with residue degree equal to
+the cycle length. Its characteristic
+polynomial on the adjoint is rational
+and independent of \(\ell\), as are the
+polynomials in the fixed factor.
+The trace on such a tensor cycle is
+the trace of its closing product.
+For the \(j\)-th power of the Frobenius,
+a cycle of length \(t\) becomes
+\(\gcd(j,t)\) cycles, each having closing
+product conjugate to the original one
+raised to \(j/\gcd(j,t)\).
+Products of the resulting traces (and the
+fixed factor trace) give rational,
+\(\ell\)-independent traces of every
+positive power. Newton's identities give
+rational compatibility. Taking a power
+killing the permutation gives purity of
+weight zero, since all component adjoints
+are pure of weight zero.
+
+Suppose \(U\) is a weak Artin divisor.
+Lemma~\ref{zero} and the established
+connected monodromy field show that it
+factors through \(G\).
+On a generic point of the maximal torus
+of the connected group, the multiplicity
+of the eigenvalue one is exactly \(b\):
+each elliptic adjoint has zero-weight
+multiplicity one, the fixed factor has
+zero-weight multiplicity \(b\), and the
+tori are independent. Thus necessarily
+\(\dim U\le b\).
+
+To prove the converse we need only a
+simple cyclic tensor observation.
+On a \(t\)-cycle of elliptic factors
+the closing matrix of the adjoint has
+eigenvalues \(1,\lambda,\lambda^{-1}\),
+counted with multiplicity.
+For \(t=1\) the matrix has eigenvalue one.
+For \(t\ge2\) choose three eigenbasis labels
+\(0,+,-\) of eigenvalues \(1,\lambda,\lambda^{-1}\),
+first for a semisimple closing two-by-two
+matrix. A word of \(t\) tensor letters
+with exactly one \(+\), exactly one \(-\),
+and the rest \(0\), has orbit length \(t\)
+under cyclic rotation. The weighted
+shift on the span of this orbit has product
+of weights one and characteristic polynomial
+\(T^t-1\). This gives all \(t\)-th roots of unity
+as eigenvalues on the tensor cycle,
+and extends to arbitrary invertible closing
+matrices by Zariski density of semisimple
+matrices and the closedness of polynomial
+divisibility.
+
+Let \(g\in G_K\) have image \(\bar g\in G\)
+of order \(t_0\), and let the cycle
+lengths of its action on \(X\) be \(t_j\).
+As \(X\) is faithful,
+\(\operatorname{lcm}_j(t_j)=t_0\)
+(with the empty action corresponding to
+the trivial group).
+The products of roots chosen independently
+from all the \(\mu_{t_j}\) give the whole
+group \(\mu_{t_0}\).
+Consequently the tensor product of
+elliptic cycles contains every \(t_0\)-th
+root with multiplicity at least one.
+The fixed factor \(A_b\) has eigenvalue
+one with multiplicity at least \(b\)
+on every element: this is the zero-weight
+multiplicity on a torus of its connected
+algebraic group, extended to the group
+by closedness and density of semisimple
+elements. Including the fixed factor
+therefore gives each \(t_0\)-th root of
+unity with algebraic multiplicity
+at least \(b\).
+If an Artin row \(U\) factors through \(G\)
+and has dimension at most \(b\), these
+roots and multiplicities cover all of
+\(P_U(g,T)\), for every \(g\in G_K\).
+This proves (4) and Theorem~\ref{upper}.
+
+\section{Two minimum-rank corollaries}
+
+We now compare bounds for the same possible
+minimization problems.
+For a fixed finite Galois extension \(L/K\)
+with group \(G\) and a fixed faithful Artin
+representation \(U\) of \(G\) of dimension
+\(d>0\), let \(r_K(U)\) be the least rank
+of a Lie-irreducible row over \(K\) with \(U\)
+as a weak Artin divisor, at a fixed coefficient
+prime. One may instead restrict the minimization
+to pure geometric rows belonging to rational
+compatible systems: the same lower and upper
+bounds apply, since the upper witness is
+such a system.
+
+\begin{corollary}
+For \(G\) with trivial solvable radical,
+\[
+         3^{\mu(G)}d\ \le\ r_K(U)\ \le\
+                          3^{\mu(G)}B(d).
+ \tag{8}
+\]
+The lower inequality is strict when \(d>1\).
+In particular for the regular representation
+one takes \(d=|G|\); there is no need to
+realize its divisibility before prescribing
+a cutoff at least \(|G|\).
+\end{corollary}
+\begin{proof}
+Apply Theorems~\ref{lower} and \ref{upper}
+with \(b=d\) and \(s=\mu(G)\), respectively.
+\end{proof}
+
+For the whole-family problem, fix \(b\ge1\),
+and define
+\[
+ \mathcal F_b(G)=
+  \{\,U: U \text{ factors through }G,\ \dim U\le b\,\}
+\]
+as a family of Artin representations of
+\(G_K\) up to isomorphism over \(\Ql\).
+Let \(R_K(G,b)\) be the least rank of a
+Lie-irreducible row having exactly this
+family of weak Artin divisors.
+If the small representations in the family
+do not jointly separate the elements of
+\(G\), the relevant effective quotient
+is smaller. Define the normal subgroup
+\[
+      N_b=\bigcap_{\dim W\le b}\ker W,\qquad
+      G_b=G/N_b ,
+ \tag{9}
+\]
+where the intersection is over representations
+of \(G\) in characteristic zero.
+The family, interpreted as a family of
+representations of \(G_K\), equals
+\(\mathcal F_b(G_b)\), through the quotient
+field \(L^{N_b}/K\).
+Thus \(R_K(G,b)=R_K(G_b,b)\).
+When one insists that the connected monodromy
+field of a realizing row be exactly \(L\),
+this replacement of \(L\) is not permitted.
+
+\begin{corollary}\label{family}
+For the unrestricted family minimum we have
+\[
+ b\,3^{\mu(G_b/\radsol(G_b))}
+       \ \le\ R_K(G,b)\ \le\
+                           3^{\mu(G_b)}B(b).
+ \tag{10}
+\]
+In particular if the family jointly separates
+\(G\), and \(G\) has trivial solvable radical, this
+is
+\[
+       b\,3^{\mu(G)}\ \le\ R_K(G,b)\
+                           \le\ 3^{\mu(G)}B(b).
+ \tag{11}
+\]
+The lower inequality in (10) is strict for \(b>1\).
+If the connected monodromy field must be \(L\),
+the same bounds as (10) hold with \(G\)
+in place of \(G_b\).
+\end{corollary}
+\begin{proof}
+Over the algebraic closure of a characteristic-zero
+field there are only finitely many isomorphism
+classes of \(G\)-representations of dimension
+at most \(b\). Their direct sum gives a
+faithful representation of \(G_b\).
+By Lemma~\ref{zero} each such representation
+factors through the component group of any
+realizing row. Taking the intersection of
+their kernels in \(G_K\) therefore gives a
+surjection of the component group onto \(G_b\).
+We do \emph{not} assert that their direct sum
+is itself a weak divisor. Instead the trivial
+representation of dimension \(b\) belongs
+to the family, so (6) has \(c(V)\ge b\).
+Applying Lemma~\ref{perm} and \cite[Theorem~1]{KP}
+to the quotient \(G_b/\radsol(G_b)\) yields
+the lower bound in (10). The construction
+with the quotient extension \(L^{N_b}/K\)
+and cutoff \(b\) proves the upper bound.
+The equality analysis of (6) excludes
+equality when \(b>1\), just as in the proof
+of Theorem~\ref{lower}.
+If the realizing row must have connected
+monodromy field \(L\), its component group
+is \(G\), irrespective of whether the
+individual weak divisors detect \(G\).
+Then the same lower proof applies using \(G\),
+and Theorem~\ref{upper} realizes it with exact
+connected field \(L\) for the upper bound.
+\end{proof}
+
+This does not identify the minimal rank in
+general. It gives an exponential factor
+in the smallest faithful permutation degree,
+on both sides of the same minimum for
+a faithful Artin divisor or for a jointly
+faithful family without a solvable radical.
+For fixed \(G\), the dependence on the
+dimension parameter in our upper construction
+is quadratic, rather than the cubic rank
+of a symmetric-power capacity factor.
+The classical permutation-degree inequality
+and the zero-weight argument are the lower
+bound inputs; the arithmetic contribution
+of the construction is the use of a minimal
+faithful action realized by independent
+geometric factors and an exact dimension
+cutoff. No general automorphic realization
+or decomposition from weak divisibility
+is asserted.
+
+\begin{thebibliography}{99}\small\raggedright
+\bibitem{Div} \href{https://github.com/JA20261201/MATH/blob/b18d5db8eaeaf376fdde64ce53f2b0254641c8e7/publications/2027-01-01/monodromy/artin-divisors.pdf}
+{All Artin divisors up to a dimension bound in one Lie-irreducible geometric system},
+companion draft (2027).
+\bibitem{BH} G. B\"ockle and C.-Y. Hui,
+\href{https://doi.org/10.1007/s00208-025-03252-0}
+{Weak abelian direct summands and irreducibility of Galois representations},
+Math. Ann. (2025).
+\bibitem{EP} D. Easdown and C. E. Praeger,
+\href{https://doi.org/10.1017/S0004972700027489}
+{On minimal faithful permutation representations of finite groups},
+Bull. Austral. Math. Soc. 38 (1988), 207--220.
+\bibitem{KP} L. G. Kov\'acs and C. E. Praeger,
+\href{https://doi.org/10.1017/S0004972700018797}
+{On minimal faithful permutation representations of finite groups},
+Bull. Austral. Math. Soc. 62 (2000), 311--317.
+\bibitem{LSTX} A. Landesman, A. A. Swaminathan, J. Tao and Y. Xu,
+\href{https://arxiv.org/pdf/1705.08777v3}
+{Hyperelliptic curves with maximal Galois action on the torsion points
+of their Jacobians}, arXiv:1705.08777v3.
+\bibitem{Lom} D. Lombardo,
+\href{https://arxiv.org/pdf/1501.04600v2}
+{An explicit open image theorem for products of elliptic curves},
+arXiv:1501.04600v2.
+\bibitem{Ser} J.-P. Serre,
+\emph{Propri\'et\'es galoisiennes des points d'ordre fini des courbes
+elliptiques}, Invent. Math. 15 (1972), 259--331.
+\bibitem{Sil} J. H. Silverman,
+\href{https://doi.org/10.1007/978-0-387-09494-6}
+{The Arithmetic of Elliptic Curves}, second edition,
+Graduate Texts in Mathematics 106, Springer, 2009.
+\bibitem{SilAdv} J. H. Silverman,
+\href{https://doi.org/10.1007/978-1-4612-0851-8}
+{Advanced Topics in the Arithmetic of Elliptic Curves},
+Graduate Texts in Mathematics 151, Springer, 1994.
+\end{thebibliography}
+\end{document}
