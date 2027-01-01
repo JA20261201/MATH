@@ -1,0 +1,610 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1.08in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\Frob}{Frob}
+\DeclareMathOperator{\Sym}{Sym}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\et}{\mathrm{\acute et}}
+\title{Recovering Generic Unipotent Jordan Partitions\\
+from Conditional Cohomology Densities}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+At a fixed coefficient prime $\ell$, consider a number-field
+Galois representation with actual semisimplification and
+open unipotent kernel in its algebraic envelope.
+Condition on identity modulo $\ell^n$ in a fixed lattice
+of the actual semisimplification. Ordered limits of
+finite-level Frobenius fixed-point counts recover the
+generic fixed dimensions of the unipotent radical on
+actual tensor objects. We prove an inverse statement:
+the fixed-space dimension in each tensor power of a
+unipotent matrix determines its characteristic-zero Jordan
+partition. The proof uses weighted Fourier moments of an
+auxiliary $\SL_2$ character. For smooth proper varieties,
+these moments are obtained from finite-coefficient
+cohomology of reductions of products over their finite
+base fields, using a common sector for the total cohomology.
+Known Betti ranks imply that finitely many tensor-depth
+limits suffice to distinguish all generic Jordan partitions.
+An actual mixed-weight Kummer example separates this
+information from ordinary Frobenius polynomials and the
+dimension of the unipotent radical. No finite sampling,
+coefficient-prime independence, or general semisimplicity
+assertion is made.
+\end{abstract}
+
+\section{Introduction}
+
+Ordinary Frobenius characteristic polynomials do not
+detect extension classes. Even actual semisimplicity
+of the individual good Frobenius operators does not
+imply semisimplicity of the global representation.
+A previous congruence-density test~\cite{CC} detects
+the dimension of the actual unipotent radical, using
+actual semisimple comparisons and integral fixed-point
+statistics, with a geometric formulation in terms of
+finite-coefficient cohomology counts. We develop
+a finer invariant: its generic Jordan partitions.
+
+The forward character identity for numbers of
+indecomposable tensor summands is classical;
+see specifically Coulembier--Ostrik--Tubbenhauer
+\cite[Example~2B.4 and Proposition~2B.6]{COT}.
+Max Zhou~\cite[Theorem~1.1, Corollary~1.2]{Zhou}
+proves an inverse theorem for ordinary return
+probabilities of symmetric primitive walks and
+for the associated $\mathrm U(1)$ tensor invariant
+dimensions. We adapt the closely related inverse
+Fourier endpoint method to the weighted measure
+arising from the sum of two neighboring Laurent
+coefficients of $\SL_2$ characters. The arithmetic
+interface concerns generic unipotent Jordan partitions
+rather than the full algebraic-group structure.
+
+\section{Ordered limits on the actual unipotent kernel}
+
+Fix a number field $K$, a rational prime $\ell$, and a
+continuous, finitely ramified, finite-dimensional
+$\Q_\ell$-representation $V$ of $G_K$.
+Let $G$ be the Zariski closure of its image $\Gamma$.
+Let $U=R_u(G^\circ)$ and let $\Gamma_s$ be the
+image on its actual semisimplification $V^{\rm ss}$.
+A composition filtration gives the algebraic map
+$G\to H$, where $H$ is the semisimple envelope (the
+algebraic image on $V^{\rm ss}$), with kernel $U$:
+the kernel fixes every composition factor and is a
+subgroup of a unitriangular group, and conversely
+the unipotent radical acts trivially on simple factors.
+The actual compact-group quotient has kernel
+\[
+                  D=\ker(\Gamma\to\Gamma_s)
+                    =\Gamma\cap U(\Q_\ell).
+\]
+Throughout assume that $D$ is open in $U(\Q_\ell)$.
+This follows, for example, when $V$ is Hodge--Tate at
+every coefficient place, by Bogomolov's theorem
+in its Hodge--Tate form~\cite{Bog,Lin,Moonen}, or by
+the weaker unipotent-kernel argument in \cite{CC}.
+If openness is known otherwise, no Hodge--Tate or
+purity hypothesis is required for the following limits.
+
+Choose any fixed genuine stable full lattice $\Lambda_s$
+in the actual semisimplification. For $n\ge1$ let $S_n$
+be the good unramified places whose Frobenius acts
+trivially on $\Lambda_s/\ell^n\Lambda_s$.
+On $\Gamma$ this condition defines descending open
+normal subgroups $B_n$, with intersection $D$.
+At each fixed $n$ the set $S_n$ has positive natural
+density by finite Chebotarev.
+
+For any algebraic representation $W$ of $G$ over
+$\Q_\ell$, choose a $\Gamma$-stable full lattice $L$
+and put
+\[
+ q_m(v)=\log_\ell |(L/\ell^mL)^{\Frob_v}|,\qquad m\ge1 .
+\]
+This is a conjugation-invariant statistic of a finite
+quotient of $\Gamma$. For a function $a$ on $S_n$ write
+\[
+ \operatorname{Av}_{n,x}(a)=
+     \frac{\displaystyle\sum_{\substack{v\in S_n\\Nv\le x}}a(v)}
+          {\#\{v\in S_n:Nv\le x\}},
+\]
+with finitely many exceptional places omitted when
+necessary. At sufficiently large $x$ the denominator
+is nonzero.
+Let $J(W)$ denote the generic fixed dimension on $U$
+in its actual action on $W$.
+
+\begin{theorem}[Generic fixed dimension]\label{thm:limits}
+With these hypotheses, the following ordered limit exists
+and equals the generic fixed dimension:
+\begin{equation}\label{eq:limit}
+          \lim_{m\to\infty}\frac1m
+          \lim_{n\to\infty}\lim_{x\to\infty}
+                    \operatorname{Av}_{n,x}(q_m)
+                     =J(W).
+\end{equation}
+The limits are taken in precisely the indicated order.
+No uniform Chebotarev error in $m,n$ is required.
+\end{theorem}
+
+\begin{proof}
+For any continuous finite quotient $f:\Gamma\to C$,
+the group images $f(B_n)$ eventually stabilize to
+$f(D)$. Indeed these form a descending sequence of
+finite subgroups. For every $y$ in their intersection,
+the decreasing nonempty compact sets
+$B_n\cap f^{-1}(y)$ have nonempty intersection.
+Thus $y\in f(D)$.
+
+For $n,m$ fixed, apply Chebotarev to the finite
+quotient combining the mod-$\ell^n$ semisimple
+comparison and the finite quotient carrying $q_m$.
+Conditional on the semisimple identity sector the
+distribution is uniform over its corresponding
+finite subgroup. Its projection to the statistic's
+quotient is uniform as well, because the fibers of
+a surjective group homomorphism have constant size.
+This computes the inner prime-counting limit.
+By the stabilization just proved, its limit as
+$n\to\infty$ is the normalized Haar mean of $q_m$
+on $D$.
+
+For each $u\in D$, Smith normal form of $u-1$ on the
+lattice $L$ gives
+\[
+ \lim_{m\to\infty}\frac{\log_\ell
+                |(L/\ell^mL)^u|}{m}
+                  =\dim_{\Q_\ell}\ker(u-1\mid W),
+\]
+and the normalized counts lie between $0$ and $\dim W$.
+Dominated convergence permits taking the $m$-limit
+of the Haar means. The fixed dimension takes its
+minimum, namely the generic dimension, on a
+nonempty Zariski-open subset of $U$ defined by
+maximizing the rank of $u-1$. The complement is
+a proper Zariski-closed subset, Haar-null on $D$.
+Indeed a connected unipotent group in characteristic
+zero has polynomial exponential and logarithm charts
+identifying it with its Lie algebra variety; in these
+coordinates the zero set of a nonzero polynomial
+has Haar measure zero by induction and Fubini.
+Openness of $D$ justifies using this local
+coordinate argument for Haar on $D$. If $U=1$
+the assertion is immediate. The Haar mean is
+therefore $J(W)$.
+\end{proof}
+
+\section{An inverse theorem for tensor fixed dimensions}
+
+A characteristic-zero unipotent matrix with Jordan blocks
+of sizes $r$ can be realized on an auxiliary direct sum
+of $\SL_2$ modules $\Sym^{r-1}(\mathrm{Std})$ by restricting
+to the standard regular unipotent element.
+Its tensor powers restrict in the same way.
+This is an auxiliary representation, not a claim of an
+$\SL_2$ subgroup in the original unipotent group.
+
+Let $\chi(t)$ be the symmetric Laurent character of this
+$\SL_2$ representation; its coefficients are nonnegative
+integers. Every irreducible $\SL_2$ module has exactly
+one fixed dimension for the standard regular unipotent,
+and exactly one of its weights $0,1$ occurs, once.
+Hence for the tensor power of degree $d$ its fixed
+dimension $b_d$ is
+\begin{equation}\label{eq:two-weights}
+                       b_d=([t^0]+[t^1])\chi(t)^d .
+\end{equation}
+The convention $b_0=1$ is included.
+This exact forward formula appears in
+Coulembier--Ostrik--Tubbenhauer~\cite[Example~2B.4,
+pp.~6--7 of the preprint, Proposition~2B.6]{COT};
+their work also relates the number of tensor summands
+to restriction to an additive subgroup.
+
+\begin{theorem}[Weighted moment inverse]\label{thm:inverse}
+The moments in \eqref{eq:two-weights} determine
+the characteristic-zero $\SL_2$ character $\chi$ uniquely,
+and hence the Jordan partition.
+\end{theorem}
+
+\begin{proof}
+Put $f(\theta)=\chi(e^{i\theta})$, a real even
+trigonometric polynomial. Symmetry of the Laurent
+character gives the Fourier identity
+\begin{equation}\label{eq:moment}
+       b_d=\frac1{2\pi}\int_{-\pi}^{\pi}
+                    f(\theta)^d(1+\cos\theta)\,d\theta .
+\end{equation}
+Thus these are all the moments of a compactly supported
+probability measure, the pushforward by $f$ of
+$(1+\cos\theta)d\theta/(2\pi)$. Equality of all moments
+for two such functions $f,g$ implies equality of their
+pushforward measures by polynomial approximation on a
+common compact real interval.
+
+If $f$ is constant the measure is a single point mass;
+by continuity and positivity of the weight on every
+open interval, $g$ must be constant as well. This also
+includes the zero-dimensional character.
+
+Otherwise $f$ takes its maximum value $f(0)=D_0$,
+the dimension, and this value is the upper endpoint
+of its measure's support. The coefficients of $\chi$
+are nonnegative, so a maximum occurs precisely when
+every positive occurring weight $w$ satisfies
+$w\theta\in2\pi\Z$. If any odd highest weight occurs,
+weight $1$ occurs, giving just one maximum on the
+circle. Otherwise all weights are even, and since
+the representation is nontrivial some nonzero even
+highest weight occurs, so weight $2$ occurs.
+There are precisely two maxima, at $0$ and $\pi$,
+with period $\pi$. Both types have negative second
+derivative at zero, and decrease strictly on a small
+positive interval.
+
+For sufficiently small $\theta>0$, consider the measure
+of the upper tail of $f$ at the value $f(\theta)$.
+In the one-maximum case this superlevel set consists
+of the single arc of radius $\theta$ about zero; in
+the two-maximum case it consists of those about $0$
+and $\pi$. Compactness excludes other pieces near
+the maximum. The tail measures respectively are
+\begin{equation}\label{eq:tails}
+    \frac{\theta+\sin\theta}{\pi}
+          \quad\text{and}\quad\frac{2\theta}{\pi}.
+\end{equation}
+In the second case the cosine integrals cancel.
+Endpoints have measure zero.
+
+When $f,g$ have the same maximum type, equality of
+their tail measures and strict monotonicity imply
+$f(\theta)=g(\theta)$ on a small positive interval;
+their finite Fourier expansions then agree.
+In the other case, relabel so that $f$ has one maximum
+and $g$ has two. Equal tails and \eqref{eq:tails}
+force
+\begin{equation}\label{eq:cross}
+                       f(\theta)=
+                         g((\theta+\sin\theta)/2)
+\end{equation}
+for sufficiently small positive $\theta$.
+Both sides extend to entire functions of complex $\theta$,
+so \eqref{eq:cross} is an entire identity.
+Take $\theta=iy$, $y\to+\infty$.
+The finite Fourier polynomial on the left grows at most
+exponentially in $y$. On the right the argument is
+$i(y+\sinh y)/2$. The nonconstant symmetric character $g$
+has a coefficient $c>0$ of a strictly negative weight
+$-w$, $w>0$. All coefficients are nonnegative, so at that
+argument the right side is at least
+$c\exp(w(y+\sinh y)/2)$, which grows super-exponentially.
+This contradicts the identity, excluding the mixed case.
+Hence $\chi$ is unique.
+\end{proof}
+
+If $\chi(t)=\sum_w m_wt^w$, the multiplicity of a block
+of size $k+1$ is $m_k-m_{k+2}$, $k\ge0$.
+
+The ordinary-return version of this Fourier inverse
+is a close precedent. Zhou~\cite[Theorem~1.1 and
+Corollary~1.2]{Zhou} proves recovery of a symmetric
+primitive random walk from its ordinary return
+probabilities, and obtains the corresponding inverse
+for self-dual faithful $\mathrm U(1)$ representations.
+His proof of Theorem~1.1, in particular
+Proposition~2.8 and the endpoint inverse in Section~2,
+uses behavior near the top value of the Fourier
+series. Here the weighted measure $1+\cos\theta$
+arises from the two neighboring coefficient
+extractions in \eqref{eq:two-weights}, and the
+extra distinction between the two maximum types
+is proved by \eqref{eq:cross}. We make no claim of
+priority for the general endpoint method or a new
+general moment-determinacy theorem.
+
+\begin{corollary}[Finite tensor-depth separation]\label{cor:finite}
+For an a priori dimension bound, a finite number of
+indices $d$ suffices to distinguish all characteristic-zero
+Jordan partitions using \eqref{eq:two-weights}.
+Such a collection can be computed as a matter of finite
+mathematics from the dimension bound.
+\end{corollary}
+
+\begin{proof}
+There are finitely many partitions of dimensions up to
+the bound. For each distinct pair Theorem~\ref{thm:inverse}
+guarantees a separating index. Form the finitely
+many Laurent polynomials and successively compare
+their exact tensor-power coefficients until all unequal
+pairs have separated. Termination follows from the
+inverse theorem. We assert neither an explicit optimal
+bound nor an efficiency estimate.
+\end{proof}
+
+This finite-depth assertion concerns the tensor index
+$d$, not any replacement of the prime-counting,
+congruence-sector or coefficient-depth limits in
+\eqref{eq:limit} by finite observations.
+
+\section{All degrees of geometric cohomology}
+
+Let $X/K$ be smooth proper. In Section~2 take the
+\emph{total} actual representation
+\[
+                     V=\bigoplus_i H^i_\et
+                              (X_{\overline K},\Q_\ell).
+\]
+Use a single genuine semisimple congruence sector $S_n$
+for this total representation, not for only one
+cohomological degree. It is Hodge--Tate, so the
+openness input there holds.
+
+For $d\ge1$, each degree $j$, and good places away
+from $\ell$, put $Y=X^d$ and define
+\begin{equation}\label{eq:alt}
+          a_{d,j,m}(v)=\sum_{e=0}^{j}(-1)^{j-e}
+                     \log_\ell|H^e_\et(Y_v,\Z/\ell^m)|.
+\end{equation}
+The groups are over the actual finite residue field,
+not its algebraic closure. Let $W=H^j_\et(Y_{\overline K},
+\Q_\ell)$ and $L=H^j_\et(Y_{\overline K},\Z_\ell)/
+\text{torsion}$. Denote integral torsion in degrees
+$j,j+1$ by $T^j,T^{j+1}$.
+
+Here is the exact finite-cohomology comparison,
+as in \cite{CC}. Finite-field Hochschild--Serre
+telescopes the alternating sum \eqref{eq:alt} to
+the logarithm of the count of Frobenius invariants
+of the geometric finite cohomology group in degree
+$j$. For the relevant exact sequence
+\[
+ 0\longrightarrow T^j/\ell^m T^j
+ \longrightarrow H^j_\et(Y_{\overline K},\Z_\ell)/\ell^m
+ \longrightarrow L/\ell^m L\longrightarrow0 ,
+\]
+invariants of the right-hand term need not lift.
+But the connecting map takes values in coinvariants
+of the finite left-hand term, and its coinvariants
+and invariants have the same cardinality. Thus the
+middle invariant count lies between that on $L/\ell^m L$
+and that count multiplied by $|T^j|$.
+The universal coefficient exact sequence further
+extends this middle term by $T^{j+1}[\ell^m]$;
+the invariant count lies between the count on the
+submodule and that count multiplied by $|T^{j+1}|$.
+Smooth proper base change gives these comparisons for
+the good reduction with its actual Frobenius.
+Consequently, with $q_m$ for the actual lattice $L$,
+\begin{equation}\label{eq:torsion}
+    0\le a_{d,j,m}(v)-q_m(v)
+                   \le\log_\ell(|T^j||T^{j+1}|).
+\end{equation}
+For fixed $d,j$ the error is independent of $m,v$.
+We do not assume a bound uniform in $d,j$.
+The underlying finite-field cohomology exact sequence
+is classical; see Milne~\cite[Theorem~14.9 and
+Remark~14.10]{Milne} and Balkan--Schreieder
+\cite[Section~2.3, (2.1)]{BS}.
+
+At fixed $m,d,j$ the finite-cohomology statistic factors
+through a finite quotient of $G_K$, though it need
+not factor through the image $\Gamma$ of the rational
+total representation. Apply the compact-fiber argument
+of Section~2 to the preimages of $B_n$ in the profinite
+group $G_K$ and their images in this finite quotient.
+The first two limits exist and are computed as before.
+By rational K\"unneth, the action on $W$ does factor
+through $\Gamma$ and is an algebraic tensor
+representation of $G$. Inequality~\eqref{eq:torsion}
+and Theorem~\ref{thm:limits} thus give
+\begin{equation}\label{eq:Bdj}
+ B_{d,j}:=\lim_{m\to\infty}\frac1m
+            \lim_{n\to\infty}\lim_{x\to\infty}
+                 \operatorname{Av}_{n,x}(a_{d,j,m})
+              =J(H^j_\et(X^d_{\overline K},\Q_\ell)).
+\end{equation}
+Set $B_{0,0}=1$ and $B_{0,j}=0$ for $j\ne0$.
+
+\begin{theorem}[Generic Jordan partitions in all degrees]
+\label{thm:geom}
+The actual conditional limits $B_{d,j}$, together
+with the Betti ranks, determine the generic Jordan
+partition of $U$ in each $H^i_\et(X_{\overline K},
+\Q_\ell)$. An a priori finite collection of tensor
+depths $d$ suffices once the Betti ranks are fixed.
+\end{theorem}
+
+\begin{proof}
+Choose $u$ in the one nonempty Zariski-open subset
+of $U$ where every Jordan rank in each degree
+simultaneously takes its generic value. This involves
+only finitely many pairs of a degree and a power of
+$u-1$. Let $\chi_i(t)$ be the auxiliary $\SL_2$
+character for that degree's Jordan partition, and put
+\[
+                         \chi(z,t)=\sum_i z^i\chi_i(t).
+\]
+For every $u$ in this open set the auxiliary
+graded $\SL_2$ module restricts to exactly its
+Jordan matrices, up to linear changes of basis in
+the respective degrees. Rational K\"unneth therefore
+gives the same fixed dimension for $u$ on each
+degree of each product. For any fixed $d,j$ this
+equals the generic fixed dimension, since the
+corresponding nonempty rank-open subset intersects
+the chosen open subset of the irreducible group $U$.
+We obtain from \eqref{eq:two-weights}
+\begin{equation}\label{eq:graded}
+                \sum_j B_{d,j}z^j
+                  =([t^0]+[t^1])\chi(z,t)^d .
+\end{equation}
+
+Choose an integer $A>\sum_i\dim H^i$ and form
+$\chi_A(t)=\sum_i A^i\chi_i(t)$. This is itself an
+actual $\SL_2$ character by taking direct sums with
+integer multiplicities. No new geometric realization
+of that auxiliary direct sum is required.
+Its tensor fixed dimensions by \eqref{eq:graded}
+are $\sum_j A^jB_{d,j}$. Theorem~\ref{thm:inverse}
+recovers $\chi_A$. For each weight its coefficient
+has base-$A$ digits equal to the individual
+multiplicities of that weight in $\chi_i$, because
+each is less than $A$. Therefore all $\chi_i$ and
+their Jordan partitions are recovered.
+There are only finitely many possible tuples of
+partitions for the fixed Betti ranks. Compare their
+weighted tensor-power coefficient sums as in
+Corollary~\ref{cor:finite}; a finite separating
+collection of indices $d$ exists and can be
+found by exact comparison. The zero total
+representation is trivial.
+\end{proof}
+
+In particular it is not necessary to assume any
+uniformity of the prime-density estimates as the
+tensor index grows. These limits recover the
+generic Jordan partitions of the \emph{actual unipotent
+radical} on the given spaces. They do not recover its
+algebraic-group isomorphism type, its Lie brackets, the
+Jordan class of every element, or the local
+Weil--Deligne monodromy at bad places.
+
+\section{A strict arithmetic separation}
+
+For a fixed prime $\ell$, let $R$ be the actual Kummer
+extension of $\Q_\ell$ by $\Q_\ell(1)$ over $\Q$
+associated to $2\in\Q^\times$. Its global Kummer class
+is nonzero, as the valuation at $2$ of the underlying
+element is nonzero in the completed Kummer group.
+It is unramified away from $2,\ell$.
+At $\ell\ne2$ the local class comes from a unit
+and is crystalline; at $\ell=2$ it is the Tate
+curve extension of parameter $2$, semistable and
+de Rham. See Brinon--Conrad~\cite[Lemma~8.3.9,
+p.~125; Examples~9.2.1 and~9.2.9]{BC}.
+It also arises from the mixed $1$-motive
+$[\Z\to\mathbb G_m]$, $1\mapsto 2$.
+
+Form the two actual representations
+\[
+        V_1=\Sym^2 R\oplus\Q_\ell(1),
+                \qquad V_2=R\oplus R(1).
+\]
+Both have semisimplification
+$\Q_\ell\oplus\Q_\ell(1)^{\oplus2}\oplus\Q_\ell(2)$,
+and hence have the same characteristic polynomials on
+all group elements. At each $p\nmid 2\ell$ the powers
+$1,p^{-1},p^{-2}$ of the geometric cyclotomic
+Frobenius value are distinct. Each indicated direct
+summand of $V_i$ is diagonalizable at such a Frobenius;
+indeed the actual two Frobenius conjugacy classes
+over $\Q_\ell$ agree there.
+
+The Kummer representation has upper-triangular
+envelope with one-dimensional unipotent radical:
+it is nonsplit, so the envelope is not reductive,
+and the unipotent radical is contained in the
+one-dimensional strictly upper-triangular group.
+It acts faithfully on each $V_i$, whose semisimple
+torus images are the same. The corresponding generic
+Jordan partitions on the two four-dimensional spaces
+are
+\[
+                     (3,1)\quad\text{and}\quad(2,2).
+\]
+Thus both unipotent radical dimensions are one and
+both first generic fixed dimensions are two.
+The tensor-square generic fixed dimensions, however,
+are
+\[
+                      3+1+1+1=6,\qquad
+                      2+2+2+2=8 ,
+\]
+by the usual Clebsch--Gordan decomposition
+(equivalently the fixed dimension on the tensor
+product of blocks of sizes $a,b$ is $\min(a,b)$).
+The ordered lattice-count limits of
+Theorem~\ref{thm:limits} distinguish them even though
+the ordinary Frobenius spectra, actual good Frobenius
+conjugacy classes, and the unipotent dimensions agree.
+
+This is an actual mixed-weight arithmetic example;
+it is not a counterexample to conjectural semisimplicity
+of pure smooth proper cohomology. Nor is it an assertion
+that these Kummer representations arise as cohomological
+degrees of a smooth proper variety. Theorem~\ref{thm:geom}
+is a separate application of the limit formula to
+genuine cohomology and its products. No reciprocity
+conjecture is required for the limit or inverse theorem;
+a bare compatible polynomial system does not supply
+the needed semisimple congruence lattice or finite
+cohomology counts.
+
+\begin{thebibliography}{99}
+\bibitem{BS}
+S.~Balkan and S.~Schreieder,
+Cycle conjectures and birational invariants over finite fields,
+\emph{Selecta Math. (N.S.)} \textbf{32} (2026), article~37.
+\href{https://doi.org/10.1007/s00029-026-01142-0}{DOI}.
+
+\bibitem{Bog}
+F.~Bogomolov, Sur l'alg\'ebricit\'e des repr\'esentations
+$\ell$-adiques, \emph{C. R. Acad. Sci. Paris S\'er. A--B}
+\textbf{290} (1980), A701--A703.
+
+\bibitem{BC}
+O.~Brinon and B.~Conrad,
+CMI summer school notes on $p$-adic Hodge theory.
+\href{https://math.stanford.edu/~conrad/papers/notes}{Author version}.
+
+\bibitem{CC}
+Congruence densities, finite-coefficient cohomology,
+and the unipotent radical of monodromy, companion note (2027).
+\href{https://github.com/JA20261201/MATH/blob/bf7a382583769fe1b74692ad02a23167695bc534/publications/2027-01-01/monodromy/congruence-cohomology.pdf}{Fixed version}.
+
+\bibitem{COT}
+K.~Coulembier, V.~Ostrik and D.~Tubbenhauer,
+Growth rates of the number of indecomposable summands
+in tensor powers,
+\emph{Algebr. Represent. Theory} \textbf{27} (2024),
+1033--1062.
+\href{https://arxiv.org/abs/2301.00885v2}{arXiv:2301.00885v2}.
+
+\bibitem{Lin}
+A.~Lin,
+Finiteness of heights in isogeny classes of motives
+with semistable reduction, preprint (2025).
+\href{https://arxiv.org/abs/2510.10403v1}{arXiv:2510.10403v1},
+Theorem~5.1.5.
+
+\bibitem{Milne}
+J.~S.~Milne, \emph{Lectures on \'Etale Cohomology},
+course notes.
+\href{https://www.jmilne.org/math/CourseNotes/LEC.pdf}{Author version}.
+
+\bibitem{Moonen}
+B.~Moonen, Families of motives and the Mumford--Tate conjecture,
+\emph{Milan J. Math.} \textbf{85} (2017), 257--307.
+\href{https://www.math.ru.nl/~bmoonen/Papers/FMMTC.pdf}{Author version}.
+
+\bibitem{Zhou}
+M.~Zhou, Return probabilities of random walks, preprint (2015).
+\href{https://arxiv.org/abs/1512.04142v1}{arXiv:1512.04142v1}.
+\end{thebibliography}
+\end{document}

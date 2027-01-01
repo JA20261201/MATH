@@ -12,6 +12,8 @@
 
 ### 已复核 · Checked
 
+- [条件计数与 Jordan 块恢复 / Generic Jordan partitions](publications/2027-01-01/monodromy/generic-jordan-moments.pdf)：给定贝蒂数，在总上同调的同一半单化同余条件下，有限多个自乘次数的计数极限足以恢复幺幂根中一般元素在各次上同调的 Jordan 分拆。仍需依次取素位密度和两个深度极限。混合权重 Kummer 例子说明它能区分普通 Frobenius 多项式和幺幂根维数未能区分的结构；该例不是光滑固有簇的反例。正向矩公式和端点方法分别参见 [Coulembier 等](https://arxiv.org/abs/2301.00885v2) 和 [Zhou](https://arxiv.org/abs/1512.04142v1)。
+
 - [谱密度与约化单值群维数 / Spectral tubes](publications/2027-01-01/monodromy/spectral-tubes.pdf)：在文中的光滑固有几何情形，若半单化代数单值群的中性分量拟分裂，设 D 为有限系数上同调计数的无条件化衰减指数，E 为谱靠近恒等元的衰减指数，r 为 Frobenius 特征多项式集合的代数闭包维数，则幺幂根维数为 D − 2E + r。无需另指定半单伴随格，仍需两种不同的观测，且不是有限层判定。一般内形式只给上下界。局部展开亦可由 [Kottwitz 的 Shalika 芽齐次性](https://doi.org/10.1007/s00222-015-0583-y) 与 Weyl 积分推出。
 
 - [任意商秩下的交换子块判据 / Commutator blocks](publications/2027-01-01/geometry/CommutatorBlockSeparation.pdf)：保留自由作用的非平凡中心循环核，商群是若干同阶循环 p 群的直积。对任意素数 p，离散模型上的行列式一秩二分离恰好要求交换子交替型至多有一个非零初等块。对任意高有限模型，该条件必要，单轨道时也充分。素数 2、商秩四的例子表明，存在满足限制条件的四次上同调类，并不保证存在实际分离。
@@ -134,8 +136,6 @@
 - [四次环复验证书](publications/2026-12-31/quartic-parity-certificates/README.md)：补齐两篇张量稿的五个 Python 文件和三项入口的复验记录。前一批稿件见 [2026-12-31](publications/2026-12-31/README.md)。
 
 ### 复核中 · In review
-
-- 张量计数的逆问题：在指定的半单化同余条件下，通过各次自乘的上同调计数恢复一般位置上幺幂元素的 Jordan 块结构。两路 AI 已核查推导，整合稿待审。给定维数后有限多个张量次数即可区分分拆，但仍需依次取素位密度和两个深度极限。
 
 - 商秩四的多轨道问题：正在核对奇素数下第二陈类能否匹配同一个离散线丛的负平方，以及如何从相容的点对方向构造实际分离。该问题没有被单轨道判据解决。
 
