@@ -10,6 +10,8 @@
 
 ### 已复核 · Checked
 
+- [稳定吹起树的余长度半群 / Reflexive colengths](publications/2027-01-02/geometry/ReflexiveColengthTrees/README.md)：允许任意秩时，原始商长度与各正规分支长度的全部可实现组合由每个节点的两类数据生成。分支阶数全为一时，最小成本还能恢复不同的叶簇。Lean 验证了条件化的数值归纳及贪心最优性；Python 复核三个有限窗口的 6,635 对嵌套反身模。局部环构造、下降及识别界并非完整形式化。
+
 - [第二批 Lean 验证 / Removing hypotheses](publications/2027-01-02/verification/lean-02/README.md)：有限覆盖论文中的二倍区间素数供给得到独立的有限计数证明，等变集合提升改为显式构造。有限欧拉极点论文中，周期独立性由不同素数与对数运算律推出。三个模块的 59 项指定声明包括 26 项新增声明，经 Lean 内核与 Nanoda 检查；不等于全文形式化。
 
 ## 2027-01-01

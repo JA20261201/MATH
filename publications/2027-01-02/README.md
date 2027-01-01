@@ -2,6 +2,12 @@
 
 [研究进度](../../RESEARCH-PROGRESS.md) · [上一批手稿](../2027-01-01/README.md) · [SHA256SUMS](SHA256SUMS)
 
+## 局部环与几何 · Local algebra and geometry
+
+| 稿件 · Manuscript | 页数 | 验证 · Checks |
+| --- | ---: | --- |
+| [稳定吹起树上反身包含的余长度](geometry/ReflexiveColengthTrees/ReflexiveColengthTrees.pdf) · Normalized colengths on stable blowup trees · [TeX](geometry/ReflexiveColengthTrees/ReflexiveColengthTrees.tex) | 6 | [范围与命令](geometry/ReflexiveColengthTrees/README.md) · [Lean](geometry/ReflexiveColengthTrees/manifest.json) · [有限枚举](geometry/ReflexiveColengthTrees/check_lattices.py) |
+
 ## Lean 形式化 · Selected formal proofs
 
 **[第二批：减少三个外部前提 / Removing hypotheses](verification/lean-02/README.md)**
