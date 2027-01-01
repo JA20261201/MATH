@@ -42,7 +42,7 @@ These are working manuscripts, not journal publications. Read the hypotheses in 
 | [中心扩张下的有限同调判据](geometry/FiniteHomologySeparation.pdf) | Finite homology criterion · [TeX](geometry/FiniteHomologySeparation.tex) | 10 | 奇素数、非平凡中心循环核自由作用及指定秩三商。可用整数矩阵或预定层的第二陈类判断。 |
 | [三变量同余与四轨道检验](geometry/ThreeVariableOrbitCriteria.pdf) | Three-variable orbit criteria · [TeX](geometry/ThreeVariableOrbitCriteria.tex) | 10 | 在前篇的中心循环核假设下，只需检验至多四个原始标签轨道，且三个不够。 |
 | [任意商秩下的交换子块判据](geometry/CommutatorBlockSeparation.pdf) | Commutator blocks · [TeX](geometry/CommutatorBlockSeparation.tex) | 12 | 允许每个素数。离散模型下适用于任意轨道数，有限高模型下对单轨道得到充要条件。 |
-| [非自由标签的逐方向判据](geometry/CentroidStabilizerSeparation.pdf) | Centered stabilizer obstructions · [TeX](geometry/CentroidStabilizerSeparation.tex) | 12 | 超平面判据的推广。有限阿贝尔 p 群可取任意真子群 H，标签稳定子仍为 H·⟨y⟩。 |
+| [曲面上的一般标签分离](geometry/CentroidStabilizerSeparation.pdf) | Centered stabilizer obstructions · [TeX](geometry/CentroidStabilizerSeparation.tex) | 14 | 指定中心扩张类中的任意有限标签作用；普通、平坦两类判据，另述秩一例外。 |
 | [超平面标签与质心障碍](geometry/HyperplaneCentroidSeparation.pdf) | Hyperplane labels and centroid obstructions · [TeX](geometry/HyperplaneCentroidSeparation.tex) | 10 | 对指定的非自由标签族，字符至少需要出现一次还是两次，取决于超平面是否包含指定中心元素。 |
 | [同一有限群的三种分离秩](geometry/CrossCommutatorSeparation.pdf) | Cross-commutator multiplicities · [TeX](geometry/CrossCommutatorSeparation.tex) | 9 | 固定初始群和标签，比较自由群、曲面群和自由群直积三座塔的平坦秩。 |
 | [曲面平坦延拓与有限像实现](geometry/OrbitwiseFlatSurfaceSeparation.pdf) | Orbitwise flat multiplicities · [TeX](geometry/OrbitwiseFlatSurfaceSeparation.tex) | 8 | 各轨道给出一个整除条件；条件满足时可以取有限 p 群像。 |
@@ -92,7 +92,7 @@ These are working manuscripts, not journal publications. Read the hypotheses in 
 | [权重二上同调中的联合检验](monodromy/fixed-weight-certificate-places.pdf) | Weight-two certificates · [TeX](monodromy/fixed-weight-certificate-places.tex) | 9 | 每个例子由同一代数对应从一个阿贝尔簇的二次上同调中选出；允许基域和系数域变化。 |
 | [符号环面上的两处判据](monodromy/sign-orbit-certificates.pdf) | Reciprocal sign orbits · [TeX](monodromy/sign-orbit-certificates.tex) | 10 | 指定权重二环面类中无四元符号关系时，有限证书存在便至多需要两处。六维例子达到上界。 |
 | [自乘积的完整有限位极点与四项缺陷](monodromy/complete-tate-pole-defects.pdf) | Complete finite pole defects · [TeX](monodromy/complete-tate-pole-defects.tex) | 8 | 在指定的好位互反假设下，同时记录整体半单性、圈类和坏位单值算子的缺陷。 |
-| [固定阿贝尔群的二次例外](monodromy/fixed-prime-probes.pdf) | The binary exception · [TeX](monodromy/fixed-prime-probes.tex) | 9 | 固定任意阶大于 2 的有限阿贝尔群，一种整除记录的集合即可确定底域。二次情形有精确分类及反例。 |
+| [固定有限群的二次例外](monodromy/fixed-prime-probes.pdf) | The binary exception · [TeX](monodromy/fixed-prime-probes.tex) | 11 | 覆盖阶大于 2 的有限可解群和在 ℚ(t) 上有正则实现的群。二次扩张有精确分类和反例。 |
 | [从一项余次数检验恢复数域嵌入](monodromy/weak-kronecker.pdf) | One residue-degree test · [TeX](monodromy/weak-kronecker.tex) | 6 | 肯定回答 Phagan 的备注 4.17；一个特选的循环扩张就能检测底域嵌入。 |
 | [共同正规闭包与逐对线性无交](monodromy/abelian-closures.pdf) | Transverse abelian extensions · [TeX](monodromy/abelian-closures.tex) | 7 | 固定整对应和任意非平凡有限阿贝尔群，可让两侧共用正规闭包，但跨侧共轭扩张逐对线性无交。 |
 | [二维群中的局部整等价](monodromy/degree-two-integral.pdf) | Equivalence in linear degree two · [TeX](monodromy/degree-two-integral.tex) | 7 | 任意有限二维线性群或射影线性群中的分类，含标量提升与单侧极大子群的半线性推论。 |
