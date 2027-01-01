@@ -1,0 +1,528 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\VecCat}{\mathrm{Vec}}
+\newcommand{\RefCat}{\mathrm{Ref}}
+\newtheorem{setup}[theorem]{Setup}
+\title{Rigidity or universality for rank loci\\on a fixed projective variety}
+\author{}
+\date{Revised manuscript (v2), January 1, 2027\\\small AI-generated mathematical manuscript; independently AI-checked, not human peer-reviewed}
+\begin{document}
+\maketitle
+\begin{abstract}
+We characterize the integral complex projective varieties on which
+rank preservation by ordinary Hom reflectors is constant in every
+connected flat family of generically invertible tests with torsion-free
+fibers. The criterion asks whether adjoining the divisorial branches
+over the nonregular codimension-one locus can destroy an exceptional
+configuration on the normalization. If it can, a single diagram of
+inclusions over the affine line witnesses failure of constancy in
+both directions, with reflexive fibers and fixed quotients, without
+any depth or Gorenstein hypothesis on the ambient variety.
+More generally, on every variety failing the rigidity criterion,
+a single test with an actual constant quotient can realize every
+Boolean combination of vanishing sets of vector-bundle sections
+on the parameter scheme. For a quasi-projective base this gives
+all constructible sets. Section~4 is new in this revision.
+\end{abstract}
+
+\section{The rigidity question}
+
+Fix an integral complex projective variety \(X\), its normalization
+\(\nu:N\to X\), and a smooth projective resolution
+\(\pi:Y\to N\) that is an isomorphism over the regular locus.
+A test is a generically invertible map \(P\to Q\) of coherent
+sheaves on \(X\). For any chosen sublist of a finite list, consider
+the coherent reflexive sheaves \(F\) for which
+\(\Hom_X(Q,F)\to\Hom_X(P,F)\) is bijective by precomposition for
+each selected test. We use ordinary global Hom and the ordinary
+sheaf double dual. Each coherent input admits a universal arrow to
+this class \cite[Lemma~2.1]{c265:rank}. Mark a sublist if this
+reflection preserves generic rank on all coherent inputs. The
+marked sublists form the rank-preservation complex.
+
+\begin{definition}
+Write \(\mathcal E_N\) for the collection of finite sets \(D\)
+of prime divisors on \(N\) for which the divisorial components of
+the inverse image of their union on \(Y\) form an exceptional
+family. On a smooth projective variety this means the nonnegative
+cone of their numerical classes meets the modified nef cone only
+at zero \cite[Definition~3.10]{c265:Boucksom}.
+The empty set is included, while some singletons may be absent.
+\end{definition}
+
+\begin{theorem}[Rank criterion]\label{c265:criterion}
+On \(N\) divide the two pulled-back sheaves of each test by
+torsion. A prime is defective if the resulting map is not an
+isomorphism at its generic point. A sublist is marked precisely
+when the union of its defects belongs to \(\mathcal E_N\).
+Equivalently, for this reduced support, every nonnegative power
+of a fixed ample line bundle on \(N\) has a finite-dimensional
+space of sections on the complement.
+\end{theorem}
+\begin{proof}
+This is \cite[Theorem~4.4 and Lemma~4.2]{c265:rank}.
+In particular the condition is hereditary and independent of
+the indicated resolution.
+\end{proof}
+
+Consider a complex scheme \(S\) of finite type and a finite
+list of maps on \(X\times S\), coherent and flat over \(S\) on
+both sides, with every complex fiber generically invertible.
+All loci below concern \(S(\C)\).
+
+\begin{theorem}[Variation]\label{c265:variation}
+Each sublist is marked on a constructible set. For fixed sources
+the locus is closed; for fixed targets it is open.
+\end{theorem}
+\begin{proof}
+See \cite[Theorem~1.1]{c265:prior}.
+\end{proof}
+
+Let \(\mathcal B\) denote all the prime divisors on \(N\) lying
+over codimension-one points of \(X\) with nonregular local ring.
+This is a finite set since normalization is finite and birational,
+and regularity and normality agree for one-dimensional Noetherian
+local domains. Our condition is
+\[
+      D\in\mathcal E_N\quad\Longrightarrow\quad
+                     D\cup\mathcal B\in\mathcal E_N .
+      \tag{CC}
+\]
+Equivalently, each member of \(\mathcal B\) can be adjoined to
+every face; we call such a prime a cone vertex.
+
+\begin{theorem}[Rigidity]\label{c265:main}
+The following assertions are equivalent.
+\begin{enumerate}
+\item Condition \textup{(CC)} holds.
+\item For every family as above with torsion-free fibers on both
+sides, every marking locus is open and closed.
+\item Over the affine line, every single test with reflexive
+fibers on both sides, fixed source and actual constant quotient
+has constant marking.
+\item The same holds with fixed target instead of fixed source.
+\end{enumerate}
+Here fixed and constant mean pulled back from \(X\) on the
+whole product. If \textup{(CC)} fails, there exist examples in
+\textup{(3)} and \textup{(4)} with respective marking loci
+\(\{0\}\) and \(\mathbb A^1(\C)\setminus\{0\}\).
+\end{theorem}
+
+We give the obstruction first. For the reverse implication one
+must control both source and target lattices under specialization.
+The support over the nonregular codimension-one points is the
+only part of that comparison which \textup{(CC)} needs to absorb.
+
+\section{Two opposite changes with the same quotient}
+
+Put \(\mathcal A=\nu_*\OO_N\), with the natural inclusion of
+\(\OO_X\), and \(C=\mathcal A/\OO_X\).
+
+\begin{proposition}\label{c265:toggle}
+There are fixed reflexive sheaves \(P\subset Q\) on \(X\)
+and intermediate sheaves on \(X\times\mathbb A^1\)
+\[
+        P[t]\ \subset\ \mathcal U\ \subset\ Q[t],
+\]
+where brackets denote pullback and \(t\) is the coordinate of the
+line. Both successive quotients are \(C[t]\), and
+\(\mathcal U\) is flat over the line with reflexive fibers.
+The normalized defect sets are
+\[
+\begin{array}{c|cc}
+     &P\to\mathcal U_t&\mathcal U_t\to Q\\ \hline
+ t=0 &\varnothing&\mathcal B\\
+ t\ne0&\mathcal B&\varnothing .
+\end{array}
+\]
+\end{proposition}
+\begin{proof}
+Choose a vector bundle \(E\) and a surjection
+\(\alpha:E\to\mathcal A\), using global generation after
+a positive twist. Define
+\[
+ K=\ker(E\to\mathcal A\to C),\qquad
+ P=K\oplus\OO_X,\qquad Q=E\oplus\mathcal A .
+\]
+Take the intermediate sheaf
+\[
+       \mathcal U=\{(e,b)\in Q[t]:
+               \alpha(e)-tb\in\OO_X[t]\}.
+\]
+The quotient \(Q[t]/\mathcal U\) is \(C[t]\), by the map
+\((e,b)\mapsto \alpha(e)-tb\bmod\OO_X[t]\). Similarly
+\(\mathcal U/P[t]\) is \(C[t]\) by projection of \(b\)
+modulo \(\OO_X[t]\): one may locally lift \(tb\) through
+\(\alpha\), and the kernel is precisely \(P[t]\). This proves
+flatness over the line and exactness after base change.
+
+The normalization sheaf \(\mathcal A\) is reflexive even on
+this possibly nonnormal \(X\), by \cite[Lemma~4.3]{c265:rank}.
+Recall that kernels of maps between coherent reflexive sheaves
+on an integral scheme are reflexive: the double dual of such
+a kernel injects into the source by generic injectivity and
+torsion-freeness, and lands in the kernel by generic agreement.
+The inclusion \(K\subset E\) identifies \(K\) by its graph
+with the kernel of
+\[
+       E\oplus\OO_X\longrightarrow\mathcal A,\qquad
+                       (e,a)\longmapsto\alpha(e)-a .
+\]
+Thus \(K,P,Q\) are reflexive. At zero we have
+\(\mathcal U_0=K\oplus\mathcal A\).
+For \(t\ne0\) the map
+\[
+ E\oplus\OO_X\longrightarrow\mathcal U_t,\qquad
+ (e,a)\longmapsto(e,t^{-1}(\alpha(e)-a))
+\]
+is an isomorphism. This proves the fiber assertion without
+assuming that arbitrary torsion-free modules on \(X\) are
+reflexive.
+
+It remains to compute the lattices. On the normalization the
+map \(\OO_X\to\mathcal A\) becomes an isomorphism modulo
+torsion, by the multiplication map. The normalized image of
+\(K\to E\) has cokernel \(\nu^*C\) by right exactness,
+as removing torsion does not change its image in a vector
+bundle. At any codimension-one point \(y\) of \(N\) over
+\(x\in X\) its residue vector space is
+\[
+        \kappa(y)\otimes_{\kappa(x)}
+                       (C_x/\mathfrak m_x C_x).
+\]
+This is nonzero exactly when \(C_x\ne0\), by Nakayama,
+or equivalently when \(x\) is a nonregular codimension-one
+point. This verifies the table at zero, as well as the
+defect set \(\mathcal B\) for the composite \(P\to Q\).
+For nonzero \(t\), the displayed graph parametrization
+of \(\mathcal U_t\) gives, after torsion-free pullback to \(N\),
+a triangular map to the normalized target with diagonal
+\(1_E,-t^{-1}\). It is invertible. The other arrow must then
+carry exactly the defects of the composite.
+\end{proof}
+
+\begin{corollary}
+Both \textup{(3)} and \textup{(4)} of
+Theorem~\ref{c265:main} separately imply \textup{(CC)}.
+\end{corollary}
+\begin{proof}
+If \textup{(CC)} fails, choose \(D\in\mathcal E_N\) with
+\(D\cup\mathcal B\notin\mathcal E_N\), using \(D\) also for
+the reduced Weil divisor. The fixed map
+\[
+               \nu_*\OO_N\longrightarrow\nu_*\OO_N(D)
+\]
+has reflexive terms by \cite[Lemma~4.3]{c265:rank}. Its
+normalized defect set is \(D\), since the torsion-free
+pullback of the finite pushforward of either divisorial
+sheaf recovers that sheaf by multiplication. Take its direct
+sum with each of the two successive arrows of
+Proposition~\ref{c265:toggle}, making a single test in each
+case. Each quotient is still pulled back from \(X\).
+The defect sets in a direct sum combine by union.
+Theorem~\ref{c265:criterion} now gives exactly the two
+claimed nonconstant loci. To use a single common middle term,
+write the fixed test as \(A_0\to A_1\) and take
+\(P\oplus A_0\oplus A_0\to\mathcal U_t\oplus A_1\oplus A_0
+\to Q\oplus A_1\oplus A_1\), using the fixed test once
+at each step and identities in the unused slots.
+\end{proof}
+
+\section{Universal clopen behavior and exceptional cone vertices}
+\label{c265a:sec}
+
+We use the notation of the preceding sections. In particular \(\nu:N\to X\) is the finite normalization of the fixed integral complex projective variety \(X\), and \(\pi:Y\to N\) is a fixed projective resolution which is an isomorphism over the regular locus of \(N\). The finite set \(\mathcal B\) consists of all prime divisors of \(N\) lying over nonregular codimension-one points of \(X\). The complex \(\mathcal E_N\) consists of finite sets \(G\) of prime divisors on \(N\) whose complement has finite-dimensional spaces of sections of all nonnegative powers of an ample line bundle, as in Theorem~\ref{c265:criterion}. It is downward closed, includes the empty set, and may omit some singletons.
+
+Recall condition (CC): each \(B\in\mathcal B\) is a cone vertex of \(\mathcal E_N\), that is,
+\[
+       G\in\mathcal E_N\quad\Longrightarrow\quad
+                        G\cup\{B\}\in\mathcal E_N .
+\]
+In this section we establish the sufficiency of this condition in arbitrary dimension and give intrinsic and surface-theoretic reformulations and examples. The converse was proved in the preceding section.
+
+\begin{theorem}\label{c265a:sufficient}
+Suppose that (CC) holds. For every finite-type complex base \(S\), every finite family of maps of \(S\)-flat coherent sheaves on \(X\times S\) with torsion-free fibers and generically invertible fiber maps, and every fixed sublist of tests, the rank-preserving locus in \(S(\C)\) is the set of complex points of a Zariski open and closed subset of \(S\). In particular this holds for every \(X\) satisfying \((R_1)\).
+\end{theorem}
+
+\begin{proof}
+Let \(E\) be the reduced sum of the exceptional prime divisors of \(\pi\). By Theorem~\ref{c265:criterion}, a finite set \(G\) of prime divisors of \(N\) is a face of \(\mathcal E_N\) if and only if the union of their strict transforms with all the components of \(E\) is exceptional on \(Y\). Indeed, deleting the exceptional divisors and the strict transforms gives an open subset of \(Y\) which, after deleting an additional subset of codimension at least two, is identified with the complement of the selected primes on the regular locus of \(N\). Since both \(Y\) and \(N\) are normal, these additional deletions do not affect the spaces of sections of line bundles in the rank criterion. One may compare the pullback of the ample line bundle on \(N\) with any ample line bundle on \(Y\), in both directions by multiplication with a fixed nonzero section of a sufficiently large twist, as in the proof of that theorem.
+
+For any effective divisor on \(Y\), exceptionality of its support depends only on the numerical class of the divisor: the condition is that its divisorial Zariski positive part be numerically zero. It is independent of the positive multiplicities assigned to its support; it also holds for every subdivisor. These are the classical exceptional-family properties \cite[Definition~3.10 and Proposition~3.11]{c265:Boucksom}. Consequently (CC) implies that adjoining the strict transforms of any subset of \(\mathcal B\), when the components of \(E\) are already included, preserves exceptionality.
+
+We work with any chosen sublist of tests. By the constructibility assertion of Theorem~\ref{c265:variation}, it suffices to prove that after any pullback to a smooth integral complex algebraic curve \(C\to S\), a closed marked point \(s\) has the same rank-preserving status as a general point of \(C\). To see this, if the constructible locus or its complement fails to be closed, an irreducible component of its closure contains a closed point of the opposite status and a dense open subset of the original status. Choose an integral curve through that point with generic point in that dense open, and normalize it to obtain the required curve and marked point.
+
+Thus assume that the base is a smooth integral curve \(C\). Let \(P_i,Q_i\) be the two flat families, with tests \(f_i:P_i\to Q_i\). Pull both families back to \(Y\times C\), divide each by its \emph{total} torsion, and denote the resulting torsion-free sheaves by \(M_i,T_i\), respectively. The induced maps \(M_i\to T_i\) extend by double duality to
+\[
+                    M_i^{**}\longrightarrow T_i^{**}.
+\]
+At the generic point of every fiber \(Y_t\) these maps are isomorphisms, and the discarded total torsion is zero there. In fact work on the dense open where \(Y\to X\) is an isomorphism. At the generic point of each fiber the original fiber map is an isomorphism. Nakayama's lemma first gives surjectivity of the original map at that point of the total space, and flatness of the target over \(C\) then shows that the kernel has zero fiber; another application of Nakayama gives injectivity. The original sheaves are free there, being flat over the base with free generic fiber at the point. In particular the image of the discarded total torsion in each specialization has generic rank zero. Thus the torsion-free quotients of \((M_i)_t,(T_i)_t\) coincide with the actual torsion-free pullbacks of the original test's source and target fibers.
+
+The scheme \(Y\times C\) is regular. The determinant line of a torsion-free coherent sheaf is the double dual of its top exterior power. Taking the determinant differences defines effective Cartier divisors \(F_i\) of the extended maps on \(Y\times C\); the determinant sections are regular by the codimension-one criterion, and are nonzero. No whole fiber is contained in their supports, by the preceding generic-point isomorphism. If \(F_t\) denotes the restriction to \(Y_t\) of their sum, the divisors \(F_t\) are all effective and numerically equivalent on the fixed \(Y\). For example the degree of the determinant-difference line bundle restricted to any fixed proper integral curve in \(Y\) is constant in the connected base.
+
+Write \(D_t^Y\) for the actual sum of defect divisors, with determinant multiplicities, of the torsion-free pullback tests on \(Y_t\). For general \(t\) we have \(D_t^Y=F_t\): the supports of \(M_i^{**}/M_i,T_i^{**}/T_i\) and the nonfree loci of the two reflexive hulls have codimension at least two in \(Y\times C\). By the dimension-of-fibers theorem, after removing a proper closed subset of \(C\) every intersection of these loci with a remaining fiber has codimension at least two in that fiber or is empty. At the codimension-one points of these fibers the actual and extended maps then agree between free lattices, giving exactly the same determinant orders.
+
+At the marked fiber, even if \(D_s^Y\) is not equal to \(F_s\), their supports can differ only along the exceptional primes of \(Y\to N\) and the strict transforms of \(\mathcal B\). Indeed, every other prime on \(Y_s\) corresponds to a codimension-one point of \(X\) with regular local ring. Over this point the normalization and resolution are isomorphisms. Each of the original flat families is locally free at the corresponding point of the total space: lift a basis of the free fiber over the discrete valuation ring, use Nakayama for surjectivity, and use flatness over \(C\) and Nakayama again to kill the kernel. No total torsion is discarded and no double-dual enlargement occurs there. Hence the actual defect order equals the determinant order of the specialization at this prime.
+
+It follows that the support of \(D_s^Y+E\) is contained in the union of the support of \(F_s+E\) with the strict transforms of \(\mathcal B\), and conversely the support of \(F_s+E\) is contained in that of \(D_s^Y+E\) together with those transforms. Under (CC) these two effective divisors therefore have exceptional support simultaneously. For general \(t\), \(D_t^Y+E=F_t+E\), which has exceptional support if and only if \(F_s+E\) does by numerical equivalence. Applying the rank criterion yields the same rank-preserving status at \(s\) and at general \(t\). This proves the required specialization statement in both directions and hence proves the clopen assertion. If \(X\) satisfies \((R_1)\), then \(\mathcal B=\varnothing\), so (CC) is automatic.
+\end{proof}
+
+\begin{proposition}\label{c265a:intrinsic}
+The following are equivalent reformulations of (CC).
+\begin{enumerate}
+\item For every \(G\in\mathcal E_N\), \(G\cup\mathcal B\in\mathcal E_N\).
+\item No inclusion-minimal finite nonface of \(\mathcal E_N\) contains a member of \(\mathcal B\).
+\item Every inclusion-maximal finite face of \(\mathcal E_N\) contains \(\mathcal B\).
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+The first assertion is equivalent to (CC) by successive adjoining and downward closure; \(\mathcal B\) is finite. For the second assertion, if adjoining \(B\) to a face gives a nonface, that finite union contains a minimal nonface that must contain \(B\). Conversely a minimal nonface containing \(B\) is obtained by adjoining \(B\) to a face. For the third, note that the numerical classes in an exceptional family on the smooth projective variety \(Y\) are linearly independent and thus the size of such a family is at most \(\rho(Y)\) \cite[Proposition~3.11]{c265:Boucksom}. The strict transforms of every face together with the exceptional primes are such a family, so every finite face of \(\mathcal E_N\) is contained in an inclusion-maximal finite face. Then (CC) exactly says that all these maximal faces already contain each member of \(\mathcal B\).
+\end{proof}
+
+\begin{remark}[Intersection-matrix formulation on a surface]
+\label{c265a:surface}
+If \(X\) is a surface, let \(E_a\) denote the exceptional curves on \(Y\) and \(M_E=(E_a\cdot E_b)_{a,b}\), which is negative definite by the classical negativity theorem \cite[Section~I, p.~6]{c265a:Mumford}. For each prime curve \(C\) on \(N\), put
+\[
+ b_C=(\widetilde C\cdot E_a)_a,\qquad
+ V_C=\widetilde C-\sum_a (M_E^{-1}b_C)_a E_a.
+\]
+If there are no exceptional curves, take \(V_C=C\). This is the usual Mumford numerical pullback. By the Schur complement, the full intersection matrix on a set of strict transforms together with \(E\) is negative definite exactly when the corresponding matrix \(G_F=(V_{C_i}\cdot V_{C_j})_{i,j\in F}\) is negative definite. By the surface exceptional-family criterion \cite[Theorem~4.5]{c265:Boucksom}, it follows that (CC) is equivalent to the following numerical test: for each \(B\in\mathcal B\) and each finite face \(F=\{C_i\}\) not containing \(B\),
+\[
+        V_B^2-b^tG_F^{-1}b<0,\qquad
+                             b=(V_B\cdot V_{C_i})_{i\in F}.
+\]
+For the empty face this means \(V_B^2<0\). In particular the test is not just that each individual \(B\) be a negative curve, or even that the union of all the \(B\)'s be exceptional.
+\end{remark}
+
+\begin{proposition}\label{c265a:examples}
+The condition \((R_1)\) is not necessary for universal clopen behavior. Moreover, exceptionality of the set \(\mathcal B\) alone is not sufficient for that behavior.
+\end{proposition}
+\begin{proof}
+We give two explicit pinched surfaces. In both constructions take a smooth rational negative curve \(B_0\) on a smooth projective surface \(N\), map it by a degree-two morphism to a copy of \(\mathbb P^1\), and pinch along this finite morphism in the sense of Ferrand \cite[Sections~2.2, 5.4 and~6.1--6.3]{c265:Ferrand}. Choose any ample line bundle on \(N\), and take an even positive tensor power so that its restriction to \(B_0\) has degree \(2d>0\). Its restriction is then the pullback of \(\OO_{\mathbb P^1}(d)\), so compatible ample data descend to the proper pinched scheme. The descended line bundle is ample because its pullback by the finite surjective normalization map is ample \cite[Lemma~30.17.2]{c265a:Stacks}. Thus the resulting \(X\) is integral and projective with normalization \(N\), is an isomorphism off the pinched curve, and its only nonnormal prime branch is \(B_0\). The generic point of the image curve is nonnormal because two geometric branches of the degree-two map have been identified (over the actual residue field there is a quadratic extension). In particular \(X\) is not \((R_1)\). The pinches can even be made seminormal and Gorenstein, with ordinary double crossings away from the branch values and pinch-point hypersurfaces at the simple branch values: locally at the latter the completed ring is \(\C[[t^2]]+x\C[[t,x]]\), or equivalently \(\C[[u,x,w]]/(w^2-x^2u)\). Seminormality follows from the squares-and-cubes criterion on this fiber product, since a pair of regular functions on the two geometric branches with equal squares and cubes must agree (at a branch point use the involution \(t\mapsto -t\)).
+
+For the first example take \(N=\operatorname{Bl}_p\mathbb P^2\) and \(B_0\) its exceptional curve. This is the only negative prime curve: any other is the strict transform of a plane curve of degree \(d'\) and multiplicity \(m'\leq d'\) at \(p\), hence has self-intersection \((d')^2-(m')^2\geq0\). It follows that \(\mathcal E_N=\{\varnothing,\{B_0\}\}\) as a collection of sets of primes, and \(\mathcal B=\{B_0\}\) satisfies (CC). Theorem~\ref{c265a:sufficient} therefore gives universal clopen behavior on this non-\((R_1)\) surface.
+
+For the second example take \(N\) to be the blowup of a point of a fiber on \(\mathbb P^1\times\mathbb P^1\). Let \(B_0\) be the strict transform of that fiber and \(C_0\) the exceptional curve. Each is a smooth rational curve of self-intersection \(-1\); they meet once. Pinch only \(B_0\) as above. Then \(\mathcal B=\{B_0\}\) is itself exceptional. But \(\{C_0\}\in\mathcal E_N\) and \(\{B_0,C_0\}\notin\mathcal E_N\), since their intersection matrix has diagonal \((-1,-1)\), off-diagonal entries \(1\), and determinant zero. Thus (CC) fails, and universal clopen behavior fails by the converse established above. This proves the second assertion.
+\end{proof}
+
+The restriction therefore depends on compatibility of the nonnormal branches with \emph{all} exceptional supports on the normalization, rather than simply on the existence or the number of nonnormal branches.
+
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{c265:main}]
+Theorem~\ref{c265a:sufficient} proves (1) implies (2). Since the affine line is connected and reflexive sheaves are torsion free, (2) implies both (3) and (4). The two converse implications were proved using Proposition~\ref{c265:toggle}.
+\end{proof}
+
+\section{Failure of rigidity gives single-test universality}
+\label{c269:section}
+
+The preceding criterion concerns a fixed ambient variety. We now
+keep this variety fixed also in the converse construction.
+For a finite-type complex scheme \(S\), write
+\(\mathcal B_{\rm vb}(S)\) for the Boolean algebra of subsets of
+\(S(\C)\) generated by the vanishing sets of global sections of
+finite-rank vector bundles. Write \(\mathcal Z_0(S)\) for common
+zero sets of finite lists of global regular functions.
+The following result concerns a single test; it does not assert that
+one fixed \(X\) realizes all simultaneous diagrams for a list.
+
+\begin{theorem}[Fixed-variety dichotomy]\label{c269:main}
+Suppose \textup{(CC)} fails for \(X\). For each such \(S\), consider
+the rank-preservation locus of a single injection in a flat family
+on \(X\times S\) with reflexive fibers on both sides and cokernel
+pulled back from \(X\). The following are exactly the possible loci:
+\begin{enumerate}
+\item If both ends may vary, all members of \(\mathcal B_{\rm vb}(S)\).
+\item With fixed source, all members of \(\mathcal Z_0(S)\).
+\item With fixed target, all complements of members of
+\(\mathcal Z_0(S)\).
+\end{enumerate}
+In particular, over a quasi-projective base the first class consists
+of all constructible sets. By contrast, under \textup{(CC)} every
+such locus is clopen, even without the fixed-cokernel restriction.
+\end{theorem}
+
+The upper bounds are \cite[Theorems~1.2, 2.1 and~3.1]{c269:base};
+the last assertion is Theorem~\ref{c265:main}. On a quasi-projective
+base any closed set is the common vanishing set of finitely many
+sections of a sufficiently ample line bundle, by global generation
+of a twist of its ideal sheaf. It remains to prove realizability on
+the given \(X\). The key is to let two graphs take values in the
+same vector space, so that equality of their projected images
+tests a mixed vanishing and nonvanishing condition.
+
+\begin{lemma}[Two graphs]\label{c269:graphs}
+Let \(F,H\) be vector bundles on \(S\) with sections
+\(f\in H^0(S,F)\), \(g\in H^0(S,H)\). There is an injection
+\(\mathcal U_1\to\mathcal U_2\) with flat terms, reflexive
+fibers and actual quotient \(C\boxtimes\OO_S\), using
+\(C=\mathcal A/\OO_X\) from Proposition~\ref{c265:toggle}.
+Its defect set on \(N\) is
+\[
+ \begin{cases}
+ \mathcal B,& f(s)=0\text{ and }g(s)\ne0,\\
+ \varnothing,&\text{otherwise}.
+ \end{cases}
+\]
+\end{lemma}
+\begin{proof}
+Retain \(E,\alpha,K,\mathcal A\) from the proof of
+Proposition~\ref{c265:toggle}. Put
+\[
+ W=\mathcal Hom_S(F,H),\quad V=W\oplus\OO_S,\qquad
+ \mathcal Z=(E\boxtimes H)\oplus(\mathcal A\boxtimes V),\qquad
+ \mathcal Y=(K\boxtimes H)\oplus(\OO_X\boxtimes V).
+\]
+Then \(\mathcal Z/\mathcal Y=C\boxtimes(H\oplus V)\).
+Inside \(H\oplus V=H\oplus W\oplus\OO_S\) take the subbundles
+\[
+  L_1=\{(w(f),w,0)\},\qquad
+  L_2=\{(w(f)+cg,w,c)\}.
+\]
+These expressions describe graphs in local sections, with
+\(w\) in \(W\) and \(c\) in \(\OO_S\). The inclusions are
+locally split and projection onto the last coordinate identifies
+\(L_2/L_1\) with \(\OO_S\).
+Take \(\mathcal U_i\) to be the inverse image of
+\(C\boxtimes L_i\) in \(\mathcal Z\). Both \(\mathcal Z\)
+and \(\mathcal Z/\mathcal U_i\) are flat over \(S\), so
+the \(\mathcal U_i\) are flat as well. All the indicated
+sequences commute with arbitrary base change, including
+\(\mathcal U_2/\mathcal U_1=C\boxtimes\OO_S\).
+
+To check reflexivity on a fiber, set \(h=\rk H_s\),
+\(w_0=\rk W_s\) and choose bases.
+The condition on the second graph for
+\((e,b,c)\in E^h\oplus\mathcal A^{w_0}\oplus\mathcal A\) is
+\[
+       \alpha(e)-\operatorname{ev}_{f(s)}(b)-c g(s)
+                         \in\OO_X^h.
+\]
+Here evaluation is extended by the scalar entries of its
+matrix and \(\alpha\) acts coordinatewise. Adding the unique
+\(\OO_X^h\) coordinate for the displayed difference exhibits
+the sheaf as a kernel between reflexive sheaves.
+For the first graph take \(c\in\OO_X\) and omit \(c g(s)\)
+from the formula. The same argument applies. Thus both fibers
+are reflexive. The arrow is generically invertible because
+\(C\) is torsion.
+
+At a codimension-one point \(y\) of \(N\) put
+\(x=\nu(y)\), \(R=\OO_{X,x}\) and \(B=\OO_{N,y}\).
+For any of the subsheaves under consideration on the fixed
+fiber, identify its torsion-free pullback at \(y\) with its
+image in the normalized lattice of \(\mathcal Z_s\), using
+generic invertibility. Modulo the normalized image of
+\(\mathcal Y_s\), that ambient lattice is
+\[
+                  (B\otimes_R C_x)\otimes_\C H_s .
+\]
+Indeed the second summand is exhausted by the image of
+\(\OO_X\boxtimes V\) under multiplication on the normalization,
+and on the first summand the assertion is right exactness for
+\(K\to E\to C\to0\). Under this identification the respective
+images of the two intermediate lattices are
+\[
+            (B\otimes_R C_x)\otimes_\C
+                         \operatorname{pr}_{H_s}(L_{i,s}).
+\]
+To see this, first pass to \(\mathcal Z_s/\mathcal Y_s\),
+where the two subsheaves give \(C\otimes_\C L_{i,s}\).
+Tensoring with \(B\) is right exact; the map from this tensor
+quotient to the displayed ambient lattice quotient simply
+projects off \(V_s\). In particular no flatness of the
+normalization over \(X\) is required.
+
+The factor \(B\otimes_R C_x\) is nonzero exactly on the
+branches in \(\mathcal B\), by the residue calculation in
+Proposition~\ref{c265:toggle}. If \(f(s)\ne0\), evaluation
+\(W_s\to H_s\) is surjective. Otherwise the first projection
+is zero and the second has image \(\C g(s)\).
+Thus the two lattices differ precisely in the asserted case.
+\end{proof}
+
+\begin{proof}[Realizations in Theorem~\ref{c269:main}]
+Choose once and for all \(D\in\mathcal E_N\) with
+\(D\cup\mathcal B\notin\mathcal E_N\). In each construction
+take a direct sum with the fixed test for \(D\) in
+Corollary~2.2. Thus the resulting single test passes exactly
+if its other summands have empty defects, when their only
+alternatives are empty and \(\mathcal B\).
+
+For (1) express the complement of the requested locus as a
+finite union of conditions \(f=0,\ g\ne0\). This is possible
+by taking direct sums for simultaneous vanishing and tensor
+products for simultaneous nonvanishing. Vacuous conditions
+use the zero or unit section of a trivial line. Apply
+Lemma~\ref{c269:graphs} once per condition and take the
+direct sum. The quotient is pulled back from \(X\), since
+it is a direct sum of fixed quotients.
+
+For (2) take \(g\) to be the vector of defining functions
+of the requested zero set in a trivial \(H\), and take
+\(F=0\). Then \(W=0\), \(V=\OO_S\), and the first intermediate
+sheaf is \(\mathcal Y\), pulled back from \(X\). The defect
+\(\mathcal B\) occurs exactly when \(g\ne0\).
+
+For (3) take \(f\) to be the vector of defining functions of the
+complement, in a trivial \(F\), with \(H=\OO_S\) and \(g=0\).
+Use the injection \(\mathcal U_2\to\mathcal Z\), rather than
+the one between the graphs. Its target is fixed, and its
+quotient is \(C\boxtimes H\) by subtraction of the graph map.
+The same projection calculation shows that it has defect
+\(\mathcal B\) precisely when \(f=0\). This finishes the proof.
+\end{proof}
+
+\begin{thebibliography}{99}
+\small\raggedright\setlength{\itemsep}{3pt}
+
+\bibitem{c269:base}
+\href{https://github.com/JA20261201/MATH/blob/a1bf1a1962a4592884b8a2ad4d587356a4288a6c/publications/2027-01-01/geometry/BasesAndRankLoci.pdf}{\emph{Rank loci beyond affine bases:
+global functions, vector bundles and quotient twists}}, companion
+manuscript (2027).
+\bibitem{c265:prior}
+\href{https://github.com/JA20261201/MATH/blob/ee64f3eec556911f2005ef138a6346a49104d2f5/publications/2027-01-01/geometry/VariationOfRankPreservation.pdf}{\emph{Variation of rank preservation in families:
+closed, open and constructible loci}}, companion manuscript (2027).
+\bibitem{c265:rank}
+\href{https://github.com/JA20261201/MATH/blob/c430128764f4e2f3eefb7abd39f6c67c5fc7ebd9/publications/2027-01-01/geometry/ReflectionAndDivisorSupport.pdf}{\emph{Reflection on singular varieties:
+bundle targets and preservation of rank}}, companion manuscript (2027).
+\bibitem{c265:Boucksom}
+S.~Boucksom,
+\href{https://doi.org/10.1016/j.ansens.2003.04.002}{Divisorial Zariski decompositions on compact complex manifolds},
+\emph{Ann. Sci. \'Ecole Norm. Sup.} (4) \textbf{37} (2004), 45--76.
+\bibitem{c265:Ferrand}
+D.~Ferrand, \href{https://doi.org/10.24033/bsmf.2455}
+{Conducteur, descente et pincement},
+\emph{Bull. Soc. Math. France} \textbf{131} (2003), 553--585.
+
+
+\bibitem{c265a:Mumford}
+D.~Mumford,
+\emph{The topology of normal singularities of an algebraic surface and a criterion for simplicity},
+Publ. Math. IHES \textbf{9} (1961), 5--22,
+Section~I, p.~6;
+\url{https://www.numdam.org/item/PMIHES_1961__9__5_0/}.
+
+\bibitem{c265a:Stacks}
+The Stacks Project Authors, \emph{The Stacks Project},
+Lemma~30.17.2, \url{https://stacks.math.columbia.edu/tag/0B5V}.
+
+\end{thebibliography}
+\end{document}

@@ -43,6 +43,7 @@ These are working manuscripts, not journal publications. Read the hypotheses in 
 | [三变量同余与四轨道检验](geometry/ThreeVariableOrbitCriteria.pdf) | Three-variable orbit criteria · [TeX](geometry/ThreeVariableOrbitCriteria.tex) | 10 | 在前篇的中心循环核假设下，只需检验至多四个原始标签轨道，且三个不够。 |
 | [任意商秩下的交换子块判据](geometry/CommutatorBlockSeparation.pdf) | Commutator blocks · [TeX](geometry/CommutatorBlockSeparation.tex) | 12 | 允许每个素数。离散模型下适用于任意轨道数，有限高模型下对单轨道得到充要条件。 |
 | [非仿射基底上的保秩轨迹](geometry/BasesAndRankLoci.pdf) | Rank loci beyond affine bases: global functions, vector bundles and quotient twists · [TeX](geometry/BasesAndRankLoci.tex) | 16 | 一般有限型复基底的可实现轨迹由向量丛截面零集的有限布尔组合刻画。 |
+| [固定射影簇上的刚性或普适性 · 修订版](geometry/RigidityOrUniversality.pdf) | Rigidity or universality for rank loci on a fixed projective variety · v2 · [TeX](geometry/RigidityOrUniversality.tex) | 9 | 下列 7 页稿的加强版。刚性一旦失效，在同一簇上单项测试就能实现全部允许轨迹。 |
 | [保秩性质何时刚性](geometry/RigidityOfRankLoci.pdf) | When is rank preservation rigid? A criterion on the normalization · [TeX](geometry/RigidityOfRankLoci.tex) | 7 | 对逐纤维无挠的平坦族，归一化的非正规分支是否能加入每组例外支撑给出充要条件。 |
 | [保秩轨迹的闭、开与可构造三分法](geometry/VariationOfRankPreservation.pdf) | Variation of rank preservation in families: closed, open and constructible loci · [TeX](geometry/VariationOfRankPreservation.tex) | 18 | 固定源得闭集，固定目标得开集，两端可变得可构造集。有限型仿射基底上三种情况都有逆向实现。 |
 | [固定双链曲面上的保秩轨迹](geometry/FixedChainRankLoci.pdf) | Rank loci on a fixed pinched surface: two chains, one source and one quotient · [TeX](geometry/FixedChainRankLoci.tex) | 12 | 分类固定源与余核的秩一反身层测试，给出特定双链模型的最短长度与保秩条件随参数变化的规律。 |
