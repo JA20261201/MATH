@@ -42,6 +42,7 @@ These are working manuscripts, not journal publications. Read the hypotheses in 
 | [中心扩张下的有限同调判据](geometry/FiniteHomologySeparation.pdf) | Finite homology criterion · [TeX](geometry/FiniteHomologySeparation.tex) | 10 | 奇素数、非平凡中心循环核自由作用及指定秩三商。可用整数矩阵或预定层的第二陈类判断。 |
 | [三变量同余与四轨道检验](geometry/ThreeVariableOrbitCriteria.pdf) | Three-variable orbit criteria · [TeX](geometry/ThreeVariableOrbitCriteria.tex) | 10 | 在前篇的中心循环核假设下，只需检验至多四个原始标签轨道，且三个不够。 |
 | [任意商秩下的交换子块判据](geometry/CommutatorBlockSeparation.pdf) | Commutator blocks · [TeX](geometry/CommutatorBlockSeparation.tex) | 12 | 允许每个素数。离散模型下适用于任意轨道数，有限高模型下对单轨道得到充要条件。 |
+| [六轴模型的二局部转移](geometry/SixAxisTransfer.pdf) | Six-axis descent · [TeX](geometry/SixAxisTransfer.tex) | 7 | p ≥ 5，商秩六的负平方判据与整系数匹配。 |
 | [商秩五与三点障碍](geometry/TripleRelativeFiveAxisDescent.pdf) | Triple-relative descent · [TeX](geometry/TripleRelativeFiveAxisDescent.tex) | 13 | p ≥ 5，指定中心循环扩张的五轴判据；不含 p = 3。 |
 | [商秩四的负平方判据](geometry/SquareRefinedFourAxisSeparation.pdf) | Square-refined separation · [TeX](geometry/SquareRefinedFourAxisSeparation.tex) | 14 | 奇素数、商秩四时的多轨道充要条件。六轨道反例说明普通同调条件不足。 |
 
