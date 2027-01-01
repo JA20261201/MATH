@@ -42,6 +42,7 @@ These are working manuscripts, not journal publications. Read the hypotheses in 
 | [中心扩张下的有限同调判据](geometry/FiniteHomologySeparation.pdf) | Finite homology criterion · [TeX](geometry/FiniteHomologySeparation.tex) | 10 | 奇素数、非平凡中心循环核自由作用及指定秩三商。可用整数矩阵或预定层的第二陈类判断。 |
 | [三变量同余与四轨道检验](geometry/ThreeVariableOrbitCriteria.pdf) | Three-variable orbit criteria · [TeX](geometry/ThreeVariableOrbitCriteria.tex) | 10 | 在前篇的中心循环核假设下，只需检验至多四个原始标签轨道，且三个不够。 |
 | [任意商秩下的交换子块判据](geometry/CommutatorBlockSeparation.pdf) | Commutator blocks · [TeX](geometry/CommutatorBlockSeparation.tex) | 12 | 允许每个素数。离散模型下适用于任意轨道数，有限高模型下对单轨道得到充要条件。 |
+| [标签对翻转与素数二的分离判据](geometry/FlippingPairSeparation.pdf) | Flipping pairs · [TeX](geometry/FlippingPairSeparation.tex) | 13 | 商秩三和四的充要条件，以及逐点检验会漏掉的两轨道反例。 |
 | [三点旋转与模三外平方](geometry/RotatingTripleSeparation.pdf) | Rotating triples · [TeX](geometry/RotatingTripleSeparation.tex) | 17 | p = 3、商秩五的加强充要条件和七轨道反例。 |
 | [六轴模型的二局部转移](geometry/SixAxisTransfer.pdf) | Six-axis descent · [TeX](geometry/SixAxisTransfer.tex) | 7 | p ≥ 5，商秩六的负平方判据与整系数匹配。 |
 | [商秩五与三点障碍](geometry/TripleRelativeFiveAxisDescent.pdf) | Triple-relative descent · [TeX](geometry/TripleRelativeFiveAxisDescent.tex) | 13 | p ≥ 5，指定中心循环扩张的五轴判据；不含 p = 3。 |
@@ -81,6 +82,7 @@ These are working manuscripts, not journal publications. Read the hypotheses in 
 | [权重二上同调中的联合检验](monodromy/fixed-weight-certificate-places.pdf) | Weight-two certificates · [TeX](monodromy/fixed-weight-certificate-places.tex) | 9 | 每个例子由同一代数对应从一个阿贝尔簇的二次上同调中选出；允许基域和系数域变化。 |
 | [符号环面上的两处判据](monodromy/sign-orbit-certificates.pdf) | Reciprocal sign orbits · [TeX](monodromy/sign-orbit-certificates.tex) | 10 | 指定权重二环面类中无四元符号关系时，有限证书存在便至多需要两处。六维例子达到上界。 |
 | [自乘积的完整有限位极点与四项缺陷](monodromy/complete-tate-pole-defects.pdf) | Complete finite pole defects · [TeX](monodromy/complete-tate-pole-defects.tex) | 8 | 在指定的好位互反假设下，同时记录整体半单性、圈类和坏位单值算子的缺陷。 |
+| [完整紧像与全素数联合观测](monodromy/full-compact-arity.pdf) | Full compact mixed Tate images · [TeX](monodromy/full-compact-arity.tex) | 14 | 可在同一数域同时控制所有有限模数；第 7 节给出两生成元版本。 |
 | [紧开子群的辨认无统一界](monodromy/compact-unipotent-arity.pdf) | Unbounded arity · [TeX](monodromy/compact-unipotent-arity.tex) | 9 | 固定 ℓ ≥ 11 与交换化维数二；数域及表示维数可随例子变化。 |
 | [带标记元组的恢复阈值](monodromy/marked-tuple-recovery.pdf) | Marked Frobenius tuples · [TeX](monodromy/marked-tuple-recovery.tex) | 9 | 需要共同整格标记及各精度联合统计；交换化维数给出普适界。 |
 | [半单性传递与双塔检验](monodromy/semisimplicity-transfer.pdf) | Semisimplicity transfer · [TeX](monodromy/semisimplicity-transfer.tex) | 5 | 从逐元素蕴含到代数像的映射；双塔检验需要同特征多项式和精确极限。 |
