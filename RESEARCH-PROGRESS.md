@@ -14,6 +14,8 @@
 
 ### 已复核 · Checked
 
+- [有限单值下的整体提升 / Finite monodromy lifting](publications/2027-01-01/geometry/FiniteMonodromyLifting.pdf)：对纤维单连通、有限型且有理同伦型为有限个 Eilenberg–Mac Lane 空间之积的文中纤维化，有限 CW 基底上的提升存在性只需逐一检验有限群阶的素因子。应用于有限 p 群扩张时，指定秩及满足共轭相容条件的核表示后，Borel 空间上存在普通 U(r) 或 SU(r) 丛，等价于覆盖上存在相同类型的等变丛。球面基底上的秩二反例说明这并不逐个匹配同构类。
+
 - [固定次数的射影酉丛实现 / Primary projective realization](publications/2027-01-01/geometry/PrimaryProjectiveRealization.pdf)：固定 k，在任意有限连通 CW 复形上，指定的中心提升类或扭 Dixmier–Douady 类能否由 PU(k) 丛实现，可以逐一检查该类所涉及的素数。这里 k 本身保持不变，还可保留已有局部映射的特征坐标至任意有限精度。由此去掉前稿在普通酉丛存在性判据中的五维限制，不表示任意给定的局部映射都能整体实现，也不取消分离截面的维数条件。
 
 - [射影重数与五维跃迁 / Projective multiplicities](publications/2027-01-01/geometry/ProjectiveMultiplicityBridge.pdf)：在给定核表示的设定下，文章给出任意维数的必要条件，并对维数至多五的有限复形证明相应酉丛存在性的充要判据。对固定奇素数 p 和参数 s ≥ 2，文中的中心扩张族在二至五维骨架上的普通行列式一分离秩依次为 2、p、p、p²，平坦分离秩始终为 pˢ。五维时两者之比可无界。仅针对所构造的骨架，不断言该公式延续至更高维。
@@ -250,8 +252,6 @@
 - [四次环复验证书](publications/2026-12-31/quartic-parity-certificates/README.md)：补齐两篇张量稿的五个 Python 文件和三项入口的复验记录。前一批稿件见 [2026-12-31](publications/2026-12-31/README.md)。
 
 ### 复核中 · In review
-
-- 行列式为一的丛：在有限 CW 基底上，给定核表示的普通丛与等变丛的存在性比较已通过两路 AI 数学初审，英文稿待审。此处只比较是否存在，不要求每个普通丛都来自等变丛。
 
 - 球丛截面：检查将纤维换成二维球面后，逐素数的截面条件能否仍保证存在整体截面。
 
