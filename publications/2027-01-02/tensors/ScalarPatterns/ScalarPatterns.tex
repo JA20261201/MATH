@@ -1,0 +1,274 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\VecCat}{\mathrm{Vec}}
+\newcommand{\RefCat}{\mathrm{Ref}}
+\newtheorem{setup}[theorem]{Setup}
+\theoremstyle{definition}
+\newtheorem{exampleblock}[theorem]{Example}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\A}{\mathbb A}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathrm Q}
+\newcommand{\Qb}{\underline{\mathrm Q}_{\rm geom}}
+\newcommand{\codim}{\operatorname{codim}}
+\title{A Hall criterion for prescribed scalar patterns\\in ordered multiplication}
+\author{}
+\date{January 2, 2027\\\small AI-generated mathematical manuscript; independently AI-checked, not human peer-reviewed}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prescribe the scalar coordinates of the inputs of a diagonal
+restriction of ordered multiplication. Each nonzero scalar row
+reads one label, and each label is allowed on a fixed set of $a$
+slots. We characterize realizability for
+truncated free words by a capacitated matching. Overlaps and
+partial occurrences are arbitrary within the given slot sets.
+Necessity holds for general split local factors with the corresponding
+radical bounds. When deleting a full component we either find a
+first-order map whose image is exhausted by the labels being deleted,
+or transfer an entire ordered radical list between two tests.
+The argument only needs vanishing on the surviving coordinates.
+\end{abstract}
+
+\section{Patterns and the criterion}
+Fix positive integers $a,b,m$, put $q=b+1$, $r=ab$, $k=qa$, and let
+\[
+ A=\prod_{c=1}^m A_c,\quad A_c=\F 1_c\oplus J_c,\quad
+ J_c^{r+1}=0,\qquad B_c=J_c/J_c^2,\quad \dim B_c\le b.
+\]
+Here $\F$ is any field; the factors are finite-dimensional associative
+unital algebras with two-sided ideals $J_c$. Write $T$ for ordered
+$k$-input multiplication with an additional output mode.
+Ordinary subrank $\Q_\F(T)$ is the largest width $n$ with linear
+maps $X_j:\F^n\to A$ and $L_h:A\to\F$ satisfying
+\begin{equation}\label{eq:restriction}
+ L_h(X_1(x_1)\cdots X_k(x_k))=\prod_{j=1}^k x_j(h)
+ \qquad (h\in[n],\ x_j\in\F^n).
+\end{equation}
+
+For each label $h$ fix $I_h\subseteq[k]$ of size $a$. At slot
+$j$ and component $c$ prescribe the scalar part of $X_j(x)_c$
+to be either zero or
+\[
+ \lambda_{jc} x(h),\qquad \lambda_{jc}\in\F^\times,\quad j\in I_h .
+\]
+In the latter case say $c$ reads $h$ at $j$. The pattern includes
+the actual nonzero weights. Each cell $(j,c)$ reads at most one
+label. Set $T_{ch}=\{j:c\text{ reads }h\text{ at }j\}$.
+A component \emph{owns} $h$ if $T_{ch}=I_h$; the occurrence is
+partial if $0<|T_{ch}|<a$. For $S\subseteq[n]$ write $N(S)$ for
+the components owning at least one member of $S$.
+
+\begin{theorem}\label{thm:hall}
+For any pattern as above the following are equivalent:
+\begin{enumerate}
+\item The pattern is realizable in \eqref{eq:restriction} for some
+factors satisfying the displayed algebra bounds.
+\item Every $S\subseteq[n]$ satisfies $|S|\le b|N(S)|$.
+\item The pattern is realizable when each factor is the free
+associative algebra on $b$ letters truncated beyond length $r$.
+\end{enumerate}
+\end{theorem}
+
+Consequently the maximum width within this prescribed-slot model for the
+$m$ free factors is $mb$. For attainment, take $b$ separate labels
+per component with disjoint $a$-sets within that component, and
+no occurrences elsewhere. In particular there is no gain from
+overlapping complete or partial occurrences, even with arbitrary cycles in the
+incidence graph. This is not a bound on all ordinary restrictions.
+If scalar rows read single labels but a label is allowed on fewer
+than $a$ slots, its diagonal evaluation vanishes since $k-a+1$
+radical inputs suffice. Thus the slot count here concerns the
+threshold, not all possible larger supports.
+
+The scalar count and ordered-word examples of \cite{ju}, the
+movement argument in \cite{own} and the unrestricted deficit estimate
+in \cite{uniform} have different scopes. For example \cite{own}
+gives two-copy additivity for $b\ge3$ without the scalar restriction.
+Here we decide feasibility of a prescribed table at the single-label scalar threshold for arbitrary $m$. Matching itself is classical
+\cite{hall}. No priority is asserted.
+
+\section{Partial occurrences and construction}
+Call a component full if it owns $q$ labels. This is the maximum,
+since the sets of labels owned by a fixed component have disjoint
+slot sets. For a full component $c$ these sets partition $[k]$,
+so it reads no other labels.
+
+Partial occurrences do not count toward the capacity in (2),
+even if many components each miss only one slot of the same label.
+In particular the criterion uses no sparsity assumption on the
+graph of partial occurrences.
+
+\begin{proof}[Construction from (2)]
+Replace each component by $b$ copies. By Hall's theorem \cite{hall}
+assign each label to one owner, at most $b$ labels per component.
+Give them distinct letters within each component. In the assigned
+component $c$, supply label $h$'s letter as radical part of
+$X_j(e_h)_c$ precisely for $j\notin I_h$. All unspecified radical
+parts are zero; retain every prescribed scalar, including partial
+and unassigned entries.
+
+Read the coefficient in $c$ of the $r$th power of the assigned
+letter, divided by $\prod_{j\in I_h}\lambda_{jc}$. On a basis
+tuple the letter can only come from $e_h$ outside $I_h$. Its $r$
+copies require every such slot. At the remaining slots only $e_h$
+can give the required nonzero scalar. Conversely the constant tuple
+$e_h$ gives exactly the desired coefficient before normalization.
+This proves \eqref{eq:restriction} by multilinearity. These algebras
+have the required radical bounds, so (3) implies (1).
+\end{proof}
+
+\section{An overloaded group has a removable component}
+Suppose (1) holds but (2) fails for $S$. Keep only the input and
+output coordinates in $S$. The slot sets for retained labels and
+all their occurrences are unchanged. Components outside $N(S)$
+will be called passive; they are not discarded from the tensor.
+Initially the active components are $N(S)$ and the current labels
+are $S$. Later we remove components and some labels, restricting both
+input and output coordinates to the surviving labels.
+
+\begin{lemma}\label{lem:leaf}
+If $n'$ current labels have at least one active owner each and
+$n'>bm'$ for $m'$ active components, some active component owns
+$q$ current labels, at least $b$ of them having no other active owner.
+\end{lemma}
+\begin{proof}
+Let $D_c$ be the number of current labels owned by $c$ and $s_c$
+the number of these shared with another active component. If the
+claim fails then $2D_c\le 2b+s_c$ for every $c$: a full component
+would have at least two shared labels. Counting at the labels, each
+active degree $d_h\ge2$ contributes $d_h\le2(d_h-1)$ to the shared
+count, and degree one contributes zero. Hence
+\[
+ 2\sum_c D_c \le 2bm'+\sum_c s_c
+ \le 2bm'+2\sum_c D_c-2n',
+\]
+a contradiction. This argument needs no acyclicity.
+\end{proof}
+
+\section{Tests on the surviving coordinates}
+Write $A_0\subseteq S$ for the current label set, identifying its
+coordinate space with a subspace by extension by zero. Let
+$U_j(A_0)\subseteq\F^{A_0}$ be the common kernel of the scalar
+rows at $j$ in \emph{all} components. It contains $e_h$ for
+$h\in A_0$ and $j\notin I_h$. On shrinking $A_0$ these subspaces
+can only shrink. Project the readout to the current coordinates.
+The contribution of a component is its individual vector in this
+projection.
+
+Call a tuple a test for $h\in A_0$ when its inputs are $e_h$ at
+$I_h$ and arbitrary elements of $U_j(A_0)$ elsewhere. Its total
+readout lies on the $h$-axis by \eqref{eq:restriction}. Only owners
+can contribute: all other components have fewer than $a$ scalar
+positions. In particular passive components vanish on tests.
+
+We maintain that every removed component has zero individual
+contribution on all current tests. Initially this is vacuous.
+The constant $e_h$ tuple is a test, so every current label must have
+an active owner. As long as the strict overload holds,
+Lemma~\ref{lem:leaf} gives a full component $c$; designate $b$
+of its relatively exclusive labels as $G$ and denote its remaining
+label by $h$. Their slot sets partition $[k]$. We will remove $c$
+and $G$, leaving the coordinates $A_1=A_0\setminus G$.
+
+For each $j$ consider the first-order map
+\[
+ R_j:U_j(A_0)\longrightarrow B_c,\qquad
+ x\longmapsto X_j(x)_c\bmod J_c^2 .
+\]
+For any $v\in G$ with $j\notin I_v$, the coordinate $x(v)$ on this
+domain factors linearly through $R_j$. Indeed use $x$ at $j$ and
+$e_v$ everywhere else. This is a test for $v$ with readout
+$x(v)e_v$. Only $c$ contributes by exclusivity and the invariant.
+The other slots already include $r-1$ radical positions in $c$,
+so changing the $j$th factor by an element of $J_c^2$ has no effect.
+The indicated coordinates are independent on $U_j(A_0)$ because it
+contains their basis vectors.
+
+\paragraph{Case 1: a map has rank less than $b$.}
+This cannot happen at $j\in I_h$, since there all $b$ coordinates
+of $G$ factor through $R_j$. Thus at a deficient slot $j$ we have
+$j\in I_v$ for some $v\in G$. The other $b-1$ coordinates of $G$
+factor through $R_j$ and are independent. The rank is exactly
+$b-1$, and these forms span the dual of its image. Hence
+\[
+ R_j\big(U_j(A_1)\big)=0 :
+\]
+all those coordinates vanish after the input restriction. This also
+works for $b=1$, when the image is zero. Every future test for $h$
+now has degree at least two at $j$ in $c$ and at least one at the
+other $r-1$ radical positions. Its product in $c$ is zero.
+
+\paragraph{Case 2: all maps have rank $b$.}
+Every $R_j$ is onto by the tangent dimension bound.
+Fix $g\in G$. Given any current test for $h$, take its ordered
+list of $r$ radical classes in $B_c$ at slots outside $I_h$.
+Construct a test for $g$ by realizing this same list, in the
+same order, at the slots outside $I_g$, using surjectivity
+independently at each such slot. Use $e_g$ on $I_g$.
+No commutation of radical factors is involved.
+Indeed, in both tests all terms with one extra radical degree
+vanish. The products in $c$ are thus the same ordered product
+of lifts of those classes multiplied respectively by
+\[
+ \prod_{j\in I_h}\lambda_{jc}
+ \quad\text{and}\quad \prod_{j\in I_g}\lambda_{jc}.
+\]
+Both scalars are nonzero. On the $g$-test only $c$ can contribute,
+so its vector lies on the $g$-axis. The contribution on the
+$h$-test is proportional to it and vanishes upon projection to
+$A_1$. This does not require the $g$-test to be supported on
+$A_1$: it is made before the deletion.
+
+\paragraph{Closing the induction.}
+In either case $c$ vanishes in the new projection on all new
+$h$-tests. It reads no other surviving label and hence cannot
+contribute on their tests either. Previously removed components
+retain the invariant since both inputs and outputs have been
+restricted. The strict overload persists because we removed one
+active component and $b$ labels. After at most $|N(S)|$ steps
+there are no active components but a label still remains, which is
+impossible. This proves (1) implies (2) and finishes
+Theorem~\ref{thm:hall}.
+
+\paragraph{Scope of verification.}
+The Lean files check the counting lemma and the ordered extraction
+of a pure word at the level of input symbols. The finite program
+checks matching and actual weighted constructions on small tables.
+Neither covers the entire necessity argument. Scalar rows mixing labels, or labels allowed more
+than $a$ slots, are not classified here.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{hall} P. Hall,
+\href{https://doi.org/10.1112/jlms/s1-10.37.26}{On representatives of subsets},
+J. London Math. Soc. 10 (1935), 26--30.
+\bibitem{ju} A. Ju,
+\href{https://hexagonmath.org/2612.13386v1}{Symmetry, ordered words and arithmetic at scalar saturation of multiplication tensors},
+Hexagon 2612.13386v1 (2026).
+\bibitem{own} \href{https://github.com/JA20261201/MATH/tree/0e951480d6379cd551da498ea52e513d55dad671/publications/2027-01-02/tensors/ScalarOwners}{Compulsory scalar slots and two-copy additivity for ordered multiplication}, research manuscript (2027).
+\bibitem{uniform} \href{https://github.com/JA20261201/MATH/tree/cd17230a40fa1e225ede38d8c96fa644b24ed966/publications/2027-01-02/tensors/UniformDeficit}{A uniform gap for ordered multiplication via simultaneous scalar cancellation}, research manuscript (2027).
+\end{thebibliography}
+\end{document}
