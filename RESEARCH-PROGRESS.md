@@ -14,6 +14,8 @@
 
 ### 已复核 · Checked
 
+- [多方向的整系数分离障碍与标量选择 / Integral collision obstructions and scalar choices](publications/2027-01-01/geometry/IntegralCollisionSeparation.pdf)：这是下列整系数障碍稿的加强版，并非两项独立发现。对文中指定的忠实不可约核表示和自由标签，首障碍维数范围内的分离可用稳定子覆盖上的整系数欧拉类判定。在奇素数情形的 extraspecial 群上，对文中的各向同性内作用族，每个方向的条件都不可省略；另一个外作用例子中，原平坦丛无法分离，而对它作标量扭曲后得到的丛允许常值分离。
+
 - [表示延拓后的整系数分离障碍 / Collision Euler obstructions](publications/2027-01-01/geometry/CollisionEulerSeparation.pdf)：对文中固定忠实不可约类型的奇素数 Heisenberg 群例子，有限基底上的分离必有整系数类 u^(p−1) 为零；维数不超过 2p−2 时此条件也充分。一个有限例子说明只将该类模 p 化会漏掉障碍。AI 生成并经独立 AI 复核，未经人类同行评议。
 
 - [普通分离与等变分离的二面体群例子 / Dihedral separation](publications/2027-01-01/geometry/CompletedDihedralSeparation.pdf)：对文中的有限 p 群扩张、忠实且共轭相容的核表示及核自由作用的标签，建立配置空间的逐纤维完成化比较。再固定八阶二面体群与四个标签，只改变四维基底的胞腔附着，得到普通、真正等变、平坦三种行列式一分离秩的三组结果：(2,2,3)、(2,3,3)、(3,3,3)。第二组说明，丛本身有相同秩的等变选择，并不保证分离截面也能这样选择。
@@ -258,6 +260,8 @@
 - [四次环复验证书](publications/2026-12-31/quartic-parity-certificates/README.md)：补齐两篇张量稿的五个 Python 文件和三项入口的复验记录。前一批稿件见 [2026-12-31](publications/2026-12-31/README.md)。
 
 ### 复核中 · In review
+
+- 循环覆盖的局部与整体选择：在同一有限基底上，四个循环覆盖分别允许分离，却没有共同的标量选择。这个固定表示类型的例子已通过两路 AI 初审，正核查哪些条件能推广到其他奇素数。
 
 - 数域上的表示比较：正检验带标记的 Hodge 条件能否从各构件的系数下降推进到群的局部内型，并区分局部判据和整体拼接所需的额外条件。
 

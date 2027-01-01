@@ -42,6 +42,7 @@ These are working manuscripts, not journal publications. Read the hypotheses in 
 | [中心扩张下的有限同调判据](geometry/FiniteHomologySeparation.pdf) | Finite homology criterion · [TeX](geometry/FiniteHomologySeparation.tex) | 10 | 奇素数、非平凡中心循环核自由作用及指定秩三商。可用整数矩阵或预定层的第二陈类判断。 |
 | [三变量同余与四轨道检验](geometry/ThreeVariableOrbitCriteria.pdf) | Three-variable orbit criteria · [TeX](geometry/ThreeVariableOrbitCriteria.tex) | 10 | 在前篇的中心循环核假设下，只需检验至多四个原始标签轨道，且三个不够。 |
 | [任意商秩下的交换子块判据](geometry/CommutatorBlockSeparation.pdf) | Commutator blocks · [TeX](geometry/CommutatorBlockSeparation.tex) | 12 | 允许每个素数。离散模型下适用于任意轨道数，有限高模型下对单轨道得到充要条件。 |
+| [多方向的整系数分离障碍与标量选择](geometry/IntegralCollisionSeparation.pdf) | Integral collision obstructions and scalar choices · [TeX](geometry/IntegralCollisionSeparation.tex) | 14 | 下篇 10 页稿的加强版。首障碍维数范围内，逐方向条件不可删；外作用例中标量扭曲可以恢复分离。 |
 | [表示延拓后的整系数分离障碍](geometry/CollisionEulerSeparation.pdf) | Collision Euler obstructions · [TeX](geometry/CollisionEulerSeparation.tex) | 10 | 奇素数 Heisenberg 群例子中，表示已有平坦延拓，连续分离仍有独立的整系数障碍。 |
 | [普通分离与等变分离的二面体群例子](geometry/CompletedDihedralSeparation.pdf) | Dihedral separation · [TeX](geometry/CompletedDihedralSeparation.tex) | 11 | 固定群和四个标签，普通、等变、平坦三种最小秩可以分别为 2、3、3。 |
 | [平坦球丛的局部截面为何不能拼接](geometry/QuadraticLocalSphereSections.pdf) | Local sphere sections · [TeX](geometry/QuadraticLocalSphereSections.tex) | 6 | 在有限四维复形上，每个素数处完成后都有截面，有理化后也有，原丛却没有截面。 |
