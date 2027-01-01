@@ -14,6 +14,8 @@
 
 ### 已复核 · Checked
 
+- [用分支长度识别共同截断展开 / Recognizing common jets](publications/2027-01-01/geometry/RecognizingCommonJets.pdf) · [验算 / Replay](publications/2027-01-01/verification/RecognizingCommonJets/README.md)：至少两个几何分支时，所有反身包含都符合普通长度限制，当且仅当完备局部环由各分支共用某个有限阶截断展开给出。相同剩余域次数下，固定端的可实现长度轨迹无法分辨共用的阶数。分裂时，秩至多二且商长度一的检验已足以识别这一类环；给出剩余域次数为四的反例说明非分裂时不能照搬。有限验算不替代一般证明。
+
 - [指定商与反身族的分支长度 / Prescribed quotients and branch lengths](publications/2027-01-01/geometry/PrescribedBranchQuotients.pdf) · [验算 / Replay](publications/2027-01-01/verification/PrescribedBranchQuotients/README.md)：半正规余维一点上，用剩余域次数加权即可处理非分裂分支。给出固定源或固定目标、商为约化除子结构层的指定份数时，哪些分支长度可在同一个反身族中实现；允许分支闭包相交及仿射基底可约、非约化。程序验证有限整数和矩阵实例，不是一般证明。
 
 - [逐分支控制 v2 复算包 / Branch control v2 replay](publications/2027-01-01/verification/BranchControlV2/README.md)：提供可离线运行的 Python 程序、预期输出、验证范围和版本清单。只核对列出的有限情形，不代表完整的 Lean 证明。
@@ -300,7 +302,7 @@
 
 ### 复核中 · In review
 
-- 反射与分支：后续检验半正规假设失效时，哪些长度限制仍然成立。
+- 反射与分支：进一步考察共同截断展开以外的分支如何按不同层级分组。
 
 - 数域上的表示比较：正检验带标记的 Hodge 条件能否从各构件的系数下降推进到群的局部内型，并区分局部判据和整体拼接所需的额外条件。
 

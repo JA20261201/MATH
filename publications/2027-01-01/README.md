@@ -43,6 +43,7 @@ These are working manuscripts, not journal publications. Read the hypotheses in 
 | [三变量同余与四轨道检验](geometry/ThreeVariableOrbitCriteria.pdf) | Three-variable orbit criteria · [TeX](geometry/ThreeVariableOrbitCriteria.tex) | 10 | 在前篇的中心循环核假设下，只需检验至多四个原始标签轨道，且三个不够。 |
 | [任意商秩下的交换子块判据](geometry/CommutatorBlockSeparation.pdf) | Commutator blocks · [TeX](geometry/CommutatorBlockSeparation.tex) | 12 | 允许每个素数。离散模型下适用于任意轨道数，有限高模型下对单轨道得到充要条件。 |
 | [非仿射基底上的保秩轨迹](geometry/BasesAndRankLoci.pdf) | Rank loci beyond affine bases: global functions, vector bundles and quotient twists · [TeX](geometry/BasesAndRankLoci.tex) | 16 | 一般有限型复基底的可实现轨迹由向量丛截面零集的有限布尔组合刻画。 |
+| [用分支长度识别共同截断展开](geometry/RecognizingCommonJets.pdf) | Recognizing common jets by normalized lengths of reflexive inclusions · [TeX](geometry/RecognizingCommonJets.tex) · [复算 / Verify](verification/RecognizingCommonJets/README.md) | 6 | 至少两个几何分支时的局部环识别。分裂时仅需长度一的商与至多秩二的检验；非分裂时可失效。 |
 | [指定商与反身族的分支长度](geometry/PrescribedBranchQuotients.pdf) | Prescribed quotients and branch lengths in reflexive families · [TeX](geometry/PrescribedBranchQuotients.tex) · [复算 / Verify](verification/PrescribedBranchQuotients/README.md) | 7 | 半正规余维一点，任意有限型仿射复基底；固定一端，给出指定商长度下的充要条件。不要求分支分裂或闭包互不相交。 |
 | [逐分支控制与固定端障碍 · 修订版](geometry/BranchControlV2.pdf) | Independent branch control and a fixed-end obstruction · v2 · [TeX](geometry/BranchControlV2.tex) · [复算 / Verify](verification/BranchControlV2/README.md) | 11 | 新增第 6、7 节，完整分类分裂普通多重点在分支闭包互不相交并同构映到像、参数基底整仿射时的固定端反身长度及支撑。 |
 | [多项保秩检验的逐分支控制与固定端障碍](geometry/BranchControl.pdf) | Independent branch control and a fixed-end obstruction for simultaneous rank loci · [TeX](geometry/BranchControl.tex) | 8 | 实际常商下，两端可变时可逐分支控制；固定一端则反身性会限制多项检验。 |
@@ -195,6 +196,7 @@ These working files and the submitted sources have different checksums. Cite the
 
 | 稿件版本 · Version | 验算说明 · Scope | 入口 · Run | 预期结果 · Expected | 版本记录 · Metadata |
 | --- | --- | --- | --- | --- |
+| [共同截断展开的识别 · v1](geometry/RecognizingCommonJets.pdf) | [截断子代数、导子与双对偶](verification/RecognizingCommonJets/README.md) | [verify.py](verification/RecognizingCommonJets/verify.py) | [expected.txt](verification/RecognizingCommonJets/expected.txt) | [verification.json](verification/RecognizingCommonJets/verification.json) |
 | [指定商与分支长度 · v1](geometry/PrescribedBranchQuotients.pdf) | [加权整数与有限域矩阵检验](verification/PrescribedBranchQuotients/README.md) | [verify.py](verification/PrescribedBranchQuotients/verify.py) | [expected.txt](verification/PrescribedBranchQuotients/expected.txt) | [verification.json](verification/PrescribedBranchQuotients/verification.json) |
 | [逐分支控制与固定端障碍 · v2](geometry/BranchControlV2.pdf) | [有限验算，不是全文形式化证明](verification/BranchControlV2/README.md) | [verify.py](verification/BranchControlV2/verify.py) | [expected.txt](verification/BranchControlV2/expected.txt) | [verification.json](verification/BranchControlV2/verification.json) |
 

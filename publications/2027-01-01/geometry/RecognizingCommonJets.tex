@@ -1,0 +1,468 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\VecCat}{\mathrm{Vec}}
+\newcommand{\RefCat}{\mathrm{Ref}}
+\newtheorem{setup}[theorem]{Setup}
+\title{Recognizing common jets by normalized lengths\\of reflexive inclusions}
+\author{}
+\date{January 1, 2027\\\small AI-generated mathematical manuscript; independently AI-checked, not human peer-reviewed}
+\begin{document}
+\maketitle
+\begin{abstract}
+Gluing smooth branches along arbitrarily many common jets
+does not change the possible normalized length profiles
+of reflexive inclusions with one fixed end and a prescribed
+residue quotient. We prove the converse: among codimension-one
+singularities with at least two geometric branches, the
+ordinary numerical restrictions detect exactly this class
+of completed rings. To recognize the class it suffices to
+test individual inclusions, with quotient length one in the
+split case. A residue extension of degree four illustrates
+why the last assertion does not extend verbatim to nonsplit
+branches.
+\end{abstract}
+
+\section{A recognition theorem}
+
+Let \(X\) be an integral projective variety over \(\C\),
+\(x\) a nonregular point of codimension one, \(Z\) its
+reduced closure, \(R=\OO_{X,x}\), and \(k=\kappa(x)\).
+Write \(B\) for the finite semilocal normalization of \(R\).
+Its maximal ideals correspond to the branches \(i=1,\ldots,n\),
+with residue fields \(l_i\) of degrees \(f_i\) over \(k\).
+Assume \(r=\sum_i f_i\ge2\). All duals use the structure sheaf.
+
+For an inclusion \(P\subset Q\) of coherent reflexive sheaves
+on \(X\) with torsion quotient, put \(d=\operatorname{length}_R
+(Q_x/P_x)\). Let \(\lambda_i\) be the length of the cokernel
+over the \(i\)-th normalization DVR after pullback and division
+by torsion. Define
+\[
+ \sigma=\sum_i f_i\lambda_i,\qquad
+ k_i=\lambda_i+(d-\sigma)/(r-1).
+\]
+The \emph{ordinary test} is that every \(k_i\) be a nonnegative
+integer. In particular this implies \(d\equiv\sigma\bmod(r-1)\)
+and \(\lambda_i\le d\): on repeating each entry \(f_i\) times
+one has
+\begin{equation}\label{off}
+                  \lambda_i=d-\sum_{j\ne i} k_j
+\end{equation}
+for the resulting geometric indices.
+
+Say \(x\) has \emph{common jets} if for some integer \(s\ge1\)
+there is a compatible coefficient field and a parameter on
+each completed branch identifying the completed inclusion with
+\begin{equation}\label{model}
+  R_s=k[[t]]\mathbf1+t^s\widehat B
+       \ \subseteq\ \widehat B=\prod_i l_i[[t]] .
+\end{equation}
+In other words the coefficients of orders zero through \(s-1\)
+must come from the same elements of \(k\) on all branches;
+higher ones are unrestricted. The depth \(s=1\) is the
+seminormal model \cite[Theorem~3.3]{eh}.
+
+\begin{theorem}\label{main}
+The following conditions are equivalent:
+\begin{enumerate}
+\item \(x\) has common jets.
+\item Every reflexive inclusion as above passes the ordinary test.
+\item Every such inclusion with actual quotient \(\OO_Z^d\)
+and \(1\le d\le r-1\) passes the ordinary test.
+\end{enumerate}
+In (3) one can restrict to inclusions of generic rank at most
+\(d+1\). If all \(f_i=1\), it suffices to use \(d=1\)
+and rank at most two.
+\end{theorem}
+
+\begin{theorem}[Invariance in families]\label{profiles}
+Suppose \eqref{model} holds. Let \(S\) be any nonempty affine
+scheme of finite type over \(\C\). Consider inclusions on
+\(X\times S\) with flat coherent terms, reflexive fibers and
+actual quotient \(\OO_Z^d\boxtimes\OO_S\). Require either the
+source or the target to be pulled back from \(X\), allowing
+the choice of that sheaf. A finite-valued constructible profile
+of nonnegative lengths on \(S(\C)\) is realizable precisely
+when the ordinary test holds everywhere and the \(k_i\) are
+upper semicontinuous for fixed source, lower semicontinuous
+for fixed target. Every such family has a finite-valued
+constructible profile.
+\end{theorem}
+
+Here upper means closed weak superlevels, lower means open
+weak superlevels. In particular at fixed residue degrees
+the entire profile criterion is independent of \(s\), not
+just its version at a point. We build on the ordinary profile
+theorem \cite[Theorem~1.1]{ordinary}. The passage of reflexive
+modules along a tower of self-dual extensions is classical;
+see \cite[Theorem~2.1, Lemma~2.5 and Theorem~3.4]{dao}.
+The new issue for the recognition problem is to convert failure
+of \eqref{model} into an actual inclusion with a small prescribed
+quotient on the original variety.
+
+\section{The common-jet tower}
+
+Complete at \(x\) and extend the coefficient field by a finite
+Galois extension \(K/k\) splitting all \(l_i\).
+These steps are faithfully flat and preserve reflexivity
+in both directions by base change of finite duals. On each
+geometric branch the DVR length is unchanged, repeated once
+per embedding. Write \(B'=\prod_{j=1}^{r}K[[t]]\) and
+\(T_h=K[[t]]\mathbf1+t^h B'\) for \(0\le h\le s\).
+Thus \(T_0=B'\), while the maximal ideal of \(T_h\) for
+\(h>0\) is \(tT_{h-1}\).
+
+\begin{lemma}\label{tower}
+A reflexive \(T_s\)-lattice decomposes as a direct sum of
+copies of \(T_h\), \(1\le h\le s\), and branch lattices.
+Every reflexive \(T_1\)-lattice is reflexive over \(T_s\).
+\end{lemma}
+\begin{proof}
+For \(h>0\), the conductor of \(T_h\subset T_{h-1}\) is
+\(tT_{h-1}\): this is an ideal of the larger ring and no
+unit of the smaller ring can lie in the conductor.
+For a \(T_{h-1}\)-lattice \(M\) one has, inside the dual over
+total fractions,
+\[
+ \Hom_{T_h}(M,T_h)=
+ t\Hom_{T_{h-1}}(M,T_{h-1}).
+\]
+Indeed the extended functional is linear over total fractions,
+so its image on \(M\) is stable under \(T_{h-1}\) and must
+lie in the conductor. Taking duals again cancels the factor
+\(t\); reflexivity agrees on the two sides.
+
+For a reflexive \(T_h\)-lattice split off free summands until
+none remain. On the remainder every functional lands in
+\(tT_{h-1}\), since otherwise it splits a free summand.
+Pairing with all functionals therefore puts the
+\(T_{h-1}\)-span of the remainder inside its double dual,
+which is the remainder itself. Now descend through the tower.
+At \(T_0\) one has just lattices over individual DVRs.
+\end{proof}
+
+Use a fixed deep branch lattice to truncate a lattice \(M\)
+inside a larger branch lattice. Denote the dimension of its
+truncation by \(a_M\), the dimensions of its projections to
+the individual branches by \(\ell_j(M)\), and those of its
+intersections with the individual branches by \(p_j(M)\).
+If \(c_h\) counts the summands \(T_h\) in Lemma~\ref{tower},
+put \(b_M=\sum_{h=1}^s h c_h\). Then
+\[
+ \sum_j\ell_j(M)-a_M=(r-1)b_M,\qquad
+                 \ell_j(M)-p_j(M)=b_M .
+\]
+Indeed a single \(T_h\) projects onto each full DVR but
+requires divisibility by \(t^h\) in its pure directions;
+it imposes \((r-1)h\) conditions. Branch summands make no
+contribution. Deeper truncation changes neither difference,
+and an isomorphism respects the branches over total fractions.
+
+For \(P\subset Q\), the differences of \(a,\ell_j\) are
+\(d,\lambda_j\), since each \(T_s\) projects onto each
+geometric branch DVR. Thus
+\[
+          k_j=p_j(Q)-p_j(P)\ge0 .
+\]
+This proves (1) implies (2) in Theorem~\ref{main}.
+It also gives necessity in Theorem~\ref{profiles}. More
+explicitly, use \(t^d\) to kill the length-\(d\) quotient
+after completion. With target fixed truncate between
+\(t^d Q\) and \(Q\), and with source fixed use
+\(t^d P\subseteq t^d Q\subseteq P\), taking a sufficiently
+deep common branch sublattice in the lower term in either
+case. Multiplication by \(t^d\) is injective on fibers.
+The truncated spaces are spanned by finitely many regular
+columns over \(K\otimes_{\C}\OO(S)\) and have constant
+dimension by the fixed quotient length. Projection ranks
+are lower semicontinuous, by expanding minors in a complex
+basis of the span of their coefficients in \(K\).
+The pure dimensions, obtained by subtracting the ranks
+of projections away from each branch, are upper semicontinuous.
+All calculations use fiber images, not a claim that removal
+of torsion commutes with specialization.
+
+\section{Realization on the given variety}
+
+Write \(\mathcal B=\nu_*\OO_N\) for the normalization algebra.
+It is reflexive: its dual is the conductor \(I\), and a
+multiplier taking \(I\) into the original ring takes it into
+\(I\), by the defining maximality of that normalization ideal.
+It therefore belongs to the normalization by the determinant
+trick. We also use the following kernel observation.
+If a kernel in a reflexive ambient sheaf has quotient
+torsion free on \(Z\) and is reflexive in codimension one,
+it is reflexive everywhere. Its double dual embeds in the
+ambient sheaf, and the difference would inject into the
+quotient while supported on a proper closed subset of \(Z\).
+
+Here are two ways to pass from generic data to actual maps
+that we shall need. A finite list of germs of maps to
+\(\OO_Z^b\) extends after a common negative ample twist of
+the source, up to a common nonzero residue scalar at \(x\).
+Use representatives on a principal projective open containing
+\(x\) and multiply by a high power of the defining section.
+One can do this for the finitely many coefficients of a
+regular family on \(S\). To guarantee a surjection everywhere,
+add \(\OO_X^b\) with the restriction map. If the original map
+was surjective at \(x\), this does not change the local
+lengths: on a fiber the free summand map lifts through the
+original surjection there. A triangular change of variables
+therefore adds just an identity summand to the kernel inclusion.
+The same argument works for direct sums of twists using
+matching free sheaves locally.
+
+\begin{proof}[Sufficiency in Theorem~\ref{profiles}]
+We specify how to use the two linear constructions of
+\cite[Section~3]{ordinary}. Their inputs are just the splitting
+data, the integers \(k_i\), the capacity identities
+\eqref{off} and the threshold functions over the affine base.
+They are unchanged. The case \(d=0\) uses the identity.
+
+For the fixed source, the two split residue spaces in that
+construction are a fixed diagonal and a larger moving
+space decomposing fiberwise into a diagonal and independent
+pure spaces. They are used inside \(B'\) to a common power,
+taking full inverse images modulo \(tB'\). Those inverse
+images are reflexive \(T_1\)-lattices and hence reflexive
+over \(T_s\) by Lemma~\ref{tower}. Projection dimensions
+compute the same lengths. To recall the globalization, the
+fixed quotient of the ambient residues by the smaller space
+has a decomposition \(k^d\oplus k^e\) in which the larger
+space modulo the smaller is a graph \((1,\beta)\).
+The parameter-independent left inverse in
+\cite[Section~3.2]{ordinary} uses only residue coordinates.
+Twist the second factor to extend the graph on \(Z\times S\);
+its quotient and its domain are product sheaves. Extend the
+ambient residue surjection from a twist of a sum of copies
+of \(\mathcal B\), adding the free summands as above.
+The kernel and the inverse image of the graph give the
+desired pair, with constant source and quotient. The extra
+summands contribute identities over \(R\), not over a
+presumed global seminormal model.
+
+For the fixed target there is a distinction: the diagonal
+coordinates with unconstrained positive-order terms must
+come from \(T_1\), not from \(T_s\). Form the coherent sheaf
+\(\mathcal E\subseteq\mathcal B\) by taking the kernel
+of the map to the generic residue space
+\((\prod_i l_i)/k\) on \(Z\), viewed as a sheaf of rational
+sections. Its image is coherent and torsion free on \(Z\):
+on affines it is the finite module generated by the images
+of local generators, inside a vector space over \(k\).
+At \(x\) its kernel completes and splits to \(T_1\), and
+it is unchanged from \(\mathcal B\) elsewhere in codimension
+one. Hence \(\mathcal E\) is reflexive by the kernel observation.
+
+The residue row of \cite[Section~3.1]{ordinary} uses branch
+variables \(w_j\) and a common \(u\in K^d\), with quotient
+\(u+\sum_jq_j(w_j)\); the \(q_j\) have the first \(k_j\)
+flag directions as images, independent on omitting any
+single branch. Use \(\mathcal B^h\oplus\mathcal E^d\) as
+the domain before twisting, where \(h\) is the common
+number of inputs per branch. The row descends over \(k\)
+by the same equivariance as there. Extend the whole row
+by a common negative twist and add \(\OO_X^d\) for global
+surjectivity. At \(x\) it was already surjective by the
+\(u\) coordinate. After eliminating the added summand we
+have precisely the ordinary inclusion restricted to
+\(T_s\), with both lattices reflexive and the same lengths.
+In both cases the global quotients in the ambient sheaves
+are torsion free on \(Z\) on each fiber, and their product
+descriptions give flatness and exactness under base change.
+\end{proof}
+
+\section{Small witnesses outside the common-jet class}
+
+\begin{proof}[Converse in Theorem~\ref{main}]
+It remains to show that failure of (1) violates even the
+rank-bounded form of (3). Let \(\mathfrak m\) be the maximal
+ideal of \(R\), and \(e_i\) the valuation of \(\mathfrak m B\)
+on branch \(i\). If some \(e_i>1\), use the ideal sheaf
+of \(Z\) inside \(\OO_X\). Its quotient is \(\OO_Z\),
+and at \(x\) the ideal \(\mathfrak m\) is reflexive.
+Indeed for \(0\ne b\in\mathfrak m\) choose a nonzero socle
+element modulo \(bR\), represented by \(u\). Then
+\(u/b\in(R:\mathfrak m)\setminus R\), so
+\(\mathfrak m^{**}\subseteq R\) cannot contain \(1\).
+The kernel observation gives global reflexivity.
+Now \(\lambda_i=e_i>1=d\) on the indicated branch,
+contradicting \eqref{off}.
+
+Suppose all \(e_i=1\). Choose \(t\in\mathfrak m\)
+of order one on every branch by avoiding finitely many
+proper subspaces of \(\mathfrak m/\mathfrak m^2\) over
+the infinite field \(k\). Choose a coefficient field in
+\(\widehat R\) and compatible extensions in the completed
+branch DVRs, possible in equal characteristic zero by lifting
+a transcendence basis and then using separability and Hensel's
+lemma. We can write
+\[
+   k[[t]]\mathbf1\subseteq\widehat R\subseteq
+       \widehat B=\prod_i l_i[[t]],\qquad
+       \mathfrak c=\prod_i t^{c_i}l_i[[t]]
+\]
+for the completed conductor. Completion commutes with the
+conductor calculation by flat base change of the dual of the
+finite normalization. Each \(c_i\ge1\), since the proper
+conductor is contained in \(\mathfrak m\). Set
+\(s=\max_i c_i\), \(I=\{i:c_i=s\}\), and \(a=t^{s-1}\).
+Define
+\[
+ \begin{split}
+ E&=\{b\in\widehat B:ab\in\widehat R\},\\
+ P_0&=\{b\in\widehat B:b_i(0)=0\text{ for }i\in I\},\\
+ W_I&=\{(b_i(0))_{i\in I}: b\in E\}\subseteq\prod_{i\in I} l_i.
+ \end{split}
+\]
+Here \(P_0\subseteq E\), because \(aP_0\subseteq\mathfrak c\).
+Thus \(E\) imposes exactly the subspace condition \(W_I\)
+on those residues, with no restriction elsewhere.
+It is reflexive: \(E^{**}\) lies inside the reflexive
+\(\widehat B\), and the functional given by multiplication
+by \(a\) still takes \(E^{**}\) to \(\widehat R\).
+This argument also works for a multiplier zero on some
+branches. The module \(P_0\) is a branch lattice isomorphic
+to \(\widehat B\). Since \(1\in E\), the inclusion
+\(P_0\subseteq E\) has
+\[
+      \lambda=\mathbf1_I,\qquad
+      d=\dim_k W_I,\qquad \sigma=\sum_{i\in I} f_i .
+\]
+The quotient is killed by \(\mathfrak m\).
+We have \(1\le d<\sigma\). Otherwise, in the equality
+case \(W_I=\prod_{i\in I}l_i\), every order-\((s-1)\)
+coefficient on these branches alone would be allowed in
+\(\widehat R\). The conductor could be enlarged on them,
+which is impossible.
+
+If \(I\) is proper, \(1\le\sigma-d\le r-2\), violating
+the required congruence. If \(I\) is all branches, a ring
+different from the model in these coordinates must have
+an element with a coefficient below order \(s\) not in
+the diagonal \(k\): the full order-\(s\) tail is already
+in the conductor. Subtract the diagonal terms preceding
+the first such coefficient and multiply by a power of \(t\)
+moving that coefficient to order \(s-1\). This gives
+a vector of \(W_I\) independent of the diagonal unit.
+Now \(d\ge2\) and again \(1\le \sigma-d\le r-2\).
+In either case a non-model ring has failed the test with
+\(d\le r-1\).
+
+To realize this on \(X\), impose the residue subspace
+condition defining \(E\) on \(\mathcal B\) at \(x\), taking
+the kernel of the map to the corresponding generic quotient
+on \(Z\) as in Section~3. Its stalk completes to \(E\),
+since the semilocal residues are already available by the
+Chinese remainder theorem. The kernel observation and faithful
+flatness give a reflexive sheaf of rank one. Its generic
+residue map to \(W_I\simeq k^d\) has completed kernel \(P_0\).
+Extend that map by twisting and adding the free summand
+\(\OO_X^d\) as in Section~3. The resulting inclusion has
+rank \(d+1\), actual quotient \(\OO_Z^d\) and the same
+normalized lengths. Its kernel too is reflexive by the
+kernel observation.
+
+Finally suppose the branches are split. In the violating
+case above there is a nonzero vector \(w\in W_I\) of
+minimal support \(J\) with \(|J|<r\): for \(I\) proper
+this is immediate, and for \(I\) full use \(d\ge2\) to
+cancel a coordinate. Minimality gives
+\(W_I\cap k^J=kw\). Also \(|J|\ge2\), since a single
+coordinate vector would lower the conductor exponent
+there. Replace \(a\) by the multiplier with components
+\(w_i t^{s-1}\) on \(J\) and zero elsewhere. Membership
+of its product with \(b\) in \(\widehat R\) now says
+exactly that \(b_i(0)\) agree on \(J\). The same proof
+gives a reflexive pair by imposing zero residues on \(J\)
+inside this module, now with \(d=1\) and
+\(2\le\sigma=|J|\le r-1\). The same globalization works.
+\end{proof}
+
+\clearpage
+\section{Why residue extensions matter}
+
+Take the projective closure of the affine surface with ring
+\[
+       \C[v^4,t,tv^2,t^2v,t^2v^3]\ \subseteq\ \C[v,t].
+\]
+Its normalization on this chart is the right-hand ring,
+which is normal, finite and birational over the left.
+At the generic point of the image of \(t=0\) put
+\(k=\C(v^4)\), \(L=\C(v^2)\), \(l=\C(v)\).
+Writing \(B_0=l[[t]]\), the completed ring and an intermediate
+ring are
+\[
+            R_0=k+tL+t^2 B_0,\qquad A_0=L+t B_0 .
+\]
+Indeed over \(k\) the first-order coefficients span \(L\)
+and at every order starting with two all four basis elements
+of \(l/k\) occur. There is one divisorial branch with degree
+four. Here \(s=2\), \(E=A_0\), \(P_0=tB_0\) in the witness
+construction. It gives \((d,\sigma)=(2,4)\), violating
+congruence modulo three.
+
+Nevertheless every reflexive pair with \(d=1\) passes the
+test. Its normalized quotient has length at most one, being
+a quotient of the pullback of the residue field and \(t\)
+being a uniformizer. We show length zero is impossible.
+The conductor of \(R_0\subset A_0\) is the maximal ideal
+\(tA_0\), and that of \(A_0\subset B_0\) is \(tB_0\).
+The splitting and duality argument of Lemma~\ref{tower},
+which used just these maximal-ideal and conductor identities,
+decomposes any completed reflexive lattice as
+\[
+                 R_0^c\oplus A_0^a\oplus B_0^b .
+\]
+For such a lattice \(M\) of rank \(n=c+a+b\), write
+\(F=B_0M\). It contains \(M\), which contains \(t^2F\).
+The dimensions over \(k\) of the image of \(M\) in
+\(F/tF\) and of \((M\cap tF)/t^2F\) are respectively
+\[
+                c+2a+4b,\qquad 2c+4a+4b=4n-2c .
+\]
+This follows on the summands and is intrinsic because
+an isomorphism transports the normalized lattice.
+If the normalized quotient has length zero, the two
+lattices in the pair have the same \(F\). Both dimensions
+can only increase under inclusion and their increments sum
+to one. The second dimension is even and cannot change;
+hence \(c\) is unchanged. The first dimension then has
+fixed parity, a contradiction. Thus \(\lambda=1\), which
+gives \(k_1=0\) for \(d=1\), as claimed.
+
+The recognition statement concerns the common-jet class,
+not the individual completed ring. In particular the data
+of which profiles occur in Theorem~\ref{profiles} do not
+recover the common jet depth. Nor do the witnesses above
+classify profiles outside this class.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{ordinary}
+\href{https://github.com/JA20261201/MATH/blob/4ed1f0b9d7bd247b08aafeb290a9658dfae99077/publications/2027-01-01/geometry/PrescribedBranchQuotients.pdf}{\emph{Prescribed quotients and branch lengths in reflexive families}}, companion manuscript (2027).
+\bibitem{dao}
+H.~Dao, \href{https://arxiv.org/abs/2105.12240}{Reflexive modules, self-dual modules and Arf rings}, arXiv:2105.12240.
+\bibitem{eh}
+N.~Epstein and M.~Hochster, \href{https://arxiv.org/abs/1106.3462v2}{Continuous closure, axes closure, and natural closure}, arXiv:1106.3462v2.
+\end{thebibliography}
+\end{document}
