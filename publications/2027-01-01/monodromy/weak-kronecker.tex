@@ -1,0 +1,451 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1.08in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Res}{Res}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\A}{\mathbb A}
+\setlength{\emergencystretch}{2em}
+\title{Recognizing number fields by one residue-degree test\\on a cyclic extension}
+\author{}\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For each number field and each prime exceeding its degree,
+we construct a cyclic extension of that prime degree. Record just the primes at
+which the gcd of the residue degrees in this extension over
+the rationals is divisible by the chosen prime. Every number
+field with the same record up to density zero contains a copy
+of the extension in which the original base is fixed pointwise
+by all \(\Q\)-automorphisms of the competing field. The extension is
+therefore the unique least-degree field with that record, up
+to isomorphism, and its automorphism-fixed field recovers the base. In particular, if the competing field
+is Galois over another base, the first tower embeds in the
+second. There is a positive disagreement bound independent
+of the degree of the competing upper extension if no such
+embedding exists and both base degrees are bounded. This answers the question about weak Kronecker
+classes in Remark~4.17 of Phagan's arXiv version 3 affirmatively.
+For base degrees below the chosen prime, the existence of a matching cyclic
+extension with this record is equivalent to embeddability of the base fields.
+\end{abstract}
+\noindent{\small\itshape AI-led research draft; not human peer reviewed.}
+
+\section{The test and the reconstruction statement}
+
+For a number field \(L\) and an unramified rational prime \(v\),
+write
+\[
+ d_L(v)=\gcd_{\mathfrak q\mid v} f(\mathfrak q/v),\qquad
+ S_\ell(L)=\{v:\ell\mid d_L(v)\}.
+\]
+Primes ramified in the fields being compared can be omitted.
+We use weak Kronecker equivalence in the sense of
+\cite[Section~1.3]{P}: the two gcd functions agree at all but
+finitely many primes. The one-prime test itself is classical. By Lochter
+\cite[Definition~2 and Theorem~3]{Lo}, agreement of this
+divisibility test up to density zero is equivalent to
+\(\{\ell\}\)-Kronecker equivalence: it recovers equality of
+the \(\ell\)-adic valuations of the gcd's. That theorem also
+describes tests by prime-power elements in a Galois group.
+We use only the divisibility information directly.
+For related subgroup covering methods see Schinzel
+\cite[Theorem~1]{Sch} on degree-one primes and
+Giudici, Morgan and Praeger \cite[Section~1.1]{GMP}
+on prime-power coverings. Densities below are
+natural densities of rational primes.
+
+\begin{theorem}\label{probe}
+Fix an integer \(D\ge1\), a prime \(\ell>D\), and a number
+field \(K\) of degree \(n\le D\). There is a cyclic extension
+\(L/K\) of degree \(\ell\) with the following property.
+Let \(K'\) be any number field of degree \(m\le D\) and
+\(L'/K'\) any finite Galois extension. If
+\[
+ \operatorname{dens}\big(S_\ell(L)\mathbin{\triangle}
+ S_\ell(L')\big)<\frac{1}{(D!)^2\,\ell^2},
+ \tag{1}
+\]
+there is a \(\Q\)-embedding \(L\hookrightarrow L'\)
+carrying \(K\) into \(K'\). In particular \(n\mid m\);
+if \(n=m\) the base fields are isomorphic.
+\end{theorem}
+
+The choice of \(L\) precedes both \(K'\) and \(L'\). The bound
+is on the degrees of the \emph{base} fields only. The converse below is existential: we choose the upper field
+on the second side.
+
+\begin{corollary}\label{iff}
+For the chosen test \(L/K\) and any \(K'\) of degree at most
+\(D\), the following are equivalent:
+\begin{enumerate}
+\item There is a \(\Q\)-embedding \(K\hookrightarrow K'\).
+\item Some cyclic extension \(L'/K'\) of degree \(\ell\)
+has the same \(S_\ell\) as \(L\) outside finitely many primes.
+\item Some finite Galois extension \(L'/K'\) satisfies (1).
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+Only the first implication requires a construction. Identify
+\(K\) with its image and take \(L'=K'L\). Since
+\(d=[K':K]\le D<\ell\), the extension \(L'/K'\) is cyclic
+of degree \(\ell\), and \([L':L]=d\).
+Above an unramified rational prime, every residue degree of
+\(L'\) is a residue degree of \(L\) multiplied by a positive
+integer at most \(d\), and every prime of \(L\) has a prime
+of \(L'\) above it. Thus divisibility by \(\ell\) of the
+gcd is unchanged. The other implications are immediate
+from the definition and Theorem~\ref{probe}.
+\end{proof}
+
+\begin{corollary}\label{answer}
+Suppose that for every cyclic extension of prime degree of
+either of two number fields there is a finite Galois extension
+of the other in its weak Kronecker class. Then the base fields
+are isomorphic. In particular the set of weak Kronecker classes
+of finite abelian extensions determines a number field up to
+isomorphism.
+\end{corollary}
+\begin{proof}
+Take \(D\) to be the larger base degree and the same
+\(\ell>D\) for the two applications of Theorem~\ref{probe}.
+We obtain divisibility of the degrees in both directions and
+hence an isomorphism. Conversely a field isomorphism transports
+the family of finite abelian extensions and preserves the classes.
+\end{proof}
+
+In particular the answer is yes to the bijective-correspondence
+question in \cite[Remark~4.17, p.~15]{P}. The reference is to
+the specified public preprint. This is not an assertion that
+two individual weakly Kronecker equivalent fields are isomorphic.
+
+\paragraph{Relation to previous tests.}
+Solomatin \cite{Sol} and Phagan \cite[Theorem~2.1]{P}
+study reconstruction using the set of Dedekind zeta functions
+of abelian extensions. Cornelissen, de Smit, Li, Marcolli
+and Smit \cite[Sections 9--10]{C} construct cyclic extensions
+with a full permutation wreath product and use a Dirichlet
+\(L\)-series to recognize a field. Smit \cite[Theorem~A]{Sm}
+studies embeddings via compatible maps of character groups
+and divisibility of local Euler polynomials; his Theorem~B also
+uses a single character to test divisibility in the other direction.
+Our test uses
+the classical wreath construction. The point here is that a
+single prime-divisibility pattern detects a tower embedding
+against arbitrary Galois competitors, even with a uniform
+allowance for disagreement. The argument works by projecting
+subgroups to the elementary abelian group supplied by the test;
+it does not require a prescribed map of characters.
+
+\section{A cyclic extension with independent conjugates}
+
+Let \(E_0\) be the normal closure of \(K/\Q\) and
+\(X=\operatorname{Hom}_{\Q}(K,E_0)\). Use the construction
+in \cite[Proposition~9.1, Remark~9.2 and proof]{C},
+also recalled in \cite[Theorem~2.2]{P}. It gives a cyclic
+extension \(L/K\) of degree \(\ell\) whose normal closure
+\(M_0/\Q\) has
+\[
+ \Gal(M_0/E_0)=V=\F_\ell^X.
+\]
+For each \(x\in X\), the compositum \(E_0 L^x\) is the fixed
+field in \(M_0\) of the coordinate hyperplane
+\(U_x=\{v:v_x=0\}\). Here \(L^x\) is the image of any
+extension of \(x\) to \(L\), independent of the extension
+because \(L/K\) is Galois. Conjugation permutes these
+hyperplanes as it permutes \(X\).
+
+For clarity, the construction chooses an odd rational prime
+split completely in \(E_0\) and prescribes an unramified cyclic
+extension inert at one prime of \(K\) above it and split at
+all the others, by Grunwald--Wang in prime degree. Each of
+the conjugate composita has degree \(\ell\) over \(E_0\),
+as seen at a prime with the inert prescription. The joint
+Galois group over \(E_0\) embeds in the product of their
+cyclic groups. Frobenius at a prime over the chosen rational
+prime is nonzero in exactly one coordinate; conjugation gives
+such elements on every axis. They generate the full product.
+
+Now choose \(K',L'\) as in the theorem, writing \(E'\) for
+the normal closure of \(K'\), and put \(E=E_0E'\).
+The degree \([E:\Q]\) divides \(n!m!\), and in particular
+is prime to \(\ell\). Hence \(E\cap M_0=E_0\).
+The same coordinate description holds after extending
+\(E_0\) to \(E\). Let \(M/\Q\) be a finite Galois extension
+containing \(M_0,E,L'\) and put
+\[
+ \Gamma=\Gal(M/\Q),\quad N=\Gal(M/E),\quad
+ \pi:N\twoheadrightarrow \Gal(EM_0/E)=V .
+\]
+For \(Y=\operatorname{Hom}_{\Q}(K',E)\) and \(y\in Y\), put
+\[
+ J_y=\Gal(M/E(L')^y),\qquad W_y=\pi(J_y)\le V.
+\]
+Here \((L')^y\) is again well-defined since \(L'/K'\)
+is Galois. \(J_y\) is normal in \(N\), and the labels
+\(y\mapsto W_y\) and \(x\mapsto U_x\) are \(\Gamma\)-equivariant.
+Indeed, conjugation preserves the kernel of \(\pi\), and
+the induced action on \(V\) factors through \(\Gamma/N\)
+since \(V\) is abelian.
+
+\section{Projecting the gcd test}
+
+For \(g\in N\) let \(A(g)\) be the event that its permutation
+on the embeddings of \(L\) has a cycle of length prime to
+\(\ell\), and let \(B(g)\) be the analogous event for \(L'\).
+Since \(g\) fixes the base embeddings, it acts separately
+on each fiber. On the first side it acts by translation on
+an \(\ell\)-element torsor in each fiber. Consequently
+\[
+ A(g)\quad\Longleftrightarrow\quad
+       \pi(g)\in\bigcup_{x\in X}U_x .
+\]
+On the second side the embeddings above \(y\) are a torsor
+under the relative Galois group. All cycles there have
+length \(\operatorname{ord}(gJ_y)\) in \(N/J_y\).
+Writing \(B_y(g)\) for the event that this order is prime
+to \(\ell\), we have
+\[
+ B=\bigcup_{y\in Y}B_y,\qquad
+ B_y(g)\ \Longrightarrow\ \pi(g)\in W_y.                \tag{2}
+\]
+In fact if \(g^d\in J_y\) and \(d\) is prime to \(\ell\),
+then \(d\pi(g)\in W_y\), and \(W_y\) is a vector subspace.
+Every vector of \(W_y\) also has a lift in \(J_y\), where
+\(B_y\) holds. No commutativity of \(N\) or \(N/J_y\)
+is being assumed.
+
+We first give the deterministic conclusion if some
+\(W_y=U_x\). The \(U_x\)'s are distinct, and \(\Gamma\)
+acts transitively on each label set. Hence every \(W_y\)
+equals a uniquely determined coordinate hyperplane and we obtain a
+\(\Gamma\)-equivariant map \(Y\to X\). Take for \(y\) the
+given inclusion of \(K'\) in \(M\) and let \(x\) be its
+image. Inclusion of point stabilizers gives \(K^x\subseteq K'\).
+Moreover \(J_y\subseteq\pi^{-1}(U_x)\) gives
+\(L^x\subseteq E(L')^y=EL'\).
+The extension \(EL'/L'\) has degree prime to \(\ell\),
+whereas \(L^x L'/L'\) has degree one or \(\ell\) by
+cyclicity over \(K^x\). It follows that \(L^x\subseteq L'\).
+This is the desired embedding of towers.
+
+\paragraph{Exact agreement.}
+If the two events agree everywhere in \(N\), projection via
+(2) gives equality of the two unions of subspaces. The
+coordinate hyperplanes are proper, and \(n<\ell\), so their
+union is not all of \(V\). Each \(U_x\) is covered by the
+\(m<\ell\) intersections \(U_x\cap W_y\), one of which
+must equal \(U_x\): fewer than \(\ell\) proper subspaces
+cannot cover a finite vector space by counting. As all
+\(W_y\) are proper, this gives \(W_y=U_x\). This argument
+also applies to the zero hyperplane in dimension one.
+
+\paragraph{A uniform disagreement bound.}
+Suppose no \(W_y\) is a coordinate hyperplane. Give \(N\)
+the uniform probability measure. Then \(\pi(g)\) is uniform
+in \(V\), and all the \(W_y\)'s have the same dimension.
+If they are proper, fix any \(x\). For \(n\ge2\) each
+\(U_x\cap W_y\) has codimension at least two in \(V\).
+For \(n=1\) the case of proper \(W_y\) here is impossible.
+By (2) we obtain
+\[
+ \Pr_N(A\setminus B)\ \ge\ \frac1\ell-\frac m{\ell^2}
+                              \ \ge\ \frac1{\ell^2}.
+\]
+
+Otherwise every \(W_y=V\). For each \(y\) the map
+\(N\to V\times (N/J_y)\) is onto since \(\pi(J_y)=V\).
+Thus \(B_y\) is independent of \(A\), although the different
+\(B_y\)'s need not be independent of one another. Put
+\[
+ a=\Pr_N(A)=1-(1-1/\ell)^n,\quad
+ r=\max_y\Pr_N(B_y),\quad
+ \delta=\Pr_N(A\mathbin{\triangle}B).
+\]
+We have
+\[
+ \delta\ge(1-a)r,\qquad
+ \delta\ge a-amr,
+\]
+by using a largest \(B_y\) outside \(A\), and the union
+bound inside \(A\), respectively. Therefore
+\[
+ \delta\ \ge\ \frac{a(1-a)}{1-a+am}.
+\]
+If \(\ell\ge3\), then \(a\ge1/\ell\) and
+\((1-a)^{-1}\le(1+1/(\ell-1))^{\ell-1}<3\).
+Hence
+\[
+ \frac1a+\frac{m}{1-a}\le \ell+3(\ell-1)\le\ell^2,
+\]
+so again \(\delta\ge1/\ell^2\). For \(\ell=2\)
+we have \(n=m=1\) and \(a=1/2\), yielding the same bound.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{probe}]
+At an unramified prime, the cycle lengths of Frobenius on
+the embeddings of a number field are its residue degrees.
+For Frobenius in \(N\), the events \(A,B\) therefore give
+the complements of the respective membership tests in
+\(S_\ell(L), S_\ell(L')\). Their disagreement in \(N\)
+is a union of \(\Gamma\)-conjugacy classes. By Chebotarev
+the density of disagreement just among rational primes
+splitting completely in \(E\), measured relative to
+\emph{all} primes, is
+\[
+   \frac{\Pr_N(A\mathbin{\triangle}B)}{[E:\Q]} .
+\]
+All the densities exist by the same finite Galois description.
+If no coordinate hyperplane were among the \(W_y\), this
+contribution alone would be at least \(1/((D!)^2\ell^2)\).
+Under (1) the deterministic conclusion above now applies.
+\end{proof}
+
+\section{Removing the degree bound for exact tests}
+
+We now use only the normal closure \(E_0\) of the original
+base. The competing field need not have bounded degree or
+come with a specified subfield. For comparison, Lochter
+\cite[Theorem~12]{Lo} gives a reduction by intersection
+with a normal closure and proves finiteness of the minimal
+fields in a \(\pi\)-Kronecker class. Here we construct a class
+with a least field up to embedding, and additionally recover
+the original base inside the automorphism-fixed field.
+
+\begin{theorem}\label{unbounded}
+Let \(K\) have degree \(n\), let \(\ell>n\) be prime and
+take the same cyclic test \(L/K\) as above. Let \(P\) be
+\emph{any} number field such that \(S_\ell(P)\) and
+\(S_\ell(L)\) agree up to density zero, even just on the
+rational primes completely split in \(E_0\). There exists
+a \(\Q\)-embedding \(\iota:L\to P\) such that
+\[
+                  \iota(K)\ \subseteq\
+                   P^{\operatorname{Aut}_{\Q}(P)} .
+\]
+The image \(\iota(L)\) and the restriction \(\iota|_K\)
+are unique among embeddings of \(L\) into \(P\).
+In particular the same embedding sends \(K\) into
+\emph{every} subfield \(K'\subseteq P\) over which
+\(P\) is Galois.
+\end{theorem}
+
+\begin{proof}
+Take a finite Galois extension \(M/\Q\) containing \(P\)
+and \(M_0\). In this proof write
+\[
+ \Gamma=\Gal(M/\Q),\qquad N=\Gal(M/E_0),\qquad
+ R=\Gal(M/P),\qquad \pi:N\twoheadrightarrow V=\Gal(M_0/E_0).
+\]
+Put \(W=\pi(N\cap R)\). Conjugation acts on \(V\) by
+coordinate permutations through \(\Gamma/N\).
+We claim that
+\[
+                    \bigcup_{x\in X} U_x
+                    =\bigcup_{\gamma\in\Gamma}\gamma W .
+ \tag{3}
+\]
+Indeed, Chebotarev applied to each \(\Gamma\)-conjugacy
+class in \(N\) identifies the following two tests for every
+\(g\in N\): the existence of a cycle of length prime to
+\(\ell\) on the embeddings of \(L\), and the same property
+on \(\Gamma/R\). The former says that \(\pi(g)\) is in
+a coordinate hyperplane. The latter says that
+\(g^d\in\gamma R\gamma^{-1}\) for some \(d\) prime to
+\(\ell\) and some \(\gamma\in\Gamma\). This implies
+\(d\pi(g)\in\gamma W\), so that \(\pi(g)\in\gamma W\).
+For the reverse inclusion any member of \(\gamma W\)
+has a lift in \(N\cap\gamma R\gamma^{-1}\), which has
+a fixed point on \(\Gamma/R\).
+
+By (3) the subspace \(W\) lies in a union of \(n<\ell\)
+hyperplanes and therefore lies entirely in one of them.
+It lies in only one: a vector with a single zero coordinate
+and all other entries one belongs to a translate of \(W\)
+by (3), and its inverse translate also has exactly one zero
+coordinate. This includes \(n=1\), with the zero vector.
+Write \(U_x\) for this unique hyperplane. We do not need
+to conclude that \(W=U_x\).
+
+The normalizer \(N_\Gamma(R)\) preserves \(W\), hence
+\(U_x\), hence \(x\). By Galois correspondence and the
+usual description of the automorphism group by a normalizer,
+\[
+ K^x\subseteq M^{N_\Gamma(R)}
+           =P^{\operatorname{Aut}_{\Q}(P)}.
+\]
+Also \(N\cap R\subseteq\pi^{-1}(U_x)\), so
+\(L^x\subseteq E_0 P\). Since \(K^x\subseteq P\), the
+degree of \(L^x P/P\) is one or \(\ell\), and
+\([E_0 P:P]\) divides \([E_0:\Q]\), which divides
+\(n!\). Thus \(L^x\subseteq P\), with the specified
+restriction on \(K\). Conversely, if \(L^{x'}\subseteq P\),
+then \(W\subseteq U_{x'}\) by restricting \(N\cap R\) to
+\(E_0 L^{x'}\), whence \(x'=x\). The image is then the same
+by normality over \(K^x\). If \(P/K'\) is Galois then the
+fixed field of all rational automorphisms is contained
+in the fixed field of \(\Gal(P/K')\), proving the last
+assertion.
+\end{proof}
+
+For this unbounded conclusion, a single element of the
+weak Kronecker profile of \(K\) thus suffices to force a
+copy of \(K\) in any competing base with a Galois match.
+In fact the record \(S_\ell(L)\), up to density zero,
+determines \(L\) as the unique field of least degree with
+that record, up to isomorphism. Taking \(P=L\) in
+Theorem~\ref{unbounded}, uniqueness makes the restriction
+to \(K\) that of the identity embedding. Thus
+\(\operatorname{Aut}_{\Q}(L)=\Gal(L/K)\), and \(K\) is
+recovered intrinsically as \(L^{\operatorname{Aut}_{\Q}(L)}\).
+This is a characterization, not a finite algorithm. The positive
+error threshold in Theorem~\ref{probe}, by contrast, was
+proved for bounded base degree.
+
+\begin{remark}
+For the exact converse in Corollary~\ref{iff}, the construction
+by compositum also works for any embedding \(K\subseteq K'\)
+of relative degree prime to \(\ell\). Indeed, above each
+prime of \(L\) unramified in \(K'L/L\) the relative residue
+degrees sum to \([K':K]\), so at least one is prime to
+\(\ell\). An unrestricted converse would fail: take
+\(K=\Q\) and \(K'\) cyclic of degree \(\ell\), disjoint
+from \(L\). A positive density of primes split in \(L\)
+and are inert in \(K'\), and at each such prime all residue
+degrees in any field containing \(K'\) are divisible by \(\ell\).
+\end{remark}
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{C} G. Cornelissen, B. de Smit, X. Li, M. Marcolli and H. Smit,
+\href{https://doi.org/10.1007/s40993-018-0143-9}{Characterization of global fields by Dirichlet \(L\)-series},
+Research in Number Theory 5 (2019), Paper No.~7.
+\bibitem{GMP} M. Giudici, L. Morgan and C. E. Praeger,
+\href{https://doi.org/10.1017/fms.2026.10281}{Prime power coverings of groups and field extensions},
+Forum of Mathematics, Sigma 14 (2026), e131.
+\bibitem{Lo} M. Lochter,
+\href{https://doi.org/10.4064/aa-67-4-295-312}{Weakly Kronecker equivalent number fields},
+Acta Arith. 67 (1994), 295--312.
+\bibitem{P} S. Phagan,
+\href{https://arxiv.org/pdf/2408.09666v3}{Corresponding Abelian Extensions
+of Integrally Equivalent Number Fields}, arXiv:2408.09666v3 (2024).
+\bibitem{Sch} A. Schinzel,
+\href{https://doi.org/10.4064/aa-11-3-333-344}{On a theorem of Bauer and some of its applications},
+Acta Arith. 11 (1966), 333--344.
+\bibitem{Sm} H. Smit,
+\href{https://arxiv.org/pdf/1910.12321v2}{\(L\)-series and homomorphisms of number fields}.
+\bibitem{Sol} P. Solomatin,
+\href{https://arxiv.org/abs/1901.09243}{A note on number fields sharing
+the list of Dedekind zeta-functions of abelian extensions with
+some applications towards the Neukirch--Uchida theorem}.
+\end{thebibliography}
+\end{document}

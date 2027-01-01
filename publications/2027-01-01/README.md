@@ -1,6 +1,6 @@
 # 研究手稿 · Research manuscripts | 2027-01-01
 
-本目录收录两个方向的研究稿。推荐先读[**代数与连续分离秩的无界差距**](geometry/AlgebraicContinuousSeparators.pdf)及其[有限 p 群前篇](geometry/FiniteGroupSeparators.pdf)，或把**单标记与分裂域**和**张量标记的最优次数**对照阅读。数论方向可先看[整等价但局部不同构的数域](monodromy/integral-not-local.pdf)，再对照[局部域仍可不同](monodromy/matched-ramification.pdf)与[整数迹格必定局部等距](monodromy/wild-trace-lattices.pdf)，最后看[保持单位元的整体定理](monodromy/marked-trace.pdf)。文件数量不代表独立发现的数量。
+本目录收录两个方向的研究稿。推荐先读[**代数与连续分离秩的无界差距**](geometry/AlgebraicContinuousSeparators.pdf)及其[有限 p 群前篇](geometry/FiniteGroupSeparators.pdf)，或把**单标记与分裂域**和**张量标记的最优次数**对照阅读。数论方向可先看[整等价但局部不同构的数域](monodromy/integral-not-local.pdf)，再对照[局部域仍可不同](monodromy/matched-ramification.pdf)与[整数迹格必定局部等距](monodromy/wild-trace-lattices.pdf)，最后看[保持单位元的整体定理](monodromy/marked-trace.pdf)。另见[弱 Kronecker 类怎样确定底域](monodromy/weak-kronecker.pdf)。文件数量不代表独立发现的数量。
 
 These are working manuscripts, not journal publications. Read the hypotheses in each statement: the reciprocity applications are conditional. No proof of general Langlands reciprocity or the Mumford–Tate conjecture is claimed here.
 
@@ -91,6 +91,7 @@ These are working manuscripts, not journal publications. Read the hypotheses in 
 | [权重二上同调中的联合检验](monodromy/fixed-weight-certificate-places.pdf) | Weight-two certificates · [TeX](monodromy/fixed-weight-certificate-places.tex) | 9 | 每个例子由同一代数对应从一个阿贝尔簇的二次上同调中选出；允许基域和系数域变化。 |
 | [符号环面上的两处判据](monodromy/sign-orbit-certificates.pdf) | Reciprocal sign orbits · [TeX](monodromy/sign-orbit-certificates.tex) | 10 | 指定权重二环面类中无四元符号关系时，有限证书存在便至多需要两处。六维例子达到上界。 |
 | [自乘积的完整有限位极点与四项缺陷](monodromy/complete-tate-pole-defects.pdf) | Complete finite pole defects · [TeX](monodromy/complete-tate-pole-defects.tex) | 8 | 在指定的好位互反假设下，同时记录整体半单性、圈类和坏位单值算子的缺陷。 |
+| [从一项余次数检验恢复数域嵌入](monodromy/weak-kronecker.pdf) | One residue-degree test · [TeX](monodromy/weak-kronecker.tex) | 6 | 肯定回答 Phagan 的备注 4.17；一个特选的循环扩张就能检测底域嵌入。 |
 | [共同正规闭包与逐对线性无交](monodromy/abelian-closures.pdf) | Transverse abelian extensions · [TeX](monodromy/abelian-closures.tex) | 7 | 固定整对应和任意非平凡有限阿贝尔群，可让两侧共用正规闭包，但跨侧共轭扩张逐对线性无交。 |
 | [二维群中的局部整等价](monodromy/degree-two-integral.pdf) | Equivalence in linear degree two · [TeX](monodromy/degree-two-integral.tex) | 7 | 任意有限二维线性群或射影线性群中的分类，含标量提升与单侧极大子群的半线性推论。 |
 | [保持单位元的迹格等距](monodromy/marked-trace.pdf) | Marked trace isometries · [TeX](monodromy/marked-trace.tex) | 9 | 局部等距可保持 1；有复位时可在整数上整体实现。这样的迹格仍不能确定局部域。 |
