@@ -83,6 +83,7 @@ These are working manuscripts, not journal publications. Read the hypotheses in 
 | [权重二上同调中的联合检验](monodromy/fixed-weight-certificate-places.pdf) | Weight-two certificates · [TeX](monodromy/fixed-weight-certificate-places.tex) | 9 | 每个例子由同一代数对应从一个阿贝尔簇的二次上同调中选出；允许基域和系数域变化。 |
 | [符号环面上的两处判据](monodromy/sign-orbit-certificates.pdf) | Reciprocal sign orbits · [TeX](monodromy/sign-orbit-certificates.tex) | 10 | 指定权重二环面类中无四元符号关系时，有限证书存在便至多需要两处。六维例子达到上界。 |
 | [自乘积的完整有限位极点与四项缺陷](monodromy/complete-tate-pole-defects.pdf) | Complete finite pole defects · [TeX](monodromy/complete-tate-pole-defects.tex) | 8 | 在指定的好位互反假设下，同时记录整体半单性、圈类和坏位单值算子的缺陷。 |
+| [单个素数看不出的联合差异](monodromy/cross-prime-tuple-entanglements.pdf) | Cross-prime entanglements · [TeX](monodromy/cross-prime-tuple-entanglements.tex) | 12 | 每个局部紧像相同，联合区分可要求任意多素数；第六节处理重叠条件。 |
 | [纯权重一的联合区分门槛](monodromy/pure-adelic-tuple-spectra.pdf) | Pure adelic tuple spectra · [TeX](monodromy/pure-adelic-tuple-spectra.tex) | 9 | 同一数域上的一对超椭圆雅可比簇，有限素数集上可分别指定首次区分长度。 |
 | [完整紧像与全素数联合观测](monodromy/full-compact-arity.pdf) | Full compact mixed Tate images · [TeX](monodromy/full-compact-arity.tex) | 14 | 可在同一数域同时控制所有有限模数；第 7 节给出两生成元版本。 |
 | [紧开子群的辨认无统一界](monodromy/compact-unipotent-arity.pdf) | Unbounded arity · [TeX](monodromy/compact-unipotent-arity.tex) | 9 | 固定 ℓ ≥ 11 与交换化维数二；数域及表示维数可随例子变化。 |
