@@ -1,10 +1,16 @@
 # 研究进度 · Research progress
 
-[最新手稿 · Manuscripts](publications/2027-01-01/README.md) · [中文首页](README.zh-CN.md) · [English](README.md)
+[最新手稿 · Manuscripts](publications/2027-01-02/README.md) · [中文首页](README.zh-CN.md) · [English](README.md)
 
 **状态说明。** “已复核”指已有独立 AI 检查的固定版本；不代表人类同行评议、期刊录用或完整形式化证明。“复核中”表示仍可能改变，不作为已确立结论引用。时间按北京时间，仓库以 Git 提交时间为准。
 
 **Scope.** This public research log records reproducible milestones. A checked manuscript is a versioned research draft, not a claim of priority. Work in review may change.
+
+## 2027-01-02
+
+### 已复核 · Checked
+
+- [第二批 Lean 验证 / Removing hypotheses](publications/2027-01-02/verification/lean-02/README.md)：有限覆盖论文中的二倍区间素数供给得到独立的有限计数证明，等变集合提升改为显式构造。有限欧拉极点论文中，周期独立性由不同素数与对数运算律推出。三个模块的 59 项指定声明包括 26 项新增声明，经 Lean 内核与 Nanoda 检查；不等于全文形式化。
 
 ## 2027-01-01
 

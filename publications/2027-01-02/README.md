@@ -1,0 +1,17 @@
+# 研究手稿与证明 · 2027-01-02
+
+[研究进度](../../RESEARCH-PROGRESS.md) · [上一批手稿](../2027-01-01/README.md) · [SHA256SUMS](SHA256SUMS)
+
+## Lean 形式化 · Selected formal proofs
+
+**[第二批：减少三个外部前提 / Removing hypotheses](verification/lean-02/README.md)**
+
+- [素数供给](verification/lean-02/PrimeSupply.lean)：对任意给定的起始位置和数量，证明存在更晚的二倍区间，其中素数多于所给数量。不再假设这一数论步骤。
+- [有限群平均](verification/lean-02/FiniteAveraging.lean)：从任取的商类代表构造等变集合截面，不是线性分裂。
+- [素数周期](verification/lean-02/PrimePeriods.lean)：从不同素数和明确的对数规律推出周期独立。真实欧拉积和解析输入尚未形式化。
+
+[清单](verification/lean-02/manifest.json) · [复验程序](verification/lean-02/verify.py) · [预期结果](verification/lean-02/expected.txt) · [Lean 版本](verification/lean-02/lean-toolchain) · [包校验值](verification/lean-02/SHA256SUMS)
+
+## 核验边界 · Scope
+
+AI 辅助完成的研究稿与验证材料，未经人类同行评议。核验只覆盖逐项标明的命题及范围，未声称完整形式化全部论文或首创性。AI-assisted work, not human peer-reviewed. The Lean checks apply to the named statements with their explicit inputs. Checksums establish file integrity, not mathematical validity.
