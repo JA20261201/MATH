@@ -93,7 +93,7 @@ These are working manuscripts, not journal publications. Read the hypotheses in 
 | [权重二上同调中的联合检验](monodromy/fixed-weight-certificate-places.pdf) | Weight-two certificates · [TeX](monodromy/fixed-weight-certificate-places.tex) | 9 | 每个例子由同一代数对应从一个阿贝尔簇的二次上同调中选出；允许基域和系数域变化。 |
 | [符号环面上的两处判据](monodromy/sign-orbit-certificates.pdf) | Reciprocal sign orbits · [TeX](monodromy/sign-orbit-certificates.tex) | 10 | 指定权重二环面类中无四元符号关系时，有限证书存在便至多需要两处。六维例子达到上界。 |
 | [自乘积的完整有限位极点与四项缺陷](monodromy/complete-tate-pole-defects.pdf) | Complete finite pole defects · [TeX](monodromy/complete-tate-pole-defects.tex) | 8 | 在指定的好位互反假设下，同时记录整体半单性、圈类和坏位单值算子的缺陷。 |
-| [容纳指定 Artin 弱因子所需的秩](monodromy/artin-rank-bounds.pdf) | Rank bounds for prescribed weak Artin divisors · [TeX](monodromy/artin-rank-bounds.tex) | 8 | 任意正整数维数上限均可实现。下界取决于因子的维数和除去可解根后的最小忠实置换度。 |
+| [容纳指定 Artin 弱因子所需的秩](monodromy/artin-rank-bounds.pdf) | Rank bounds for prescribed weak Artin divisors · [TeX](monodromy/artin-rank-bounds.tex) | 14 | 一维上限有精确公式：固定连通单值域看整个群，不固定时看阿贝尔化。 |
 | [从局部公共根识别底域](monodromy/marked-induction.pdf) | Recognizing base fields by weak Euler overlap · [TeX](monodromy/marked-induction.tex) | 11 | 一次有限阶扭曲给出底域嵌入；公共根检验有尖锐的指数秩门槛。 |
 | [一个几何系统中的全部 Artin 弱因子](monodromy/artin-divisors.pdf) | All Artin divisors up to a dimension bound · [TeX](monodromy/artin-divisors.tex) | 5 | 逐个刻画有限像局部因子：须且只须经指定的有限商分解，且维数不超过零权重数。 |
 | [固定有限群的二次例外](monodromy/fixed-prime-probes.pdf) | The binary exception · [TeX](monodromy/fixed-prime-probes.tex) | 11 | 覆盖阶大于 2 的有限可解群和在 ℚ(t) 上有正则实现的群。二次扩张有精确分类和反例。 |
