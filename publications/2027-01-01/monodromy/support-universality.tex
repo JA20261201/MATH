@@ -1,0 +1,628 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1.08in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\setlength{\emergencystretch}{2em}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\mult}{mult}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\GSp}{\mathrm{GSp}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\title{Prescribing the first distinguishing tuple length\\
+on arbitrary sets of coefficient primes}
+\author{}\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a pair of abelian varieties, consider the first length at which
+the distributions of simultaneous conjugacy classes of independent
+Galois elements differ on torsion of a given order. Enlarging the
+modulus cannot increase this length. We prove a converse on finite
+sets of actual coefficient primes, including two: every antitone
+function of the prime support, infinite at the empty set, occurs for
+two absolutely simple, geometrically nonisogenous hyperelliptic
+Jacobians over a common number field. The prescribed distinction is
+already visible at squarefree level, and arbitrary prime powers and
+primes outside the list have no further effect. Whenever the function
+is infinite the reduced image groups themselves agree in suitable
+bases. The construction combines a maximal-image theorem of Garnek
+with permutation modules, finite-field matrix systems and relations
+among distinct coefficient primes.
+\end{abstract}
+
+\noindent{\small\itshape AI-led research draft; not human peer reviewed.}
+
+\section{Statement}
+
+For an abelian variety $A/K$ of dimension $g$, let $L_{q,B}(A/K)$
+be the law of the simultaneous $\GL_{2g}(\Z/B\Z)$-conjugacy class
+on $A[B](\overline K)$ of an ordered tuple of $q$ independent
+Haar elements of $G_K=\Gal(\overline K/K)$. One change of basis
+acts on the whole tuple. Each entry is the same Galois element
+at every coefficient prime dividing $B$. We compare probability
+laws for two varieties, not the actions of each particular source
+element. For a pair let $d(B)$ be the least positive $q$ at which
+the laws differ, or $\infty$ when there is none. Projection of
+tuples and reduction of matrices show that equality persists for
+shorter tuples and $d(B')\le d(B)$ if $B\mid B'$.
+
+\begin{theorem}\label{main}
+Let $P$ be any finite set of rational primes. For any function
+\[
+ f:2^P\longrightarrow\{1,2,\ldots,\infty\},\qquad
+ f(\varnothing)=\infty,\quad S\subseteq S'\Rightarrow f(S')\le f(S),
+\]
+there exist two smooth projective hyperelliptic curves over $\Q$ of
+the same genus and a single finite extension $K/\Q$ with the following
+properties. Their Jacobians $A_0,A_1$ have open adelic images over
+$K$, geometric endomorphism rings $\Z$, and
+$\Hom_{\overline K}(A_0,A_1)=0$. In particular both are absolutely
+simple and they are not geometrically isogenous. For every $B\ge2$,
+\[
+                 d(B)=f(\{p\in P:p\mid B\}).
+\]
+In bases fixed at the coefficient primes, the two reduced image
+subgroups are equal whenever $d(B)=\infty$. The same conclusions
+on tuple laws and image equality hold for integral degree-one
+\'etale cohomology of the curves or of the Jacobians modulo $B$.
+\end{theorem}
+
+For example, one can require length five on supports containing
+$\{2,3\}$, length three on those containing $\{3,5\}$ and length one
+on those containing $\{2,3,5\}$, taking the least applicable value
+and $\infty$ otherwise. In this example no single coefficient prime
+distinguishes the two compact images at any depth. The construction allows the genus and the field to depend on the
+prescribed primes and on the function. For fixed $P$ and a fixed
+bound on the finite values, however, a single pair over $\Q$
+suffices for all the resulting profiles, varying only the finite
+base extension. This does not give a genus bound independent of
+the primes and lengths.
+It does not prescribe general functions of the exponents in $B$.
+
+The difference from the common-anchor construction in
+\cite{Anchor} is that no distinguished prime is required in all
+detecting sets, the primes themselves are specified in advance,
+and the first residue layer suffices. We use the relative
+restriction mechanism of \cite{Pure,Bounded} (see also the
+Kronecker-quiver context of \cite{BF}) and the familiar description
+of correlations by common finite quotients
+\cite{Brau,DM}. The ingredients from Burnside rings and
+adelic monodromy are classical. We give the finite constructions
+explicitly to account for overlaps and for characteristic two.
+
+\section{An arithmetic supply of independent residue groups}
+
+\begin{lemma}\label{lem:realization}
+For every $g\geq3$ there exist two hyperelliptic curves over
+$\Q$, given by monic polynomials of degree $2g+2$, whose
+Jacobians have joint adelic image containing
+\[
+ \left\{(M_0,M_1)\in
+   \GSp_{2g}(\widehat\Z)\times_{\mult}\GSp_{2g}(\widehat\Z):
+   \ M_i\bmod 2\in A_{2g+2}\ (i=0,1),      \mult(M_0)\in\prod_p C_p\right\}.
+\]
+Here $A_{2g+2}$ is the alternating subgroup in the permutation
+realization of the hyperelliptic mod-two representation, and
+$C_p\subseteq\Z_p^\times$ are open subgroups, equal to
+$\Z_p^\times$ for all but finitely many $p$.
+For any prescribed finite set of coefficient primes the $C_p$
+may further be required to consist of units congruent to one
+modulo $p$ at the primes in that set, without changing the pair.
+\end{lemma}
+
+\begin{proof}
+Put $n=2g+2$. Recall the permutation realization of
+$S_n$ inside $\Sp_{2g}(\F_2)$ on the quotient symplectic space
+\[
+ W=\{(z_1,\ldots,z_n)\in\F_2^n:\textstyle\sum_i z_i=0\}
+                    /\langle(1,\ldots,1)\rangle ,
+\]
+whose alternating form descends from the ordinary dot product.
+The dot product restricted to the numerator has radical the
+all-ones line; hence the descended form is nondegenerate.
+The permutation action gives the subgroup $S_n$, with $A_n$
+acting by the even permutations. This action is faithful:
+a permutation acting trivially on $W$ must carry each
+two-element subset to itself or its complement, and the
+complement has more than two elements for $n\geq8$.
+For a separable even-degree hyperelliptic equation this is
+the actual mod-two Jacobian representation on the branch
+points, not an arbitrary choice of an embedding of $S_n$.
+See Landesman--Swaminathan--Tao--Xu
+\cite[Theorem~3.6 and Sections~2.2.1, 3.3.1]{LSTX}.
+
+Write $\mathcal S$ for the inverse image of $S_n$ in
+$\GSp_{2g}(\widehat\Z)$. By
+\cite[Theorem~1.2, case $i=2$ and $K=\Q$]{LSTX},
+among the integral coefficient tuples of monic degree-$n$
+polynomials, those with nonzero discriminant and individual
+adelic image of index two in $\mathcal S$ have density one
+in the sup-norm boxes. These are the individual maximal
+images of Garnek's definition.
+
+To obtain joint maximality with the same genus on the two
+sides, impose opposite discriminant conditions at two distinct
+odd primes $P,Q>n$. For a prime $p>n$ define
+\[
+     F_p(X)=(X^2-p)\prod_{j=1}^{n-2}(X-j),
+          \qquad H(X)=\prod_{j=1}^{n}(X-j).
+\]
+The discriminant of $X^2-p$ is $4p$, of $p$-adic valuation one.
+The linear factors of the remaining product have distinct
+roots modulo $p$ and their resultant with $X^2-p$ is a
+unit, as each $j^2-p$ is nonzero modulo $p$.
+The discriminant-of-a-product formula therefore gives
+$v_p(\operatorname{disc}F_p)=1$, and
+$v_p(\operatorname{disc}H)=0$.
+Use the coefficientwise congruences
+\[
+ \begin{array}{ll}
+ f_0\equiv F_P\pmod {P^2},& f_1\equiv H\pmod {P^2},\\
+ f_0\equiv H\pmod {Q^2},& f_1\equiv F_Q\pmod {Q^2}.
+ \end{array}
+\]
+The discriminant is an integral polynomial in the
+coefficients, so for any monic pair in these congruence
+classes the required valuations are precisely
+$(v_P\Delta_0,v_P\Delta_1)=(1,0)$ and
+$(v_Q\Delta_0,v_Q\Delta_1)=(0,1)$, where
+$\Delta_i=\operatorname{disc}f_i$.
+Each set of congruences specifies a positive-density
+coefficient class by the Chinese remainder theorem.
+The density-one assertion above meets each such class;
+choose $f_0,f_1$ in their respective classes with individual
+maximal images. There is no need to identify a particular
+pair by calculating torsion representations.
+
+The criterion of Garnek
+\cite[Setup~1.1 and Theorem~1.2]{Garnek}
+now gives maximal joint image for this pair.
+To spell out its implication, let $\chi_{\Delta_i}$ be the
+quadratic character of $\widehat\Z^\times$ associated by
+cyclotomic reciprocity with $\Q(\sqrt{\Delta_i})$.
+The actual joint image inside
+$\mathcal S\times_{\mult}\mathcal S$ is exactly
+\[
+ \{(M_0,M_1):
+       \operatorname{sgn}(M_i\bmod2)
+       =\chi_{\Delta_i}(\mult(M_i))\ (i=0,1)\}.
+\]
+Indeed, Garnek identifies the sign restrictions in the proof
+of Proposition~2.3, equation~(2.5), and equality there follows
+from maximality by Definition~2.4.
+Choose $m$ divisible by the conductors of the two quadratic
+characters, and take $C_p$ to be the kernel of reduction
+$\Z_p^\times\to(\Z/p^{v_p(m)}\Z)^\times$ at $p\mid m$,
+and all of $\Z_p^\times$ otherwise. Both characters are
+trivial on $\prod_p C_p$. Thus all the pairs asserted in
+the lemma belong to the actual joint image. Including the
+primes of any additional finite set as divisors of $m$
+makes the further restrictions on the multipliers.
+\end{proof}
+
+We will specify, for each $p\in P$, subgroups of $\Sp_{2g}(\F_p)$,
+using at two only subgroups of $A_{2g+2}$. In the model of
+Lemma~\ref{lem:realization}, reserving two fixed branch points
+makes the underlying mod-two vector space a permutation module
+on the other $2g$ letters. Indeed take the unique representative
+with last coordinate zero; its penultimate coordinate is then
+determined by the other coordinates. Permutations of the $2g$
+letters act symplectically, including odd permutations used as
+\emph{conjugators}. This is a statement about an underlying
+module and its symplectic action, not an assertion that its
+coordinate subspaces are orthogonal for the descended form.
+
+\section{Blocks for a single prime}\label{single}
+
+Here and below a block is a direct summand of an underlying vector
+space used for just one part of a group action. We first need pairs
+of actions of $E=\F_p^s$ for every $s\ge1$. We want their short
+tuples to be conjugate, while a tuple representing a basis cannot
+be matched by \emph{any} tuple of the second action. The construction
+is the top rational Burnside idempotent formula of Gluck and
+Yoshida, with denominators cleared (see \cite{Gluck,Bouc}).
+
+For the subgroup lattice of $E$ let $\mu$ be its M\"obius function.
+Separate positive and negative terms of the virtual set
+\[
+              \sum_{H\le E}|H|\mu(H,E)[E/H].
+\]
+For a subgroup $D\le E$ its fixed-point count on this difference is
+$|E|\sum_{D\le H\le E}\mu(H,E)=|E|\mathbf 1_{D=E}$. Consequently the
+two sets have the same size and restrict isomorphically to every
+proper subgroup. Indeed fixed counts determine a finite abelian
+group set: in descending subgroup order one recovers the number
+of orbits with each stabilizer by subtraction and division by its
+index. Add a regular orbit to both sides for faithfulness and take
+two copies of both sets, so all acting permutations are even.
+Call the resulting sets $X_0,X_1$, with $X_0$ the positive side.
+
+Over $\F_p$ each transitive summand $\F_p[E/H]$ is indecomposable:
+its endomorphism algebra is the opposite of the group algebra of
+$E/H$, a truncated polynomial algebra with nilpotent augmentation
+ideal and scalar quotient. The multiplicities of the trivial
+\emph{indecomposable summand} differ for $X_0$ and $X_1$, and no
+automorphism of $E$ changes them. This is not a comparison merely
+of invariant dimensions. By Krull--Schmidt the permutation modules
+remain inequivalent under every such reparametrization, also after
+the same positive number of copies or the addition of the same
+trivial summand on both sides.
+
+For odd $p$ use the hyperbolic double of this permutation module
+(the module and its dual), with the diagonal permutation action.
+At two use the permutation letters just described, in the branch
+model. Any tuple of fewer than $s$ parameters is intertwined with
+the identical parameter tuple on the other side by a permutation,
+on both halves of the double when applicable. A basis tuple on the
+first side generates a group of order $p^s$; an equivalent target
+tuple must therefore be a basis by faithfulness. The module
+distinction just proved rules this out.
+
+\section{A relabeling at an odd prime}\label{relab}
+
+For $p$ odd put $k=\F_p$. For each $s\ge2$ we construct a symplectic
+space and a linear map $x\mapsto N(x)$ from $k^s$ whose values have
+pairwise zero products and whose $I+N(x)$ are symplectic. There is
+a coordinate transposition $\tau$ with these properties:
+\begin{enumerate}
+\item For $q<s$, $I+N(x_j)$ are simultaneously symplectically
+conjugate to $I+N(\tau x_j)$ for every $q$-tuple.
+\item For the ordered basis $(e_j)$ and \emph{any} nonzero scalars
+$c_j$, the operators $N(e_j)$ cannot be simultaneously linearly
+conjugated to $N(c_j\tau e_j)$, even with equal trivial padding.
+All nonzero parameters give the same positive rank.
+\end{enumerate}
+
+For $s\ge3$ take $m=3s$, $V=k^{m+s-1}$ and $A=k^s$ with ordered
+basis $e_0,\ldots,e_{s-1}$. Write $P_j:k^m\to V$ for the shift
+of coordinate $i$ to $i+j$, starting at $i=1$. Use
+\[
+ D=\left\{\sum_j P_j u\otimes e_j:u\in k^m\right\},\qquad
+ W=(V\otimes A)/D,\qquad M(x)v=[v\otimes x].
+\]
+Take $\tau$ interchanging $e_1,e_2$. Every nonzero element of $D$
+has tensor rank $s$: the first nonzero coordinates of the $P_j u$
+are distinct. Thus $V\otimes L$ embeds into $W$ for every proper
+subspace $L\subset A$. Matching those embeddings for $L$ and
+$\tau L$ by $1\otimes\tau$ and extending over complements gives
+$J\in\GL(W)$ with $JM(x)=M(\tau x)$ on $L$.
+
+Regard $M$ as an $s$-arrow representation from $V$ to $W$.
+An endomorphism induces $S$ on $V$ preserving $D$ via $S\otimes 1$,
+hence $SP_j=P_j R$ for a common $R$ on $k^m$.
+Comparing $SP_0 e'_{i+1}=SP_1e'_i$ on the standard basis of
+$k^m$ gives $R_{1,i+1}=R_{m,i}=0$ and
+$R_{h,i+1}=R_{h-1,i}$ for $2\le h\le m$, $1\le i<m$.
+Thus $R$ is scalar. The shifted columns span $V$ and the images
+of all arrows span $W$, so the entire endomorphism is scalar.
+In particular $M$ is indecomposable. No left and right equivalence
+can realize an arrow change $e_j\mapsto c_j\tau e_j$: on its
+relation space $D$ the sum of the images of coordinate slices
+$0,1$ has dimension $m+1$, whereas that for $0,2$ has dimension
+$m+2$. Invertible source transformations and nonzero scalar
+multipliers cannot change these dimensions.
+
+Set $L_0=W\oplus V^*$ and, on $L_0\oplus L_0^*$, use
+\[
+ S(x)=\begin{pmatrix}0&M(x)\\ M(x)^t&0\end{pmatrix},
+ \qquad N(x)=\begin{pmatrix}0&S(x)\\0&0\end{pmatrix}.
+\]
+These give the claimed group law and symplectic action in the
+standard alternating form. The short-tuple conjugator uses
+$\operatorname{diag}(J,1)$ on $L_0$ and its inverse transpose on
+the dual. For the long tuple, take the induced arrows from the
+ambient space modulo the common kernel to the sum of the images.
+These spaces and maps are intrinsic and discard all zero padding.
+They recover $S$ because each nonzero $M(x)$ is injective,
+the images span $W$, and the transposed maps have the dual
+properties. The system $S$ is $M\oplus M^t$ after reordering
+summands. The dimension vectors of the two indecomposables
+are distinct since $\dim W>\dim V$. Krull--Schmidt forces an
+equivalence of the original $M$ with its relabeling, already
+excluded. The rank assertion follows from injectivity of $M(x)$.
+
+For $s=2$ use $M(x,y)=xI_3+yC$ with $C$ the matrix of
+multiplication by a generator $\alpha$ of $\F_{p^3}^{\times}$.
+Use the same doubled construction and interchange the two
+coordinates. Every nonzero arrow is invertible, giving the
+single-parameter assertion by left multiplication. For the
+basis pair the relative operator $S(1,0)^{-1}S(0,1)$ has blocks
+$C^t,C$. The relabeled relative operator has blocks similar
+to a common nonzero scalar times their inverses. Similarity
+would imply $\alpha^{p^j+1}\in k^\times$ for some $0\le j\le2$.
+This would require $p^2+p+1\mid p^j+1$, impossible. The same
+intrinsic quotient removes padding here as well.
+
+For a length-one test we instead use parameters in $k^2$,
+the same upper unipotent construction with
+$S(x)=\operatorname{diag}(x_1,x_2,x_2)$, and $\tau$ interchanging
+the coordinates. Test at $e_1$: the unipotent difference from
+the identity has rank one at $e_1$ and rank two at every nonzero
+multiple of $\tau e_1$. No condition on shorter positive tuples
+is needed.
+
+\section{Assigning the conditions on overlapping supports}
+
+Use the finite family $\mathcal E$ of all nonempty $E\subseteq P$
+with $f(E)<\infty$. Write $s_E=f(E)$; redundant sets need not be
+removed. Then
+\[
+ f(S)=\min\{s_E:E\in\mathcal E,\ E\subseteq S\},\qquad
+                                      \min\varnothing=\infty .
+\]
+For each singleton $\{p\}\in\mathcal E$ reserve its own
+Section~\ref{single} block at $p$. For every larger $E\in\mathcal E$
+choose an odd prime $p_E\in E$; this is always possible. Assign to
+this set a block of Section~\ref{relab} at $p_E$ of length $s_E$.
+Denote its parameter group by $A_E=\F_{p_E}^{s_E}$ if $s_E\ge2$
+and $\F_{p_E}^2$ if $s_E=1$. Write $\tau_E$ for its transposition.
+All these blocks at one prime are disjoint. Before proceeding,
+repeat the entire singleton block at $p$, when present, a number
+$L_p$ of times \emph{with a common parameter}, choosing $L_p$
+strictly larger than the sum of the dimensions of the nonsingleton
+blocks based at $p$. The latter sum is zero at two. This size
+separation will distinguish a singleton from any other contributions
+which might be present there.
+
+For each $r\in E\setminus\{p_E\}$ introduce a separate parameter
+$x_{E,r}\in A_E$. These parameters, including those at the same
+$r$ for different $E$, are independent. At the auxiliary occurrence
+$r$ we use a representation in characteristic $r$ recording each
+coordinate of $x_{E,r}$ as follows. For a scalar $u\in\F_{p_E}$
+use the $u$-th power of a $p_E$-cycle, repeated on disjoint letters.
+At an odd $r$ use its hyperbolic double; at $r=2$ use the permutation
+letters in the branch model. These permutations at two are even
+because $p_E$ is odd. Their matrices are semisimple, since
+$r\ne p_E$. The rank of the difference from the identity for one
+copy is zero for $u=0$ and otherwise is
+\[
+                  b_{E,r}=
+      \begin{cases}2(p_E-1),&r\ne2,\\p_E-1,&r=2.\end{cases}
+\]
+At a given $r$, order all the scalar coordinates that must be
+recorded. Choose positive integer repetition numbers successively
+so that each resulting weight (repetition number times $b_{E,r}$)
+exceeds the sum of the preceding weights. The rank on these
+summands therefore determines exactly which coordinates are zero.
+It need not determine the nonzero scalars.
+
+Choose one genus $g\ge3$ large enough for the construction at
+every prime, padding by trivial coordinates. At odd primes all
+the blocks are symplectic direct summands. At two the doubled
+singleton permutations and the odd cycles occupy disjoint subsets
+of the $2g$ letters remaining after the two reserved fixed letters.
+All actions at two are even. Each specified matrix is in the
+appropriate residue group of Lemma~\ref{lem:realization}.
+We can thus choose the pair of curves \emph{after} these finitely
+many dimensions are fixed. Because padding is allowed at every
+prime, we may also take the largest genus required by any of the
+finitely many profiles on a fixed $P$ with bounded finite values,
+and use the one pair from Lemma~\ref{lem:realization} for all of
+them. The local residue model on side
+$j=0,1$ takes the independent singleton parameters, all the
+$x_{E,r}$, and on the block at $p_E$ uses
+\[
+        y_{E,j}=\tau_E^j
+                   \left(\sum_{r\in E\setminus\{p_E\}}x_{E,r}\right).
+                                                        \tag{1}
+\]
+This means the matrix $I+N_E(y_{E,j})$ there.
+A prime can have all three roles: its own singleton, a base for
+several relations, and an auxiliary coordinate prime for others.
+
+The residue subgroups in the product over $P$ are images of finite
+abelian groups: all parameters act by homomorphisms on their separate
+blocks and (1) is additive. Uniform independent parameters give
+uniform measure on each resulting subgroup. Two facts about the
+representation of a residue matrix will be used:
+\begin{enumerate}
+\item The action on the auxiliary summands is the semisimple part
+and the action on the singleton and base summands is the unipotent
+part, extending by the identity on complementary coordinates.
+Indeed the latter summands have $p$-power order in characteristic
+$p$, and the former have prime-to-$p$ order. These commuting factors
+are intrinsic by Jordan decomposition. The zero pattern argument
+therefore works under arbitrary linear conjugation, even with
+other summands at the same prime.
+\item For each tuple entry the rank of the unipotent part minus
+the identity is the sum of the corresponding ranks on singleton
+and base summands. At two the permutation model with two fixed
+letters justifies this underlying direct sum computation.
+\end{enumerate}
+
+\section{Realization and equality for short tuples}
+
+Apply Lemma~\ref{lem:realization} with the multipliers restricted
+modulo each $p\in P$. At any prime outside $P$ impose just the
+common restrictions of that lemma, including the alternating
+restriction if two is outside $P$. At primes in $P$ take the full
+inverse image of the indicated residue system for each side,
+still with the common multipliers in $\prod_p C_p$. Together these
+conditions specify an open subgroup of the actual joint arithmetic
+image: the system is a subgroup, only finitely many restrictions
+are nontrivial, and the lemma places the entire indicated inverse
+image in the joint image. Taking its inverse image in $G_\Q$
+defines one finite extension $K/\Q$.
+
+Each projection onto an individual system is surjective. The
+other side can take every parameter zero at the same multipliers:
+use $\operatorname{diag}(tI_g,I_g)$ at a prime with multiplier
+$t\in C_p$, which is the identity modulo $p$ at the specified
+primes and also modulo two at two. Conversely any admissible
+residue on either side lifts with any permitted multiplier by
+lifting a symplectic matrix and multiplying by this diagonal
+element. The surjectivity of integral symplectic reduction also
+follows by lifting a symplectic basis one hyperbolic pair at a
+time, normalizing the unit pairing and projecting the remaining
+vectors onto the orthogonal complement. This applies at two
+as well.
+
+To sample one image we may thus first take Haar multipliers
+and independent uniform residue parameters. At the primes of $P$
+lift uniformly in each prescribed residue and multiplier fiber.
+These fibers are cosets of the depth-one symplectic congruence
+kernel. At the other primes take identical local laws on the two
+sides. This description follows by Haar integration in the
+quotient by the congruence kernels: the quotient at the specified
+primes has independent multiplier and residue data by the lifting
+just proved. In particular the higher digits are unrestricted
+within these fibers; no independence of the original division
+fields is assumed.
+
+Fix $B$ and put $S=P\cap\supp B$, where $\supp B$ is the set of
+prime divisors. Fix $q<f(S)$, $q\ge1$. Compare $q$ independent
+samples on the two sides. Couple all visible auxiliary parameters
+identically. For every nonsingleton $E$ with $p_E\in S$ but
+$E\not\subseteq S$, a missing auxiliary coordinate makes its sum
+in (1) uniform independently of all visible data of the auxiliary
+blocks and of all other such sums. This uses a separate variable for
+each incidence, even when several missing variables are at one prime.
+Couple the resulting base parameters for these sets identically.
+If $E\subseteq S$, the prescribed tuple of sums and its relabeling
+are symplectically conjugate by Section~\ref{relab}, since $q<s_E$.
+The length-one case cannot be fully present in this comparison.
+For each visible singleton, couple the parameters identically and
+use the proper-subgroup restriction of Section~\ref{single}.
+
+The direct sums of the indicated changes of basis are symplectic,
+including at two where we simply permute singleton letters and fix
+the remaining ones. Lift the conjugators integrally. Conditional
+on the chosen parameters and identical multipliers, conjugation
+transports the full uniform fibers to the corresponding fibers,
+simultaneously for all $q$ entries. Thus the two laws agree, by
+the Chinese remainder theorem. When $f(S)=\infty$, no set in
+$\mathcal E$ is fully present, so all visible parameters can be
+matched without changing basis. The images modulo $B$ themselves
+coincide, including in the case of an empty $\mathcal E$.
+
+\section{Separating the first visible condition}
+
+Suppose now that $s=f(S)<\infty$. Choose $E\subseteq S$ with
+$s_E=s$. We exhibit a tuple with positive mass on side zero
+at the squarefree level $\prod_{p\in S}p$ whose class is absent
+on side one.
+
+If $E$ is a singleton at $p$, take a basis tuple in its parameter
+space on side zero, and set all other parameters to zero. On
+side one, at $p$ compare the ranks of the unipotent parts minus
+the identity for each entry. On the first side each rank is
+divisible by $L_p$, and on the second side the singleton
+contribution is likewise divisible by $L_p$. All other contributions
+sum to less than $L_p$. Hence they vanish separately. The
+singleton tuples, padded by identities on the complementary
+space, would then be linearly conjugate. This contradicts
+Section~\ref{single}: the second tuple must also give a basis,
+and the unequal trivial summand multiplicities survive equal padding.
+
+If $E$ is not a singleton, choose one $r\in E\setminus\{p_E\}$
+and set its $E$-parameter tuple on side zero equal to the standard
+basis for $s\ge2$, or just $e_1$ in the two-coordinate convention
+for $s=1$. All other independent parameters are zero, also at
+primes not observed. Under a proposed simultaneous conjugacy the
+semisimple ranks at the visible auxiliary primes force exactly
+the same zero patterns on side one. The entire set $E$ is visible,
+so its base parameters must be $c_j\tau_E e_j$ with $c_j\ne0$
+(or $c_1\tau_E e_1$ for $s=1$). No values at omitted primes can
+alter these parameters.
+
+At $p_E$ compare the ranks of the unipotent parts minus identity.
+For $s=1$ the indicated block alone has larger rank on side one,
+a contradiction. For $s\ge2$ this block has precisely the first
+side's total rank in each entry. All other unipotent contributions
+on side one must therefore be zero. The resulting simultaneous
+conjugacy of the indicated block with trivial padding contradicts
+Section~\ref{relab}. This argument is why unobserved parameters in
+overlapping sets cannot produce a false match.
+
+The finite parameter choices have positive probability, and
+absence at the squarefree level persists under reduction from any
+multiple. This proves the formula for $d(B)$. The joint subgroup
+over $K$ is still open in the common-multiplier product, so over
+every finite extension its algebraic closure contains two
+independent symplectic factors. Their standard commutants are
+scalar and there is no cross intertwiner. The faithful action
+of geometric homomorphisms on rational Tate modules over a
+field of definition thus gives $\End^0_{\overline K}(A_j)=\Q$
+and zero geometric cross Hom, as in \cite[\S6]{Pure}. Explicitly,
+over $\mathbb C$ the integral homology lattice determines a
+homomorphism, and tensoring this injection with $\Q_\ell$
+identifies its action on the rational Tate modules. The integral
+endomorphism rings are $\Z$, and the Jacobians are absolutely
+simple. Dualizing gives the same tuple statements on degree-one
+cohomology, by the integral Abel--Jacobi identification. This
+finishes the proof of Theorem~\ref{main}.
+
+The construction concerns the ordinary stable torsion lattices of
+the selected Jacobians. The equality of distributions at a modulus
+does not imply equality of the actions on each Frobenius element.
+At any fixed modulus the laws have the marked finite Chebotarev
+interpretation of \cite{Marked}; independent local characteristic
+polynomials do not specify the simultaneous classes.
+
+\begin{thebibliography}{99}\small\raggedright
+\bibitem{Gluck} D.~Gluck, Idempotent formula for the Burnside
+algebra with applications to the $p$-subgroup simplicial complex,
+\emph{Illinois J. Math.} \textbf{25} (1981).
+\href{https://doi.org/10.1215/ijm/1256047365}{DOI}.
+\bibitem{Bouc} S.~Bouc, \emph{Burnside rings},
+\href{https://www.lamfa.u-picardie.fr/bouc/burnamscorr.pdf\#page=8}{discussion of the idempotent formula and its attribution, pp.~8--10}.
+\bibitem{Garnek}
+J.~Garnek, \emph{Products of hyperelliptic Jacobians with maximal
+Galois image}, arXiv:2207.01951v2 (2023).
+\url{https://arxiv.org/abs/2207.01951v2}.
+
+\bibitem{LSTX}
+A.~Landesman, A.~A.~Swaminathan, J.~Tao and Y.~Xu,
+\emph{Hyperelliptic curves with maximal Galois action on the
+torsion points of their Jacobians},
+Indiana Univ. Math. J. \textbf{69} (2020), 2461--2492.
+We use arXiv:1705.08777v3 (2022).
+\url{https://arxiv.org/abs/1705.08777v3}.
+
+\bibitem{Anchor} Cross-prime entanglements invisible to bounded Galois tuples, companion manuscript (2027), Section~6.
+\href{https://github.com/JA20261201/MATH/blob/8deb0008e8596d0f9accefac9be81f611a3621b2/publications/2027-01-01/monodromy/cross-prime-tuple-entanglements.pdf}{Fixed version}.
+\bibitem{Bounded} Simultaneous integral conjugacy on bounded
+tuples for Tate lattices of toric 1-motives,
+companion research draft (2027).
+\href{https://github.com/JA20261201/MATH/blob/a8e83c07e740a62e6364d74505be225bf4a23bb6/publications/2027-01-01/monodromy/bounded-tuples.pdf}{Fixed version}.
+\bibitem{Pure} Prescribing tuple-distinction spectra
+in pure adelic Galois images,
+companion research draft (2027).
+\href{https://github.com/JA20261201/MATH/blob/6d313ef4a03a1e6b7400654c8af2170d87448d2e/publications/2027-01-01/monodromy/pure-adelic-tuple-spectra.pdf}{Fixed version}.
+\bibitem{BF} D.~Bissinger and R.~Farnsteiner,
+Representations of Kronecker quivers and
+Steiner bundles on Grassmannians,
+\href{https://arxiv.org/abs/2403.00079v1}{arXiv:2403.00079v1},
+Theorem~2.1.5, Proposition~2.2.4.
+\bibitem{Brau} J.~Brau, Character sums for elliptic
+curve densities,
+\href{https://arxiv.org/pdf/1703.04154v1}{arXiv:1703.04154v1},
+Section~2.2, Propositions~2.3 and 2.6,
+and Section~3.
+\bibitem{DM} H.~B.~Daniels and J.~S.~Morrow,
+A group theoretic perspective on
+entanglements of division fields,
+\href{https://arxiv.org/pdf/2008.09886v3}{arXiv:2008.09886v3},
+Definition~3.1, Lemma~3.2 and following
+discussion.
+\bibitem{Marked} Marked Frobenius tuples and the sharp arity
+for unipotent radical recovery, companion
+research draft (2027).
+\href{https://github.com/JA20261201/MATH/blob/0c8b10f2d1674a6de6b839cc80fbbe581e203b24/publications/2027-01-01/monodromy/marked-tuple-recovery.pdf}{Fixed version}.
+\end{thebibliography}
+\end{document}
