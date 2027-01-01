@@ -1,0 +1,1019 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\VecCat}{\mathrm{Vec}}
+\newcommand{\RefCat}{\mathrm{Ref}}
+\title{Rank preservation with a common cokernel:\\realization and a single-branch obstruction}
+\author{}
+\date{January 1, 2027\\\small AI-generated mathematical manuscript; independently AI-checked, not human peer-reviewed}
+\begin{document}
+\maketitle
+\begin{abstract}
+Fix a finite list of generically invertible sheaf maps on an integral
+complex projective surface. Mark a sublist if reflection into the
+reflexive sheaves right orthogonal to its maps preserves every generic
+rank. We show that every finite downward-closed family containing the
+empty set occurs in this way. The tests can be injections between
+rank-one reflexive sheaves with the same source and isomorphic
+cokernels supported on one line. In contrast, when each test has at
+most one defective prime on the normalization, the Hodge index theorem
+imposes restrictions: for example, the independence complex of three
+disjoint copies of \(K_4\) cannot occur under this hypothesis.
+Without that restriction, a counting argument shows that some
+complexes require exponentially many distinct primes in total.
+\end{abstract}
+\noindent\textbf{2020 Mathematics Subject Classification.} 14C20, 14F06, 14J17, 18A40.\\
+\textbf{Keywords.} Reflexive sheaves; rank preservation; normalization; negative curves.
+
+\section{What can a list of tests encode?}
+
+Consider three tests. It may happen that every pair preserves rank
+but the three together fail to do so. More generally, one might prescribe
+exactly which combinations are minimally forbidden. We ask how much of
+this freedom survives if neither the source of the map nor the
+isomorphism class of its quotient is allowed to vary. The distinction
+between a single curve downstairs and a single prime on the normalization
+will be essential. Fixing the target as well would remove the
+freedom entirely, even in higher rank
+(Proposition~\ref{c248:target}).
+
+Let \(X\) be an integral projective surface over \(\C\). For each of
+finitely many labels \(i\) fix a generically invertible map of coherent
+sheaves \(f_i:P_i\to Q_i\). For a subset \(S\) of labels, a coherent
+reflexive sheaf \(E\) is \emph{local} if
+\[
+ \Hom_X(Q_i,E)\longrightarrow\Hom_X(P_i,E)
+\]
+is bijective by precomposition for each \(i\in S\). These are ordinary
+global Hom spaces. For any coherent \(W\), let \(W\to R_S(W)\) denote
+the universal map to such an \(E\): every map to a local reflexive sheaf
+factors through it uniquely. This reflection exists and its unit is
+generically surjective by \cite[Lemma~2.1]{c248:rank}.
+Here reflexive always means isomorphic to the ordinary sheaf double
+dual by evaluation, without any normality assumption on \(X\).
+
+Define the rank-preservation complex
+\[
+ \mathcal K=\{S:\rk R_S(W)=\rk W
+                   \text{ for every coherent }W\}.
+\]
+It contains the empty set, by double duality. It is downward closed:
+if \(T\subset S\), the unit for \(S\) factors through the generically
+surjective unit for \(T\). We keep the ground set of labels, even
+when some singletons are missing.
+
+Write \(\nu:N\to X\) for the normalization. On \(N\), pull back each
+test and divide both terms by their torsion. Let \(D_i\) be the reduced
+union of the prime curves at whose generic points this new map is not
+an isomorphism. Choose a projective resolution \(Y\to N\) which is an
+isomorphism over the regular locus. In particular one can use \(Y=N\)
+when \(N\) is smooth.
+
+\begin{theorem}[Surface form of the rank criterion]
+\label{c248:criterion}
+A subset \(S\) belongs to \(\mathcal K\) if and only if the distinct
+curve components of the inverse image of
+\(\bigcup_{i\in S}\operatorname{Supp}D_i\) on \(Y\) have negative-definite
+intersection matrix. The empty configuration is allowed. For a subset
+outside \(\mathcal K\), the reflector sends each fixed coherent sheaf
+to zero after all sufficiently positive twists by a very ample line bundle.
+\end{theorem}
+\begin{proof}
+This is \cite[Theorem~4.4]{c248:rank} applied to the sublist, using
+the negative-definite description of exceptional families on a smooth
+projective surface \cite[Theorem~4.5]{c248:Boucksom}.
+\end{proof}
+
+Negative-definite configurations are classical. For example, on a smooth
+projective surface their nonempty reduced supports index the non-nef
+Zariski chambers \cite[Proposition~1.1]{c248:BFN}. Our question concerns
+the effect of grouping curves by tests, realizing the groups by sheaf
+maps with prescribed common data, and restricting the number of primes
+per test. We use the companion manuscript for the rank criterion;
+the geometric construction and the obstruction for intersection
+matrices can also be read independently of this interpretation.
+
+\section{Realization with a single cokernel module}
+\label{c248:realizationsec}
+
+We now realize an arbitrary finite downward-closed system of faces.
+The surface denoted by \(Y\) in this section will be smooth, and \(X\)
+will be its finite birational image.  The defects \(D_i\) are reduced
+divisors on \(Y\), not divisors on \(X\).
+
+\begin{theorem}[Realization with common source and cokernel]
+\label{c248:realization}
+Let \(I\) be a finite set and let
+\(\mathcal K\subseteq 2^I\) be a downward-closed collection containing
+\(\varnothing\).  There exist an integral rational complex projective
+surface \(X\), with smooth normalization
+\(\nu:Y\longrightarrow X\), a line \(L\subset X\) in a projective
+embedding, a rank-one reflexive sheaf \(P\), and injective generically
+isomorphic maps of rank-one reflexive sheaves
+\[
+       f_i:P\longrightarrow Q_i \qquad (i\in I)
+\]
+with the following properties.
+\begin{enumerate}
+\item The cokernels \(\operatorname{coker} f_i\) are all isomorphic
+as \(\OO_X\)-modules.  If \(I\ne\varnothing\), their common isomorphism
+type is nonzero and is the direct image of a vector bundle on the
+same reduced projective line \(L\).
+\item For each \(J\subseteq I\), the reflection into the local objects of \(\RefCat(X)\)
+defined by the right orthogonality conditions for
+\(\{f_i:i\in J\}\) preserves the rank of every coherent input if and only if
+\(J\in\mathcal K\).
+\end{enumerate}
+Moreover, the maps are obtained by pushing forward inclusions
+\(\omega_Y\hookrightarrow\omega_Y(D_i)\), where each \(D_i\) is a
+nonempty disjoint union of smooth rational curves.  The last
+assertion about nonemptiness is understood only for \(i\in I\).
+\end{theorem}
+
+\begin{proof}
+We first assume \(I\ne\varnothing\).
+The proof is in four steps.
+
+\smallskip
+\noindent\emph{Step 1: reduced fibers and negative definiteness.}
+Let \(\mathcal M\) be the set of minimal nonfaces of \(\mathcal K\).
+Thus its members are the nonempty sets \(F\subseteq I\) minimal
+subject to \(F\notin\mathcal K\), and
+\begin{equation}
+       J\in\mathcal K
+       \quad\Longleftrightarrow\quad
+       F\not\subseteq J\quad\hbox{for all }F\in\mathcal M.
+       \label{c248:minimalnonfaces}
+\end{equation}
+Start with the projection
+\(\mathbf P^1\times\mathbf P^1\longrightarrow\mathbf P^1\).
+For every \(F\in\mathcal M\), reserve a different fiber.
+If \(k_F=|F|\), blow up \(k_F-1\) times, starting at a smooth point
+of that fiber and at each later step choosing a smooth point of
+the most recently created exceptional component, away from its
+intersection with the previous component.
+The resulting fiber has exactly \(k_F\) smooth rational components
+in a chain, each of multiplicity one.  This follows inductively
+from the total transform of a reduced fiber at a smooth point of
+one of its components.  In particular a singleton nonface uses
+an unmodified smooth fiber.  Label the components of this chain
+by the elements of \(F\), one component for each label.
+For the moment assign that component to \(D_i\) if its label is
+\(i\).
+
+We will add private components to these divisors in Step 2.
+Each such component is obtained by blowing up one point of its
+own otherwise unused smooth fiber and selecting just one of the
+two components of the resulting reduced fiber.  It is assigned
+to a single \(D_i\).  All the private fibers are different from one
+another and from the fibers reserved for minimal nonfaces.
+In particular, the support of any \(D_i\) contains at most one
+component from any fiber.
+
+Here is the relevant intersection calculation, applicable both
+to the reserved fibers and to the two-component private fibers.
+Write \(C_1,\ldots,C_s\) for the components of such a reduced
+chain, in their consecutive order. The total fiber
+\(\sum_{a=1}^s C_a\) has intersection zero with each \(C_a\).
+Distinct components have intersection one precisely when adjacent,
+and otherwise zero. Hence, for real numbers \(x_1,\ldots,x_s\),
+\[
+ \left(\sum_{a=1}^s x_a C_a\right)^2
+       =-\sum_{a=1}^{s-1}(x_a-x_{a+1})^2 .
+\]
+For \(s=1\) the sum on the right is empty.  The full matrix is
+negative semidefinite with a one-dimensional kernel spanned by
+the constant vector. Its restriction to the coordinates of any
+proper subset of components is negative definite: extend a
+vector by zero on the missing coordinates and use the formula.
+We use the usual convention that the matrix on the empty
+set of components is negative definite.
+
+Different fibers are disjoint.  Thus, regardless of the number
+of private components added, the intersection matrix of the
+distinct irreducible components of
+\(\bigcup_{i\in J}D_i\) is negative definite exactly when \(J\)
+contains no entire minimal nonface.  The private fibers can
+never cause a failure of negative definiteness, since only one
+component of each is used.
+
+\smallskip
+\noindent\emph{Step 2: balancing the component numbers and degrees.}
+We specify the private components and a single polarization
+simultaneously.  Suppose first that \(\mathcal M\ne\varnothing\).
+For each \(F\in\mathcal M\), write
+\[
+            b_F=1+\frac{1}{2k_F}.
+\]
+Work initially with rational degrees and prescribe degree \(1\)
+on a general fiber.  On the fiber reserved for \(F\), give each
+of its \(k_F\) components degree \(1/k_F\).  For every \(i\in I\)
+complete this contribution to \(D_i\) as follows:
+\begin{itemize}
+\item If \(i\in F\), add one private component and give it
+degree \(b_F-1/k_F=1-1/(2k_F)\).
+\item If \(i\notin F\), add two private components, from different
+private fibers, and give each degree \(b_F/2\).
+\end{itemize}
+For any private component of prescribed degree \(a\), give the
+unselected other component of its fiber the degree \(1-a\).
+Every prescribed degree is positive: in particular all selected
+private degrees lie strictly between zero and one, including
+when \(k_F=1\).  This balances exactly two selected components
+and total selected degree \(b_F\) per label and per \(F\).
+A component belonging to \(D_i\) is not assigned to any other
+\(D_j\).
+
+If \(\mathcal M=\varnothing\), there are no reserved fibers.
+Instead, for each label \(i\) select one component in each of
+two private two-component fibers and give the selected and
+unselected components degree \(1/2\) each.  Then all labels have
+two components and total degree \(1\), and all subcollections
+have negative-definite support.
+
+Let \(Y\) be the smooth projective surface after all the blowups,
+and let \(p:Y\to\mathbf P^1\) be the resulting fibration.  It is
+rational.  We verify that the prescribed fiber degrees come
+from a single rational divisor class \(H\) on \(Y\).
+On the original product take a divisor of degree \(1\) on
+the fibers.  Each blowup at a smooth point of a component
+replaces that component by its strict transform and the new
+exceptional curve.  For the blowup map \(a:Y'\to Y_0\), the class
+\(a^*H_0-tE\), where \(E\) is the exceptional divisor, has degree
+\(t\) on \(E\) and has degree \(H_0\cdot C-t\) on the strict
+transform of the old component \(C\). Other fiber degrees are
+unchanged.  For each prescribed chain, merge the desired
+degrees in the reverse order of the blowups; their sum at the
+start is \(1\).  Then make the forward choices of \(t\)
+according to these merged degrees.  This produces the desired
+rational class, and the choices on different fibers do not
+interfere. The same argument with a single blowup treats
+each private fiber.
+
+A common positive integral multiple of \(H\) is an actual
+Cartier divisor with positive degrees on every component of
+every fiber. Such a line bundle is ample relative to \(p\),
+by the curve ampleness criterion on each fiber and the
+fiber criterion for relative ampleness. Twisting it by a
+sufficiently positive pullback from the base makes it ample
+on \(Y\) \cite{c248:stacks}. This twist does not alter the
+fiber degrees. Finally set
+\[
+                   D=\sum_{i\in I}D_i .
+\]
+It is a reduced effective Cartier divisor on \(Y\). Taking a
+sufficiently high positive power of the ample line bundle
+produces a line bundle \(A\) such that both \(A\) and \(A(-D)\)
+are very ample.  This changes the rational degree prescriptions
+only by a common positive integral factor.
+
+In particular, writing \(\mathcal C_i\) for the set of
+components of \(D_i\), there are integers \(r>0\) and \(d\ge r\)
+independent of \(i\) such that
+\begin{equation}
+     |\mathcal C_i|=r,\qquad
+     \sum_{C\in\mathcal C_i} \deg(A|_C)=d .
+     \label{c248:balanced}
+\end{equation}
+Both properties hold after every further common positive
+power of \(A\).  Each \(D_i\), with its reduced divisor structure,
+is a disjoint union of smooth projective lines.
+
+\smallskip
+\noindent\emph{Step 3: a finite birational image with a common line.}
+Choose sections \(s_0,s_1\in H^0(Y,A)\) having no common zero
+on \(D\).  To see that such choices exist, first choose \(s_0\)
+not identically zero on any component of \(D\), then use global
+generation of \(A\) to choose \(s_1\) nonzero at each of the
+finitely many zeros of \(s_0\) on \(D\). Write \(s_D\) for the
+defining section of \(\OO_Y(D)\), and take a basis
+\((t_1,\ldots,t_m)\) of \(H^0(Y,A(-D))\).
+The sections
+\[
+       s_0,\quad s_1,\quad s_Dt_1,\ \ldots,\ s_Dt_m
+\]
+generate \(A\): the last group generates off \(D\), and the
+first two generate on \(D\).  They give a morphism
+\[
+ \phi:Y\longrightarrow\mathbf P^{m+1},\qquad
+ y\longmapsto[s_0(y):s_1(y):s_Dt_1(y):\cdots:s_Dt_m(y)] .
+\]
+Let \(X\) be its reduced closed image. It is integral.
+The pullback of the hyperplane line bundle is \(A\).
+No curve is contracted by \(\phi\), since the restriction
+of \(A\) to every integral curve has positive degree.
+The morphism is proper and has finite fibers, hence it is
+finite \cite{c248:stacks}.
+
+Let \(L\) be the coordinate line defined by the vanishing of
+the last \(m\) coordinates.  Its scheme-theoretic inverse
+image is exactly \(D\): locally the last coordinates generate
+the ideal of \(D\), since the \(t_j\) generate \(A(-D)\).
+Every component \(C\) of \(D\) maps onto \(L\).
+Indeed its restriction factors through \(L\), and is
+nonconstant since \(A|_C\) has positive degree.  Hence
+\(L\subset X\), and
+\begin{equation}
+           \deg(\phi|_C:C\longrightarrow L)
+              =\deg(A|_C).
+           \label{c248:degree}
+\end{equation}
+In particular \(L\) here is a line in the actual
+projective image, not a contraction of the components
+to points.
+
+The projection from \(L\), evaluated on \(\phi(Y\setminus D)\),
+is the embedding given by \(A(-D)\).
+This gives a rational inverse to the induced finite
+morphism \(Y\to X\): on the dense open subset outside \(L\),
+the projection recovers the embedded point of \(Y\).
+Consequently \(X\) is a surface, and this finite morphism
+is birational.  Since \(Y\) is normal, it is the
+normalization \(\nu:Y\to X\).
+This also proves that \(X\) is rational.
+Because at least two components of \(D\) dominate the same
+line, \(\nu\) is not an isomorphism along that line.
+
+\smallskip
+\noindent\emph{Step 4: the reflexive maps and their cokernels.}
+Set \(M=\omega_Y\), and define
+\[
+     P=\nu_*M,\qquad Q_i=\nu_*(M(D_i)),\qquad
+     f_i=\nu_*(M\hookrightarrow M(D_i)).
+\]
+These are morphisms of rank-one reflexive sheaves on \(X\),
+including at its possibly nonnormal points. For clarity,
+the local algebra assertion follows directly from the conductor.
+At any stalk, write \(R\) for the local domain of \(X\) and
+\(B\) for its finite normalization algebra, a semilocal normal
+domain in the same fraction field \(K\).  The conductor is
+\[
+    C=(R:B)=\{z\in K:zB\subset R\}.
+\]
+It is a nonzero ideal of \(B\).  A homomorphism between
+fractional modules of rank one is multiplication by a
+scalar in \(K\), so \(B^*=\Hom_R(B,R)=C\).
+If \(zC\subset R\), then \(zC\subset C\), because \(BC\subset C\).
+Multiplication by \(z\) is therefore an endomorphism of the
+finite faithful \(B\)-module \(C\), and the determinant trick
+shows that \(z\) is integral over \(B\). Normality gives
+\(z\in B\). Conversely \(BC\subset C\subset R\). Thus
+\[
+                      \Hom_R(C,R)=B
+\]
+under the natural double-dual map.  It follows that \(B\)
+is reflexive over \(R\).
+An invertible \(B\)-module is free because \(B\) is
+semilocal, proving the asserted reflexivity of the
+pushforwards of both invertible sheaves.  Finiteness of
+\(\nu\) gives exactness of pushforward, and the inclusion
+upstairs is a generic isomorphism, proving the corresponding
+statements about \(f_i\).  Pulling back these sheaves to \(Y\)
+and removing torsion recovers the original line bundles:
+the multiplication map from the pullback to the original
+line bundle is surjective and has generically zero kernel.
+It carries the pulled-back arrows to the indicated inclusions.
+In particular their reduced defect supports on the normalization
+are precisely the \(D_i\).
+
+Let \(j:L\hookrightarrow X\) be the closed immersion.
+Adjunction and the disjointness of the components of \(D_i\)
+give an exact sequence on \(Y\)
+\[
+     0\longrightarrow\omega_Y\longrightarrow\omega_Y(D_i)
+       \longrightarrow\bigoplus_{C\in\mathcal C_i}
+                          (\iota_C)_*\omega_C
+       \longrightarrow 0,
+\]
+where \(\iota_C:C\hookrightarrow Y\) is the inclusion.
+In particular the quotient on each component is
+\(\omega_C=\OO_{\mathbf P^1}(-2)\), independently of its
+self-intersection.  Push the sequence forward by \(\nu\);
+each component map factors through the same line \(L\)
+scheme-theoretically.  For \(g:C\to L\) one such map,
+write \(e=\deg(g)>0\).
+The sheaf \(g_*\omega_C\) is a rank-\(e\) vector bundle on
+\(L\): it is torsion-free on the nonsingular curve \(L\).
+It has no global sections, and by finiteness of \(g\) its Euler
+characteristic is \(-1\).
+By the splitting theorem on the projective line
+\cite[Theorem 2.1]{c248:grothendieck}, write it as a direct
+sum of \(e\) line bundles. Their degrees are all at most
+\(-1\), and their sum is \(-e-1\), as follows from the Euler
+characteristic. The splitting is therefore
+\[
+                  g_*\omega_C
+               \simeq \OO_L(-2)\oplus\OO_L(-1)^{\oplus(e-1)} .
+\]
+Using \eqref{c248:balanced} and \eqref{c248:degree},
+we obtain the same isomorphism type for every cokernel:
+\begin{equation}
+    \operatorname{coker} f_i
+       \ \simeq\
+       j_*\left(\OO_L(-2)^{\oplus r}
+                   \oplus\OO_L(-1)^{\oplus(d-r)}\right).
+       \label{c248:commoncokernel}
+\end{equation}
+This is an isomorphism of actual \(\OO_X\)-modules, not just
+an identity of numerical invariants or supports.
+The annihilator of this nonzero module is the ideal sheaf
+of the reduced line \(L\).
+
+For \(J\subseteq I\), apply Theorem~\ref{c248:criterion} to
+these maps and the smooth normalization \(Y\).
+The rank-preserving condition for the subcollection indexed
+by \(J\) is exactly the negative definiteness of the intersection
+matrix of the reduced union \(\bigcup_{i\in J}D_i\).
+By Step 1 and \eqref{c248:minimalnonfaces}, this holds precisely
+for \(J\in\mathcal K\).
+This proves the theorem when \(I\ne\varnothing\).
+
+If \(I=\varnothing\), then \(\mathcal K=\{\varnothing\}\).
+Use the construction for a single label and the full simplex,
+and forget its one map. The normalization, the line and the
+common source are still defined; the assertions on the maps
+are vacuous, and the reflection for the empty collection is
+the identity on reflexive sheaves (and the double dual on coherent sheaves).
+\end{proof}
+
+\begin{remark}
+Singleton nonfaces are not silently discarded. A singleton nonface is represented by a genuine
+entire fiber, and its private component balances the
+cokernel without changing that obstruction.  For the full
+simplex the construction uses only proper subfibers.
+The finite birational passage is essential to the stated
+common-support conclusion: the distinct reduced supports on
+the normalization encode the faces, while all the modules
+in \eqref{c248:commoncokernel} live on the same line downstairs.
+The assertion concerns rank preservation of the reflection
+on reflexive sheaves; it does not assert reflectivity in
+\(\VecCat(X)\).
+\end{remark}
+
+
+
+\subsection{Why not also fix the target?}
+
+\begin{proposition}[Fixed determinant class]
+\label{c248:target}
+Suppose the determinant divisors of all the tests on \(N\), with
+multiplicities, are linearly equivalent as Weil divisors. Then either
+\(\mathcal K=\{\varnothing\}\) or \(\mathcal K\) is the full simplex.
+In particular this holds if all the sources are isomorphic and all
+the targets are isomorphic, with no restriction to rank one.
+\end{proposition}
+\begin{proof}
+For a generically invertible test, take the determinant of the map
+between its torsion-free pullbacks at each codimension-one point.
+The nonnegative valuations in local free bases define an effective
+Weil divisor \(B_i\) with support \(D_i\). These are the zero divisors
+of the induced rational sections of the determinant differences
+on the common locally free open containing all codimension-one points.
+In particular fixing source and target fixes the divisor class.
+
+If some singleton is a face, write \(B\) for its divisor. Every other
+divisor in the list has the form \(B+\operatorname{div}(h)\)
+for a nonzero rational function \(h\). Effectivity makes \(h\)
+regular on the complement of \(\operatorname{Supp}B\), by normality.
+A nonconstant such function would have linearly independent powers
+over \(\C\), contrary to the finite-dimensionality of the space of
+regular functions there by \cite[Theorem~4.4, condition~(3)]{c248:rank}.
+Hence all the divisors coincide, and the criterion gives the full
+simplex. If no singleton is a face, only the empty set remains.
+\end{proof}
+
+\section{A Hodge-index restriction for single-prime tests}
+\label{c249:sec:obstruction}
+
+The realization of arbitrary finite downward-closed families above
+allows a test to have several prime divisorial defects on the
+normalization. If each test is allowed at most one such prime, there
+are genuine restrictions even on the independence complexes of
+graphs. We give a numerical obstruction on normal surfaces and
+some contrasting positive constructions.
+
+Let \(X\) be an integral projective complex surface and
+\(\nu:N\to X\) its normalization. For a finite indexed family of
+generically invertible coherent sheaf arrows \(f_i\), let \(D_i\)
+denote the reduced union of the prime defects of the torsion-free
+pullback of \(f_i\) on \(N\), as in
+Theorem~\ref{c248:criterion}. Write \(\mathcal K\) for the
+rank-preservation complex: a subset of indices belongs to
+\(\mathcal K\) if the reflexive reflector for that subfamily
+preserves generic rank for every coherent input.
+Throughout this section assume that each \(D_i\) is empty or a
+single prime curve. Different indices are allowed to have the
+same prime curve.
+
+\subsection{Reduction to the intersection form}
+
+Choose a projective resolution \(\pi:Y\to N\) that is an
+isomorphism over the regular locus, and write \(E_1,\ldots,E_e\)
+for its exceptional prime curves. These lie over finitely many
+closed points of the normal surface. Let
+\[
+                    M_E=(E_a\cdot E_b)_{a,b=1}^e .
+\]
+It is negative definite, by the classical negativity theorem
+for exceptional curves on a normal surface
+\cite[Section~I, p.~6]{c249:Mumford}.
+(If there are no exceptional curves, omit the array involving
+\(M_E\).)
+Let \(C_1,\ldots,C_u\) be the distinct nonempty primes appearing
+as the \(D_i\), and \(C'_j\) their strict transforms.
+For each of these primes put
+\[
+       b_j=(C'_j\cdot E_a)_{a=1}^e,\qquad
+       V_j=C'_j-\sum_a (M_E^{-1} b_j)_a E_a .
+\]
+This is the Mumford numerical pullback of \(C_j\), defined
+by equality with its strict transform modulo exceptional curves
+and orthogonality to every exceptional curve. We use its
+class in \(N^1(Y)_{\mathbb R}\).
+The construction and its basic intersection properties are
+classical; see \cite[Section~II(b), p.~17]{c249:Mumford} and
+\cite[Section~2.1--2.3]{c249:Schroeer}.
+
+\begin{lemma}[Intersection criterion on the normalization]
+\label{c249:lem:normal}
+For any subset of indices, let \(J\subseteq\{1,\ldots,u\}\)
+be its set of distinct nonempty primes.
+The subset belongs to \(\mathcal K\) if and only if
+\[
+                          (V_j\cdot V_k)_{j,k\in J}
+\]
+is negative definite, with the empty matrix allowed.
+The classes \(V_j\) are nonzero effective rational divisor
+classes on \(Y\), and \(V_j\cdot V_k\geq0\) for \(j\ne k\).
+\end{lemma}
+\begin{proof}
+By Theorem~\ref{c248:criterion}, rank preservation is equivalent
+to negative definiteness of the intersection matrix of the reduced
+total inverse-image support of the selected union on \(Y\).
+This support consists of the selected strict transforms and all
+exceptional curves over points of that union. Exceptional curves
+over the remaining singular points intersect neither these strict
+transforms nor the exceptional curves already in the support,
+because their images are disjoint. Their matrix is negative
+definite. We can therefore adjoin these remaining exceptional
+curves without changing whether the entire intersection array is
+negative definite.
+
+The resulting full matrix, writing \(B\) for the matrix whose
+columns are the \(b_j\) for \(j\in J\), has block form
+\[
+ \begin{pmatrix}
+            M_E & B\\
+            B^t & (C'_j\cdot C'_k)_{j,k\in J}
+ \end{pmatrix}.
+\]
+By completing the square in the first block, negative
+definiteness of this matrix is equivalent to that of its
+Schur complement
+\[
+                (C'_j\cdot C'_k)_{j,k\in J}
+                          - B^t M_E^{-1} B
+                 =(V_j\cdot V_k)_{j,k\in J}.
+\]
+
+All entries of \(b_j\) are nonnegative.
+The inverse of a negative definite symmetric matrix having
+nonnegative off-diagonal entries is entrywise nonpositive:
+indeed for \(Q=-M_E\) and a vector \(b\geq0\), the minimizer
+of \(\tfrac12x^tQx-b^tx\) is nonnegative, since replacing all
+entries by their absolute values cannot increase this expression
+and the minimizer is unique. Thus \(Q^{-1}b\geq0\);
+applying this to the standard basis gives the asserted
+entrywise property. This also follows from the standard
+intersection-theoretic matrix facts recalled in
+\cite[Section~2.2]{c249:Schroeer}.
+It follows that \(V_j\) is an effective rational divisor
+containing \(C'_j\) with coefficient one. In particular its
+intersection with any ample divisor of \(Y\) is positive,
+so its numerical class is nonzero. Moreover
+\[
+       V_j\cdot V_k=C'_j\cdot C'_k-b_j^t M_E^{-1}b_k
+                              \ \geq\ 0\qquad(j\ne k),
+\]
+as desired.
+\end{proof}
+
+This reduction also describes precisely the role of redundancy
+among the testing arrows. An index with empty defect can be
+added to or removed from any face without changing its status.
+Two indices having the same nonempty prime are indistinguishable
+for rank preservation, even though the actual arrows need not
+be the same. If a singleton has nonempty defect with
+\(V_j^2\geq0\), it is not a face and no face can contain that
+index. In particular, in an independence-complex realization
+of a simple graph, where all singletons are faces, an empty-defect
+index must be isolated, and two indices with the same prime must
+be nonadjacent with identical neighbors outside the pair.
+Different graphs below need not have a one-to-one labeling by
+distinct primes, unless specified.
+
+\subsection{An averaging obstruction}
+
+For any index \(i\) with nonempty defect \(C_{j(i)}\) for
+which \(\{i\}\in\mathcal K\), set
+\[
+                      v_i=\frac{V_{j(i)}}{\sqrt{-V_{j(i)}^2}} .
+\]
+The denominator is positive by Lemma~\ref{c249:lem:normal}.
+Then \(v_i^2=-1\), and \(v_i\) has positive intersection
+with an ample divisor. For indices with distinct primes,
+\(v_i\cdot v_k\geq0\). For such a pair whose singletons are
+faces, the condition \(\{i,k\}\notin\mathcal K\) is exactly
+\[
+                              v_i\cdot v_k\geq1 .
+\]
+This is just the condition that the two-by-two Gram
+matrix with diagonal \(-1,-1\) is not negative definite.
+
+We use the Hodge index theorem in its standard numerical form:
+the real intersection form on the smooth projective surface
+\(Y\) has signature \((1,\rho(Y)-1)\). In particular, for two
+vectors \(w,w'\) of strictly positive self-intersection whose
+intersection with a fixed ample class is positive, one has
+\[
+                           w\cdot w'\ \geq\
+                       \sqrt{w^2\,w'^2}.
+\]
+This is the reverse Cauchy--Schwarz inequality in the same
+component of the positive cone of the Hodge intersection form.
+For example, decompose relative to a positive unit ample
+vector into a real coordinate and the negative definite
+orthogonal complement, and apply ordinary Cauchy--Schwarz
+there. The underlying form of the Hodge index theorem,
+including its use on normal surfaces via rational
+intersection numbers, is recalled in
+\cite[Section~2.3]{c249:Schroeer}.
+
+\begin{proposition}[Weighted transversal restriction]
+\label{c249:prop:weighted}
+Let \(S_1,\ldots,S_t\) be nonempty, pairwise disjoint sets of
+indices with nonempty prime defects, all of whose singletons
+belong to \(\mathcal K\).
+Assume that within each \(S_j\) the primes are distinct.
+Suppose that every transversal obtained by selecting one index
+from each \(S_j\) is a face of \(\mathcal K\).
+For each \(j\) define the symmetric zero-diagonal matrix \(A_j\)
+on \(S_j\) by
+\[
+       (A_j)_{ik}=
+       \begin{cases}
+          1,& i\ne k\text{ and }\{i,k\}\notin\mathcal K,\\
+          0,&\text{otherwise}.
+       \end{cases}
+\]
+Choose any probability vectors \(p_j\) on \(S_j\), and suppose
+\[
+                      c_j=p_j^t(A_j-I)p_j>0
+                                \qquad(1\leq j\leq t).
+\]
+Then necessarily
+\begin{equation}
+                        \sum_{j=1}^t\frac{c_j}{1+c_j}<1 .
+                 \label{c249:eq:weighted}
+\end{equation}
+The assertion needs no assumption about faces other than the
+singletons, the indicated pairs inside each group, and the
+transversals.
+\end{proposition}
+\begin{proof}
+Put \(w_j=\sum_{i\in S_j}p_j(i)v_i\).
+By the diagonal identity \(v_i^2=-1\), the lower bounds on
+intersections for nonface pairs, and nonnegativity for
+distinct primes, we have \(w_j^2\geq c_j>0\).
+Every \(w_j\) has positive intersection with the fixed
+ample class, since it is a convex combination of the \(v_i\).
+The Hodge index inequality gives
+\(w_j\cdot w_k\geq\sqrt{c_jc_k}\) for \(j\ne k\).
+
+Choose independent random indices \(i_j\in S_j\), with
+probability vectors \(p_j\).
+For any positive real numbers \(\lambda_j\), every outcome
+satisfies
+\[
+                         \left(\sum_j\lambda_j v_{i_j}\right)^2<0.
+\]
+Indeed the chosen indices form a face by hypothesis, so the
+Gram matrix on the set of distinct primes they select is
+negative definite. If two of the chosen indices refer to
+the same prime, just add the positive coefficients of that
+vector; the resulting coefficient vector on distinct primes
+is still nonzero. The assertion is therefore valid also when
+primes are repeated across groups.
+
+Taking expectations and using the Hodge index inequality,
+we obtain
+\[
+ \begin{aligned}
+ 0&>\mathbb E\left(\sum_j\lambda_j v_{i_j}\right)^2\\
+  &=-\sum_j\lambda_j^2+
+                 2\sum_{j<k}\lambda_j\lambda_k w_j\cdot w_k\\
+  &\geq
+        \left(\sum_j\lambda_j\sqrt{c_j}\right)^2
+                         -\sum_j (1+c_j)\lambda_j^2 .
+ \end{aligned}
+\]
+Now take \(\lambda_j=\sqrt{c_j}/(1+c_j)\), which is positive
+by hypothesis. The last expression equals \(L^2-L\), where
+\(L=\sum_j c_j/(1+c_j)\). Its strict negativity implies \(L<1\).
+\end{proof}
+
+\begin{corollary}[Disjoint clique restriction]
+\label{c249:cor:cliques}
+Suppose that \(\mathcal K\) is the independence complex of a
+simple graph. If the graph has an induced disjoint union of
+cliques \(K_{m_1},\ldots,K_{m_t}\), \(m_j\geq3\), then
+\[
+                         \sum_{j=1}^t
+                         \frac{m_j-2}{2(m_j-1)}<1 .
+\]
+In particular the graph consisting of three disjoint
+four-vertex complete graphs cannot be so realized by
+single-prime tests on any integral projective complex surface,
+nor can any graph containing this graph as an induced subgraph.
+The same is true of four disjoint triangles.
+\end{corollary}
+\begin{proof}
+The clique groups have distinct nonempty primes within each,
+since every pair within a group is a nonface while every
+singleton is a face. Every transversal is an independent set.
+Use the uniform probability vector on each clique in
+Proposition~\ref{c249:prop:weighted}; its constant \(c_j\) is
+\((m_j-2)/m_j\). Formula~\eqref{c249:eq:weighted} gives the
+asserted inequality. For three copies of \(K_4\) the left side
+is \(3/3=1\), and for four copies of \(K_3\) it is \(4/4=1\).
+Restriction of the index family restricts the complex, so the
+same obstruction applies to induced copies. The proof does
+not require distinct primes across the clique groups.
+\end{proof}
+
+The obstruction is purely a consequence of the classical Hodge
+signature and the restrictions on prime-curve intersections.
+It is stronger than merely requiring the negative-definiteness
+condition to be hereditary. It does not amount to a classification
+of all possible single-prime complexes.
+
+\subsection{Some positive single-prime realizations}
+
+There are nonetheless sizable classes of graphs admitting these
+realizations even on smooth rational surfaces. We record three
+elementary constructions of distinct prime curves with the
+required negative-definite principal submatrices. For a nonempty configuration the pencil construction in Step~3
+of Theorem~\ref{c248:realization} applies to the reduced sum of
+these curves, since it only uses the very ampleness of the two
+line bundles there. Pushing forward the canonical inclusions
+for the individual curves as in Step~4 gives one prime defect
+per test and common downstairs support. We do not require the
+cokernels in these examples to be isomorphic.
+
+\begin{proposition}
+\label{c249:prop:positive}
+The independence complex of a finite simple graph can be realized
+as the family of negative-definite principal intersection matrices
+of a configuration of distinct integral curves on a smooth projective
+rational surface in each of the following cases:
+\begin{enumerate}
+\item its independence number is at most two;
+\item it is a complete multipartite graph;
+\item it is a matching, with isolated vertices allowed.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+For the first assertion choose an integer \(d\geq1\) with
+\(2d^2\geq n-1\), where \(n\) is the number of vertices.
+Choose \(n\) smooth plane curves of degree \(d\) in general
+position, with all pairs meeting transversely and no triple
+intersection. For any pair which is a nonedge, blow up one of
+the pair's intersection points. These points are distinct as
+the pairs vary. If there are \(k_i\) nonedges incident to
+vertex \(i\), blow up another \(2d^2-k_i\) distinct smooth
+points belonging only to that curve, away from all pair
+intersections. This number is nonnegative by the choice of
+\(d\). On the resulting smooth surface the strict transforms
+\(C_i\) satisfy
+\[
+       C_i^2=-d^2,\qquad
+       C_i\cdot C_j=
+       \begin{cases}
+           d^2,&\{i,j\}\ \text{an edge},\\
+           d^2-1,&\{i,j\}\ \text{a nonedge}.
+       \end{cases}
+\]
+Indeed the original self-intersections and pair intersections
+were \(d^2\), and blowing up a transverse smooth point
+reduces the appropriate intersection by one.
+Every singleton is negative definite, a pair is negative
+definite exactly when it is a nonedge, and any subset
+containing an edge is not negative definite because its
+edge principal submatrix is not negative definite.
+As there are no independent sets of size at least three,
+this gives precisely the required complex.
+
+For the second assertion, take a distinct base point in the
+plane for each part of the multipartition. Choose distinct
+lines through that base point, one for each vertex of that
+part, avoiding all other base points and all unintended
+triple intersections. Blow up the base points, and then
+one additional private point on every line away from the
+remaining intersections. Their strict transforms have
+self-intersection \(-1\), with pairwise intersection zero
+within a part and one between parts. A subset contained
+in a single part has negative-definite matrix \(-I\), and a
+subset meeting two parts contains a two-by-two principal
+submatrix that is not negative definite. This is exactly the
+independence-complex condition.
+
+For the third assertion, start with a ruled rational surface
+\(\mathbb P^1\times\mathbb P^1\) and choose a different
+fiber for every edge and isolated vertex.
+Blow up a single point on each of these fibers.
+For an edge, give its two endpoints the strict transform
+of the chosen fiber and the exceptional curve, which have
+self-intersection \(-1\) and pairwise intersection one.
+For an isolated vertex use only the exceptional curve over
+its own fiber. Different fiber groups are disjoint.
+Thus a selected subset is negative definite exactly when it
+contains no pair of endpoints from the same edge.
+\end{proof}
+
+These positive examples and the disjoint-clique obstruction
+distinguish realization with one prime per test from
+the unrestricted realization in the preceding section.
+
+
+\section{How many primes can be necessary?}
+\label{c250:sec:count}
+
+The obstruction above is explicit but concerns a single prime per
+test. There is also a general size obstruction, with no assumptions
+on the source or cokernel. Count each distinct defective prime on
+the normalization only once, even if many tests use it. This is not
+the number of curves downstairs or the number of exceptional curves
+of the resolution.
+
+\begin{theorem}
+\label{c250:thm:count}
+For \(n\geq 2\) labels and an integer \(m\geq1\), the number of distinct
+rank-preservation complexes obtainable on integral projective complex
+surfaces using at most \(m\) distinct defective primes in total is at most
+\[
+        2^{nm}\bigl(2^{n+1}m+1\bigr)^{m(m+1)/2}.
+\]
+Consequently, for some absolute \(c>0\) and every sufficiently large
+\(n\), some complexes require at least \(c\,2^{n/2}/n^{3/4}\)
+distinct primes in every such realization. In particular at least
+one test in each realization of such a complex must use at least
+\(c\,2^{n/2}/n^{7/4}\) primes.
+\end{theorem}
+\begin{proof}
+List the primes in \(m\) slots, allowing unused slots.
+Assign to each label its subset of slots, in at most \(2^{nm}\)
+ways. The proof of Lemma~\ref{c249:lem:normal} is a statement about
+a union of distinct curves: it applies without change to the union
+of the slots assigned to any set of labels. Thus for a given assignment
+there is one symmetric Gram matrix \(G\) of the numerical pullbacks,
+padded with zero entries if necessary. By the Hodge index theorem
+it has at most one positive eigenvalue, and the same is true of
+every principal submatrix. For the slot union \(J(S)\) of any
+label set \(S\), the criterion is therefore simply
+\[
+        S\in\mathcal K\quad\Longleftrightarrow\quad
+        \det(-G_{J(S)})>0 ,
+\]
+with empty determinant one. Indeed a nonsingular submatrix with
+one positive eigenvalue gives a strictly negative determinant after
+negating the matrix.
+
+There are at most \(2^n\) such polynomials in \(k=m(m+1)/2\)
+real variables of degree at most \(m\). For counting their positive
+versus nonpositive outcomes one may subtract the same sufficiently
+small positive constant from each polynomial. To see this, choose one
+witness for every attainable outcome vector, then take a constant
+smaller than every strictly positive value on this finite list
+(and smaller than one). The original outcomes at these witnesses are
+then recorded by strict signs.
+
+For completeness we give an elementary bound of the type studied
+in the classical sign-pattern literature \cite{c250:Warren}. Let
+\(P\) be the product of the shifted polynomials, of degree at most
+\(d=2^n m\). For \(\epsilon>0\) sufficiently small,
+\[
+                 P(x)^2-\epsilon\sum_{a=1}^k x_a^{2d+2}
+\]
+is positive at all the chosen witnesses. It tends to minus infinity
+at infinity, and is nonpositive wherever any shifted polynomial
+vanishes. On the closure of each chosen strict sign region it therefore
+attains a positive maximum in the region itself. Different signs give
+different critical points. The gradient equations each express
+\(x_a^{2d+1}\) as a polynomial of strictly smaller total degree.
+Consequently the quotient of the real polynomial ring by the gradient
+ideal is spanned by the monomials with each exponent at most \(2d\),
+by reduction in total degree. There can be at most \((2d+1)^k\)
+distinct real critical points: evaluation on any finite collection
+of distinct points is surjective by polynomial interpolation, and
+for critical points this evaluation factors through the quotient.
+Multiplying by the number of assignments gives the claimed bound.
+
+There are at least \(2^{\binom{n}{\lfloor n/2\rfloor}}\) complexes:
+take arbitrary subsets of the middle layer as the minimal nonfaces.
+For \(m\leq 2^{n/2}\) the binary logarithm of our upper bound is
+\(O(nm^2)\), whereas \(\binom{n}{\lfloor n/2\rfloor}\) has order
+\(2^n/\sqrt n\). Taking \(m=\lfloor c2^{n/2}/n^{3/4}\rfloor\)
+for a sufficiently small positive \(c\) proves the assertion,
+using the preceding realization theorem for existence.
+The last statement follows since the sum of the individual support
+sizes dominates the size of the union.
+\end{proof}
+
+The argument counts possible tests of definiteness, not distinct
+isomorphism classes of surfaces. It leaves open the optimal growth
+of the number of primes needed for universal realization.
+
+
+
+\begin{thebibliography}{99}
+\small\raggedright\setlength{\itemsep}{3pt}
+
+\bibitem{c248:rank}
+\href{https://github.com/JA20261201/MATH/blob/c430128764f4e2f3eefb7abd39f6c67c5fc7ebd9/publications/2027-01-01/geometry/ReflectionAndDivisorSupport.pdf}{\emph{Reflection on singular varieties:
+bundle targets and preservation of rank}},
+companion manuscript, January 1, 2027, Lemma~2.1 and Theorem~4.4.
+
+\bibitem{c248:Boucksom}
+S.~Boucksom, \href{https://www.numdam.org/article/ASENS_2004_4_37_1_45_0.pdf}
+{Divisorial Zariski decompositions on compact complex manifolds},
+\emph{Ann. Sci. \'Ecole Norm. Sup.} (4) \textbf{37} (2004), 45--76,
+Theorem~4.5.
+
+\bibitem{c248:BFN}
+T.~Bauer, M.~Funke and S.~Neumann,
+\href{https://arxiv.org/pdf/0912.0958v1}{Counting Zariski chambers on
+Del Pezzo surfaces}, arXiv:0912.0958v1 (2009), Proposition~1.1.
+
+
+\bibitem{c248:stacks}
+The Stacks Project Authors,
+\emph{The Stacks Project},
+Lemma 33.44.15 (ampleness on curves);
+Section 30.21, Lemma 30.21.4 (fiberwise ampleness);
+Lemma 29.38.7 (twisting a relatively ample line bundle);
+and Lemma 37.44.1 (proper quasi-finite morphisms).
+\url{https://stacks.math.columbia.edu/tag/0AYQ},
+\url{https://stacks.math.columbia.edu/tag/02OF},
+\url{https://stacks.math.columbia.edu/tag/01VG},
+\url{https://stacks.math.columbia.edu/tag/02LS}.
+
+\bibitem{c248:grothendieck}
+A. Grothendieck,
+Sur la classification des fibr\'es holomorphes sur la sph\`ere de Riemann,
+\emph{Amer. J. Math.} \textbf{79} (1957), 121--138,
+Theorem 2.1, pp.~126--129.
+\url{https://www.jstor.org/stable/2372388}.
+
+\bibitem{c249:Mumford}
+D.~Mumford,
+\href{https://www.numdam.org/item/PMIHES_1961__9__5_0.pdf}
+{The topology of normal singularities of an algebraic surface and a
+criterion for simplicity},
+\emph{Publ. Math. IH\'ES} \textbf{9} (1961), 5--22,
+Section~I, p.~6, and Section~II(b), p.~17.
+\href{https://doi.org/10.1007/BF02698717}{doi:10.1007/BF02698717}.
+
+\bibitem{c249:Schroeer}
+S.~Schr\"oer,
+\href{https://www.math.uni-duesseldorf.de/~schroeer/publications_pdf/contractible_curves.pdf}
+{On contractible curves on normal surfaces},
+\emph{J. Reine Angew. Math.} \textbf{524} (2000), 1--15,
+Section~2.1--2.3.
+\href{https://doi.org/10.1515/crll.2000.057}{doi:10.1515/crll.2000.057}.
+
+\bibitem{c250:Warren}
+H.~E. Warren,
+\href{https://doi.org/10.2307/1994937}
+{Lower bounds for approximation by nonlinear manifolds},
+\emph{Trans. Amer. Math. Soc.} \textbf{133} (1968), 167--178.
+
+\end{thebibliography}
+\end{document}

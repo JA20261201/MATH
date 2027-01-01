@@ -42,6 +42,7 @@ These are working manuscripts, not journal publications. Read the hypotheses in 
 | [中心扩张下的有限同调判据](geometry/FiniteHomologySeparation.pdf) | Finite homology criterion · [TeX](geometry/FiniteHomologySeparation.tex) | 10 | 奇素数、非平凡中心循环核自由作用及指定秩三商。可用整数矩阵或预定层的第二陈类判断。 |
 | [三变量同余与四轨道检验](geometry/ThreeVariableOrbitCriteria.pdf) | Three-variable orbit criteria · [TeX](geometry/ThreeVariableOrbitCriteria.tex) | 10 | 在前篇的中心循环核假设下，只需检验至多四个原始标签轨道，且三个不够。 |
 | [任意商秩下的交换子块判据](geometry/CommutatorBlockSeparation.pdf) | Commutator blocks · [TeX](geometry/CommutatorBlockSeparation.tex) | 12 | 允许每个素数。离散模型下适用于任意轨道数，有限高模型下对单轨道得到充要条件。 |
+| [同源同余核的保秩复形](geometry/RankPreservationComplexes.pdf) | Rank preservation with a common cokernel: realization and a single-branch obstruction · [TeX](geometry/RankPreservationComplexes.tex) | 12 | 任意包含空集的有限向下封闭族都可实现；固定行列式类或限制到单个退化分支时出现障碍。 |
 | [奇异簇上的反射与保秩判据](geometry/ReflectionAndDivisorSupport.pdf) | Reflection on singular varieties: bundle targets and preservation of rank · [TeX](geometry/ReflectionAndDivisorSupport.tex) | 19 | 奇异曲面上判别向量丛反射；任意维上用归一化分支和补集截面判别反身反射是否保秩。 |
 | [有限秩向量丛反射的两条分界](geometry/TwoReflectionBoundaries.pdf) | Two boundaries for reflection in finite-rank vector bundles · v2 · [TeX](geometry/TwoReflectionBoundaries.tex) | 16 | 光滑整射影复簇上，泛点满射族的普遍反射性以维数 2 为界；对任意映射族则仅在点与射影直线上成立。 |
 | [点碰撞反射与高维分界](geometry/PointCollisionReflections.pdf) | Point-collision reflections and detection on fixed curves · [TeX](geometry/PointCollisionReflections.tex) | 16 | 在光滑射影曲线上构造满足指定点条件的通用目标；维数至少为 2 时，同类目标不再普遍存在。 |

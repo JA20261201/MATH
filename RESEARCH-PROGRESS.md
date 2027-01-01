@@ -14,6 +14,8 @@
 
 ### 已复核 · Checked
 
+- [同源同余核的保秩复形 / Rank preservation with a common cokernel](publications/2027-01-01/geometry/RankPreservationComplexes.pdf)：在整射影复曲面上，使用相同源和同构余核的秩一反身层单射，能实现任意包含空集的有限向下封闭族作为反射保秩的子族。所有余核支撑于同一直线。若另固定行列式除子类，则只有全部子集或仅空集两种模式。另给出单分支的 Hodge 指标障碍及一般情形所需分支数的指数级下界。
+
 - [奇异簇上的反射与保秩判据 / Reflection on singular varieties: bundle targets and preservation of rank](publications/2027-01-01/geometry/ReflectionAndDivisorSupport.pdf)：对奇异整射影复曲面上的有限组泛点满射向量丛测试，局部丛类可反射当且仅当各测试两端等秩、行列式支撑避开奇点、合并支撑的不同曲线交矩阵负定（允许空支撑）。对任意维整射影复簇上的有限组泛点满射凝聚层测试，反身反射要么对所有对象保秩，要么把每个固定对象的充分正扭曲送到零。判据在归一化上逐分支检验，借助经典例外除子理论。
 
 - [有限秩向量丛反射的两条分界 / Two boundaries for reflection in finite-rank vector bundles, v2](publications/2027-01-01/geometry/TwoReflectionBoundaries.pdf)：在光滑整射影复簇上，每组泛点满射的右正交类都可反射，当且仅当维数不超过 2。允许任意映射时，只剩点和射影直线。在维数至少为 3 时，任意组泛点满射若定义可反射的局部丛类，该类只能为零或整个向量丛范畴；对有限组向量丛映射，可反射当且仅当每条都是同构。
@@ -279,7 +281,7 @@
 
 ### 复核中 · In review
 
-- 反射与分支：正在检验相同退化支撑下，不同分支的选择能产生哪些保秩模式。
+- 反射与分支：下一步检验限制曲面奇点类型后，哪些保秩模式仍能实现。
 
 - 数域上的表示比较：正检验带标记的 Hodge 条件能否从各构件的系数下降推进到群的局部内型，并区分局部判据和整体拼接所需的额外条件。
 
