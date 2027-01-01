@@ -77,6 +77,7 @@ These are working manuscripts, not journal publications. Read the hypotheses in 
 | [权重二上同调中的联合检验](monodromy/fixed-weight-certificate-places.pdf) | Weight-two certificates · [TeX](monodromy/fixed-weight-certificate-places.tex) | 9 | 每个例子由同一代数对应从一个阿贝尔簇的二次上同调中选出；允许基域和系数域变化。 |
 | [符号环面上的两处判据](monodromy/sign-orbit-certificates.pdf) | Reciprocal sign orbits · [TeX](monodromy/sign-orbit-certificates.tex) | 10 | 指定权重二环面类中无四元符号关系时，有限证书存在便至多需要两处。六维例子达到上界。 |
 | [自乘积的完整有限位极点与四项缺陷](monodromy/complete-tate-pole-defects.pdf) | Complete finite pole defects · [TeX](monodromy/complete-tate-pole-defects.tex) | 8 | 在指定的好位互反假设下，同时记录整体半单性、圈类和坏位单值算子的缺陷。 |
+| [谱密度与约化单值群维数](monodromy/spectral-tubes.pdf) | Spectral tubes · [TeX](monodromy/spectral-tubes.tex) | 7 | 中性分量拟分裂时由谱密度与绝对秩还原约化群维数；一般局部形式保留幂零轨道项。 |
 | [同余密度与有限系数上同调](monodromy/congruence-cohomology.pdf) | Cohomology and congruence densities · [TeX](monodromy/congruence-cohomology.tex) | 9 | 半单化同余条件下的密度衰减给出幺幂根维数。不是有限层判定，也不能以有理点数代替。 |
 | [正则辅助表示与权重一障碍](monodromy/regular-adjoint-hosts.pdf) | Regular irreducible adjoint hosts · [TeX](monodromy/regular-adjoint-hosts.tex) | 11 | 有限扩域上的嵌入判据与模形式交叉扩张应用。辅助表示的存在性本身不推出自守性。 |
 | [四次自乘的极点与权重单值检验](monodromy/weight-monodromy-pole-edge.pdf) | Weight-monodromy pole edge · [TeX](monodromy/weight-monodromy-pole-edge.tex) | 7 | 一次有限基变换后，由右半平面极点检测最大中心权偏差。等价检验并非猜想的证明。 |

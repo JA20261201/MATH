@@ -1,0 +1,578 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1.08in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\ad}{ad}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\et}{\mathrm{\acute et}}
+\title{Spectral Tubes, Frobenius Densities,\\
+and the Dimension of Reductive Monodromy}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $H$ be a linear algebraic group over $\Q_\ell$ with
+reductive identity component, in a faithful representation,
+and let $\Gamma$ be a compact open subgroup of $H(\Q_\ell)$.
+We consider the probability that every eigenvalue is within
+valuation $n$ of $1$. On each parity of $n$ this probability
+is eventually a linear combination of $\ell^{-n(d-j/2)}$,
+where $d=\dim H$ and $j$ runs through the dimensions of
+rational nilpotent orbits. The leading exponent is $d-b/2$,
+with $b$ the maximum such orbit dimension. In the quasi-split
+case this is $(d+r)/2$, where $r$ is the absolute rank.
+The local expansion follows also from the theory of Shalika
+germs; we give a direct proof by slice contraction.
+For actual Galois representations with open semisimple image,
+the probabilities are natural prime densities, and the rank
+is the dimension of the cofinite Frobenius spectral closure.
+In the quasi-split case the dimension of the semisimple
+envelope is therefore determined without a specified
+semisimple lattice. Combined with the unconditioned
+finite-coefficient cohomology exponent, this determines the
+dimension of the unipotent radical of geometric monodromy.
+No general semisimplicity or reciprocity conjecture is
+assumed or proved.
+\end{abstract}
+
+\section{Spectral tubes and their exponent}
+
+Fix a rational prime $\ell$, put $F=\Q_\ell$, and normalize
+the valuation $v$ by $v(\ell)=1$, extending it to
+$\overline F$ and putting $v(0)=+\infty$.
+Let $H$ be a linear algebraic $F$-group with reductive
+identity component $H^\circ$ and a faithful algebraic
+representation $\rho:H\hookrightarrow\GL(V)$ over $F$.
+Write
+\[
+ \g=\Lie H,\qquad d=\dim H,\qquad
+ r=\operatorname{rank}_{\overline F} H^\circ .
+\]
+Nilpotence of $X\in\g$ means nilpotence of $d\rho(X)$;
+equivalently $X$ is nilpotent in the derived Lie algebra
+with zero central projection. Let $J$ be the finite set of
+dimensions of geometric $H^\circ$-orbits of nilpotents in
+$\g(F)$; put $b=\max J$. In particular $0\in J$.
+Let $\Gamma\subset H(F)$ be a compact open subgroup and
+let $\mu_\Gamma$ be its Haar probability measure. Define
+\begin{equation}\label{eq:group-tubes}
+ P_n=\mu_\Gamma\{g\in\Gamma:
+       v(\lambda-1)\ge n\ \text{for every eigenvalue }
+       \lambda\text{ of }\rho(g)\},\quad n\ge1 .
+\end{equation}
+This condition involves only the characteristic polynomial,
+not an integral lattice or congruence of the entire matrix.
+
+\begin{theorem}[Spectral expansion]\label{thm:tubes}
+For each $\epsilon\in\{0,1\}$ there are constants
+$c_{\epsilon,j}$, $j\in J$, such that
+\begin{equation}\label{eq:expansion}
+ P_n=\sum_{j\in J}c_{\epsilon,j}\ell^{-n(d-j/2)}
+ \quad(n\gg0,\ n\equiv\epsilon\bmod 2),
+ \qquad c_{\epsilon,b}>0.
+\end{equation}
+Consequently
+\begin{equation}\label{eq:exponent}
+ E:=\lim_{n\to\infty}\frac{-\log_\ell P_n}{n}
+         =d-\frac b2 .
+\end{equation}
+The series $\sum_{n\ge1}P_nT^n$ is rational, with denominator
+dividing
+\begin{equation}\label{eq:denominator}
+             \prod_{j\in J}(1-\ell^{-(2d-j)}T^2).
+\end{equation}
+If $H^\circ$ is quasi-split over $F$, then $b=d-r$ and
+$E=(d+r)/2$. In general,
+\begin{equation}\label{eq:bounds}
+                      E\le d\le 2E-r .
+\end{equation}
+\end{theorem}
+
+We do not claim that the local expansion is new. For the
+connected reductive Lie algebra it follows by integrating
+the classical Shalika-germ expansion. We explain that
+derivation and its precise antecedents in
+Section~\ref{sec:prior}, and first give an alternative
+proof using transverse slices and a two-step recurrence.
+The application concerns actual prime densities and
+their combination with finite cohomology counts without
+a separate semisimple congruence lattice.
+
+\section{A transverse-slice proof}
+
+In the Lie algebra put
+\[
+ \mathcal T_n=\{X\in\g(F):v(\lambda)\ge n
+              \text{ for every eigenvalue }\lambda
+              \text{ of }d\rho(X)\}.
+\]
+These are nested clopen sets: the condition says that the
+monic characteristic polynomial of $\ell^{-n}d\rho(X)$
+has integral coefficients. Their intersection is the
+nilpotent locus. On a compact open set disjoint from that
+locus they are eventually empty.
+
+\begin{lemma}[Lie algebra expansion]\label{lem:lie}
+Let $A\subset\g(F)$ be compact open, with additive Haar
+measure. Suppose every nilpotent in $A$ has orbit dimension
+at least $j_0$. For each parity of $n$, the volume of
+$A\cap\mathcal T_n$ is eventually a linear combination
+of $\ell^{-n(d-j/2)}$ for $j\in J$, $j\ge j_0$.
+The same holds for locally constant compactly supported
+densities with this support condition.
+\end{lemma}
+
+\begin{proof}
+For $e\in\g(F)$ nilpotent choose a rational
+$\mathfrak{sl}_2$-triple $(e,h,f)$ by the
+characteristic-zero rational Jacobson--Morozov theorem
+in the derived algebra; at $e=0$ use the zero triple.
+The split $\mathfrak{sl}_2$-decomposition of $\g$
+has irreducible strings with highest weights $m_i$.
+The affine slice $S=e+\ker\ad f$ is transverse to
+the orbit: the decomposition
+$\g=[\g,e]\oplus\ker\ad f$ follows string by string.
+Let $j=\dim(H^\circ\cdot e)$ and $s=d-j$.
+The lowest-weight space has one dimension per string,
+so $\dim\ker\ad f=s$ and $\sum_i(m_i+1)=d$.
+
+The cocharacter for $h$ of the split $\mathrm{SL}_2$
+acts on $\g$ by conjugation; one can integrate the triple
+in the simply connected derived cover and descend the
+action. For $t\in F^\times$ the dilation on $S$ is
+\begin{equation}\label{eq:dilation}
+                  D_t(X)=t^2\Ad(\lambda(t)^{-1})X .
+\end{equation}
+It fixes $e$ and has displacement weights $m_i+2$.
+Their sum is
+\begin{equation}\label{eq:weights}
+                      \sum_i(m_i+2)=d+s=2d-j .
+\end{equation}
+Conjugation preserves eigenvalues and a scalar multiple
+scales them, so $D_\ell$ shifts the spectral threshold
+by exactly two.
+
+Choose a vector-space complement to the Lie centralizer
+of $e$. For $a$ in a small ball in that complement the map
+\begin{equation}\label{eq:chart}
+                   (a,X)\longmapsto\Ad(\exp a)X
+\end{equation}
+is a local analytic isomorphism near $(0,e)$, by its
+differential and transversality. Restrict it to a product
+of a compact open ball in the $a$-space and a sufficiently
+small rectangular slice box $B$ about $e$, with constant
+absolute Jacobian. Choose the rectangle in an $F$-weight
+basis for the displacement coordinates, so that
+$D_\ell B\subset B$. Membership in the tube depends only
+on $X$.
+
+A nilpotent $X\ne e$ in the slice box has strictly
+larger orbit dimension than $e$. Indeed $D_\ell^k X\to e$
+and these points remain in the same geometric nilpotent
+orbit as $X$, since nonzero scalar multiples of a
+nilpotent are geometrically conjugate. Thus $e$ belongs
+to its orbit closure, whose boundary has strictly smaller
+orbit dimensions. If $X$ is in the very same orbit, its
+smooth locally closed orbit meets the transverse slice in
+an isolated point near $e$, contradicting the nonconstant
+contracting sequence. At the origin this is immediate.
+
+We argue by descending induction over the finite set of
+orbit dimensions, starting with compact open sets having
+no nilpotents. Suppose the lemma is known for sets
+meeting only nilpotents of orbit dimension greater than
+$j$. First consider the chart \eqref{eq:chart} centered at
+a point of dimension $j$. The annulus $B\setminus D_\ell B$,
+thickened by the same orbit-coordinate ball, contains
+only nilpotents of larger dimension. By induction its
+volume at threshold $n$ has the asserted higher-dimensional
+expansion. Divide by the positive constant orbit-coordinate
+and Jacobian factor, and write $A_n$ for the resulting
+slice volume of this annulus. Let $F_n$ be the slice volume
+on $B$. Equations \eqref{eq:dilation}--\eqref{eq:weights}
+give the recursion
+\begin{equation}\label{eq:recurrence}
+                    F_n=A_n+\ell^{-(2d-j)}F_{n-2}.
+\end{equation}
+On each parity the homogeneous solution is a constant
+times $\ell^{-n(d-j/2)}$. A forcing term of exponent
+$d-k/2$, $k>j$, gives a particular solution of the same
+exponent since $1-\ell^{j-k}\ne0$. There are no extra
+polynomial factors in $n$.
+
+To pass from the charts to an arbitrary compact open
+domain, choose around the higher-dimensional nilpotents
+neighborhoods with $\operatorname{rank}(\ad X)>j$;
+the induction hypothesis applies there. At dimension-$j$
+nilpotents use \eqref{eq:chart}. Compactness gives a
+finite cover of the nilpotent set by compact open chart
+neighborhoods within the given domain. Disjointify
+by successive differences. In any original chart a
+compact open difference pulls back to a compact open
+subset of a product of finite-dimensional $F$-spaces,
+hence a finite disjoint union of smaller rectangular
+boxes, using the original coordinate bases. A slice
+rectangle omitting $e$ contains only larger-dimensional
+nilpotents; one containing $e$ can be centered at $e$
+by the ultrametric ball property and the same recursion
+applies. The compact remainder misses the nilpotent
+locus. This closes the induction. A locally constant
+compactly supported density is a finite linear combination
+of compact open indicators.
+\end{proof}
+
+At a rational nilpotent of maximal dimension $b$, the
+annulus is free of nilpotents. Hence
+$F_n=\ell^{-(2d-b)}F_{n-2}$ for $n\gg0$.
+Both parity constants are strictly positive, because
+every threshold defines an open set containing $e$.
+This gives a positive local lower bound at the leading
+exponent. The zero-dimensional case is constant.
+
+\section{Passage to the group}
+
+The intersection of the sets in \eqref{eq:group-tubes}
+is the compact set of unipotents in $\Gamma$.
+In characteristic zero a unipotent belongs to $H^\circ$:
+the algebraic one-parameter unipotent subgroup constructed
+from its polynomial logarithm and exponential lies in
+$H$ and connects it to the identity. On a compact open
+set missing this intersection the tubes are eventually
+empty.
+
+For a unipotent $u\in\Gamma$, choose $m=\ell^a$ such
+that $u^m$ lies in a small exponential chart at the identity.
+Such $m$ exists by the finite unipotent logarithm polynomial.
+Near $u$ the map
+\begin{equation}\label{eq:power-log}
+                       g\longmapsto\log(g^m)/m
+\end{equation}
+is analytic into $\g(F)$ and has invertible differential:
+up to translation the power differential is a sum of the
+$m$ successive powers of the unipotent linear operator
+$\Ad(u)$ (or its inverse), with nonzero eigenvalue $m$;
+the logarithm chart has invertible differential.
+Shrink to a compact open neighborhood on which
+\eqref{eq:power-log} is an analytic isomorphism with
+constant absolute Haar Jacobian. Shrink further to ensure
+$v(\lambda-1)>1/(\ell-1)$ for every eigenvalue, possible
+using a strictly larger finite valuation threshold.
+By triangularization over a finite extension,
+the eigenvalues of $d\rho(\log(g^m)/m)$ are
+$\log(\lambda^m)/m=\log\lambda$, with multiplicity.
+Their valuations there are exactly $v(\lambda-1)$,
+also for $\lambda=1$. Thus the group tubes correspond
+to the Lie algebra tubes. No implication from spectral
+proximity to matrix proximity to $1$ has been assumed.
+
+Compactness, disjointification and Lemma~\ref{lem:lie}
+give \eqref{eq:expansion}, initially without the sign
+of its leading coefficient. The identity chart of the
+open subgroup $\Gamma$ contains a small Lie algebra ball.
+A sufficiently small scalar multiple of a maximal
+rational nilpotent lies there and has the same geometric
+orbit dimension. The local positive lower bound following
+Lemma~\ref{lem:lie} therefore gives
+$P_n\gg\ell^{-n(d-b/2)}$ on both parities.
+The expansion has distinct exponents, so
+$c_{\epsilon,b}>0$. The series of each eventual
+geometric progression on one parity has denominator
+$1-\ell^{-(2d-j)}T^2$, which proves
+\eqref{eq:denominator}. The series has rational
+coefficients because each clopen subset in a compact
+group has rational Haar probability.
+
+A quasi-split reductive group in characteristic zero
+has a rational regular nilpotent: in the nilradical of
+a rational Borel with a rational maximal torus, the
+Galois-stable simple-root summands have a rational vector
+with all simple-root coordinates nonzero, by rational
+point density in that vector space. This is regular
+over the algebraic closure. Its orbit dimension is
+$d-r$, the largest geometric nilpotent orbit dimension.
+In all forms $0\le b\le d-r$. This completes the proof
+of Theorem~\ref{thm:tubes}.
+
+For a contrasting example, the anisotropic reduced-norm-one
+group of a quaternion division algebra over $F$ has
+no nonzero rational nilpotent in its Lie algebra, although
+its dimension is three and its absolute rank is one.
+Thus $E=3$, rather than the quasi-split value two.
+The actual rational form, not merely the absolute
+root system, governs this exponent.
+
+\section{Relation with Shalika germs}\label{sec:prior}
+
+The connected Lie algebra expansion is already implicit
+in classical Shalika-germ theory. We recall the precise
+scaling argument. Use Lie algebra Weyl integration for a
+locally constant compactly supported function multiplied
+by the invariant tube indicator. In each rational Cartan
+algebra $\mathfrak t$ the tube is $\ell^n L_{\mathfrak t}$
+for a fixed compact open lattice $L_{\mathfrak t}$,
+since the faithful weights span the dual of the Cartan
+algebra. There are finitely many conjugacy classes of
+rational maximal tori. The full Weyl discriminant is
+homogeneous of degree $d-r$. Near zero, the expansion
+of the unnormalized regular-semisimple orbital integral
+of a test function $f$ is
+\[
+             O_Y(f)=\sum_{\mathcal O}
+                 \Gamma_{\mathcal O}(Y)\mu_{\mathcal O}(f),
+\]
+where $\mathcal O$ runs over rational nilpotent orbits.
+With compatible measures the germs satisfy
+\[
+      \Gamma_{\mathcal O}(\alpha^2Y)
+          =|\alpha|^{-\dim\mathcal O}\Gamma_{\mathcal O}(Y).
+\]
+These statements appear in
+Kottwitz~\cite[Theorem~17.1, Lemma~17.2, (17.7.1),
+Section~17.8, Theorem~27.5]{Kottwitz}; see also his
+appendix~\cite[Theorem~13.2, (13.3), (13.5), (13.7),
+Lemma~13.3, Theorem~13.10]{ST}, including boundedness
+of the normalized germs.
+
+For $n=2k+\epsilon$ change variables $Y=\ell^{2k}Z$
+in each Cartan integral. Its measure, the discriminant,
+and the unnormalized germ of an orbit of dimension
+$j$ contribute respectively
+\[
+            \ell^{-2kr},\qquad \ell^{-2k(d-r)},\qquad
+            \ell^{kj}.
+\]
+The product is $\ell^{-k(2d-j)}$; the remaining
+integral is over a fixed parity lattice
+$\ell^\epsilon L_{\mathfrak t}$. The normalized germ
+bound justifies the integrals; the non-regular-semisimple
+locus has measure zero. Summing gives the same parity
+expansion. The slice proof gives an alternative argument
+and a direct positive lower bound at the largest rational
+orbit dimension. We make no assertion of new local
+homogeneity, germ identities, or nilpotent-slice theory.
+
+\section{Actual Frobenius densities}
+
+Let $K$ be a number field and $W$ a finite-dimensional
+continuous $F$-representation of $G_K$, unramified outside
+finitely many places. Let $W^{\rm ss}$ be its actual
+semisimplification, $H$ its algebraic envelope, and
+$\Gamma$ the compact image there. Thus $H^\circ$ is
+reductive. Assume $\Gamma$ is open in $H(F)$; this
+holds, in particular, for a Hodge--Tate representation
+at every coefficient place, by the Hodge--Tate form
+of Bogomolov's theorem~\cite{Bog,Lin,Moonen}.
+We work at the fixed prime $\ell$ throughout.
+
+For each $n$, let $P_n^{\rm Fr}$ denote the natural
+density of unramified places outside a fixed finite set
+whose actual Frobenius characteristic polynomial has
+all roots $\lambda$ satisfying $v_\ell(\lambda-1)\ge n$.
+Here $v_\ell$ is the coefficient valuation, not the
+valuation of the place of $K$. The polynomials are
+unchanged by semisimplification. The event is a
+conjugation-invariant clopen subset of $\Gamma$:
+it amounts to integral coefficients after shifting
+the roots by $-1$ and scaling by $\ell^{-n}$.
+Compactness and the profinite topology make it factor
+through a finite quotient. Finite Chebotarev gives
+$P_n^{\rm Fr}=P_n$. First the norm cutoff tends to
+infinity with $n$ fixed, only afterwards take the
+depth limit. This applies Theorem~\ref{thm:tubes}
+without any specified semisimple lattice.
+
+\begin{proposition}[Rank from the spectral closure]\label{prop:rank}
+Let $\mathcal C$ be the Zariski closure over $\overline F$
+of the cofinite Frobenius characteristic-polynomial
+coefficient tuples of $W$. Then $\dim\mathcal C=r$,
+the absolute rank of $H^\circ$. This uses the actual
+algebraic envelope but does not require openness.
+\end{proposition}
+
+\begin{proof}
+A polynomial in the spectral coordinates vanishing on
+all cofinite Frobenius tuples pulls back to a regular
+function vanishing on $\Gamma$. Otherwise its nonvanishing
+defines a nonempty conjugation-invariant open set,
+and contains a nonempty conjugation-invariant event in
+a finite quotient, of positive Chebotarev density.
+Zariski density of $\Gamma$ gives the equality of
+$\mathcal C$ with the closure of the algebraic spectral
+image of $H$.
+
+On a maximal torus of $H^\circ_{\overline F}$ the weights
+of the faithful representation span the character
+lattice rationally. The ordered eigenvalue map has
+finite fibers, and so does forgetting their order.
+Its image dimension is $r$. Every element of $H^\circ$
+has the spectrum of its semisimple part, conjugate into
+a maximal torus. Thus the spectral image closure of
+$H^\circ$ has dimension $r$.
+
+For the other components, choose a common positive integer
+$M$ annihilating the finite component group. Raising
+every eigenvalue to its $M$th power sends the spectrum of
+$g$ to that of $g^M\in H^\circ$. This operation is a finite
+algebraic map on invertible unordered eigenvalue multisets
+(the finite power map on the eigenvalue torus, followed
+by passage to the symmetric quotient). Hence the spectral
+image closure of $H$ has dimension at most $r$, with
+equality from the identity component.
+\end{proof}
+
+At a prime where $H^\circ$ is quasi-split, the actual
+reductive dimension is consequently determined by the
+Frobenius polynomials:
+\begin{equation}\label{eq:reductive}
+               \dim H=2\lim_{n\to\infty}
+                         \frac{-\log_\ell P_n^{\rm Fr}}n
+                         -\dim\mathcal C .
+\end{equation}
+In a general local form the stated exponent and rank
+only give the bounds \eqref{eq:bounds}.
+
+\section{A companion-lattice-free cohomological interface}
+
+Let $X/K$ be smooth proper, fix degree $i$, and put
+\[
+     W=H^i_\et(X_{\overline K},\Q_\ell),\qquad
+     b_i=\dim_{\Q_\ell}W .
+\]
+Write $G$ for the actual algebraic envelope on $W$,
+$U=R_u(G^\circ)$, and $H$ for the envelope on
+$W^{\rm ss}$. A composition filtration gives the
+algebraic quotient $G\to H$ with kernel $U$:
+the kernel is a subgroup of a unitriangular group,
+and the unipotent radical acts trivially on the simple
+factors. In particular $\dim U=\dim G-\dim H$.
+
+For good places away from $\ell$, form the following
+cohomology groups over the \emph{finite residue field},
+not over its algebraic closure. Set
+\[
+ a_n(v)=\sum_{e=0}^{i}(-1)^{i-e}
+                \log_\ell|H^e_\et(X_v,\Z/\ell^n)|,
+ \qquad
+ \delta_n=\operatorname{dens}\{v:a_n(v)\ge nb_i\}.
+\]
+The unconditioned finite-coefficient density formula
+of~\cite[Corollary on the unconditioned exponent]{CC}
+states that each $\delta_n$ exists and is positive and
+\begin{equation}\label{eq:cohexp}
+                  D:=\lim_{n\to\infty}
+                    \frac{-\log_\ell\delta_n}{n}
+                    =\dim G .
+\end{equation}
+To recall its inputs, finite-field Hochschild--Serre
+telescopes the alternating sum to the fixed-group count
+on finite geometric cohomology. Integral cohomology
+torsion in degrees $i,i+1$ costs a fixed additive
+discrepancy from the fixed-group count on the
+torsion-free lattice modulo $\ell^n$; the invariants
+and coinvariants of a finite group under one automorphism
+have equal cardinalities. Smith normal form sandwiches
+the event between actual congruence kernels of depths
+$n$ and $n-O(1)$. Finite Chebotarev and compact
+$\ell$-adic Lie group congruence dimensions give the
+analytic image dimension; full Bogomolov algebraicity
+for the Hodge--Tate image gives \eqref{eq:cohexp}.
+This does not follow from Frobenius polynomials alone:
+the genuine finite-coefficient counts are separate data.
+
+\begin{corollary}[Unipotent radical without a supplied
+semisimple lattice]\label{cor:final}
+For the above $X$ and fixed coefficient prime, let $E$
+be the spectral density exponent \eqref{eq:exponent}
+from actual good Frobenius polynomials, $r=\dim\mathcal C$
+as in Proposition~\ref{prop:rank}, and $D$ as in
+\eqref{eq:cohexp}. If $H^\circ$ is quasi-split, then
+\begin{equation}\label{eq:dimU}
+                           \dim U=D-2E+r.
+\end{equation}
+In particular the right side vanishes exactly when $W$
+is semisimple. For arbitrary reductive forms,
+\begin{equation}\label{eq:Ubounds}
+           \max\{0,D-2E+r\}\le\dim U\le D-E .
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+The geometric representation and its actual
+semisimplification are Hodge--Tate at the coefficient
+places. Bogomolov's theorem therefore supplies the
+open-image input for the spectral density formula on
+$H$ as well as the dimension equality on $G$.
+Combine the preceding formulas with
+$\dim U=\dim G-\dim H$. Vanishing of the unipotent
+radical is equivalent to semisimplicity of this faithful
+characteristic-zero representation.
+\end{proof}
+
+This application removes the separate specification
+of an integral semisimple congruence lattice and, in the
+quasi-split case, the independent dimension input for
+$H$ in the preceding cohomological test. The local
+form assumption must be justified at the chosen prime
+if the equality rather than the bounds is used.
+No finite-depth or finite-prime assertion is made;
+all densities are separately taken at fixed $n$ before
+the depth limit. Nor do point counts alone give the
+actual finite-coefficient cohomology data. We make no
+claim of coefficient-prime independence, uniform error
+bounds or unconditional higher-cohomology semisimplicity.
+
+\begin{thebibliography}{99}
+\bibitem{Bog}
+F.~Bogomolov,
+Sur l'alg\'ebricit\'e des repr\'esentations $\ell$-adiques,
+\emph{C. R. Acad. Sci. Paris S\'er. A--B}
+\textbf{290} (1980), A701--A703.
+
+\bibitem{CC}
+Congruence densities, finite-coefficient cohomology,
+and the unipotent radical of monodromy,
+companion note (2027).
+\href{https://github.com/JA20261201/MATH/blob/bf7a382583769fe1b74692ad02a23167695bc534/publications/2027-01-01/monodromy/congruence-cohomology.pdf}{Fixed version}.
+
+\bibitem{Kottwitz}
+R.~E.~Kottwitz,
+Harmonic analysis on reductive $p$-adic groups and Lie
+algebras, in \emph{Harmonic Analysis, the Trace Formula,
+and Shimura Varieties}, Clay Math. Proc. \textbf{4}
+(2005), 393--522.
+\href{https://www.claymath.org/library/proceedings/cmip04.pdf\#page=472}{Section 17};
+\href{https://www.claymath.org/library/proceedings/cmip04.pdf\#page=528}{Section 27}.
+
+\bibitem{Lin}
+A.~Lin, Finiteness of heights in isogeny classes of motives
+with semistable reduction, preprint (2025).
+\href{https://arxiv.org/abs/2510.10403v1}{arXiv:2510.10403v1},
+Theorem~5.1.5.
+
+\bibitem{Moonen}
+B.~Moonen, Families of motives and the Mumford--Tate conjecture,
+\emph{Milan J. Math.} \textbf{85} (2017), 257--307.
+\href{https://www.math.ru.nl/~bmoonen/Papers/FMMTC.pdf}{Author version}.
+
+\bibitem{ST}
+R.~E.~Kottwitz, Appendix A (Shalika germs) to
+S.~W.~Shin and N.~Templier,
+Sato--Tate theorem for families and low-lying zeros of
+automorphic $L$-functions,
+\emph{Invent. Math.} \textbf{203} (2016), 1--177.
+\href{https://doi.org/10.1007/s00222-015-0583-y}{DOI}.
+\end{thebibliography}
+\end{document}
