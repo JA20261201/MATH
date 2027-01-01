@@ -14,6 +14,8 @@
 
 ### 已复核 · Checked
 
+- [逐分支控制 v2 复算包 / Branch control v2 replay](publications/2027-01-01/verification/BranchControlV2/README.md)：提供可离线运行的 Python 程序、预期输出、验证范围和版本清单。只核对列出的有限情形，不代表完整的 Lean 证明。
+
 - [逐分支控制与固定端障碍修订版 / Independent branch control, v2](publications/2027-01-01/geometry/BranchControlV2.pdf)：新增第 6、7 节。对分裂普通多重点，若各分支闭包互不相交且分别同构映到其共同的像，在整仿射复参数基底、实际常商、反身纤维条件下，给出固定源和固定目标各自的长度与支撑充要条件。固定源时，同一分支持续缺失的连通区域内，若再缺至少一支，所余支撑只能有一种。
 
 - [逐分支控制与固定端障碍 / Independent branch control](publications/2027-01-01/geometry/BranchControl.pdf)：固定整射影复簇与实际常商条件下，分类无挠纤维的多项联合保秩轨迹。两端可变时，反身纤维也可分别控制同一奇点上方的不同分支；固定一端时，在分裂普通多重点得到长度跳变定律，并给出反身性确实排除某些联合轨迹的曲面例子。未声称分类任意奇点上的反身固定端情形。
