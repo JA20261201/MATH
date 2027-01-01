@@ -1,0 +1,325 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\SU}{\operatorname{SU}}
+\newcommand{\Inj}{\operatorname{Inj}}
+\newcommand{\Map}{\operatorname{Map}}
+\title{Collision Euler obstructions after a split\\representation extension}
+\author{}
+\date{January 1, 2027\\\small AI-generated mathematical manuscript; independently AI-checked, not human peer-reviewed}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a finite \(p\)-group extension with free retained labels and a prescribed faithful irreducible determinant-one retained type, we prove that ordinary and genuine separation over the entire classifying space are equivalent to a constant equivariant configuration for some extension of that representation. This uses completed configuration comparison followed by a second application of the generalized Sullivan theorem to the quotient by the free scalar centralizer. A split odd-prime Heisenberg extension with one regular retained orbit exhibits a different obstruction from representation extension: although the prescribed representation has a literal flat extension, no extension admits a constant separator. On an arbitrary finite quotient base, separating at this type forces an integral Euler condition \(u^{p-1}=0\), where \(u\) is the pulled-back character class of the cyclic quotient. Through dimension \(2p-2\) the condition is sufficient on the fixed flat bundle itself, producing an exact first-obstruction threshold. The necessity eliminates every scalar choice simultaneously, including for ordinary bundles not assumed flat or genuine. An actual finite base with \(p^2\)-torsion shows that reduction of this Euler condition modulo \(p\) loses information.
+\end{abstract}
+\noindent\textbf{2020 Mathematics Subject Classification.} 55R40, 55R91, 55S35, 55P60.\\
+\textbf{Keywords.} Configuration spaces; separation of covers; Euler obstruction; homotopy fixed points; Heisenberg representations.
+
+\section{Introduction and statements}
+
+A representation of a retained group can extend to a full finite group without supporting a constant configuration of the labels. For a finite skeletal base, a continuous configuration in the associated bundle may nevertheless exist. This makes it important to distinguish representation extension, a constant equivariant injection, and actual continuous separation on a flat bundle. Below we isolate this distinction using a noncommutative retained kernel and compute its first integral collision obstruction.
+
+Let \(1\to C\to G\to P\to1\) be an extension of finite \(p\)-groups with \(C\ne1\). Let \(\Lambda\ne\varnothing\) be a finite \(G\)-set, free on restriction to \(C\). Fix a faithful irreducible representation \(\rho:C\to\SU(r)\), \(r\ge2\), invariant up to conjugacy under \(G\). We set \(K=\SU(r)\) and use the actual configuration space and its action
+\[
+ X=\Inj(\Lambda,\C^r),\qquad (g,A)\cdot f(\ell)=A f(g^{-1}\ell).
+\]
+Define
+\[
+ \begin{split}
+ D&=\{(c,\rho(c)):c\in C\},\qquad N=N_{G\times K}(D),\\
+ E&=N/D,\qquad H=Z_K(\rho(C)),\qquad
+ F=X^D=\Inj_C(\Lambda,\C^r_\rho).
+ \end{split}
+\]
+We write \(W//L\) for the homotopy quotient of an \(L\)-space \(W\).
+
+For a quotient base \(\lambda:Y\to BP\), a genuine separator is a \(G\)-equivariant determinant-one bundle of type \(\rho\) with a fiberwise injective equivariant assignment of the labels, on the corresponding \(P\)-cover of \(Y\). An ordinary separator instead gives an actual determinant-one bundle and separated configurations on the Borel pullback \(Y\times^h_{BP}BG\) with its prescribed labeling. For the ordinary problem we specify the retained type by the component of the completed restriction on \(BC\) represented by \(B\rho\). In particular any genuine separator of this type induces an ordinary one. Precise classifying targets and the completed comparison are recalled and justified in Section~\ref{sec:comparison}.
+
+\begin{theorem}\label{thm:constant}
+Under the preceding hypotheses, on the \emph{entire} quotient classifying space \(BP\) the following conditions are equivalent.
+\begin{enumerate}
+\item There is an actual ordinary separator of the specified type on \(BG\).
+\item There is an actual genuine retained separator of type \(\rho\) over \(BP\).
+\item There is a representation \(R:G\to\SU(r)\) extending \(\rho\), together with an actual constant \(G\)-equivariant injection \(\Lambda\to\C^r_R\).
+\item \((F/H)^P\ne\varnothing\).
+\end{enumerate}
+\end{theorem}
+
+The assertion over the entire classifying space does not apply verbatim to finite bases. The following family shows why. Fix an odd prime \(p\), the exponent-\(p\) Heisenberg group \(C\) of order \(p^3\), and generators \(x,y,z\) with \(z\) central and \([x,y]=z\). Let \(S=\langle s\rangle=C_p\) act by \(\operatorname{Ad}_x\) and take \(G=C\rtimes S\), \(P=G/C=S\), with the single regular retained orbit \(\Lambda=C\). On the basis \(e_j\), \(j\in\F_p\), of \(V=\C^p\), use
+\begin{equation}\label{eq:rho}
+ \rho(x)e_j=\zeta^j e_j,\qquad \rho(y)e_j=e_{j+1},
+ \qquad \rho(z)=\zeta I,\qquad \zeta=e^{2\pi i/p}.
+\end{equation}
+Write \(u\in H^2(BP;\Z)\) for the character class of \(s\mapsto\zeta\), and \(u_Y=\lambda^*u\).
+
+\begin{theorem}\label{thm:euler}
+For this group, labels and prescribed retained type, the following hold.
+\begin{enumerate}
+\item The representation \eqref{eq:rho} admits the literal flat extension \(R(s)=\rho(x)\), but no extending representation admits a constant equivariant injection.
+\item Every actual ordinary or genuine separator on a finite connected CW quotient base \(\lambda:Y\to BP\) satisfies
+\begin{equation}\label{eq:condition}
+                           u_Y^{p-1}=0\quad\text{in }H^{2p-2}(Y;\Z).
+\end{equation}
+\item If \(\dim Y\le2p-2\), condition \eqref{eq:condition} is sufficient for an actual genuine continuous separator on the fixed flat bundle \(R\) of part (1). Thus it is equivalent both to ordinary separation and to genuine separation at this type in that range.
+\item For the finite bar skeleta \(Y=(BP)^{(d)}\), all three continuous existence notions in part (3) hold for \(d\le2p-3\), whereas no ordinary or genuine separator of this type exists for \(d\ge2p-2\).
+\end{enumerate}
+\end{theorem}
+We make no claim about minimizing the next larger separating rank. Parts (2)--(4) concern the specified type; ordinary necessity allows arbitrary ordinary bundles at that type, rather than just the particular flat extension. The condition in \eqref{eq:condition} is integral, not merely a mod-\(p\) condition; Section~\ref{sec:torsion} constructs a finite example illustrating the difference.
+
+The principal background is the ordinary-to-completed genuine comparison in the companion manuscript \cite{CompletedDihedral}, resting on the classical generalized Sullivan theorem and the completed centralizer theorem. We give its required case below to make the present proof independent of access to that manuscript. The new computation concerns collision obstructions \emph{after} extending the representation, not extending the representation itself. The classical ideal-valued index method of Fadell--Husseini \cite{FH} and the equivariant arrangement framework in \cite{BLZ} provide the appropriate background; no novelty is claimed for these general methods or the Heisenberg eigenbases used in the example.
+
+\section{Completed configuration comparison}\label{sec:comparison}
+
+We record the case of the comparison needed for the present irreducible type. The conjugacy-invariance of \(\rho\) gives an exact sequence \(1\to H\to E\to P\to1\); Schur's lemma gives \(H=\mu_r\), the group of scalar \(r\)-th roots of unity. As an irreducible degree for a finite \(p\)-group, \(r\) is a power of \(p\), so both \(H\) and \(E\) are finite \(p\)-groups.
+
+The genuine target is \(F//E\to BP\). In frame terms, the actual torsor of determinant-one unitary frames \(v:\C^r\to W_y\) intertwining the retained group has the action \(v\mapsto gvA^{-1}\) of a transporter pair \((g,A)\). The graph \(D\) acts trivially, and the resulting \(E\)-torsor is over \(Y\). Over the \(P\)-cover its frame fibers are \(H\)-torsors. Expressing the configuration in such a frame gives a map to \(F\). Conversely the associated \(H\)-quotient construction on the \(P\)-cover with the transporter action supplies the genuine bundle, with \(c\in C\) acting by \(\rho(c)\), and its actual equivariant configuration. The ordinary target is
+\[
+                       T=X//(G\times K)\longrightarrow BG .
+\]
+A lift over \(Y\times^h_{BP}BG\) classifies both the ordinary bundle and an injective assignment in each labeled fiber. The genuine-to-ordinary evaluation respects these actual data. See also the standard equivariant classifying-space framework in \cite[Chs.~VII--VIII]{May}.
+
+A same-orbit collision in \(F\) excludes \(\operatorname{Fix}(\rho(c))\) for \(c\ne1\). Faithfulness and determinant one imply at least two eigenvalues different from one, counting multiplicities, so this excluded linear subspace has complex codimension at least two. A cross-orbit collision excludes \(v_i=\rho(c)v_j\), of complex codimension \(r\ge2\), where one vector is chosen per retained orbit. Thus \(F\) is a nonempty 2-connected complex arrangement complement, by general position. The ordinary configuration space \(X\) has the same connectivity because its pair diagonals have complex codimension \(r\).
+
+We will use finite equivariant models of such linear subspace-arrangement complements for finite linear group actions. To construct one, average the metric, radially retract to the complement of the excluded links in the unit sphere, and choose finite real hyperplane systems defining the excluded subspaces, together with coordinate hyperplanes. Add their full finite translates. The resulting finite essential arrangement gives a spherical cell decomposition. Barycentric subdivision then gives a finite equivariant simplicial complex with the excluded links a subcomplex. The complement equivariantly retracts onto the full subcomplex of a further subdivision spanned by barycenters of faces not in the excluded subcomplex: discard the barycentric coordinates of the vertices in that subcomplex of excluded links and renormalize the positive remaining total. These deformation retractions preserve genuine fixed sets. In particular we have a finite \(D\)-CW model of \(X\) and a finite \(E\)-CW model of \(F\). No model with the whole compact Lie normalizer action is needed.
+
+\begin{lemma}\label{lem:comp}
+For any CW quotient base \(\lambda:Y\to BP\), an actual ordinary separator of the specified faithful type yields a section over the same \(\lambda\) of the fiberwise \(p\)-completed genuine target \((F//E)_{p/BP}\to BP\). There is no dimension restriction on \(Y\).
+\end{lemma}
+
+\begin{proof}
+Write \(q:BG\to BP\), and let \(\Pi_q\) denote the derived dependent product (fiberwise space of sections over the fibers of \(q\)). Let \(T_p\to BG\) denote fiberwise completion of \(T\), relative to the unchanged base. Projection of the completed ordinary target to the completed bundle target induces
+\[
+ \mathcal M=\Pi_q(T_p)\longrightarrow
+ \mathcal W=\Pi_q(BG\times BK^\wedge_p).
+\]
+Here \(\mathcal W_\rho\) is the preserved component subfibration represented fiberwise by \(B\rho:BC\to BK^\wedge_p\), using conjugacy-invariance of the representation and the completed component classification of \cite[Proposition~7.5]{BrotoKitchloo}; let \(\mathcal M_\rho\) denote its inverse image. An ordinary separator gives a section of \(\mathcal M_\rho\) over \(Y\), by postcomposition with completion and the derived-section adjunction.
+
+The actual isomorphism
+\[
+       N\longrightarrow E\times_PG,\quad
+       (g,A)\longmapsto ([(g,A)],g)
+\]
+follows by adjusting a lift of an element of \(E\) by the unique diagonal element that makes its \(G\)-coordinate prescribed. Since \(F\) carries the quotient action, this gives
+\[
+     (F//E)\times^h_{BP}BG\simeq F//N
+                 \longrightarrow X//(G\times K)\longrightarrow T_p .
+\]
+The inclusion in this display defines an intrinsic adjoint \(F//E\to\mathcal M_\rho\) over \(BP\), retaining all monodromy. We now check it fiberwise.
+
+The mod-\(p\) fiber lemma \cite[Ch.~II, Theorem~5.1]{BK} applies to the ordinary fibration \(X//K\to T\to BG\) and the fibration \(X\to T\to BG\times BK\); the ordinary fibers are simply connected of finite type, and the base fundamental groups are finite \(p\)-groups. A finite \(p\)-group acts nilpotently on each finite-dimensional mod-\(p\) homology group. We thus obtain the completed fibration
+\[
+            X^\wedge_p\longrightarrow T_p
+                              \longrightarrow BG\times BK^\wedge_p
+\]
+and its graph restriction over \((i,B\rho):BC\to BG\times BK^\wedge_p\), using the same fiber lemma for the graph action. The homotopy fiber of the ordinary derived lift space over the distinguished map \(B\rho\) is therefore
+\[
+                    (X^\wedge_p)^{hD}=\Map_D(ED,X^\wedge_p).
+\]
+The genuine target over a point of \(BP\) is \(F//H\). Indeed the inverse image of \(C\) in \(N\) is \(C\times H\) via \((c,h)\mapsto(c,\rho(c)h)\). Under the intrinsic evaluation, the map of the corresponding fibrations is the canonical pair of maps
+\[
+ \begin{array}{ccccc}
+ F &\longrightarrow &F//H&\longrightarrow&BH\\
+ \downarrow&&\downarrow&&\downarrow\\
+ (X^\wedge_p)^{hD}&\longrightarrow&
+ \mathcal M_{\rho,b}&\longrightarrow&\Map(BC,BK^\wedge_p)_\rho .
+ \end{array}
+\]
+The first vertical map is constant equivariant evaluation followed by completion. The last is centralizer evaluation, a weak equivalence after \(p\)-completion by Broto--Kitchloo \cite[Proposition~7.5, pp.~646--647]{BrotoKitchloo}. The first induces the equivalence
+\begin{equation}\label{eq:sullivanf}
+                         F^\wedge_p\simeq (X^\wedge_p)^{hD}
+\end{equation}
+by the generalized Sullivan theorem, in its unbased completed fixed-to-homotopy-fixed form \cite[Theorem~B(c), p.~498, and Theorem~VI.1, pp.~516--517]{Carlsson}; see \cite[Proposition~3.5]{DMN} in order \(p\), and \cite[Ch.~VIII, Theorem~1.2]{May} for finite \(p\)-group induction. The finite \(D\)-CW model constructed above verifies the hypotheses. The comparison itself is intrinsic on the original spaces, so testing the equivalence on a finite equivariant model does not neglect the action of any other transporter elements.
+
+In the lower fibration the base is equivalent to \(BH\), already complete because \(H\) is a finite \(p\)-group, and the fiber is connected, complete and of mod-\(p\) finite type by \eqref{eq:sullivanf}. The mod-\(p\) fiber lemma therefore implies that its total space is complete. Applying the same lemma to the upper fibration identifies its completed total space with the lower one. The base \(BP\) is again a finite \(p\)-group classifying space, and the fiber of \(\mathcal M_\rho\) is complete of mod-\(p\) finite type by the preceding comparison and the Serre spectral sequence. Hence the fiber lemma also makes \(\mathcal M_\rho\) complete. Finally, total completion of \(F//E\) over the unchanged \(BP\) is the fiberwise completed genuine target, with fiber \((F//H)^\wedge_p\). Completing the intrinsic evaluation adjoint gives a weak equivalence over \(BP\)
+\begin{equation}\label{eq:complete}
+                            (F//E)_{p/BP}\simeq\mathcal M_\rho.
+\end{equation}
+Mapping into this equivalence over \(BP\) from \(Y\) proves the claimed necessary condition. All comparisons can be taken in fibration models. No interchange of completion with an unspecified infinite mapping-space limit is required.
+\end{proof}
+
+\section{The constant-configuration criterion}
+
+We prove Theorem~\ref{thm:constant}. Since \(C\ne1\) and there is a nonempty free retained label orbit, every configuration has at least two distinct values and in particular at least one nonzero value. The scalar group \(H=\mu_r\) consequently acts freely on \(F\). The quotient is an actual \(P\)-space, with a fiberwise equivalence
+\begin{equation}\label{eq:quotient}
+                            F//E\simeq (F/H)//P
+                            \quad\text{over }BP
+\end{equation}
+induced by the quotient map: on fibers \(F//H\to F/H\) is an equivalence for the free proper action. The finite equivariant linear arrangement construction used above for \(E\) descends through the free \(H\)-action to give a finite \(P\)-CW model of \(F/H\).
+
+The quotient \(F/H\) has fundamental group \(H\) because \(F\) is simply connected. It is also simple: each deck transformation on \(F\) is homotopic to the identity by a path of common scalar multiplications in \(S^1\). The arrangement complement is preserved along this path, and thus the induced action on higher homotopy groups, with base points transported along the scalar path, is trivial. Consequently the \(p\)-completion of \(F/H\) is well behaved (connected nilpotent of finite type). Alternatively the mod-\(p\) fiber lemma for the finite \(p\)-group fundamental group gives the needed mod-\(p\) comparison. In either formulation completion of \eqref{eq:quotient} over \(BP\) has fiber \((F/H)^\wedge_p\).
+
+By Lemma~\ref{lem:comp} with \(Y=BP\), condition (1) of Theorem~\ref{thm:constant} yields a homotopy fixed point of the completed \(P\)-space \(F/H\). Apply the generalized Sullivan theorem \emph{a second time}, now to the finite \(P\)-CW model of the quotient. In the same unbased form of \cite{Carlsson,DMN,May} it gives
+\begin{equation}\label{eq:sullivanquot}
+                 ((F/H)^P)^\wedge_p\simeq
+                             ((F/H)^\wedge_p)^{hP}.
+\end{equation}
+There is no connectedness or nilpotence assumption on the genuine fixed locus in this theorem. If a based version is used, add a separate invariant basepoint and then discard the component of its constant map; the other components give the unbased statement. In particular the empty/nonempty distinction for fixed points is retained. The equivalence is tested on the actual quotient's finite equivariant model, so (1) implies (4).
+
+For a fixed class \([f]\in(F/H)^P\), there is a unique element \(e_q\in E\) over each \(q\in P\) that fixes the actual \(f\). Start with any lift and correct it by an element of \(H\); the latter is unique by freeness. The uniqueness implies \(e_qe_{q'}=e_{qq'}\), which gives a group section \(P\to E\). Via \(N=E\times_PG\), the homomorphism \(g\mapsto(e_{\bar g},g)\) projects to an actual representation \(R:G\to K\). On \(C\), the \(E\)-coordinate is the identity, so the lift of \(c\) is exactly \((c,\rho(c))\). The configuration \(f\) is fixed by every \((g,R(g))\), which is precisely a \(G\)-equivariant injection into the representation space of \(R\). This proves (4) implies (3). The constant configuration and its representation give a genuine separator, which in turn gives an ordinary separator by evaluation. This completes the proof.
+
+An elementary positive boundary is worth noting. For odd \(p\), if \(C\) is abelian and \(\Lambda\) is a single regular retained orbit, the stabilizer of the distinguished label is a complement \(S\), with \(G=C\rtimes S\). Every faithful invariant determinant-one retained type, even reducible, admits a constant separator. In its character weight decomposition, multiplicities are constant on \(S\)-orbits. Identify multiplicity coordinate bases along each orbit, and extend the representation by the resulting permutation action of \(S\). These permutations have determinant one because \(S\) has odd order; the restriction to \(C\) already has determinant one. Taking a common prescribed nonzero coordinate vector in each active weight space gives an \(S\)-fixed vector with trivial \(C\)-stabilizer, since the intersection of the active character kernels is trivial. Its orbit is the literal constant configuration. This elementary split construction is why the noncommutative example below starts with a Heisenberg kernel.
+
+\section{A split Heisenberg extension without constant separation}
+
+Write the group of Theorem~\ref{thm:euler} explicitly as
+\[
+ C=\langle x,y,z:x^p=y^p=z^p=1,\ z\text{ central},\ [x,y]=z\rangle .
+\]
+In \eqref{eq:rho} the matrices have determinant one since \(p\) is odd, and their commutator is precisely \(\zeta I\). The representation is irreducible (the shift acts transitively on the distinct clock eigenspaces) and faithful (a clock-shift word with central factor is the identity only when all exponents vanish). The same assertions hold for any primitive nontrivial central character, replacing the clock phase accordingly.
+
+In the label action, \(C\) acts by left translations on itself and \(s\) by \(\operatorname{Ad}_x\). The label \(1_C\) has stabilizer \(S\). The prescribed flat extension
+\begin{equation}\label{eq:R}
+                     R|_C=\rho,\qquad R(s)=\rho(x)
+\end{equation}
+is a homomorphism into \(\SU(p)\) since \(x^p=1\) and the intertwining action is correct. Every extending representation instead has \(R(s)=t\rho(x)\) for some \(t\in\mu_p\) by Schur's lemma. An \(S\)-fixed vector must lie in a clock eigenline \(L_j=\C e_j\). Every such vector is fixed by the nonidentity element \(xz^{-j}\) of \(C\); it cannot supply a free retained orbit. Thus no extending representation at this type admits a constant configuration. This is not a Schur multiplier or determinant-extension obstruction.
+
+For a single regular retained orbit the configuration space of equivariant maps is determined by the vector at \(1_C\), so
+\[
+                 F=V\setminus\bigcup_{1\ne c\in C}V^c .
+\]
+There are vectors with free \(C\)-orbit, since the excluded subspaces are proper. The full centralizer at this type is \(H=\mu_p\); there is no additional connected centralizer choice. The actual flat extension \eqref{eq:R} splits the transporter \(E=H\times P\) (scalar centralizers commute with the extension). Its action on the vector at \(1_C\) is
+\begin{equation}\label{eq:action}
+                       (t,s^j)\,v=t\rho(x)^jv .
+\end{equation}
+Because this vector cannot lie on any clock eigenline, no class in \(F/H\) is fixed by \(s\). The \(P\)-action is free, as \(P\) has prime order. Theorem~\ref{thm:constant} excludes both ordinary and genuine separation of this type on the entire \(BG\), despite existence of \eqref{eq:R}. The next two sections determine the first obstruction on finite bases and show it is sharp for continuous separation in that range.
+
+\section{The scalar-independent integral obstruction}
+
+Consider the full genuine target \(F//(H\times P)\), not just the splitting \eqref{eq:R}; the latter would constrain the allowed scalar choice. Let \(v\in H^2(BE;\Z)\) denote the scalar character of \(H=\mu_p\), and use \(u\) also for the pullback of the quotient character. Both have order \(p\). The variable denoting a vector in \eqref{eq:action} will no longer be used in this cohomology calculation.
+
+Every deleted clock line \(L_j\) is \(E\)-invariant. Projection to the quotient by that line gives an equivariant map \(F\to(V/L_j)\setminus\{0\}\). Consequently the associated complex quotient bundle of rank \(p-1\) has a nowhere-zero section on pullback to \(F//E\). Its Euler class, equal to the top Chern class, is
+\begin{equation}\label{eq:ej}
+                       e_j=\prod_{k\in\F_p,\ k\ne j}(v+ku)
+                           \in H^{2p-2}(BE;\Z).
+\end{equation}
+All these classes vanish on pullback to the actual strict target. Over \(\F_p\), the identity
+\[
+ \prod_{k\in\F_p}(V+kU)=V^p-VU^{p-1}
+\]
+gives, by differentiation with respect to the formal variable \(V\),
+\[
+              \sum_{j\in\F_p}\ \prod_{k\ne j}(V+kU)=-U^{p-1}.
+\]
+Evaluation on \(v,u\) is an \emph{integral} identity in the indicated positive degree: every evaluated monomial is killed by \(p\), and coefficient congruence suffices for exact equality. Thus
+\begin{equation}\label{eq:sum}
+                                \sum_j e_j=-u^{p-1}.
+\end{equation}
+The sum eliminates the whole scalar parameter and proves that the genuine target kills \(u^{p-1}\). In the ideal-valued index framework \cite[Definition~2.1, pp.~74--75]{FH}, this is an elementary simultaneous collision computation; no individual deleted clock line alone gives the scalar-independent conclusion.
+
+It is important that the same obstruction applies to arbitrary ordinary separators, including on bases with higher \(p\)-power torsion. By Lemma~\ref{lem:comp} an ordinary separator gives a section of the completed genuine target over the same \(\lambda\). The natural map
+\[
+                    F//E\longrightarrow (F//E)_{p/BP}
+\]
+over \(BP\) is a mod-\(p\) homology equivalence: this follows from the mod-\(p\) fiber lemma and the Serre comparison, using the simply connected finite-type \(F\), finite \(p\)-group \(E\), and finite \(p\)-group \(P\). Exact coefficient sequences therefore give isomorphisms with \(\Z/p^a\) coefficients for each \(a\ge1\), by induction. These cohomology groups are finite in each degree on \(F//E\) by the Serre spectral sequence, hence also on the completed space. On either side the previous-degree systems have vanishing \(\lim^1\); the Milnor coefficient sequence gives the comparison isomorphism with \(\Z_p\)-coefficients, where \(\Z_p\) denotes the \(p\)-adic integers, not the group of order \(p\).
+
+The comparison respects \(BP\), whose classifying space is already \(p\)-complete. Hence \(u^{p-1}\) with \(\Z_p\)-coefficients is zero on the completed target as well. The completed section pulls it to zero in \(H^{2p-2}(Y;\Z_p)\). Because \(Y\) is finite, the finite cellular cochain complex with integral coefficients tensors with the flat \(\Z\)-module \(\Z_p\) to compute this group. Each integral cohomology group is finitely generated, and its entire \(p\)-primary torsion subgroup injects on tensoring. Since \(p u_Y=0\), this proves \eqref{eq:condition} integrally, even if the integral group of the base contains \(p^2\)-torsion or larger \(p\)-power torsion. In particular the ordinary necessity is not inferred from a mod-\(p\) reduction alone.
+
+\section{The actual first obstruction on the fixed flat bundle}
+
+We now prove sufficiency through dimension \(2p-2\). Every noncentral \(c=x^a y^b z^h\) has order \(p\) and all \(p\) distinct eigenvalues. Indeed its nontrivial powers are noncentral clock-shift words of trace zero: a nontrivial shift has no diagonal, while a nontrivial pure clock has zero trace by summing all distinct roots. Fourier inversion of the traces shows that each \(p\)-th root occurs once. Thus its fixed space is a complex line. Nontrivial central elements fix only zero. The arrangement consists precisely of the \(p(p+1)\) distinct eigenlines of the \(p+1\) commuting directional systems of \(C/\langle z\rangle=\F_p^2\): multiplying by central powers accounts for all eigenlines of each direction. Different directions share no eigenline because their commutator is a nontrivial scalar, impossible for two operators on a common one-dimensional invariant subspace. These are the classical prime-dimensional Heisenberg eigenbases (see \cite[Section~2, Theorem~2.3]{MUB}); we only use the stated elementary spectral calculation. The \(p\) clock lines are invariant under \(P\) in \eqref{eq:action}; every other line is in a free \(P\)-orbit, since a line invariant under the clock matrix with distinct spectrum must be one of its eigenlines.
+
+Each deleted line has complex codimension \(p-1\). By general position \(F\) is \((2p-4)\)-connected. Its first homotopy group is the free meridian lattice
+\begin{equation}\label{eq:meridians}
+              M=\pi_{2p-3}F\cong H_{2p-3}(F;\Z)
+                         \cong\bigoplus_{L}\Z[L].
+\end{equation}
+For this arrangement radial retraction to the complement of the disjoint circle links of the lines in \(S^{2p-1}\) and Alexander duality give the asserted homology; oriented small normal spheres around nonzero points of the lines give the meridians. Hurewicz gives the first isomorphism. Complex normal orientations are preserved, so the action of \(E\) on these meridians is by permutations, without signs. The equivariant arrangement formula in \cite[Theorem~2.1]{BLZ} gives a general context for such computations.
+
+Regard \(F//E\) now as a fibration over \(BE\), with first obstruction to a section
+\[
+                         o\in H^{2p-2}(BE;M).
+\]
+For an \(E\)-orbit of lines choose a representative \(L\), whose stabilizer in \(E\) is \(E_L\). By Shapiro, the obstruction coordinate corresponding to its induced meridian module belongs to \(H^{2p-2}(BE_L;\Z)\). That coordinate is the Euler class of \(V/L\) over \(BE_L\). To see this with the integral normalization, use the \(E_L\)-equivariant projection \(F\to(V/L)\setminus0\). On the first homotopy group the projection has degree \(+1\) on the \(L\)-meridian, by the complex normal orientation, and kills the meridians of all other lines (their small normal spheres away from \(L\) bound in \(V\setminus L\)). The projection therefore induces exactly the evaluation map to the \(L\)-coordinate. Naturality of the first obstruction proves the Euler assertion. The Shapiro coordinate is restriction followed by evaluation at the chosen orbit representative; there is no multiplication by the orbit size.
+
+Pull this universal obstruction back along \(BP\to BE\) supplied by the actual splitting \eqref{eq:R}. For the clock lines it gives the classes \(e_j(0,u)\) in constant-coefficient summands. These vanish if \(j\ne0\), since one factor is zero. For \(j=0\) the class is \((p-1)!\,u^{p-1}=-u^{p-1}\), since the cohomology group has order \(p\). For all other lines \(E_L=H\). Their induced permutation summands on restriction to \(P\) are copies of \(\operatorname{Ind}_1^P\Z\), with zero positive-degree cohomology on \(BP\) by Shapiro. Thus these obstruction coordinates vanish \emph{on the universal base \(BP\) itself}, before pulling back to \(Y\); no vanishing of the corresponding local-coefficient cohomology of arbitrary \(Y\) is assumed.
+
+If \eqref{eq:condition} holds, pullback of this obstruction along \(\lambda:Y\to BP\) is zero. The designated underlying bundle lift \(Y\to BE\) is precisely the one arising from \eqref{eq:R}. Since the fiber is \((2p-4)\)-connected, a base of dimension at most \(2p-2\) has no higher obstruction. The actual lift to \(F//E\) therefore exists: the separator is continuous on the specified genuine flat bundle, and its ordinary image also uses the associated flat bundle. This proves part (3) of Theorem~\ref{thm:euler}.
+
+For a finite bar skeleton, \(u^{p-1}\) vanishes below dimension \(2p-2\), and its restriction is nonzero at and above that dimension. Indeed \(H^{2p-2}(BP;\Z)=\Z/p\) is generated by \(u^{p-1}\), and restriction in degree \(n\) to the \(n\)-skeleton is injective by the relative cellular complex. The bounds in part (4) now follow exactly. All three continuous existence notions agree in the first-obstruction range, even though none can be supplied by a constant equivariant injection of this retained type.
+
+For comparison, there is a coarser elementary obstruction in high degrees: \(P\) acts freely on \(F/H\), so its Borel quotient has finite-dimensional homotopy type. Pullback from \(BP\) must vanish in sufficiently high mod-\(p\) degrees. The completed fiber comparison makes the same obstruction valid for ordinary separation; \eqref{eq:sum} strengthens this to the actual first degree and to the integral condition.
+
+\section{A finite base on which modular detection loses the obstruction}\label{sec:torsion}
+
+Let \(n=2p-2\), and form the homotopy pullback
+\[
+                 BP\xrightarrow{u^{p-1}}K(\Z,n)
+                              \xleftarrow{[p]}K(\Z,n).
+\]
+Denote it by \(J\), with projection \(\pi:J\to BP\), and let \(w\in H^n(J;\Z)\) be the degree-\(n\) class from the second projection. By construction
+\begin{equation}\label{eq:pw}
+                              \pi^*(u^{p-1})=p w .
+\end{equation}
+The class on the left has zero mod-\(p\) reduction. The fiber of \(\pi\) is \(K(\Z/p,n-1)\), whose integral cohomology vanishes for \(0<b<n\): it is \((n-2)\)-connected, and its first homology \(\Z/p\) has no nonzero homomorphism to \(\Z\). Thus no differential in the integral Serre spectral sequence can enter \((n,0)\), and none can leave the base row. The nonzero order-\(p\) class \(u^{p-1}\) therefore has nonzero order-\(p\) pullback by the base edge. Equation \eqref{eq:pw} implies that \(w\) has exact order \(p^2\).
+
+The space \(J\) has a finite-type CW model, using the above fibration over a bar model for \(BP\) with finite-type Eilenberg--Mac Lane fiber (one may use degreewise finite models for the finite abelian group in that fiber). Take \(Y\) to be its finite \(n\)-skeleton. Restriction from \(J\) in degree \(n\) is injective by the relative cellular complex. Thus for \(\lambda=\pi|_Y\), relation \eqref{eq:pw} persists with the left side nonzero of order \(p\), and \(w|_Y\) of order \(p^2\). Yet \(u_Y^{p-1}\) reduces to zero modulo \(p\). This is a genuine finite base with no separator of the specified ordinary or genuine type by Theorem~\ref{thm:euler}. We have not asserted the disappearance of all mod-\(p\) obstructions; specifically the mod-\(p\) reduction of the simultaneous Euler sum \eqref{eq:sum} fails to detect its integral obstruction.
+
+The examples concern one prespecified retained representation and a fixed group and regular retained label action. The proof separates representation extension from actual collision avoidance, and treats the completion input only as a necessary ordinary condition. It neither assumes an integral promotion of arbitrary completed configurations nor extrapolates the all-\(BP\) constant criterion to reducible types or the first-obstruction sufficiency to arbitrary higher-dimensional bases.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt plus 1pt minus 1pt}
+\bibitem{MUB}
+S. Bandyopadhyay, P.~O. Boykin, V. Roychowdhury and F. Vatan,
+A new proof for the existence of mutually unbiased bases,
+\href{https://arxiv.org/pdf/quant-ph/0103162v3#page=6}{arXiv:quant-ph/0103162v3},
+Section~2, Theorem~2.3, p.~6.
+\bibitem{BLZ}
+P.~V.~M. Blagojevi\'c, W. L\"uck and G.~M. Ziegler,
+Equivariant topology of configuration spaces,
+\emph{J. Topol.} \textbf{8} (2015), 414--456.
+\href{https://doi.org/10.1112/jtopol/jtv002}{DOI};
+\href{https://www.math.uni-bonn.de/people/lueck/data/1207.2852v3.pdf#page=5}{author version arXiv:1207.2852v3}, Theorem~2.1 and Section~6.
+\bibitem{BK}
+A.~K. Bousfield and D.~M. Kan,
+\emph{Homotopy Limits, Completions and Localizations},
+Lecture Notes in Mathematics 304, Springer, 1972,
+Ch.~II Theorem~5.1, p.~62.
+\href{https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/bk-yellow.pdf#page=67}{Original text}.
+\bibitem{BrotoKitchloo}
+C. Broto and N. Kitchloo,
+Classifying spaces of Kac--Moody groups,
+\emph{Math. Z.} \textbf{240} (2002), 621--649,
+Proposition~7.5, pp.~646--647.
+\href{https://math.jhu.edu/~nitu/papers/fulltext-2.pdf#page=26}{Author's text}.
+\bibitem{Carlsson}
+G. Carlsson,
+Equivariant stable homotopy and Sullivan's conjecture,
+\emph{Invent. Math.} \textbf{103} (1991), 497--525,
+Theorem~B(c), p.~498, and Theorem~VI.1, pp.~516--517.
+\href{https://doi.org/10.1007/BF01239524}{DOI}.
+\bibitem{DMN}
+W.~G. Dwyer, H.~R. Miller and J.~A. Neisendorfer,
+Fibrewise completion and unstable Adams spectral sequences,
+\emph{Israel J. Math.} \textbf{66} (1989), 160--178,
+Proposition~3.5, pp.~167--168.
+\href{https://math.mit.edu/~hrm/papers/dwyer-miller-neisendorfer-fiberwise-completion.pdf#page=8}{Author's text}.
+\bibitem{FH}
+E. Fadell and S. Husseini,
+An ideal-valued cohomological index theory with applications to Borsuk--Ulam and Bourgin--Yang theorems,
+\emph{Ergodic Theory Dynam. Systems} \textbf{8} (1988), 73--85,
+Definition~2.1, pp.~74--75.
+\href{https://doi.org/10.1017/S0143385700009342}{DOI}.
+\bibitem{May}
+J.~P. May et al.,
+\emph{Equivariant Homotopy and Cohomology Theory},
+CBMS Regional Conference Series in Mathematics 91,
+American Mathematical Society, 1996,
+Ch.~VII Lemma~3.7, pp.~77--78, and Ch.~VIII Theorem~1.2, pp.~80--81.
+\href{https://doi.org/10.1090/cbms/091}{DOI};
+\href{https://ncatlab.org/nlab/files/MayEtAlEquivariant96.pdf#page=89}{text}.
+\bibitem{CompletedDihedral}
+\emph{Completed configuration comparison and dihedral separation gaps},
+AI-generated companion manuscript, January 1, 2027, Theorem~1.
+\end{thebibliography}
+\end{document}
+

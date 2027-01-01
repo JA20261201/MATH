@@ -14,6 +14,10 @@
 
 ### 已复核 · Checked
 
+- [表示延拓后的整系数分离障碍 / Collision Euler obstructions](publications/2027-01-01/geometry/CollisionEulerSeparation.pdf)：对文中固定忠实不可约类型的奇素数 Heisenberg 群例子，有限基底上的分离必有整系数类 u^(p−1) 为零；维数不超过 2p−2 时此条件也充分。一个有限例子说明只将该类模 p 化会漏掉障碍。AI 生成并经独立 AI 复核，未经人类同行评议。
+
+- [普通分离与等变分离的二面体群例子 / Dihedral separation](publications/2027-01-01/geometry/CompletedDihedralSeparation.pdf)：对文中的有限 p 群扩张、忠实且共轭相容的核表示及核自由作用的标签，建立配置空间的逐纤维完成化比较。再固定八阶二面体群与四个标签，只改变四维基底的胞腔附着，得到普通、真正等变、平坦三种行列式一分离秩的三组结果：(2,2,3)、(2,3,3)、(3,3,3)。第二组说明，丛本身有相同秩的等变选择，并不保证分离截面也能这样选择。
+
 - [平坦球丛的局部截面为何不能拼接 / Local sphere sections](publications/2027-01-01/geometry/QuadraticLocalSphereSections.pdf)：前稿的纤维有理同伦型假设不能直接删去。用固定的克莱因四元群旋转作用构造平坦二球面丛，在有限四维 CW 复形上，逐素数做纤维完成后均有截面，有理化后也有截面，原丛却没有截面。关键在于二进截面与有理截面无法在共同的有理化空间中相容，并非相容数据的拼接失效。
 
 - [有限单值下的整体提升 / Finite monodromy lifting](publications/2027-01-01/geometry/FiniteMonodromyLifting.pdf)：对纤维单连通、有限型且有理同伦型为有限个 Eilenberg–Mac Lane 空间之积的文中纤维化，有限 CW 基底上的提升存在性只需逐一检验有限群阶的素因子。应用于有限 p 群扩张时，指定秩及满足共轭相容条件的核表示后，Borel 空间上存在普通 U(r) 或 SU(r) 丛，等价于覆盖上存在相同类型的等变丛。球面基底上的秩二反例说明这并不逐个匹配同构类。
@@ -254,8 +258,6 @@
 - [四次环复验证书](publications/2026-12-31/quartic-parity-certificates/README.md)：补齐两篇张量稿的五个 Python 文件和三项入口的复验记录。前一批稿件见 [2026-12-31](publications/2026-12-31/README.md)。
 
 ### 复核中 · In review
-
-- 配置分离：保留核表示的完成化比较已通过两路 AI 数学初审。正在核验一个四维基底上的二面体群例子，检查普通分离与等变分离所需的秩是否确实不同。
 
 - 数域上的表示比较：正检验带标记的 Hodge 条件能否从各构件的系数下降推进到群的局部内型，并区分局部判据和整体拼接所需的额外条件。
 
