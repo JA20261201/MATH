@@ -62,6 +62,10 @@
 
 ## Lean 形式化 · Selected formal proofs
 
+**[第十六批：棱柱同伦与模型比较 / Homogeneous prism comparison](verification/lean-16/README.md)** · [Lean](verification/lean-16/Prism.lean) · [有限复算](verification/lean-16/check_prism.py) · [清单](verification/lean-16/manifest.json)
+
+[有限覆盖分离](https://hexagonmath.org/2701.00270v1)：在全体顶点元组的齐次等变模型上证明投影与截面诱导互逆的正次数上同调映射。与补群作用及转移的完整对接尚未形式化。
+
 **[第十五批：商群上的限制和转移 / Transfer on cohomology quotients](verification/lean-15/README.md)** · [Lean](verification/lean-15/OnClasses.lean) · [有限复算](verification/lean-15/check_on_classes.py) · [清单](verification/lean-15/manifest.json)
 
 [有限覆盖分离](https://hexagonmath.org/2701.00270v1)：在共同顶点集上的齐次等变模型中直接定义两张商群映射，证明复合公式。未形式化整个拓扑拼接。

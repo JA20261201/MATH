@@ -10,6 +10,8 @@
 
 ### 已复核 · Checked
 
+- [棱柱同伦与模型比较 / Homogeneous prism comparison](publications/2027-01-02/verification/lean-16/README.md)：在齐次等变模型中用显式棱柱算子证明不同截面诱导相同的正次数上同调映射，且与投影拉回互逆。补验 [Hexagon 2701.00270v1](https://hexagonmath.org/2701.00270v1) 所用的模型比较，新增 24 个 Lean 目标，附四组非零上同调比较。非全文形式化，未经人类同行评审。
+
 - [商群上的限制和转移 / Transfer on cohomology quotients](publications/2027-01-02/verification/lean-15/README.md)：在同一个齐次上链模型中，证明转移和限制不依赖代表元，并在实际商群上核对两条复合公式。附五组有限复算，包括特征 2 下作用求和不等于乘以指数的例子。对应 [Hexagon 2701.00270v1](https://hexagonmath.org/2701.00270v1) 的部分步骤，非全文形式化，未经人类同行评审。
 
 - [从余循环构造商群 / Homogeneous cohomology quotient](publications/2027-01-02/verification/lean-14/README.md)：补验 [Hexagon 2701.00270v1](https://hexagonmath.org/2701.00270v1) 正次数的代数步骤。由交错微分构造商群，证明投影满射且核恰为余边界，再推出轨道长度湮灭公式。Lean 新增 26 个目标，24 个有限商空间复算中 12 个非零。非全文形式化，未经人类同行评审。
