@@ -84,6 +84,7 @@ These are working manuscripts, not journal publications. Read the hypotheses in 
 | [权重二上同调中的联合检验](monodromy/fixed-weight-certificate-places.pdf) | Weight-two certificates · [TeX](monodromy/fixed-weight-certificate-places.tex) | 9 | 每个例子由同一代数对应从一个阿贝尔簇的二次上同调中选出；允许基域和系数域变化。 |
 | [符号环面上的两处判据](monodromy/sign-orbit-certificates.pdf) | Reciprocal sign orbits · [TeX](monodromy/sign-orbit-certificates.tex) | 10 | 指定权重二环面类中无四元符号关系时，有限证书存在便至多需要两处。六维例子达到上界。 |
 | [自乘积的完整有限位极点与四项缺陷](monodromy/complete-tate-pole-defects.pdf) | Complete finite pole defects · [TeX](monodromy/complete-tate-pole-defects.tex) | 8 | 在指定的好位互反假设下，同时记录整体半单性、圈类和坏位单值算子的缺陷。 |
+| [哪些有限群能区分数域？](monodromy/quotient-tests.pdf) | Quotient tests · [TeX](monodromy/quotient-tests.tex) | 7 | 固定嵌入数检验的完整分类。所有对象可共用一个对称群正规闭包；第 4 节给出 L 函数解释。 |
 | [全部模数的首次区分长度分类](monodromy/divisor-profiles.pdf) | Divisor profiles · [TeX](monodromy/divisor-profiles.tex) | 9 | 任意有限族的两两门槛可同时实现；定理 1 和定理 4 给出完整分类。 |
 | [两个素数的深层联合差异](monodromy/two-depth-entanglements.pdf) | Two congruence depths · [TeX](monodromy/two-depth-entanglements.tex) | 8 | 固定有理曲线对，分别提高两个奇素数的幂次；另给出双陪集判据。 |
 | [任意指定素数组合的区分门槛](monodromy/support-universality.pdf) | Support universality · [TeX](monodromy/support-universality.tex) | 9 | 任意有限素数集，包含 2。所有满足单调性和空集条件的门槛表均可实现。 |

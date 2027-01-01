@@ -1,0 +1,530 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1.08in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\setlength{\emergencystretch}{2em}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\mult}{mult}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\GSp}{\mathrm{GSp}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Sur}{\twoheadrightarrow}
+\newcommand{\gen}{\operatorname{gen}}
+\newcommand{\SpecQ}{\mathcal D}
+\title{Which finite groups distinguish number fields?\\
+Quotient tests and simultaneous realization}
+\author{}\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let a finite group test two number fields by mapping to their
+common Galois closure group and counting fixed embeddings. We
+characterize all possible sets of distinguishing groups. They
+are precisely the finite unions of classes defined by admitting
+a specified nontrivial quotient. For finite families the only
+additional compatibility is transitivity of indistinguishability
+for each test group. The fields may be taken totally real, with
+a single symmetric normal closure, and locally isomorphic whenever their
+cyclic tests agree. We also realize monotone diagrams by fields
+ordered by inclusion. An application prescribes the first number
+of generators needed to distinguish fields, simultaneously with
+its prime-specific refinements. The construction uses the top
+Burnside idempotent, the Beaulieu permutation construction and
+squarefree discriminants.
+\end{abstract}
+\noindent{\small\itshape AI-led research draft; not human peer reviewed.}
+
+\section{The test and the classification}
+
+Let $K_1,\ldots,K_r$ be number fields of the same degree over
+$\Q$ inside a fixed algebraic closure. Put $L$ equal to the
+compositum of their normal closures and $G=\Gal(L/\Q)$.
+On $\Omega_i=\Hom_{\Q}(K_i,L)$ use the action by postcomposition.
+For a finite group $U$ compare the functions
+\[
+      \Hom(U,G)\longrightarrow\Z_{\ge0},\qquad
+      \alpha\longmapsto|\Omega_i^{\alpha(U)}|.
+\]
+The same homomorphism is used on both sides. Write
+$U\in\SpecQ_{ij}$ if these functions differ. Equivalently there
+is a subfield $T\subseteq L$ for which
+\[
+ U\Sur\Gal(L/T),\qquad
+ |\Hom_{\Q}(K_i,T)|\ne|\Hom_{\Q}(K_j,T)|.
+ \tag{1}
+\]
+This is an existence test, not a sum over all homomorphisms.
+The group in (1) need not be normal in $G$. The choice of $L$
+is part of the convention: a map from a specified $U$ to a quotient
+need not lift. In particular one should not silently replace a
+family closure by a smaller pair closure. In our realizations
+each individual field already has normal closure $L$.
+
+For a nontrivial finite group $D$ let
+$\mathcal C(D)=\{U:U\Sur D\}$, working up to abstract isomorphism.
+A finite union of such classes may be empty.
+
+\begin{theorem}\label{main}
+For $r\ge2$, an array of classes $\SpecQ_{ij}$ occurs if and only if:
+\begin{enumerate}
+\item it is symmetric with empty diagonal and every entry is a
+finite union of $\mathcal C(D)$ as above;
+\item for every $U$, the relation $i\sim_U j$ given by
+$U\notin\SpecQ_{ij}$ is transitive.
+\end{enumerate}
+The fields can be chosen totally real, of equal degree, with the
+same normal closure, whose Galois group can be a single
+symmetric group. In this realization, for each pair the
+following are equivalent:
+\begin{enumerate}
+\item[(a)] no cyclic group distinguishes the pair;
+\item[(b)] their Dedekind zeta functions agree;
+\item[(c)] $K_i\otimes_{\Q}\Q_v\simeq K_j\otimes_{\Q}\Q_v$
+as algebras for every place $v$ of $\Q$.
+\end{enumerate}
+\end{theorem}
+
+For a pair, the minimal quotient types are canonical: discard any
+$D$ admitting a proper quotient already on the list. Indeed a
+minimal test in the quotient order must itself be the image of
+a distinguishing homomorphism. For example one can arrange that
+a test succeeds exactly when $U$ maps onto $A_5$ or onto
+$(C_2)^4$. No cyclic test then succeeds, and even at the ramified
+primes the local algebras can be made isomorphic. The assertion
+about (c) is a feature of the construction, not an implication of
+arithmetic equivalence in general.
+
+\paragraph{Precedents.}
+Fixed-point counts, or marks, are classical. In particular
+Sutherland \cite[(2.1), Propositions~2.2 and 2.6]{Suth} compares
+them on subgroup-closed classes and relates them to subgroup
+counts and permutation representations. His Proposition~3.1 and
+Definition~3.5 treat two especially relevant classes: groups
+cyclic modulo a prime and solvable groups. We use these results
+rather than introducing a new equivalence in their place.
+Our elementary block uses the Gluck--Yoshida formula
+\cite{Gluck,Bouc} and Beaulieu's passage to transitive symmetric
+group sets as studied by Webster \cite[Section~4]{Web}.
+In particular, compare his Theorem~2.3, Remark~1 and
+Theorem~4.1 for the construction and counting argument behind
+Lemma~\ref{block}; our single quotient test makes their
+proper-subgroup mechanism explicit. His Theorems~5.1--5.4 already give transitive examples
+with linear equivalence properties, including a prescribed
+finite set of exceptional characteristics. The issue here is
+to control the \emph{entire} list of distinguishing quotient
+types, simultaneously across a family, while retaining control
+at the ramified places. We make no priority claim for the
+ingredients.
+
+\section{One quotient type}
+
+For $H\le G$ put $m_H(J)=|(G/H)^J|$. We first construct a pair
+for which the marks differ at just two conjugacy classes of
+subgroups of the ambient group.
+
+\begin{lemma}\label{block}
+For every finite $D\ne1$ there are two embeddings
+$\iota_+,\iota_-:D\hookrightarrow S_n$, $n\ge 5$, with
+images $H_+,H_-$, such that:
+\begin{enumerate}
+\item both images have trivial core and contain no transposition;
+\item $m_{H_+}(J)\ne m_{H_-}(J)$ precisely when $J$ is conjugate
+to $H_+$ or $H_-$ in $S_n$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Use the subgroup lattice of $D$ with its M\"obius function $\mu$.
+Separate positive and negative terms of
+\[
+          \sum_{A\le D}|A|\mu(A,D)[D/A].
+\]
+The sum is over all subgroups, not conjugacy classes. For
+$R\le D$ its mark is
+\[
+ \sum_{x\in D}\ \sum_{x^{-1}Rx\le A\le D}\mu(A,D)
+       = |D|\,\mathbf1_{R=D}.
+\]
+Indeed, counting fixed cosets of $A$ divides the corresponding
+element count by $|A|$. In particular the sets have the same
+size and restrict isomorphically to every proper subgroup.
+Here we use injectivity of marks: by descending subgroup order,
+the mark at a stabilizer counts the remaining orbits of that
+type with nonzero diagonal coefficient equal to its normalizer
+index, after larger stabilizers are removed.
+
+Adjoin three regular $D$-orbits to both sides, obtaining faithful
+sets of size $n$. Each nonidentity element moves at least six
+letters, so neither image has a transposition or a three-cycle.
+The cores are trivial since every nontrivial normal subgroup
+of $S_n$ contains $A_n$ for $n\ge5$. The images cannot be
+conjugate, since the numbers of fixed letters for their entire
+groups differ, even allowing an automorphism of $D$.
+
+For any $J\le S_n$ and $H\le S_n$ use
+\[
+    m_H(J)=\frac{|N_{S_n}(J)|}{|H|}
+          \#\{J'\le H:J'\text{ is conjugate to }J\text{ in }S_n\}.
+    \tag{2}
+\]
+This follows by counting conjugating elements. For $|J|<|D|$,
+matching the two images of each proper subgroup of $D$ preserves
+its ambient conjugacy class by the restriction isomorphisms.
+Thus (2) agrees. For $|J|>|D|$ both marks vanish. At equality
+of orders the only possibilities for a nonzero mark are the
+two distinct classes stated in the lemma.
+\end{proof}
+
+Consequently a homomorphism from $U$ can separate the two
+coset sets exactly when $U\Sur D$. This works for nonabelian
+$D$ as well: the argument never treats a subgroup as normal
+when computing its mark.
+
+\section{One symmetric group and the ramified places}
+
+\begin{lemma}\label{reflect}
+For every finite group $G$ there is an embedding $\rho:G\to S_N$
+with no transposition in its image that reflects conjugacy of
+subgroups. For $H,J\le G$ one has
+\[
+ |(S_N/\rho(H))^{\rho(J)}|
+       =\frac{|N_{S_N}(\rho(J))|}{|N_G(J)|}\,m_H(J).
+ \tag{3}
+\]
+Every $\rho(H)$ has trivial core in $S_N$.
+\end{lemma}
+\begin{proof}
+Take one $G/A_k$ for every conjugacy class of subgroups,
+numbering from $k=0$. For an integer $b>|G|$ use $b^k$ copies
+of $G/A_k$ in a disjoint union, then take six copies of this
+whole action. It is faithful by the regular orbit. Equality
+of fixed-letter counts, after division by six, gives equality
+of all the marks $|(G/A_k)^J|$ by uniqueness of base-$b$
+digits. These distinguish subgroup classes: using the two
+subgroups themselves as stabilizers gives containment up to
+conjugacy in both directions. This proves reflection. The six
+copies exclude transpositions and three-cycles, so the core is
+trivial as before. Equation (3) follows from (2) because the
+number of subgroups of $H$ conjugate to $J$ is unchanged on
+passing to the new ambient group.
+\end{proof}
+
+In particular any collection of stabilizers in $G$ can be
+transported at once, preserving the quotient tests. Indeed every
+subgroup of $S_N$ not conjugate into $\rho(G)$ has all marks
+zero, and a map into a conjugate of $\rho(G)$ transports back by
+conjugation and the inverse isomorphism. The positive scale in
+(3) is independent of $H$. This argument does not require
+lifting any homomorphism through a quotient.
+
+\begin{lemma}\label{real}
+The transported subgroups can be realized as stabilizers of
+totally real fields over $\Q$, each with the same $S_N$ normal
+closure. For each pair, equality of cyclic marks already implies
+local isomorphism at every place in this realization.
+\end{lemma}
+\begin{proof}
+By Kedlaya \cite[Theorem~1.1 and Corollary~1.3]{Ked}, choose
+a totally real degree-$N$ field of odd squarefree discriminant
+with normal closure group $S_N$ in the natural action. Take
+fixed fields of the transported subgroups in this closure.
+The closure is totally real, and by the core assertion of
+Lemma~\ref{reflect} it is the normal closure of each fixed field.
+
+At a ramified prime the inertia group in the natural action is
+generated by one transposition (see also \cite[Section~3.1]{Kon}).
+Indeed the local discriminant
+exponent is the sum of residue degrees times different exponents;
+each different exponent is at least the ramification index minus
+one. A sum of one forces a single ramified factor with $e=2$
+and residue degree one, and all other factors unramified.
+Inertia in the normal closure therefore fixes all letters
+except those of this quadratic factor, on which it acts
+nontrivially. This refers to the degree-$N$ field used to
+obtain $S_N$, not to the generally much larger fixed fields
+of the transported subgroups.
+
+Let $P$ be a decomposition group. Its quotient by inertia is
+cyclic. Every noncyclic subgroup of $P$ therefore meets inertia
+nontrivially and contains the transposition. Such a subgroup
+has zero marks on all transported coset sets by
+Lemma~\ref{reflect}. Each cyclic subgroup has equal marks
+for the pair by hypothesis. At unramified or infinite places the
+decomposition group is already cyclic. Thus at each place
+the restricted $P$-sets are isomorphic by injectivity of marks.
+Under the finite \'etale algebra correspondence this is exactly
+isomorphism of the local algebras (compare \cite[Section~2]{Suth}).
+\end{proof}
+
+\section{Simultaneous realization}\label{family}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Necessity follows by listing the finitely many subgroups of
+$G$ with unequal marks for the pair, taking their isomorphism
+types, and using (1). Trivial groups cannot occur on the list
+by equality of degrees. Equality of functions on the same
+$\Hom(U,G)$ is transitive.
+
+For sufficiency choose a finite list of generators $D$ for
+all entries together. For each such $D$ partition the indices
+by $\sim_D$. For every class of this partition take one
+separate symmetric group factor of type $D$ from
+Lemma~\ref{block}, assigning the positive side to members and the
+negative side to nonmembers. A pair is separated by some
+binary choice for $D$ exactly when $D\in\SpecQ_{ij}$.
+If needed include a common block with the same choice for
+everyone.
+
+In the joint direct product $G$ let each stabilizer be the product
+of its assigned subgroups. The indices are equal. For $\alpha:U\to G$ its fixed coset count is the product
+of the counts for the projected maps, even when the image
+itself is not a product. If $U$ is not prescribed to distinguish
+a pair, every factor agrees: a differing factor would give
+$U\Sur D$ with $D\in\SpecQ_{ij}$. Conversely for a prescribed
+difference pick a generating quotient $D$ and a separating
+choice. Map $U$ onto one of its two subgroups in that factor
+and trivially elsewhere. Every other factor contributes a
+common positive degree. Now apply Lemmas~\ref{reflect} and~\ref{real} to the entire
+product. All tests are preserved and the new indices still agree.
+
+The equivalence of (a) and (b) is the usual Gassmann criterion
+\cite[Theorem~2.10]{Suth}: equality on cyclic subgroups is
+equality of permutation characters. Condition (c) implies (b)
+by Euler factors. The implication from (a) to (c) follows from Lemma~\ref{real}.
+\end{proof}
+
+\begin{remark}
+For a pair satisfying (a) even the permutation representations
+over $\Q$ are isomorphic. Their restrictions after any common
+finite base extension remain isomorphic; the zeta functions of
+the resulting finite \'etale algebras therefore coincide. This
+does not refer to one chosen field factor of a possibly
+disconnected base change. The invariant (1) counts embeddings,
+not orbits on embeddings.
+\end{remark}
+
+\subsection*{Reading the test through character groups}
+There is a positive counterpart to the loss of information in
+the zeta function. In the above construction for each prescribed
+difference one can arrange, at the witnessing subgroup, that
+one mark is positive and the other zero. Indeed the witness
+within a single factor has this property by Lemma~\ref{block},
+and (3) preserves it. Thus the target field $T$ in (1) may
+contain a copy of one member and none of the other.
+
+For a general family fix a prime $\ell>[L:\Q]^2$.
+Write $X_\ell(K)$ for the $\ell$-torsion in the group of
+finite-order Dirichlet characters of $K$, and
+$P_p(\chi,z)$ for the inverse Euler polynomial over a
+\emph{rational} prime $p$, with $z=p^{-s}$. For each $T\subseteq L$
+replace $|\Hom_{\Q}(K_i,T)|$ in (1) by the number of group
+homomorphisms
+\[
+ \psi:X_\ell(K_i)\longrightarrow X_\ell(T)
+ \quad\text{such that}\quad P_p(\chi,z)\mid P_p(\psi(\chi),z)
+ \quad\text{for all }\chi,\ p.
+\]
+The result is unchanged, by Smit's Theorem~A \cite{Smit}:
+the common Galois closure of $K_i,T$ is contained in $L$, so
+one prime works throughout. This is an application of that
+bijection, not a new reciprocity theorem. It uses field-specific
+character groups and all local divisibilities, not a bounded
+list of Euler factors.
+
+\section{Diagrams and the number of generators}
+
+\begin{theorem}\label{poset}
+Let $P$ be a finite partially ordered set. At each $x\in P$
+specify a table as in Theorem~\ref{main}, with
+$\SpecQ_{ij}(x)\subseteq\SpecQ_{ij}(y)$ whenever $x\le y$.
+The conclusions hold at every level simultaneously, with fields
+$K_i(x)$ such that for each $i$
+\[
+     K_i(x)\subseteq K_i(y)\quad\Longleftrightarrow\quad x\le y.
+\]
+If $x\wedge y$ exists then
+$K_i(x)\cap K_i(y)=K_i(x\wedge y)$. The normal closure at a
+given level is the same for all $i$; in fact a single symmetric
+normal closure works across all levels.
+\end{theorem}
+\begin{proof}
+Construct separate factors for each level as in the proof of
+Theorem~\ref{main}, including one nontrivial common choice
+at every level. At $y$ activate all blocks from levels $x\le y$:
+in an active coordinate the stabilizer uses the assigned subgroup,
+in an inactive coordinate the entire symmetric factor.
+The test class is the union of those at $x\le y$ by the product
+argument, exactly the class at $y$. Transport \emph{all}
+stabilizers by the same embedding of Lemma~\ref{reflect}
+and apply Lemma~\ref{real} once. Inclusion and generation of
+subgroups are preserved by the embedding. The active sets are
+the principal lower sets, with a common nontrivial factor at
+every point to detect inclusion. For fixed $i$, the subgroup generated by two
+stabilizers retains the prescribed proper subgroup exactly at
+the common active coordinates. This proves the intersection
+assertion by Galois correspondence.
+\end{proof}
+
+This is a realization of monotone diagrams. Monotonicity is
+not asserted for arbitrary towers: two different subfields
+can later be included in the same field.
+
+Let $\gen(U)$ be the least number of generators of $U$.
+For each pair take the minimum of $\gen(U)$ over
+$U\in\SpecQ_{ij}$, with empty minimum infinity, and denote it
+by $d_{ij}$. Denote the analogous minima restricted to solvable
+groups and to groups cyclic modulo $p$ by $e_{ij}$ and $a_{ij,p}$,
+respectively. Cyclic modulo $p$ means that the quotient by the
+largest normal $p$-subgroup is cyclic. Each of our three classes
+of test groups (including the unrestricted class) is closed under
+quotients. Thus the minimum is taken already among the generating
+quotient types belonging to the specified class.
+
+These numbers have two useful interpretations.
+First, by (1) the unrestricted minimum is the least generator
+number of $\Gal(L/T)$ among the subfields witnessing unequal
+embedding counts. Equivalently for any finite extension $T/\Q$
+in the algebraic closure one can use $\Gal(LT/T)$ instead:
+intersecting $T$ with $L$ preserves the counts and gives the
+same group up to isomorphism. This is not the degree of $T$.
+Second, at $H_i=\Gal(L/K_i)$, take $q$ independent uniform
+elements of $H_i$ up to simultaneous conjugation by $G$.
+For $t\in G^q$ generating $J$ the mass of its class is
+\[
+   \frac{m_{H_i}(J)}{|C_G(J)|\,|H_i|^{q-1}},
+\]
+since each fixed coset accounts for $|H_i|$ conjugators and
+each resulting tuple has $|C_G(J)|$ such conjugators.
+The orders $|H_i|$ are equal. Padding generators by identities
+shows that $d_{ij}$ is exactly the first length at which the
+two distributions differ. Here the ambient group is the common
+Galois group, not a general linear group acting on torsion
+as in \cite{Div}.
+
+\begin{theorem}\label{arity}
+At one level, the possible arrays $d,e,(a_p)_p$ are precisely
+the following. Each is symmetric with infinite diagonal, has
+values in $\{1,2,\ldots,\infty\}$ and satisfies
+\[
+            b_{ik}\ge\min(b_{ij},b_{jk})
+            \qquad (b=d,e,a_p).
+\]
+For each pair, suppressing indices, one requires
+\[
+ d\le e\le a_p\quad\text{for every }p;\qquad
+ \begin{cases}
+ e=a_p=1\ \text{for every }p,&d=1,\\
+ a_p=\infty\ \text{for all but finitely many }p,&d>1 .
+ \end{cases}
+\]
+Any finite diagram of these arrays with each length nonincreasing
+along the order can be realized as in Theorem~\ref{poset}.
+\end{theorem}
+
+\begin{proof}
+Transitivity at each bound gives the three inequalities of
+ultrametric type. The remaining necessities follow from the
+inclusions of the test classes, the fact that one generator
+means cyclic in a nontrivial witness, and the fact that for
+$p\nmid |G|$ a subgroup of $G$ cyclic modulo $p$ must be cyclic.
+
+For sufficiency, for any one array $b$ and any finite occurring
+value $s$ take all binary choices separating each class of
+$b_{ij}>s$ from its complement. This is an equivalence relation
+by the displayed inequality. Attach the following group to each
+choice, omitting the rows not applicable:
+\[
+\begin{array}{c|c|c}
+ b & s & D\\ \hline
+ d & 1 & C_2\\
+ d & s\ge2 & A_5\times(C_2)^s\\
+ e & s\ge2 & (C_6)^s\\
+ a_p & s\ge2 & (C_p)^s
+\end{array}
+\]
+Only finitely many choices arise. A pair is distinguished by
+$U$ if it differs at some choice whose $D$ is a quotient of $U$.
+For any fixed $U$ this amounts to testing equality of strings
+of binary values on the applicable choices, so the table is
+admissible.
+
+All groups in the last three rows have generator number $s$.
+In the second row pair a generating pair of $A_5$ with the
+first two basis elements, sending the remaining generators to
+the identity on $A_5$. The projection onto each factor is
+surjective and the factors have no common nontrivial quotient,
+so the subgroup is the product. The elementary abelian quotient
+gives the lower bound. In the third row the group is solvable
+but not cyclic modulo any prime, since at least one of its two
+noncyclic primary factors survives. In the last row it is cyclic
+modulo $p$ and not modulo any other prime. Consequently the
+first row realizes all lengths one, the second can change only
+$d$, the third can lower $d,e$ and the last can lower $d,e,a_p$.
+No undesired decrease occurs: a difference on a cut of array
+$b$ at $s$ implies $b_{ij}\le s$, and the prescribed smaller
+lengths are bounded by $b_{ij}$. Each finite prescribed length
+is attained by the cut at that length, using the first row for
+length one. For a diagram take unions over lower levels as
+before. The lengths become minima of the corresponding lower
+lengths and therefore retain the prescribed values.
+\end{proof}
+
+\paragraph{Consequences.}
+By \cite[Proposition~3.1]{Suth}, $a_{ij,p}=\infty$ says precisely
+that the two permutation modules on the embedding sets are
+isomorphic over $\Z_p[G]$, equivalently over $\F_p[G]$.
+Equality at every $p$ does not here assert an integral
+$\Z[G]$-isomorphism. Moreover $e_{ij}=\infty$ is solvable
+equivalence in the sense of \cite[Definition~3.5]{Suth}.
+In particular for any $s\ge2$ there are two nonisomorphic
+totally real fields whose first distinguishing length is $s$,
+although no solvable test works. Alternatively one can have
+$d=e=s$ and $a_p=\infty$ for every $p$. Both examples have
+isomorphic local algebras at every place, with equal zeta
+functions. By \cite[Proposition~3.4]{Suth}, they also have
+isomorphic class groups and equal regulators within each pair. They differ as to whether any solvable subgroup
+can witness the discrepancy.
+
+\begin{thebibliography}{99}\small\raggedright
+\bibitem{Gluck} D.~Gluck, Idempotent formula for the Burnside
+algebra with applications to the $p$-subgroup simplicial complex,
+\emph{Illinois J. Math.} \textbf{25} (1981).
+\href{https://doi.org/10.1215/ijm/1256047365}{DOI}.
+\bibitem{Bouc} S.~Bouc, \emph{Burnside rings},
+\href{https://www.lamfa.u-picardie.fr/bouc/burnamscorr.pdf\#page=8}{discussion of the idempotent formula and its attribution, pp.~8--10}.
+\bibitem{Ked} K.~S.~Kedlaya, A construction of polynomials
+with squarefree discriminants,
+\href{https://arxiv.org/abs/1103.5728}{arXiv:1103.5728}.
+\bibitem{Kon} T.~Kondo, Algebraic number fields with the
+discriminant equal to that of a quadratic number field,
+\emph{J. Math. Soc. Japan} \textbf{47} (1995), 31--36,
+\href{https://www.jstage.jst.go.jp/article/jmath1948/47/1/47_1_31/_article/-char/en}{article}.
+\bibitem{Smit} H.~Smit, $L$-series and homomorphisms of number
+fields, \href{https://arxiv.org/abs/1910.12321}{arXiv:1910.12321}.
+\bibitem{Suth} A.~V.~Sutherland, Stronger arithmetic equivalence,
+\emph{Discrete Analysis} 2021:23,
+\href{https://arxiv.org/abs/2104.01956}{arXiv:2104.01956}.
+\bibitem{Web} B.~Webster, Small linearly equivalent $G$-sets
+and a construction of Beaulieu,
+\href{https://arxiv.org/abs/math/0610205}{arXiv:math/0610205}.
+\bibitem{Div} Classifying first distinguishing lengths of
+simultaneous conjugacy laws at all torsion moduli,
+companion research draft,
+\href{https://github.com/JA20261201/MATH/blob/367cce857e9feb34d3a841ab686d9d9b77cea531/publications/2027-01-01/monodromy/divisor-profiles.pdf}{fixed version}.
+\end{thebibliography}
+\end{document}
