@@ -30,6 +30,10 @@
 
 ## Lean 形式化 · Selected formal proofs
 
+**[第十批：独立代表与同时消去 / Independent representatives and simultaneous cancellation](verification/lean-10/README.md)**
+
+[主证明](verification/lean-10/IndependentRepresentatives.lean) · [清单](verification/lean-10/manifest.json) · [复验](verification/lean-10/verify.py) · [预期输出](verification/lean-10/expected.txt)。补充统一缺口稿：在抽象秩结构下证明 Rado 充分性、配额调度及强制分量的组合论结论。具体域上的实现和后续张量步骤未全部形式化。
+
 **[第九批：有序词的普通与几何边界子秩 / Ordinary versus border subrank](verification/lean-09/README.md)**
 
 [主证明](verification/lean-09/OrdinaryAndBorder.lean) · [清单](verification/lean-09/manifest.json) · [复验](verification/lean-09/verify.py) · [预期输出](verification/lean-09/expected.txt)。每个分量有 b 个字母，单因子的普通子秩恰为 b。对 m 个相同分量，普通子秩至少 mb，严格小于 m(b+1)；b ≥ 3 时几何边界子秩为 m(b+1)。没有断言普通子秩可加。

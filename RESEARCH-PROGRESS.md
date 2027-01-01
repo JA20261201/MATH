@@ -10,6 +10,8 @@
 
 ### 已复核 · Checked
 
+- [独立代表与同时消去 / Independent representatives and simultaneous cancellation](publications/2027-01-02/verification/lean-10/README.md)：Lean 验证了统一缺口稿中从秩不等式到同时选取输入的组合步骤，包含 Rado 独立代表定理的充分性方向及强制分量结论。45 项指定声明中含原稿 8 项；依赖明确的秩、局部实现和不可全消去假设，不是全文形式化。
+
 - [有序乘法的统一缺口 / Uniform deficit for ordered multiplication](publications/2027-01-02/tensors/UniformDeficit/README.md)：m 个分裂局部因子，每个根基 J 满足 J 的 ab+1 次幂为零、J/J² 维数至多 b。对 (b+1)a 输入乘法，普通子秩至多 m(b+1)−m/6，适用于任意域和正整数 a、b、m。12 项 Lean 声明和有限复算覆盖部分步骤，非全文形式化。
 
 - [强制标量位置与双份可加性 / Compulsory scalar slots and two-copy additivity](publications/2027-01-02/tensors/ScalarOwners/README.md)：有序 (b+1)a 输入乘法，b≥3，a≥1。截断至长度 ab 的自由词代数在任意域上的两份普通子秩恰为 2b，取消了前稿双份结论中的 b>a+2 条件。另给出多分量的亏二界，不等于一般可加性。9 项 Lean 声明和独立有限复算覆盖部分步骤。
