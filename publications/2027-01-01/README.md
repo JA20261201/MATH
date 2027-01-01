@@ -42,6 +42,7 @@ These are working manuscripts, not journal publications. Read the hypotheses in 
 | [中心扩张下的有限同调判据](geometry/FiniteHomologySeparation.pdf) | Finite homology criterion · [TeX](geometry/FiniteHomologySeparation.tex) | 10 | 奇素数、非平凡中心循环核自由作用及指定秩三商。可用整数矩阵或预定层的第二陈类判断。 |
 | [三变量同余与四轨道检验](geometry/ThreeVariableOrbitCriteria.pdf) | Three-variable orbit criteria · [TeX](geometry/ThreeVariableOrbitCriteria.tex) | 10 | 在前篇的中心循环核假设下，只需检验至多四个原始标签轨道，且三个不够。 |
 | [任意商秩下的交换子块判据](geometry/CommutatorBlockSeparation.pdf) | Commutator blocks · [TeX](geometry/CommutatorBlockSeparation.tex) | 12 | 允许每个素数。离散模型下适用于任意轨道数，有限高模型下对单轨道得到充要条件。 |
+| [平坦球丛的局部截面为何不能拼接](geometry/QuadraticLocalSphereSections.pdf) | Local sphere sections · [TeX](geometry/QuadraticLocalSphereSections.tex) | 6 | 在有限四维复形上，每个素数处完成后都有截面，有理化后也有，原丛却没有截面。 |
 | [有限单值下的整体提升](geometry/FiniteMonodromyLifting.pdf) | Finite monodromy lifting · [TeX](geometry/FiniteMonodromyLifting.tex) | 10 | 普通丛与等变丛的存在性等价，但不要求每个普通丛都能由等变丛得到。 |
 | [固定次数的射影酉丛实现](geometry/PrimaryProjectiveRealization.pdf) | Primary projective realization · [TeX](geometry/PrimaryProjectiveRealization.tex) | 8 | 有限 CW 复形上，指定提升类的逐素数判据不需要五维上限。 |
 | [射影重数与五维跃迁](geometry/ProjectiveMultiplicityBridge.pdf) | Projective multiplicities · [TeX](geometry/ProjectiveMultiplicityBridge.tex) | 10 | 在同一族例子中，五维普通分离秩仅为 p²，平坦秩随参数无界增长。 |

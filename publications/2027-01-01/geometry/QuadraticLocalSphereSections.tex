@@ -1,0 +1,214 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Zt}{\Z_2}
+\newcommand{\SO}{\operatorname{SO}}
+\newcommand{\SU}{\operatorname{SU}}
+\newcommand{\Sq}{\operatorname{Sq}}
+\newcommand{\cupv}{\smile}
+\title{Quadratic compatibility for local sections\\of flat two-sphere bundles}
+\author{}
+\date{January 1, 2027\\\small AI-generated mathematical manuscript; independently AI-checked, not human peer-reviewed}
+\begin{document}
+\maketitle
+\begin{abstract}
+We realize arbitrary finite systems of integral homogeneous quadratic equations, with a prescribed odd first coordinate, in the section problems of genuine flat oriented two-sphere bundles over finite four-dimensional CW complexes. The rotation representation of the Klein four group is fixed throughout. A circle extension via the quaternion group imposes the parity condition; Hopf and Whitehead attachments realize the cup pairings. The integral section criterion is classical, while a separate completed Postnikov calculation identifies sections after fiberwise two-completion with solutions over the two-adic integers. Every odd-prime fiberwise completion and the rationalization have sections. A positive definite instance has a two-completed section but no ordinary section. Moreover no two-completed section of that instance and no rational section can agree on their rational overlap. This supplies an explicit obstruction to gluing independently existing local lifts beyond the rational-product hypothesis of a finite-monodromy lifting theorem.
+\end{abstract}
+\noindent\textbf{2020 Mathematics Subject Classification.} 55R25, 55S35, 55P60.\\
+\textbf{Keywords.} Flat sphere bundles; finite monodromy; completed sections; quadratic cup products.
+
+\section{The realization theorem}
+
+Write \(P=C_2\times C_2\), and fix its faithful oriented real three-dimensional representation
+\[
+ \tau=\epsilon_a\oplus\epsilon_b\oplus\epsilon_{a+b},
+\]
+where \(a,b\) are independent characters to \(C_2\) and \(\epsilon\) denotes the corresponding real sign character. Its unit sphere is \(S^2\) with a genuine rotation action of \(P\). For a map \(\lambda:Y\to BP\), let \(V\) denote the associated flat oriented three-plane bundle and \(S(V)\) its unit sphere bundle. A fiberwise \(\ell\)-completion or localization is taken with the \emph{base unchanged}; we ask for a section over \(Y\), not of the total completion of \(Y\) or of this bundle. As usual, a homotopy section can be rectified to a section in a fibration model.
+
+\begin{theorem}\label{thm:main}
+Let \(m\ge0\), \(s\ge1\), and let \(Q_1,\ldots,Q_s\) be arbitrary integral symmetric matrices of size \(m+1\). There are a finite connected four-dimensional CW complex \(Y\) and a map \(\lambda:Y\to BP\) inducing an isomorphism on fundamental groups and satisfying the following.
+\begin{enumerate}
+\item \(H^4(Y;\Z)=\Z^s\) and \(p_1(V)=0\).
+\item The sphere bundle \(S(V)\) has an ordinary section if and only if the system
+\begin{equation}\label{eq:system}
+ t_0\equiv1\pmod{2},\qquad
+ t^{\mathsf T}Q_jt=0\quad (1\le j\le s)
+\end{equation}
+has a solution \(t=(t_0,\ldots,t_m)\in\Z^{m+1}\).
+\item Its fiberwise two-completion has a section if and only if \eqref{eq:system} has a solution over \(\Z_2\), the two-adic integers.
+\item Its fiberwise completion at each odd prime, its fiberwise \(\Z[1/2]\)-localization and its fiberwise rationalization all have sections.
+\end{enumerate}
+\end{theorem}
+The mod-two condition constrains just the first coordinate. An integral homogeneous quadratic form not written by an integral symmetric matrix can be doubled without altering its zero set over either of these domains.
+
+\begin{corollary}\label{cor:gap}
+There is an actual flat oriented two-sphere bundle over a finite four-complex with fundamental group \(P\) which admits sections after each separate fiberwise prime completion and after fiberwise rationalization, but has no ordinary section. In fact no two-completed section of this bundle and no rational section can agree on their rational overlap.
+\end{corollary}
+
+The ordinary section criterion for oriented two-sphere bundles over four-complexes is classical: under the no-two-torsion hypothesis on \(H^4\), it is the existence of an integral lift of the second Stiefel--Whitney class whose square is the first Pontryagin class. See Dold--Whitney \cite[Theorem~3 (Massey), and preceding corollary (Pontrjagin), p.~674]{DW}, and Hirzebruch--Hopf \cite[Satz~2.5, p.~165]{HH}, which also describes the four-dimensional obstruction classes. We do not claim this criterion, the elementary characteristic-class calculation for the rotation representation (cf.\ \cite[\S4]{SS}), or the cup pairing calculation on a wedge of spheres (cf.\ \cite[proof of Proposition~4C.3, pp.~430--431]{Hatcher}) as new.
+
+Our contribution is to combine the fixed flat representation with a parity-producing finite three-skeleton and a simultaneous realization of the permitted cup squares, and to compare the actual section problem with the completed one on the resulting finite complexes. Corollary~\ref{cor:gap} supplies a boundary to the lifting theorem of \cite{FiniteMonodromy}, which assumes a simply connected fiber rationally a finite product of Eilenberg--Mac Lane spaces. The rational homotopy groups of \(S^2\) are nonzero in degrees two and three, but its degree-two rational cohomology class squares to zero. The corresponding product of Eilenberg--Mac Lane spaces has nonzero square. Thus the sphere fails that hypothesis. We do not assert that every fiber failing it has such a local-to-global failure.
+
+\section{The parity-producing three-skeleton}
+
+In \(H^*(BP;\F_2)=\F_2[a,b]\), the actual sign-line sum gives
+\begin{equation}\label{eq:w}
+ w=w_2(\tau)=a^2+ab+b^2,\qquad
+ \overline{\beta_2(w)}=\Sq^1w=a^2b+ab^2\ne0,
+\end{equation}
+where \(\beta_2\) is the integral Bockstein for multiplication by two, and a bar denotes reduction modulo two. Thus \(\beta_2(w)\) has exact order two. The spin double cover \(\SU(2)\to\SO(3)\) pulls back on \(P\) to the quaternion group \(Q_8\), with extension class \(w\).
+
+Consider the compact Lie group
+\begin{equation}\label{eq:L}
+ L=(Q_8\times S^1)/\langle(-1,-1)\rangle,\qquad
+ 1\longrightarrow S^1\longrightarrow L\longrightarrow P\longrightarrow1,
+\end{equation}
+where \(t\mapsto[1,t]\) is the central circle. The character \(d([g,t])=t^2\) is well defined. Its first Chern class \(x_0=c_1(d)\in H^2(BL;\Z)\) restricts to twice the generator on \(BS^1\). Moreover
+\begin{equation}\label{eq:mod}
+ \bar x_0=(BL\longrightarrow BP)^*w .
+\end{equation}
+Indeed, the two pulled-back double covers \(L\times_PQ_8\) and \(L\times_{d,S^1,(\cdot)^2}S^1\) are both isomorphic over \(L\) to \(Q_8\times S^1\), by the maps
+\[
+ (g,t)\longmapsto([g,t],g),\qquad
+ (g,t)\longmapsto([g,t],t),
+\]
+respectively. These identify the double-cover obstruction from the spin extension with that from the square-root extension of the determinant character, proving \eqref{eq:mod}.
+
+The entire restriction image in degree two is precisely
+\begin{equation}\label{eq:edge}
+ \operatorname{im}\big(H^2(BL;\Z)\longrightarrow H^2(BS^1;\Z)\big)=2\Z.
+\end{equation}
+For the fibration \(BS^1\to BL\to BP\), the transgression of the fiber generator is, up to orientation, \(\beta_2(w)\). One can see this directly from the pushout in \eqref{eq:L}: lifts of \(P\) to \(Q_8\) give the sign cocycle \((-1)^{F(g,h)}\), with \(F\) an integral lift of a normalized mod-two cocycle representing \(w\). In the circle extension the circle cocycle has real lift \(F/2\). Its integral coboundary \(\delta F/2\) is the exponential-sequence connecting class of the central circle extension, equivalently the class of its principal \(K(\Z,2)\)-fibration, and is \(\beta_2(w)\). The action on the circle is trivial. In the integral cohomological Serre spectral sequence the term in bidegree \((0,2)\) is \(\Z\), has no incoming differentials, and has only this possible nonzero outgoing differential \(d_3\). Its kernel is \(2\Z\) by \eqref{eq:w}, proving \eqref{eq:edge}.
+
+Choose a CW model of finite type for \(BL\). For instance, since \(BP\) has a finite-per-degree bar model and \(BS^1\) has the usual finite-per-degree model, the fibration in \eqref{eq:L} admits such a CW model. Let \(Y_0\) be its finite three-skeleton with the restricted map \(\lambda_0:Y_0\to BP\). The inclusion into \(BL\) induces isomorphisms on \(\pi_1,\pi_2\) and \(H^2(-;\Z)\). Since \(BP\) is aspherical, the fiber map induces an isomorphism \(\pi_2(BS^1)\cong\pi_2(BL)=\Z\). Choose a based cellular representative \(f_0:S^2\to Y_0^{(2)}\) of its generator, oriented so that
+\[
+ \langle x_0,f_0\rangle=2 .
+\]
+Here and below we also denote the restriction of \(x_0\) by \(x_0\). Every integral class of degree two evaluates evenly on \(f_0\), by \eqref{eq:edge}. For coefficients in \(\Zt\) the image is exactly \(2\Zt\), because the evaluation homomorphism on the finite CW complex \(Y_0\) is obtained by tensoring with the flat \(\Z\)-module \(\Zt\). This also confirms \eqref{eq:mod} on the finite three-skeleton, and \(\lambda_0\) induces an isomorphism \(\pi_1(Y_0)\cong P\).
+
+\section{Cup-pairing realization with prescribed parity}
+
+Form
+\[
+ Y_* =Y_0\vee S^2_1\vee\cdots\vee S^2_m ,
+\]
+writing \(f_i\) for the sphere inclusion when \(1\le i\le m\). Let \(\eta:S^3\to S^2\) have Hopf invariant \(+1\), and use the sign convention for the Whitehead product \([f_i,f_l]\) induced by the oriented top-cell attaching map of \(S^2_i\times S^2_l\), with positive mixed cup coefficient.
+
+For \(Q_j=(q^j_{il})\), attach one oriented four-cell along a representative of the based homotopy class
+\begin{equation}\label{eq:attach}
+ \alpha_j=\sum_{i=0}^{m}q^j_{ii}(f_i\circ\eta)
+       +\sum_{0\le i<l\le m}q^j_{il}[f_i,f_l]
+       \ \in\ \pi_3(Y_*^{(2)}) .
+\end{equation}
+Use the indicated integer multiples and sums in the based homotopy group. Denote the resulting complex by \(Y\). The map \(\lambda_0\) extends constantly on the new spheres and over the four-cells since \(\pi_3(BP)=0\); call an extension \(\lambda\). It induces the same isomorphism on fundamental groups. All new four-cells attach into the two-skeleton, so their cellular boundaries in degree three are zero. There are no other four-cells and no five-cells. Accordingly
+\begin{equation}\label{eq:coh}
+ H^4(Y;R)=R^s,\qquad H^2(Y;R)=H^2(Y_0;R)\oplus R^m
+\end{equation}
+for \(R=\Z,\Zt\), and the same descriptions hold for the rational coefficient ring used below. Extend \(x_0\) by zero on the added spheres. The equality \(\bar x_0=\lambda^*w\) persists, since the degree-two mod-two cohomology is unaffected by attaching the four-cells. The first Pontryagin class of \(V\) is pulled from a finite group, whose positive-degree integral cohomology is torsion. It is therefore zero by \eqref{eq:coh}.
+
+For \(x,y\in H^2(Y;R)\), let \(a_i=\langle x,f_i\rangle\), \(b_i=\langle y,f_i\rangle\). In the coordinate given by the \(j\)-th cell the cup pairing is
+\begin{equation}\label{eq:cup}
+                (x\smile y)_j=a^{\mathsf T}Q_jb .
+\end{equation}
+We give the detail of the comparison with the classical attaching-map calculation \cite[Example~4.52, and proof of Proposition~4C.3]{Hatcher}. Use the one-cell cone \(W_j=(\bigvee_{i=0}^m S^2_i)\cup_{\widetilde\alpha_j}D^4\), where \(\widetilde\alpha_j\) is defined by \eqref{eq:attach} with the standard inclusions of the wedge. The maps \(f_i\) and the \(j\)-th characteristic cell define a natural map \(W_j\to Y\) (using boundary homotopy if necessary), which pulls a degree-four class back to its \(j\)-th coordinate. For one Hopf summand the cone is \(\mathbb CP^2\) wedged with the unused spheres, giving the diagonal coefficient \(+1\). For a Whitehead summand it is \(S^2_i\times S^2_l\) with the unused spheres wedged on, giving the two symmetric mixed coefficients \(+1\) and zero self-cup coefficients. For the sum of two attaching maps, pinch the top cell to the two top cells of the union of the cones along their common wedge. The quotient map is identical on the two-skeleton and has degree one on each oriented top cell. Thus the cup matrices add. Negating an attaching map reverses the corresponding top-cell degree. This is the same pinch calculation as for the ordinary Hopf invariant \cite[Proposition~4B.1]{Hatcher}. Naturality proves \eqref{eq:cup} for all the integral coefficients in \eqref{eq:attach}, and then over \(R\). In particular the coordinate of the square is \(a^{\mathsf T}Q_ja\), with the usual two mixed contributions and no division by two.
+
+For \(R=\Z\) or \(\Zt\), the coefficient sequence for multiplication by two shows that all lifts in degree two of \(\lambda^*w\) are precisely \(x=x_0+2u\). Every \(u(f_0)\) is even and \(x_0(f_i)=0\) for \(i\ge1\), so their evaluation tuples
+\begin{equation}\label{eq:parity}
+           a=(2t_0,\dots,2t_m),\qquad t_0\equiv1\bmod2
+\end{equation}
+have the desired form. Conversely every such tuple occurs, by choosing
+\[
+          x=t_0x_0+2\sum_{i=1}^m t_i z_i ,
+\]
+where \(z_i\) is the degree-two generator supported on the \(i\)-th added sphere. This class reduces to \(\lambda^*w\) exactly. We do not need its uniqueness given the tuple. Combining \eqref{eq:cup} and \eqref{eq:parity}, the full set of square coordinates among these lifts is
+\begin{equation}\label{eq:squares}
+       \big\{(4t^{\mathsf T}Q_jt)_{1\le j\le s}:
+       t\in R^{m+1},\ t_0\equiv1\bmod2\big\}.
+\end{equation}
+
+\section{Ordinary and two-completed sections}
+
+An ordinary section is a reduction from \(\SO(3)\) to \(\SO(2)\), whose Euler coordinate \(x\) is the first Chern class of the oriented two-plane summand. The criterion is
+\begin{equation}\label{eq:lift}
+                   \bar x=w_2(V),\qquad x^2=p_1(V).
+\end{equation}
+Necessity follows from the two-plane formulas; sufficiency is exactly \cite[Theorem~3, p.~674]{DW}: the constructed oriented two-plane plus a trivial line has the same two characteristic classes and is isomorphic to \(V\), since \(H^4(Y;\Z)\) has no two-torsion. The older obstruction comparison \cite[Satz~2.5, p.~165]{HH} is in the same finite four-complex range with the lift of \(w_2\); its preceding calculation of tensor-line Chern classes (Satz~2.2) is credited there to Kundert. We use only the torsion-free fourth-cohomology case. Since \(p_1(V)=0\), \eqref{eq:squares} proves the ordinary equivalence in Theorem~\ref{thm:main}.
+
+For the completed section problem we justify \eqref{eq:lift} again, this time with coefficients in \(\Zt\). We do not apply the integral classification theorem to completed maps. Write \(K=(B\SO(3))^\wedge_2\). The actual fibration \(S^2\to B\SO(2)\to B\SO(3)\), on two-completion, is a homotopy fibration with completed sphere fiber by the mod-two fiber lemma \cite[Ch.~II, Theorem~5.1]{BK}. Its middle term is \(K(\Zt,2)\). Pullback along the classifying map of \(V\) composed with completion describes the fiberwise completion of \(S(V)\) over \(Y\), since the map of pullbacks is completion on each fiber. One can also complete the Borel fibration over \(BP\) at the prime two: that base is already two-complete, and its finite two-group has nilpotent action on the mod-two sphere homology, meeting the same fiber-lemma hypothesis. This argument does not identify total completion at an odd prime with localization over the unchanged \(BP\).
+
+The homotopy groups of \(K\) through degree four are
+\[
+         \pi_1=0,\qquad \pi_2=\F_2,\qquad
+         \pi_3=0,\qquad \pi_4=\Zt .
+\]
+The map \(w_2:K\to K(\F_2,2)\) is the second Postnikov projection. The fourth stage of \(K\) is a principal \(K(\Zt,4)\)-fibration over it. The Pontryagin class on this fourth stage is defined with \(\Zt\)-coefficients by compatible mod-\(2^r\) classes. Indeed these finite-coefficient classes are preserved by completion of the simply connected finite-type classifying space; the inverse-limit cohomology class exists, with no derived inverse-limit term in this degree since the cohomology groups with finite coefficients in the preceding degree are finite. The map to the fourth stage preserves this class. Its value on the degree-four homotopy group is multiplication by \(\pm4\): on the integral generator this is the classical characteristic-class difference \cite[Theorem~2(a), p.~672]{DW}, equivalently \(p_1=-4c_2\) for the adjoint of the spin bundle. The completed value is its continuous extension to \(\Zt\) (any additive map \(\Zt\to\Zt\) respects the \(2^r\)-adic filtrations).
+
+Suppose two maps from \(Y\) into \(K\) have equal \(w_2\) and \(p_1\). Choose a homotopy of the \(w_2\) maps and rectify the fourth-stage lifts over the same lower map. Such lifts differ by \(\delta\in H^4(Y;\Zt)\). Under the principal Eilenberg--Mac Lane action, their Pontryagin classes differ by \(\pm4\delta\): the degree-four class on the acting product consists of its original value and its value on the acting \(K(\Zt,4)\) factor. There are no mixed positive-degree terms in total degree four with that factor, which is three-connected. Since \(H^4(Y;\Zt)=\Zt^s\), equality of \(p_1\) forces \(\delta=0\). The two fourth-stage maps are homotopic. They are then homotopic as maps into \(K\), since comparison to the fourth Postnikov stage has four-connected fiber and the cylinder of \(Y\) has dimension five relative to its endpoints.
+
+The completed \(\SO(2)\)-lift therefore exists exactly when an \(x\in H^2(Y;\Zt)\) satisfies \eqref{eq:lift}. Necessity is functoriality of the ordinary characteristic formulas under completion, and for sufficiency the actual map into \(K(\Zt,2)\) represented by \(x\) has composite into \(K\) with the same characteristic classes as the completed classifying map of \(V\). The uniqueness just proved supplies the homotopy, hence the lift data for the pullback of the completed fibration. Now \eqref{eq:squares} proves the two-adic equivalence of Theorem~\ref{thm:main}.
+
+\section{Independent local sections and failure of compatibility}
+
+For each odd prime \(\ell\), multiplication by four is invertible on every homotopy group of \((S^2)^\wedge_\ell\), because the sphere is simply connected of finite type and its completed homotopy groups are \(\ell\)-adic completions of finitely generated abelian groups. The same invertibility holds for the \(\Z[1/2]\)-localized and rationalized fibers. Use the fiberwise localization over the actual base \(BP\), with the corresponding local systems. In all positive degrees the cohomology of \(P\) with these coefficient modules vanishes by averaging, regardless of any monodromy. Section obstruction theory through the fiberwise Postnikov tower, beginning with the simply connected fiber, therefore gives actual compatible lifts to all stages. Taking their homotopy limit gives a section of the localized fibration, and pulling back along \(\lambda\) gives the sections claimed in Theorem~\ref{thm:main}(4). This completes its proof.
+
+For Corollary~\ref{cor:gap}, use \(m=4\), \(s=1\), \(Q_1=I_5\). The integral system has no solution because an odd \(t_0\) makes the tuple nonzero and the sum of its integer squares positive. But in \(\Zt\) there exists \(u\) such that \(u^2=-7\). For example, apply Hensel's lemma to \(X^2+7\) at \(1\), where the valuation of the value is three and the valuation of the derivative is one. The vector
+\[
+                         (1,1,1,2,u)
+\]
+has square sum \(1+1+1+4-7=0\) and odd first coordinate. It supplies the required two-completed section of the genuine flat bundle, although no ordinary section exists.
+
+There is a further obstruction visible directly on the rational overlap. Rationalizing the same fibration \(B\SO(2)\to B\SO(3)\) identifies each rational section with a rational reduction, whose rational Euler class satisfies \(x^2=0\). Formula \eqref{eq:cup} with its positive definite matrix then forces
+\[
+                   \langle x,f_i\rangle=0\qquad(0\le i\le4).
+\]
+On the two-completed side every permitted Euler class instead has
+\(\langle x_2,f_0\rangle=2t_0\ne0\) in \(\Zt\), hence nonzero in \(\Q_2\). Under rationalization of the completed lift the Euler coordinate is represented by the natural map into \(K(\Q_2,2)\). A rational section mapped to this same overlap has zero evaluation on \(f_0\), so its lift cannot be homotopic there to any two-completed lift. An away-from-two lift likewise has rational Euler coordinate with zero displayed evaluations, and cannot match. In particular, the existence of separately chosen local sections is insufficient. The obstruction is a genuine incompatibility of their quadratic data.
+
+This does not contradict the arithmetic square for compatible choices, or the classical Hasse principle for comparing the homotopy classes of two \emph{already existing} maps \cite[Theorem~3.2 and its corollary, pp.~49--50 and~53]{Sullivan}. The localization result for a nonempty section component \cite[Theorem~5.3]{Moller} is also a different assertion. Nor is this a counterexample to a Hasse--Minkowski criterion for nonzero isotropy at the real place and all finite primes: the rational and away-from-two sections here are allowed to have all the displayed coordinates zero; it is precisely the two-adic parity condition that prevents that choice at two.
+
+The geometry is restricted to finite four-dimensional CW bases. Neither the existence of analogous examples on every closed four-manifold nor a failure of gluing for every non-product rational fiber is asserted. We make no claim about algorithmic complexity of solving the systems. Our construction uses the classical cup and characteristic-class criteria to realize the entire prescribed parity locus in a flat-bundle problem for one fixed finite rotation group.
+
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt plus 1pt minus 1pt}
+\bibitem{BK}
+A.~K. Bousfield and D.~M. Kan, \emph{Homotopy Limits, Completions and Localizations}, Lecture Notes in Mathematics~304, Springer, 1972, Ch.~II, \S5, Theorem~5.1, p.~62.
+\href{https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/bk-yellow.pdf#page=67}{Original text}.
+
+\bibitem{DW}
+A. Dold and H. Whitney, Classification of oriented sphere bundles over a 4-complex, \emph{Ann. of Math.} (2) \textbf{69} (1959), 667--677, Theorem~2(a), p.~672, and Theorem~3 (Massey) and preceding corollary (Pontrjagin), p.~674.
+\href{https://doi.org/10.2307/1970030}{DOI}; \href{https://webhomes.maths.ed.ac.uk/~v1ranick/papers/doldwhit.pdf#page=9}{original text}.
+
+\bibitem{Hatcher}
+A. Hatcher, \emph{Algebraic Topology}, Cambridge University Press, 2002, Example~4.52, pp.~380--381, Proposition~4B.1, p.~428, and proof of Proposition~4C.3, pp.~430--431.
+\href{https://pi.math.cornell.edu/~hatcher/AT/AT.pdf#page=439}{Author's text}.
+
+\bibitem{HH}
+F. Hirzebruch and H. Hopf, Felder von Fl\"achenelementen in 4-dimensionalen Mannigfaltigkeiten, \emph{Math. Ann.} \textbf{136} (1958), 156--172, Satz~2.2, p.~164, and Satz~2.5, p.~165.
+\href{https://webhomes.maths.ed.ac.uk/~v1ranick/papers/hirzhopf.pdf#page=11}{Original text}.
+
+\bibitem{Moller}
+J.~M. M{\o}ller, Nilpotent spaces of sections, \emph{Trans. Amer. Math. Soc.} \textbf{303} (1987), 733--741, Theorem~5.3, p.~740.
+\href{https://web.math.ku.dk/~moller/reprints/nilpotent.pdf#page=9}{Author's text}.
+
+\bibitem{SS}
+C. Scaduto and M. Stoffregen, Klein-four connections and the Casson invariant for non-trivial admissible \(U(2)\) bundles, \href{https://arxiv.org/abs/1605.01016}{arXiv:1605.01016}, \S4, p.~7.
+
+\bibitem{Sullivan}
+D. Sullivan, Genetics of homotopy theory and the Adams conjecture, \emph{Ann. of Math.} (2) \textbf{100} (1974), 1--79, Theorem~3.2, pp.~49--50, and its Hasse-principle corollary, p.~53.
+\href{https://www.math.stonybrook.edu/~dennis/publications/PDF/DS-pub-0014.pdf#page=54}{Author's copy}.
+
+\bibitem{FiniteMonodromy}
+\emph{Primary lifting with finite monodromy and ordinary versus genuine retained bundles}, AI-generated manuscript, January 1, 2027.
+\href{https://github.com/JA20261201/MATH/blob/1062aea9360ad41082c8c1d80b4b0f0a51b00d32/publications/2027-01-01/geometry/FiniteMonodromyLifting.pdf}{Fixed revision}.
+\end{thebibliography}
+\end{document}
+

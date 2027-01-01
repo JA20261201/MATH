@@ -14,6 +14,8 @@
 
 ### 已复核 · Checked
 
+- [平坦球丛的局部截面为何不能拼接 / Local sphere sections](publications/2027-01-01/geometry/QuadraticLocalSphereSections.pdf)：前稿的纤维有理同伦型假设不能直接删去。用固定的克莱因四元群旋转作用构造平坦二球面丛，在有限四维 CW 复形上，逐素数做纤维完成后均有截面，有理化后也有截面，原丛却没有截面。关键在于二进截面与有理截面无法在共同的有理化空间中相容，并非相容数据的拼接失效。
+
 - [有限单值下的整体提升 / Finite monodromy lifting](publications/2027-01-01/geometry/FiniteMonodromyLifting.pdf)：对纤维单连通、有限型且有理同伦型为有限个 Eilenberg–Mac Lane 空间之积的文中纤维化，有限 CW 基底上的提升存在性只需逐一检验有限群阶的素因子。应用于有限 p 群扩张时，指定秩及满足共轭相容条件的核表示后，Borel 空间上存在普通 U(r) 或 SU(r) 丛，等价于覆盖上存在相同类型的等变丛。球面基底上的秩二反例说明这并不逐个匹配同构类。
 
 - [固定次数的射影酉丛实现 / Primary projective realization](publications/2027-01-01/geometry/PrimaryProjectiveRealization.pdf)：固定 k，在任意有限连通 CW 复形上，指定的中心提升类或扭 Dixmier–Douady 类能否由 PU(k) 丛实现，可以逐一检查该类所涉及的素数。这里 k 本身保持不变，还可保留已有局部映射的特征坐标至任意有限精度。由此去掉前稿在普通酉丛存在性判据中的五维限制，不表示任意给定的局部映射都能整体实现，也不取消分离截面的维数条件。
@@ -252,8 +254,6 @@
 - [四次环复验证书](publications/2026-12-31/quartic-parity-certificates/README.md)：补齐两篇张量稿的五个 Python 文件和三项入口的复验记录。前一批稿件见 [2026-12-31](publications/2026-12-31/README.md)。
 
 ### 复核中 · In review
-
-- 球丛截面：检查将纤维换成二维球面后，逐素数的截面条件能否仍保证存在整体截面。
 
 - 无中间域的情形：已在内部笔记中核查部分原始置换作用的归约。用 Spiga 的结果排除散在群候选时要求两边作用均原始。一般情形尚未解决。
 
