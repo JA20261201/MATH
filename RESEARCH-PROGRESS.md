@@ -10,6 +10,8 @@
 
 ### 已复核 · Checked
 
+- [有理节点曲线与单位秩 / Rational nodes and unit rank](publications/2027-01-02/geometry/RationalNodesAndUnitRank/README.md)：只用分裂普通节点与有理开曲线即可实现任意有限相容复形，特征零扩域不改变模式。n 对互异节点构成极小不相容族时，所需最少有限闭点数是 2n²+O(n)，按有理数域计。Lean 检查商见证与直和独立性，另有四个有理数构造复算；非整体形式化。
+
 - [单点支撑与整数关系 / Pinching with prescribed supports](publications/2027-01-02/geometry/PinchingWithPrescribedSupports/README.md)：在正亏格曲线上，有限次辅助删点允许将每组支撑合为一点，同时保留标记点的全部整数类关系。半正规曲线上每侧一个例外点就能实现任意有限相容复形，分支数不限。Lean 核对稳定子平均与抽象群中的关系保持，非完整几何形式化。
 
 - [从实际字母表到对角系数 / Ordered-word certificate](publications/2027-01-02/verification/lean-05/README.md)：对照 Hexagon 2612.13386v1 的 §4.1–4.3，Lean 已连通四标签起点、扩张、任意正整数拉伸、实际截断基词乘法和归一化。任意合法输入产生的非零项指数非负，恰在对角线上为零。已核验 72 项指定声明；不是整个几何边界子秩定理的形式化。

@@ -1,0 +1,410 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\VecCat}{\mathrm{Vec}}
+\newcommand{\RefCat}{\mathrm{Ref}}
+\newtheorem{setup}[theorem]{Setup}
+\theoremstyle{definition}
+\newtheorem{exampleblock}[theorem]{Example}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\A}{\mathbb A}
+\title{Singleton supports on rational nodal curves:\\universality and a quadratic unit cost}
+\author{}
+\date{January 2, 2027\\\small AI-generated mathematical manuscript; independently AI-checked, not human peer-reviewed}
+\begin{document}
+\maketitle
+\begin{abstract}
+A list of points is compatible if they can occur separately as
+the exact zero sets of sections of one line bundle. Group the
+points into pairs of distinct split nodes and test subfamilies
+of pairs. Every finite downward-closed pattern containing the
+empty set occurs on a geometrically integral affine rational
+curve over the rationals with only split nodes. The pattern
+persists over every characteristic-zero extension, whereas
+at almost every prime the reduced data are fully compatible.
+For a minimal obstruction on \(n\) pairs, the least number
+of finite closed points removed from the affine normalization
+is \(2n^2+O(n)\), counted over the rationals, not by geometric
+degree. The construction uses irreducible interpolation to
+turn each required relation into one unit and a projection
+that detects every forbidden subfamily.
+\end{abstract}
+
+\section{Pairs of nodes}
+Take \(\A^1_{\QQ}\) minus \(R\) finite closed points as
+normalization. From this open curve form \(S\) by identifying
+finitely many disjoint pairs \((a_j,b_j)\) of rational points.
+Each identification is reduced, producing a split ordinary
+node \(x_j\). A label designates two distinct nodes. Throughout,
+all the designated nodes are distinct across the labels;
+additional untested nodes are allowed.
+
+A sublist of labels is \emph{compatible} if one line bundle
+on \(S\) has, for each designated node of the sublist, a
+nonzero global section with zero set exactly that singleton.
+We do not prescribe the positive orders of vanishing above
+a node. The bundle is common to the sublist but may change
+with it. This is a question about zero sets, not about two
+chosen sections being proportional.
+
+\begin{theorem}\label{main}
+Every downward-closed family on \(n\ge1\) labels containing
+the empty set is a compatibility family of this form. One
+extra node suffices. The curve and the witnesses for all
+compatible sublists can be taken over \(\QQ\), and no forbidden
+sublist becomes compatible under any extension of \(\QQ\).
+For all but finitely many primes, reduction gives the full
+simplex, already over the prime field.
+\end{theorem}
+
+\begin{theorem}\label{cost}
+Let \(u(n)\), \(n\ge2\), be the minimum \(R\) in this class
+for which the full list is incompatible but every proper sublist
+is compatible over \(\QQ\). Then
+\[
+ \max(0,2n^2-7n)\le u(n)\le n(2n-3).
+\]
+In particular \(u(n)/n^2\to2\).
+\end{theorem}
+
+Here \(R\) is the rank of the units of the normalization
+modulo constants. A closed point defined by one irreducible
+polynomial counts once, regardless of degree. We do not get
+the same upper bound for the number of missing geometric points.
+
+On a smooth curve, singleton supports give just open rational
+rays or zero in the rationalized Picard group; pairwise
+compatibility suffices \cite{lines}. In \cite{pinch}, pinching
+whole supports to singletons allows arbitrary patterns, with
+no bound on branches per point. Here every singular point has
+two branches and the normalization itself has trivial Picard
+group. Instead of a growing number of branches we measure
+the relations supplied by units. Our ingredients include
+classical pinching \cite{ferrand}; compare also the use of
+positive class-group cones for principal radicals in
+\cite[Section 4]{spirito}. Irreducibility with prescribed values
+has substantial precedents: for example \cite[Lemma 3]{sant}
+uses interpolation and Hilbert irreducibility under its own
+point hypotheses. We give the particular powered-ratio
+construction needed here.
+
+\section{Classes, zero sets and field extensions}
+Let \(k\) be any extension of \(\QQ\), \(J\) the node set, and
+\[
+ B=k[t,1/P],\qquad
+ D=\{s\in B:s(a_j)=s(b_j)\text{ for all }j\}.
+\]
+Here \(P\) is the squarefree product of the deleted polynomials
+over \(\QQ\), with empty product one. The displayed rule commutes
+with extension of the field by flatness. The ring \(B\) is
+finite over \(D\) by finite codimension; \(D\) is finitely
+generated by Artin--Tate and geometrically integral by the
+same subring description over an algebraic closure.
+The ideal of all marked points is common to the rings, which
+agree away from it. The normalization is thus \(\operatorname{Spec} B\).
+At each identified pair the completed local ring consists
+of two series with equal constant terms, by taking jets at
+the marked points. These are precisely split nodes.
+
+Put \(K_k=k^\times\otimes_{\ZZ}\QQ\), written additively.
+For a unit \(u\) let \(\epsilon(u)\) have entries
+\([u(a_j)/u(b_j)]\), and set
+\[
+ B_k=\Span_{\QQ}\{\epsilon(u):u\in B^\times\},\qquad
+ \pi_k:K_k^J\longrightarrow K_k^J/B_k .
+\]
+The quotient is \(\Pic(S_k)\otimes\QQ\). Indeed a line bundle
+becomes trivial on the normalization, a localization of a
+principal ideal domain. In a frame it is specified by
+\[
+       s(a_j)=\gamma_j s(b_j),\qquad \gamma_j\in k^\times .
+\]
+Conversely these equations give an invertible module: one
+can interpolate compatible nonzero values at all pairs and
+use the resulting section as a frame near each node. The same
+local frame argument recovers the original bundle from its
+equations. Changing frame acts by the ratios of units.
+This gives the quotient before rationalizing as well.
+
+Let \(K_{k,i}\) be the \(i\)-th coordinate summand. For
+\(z=a_i,b_i\) define \(v_i(z)\) to have \(i\)-th coordinate
+zero and \(j\)-th coordinate
+\([(a_j-z)/(b_j-z)]\) for \(j\ne i\). Define the rational
+convex set
+\begin{equation}\label{cone}
+ C_i(k)=\pi_k\big(
+   \QQ_{>0}v_i(a_i)+\QQ_{>0}v_i(b_i)+K_{k,i}\big).
+\end{equation}
+
+\begin{lemma}\label{support}
+Compatibility is nonempty intersection of the \(C_i(k)\)
+for all designated nodes of the sublist.
+\end{lemma}
+\begin{proof}
+Upstairs a section vanishing precisely at the two preimages
+of \(x_i\) is \((t-a_i)^m(t-b_i)^l\) times a unit,
+\(m,l>0\). At \(i\) the two values vanish and any gluing
+scalar works. Elsewhere their ratios give \eqref{cone}.
+Conversely clear all denominators in a common rationalized
+witness, including those in the unrestricted coordinates.
+This gives actual line bundles and sections whose classes
+differ by torsion. A common positive tensor power makes the
+finitely many bundles isomorphic, preserving all zero sets.
+\end{proof}
+
+\begin{proposition}\label{descent}
+For any such configuration, compatibility over \(k\) is
+equivalent to compatibility over \(\QQ\).
+\end{proposition}
+\begin{proof}
+Only descent requires proof. Enlarge to an algebraic closure
+\(\Omega\) of \(k\), containing \(\overline{\QQ}\). On
+\(\overline{\QQ}^{\,\times}\otimes\QQ\) take normalized norm
+\[
+  [z]\longmapsto [N_{L/\QQ}(z)]/[L:\QQ]
+\]
+using any number field \(L\) containing \(z\).
+The tower rule makes this well-defined and additive; it fixes
+\(K_{\QQ}\). Extend it linearly to \(K_\Omega\), possible by
+exactness of rationalization and extension of a vector-space
+basis. Apply the same map in every coordinate. For any root
+\(z\) of a deleted monic irreducible \(P_b\) of degree \(m\),
+the vector \(\epsilon(t-z)\) maps to
+\(\epsilon(P_b)/m\), by taking the product over conjugates.
+These linear factors generate all units upstairs modulo
+constants. Thus the map passes to the quotients, fixes both
+rational branch vectors and sends each free coordinate into
+its rational counterpart. Apply Lemma~\ref{support}.
+This does not assert invariance of the whole Picard group.
+\end{proof}
+
+\section{Making one relation with one closed point}
+\begin{lemma}\label{eisen}
+Given finitely many distinct marked pairs as above, with
+all endpoints distinct, and nonzero rational numbers \(R_j\),
+there are infinitely many distinct monic irreducibles \(Q\)
+over \(\QQ\), avoiding the marks, with
+\[
+   Q(a_j)=R_j^{p-1},\qquad Q(b_j)=1
+\]
+for a common sufficiently large prime \(p\), and \(\deg Q=p-1\).
+One may use the same prime for finitely many prescribed tuples.
+\end{lemma}
+\begin{proof}
+Choose \(p\) so all marks are \(p\)-integral and distinct
+modulo \(p\), all ratios are units at \(p\), and the number
+of marks is less than \(p-1\). Shift by an integer \(c\)
+away from the marked residues, writing \(X=t-c\). Seek
+\(Q=X^{p-1}+pG(X)\). At each shifted mark \(x\) with desired
+value \(v\), prescribe \(G(x)=(v-x^{p-1})/p\), integral at
+\(p\) by Fermat's theorem. Lagrange interpolation gives a
+polynomial over \(\ZZ_{(p)}\) of degree less than the number
+of marks. Add an integer multiple of \(\prod_x(X-x)\) so that
+\(G(0)\) is a unit at \(p\); all but one residue for the
+multiplier work. The degree remains less than \(p-1\).
+Eisenstein in \(X\) gives irreducibility and the multiplier
+has infinitely many choices.
+\end{proof}
+
+\section{Programming the compatibility family}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Work over \(\QQ\) and abbreviate \(K_{\QQ}\) to \(K\).
+It has a basis given by the positive primes, via valuations.
+Let \(\mathcal F\) be the maximal faces, and take a rational
+space \(V\) with basis \(e_f\) indexed by \(\mathcal F\).
+Even for the family consisting only of the empty set there
+is one maximal face.
+
+For a label occurring in a face let \(J'\) be the nonempty
+set of incident maximal faces. Pick \(f_0\in J'\), and assign
+to each of the two nodes \(i\) of the label the data
+\[
+ w_i=e_{f_0},\qquad
+ U_i=\Span\{e_f-e_{f_0}: f\in J'\}\subset V .
+\]
+The set \(\QQ_{>0}w_i+U_i\) consists of the vectors supported
+on \(J'\) with positive coordinate sum. For a label occurring
+in no face use \(U_i=0\) on both sides and \(w_i=e_*\) and
+\(-e_*\), respectively, for any one basis vector \(e_*\).
+Thus a common vector for all node tests of a sublist can
+exist only for a face.
+
+\paragraph{A projection before puncturing.}
+Use an extra node with \(a_0=0,b_0=1\).
+Choose all \(4n\) other marked points in the form
+\(z=l/(l-1)\) for mutually distinct primes \(l\).
+Then \((a_0-z)/(b_0-z)=l\).
+Define a linear map
+\[
+ \Phi: K^J\longrightarrow V,\qquad
+ \Phi(x)=\sum_{j\in J}\phi_j(x_j).
+\]
+The map \(\phi_0\) sends the two primes for node \(i\)
+to \(w_i\) and every other prime to zero.
+For a designated \(j\), map fresh primes to a basis of \(U_j\)
+and all other primes to zero. Choose these primes outside
+the finite set dividing numerators or denominators of any
+nonzero cross-ratio entry used in the branch vectors
+\(v_i(a_i),v_i(b_i)\), \(i\ne j\), in this coordinate.
+Then \(\Phi\) sends each of these two vectors for \(i\)
+to \(w_i\) and sends \(K_{\QQ,i}\) onto \(U_i\).
+
+\paragraph{Lifted witnesses, not just equal projections.}
+For every nonempty maximal face \(f\) and each of its designated
+nodes \(i\), choose
+\[
+ y_{if}= v_i(a_i)+v_i(b_i)+z_{if},\qquad
+ z_{if}\in K_{\QQ,i},\qquad
+ \phi_i((z_{if})_i)=2(e_f-w_i).
+\]
+Use integral prime coordinates for the correction, possible
+with the displayed difference basis. These representatives
+project to \(2e_f\); equal projection by itself need not give
+equal classes. Fix one reference representative for each such
+\(f\). The difference of any other representative from its
+reference is in \(\ker\Phi\) and has integral prime coordinates.
+Represent these coordinates by a tuple of positive rational
+numbers \(R_j\).
+
+For each difference choose a different polynomial by
+Lemma~\ref{eisen}, with one common prime for all of them.
+Remove the corresponding closed points from the normalization,
+then perform the identifications. The evaluation vector of
+each polynomial is exactly \(p-1\) times its assigned difference.
+Hence all differences vanish in the rationalized Picard group.
+Conversely, these polynomials generate the new units modulo
+constants, and every one has evaluation vector killed by
+\(\Phi\). Thus \(\Phi\) descends to the quotient.
+The common lifted class for \(f\) proves compatibility by
+Lemma~\ref{support}, and all subfaces inherit it.
+Any compatible sublist has a common projected vector in the
+required sets, hence is a face. For the empty sublist no
+witness is required. The construction uses at most
+\begin{equation}\label{upper}
+  \sum_{\varnothing\ne f\in\mathcal F}(2|f|-1)
+\end{equation}
+finite closed points. Proposition~\ref{descent} rules out new
+faces after every characteristic-zero extension.
+
+\paragraph{Reduction.}
+Outside finitely many primes all marked points remain distinct,
+denominators are invertible, the monic deleted product remains
+squarefree and avoids the marks. The same equal-value model
+reduces to the stated pinching: evaluation differences onto
+one scalar per pair are surjective by interpolation over the
+localized integers, so formation of their kernel commutes
+with reduction. For any designated node \(i\), over the prime
+field of size \(l\) the function
+\[
+       ((t-a_i)(t-b_i))^{l-1}
+\]
+is zero at both its marks and one at all other marks. It
+descends as a section of the trivial line with exactly the
+required zero set. No uniform bound on the orders is imposed.
+This proves the reduction assertion.
+\end{proof}
+
+\section{The cost of a minimal obstruction}
+\begin{proof}[Proof of Theorem~\ref{cost}]
+For the boundary of the simplex on \(n\) labels,
+\eqref{upper} gives \(n(2n-3)\). For the reverse bound,
+allow any number of extra nodes and work over \(\QQ\).
+Write \(\pi=\pi_{\QQ}\) and \(\bar K_i=\pi(K_{\QQ,i})\).
+Its ambient quotient may be infinite-dimensional, but
+\(\dim\ker\pi\le R\), since the deleted irreducibles generate
+the units modulo constants.
+
+For each label \(l\), choose a class \(x_l\) witnessing
+compatibility after omitting \(l\). Let \(V_0\) be their span,
+of dimension at most \(n\). These witnesses are affinely
+independent over \(\QQ\). Indeed any affine dependence gives
+two disjoint nonempty index sets whose rational convex hulls
+meet, by normalizing positive and negative coefficients.
+For any label, at least one of those hulls uses only witnesses
+satisfying that label. Its two convex tests therefore contain
+the common point, contradicting incompatibility.
+This argument remains valid after \emph{independent positive
+rational rescaling} of all the witnesses, because every test
+is stable under such scaling.
+
+Fix one tested node \(i\), belonging to label \(l\).
+For each of the \(n-1\) witnesses other than \(x_l\), divide
+the witness by the sum of its two positive coefficients in a
+chosen representation \eqref{cone} for \(i\).
+The resulting points still belong to \(V_0\), and are affinely
+independent by the preceding observation. Modulo \(\bar K_i\)
+they now lie on the affine line or point through the two branch
+vectors. Thus their difference space, of dimension \(n-2\),
+loses at most one dimension on intersection with \(\bar K_i\):
+\[
+             \dim(V_0\cap\bar K_i)\ge n-3 .
+\]
+The rescaling may depend on the node; the containing space
+\(V_0\) does not.
+
+For \(n\ge3\), lift \(n-3\) independent vectors in each such
+intersection into its own coordinate summand \(K_{\QQ,i}\).
+The lifts for a given node are independent by their images,
+and all \(2n\) families are jointly independent by the direct
+sum before taking the quotient. Yet every lift belongs to
+\(\pi^{-1}(V_0)\), of dimension at most \(R+n\). Hence
+\[
+             2n(n-3)\le R+n .
+\]
+For \(n=2\) nonnegativity suffices.
+\end{proof}
+
+The same lower argument works over any field in this split
+setup, counting the irreducible deleted factors over that field.
+An irreducible of degree \(p-1\) in our construction gives
+\(p-1\) missing points over an algebraic closure. In particular,
+the upper bound above is an arithmetic unit count, not a
+quadratic bound for the geometric count.
+
+\paragraph{Verification scope.}
+The accompanying Lean proofs check abstract projection and
+lifting arguments and the direct-sum independence step with
+explicit dimension inputs. The rational replay builds actual
+interpolation polynomials for small simplex boundaries and
+checks their evaluation ratios and gluing equations.
+The geometric Picard calculation, irreducibility theorem,
+field descent and general construction are not claimed as
+fully formalized.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{ferrand} D.~Ferrand,
+\href{https://www.numdam.org/item/BSMF_2003__131_4_553_0/}{Conducteur, descente et pincement},
+Bull. Soc. Math. France 131 (2003), 553--585.
+\bibitem{sant} K.~Santicola,
+\href{https://arxiv.org/abs/2401.09396v2}{Curves with prescribed rational points},
+arXiv:2401.09396v2, Lemma 3.
+\bibitem{spirito} D.~Spirito,
+\href{https://arxiv.org/abs/2002.07556}{Radicals of principal ideals and the class group of a Dedekind domain}, arXiv:2002.07556, Section 4.
+\bibitem{lines}
+\href{https://github.com/JA20261201/MATH/blob/f1091ed65fc1d7d383dcc7c46d60854623f0d972/publications/2027-01-02/geometry/CommonQuotientNerves/CommonQuotientNerves.pdf}{Common quotient lines at a node}, companion manuscript (2027).
+\bibitem{pinch}
+\href{https://github.com/JA20261201/MATH/blob/d3413b330afa1769723fc0dfc55fbf380e5d48ce/publications/2027-01-02/geometry/PinchingWithPrescribedSupports/PinchingWithPrescribedSupports.pdf}{Pinching with prescribed supports and no new divisor relations}, companion manuscript (2027).
+\end{thebibliography}
+\end{document}
