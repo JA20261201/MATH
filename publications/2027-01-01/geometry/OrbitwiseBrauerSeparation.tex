@@ -1,0 +1,332 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Conf}{\operatorname{Conf}}
+\newcommand{\cor}{\operatorname{cor}}
+\title{Orbitwise Brauer periods and determinant transfer\\in low-dimensional cover separation}
+\author{}\date{}
+\begin{document}
+\maketitle
+\begin{center}\small AI-generated research manuscript; checked by independent AI reviewers, not human peer-reviewed.\end{center}
+\begin{abstract}
+For a normal finite \(p\)-group kernel over a finite base complex of dimension at most four, we characterize the realizability of a prescribed kernel type by genuine ordinary unitary and determinant-one bundles on the Borel pullback. The actual transporter modulo its special unitary multiplicity factors gives a torus extension whose two-stage obstruction is detected by completed centralizer comparison. In the unitary case its coordinates are precisely the multiplicities times the topological Brauer classes of the scalar intertwiners on the inertia covers. In the determinant-one case there is an additional integral weighted transfer equation for the determinant of a common actual reference lift. This is a criterion for actual bundle existence, not merely for projective or virtual bundles. It is an exact determinant-one separation test in dimension at most three for nonempty labels free under the retained kernel, and supplies a one-line correction bound from the Brauer-constrained unitary minimum. For the same finite group and regular labels, orientable and nonorientable closed three-manifold bases can have ordinary ranks two and three, with flat rank three in both cases. Over arbitrary finite three-complexes the topological Brauer cost can instead be unbounded at fixed prime, even for central cyclic kernels with basic faithful determinant-one rank two. We give the cofinal finite-high consequences, retaining the special rank-two descent requirement.
+\end{abstract}
+\noindent\textbf{2020 Mathematics Subject Classification.} 55R40, 55S35, 55P60, 20C15.\\
+\textbf{Keywords.} finite covers; Brauer period; transporter; determinant; inertia covering.
+
+\section{Setup and criteria}
+
+Fix a prime \(p\), and an extension \(1\to C\to G_0\to P_0\to1\) of finite \(p\)-groups. Let \(Y\) be a finite connected CW complex and \(f:Y\to BP_0\) a map inducing a surjection on fundamental groups. For a nonsurjective map, one can replace \(P_0\) by its image and \(G_0\) by the inverse image. Write
+\[
+                      X=Y\times^h_{BP_0} BG_0 .
+\]
+Equivalently, if \(\widetilde Y\to Y\) is the actual principal \(P_0\)-cover, let \(G_0\) act through \(P_0\); then \(X=\widetilde Y//G_0\) up to the indicated homotopy equivalence. Each point of \(\widetilde Y\) has retained stabilizer \(C\). For a nonempty finite \(G_0\)-set \(\Lambda\), the label cover on \(X\) is pulled back from \(BG_0\). A separator is a continuous injection on every fiber of that cover into a complex vector bundle over the same space. The structure groups \(K=U(r)\) and \(K=SU(r)\) specify ordinary unitary and determinant-one bundles, respectively; a flat bundle is given by an actual representation when the total base is a group classifying space.
+
+Our bundle criterion is independent of labels. Fix a prescribed unitary representation \(\rho:C\to K\), with \(r\ge1\) for \(U(r)\) and \(r\ge2\) for \(SU(r)\). A kernel type of an ordinary bundle refers to its restricted classifying map on \(BC\), interpreted by the completed representation correspondence. Fusion invariance means invariance up to conjugacy under conjugation of \(C\) by \(G_0\). For a determinant-one representation, unitary intertwiners can be made determinant one by multiplying by a scalar, so the fusion condition is the same. Decompose the representation into present irreducible types:
+\[
+             V=\bigoplus_{\sigma\in I} V_\sigma\otimes\C^{k_\sigma},
+       \qquad d_\sigma=\dim V_\sigma,\quad k_\sigma>0 .
+\]
+The degrees \(d_\sigma\) are powers of \(p\); \(P_0\) permutes types preserving degrees and, for fusion-invariant \(\rho\), multiplicities. Choose one \(\sigma\) from each type orbit, write \(P_\sigma\) for its inertia subgroup, and \(Y_\sigma\to Y\) for the actual inertia cover classified by the pullback of \(BP_\sigma\to BP_0\). It is connected by surjectivity. Write \(f_\sigma:Y_\sigma\to BP_\sigma\) for its lifted classifying map.
+
+Here is one formulation of the bundle test. For fusion-invariant \(\rho\) define the actual groups
+\begin{align*}
+ N_K&=\{(g,A)\in G_0\times K:A\rho(c)A^{-1}
+                                =\rho(gcg^{-1})\ \text{for all }c\in C\},\\
+ \Delta&=\{(c,\rho(c)):c\in C\},\qquad E_K=N_K/\Delta,\qquad
+                                  H_K=Z_K(\rho(C)),\\
+ J&=\prod_{\sigma\in I}SU(k_\sigma)\ \le H_K^0,\qquad
+                    E_K^{\rm tor}=E_K/J,\qquad A_K=E_K/H_K^0 .
+\end{align*}
+As proved below, \(E_K\to P_0\) is an extension by \(H_K\); \(J\) is normal in \(E_K\); \(E_K^{\rm tor}\) is torus-by-finite with component group \(A_K\), a finite \(p\)-group. The identity torus \(T_K\) of \(E_K^{\rm tor}\) has lattice
+\begin{equation}\label{eq:lattices}
+          M_U=\Z^I,\qquad
+          M_{SU}=\ker\!\left(d:\Z^I\to\Z,\quad
+                                     (a_\sigma)\mapsto\sum_\sigma d_\sigma a_\sigma\right).
+\end{equation}
+The action is the indicated type permutation restricted to this lattice. In particular \(A_U=P_0\), and \(A_{SU}\to P_0\) has central cyclic kernel of order \(\gcd_\sigma d_\sigma\).
+
+Choose a normalized section \(s:A_K\to E_K^{\rm tor}\). The defect
+\(F(q,q')=s(q)s(q')s(qq')^{-1}\) is a twisted group two-cocycle in the torus \(T_K\), written additively. With \(b(q,q')\) any log lifts in \(M_K\otimes\R\), put
+\begin{align}
+ k(q,q',q'')={}&q b(q',q'')-b(qq',q'')+
+                           b(q,q'q'')-b(q,q'),\label{eq:bar}\\
+ \kappa_K={}&[k]\in H^3(A_K;M_K).\notag
+\end{align}
+Here \(\exp(2\pi i b(q,q'))=F(q,q')\) in torus coordinates. The expression is in \(M_K\); the class is independent of choices. It is the true primary obstruction of the torus classifying fibration over \(BA_K\), with the orientation convention for correction paths used in \eqref{eq:bar}. This is group cohomology with the torus module, not with its classifying space as a coefficient group.
+
+\begin{theorem}[Actual bundle existence]\label{thm:bundle}
+If \(\dim Y\le4\), an ordinary \(K\)-bundle on \(X\) with prescribed kernel type \(\rho\) exists if and only if \(\rho\) is fusion invariant and there is a homotopy lift \(u:Y\to BA_K\) of \(f\) such that
+\begin{equation}\label{eq:primary}
+                           u^*\kappa_K=0\quad\text{in }H^3(Y;u^*M_K).
+\end{equation}
+Equivalently \(u\) may be given by a fundamental-group homomorphism lifting the prescribed monodromy with the corresponding basepoint choices. The sufficient direction constructs an actual \(BE_K\)-lift on \(Y\); necessity holds for arbitrary ordinary bundles without requiring that the given bundle has such a strict form.
+\end{theorem}
+
+There is also a direct inertia-coordinate version. For each representative \(\sigma\), choose normalized lifts \(s_q\in G_{0,\sigma}\) of \(q\in P_\sigma\) and unitary irreducible intertwiners \(U_q\) in a fixed model of \(V_\sigma\). Define the scalar multiplier by
+\begin{equation}\label{eq:multiplier}
+       U_qU_{q'}=\alpha_\sigma(q,q')\,\sigma(s_qs_{q'}s_{qq'}^{-1})U_{qq'} .
+\end{equation}
+Its class is independent of the choices. Use the exponential connecting map in ordinary group cohomology and define the \emph{topological Brauer class and period on the inertia cover} by
+\begin{equation}\label{eq:brauer}
+ \beta_\sigma=f_\sigma^*\delta_{\exp}[\alpha_\sigma]\in H^3(Y_\sigma;\Z),
+              \qquad b_\sigma=\operatorname{ord}(\beta_\sigma)
+                         \quad (b_\sigma=1\text{ if }\beta_\sigma=0).
+\end{equation}
+This is a \(p\)-power order, not generally the order of the original scalar multiplier. In particular \(\beta_\sigma\) vanishes on any surface even when an oriented flat scalar period is nontrivial.
+
+\begin{theorem}[Brauer periods and determinant transfer]\label{thm:period}
+In dimension at most four, ordinary bundle existence with a prescribed fusion-invariant unitary type is equivalent to
+\begin{equation}\label{eq:period}
+                               b_\sigma\mid k_\sigma
+                          \quad\text{for every type orbit}.
+\end{equation}
+For a fusion-invariant determinant-one type satisfying \eqref{eq:period}, choose one actual unitary transporter lift on \(Y\). Its determinant descends to a base line, with integral class \(D_{\rm ref}\). The determinant-one bundle criterion is precisely \eqref{eq:period} together with solvability of
+\begin{equation}\label{eq:det}
+            D_{\rm ref}+\sum_{\text{type orbits}}d_\sigma
+                       \cor^Y_{Y_\sigma}(u_\sigma)=0,\qquad
+                            u_\sigma\in H^2(Y_\sigma;\Z).
+\end{equation}
+The equation uses actual integral cohomological transfer, not an extra orbit-size multiple, and is independent of the reference. It is equivalent to Theorem~\ref{thm:bundle} for \(SU(r)\). In particular a reference consisting of individual single-copy irreducible bundles is not required and may be impossible.
+\end{theorem}
+
+For arbitrary labels, a strict collision map is the literal evaluation difference on \(\operatorname{Map}_C(\Lambda,V)\). For the geometric sufficient direction we will require positive connectivity of the complement of its collision subspaces.
+
+\begin{theorem}[Actual separation]\label{thm:sep}
+Let \(\Lambda\) be nonempty and free under \(C\). If \(\dim Y\le3\), ordinary determinant-one rank-\(r\) separation, \(r\ge2\), exists if and only if some faithful fusion-invariant \(\rho:C\to SU(r)\) passes the equivalent bundle criteria. More generally, for a specified type with every strict collision map of complex rank at least two, the bundle tests suffice for separation in dimension at most three; they are necessary for any ordinary separating bundle of that type. With all such ranks at least three, the sufficiency also holds in dimension four. No generic codimension-two separation sufficiency in dimension four is asserted.
+\end{theorem}
+
+For nontrivial \(C\) let \(\ell_B\) denote the minimum dimension of a faithful fusion-invariant \emph{unitary} type passing \eqref{eq:period}, without determinant constraint. The minimum is finite, for example by restricting the regular representation of \(G_0\). The ordinary determinant-one minimum for nonempty \(C\)-free labels over \(X\) in dimension \(\dim Y\le3\) satisfies
+\begin{equation}\label{eq:width}
+                            \max(2,\ell_B)\le r_{\rm ord}\le \ell_B+1.
+\end{equation}
+We prove this bound using the homomorphism \(A\mapsto A\oplus\det(A)^{-1}\) on a common actual unitary lift, not a virtual bundle argument. Closed orientable three-manifolds have no such topological Brauer cost on their inertia covers, while nonorientable three-manifolds at \(p=2\) have an exact even-multiplicity condition. Sections~\ref{sec:orientation} and \ref{sec:finiteCW} give the contrasting examples.
+
+The abstract two-layer test for the three-torus, including its necessity for the original varying-bundle problem, already appears in \cite{Second}; the two-dimensional group-base first-component criterion is \cite{Surface}. We use those methods explicitly. The passage to general finite bases uses the actual finite-component obstruction rather than special lattice coinvariants. Quotienting by the normal special unitary multiplicity factors gives an explicit torus model in all cases. The orbitwise periods and determinant equation combine the classical equivariant-projective decomposition with ordinary Borel-bundle realization and the actual geometric separation problem. We return to the classical low-dimensional period--index results and the distinctions at the end.
+
+\section{The transporter and its determinant torus}
+
+For a fusion-invariant representation the transporter \(N_K\to G_0\) is onto. The intertwining relation implies
+\[
+           (g,A)(c,\rho(c))(g,A)^{-1}
+                                  =(gcg^{-1},\rho(gcg^{-1})),
+\]
+so \(\Delta\) is normal. If \(g=c\in C\), an intertwiner has the form \(\rho(c)h\) with \(h\in H_K\). Thus \(E_K\to P_0\) has kernel \(H_K\). The actual group isomorphism
+\begin{equation}\label{eq:groupPB}
+                       N_K\ \cong\ E_K\times_{P_0}G_0
+\end{equation}
+sends \((g,A)\) to \(([(g,A)],g)\); to invert it adjust a representative by the unique graph element needed to have first coordinate \(g\). Its classifying-space square is homotopy Cartesian, as in the classical graph-quotient construction \cite{Lashof,Second,Surface}.
+
+By Schur's lemma \(H_U=\prod_\sigma U(k_\sigma)\) on the multiplicity blocks, and \(H_{SU}\) is its weighted determinant kernel. Put \(g_0=\gcd_\sigma d_\sigma\). On \(H_{SU}\) the normalized product determinant
+\(\prod_\sigma\det(A_\sigma)^{d_\sigma/g_0}\) has image \(\mu_{g_0}\) and connected kernel: the exponents of this normalized product are primitive, using the determinant maps onto the product circles and their connected special unitary kernels. Thus \(\pi_0H_{SU}=\mu_{g_0}\), a finite \(p\)-group. Conjugation by the transporter permutes blocks preserving degrees and determinants; the component character is therefore invariant, proving the claimed central extension \(A_{SU}\to P_0\).
+
+The subgroup \(J\) is normal in \(E_K\), since conjugation carries its special unitary multiplicity factors to the factors for conjugate types by complex-linear unitary identifications. The block determinant maps identify \(H_K/J\) with \(U(1)^I\) for \(U\), and with the subgroup \(\{t:\prod t_\sigma^{d_\sigma}=1\}\) for \(SU\). Their identity components have lattices \eqref{eq:lattices}; the induced action is the permutation action, with no inversion of determinants. This proves the claimed torus description. In particular \(B(E_K/J)\) has only \(\pi_1=A_K\) and \(\pi_2=M_K\) as possibly nonzero homotopy groups. The actual map \(BE_K\to B(E_K/J)\) has fiber \(BJ\), which is 3-connected because each \(SU(k_\sigma)\) is connected and simply connected with \(\pi_2=0\) (and \(SU(1)\) is trivial). Thus \(B(E_K/J)\) is the actual two-type of \(BE_K\). Every map from a complex of dimension at most four into it lifts up to homotopy to \(BE_K\). The next possible obstruction cannot occur below degree five.
+
+Consider the actual torus extension \(1\to T_K\to E_K/J\to A_K\to1\). Conjugation by a set lift of an element of \(A_K\) acts on \(T_K\) via a well-defined action, since \(T_K\) is abelian. Associativity yields
+\[
+           F(q,q')+F(qq',q'')=qF(q',q'')+F(q,q'q'').
+\]
+The lattice exponential sequence \(0\to M_K\to M_K\otimes\R\to T_K\to0\) is an exact sequence of modules for this action. The expression in \eqref{eq:bar} is an integral lattice cocycle and represents \(\delta_{\exp}[F]\); changing log lifts by a lattice cochain or changing the set section changes the representative by a coboundary. The real vector module has vanishing positive cohomology over the finite \(A_K\) by averaging, so this connecting map is an isomorphism from group \(H^2(A_K;T_K)\) to \(H^3(A_K;M_K)\). The latter group is killed by \(|A_K|\), by restriction and transfer to the trivial subgroup.
+
+To identify the class as the actual primary lift obstacle, on bar one-simplices of \(BA_K\) use the chosen set lifts. On the simplex \((q,q')\) compare their product with the lift of \(qq'\), giving a correction path in the torus via the log \(b(q,q')\). On the three-simplex \((q,q',q'')\), the two orders of making these corrections differ by a torus loop: its log sum is precisely \eqref{eq:bar}, with the translated \((q',q'')\) correction carrying the \(q\)-action. Its endpoint agrees because of the torus cocycle identity. Under \(\pi_2(BT_K)=\pi_1(T_K)=M_K\) this is the primary obstruction, using the displayed sign convention for paths. The bar multiplication simplices furnish the other homotopies by associativity. This is the usual exponential-sequence computation of the torus-extension class, as in \cite[\S5]{Second}; it now applies to arbitrary \(H_K^0\) by the quotient by \(J\). There are no higher lift obstructions in the torus fibration because \(BT_K=K(M_K,2)\) with its actual local coefficient action.
+
+Given \eqref{eq:primary}, lift \(u\) to \(B(E_K/J)\), and then to \(BE_K\) on \(Y\) by the 3-connected fiber just established. By \eqref{eq:groupPB} this gives an actual map \(X\to BN_K\) over \(BG_0\), and the second projection \(N_K\to K\) gives the required ordinary bundle. On \(BC\) its type is exactly \(\rho\) by the graph relation. The pullbacks may be realized with actual principal torsors, identifying their quotients by the indicated homotopies. This proves the sufficient direction of Theorem~\ref{thm:bundle} with a genuine reference lift.
+
+\section{Necessity from arbitrary ordinary bundles}
+
+Let an ordinary bundle over \(X\) have prescribed type \(\rho\). The completed representation correspondence of Broto--Kitchloo \cite[Proposition 7.5]{BrotoKitchloo} identifies its restriction on \(BC\) with \(B\rho\) after completion of \(BK\). Actual monodromy and surjectivity of \(f_*\) make the type \(G_0\)-fusion invariant. No strict integral form is assumed for the given bundle.
+
+Use the derived fiberwise mapping fibration over \(BP_0\) for the actual map \(BG_0\to BP_0\), into \((BK)^\wedge_p\). Its specified component \(F_\rho\to BP_0\), with fiber \(\operatorname{Map}(BC,(BK)^\wedge_p)_{B\rho}\), is invariant by fusion. This can be modeled by the dependent product in group-nerve and fibrant simplicial models; its pullback to \(Y\) has sections corresponding to maps of the actual homotopy pullback \(X\) into \((BK)^\wedge_p\). Equation \eqref{eq:groupPB} gives the actual evaluation map over \(BP_0\)
+\begin{equation}\label{eq:canonical}
+                              BE_K\longrightarrow F_\rho,
+\end{equation}
+adjoint to \(BN_K\to BK\to(BK)^\wedge_p\). On the fiber it is the canonical adjoint of \((c,h)\mapsto \rho(c)h\). Thus by the completed centralizer theorem \cite[Proposition 7.5]{BrotoKitchloo}, this fiber map is \(BH_K\to(BH_K)^\wedge_p\) followed by the natural weak equivalence with the mapping component. This is the actual evaluation pairing of \cite[\S3]{Second}, not merely a comparison of abstract homotopy groups.
+
+Every component of \(H_K\) contains a representative central in \(\prod_\sigma U(k_\sigma)\): choose in each block a scalar with its matrix's determinant; the adjustment is by \(J\), leaves the defining determinant condition unchanged, and centralizes \(H_K^0\). It follows that \(BH_K\) is nilpotent, with finite \(p\)-group \(\pi_1\) and finitely generated abelian higher homotopy groups. The nilpotent-space completion formula \cite[Chapter VI, Proposition 5.1 and Example 5.2]{BousfieldKan} gives on \(\pi_1\) the isomorphism and on \(\pi_2\) exactly the natural map \(M_K\to M_K\otimes\Z_p\). Here \(\Z_p\) denotes the \(p\)-adic integers. Over the aspherical \(BP_0\), the homotopy sequences for \eqref{eq:canonical} give an isomorphism on the fundamental groups, identifying both with \(A_K\) compatibly over \(P_0\), and the stated coefficient map on \(\pi_2\). The maps are equivariant for these identified fundamental groups, so the actual local systems are identified.
+
+Take the first Postnikov stages of the total spaces, now over the same \(BA_K\). Naturality of the primary cell obstruction for \eqref{eq:canonical} (apply the evaluation map to common lower lifts and their three-cell labels) identifies the mapping fibration's first class with the coefficient image of \(\kappa_K\). For \(BE_K\) its own primary class is the one computed using its actual two-type \(B(E_K/J)\).
+
+The given ordinary \(W\) supplies after completion a map \(Y\to F_\rho\) over \(f\). Its first-stage projection is a lift \(u:Y\to BA_K\). Since the full map to \(F_\rho\) exists, the pulled-back primary class in \(H^3(Y;u^*M_K\otimes\Z_p)\) is zero. This uses the same selected lift, not an arbitrary choice of monodromy lift. On the other hand \(u^*\kappa_K\) is \(p\)-primary torsion by its origin on the finite \(p\)-group \(A_K\). The finite CW cochain complex with lattice local coefficients has finite free abelian chain groups in each degree. Flatness of \(\Z_p\) over \(\Z\) therefore gives the natural identification
+\[
+             H^3(Y;u^*M_K\otimes\Z_p)
+                               = H^3(Y;u^*M_K)\otimes\Z_p .
+\]
+The \(p\)-primary torsion part of the finitely generated group on the right before tensor injects under completion. Hence \(u^*\kappa_K=0\) integrally. In particular there is no need for all of \(H^3(Y;u^*M_K)\) to have only \(p\)-primary torsion; the universal obstruction supplies that property for this element. We have detected an actual primary lift, including in dimension four where no further obstruction to the actual bundle lift arises by the \(BJ\) comparison. This finishes Theorem~\ref{thm:bundle}. We do not assert uncompleted equivalence of the mapping and transporter fibrations.
+
+\section{Orbitwise Brauer periods and determinant compatibility}
+
+\subsection{The unitary coordinates}
+
+For \(K=U(r)\), the component group \(A_U=P_0\) and the primary obstruction on \(Y\) is \(f^*\kappa_U\), with coefficients in the permutation lattice \(\Z^I\). By Shapiro, its components are obtained by restriction to the inertia groups and projection to the selected type coordinates. We compute a coordinate using the genuine transporter.
+
+For \(q,q'\in P_\sigma\) choose full intertwiners \(A_q,A_{q'}\) with actions \(U_q\otimes I_{k_\sigma}\), \(U_{q'}\otimes I_{k_\sigma}\) on the selected block (arbitrary compatible intertwiners on the other blocks). Let \(c=s_qs_{q'}s_{qq'}^{-1}\). The product in the graph quotient is represented by
+\[
+                      (s_{qq'},\rho(c)^{-1} A_q A_{q'}),
+\]
+since multiplication by the corresponding graph element corrects the first coordinate. Relative to the chosen lift \((s_{qq'},A_{qq'})\), equation \eqref{eq:multiplier} gives the actual defect \(\alpha_\sigma(q,q') I_{k_\sigma}\) on the selected multiplicity block. Its block determinant is \(\alpha_\sigma(q,q')^{k_\sigma}\). This fixes the sign convention: the defect here uses precisely \eqref{eq:multiplier} rather than an assumed inverse multiplier. Changing the other representatives or the full section gives the usual cochain coboundary. Passing through the exponential connecting map, the selected coordinate of \(\kappa_U\) is therefore \(k_\sigma\delta_{\exp}[\alpha_\sigma]\).
+
+For the actual pulled-back finite covers \(Y_\sigma\to Y\), Shapiro's cochain identification gives
+\[
+                       H^3(Y;f^*\Z^I)
+                           \cong\bigoplus_{\text{type orbits}}H^3(Y_\sigma;\Z).
+\]
+It is the same restriction and projection on each chosen coordinate, and is natural under \(f\) and the actual \(f_\sigma\). Thus \(f^*\kappa_U\) vanishes precisely when \(k_\sigma\beta_\sigma=0\) in every inertia cover. Each \(\beta_\sigma\) is \(p\)-primary by origin in finite \(p\)-group cohomology. Theorem~\ref{thm:bundle} proves the unitary assertion of Theorem~\ref{thm:period}. It concerns actual prescribed degrees, not just the gcd of degrees in twisted \(K\)-theory. Notice that \(\chi^{\oplus2}\) denotes two copies of a character, not its square \(\chi^2\); it is the multiplicity that enters the obstruction.
+
+\subsection{One reference and an integral transfer equation}
+
+Now suppose the unitary type has determinant one on \(C\) and all \eqref{eq:period} hold. The character \(\det:E_U\to U(1)\) induced by the second matrix factor is well-defined precisely since \(\det\rho=1\); it is trivial on \(J\). Its kernel is \(E_{SU}\), and it is onto (use a multiplicity block). Choose one actual reference \(BE_U\)-lift supplied by the unitary test; its determinant line on \(Y\) has class \(D_{\rm ref}\). This reference can have necessary nontrivial multiplicities; we do not require actual single-copy references for types with nonzero Brauer period.
+
+Over the fixed \(f\), once a lift into \(B(E_U/J)\) is chosen, its vertical lift components are a torsor for \(H^2(Y;f^*\Z^I)\). Indeed the only relative fiber layer is \(K(\Z^I,2)\) with the indicated monodromy. Taking differences from the reference gives local two-cocycles, with changes of lower homotopies adding coboundaries; every such difference is realized, and no further relative fiber stages remain. Each of these genuine two-type lifts lifts to \(BE_U\) in dimension at most four by the \(BJ\) comparison. The determinant map factors through that two-type and on the lattice it is \(d\) in \eqref{eq:lattices}: applying a matrix \(A_\sigma\) to a multiplicity block has determinant \(\det(A_\sigma)^{d_\sigma}\) on the full block. Naturality of the lift difference implies that the new determinant is obtained by adding the image of this difference under \(d\).
+
+Under Shapiro,
+\(H^2(Y;f^*\Z^I)\cong\bigoplus H^2(Y_\sigma;\Z)\).
+On a type orbit, the coordinate sum is precisely the trace of the coinduced module, hence its effect is the cohomological transfer of the cover \(Y_\sigma\to Y\) \cite[Chapter VII, \S7, Exercise 3]{SerreLocal}. This gives exactly the affine set in \eqref{eq:det}, with weight \(d_\sigma\). It holds for arbitrary \(H^2(Y;\Z)\), not merely a top orientation degree or torsion bit. All the displayed differences are realized by actual unitary lifts, so the choice of reference translates the affine description without changing solvability.
+
+If class zero is achievable, the actual associated determinant line is trivial; reduction of the principal \(E_U\)-torsor to the kernel of its determinant gives an actual \(E_{SU}\)-torsor on \(Y\), with the same \(P_0\)-torsor quotient. Conversely an actual \(E_{SU}\)-lift is a unitary lift with trivial determinant. For an arbitrary ordinary \(SU\)-bundle Theorem~\ref{thm:bundle} already supplies an actual lift of its same type, proving necessity of this explicit equation without asserting a strict classification of the original bundle. This finishes Theorem~\ref{thm:period}. The weight in the determinant equation is the irreducible dimension, whereas the multiplicity appears in the Brauer period condition. The earlier weighted transfer calculation on surfaces \cite{Mixed} is consistent with this expression; here reference lifts of individual irreducible type need not exist.
+
+\section{Actual configurations and rank consequences}
+
+Given a genuine \(BE_K\)-lift on \(Y\), choose the associated actual principal \(E_K\)-torsor with its specified quotient \(P_0\)-torsor. The strict assignment vector space \(\operatorname{Map}_C(\Lambda,V)\) has finitely many collision subspaces, the kernels of literal evaluation differences. Let \(P=\operatorname{Inj}_C(\Lambda,V)\) be their complement. The actual transporter action
+\[
+                    ((g,A)i)(\lambda)=A i(g^{-1}\lambda)
+\]
+factors through \(E_K\) since \(\Delta\) acts trivially on \(C\)-equivariant lists. Thus \(P//E_K\to BE_K\) is an actual associated configuration fibration. If the labels are free under \(C\), choose a separate vector variable per \(C\)-orbit. Within one orbit, collision subspaces are fixed spaces of nonidentity elements; between different orbits the difference map has rank \(r\). A faithful \(SU(r)\)-representation has no nonidentity element with exactly one eigenvalue different from \(1\), since its determinant is one. Consequently all the collision ranks are at least two. More generally whenever all collision ranks are at least two, real codimension at least four gives two-connectivity of \(P\) by general position; if all ranks are at least three, its connectivity is at least four. Thus the associated strict fibration admits an actual section over \(Y\) in the dimensions of Theorem~\ref{thm:sep}.
+
+The configuration classifying map pulls back along \(BG_0\to BP_0\). By \eqref{eq:groupPB},
+\[
+             (P//E_K)\times^h_{BP_0}BG_0\simeq P//N_K,
+\]
+using the action pulled back to \(N_K\). The inclusion into the ordinary labeled configuration space with the action through \(N_K\to G_0\times K\) classifies an actual bundle and actual distinct vectors with the prescribed label torsor. The pullback to \(X\) is therefore a genuine separator. Equivalently use the corresponding associated bundles of the graph torsor, as in \cite{Second,Surface}. No completion of the label configurations was used.
+
+Conversely, for an ordinary separator of nonempty \(C\)-free labels, its type must be faithful. If some subgroup \(C_p\le C\) lies in its kernel, its ordinary bundle on \(BC_p\) is trivial, by the uncompleted representation correspondence \cite[Proposition 7.2]{BrotoKitchloo}. But the actual configurations of its freely permuted labels in a trivial bundle would give an equivariant map from \(EC_p\) into the complement of the fixed subspace in the label permutation representation. Projecting and normalizing gives a fixed-point-free sphere, excluded by the finite-skeleton graph test \cite[Lemmas 2--3]{Finite}. Equivalently one may center the actual free orbit and apply the completed correspondence to the resulting tensor with the reduced permutation representation, which has no trivial summand but would possess a nowhere-zero section. This is the label necessity, separate from the necessary bundle test. Theorem~\ref{thm:bundle} therefore implies the claimed necessary test, and the strict section construction just given proves Theorem~\ref{thm:sep}.
+
+For the rank bound \eqref{eq:width}, choose a minimum faithful fusion-invariant unitary type \(\tau\) satisfying \eqref{eq:period}. Construct its actual unitary transporter lift. The genuine group map
+\[
+                           U(\ell_B)\longrightarrow SU(\ell_B+1),
+                         \qquad A\longmapsto A\oplus\det(A)^{-1}
+\]
+preserves the intertwining conditions and carries the graph relation to the graph for the new type \(\tau\oplus(\det\tau)^{-1}\). Thus it gives an actual determinant-one transporter lift. The appended line is the inverse determinant of the \emph{whole} target bundle; its retained character \((\det\tau)^{-1}\) need not be trivial and the line need not descend to \(Y\). Faithfulness persists on the old block, and determinant one guarantees the codimension-two strict section argument for \(\dim Y\le3\). This proves the upper bound. The lower bound follows by forgetting determinant and applying the orbitwise unitary test.
+
+For a closed connected three-manifold all the inertia covers are closed three-manifolds. Their top integral cohomology is \(\Z\) in the oriented case and \(\Z/2\) otherwise (equivalently the coinvariants of the orientation system by Poincar\'e duality). Consequently on an orientable base, or for odd \(p\) also on a nonorientable base, all inertia Brauer classes vanish. In these cases \(\ell_B\) is the usual minimum faithful fusion-invariant unitary dimension \(\ell\). On a nonorientable base at \(p=2\) each period is one or two, with the period-two gate precisely requiring even multiplicity of that type. In particular \(\ell_B\le2\ell\) by doubling the faithful fusion-invariant type; together with \eqref{eq:width} this gives an ordinary upper bound \(2\ell+1\) in that case. We make no claim of optimization of this auxiliary doubling consequence. The next two sections show why the inertia periods matter, and why the closed-manifold conclusion does not extend to arbitrary finite three-complexes.
+
+\section{The same finite cover data on two orientations}\label{sec:orientation}
+
+Let \(C=C_4(z)\), \(P_0=C_2^2\), and consider the central extension \(G_0\) generated by \(x,y,z\) with relations
+\[
+                           z^4=1,\qquad z\text{ central},\qquad
+                           x^2=y^2=1,\qquad [x,y]=z^2.
+\]
+This is the central product of the ordinary dihedral group of order eight and \(C_4\), identifying their order-two central elements. It has order sixteen: the elements \(z^j x^s y^t\), \(j\bmod4\), \(s,t\bmod2\), have the multiplication specified by the scalar defect \(2ts'\bmod4\) for a product with second \(x\)-coordinate \(s'\). Thus this is a genuine extension, not just an alternating commutator form. Use the regular \(G_0\)-set \(\Lambda=G_0\); under \(C\) it has four free orbits.
+
+A primitive retained character is \(\chi(z)=i\) or \(-i\). The only faithful \(SU(2)\) type up to choice of primitive representative is \(\chi\oplus\chi^{-1}\). Its centralizer is the diagonal circle, connected, so the first component test in Theorem~\ref{thm:bundle} is automatic. Write \(u,v\in H^1(P_0;\F_2)\) for the quotient coordinate characters. The actual scalar cocycle in the primitive character is \((-1)^{ts'}\). More explicitly, on the quotient section given by \((x^s y^t,I_2)\) in the transporter, the factor defect in the circle centralizer equals
+\[
+                       \operatorname{diag}(i^{-2ts'},i^{2ts'})
+                                      =(-I_2)^{ts'} .
+\]
+The exponential class in that circle coordinate is \(\beta_4(2v\smile u)=\beta_2(v\smile u)\), up to sign, where \(\beta_q\) is the integral Bockstein with mod-\(q\) coefficients. This is also the primitive character Brauer class of \eqref{eq:brauer}. The inverse primitive character gives the inverse scalar class, with the same order. This explicit factor-defect calculation verifies that the two-layer and orbitwise formulas test the same obstruction here.
+
+Let \(Y_n=N_h\times S^1\) for a closed connected nonorientable surface \(N_h\), \(h\ge3\). It is a closed nonorientable aspherical three-manifold. Use monodromy into \(P_0\) whose first coordinate \(u\) is the mod-two character of \(N_h\) taking one crosscap generator to one and the remaining crosscaps to zero. The second coordinate is the reduction \(v=\bar y_0\) of the integral circle generator \(y_0\in H^1(S^1;\Z)\). This is onto. The torsion element of \(H_1(N_h;\Z)=\Z^{h-1}\oplus\Z/2\) is represented by the sum of all crosscap generators, so \(u\) detects that element. Consequently \(\beta_2(u)\) is the nonzero element of \(H^2(N_h;\Z)=\Z/2\). By reduction from integral \(y_0\), the coefficient identity for Bocksteins and the cup product give
+\begin{equation}\label{eq:manifold}
+             \beta_4(2u\smile v)=\beta_2(u\smile v)
+                  =\beta_2(u)\smile y_0\ne0
+                                     \qquad\text{in }H^3(Y_n;\Z)=\Z/2 .
+\end{equation}
+For the first equality one may use integral cochain lifts of the mod-two factors and the integral cocycle for \(y_0\): the connecting quotient for \(2U V\) modulo four is \(\delta(UV)/2\). The last nonzero assertion is the integral K\"unneth product. Thus every primitive character has topological period two in this input. The faithful \(SU(2)\) type fails \eqref{eq:period}, and hence cannot occur in any ordinary rank-two separator, despite passing the first component test. Adding any number of trivial retained lines to \(\chi\oplus\chi^{-1}\) leaves its primitive multiplicities one and still fails; the obstruction is not canceled by trivial padding.
+
+Here \(\ell_B=2\), achieved by \(\chi^{\oplus2}\), not the square character \(\chi^2\). This unitary type is not determinant one. A genuine determinant-one rank-three upper bound is even flat. Let \(U\) be the two-by-two shift matrix and \(V=\operatorname{diag}(1,-1)\); both are involutions with determinant \(-1\) and \([U,V]=-I_2\). Set
+\begin{equation}\label{eq:pauli}
+              z\longmapsto\operatorname{diag}(i,i,-1),\qquad
+              x\longmapsto\operatorname{diag}(U,-1),\qquad
+              y\longmapsto\operatorname{diag}(V,-1).
+\end{equation}
+All three determinants are one. The first matrix is central in their image and has order four, the other two square to one, and their commutator is \(\operatorname{diag}(-I_2,1)\), which equals the image of \(z^2\). These are the actual relations of \(G_0\). Faithfulness follows since \(U^sV^t\) is scalar for \(s,t\bmod2\) only if \(s=t=0\), and \(z\) then has its full order. A generic vector gives a \(G_0\)-equivariant injection of the regular labels. Thus both ordinary and flat minima on \(X_n=Y_n\times^h_{BP_0}BG_0\) are three.
+
+Now replace \(N_h\) by a closed orientable surface \(\Sigma_g\), \(g\ge2\), using \(Y_o=\Sigma_g\times S^1\). Keep \(G_0,C,\Lambda\) unchanged, and take \(u\) on one oriented handle generator (all others zero) and \(v\) on the circle. The base monodromy is again onto, now both coordinates have integral lifts. In this case all the Brauer classes vanish by orientability, or directly because the Bockstein of \(u\) vanishes. The faithful \(SU(2)\) type has connected circle transporter and passes the second class as well. In particular \(Y_o\to BP_0\) factors through the two-torus by those integral characters. Choose an actual strict separator in rank two for that two-dimensional base and pull it back to \(Y_o\). Its ordinary rank minimum is two. No flat determinant-one rank-two separator exists on either of the group pullbacks: the two commuting base elements, the chosen handle or crosscap generator and the circle generator, have actual lifts with finite first coordinates \(x,y\) and commutator \(z^2\). Since \(C\) is central, a faithful rank-two representation of the pullback would send both lifts to its circle centralizer, so they would commute, whereas the image of \(z^2\) is \(-I_2\). This is impossible. Equation \eqref{eq:pauli} gives flat rank three in both cases.
+
+Thus with the same finite extension, retained kernel and regular labels, the two ordinary ranks are respectively three and two on nonorientable and orientable bases; flat rank is three in both. This is an actual topological Brauer obstruction of a three-dimensional base. It does not rely on the abstract flat scalar period alone, nor on a determinant parity obstruction in a single multiplicity line.
+
+\section{Unbounded cost on arbitrary finite three-complexes}\label{sec:finiteCW}
+
+Let \(n=p^a\ge2\). Take the determinant-normalized finite Weyl group of \cite[\S6]{Second}, generated by the phase and cyclic shift on \(\C^n\), with signs of the shift chosen so that the commutator is a primitive scalar \(\zeta I\), \(\zeta=\exp(2\pi i/n)\). Multiply both original phase and shift matrices by \(1\) for odd \(n\) and by \(\exp(\pi i/n)\) for even \(n\). Since their original determinants are \((-1)^{n-1}\), both corrected matrices have determinant one. Their \(n\)-th powers are the central scalars \(\zeta^{n(n-1)/2}I\); the normal forms of shifts and phases show that the center is \(C=C_n=\langle\zeta I\rangle\), of order \(n\), that the group \(G_0\) has order \(n^3\), and that \(P_0=G_0/C=C_n^2\). The defining \(SU(n)\) representation is faithful. These are the previously used classical matrix groups, including the even-order normalization. Use the regular \(G_0\) labels, a union of \(n^2\) free retained orbits.
+
+Take \(Y=(BP_0)^{(3)}\), the finite bar three-skeleton, with its inclusion into \(BP_0\). It induces an isomorphism on fundamental groups. For every primitive retained character \(\chi\), the scalar multiplier on \(P_0\) has primitive alternating commutator value, up to inverse depending on the convention. With divisible circle coefficients, the universal coefficient map
+\[
+                    H^2(P_0;U(1))\cong
+                                   \operatorname{Hom}(H_2(P_0;\Z),U(1))
+\]
+is an isomorphism. By the cyclic product K\"unneth calculation \(H_2(P_0;\Z)=\Z/n\), on which the cocycle evaluates the primitive commutator (use the alternating two-cycle of the two commuting generators). Hence the scalar class has exact order \(n\). Positive-degree cohomology of the finite group with real coefficients vanishes, so the exponential class in \(H^3(P_0;\Z)\) also has order \(n\). Restriction of that integral group to the actual three-skeleton is injective: the cellular degree-three boundaries are unchanged, and an original three-cocycle which becomes a boundary there was already a boundary in the full complex. Thus the topological Brauer period of every primitive character on \(Y\) is \(n\).
+
+A faithful restriction to the central cyclic \(C\) must contain a primitive character; the unitary criterion forces that character's multiplicity to be at least \(n\). Consequently every actual ordinary determinant-one separator over the indicated \(X\) has rank at least \(n\). The faithful Weyl representation gives an actual rank-\(n\) flat separator (generic vector for the regular labels), so the ordinary and flat minima are \(n\). Here \(\ell_B=n\), whereas the basic faithful invariant determinant-one rank is two, from \(\chi\oplus\chi^{-1}\) (the basic \emph{unitary} rank is one). Thus, at fixed prime, arbitrary finite three-complexes have an unbounded ordinary-to-basic rank ratio even for central cyclic kernels. Unlike a closed nonorientable three-manifold, this finite three-complex can retain Brauer periods of arbitrary \(p\)-power order. We make no asphericity or finite-inflation-tower assertion about this skeleton example.
+
+\section{Cofinal finite-high comparisons on three-dimensional classifying bases}\label{sec:tower}
+
+Now assume \(Y=BB\) for a group admitting a finite classifying CW complex of dimension at most three, with the specified epimorphism \(B\to P_0\). Thus \(X=B\Pi\), where \(\Pi=G_0\times_{P_0}B\). For any allowed tower of finite \(p\)-quotients \(B\to P_L\to P_0\), let \(Q_L=G_0\times_{P_0}P_L\). All labels are pulled from \(G_0\) and are nonempty and \(C\)-free.
+
+\begin{theorem}[Finite-high range]\label{thm:finite}
+If at rank \(r\ge2\) arbitrarily high actual bar skeleta of allowed \(BQ_L\) admit determinant-one separators, some faithful fusion-invariant type satisfies the bundle criteria. If the tower is cofinal among finite \(p\)-quotients and \(B\) is pro-\(p\)-good with finite discrete \(p\)-primary coefficients, the criterion is also sufficient at \(r\ge3\). At rank two it is sufficient whenever a chosen actual discrete separator is ordinarily null on some allowed pure kernel cover (equivalently its ordinary restriction on the initial pure cover is away-\(p\) null). This last requirement is not presumed to follow from the bundle criteria on three-dimensional bases.
+\end{theorem}
+
+The affirmative finite-high conclusion means that for every \(N\) some allowed level permits actual separation of all specified torsors on bases of CW homotopy dimension at most \(N\). No common level through all \(N\) is asserted. In the negative direction failure of all faithful type tests gives a uniform threshold on skeleton dimension for every level. The proof of sufficiency uses the cohomological goodness hypothesis; necessity does not.
+
+\subsection{Faithful underlying-bundle compactness}
+
+Necessity extends the underlying-bundle compactness argument of \cite[\S2]{Second}, rather than asserting compactness in every configuration section stage in base dimension three. For any finitely generated coefficient module \(M\), the extension spectral sequence for \(C\to\Pi\to B\) has, in total degree \(q>3\), only finite \(p\)-group terms: the base has cohomological dimension at most three, so the kernel degree is positive. Finite-kernel transfer and the finite-rank bar modules give finite \(p\)-primary kernel cohomology, and the finite CW model of \(B\) gives finite cohomology with these finite coefficient modules. The finite filtration therefore implies finiteness of \(H^q(\Pi;M)\). Since \(BSU(r)\) is 3-connected with finitely generated homotopy groups, every ordinary Postnikov stage of it has a finite set of map components from \(B\Pi\), by the usual lift and difference torsors in the degrees at least four.
+
+Pull the varying finite witnesses to the corresponding bar skeleta of \(B\Pi\). For a \(j\)-type, restriction to the \(N\)-skeleton is bijective on map components for \(N\ge j+1\), by cellwise extension of maps and homotopies. Extend the truncated witness maps accordingly. Choose nested unbounded subsequences yielding fixed classes at each such stage. They are compatible by using witnesses of sufficiently high dimension in the common subsequences. Rectify the actual maps by homotopy lifting in the Postnikov tower and take its homotopy limit. This gives an actual ordinary bundle \(W\) on \(B\Pi\), with the selected components of the finite-origin underlying bundles.
+
+We must protect the restricted faithful type under this passage. By the ordinary representation correspondence on \(BC\), if \(W\)'s restriction were not faithful, some subgroup \(C_p\le C\) would have a trivial restricted bundle. The fixed finite graph test of \cite[Lemma 3]{Finite} gives a fixed finite skeleton of \(BC_p\) on which no such trivial target can separate the actual free labels. Choose a Postnikov stage at least its dimension and one finite witness in the corresponding subsequence, with enough cells. Its restricted underlying map and \(W\)'s restricted map have homotopic ordinary classifying maps on this skeleton: their maps to the chosen stage agree up to homotopy, and the Postnikov comparison has sufficiently connected fiber to lift the relative homotopy prism. Thus the witness has trivial actual bundle on this retained skeleton despite its separating labels, a contradiction. This is the actual restricted-label gate of \cite{Second}, not merely a bound on some character of an unrelated bundle.
+
+We obtain a faithful type for an actual ordinary bundle on \(B\Pi\), hence both necessary bundle conditions by the preceding theorems. This gives an ordinary discrete separator by Theorem~\ref{thm:sep}, possibly with a different bundle; the compactness argument alone did not furnish a full configuration section in the limit bundle. Rank-one determinant-one separation for nontrivial \(C\) is excluded by the same fixed retained gate, or by torsion-freeness of the planar braid group \cite[Theorem 8]{FN}.
+
+\subsection{Specified descent and the manifold examples}
+
+On a cofinal good tower, the retained-extension coefficient comparison of \cite{Good} applies to \(\Pi\). The ordinary configuration target \(T=\Conf_\Lambda(\C^r)//SU(r)\) has its genuine relabel action through \(G_0\). For \(r\ge3\) its configuration fiber is at least 4-connected and \(BSU(r)\) is 3-connected, so \(T\) is at least 3-connected. The actual full discrete section obtained from the bundle test has ordinarily trivial restriction in the product trivialization on the pure \(B_0\)-cover, which has a finite three-dimensional classifying model. By the specified integral descent criterion \cite[Theorems 1--2]{Good}, for every finite \(j\) its section-stage component descends to an actual allowed finite-stage component. Choose \(j\ge N\); on the finite \(N\)-skeleton the adequately connected truncation map lifts it to a genuine full section. This proves sufficiency for all torsors of the prescribed dimension by cellular approximation.
+
+Exactly the same descent argument works at rank two for a specified discrete section ordinarily null on an allowed pure cover (with the equivalent away-primary condition given by \cite[Theorem 2]{Good}). However \(T=\Conf_\Lambda(\C^2)//SU(2)\) need only be 2-connected. In particular its degree-three homotopy may be nonzero. A discrete section on a pure three-dimensional cover is not automatically null, so we do not deduce this rank-two finite-high condition from the component and Brauer bundle tests alone. This is the analogous boundary to the three-torus argument of \cite{Second}.
+
+For the two product manifold groups in Section~\ref{sec:orientation} at \(p=2\), the required goodness can be seen directly. Cofinal product kernels of the surface factor and the \(2\)-power circle subgroups are cofinal among finite \(2\)-quotient kernels in the product. Indeed intersect any such kernel with each factor and choose contained normal \(2\)-power-index subgroups there. Pass eventually to orientable surface kernels in the nonorientable case. Restriction to characteristic mod-two homology kernels kills \(H^1\) of each surface and kills \(H^2\) by the even degree. A deeper circle cover kills \(H^1\) of the circle subgroup. Mod-two K\"unneth kills all positive-degree cohomology restrictions of these product kernels. The natural LHS spectral sequences for finite quotients, with fixed total group, then give the comparison by filtered colimit of their bottom row, just as in \cite{Surface,Good}. The general finite-coefficient comparison follows by the finite-module filtration in \cite{Good}. Refining by actual product subgroups gives the same comparison on any cofinal tower.
+
+In the oriented product example the rank-two separator was pulled back from the two-torus via integral characters giving the quotient map. On the first pure product cover the map factors through the appropriate pure finite cover of that two-torus, in the actual product trivializations of the labels. The ordinary configuration target is 2-connected, so its map from that two-dimensional cover is null. Thus the rank-two ordinary affirmative case descends on every cofinal tower. In the nonorientable product example the failed Brauer condition gives uniform finite-high exclusion of rank two by the necessary argument above. The actual faithful rank-three \(SU(3)\) representation \eqref{eq:pauli} of \(G_0\) gives a flat separator at every level in both examples. For flat rank two, any such high witness has faithful retained restriction by the fixed graph gate, and pulling its actual representation to \(\Pi\) yields the literal commutator contradiction already established. Hence the same exact ordinary and flat minima hold in sufficiently high dimension at appropriate allowed levels, with lower bounds uniform over levels. The arbitrary finite three-complex in Section~\ref{sec:finiteCW} is not asserted to arise from this cofinal three-dimensional classifying-space hypothesis.
+
+As in \cite[\S4]{Finite}, the finite-skeleton statements transfer to free linearized Godeaux--Serre projective complete-intersection models of the actual finite groups, using \cite[\S20, Proposition 15]{SerreGS}. The positive level may depend on the prescribed model dimension, and the negative common high-skeleton threshold gives a common high-dimension lower bound. These finite-high assertions do not revise the distinct discrete bundle and separation criteria of Theorems~\ref{thm:bundle}--\ref{thm:sep}.
+
+\section{Prior results and scope}
+
+All linked companion entries below are fixed versions. The graph quotient is classical single-orbit-type equivariant bundle theory \cite{Lashof}; related classifications concern split group spaces \cite{HH}. The torus-class obstruction formula and its actual comparison in the three-torus setting already appear in \cite{Second}. Classical twist extraction and induction of isotypic multiplicity blocks are given by G\'omez--Uribe \cite[Theorems 2.5 and 3.2]{GU}. We use the canonical completed centralizer comparison to detect the constraints even for arbitrary ordinary bundles on the Borel total space. In particular we do not assume a prescribed ordinary bundle splits in the genuine equivariant category.
+
+The topological period--index equality in dimension at most four is classical. Woodward studied principal projective unitary bundles on four-complexes \cite{Woodward}; we do not use his stronger characteristic-class formula. In the modern Postnikov account of Antieau--Williams \cite[\S4 and Theorem 2.5]{AW}, the low stage of \(BPU(n)\) is \(K(\Z/n,2)\), with its next obstruction in degree five, explaining the fixed-degree projective existence test in dimension at most four. The abstract period--index fact is not the new claim of this work. Here the Brauer classes are prescribed separately by actual retained representation types on inertia covers, their multiplicities enter the ordinary Borel-bundle criterion, and a coupling through weighted integral transfer determines actual determinant-one existence. The strict configuration lift then addresses separation, which is not a statement about an index gcd or a single projective bundle. The orientation example distinguishes actual topological obstruction from the oriented flat scalar periods of \cite{Orbitwise} and the surface determinant-transfer system of \cite{Mixed}. The arbitrary finite three-complex illustrates the cost of that ordinary Brauer obstruction when the fusion width and basic determinant-one width are small, unlike the noncentral fusion example already in \cite{Second}.
+
+We do not infer that every ordinary bundle is strict, that the bundle classification suffices for generic rank-two separation in dimension four, or that the first Brauer-period criterion controls arbitrary higher dimensions. Nor do we assert a general finite-high rank-two sufficient direction on three-dimensional bases without the additional ordinary null condition.
+
+\begin{thebibliography}{99}
+\footnotesize
+\setlength{\itemsep}{0pt}
+\bibitem{Second} \href{https://github.com/JA20261201/MATH/blob/e284245dfdec3d4760c0bc2f5d6b51b5054044d7/publications/2027-01-01/geometry/SecondTransporterObstruction.pdf}{A second transporter obstruction for separation under rank-three abelian inflation}, companion manuscript.
+\bibitem{Surface} \href{https://github.com/JA20261201/MATH/blob/caef079fed6af3be7856b1d206f51c4c9146326b/publications/2027-01-01/geometry/SurfaceComponentSeparation.pdf}{Surface component obstructions and flat versus ordinary separation under cofinal inflation}, companion manuscript.
+\bibitem{Mixed} \href{https://github.com/JA20261201/MATH/blob/76bae5b93bc2f08775dc49f603cdb98cadf60acc/publications/2027-01-01/geometry/MixedInertiaSeparation.pdf}{Mixed-orientation inertia and weighted determinant compatibility for stable surface separation}, companion manuscript.
+\bibitem{Orbitwise} \href{https://github.com/JA20261201/MATH/blob/9fe37dbb833a3e2965545b07f50ed4f323243f27/publications/2027-01-01/geometry/OrbitwiseFlatSurfaceSeparation.pdf}{Orbitwise flat multiplicities and finite-image separation over surface groups}, companion manuscript.
+\bibitem{Good} \href{https://github.com/JA20261201/MATH/blob/6204fed2d466e969824d939f36cdbcae10fa1c7c/publications/2027-01-01/geometry/CohomologicalBoundariesForInflation.pdf}{Cohomological boundaries for inflation of section spaces and separation over free bases}, companion manuscript.
+\bibitem{Finite} \href{https://github.com/JA20261201/MATH/blob/0c1c3ef4d8abaf8781b71927c41684ef52a2f5a7/publications/2027-01-01/geometry/FiniteGroupSeparators.pdf}{When variable vector bundles cannot save rank: finite \(p\)-groups and separation of covers}, companion manuscript.
+\bibitem{Lashof} R.~Lashof, Equivariant bundles over a single orbit type, \emph{Illinois J. Math.} \textbf{28} (1984), 34--42, \href{https://doi.org/10.1215/ijm/1256046151}{DOI 10.1215/ijm/1256046151}, Lemma 1.4, Proposition 1.6, Theorem 1.9.
+\bibitem{HH} I.~Hambleton and J.-C. Hausmann, Equivariant bundles and isotropy representations, \emph{Groups Geom. Dyn.} \textbf{4} (2010), 127--162, \href{https://arxiv.org/abs/0704.2763}{arXiv:0704.2763}, Theorems A, 3.2 and 4.5.
+\bibitem{BrotoKitchloo} C.~Broto and N.~Kitchloo, Classifying spaces of Kac--Moody groups, \emph{Math. Z.} \textbf{240} (2002), 621--649, \href{https://math.jhu.edu/~nitu/papers/fulltext-2.pdf#page=26}{author's PDF}, Propositions 7.2 and 7.5, pp.~644--647.
+\bibitem{BousfieldKan} A.~K. Bousfield and D.~M. Kan, \emph{Homotopy Limits, Completions and Localizations}, Lecture Notes in Mathematics \textbf{304}, Springer, 1972, Chapter VI, Proposition 5.1 and Example 5.2, p.~183, \href{https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/bk-yellow.pdf#page=188}{scan}.
+\bibitem{SerreLocal} J.-P. Serre, \emph{Local Fields}, translated by M.~J. Greenberg, Graduate Texts in Mathematics \textbf{67}, Springer, 1979, Chapter VII, \S7, pp.~118--120, especially Exercise 3, p.~120, \href{https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/Serre-Local.pdf#page=126}{scan}.
+\bibitem{GU} J.~M. G\'omez and B.~Uribe, A decomposition of equivariant \(K\)-theory in twisted equivariant \(K\)-theories, \emph{Internat. J. Math.} \textbf{28} (2017), 1750016, \href{https://arxiv.org/abs/1604.01656}{arXiv:1604.01656}, Theorems 2.5 and 3.2.
+\bibitem{Woodward} L.~M. Woodward, The classification of principal \(PU_n\)-bundles over a 4-complex, \emph{J. London Math. Soc.} (2) \textbf{25} (1982), 513--524, \href{https://doi.org/10.1112/jlms/s2-25.3.513}{DOI 10.1112/jlms/s2-25.3.513}.
+\bibitem{AW} B.~Antieau and B.~Williams, The topological period--index problem over 6-complexes, \emph{J. Topol.} \textbf{7} (2014), 617--640, \href{https://arxiv.org/abs/1208.4430v3}{arXiv:1208.4430v3}, Theorem 2.5 and \S4 (especially diagrams (5)--(6)); \href{https://doi.org/10.1112/jtopol/jtt042}{DOI 10.1112/jtopol/jtt042}.
+\bibitem{FN} E.~Fadell and L.~Neuwirth, Configuration spaces, \emph{Math. Scand.} \textbf{10} (1962), 111--118, \href{https://ncatlab.org/nlab/files/FadellNeuwirth-ConfigSpaces.pdf#page=8}{original scan}, Theorem 8, p. 118.
+\bibitem{SerreGS} J.-P. Serre, Sur la topologie des vari\'et\'es alg\'ebriques en caract\'eristique \(p\), \emph{Symposium internacional de topolog\'ia algebraica}, Mexico (1958), 24--53, \S20, Proposition 15.
+\end{thebibliography}
+\end{document}
+
