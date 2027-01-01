@@ -10,6 +10,8 @@
 
 ### 已复核 · Checked
 
+- [有序词乘法的几何边界子秩等式 / Exact geometric width for ordered words](publications/2027-01-02/verification/lean-08/README.md)：对应 Hexagon 2612.13386v1 中相同截断自由词代数直积的几何等式。Lean 在统一的矩阵限制闭包定义下证明 m(b+1) 可达、所有更大宽度不可达。上界使用逐行展开、空词列碰撞与交替多项式分离。无限域、b ≥ 3、a ≥ 1；不包括普通子秩、代数闭包的构造和全文形式化。
+
 - [相同因子直积的几何下界 / Lower bound for identical factors](publications/2027-01-02/verification/lean-07/README.md)：对照 Hexagon 2612.13386v1 的有序词定理，Lean 在无限域上证明宽度 m(b+1) 的对角张量属于 m 个相同分量的矩阵限制闭包。证明覆盖混合坐标消失及多项式拉回。138 项指定声明含 123 项复用；不是上界、普通子秩或整篇论文的形式化。
 
 - [相容模式的表示代价 / The cost of compatibility](publications/2027-01-02/geometry/CostOfCompatibility/README.md)：把有理节点曲线的最少删点数与每标签至多四个严格不等式的表示成本联系起来，误差至多线性。单一极小冲突只需二次代价，但几乎所有标号复形需要指数代价。Lean 检查仿射提升和极小核支撑；Python 复算 17,853 个有理案例，符号计数及几何结论未整体形式化。

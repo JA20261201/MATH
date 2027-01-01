@@ -16,6 +16,10 @@
 
 ## Lean 形式化 · Selected formal proofs
 
+**[第八批：有序词乘法的几何边界子秩等式 / Exact geometric width for ordered words](verification/lean-08/README.md)**
+
+[主证明](verification/lean-08/WordEquality.lean) · [标量轴计数](verification/lean-08/SlotCount.lean) · [清单](verification/lean-08/manifest.json) · [复验](verification/lean-08/verify.py) · [预期输出](verification/lean-08/expected.txt)。无限域、b ≥ 3、a ≥ 1，m 个相同分量的几何最大宽度为 m(b+1)。主证明同一坐标下核实上下界，不含普通子秩。
+
 **[第七批：相同因子直积的几何下界 / Lower bound for identical factors](verification/lean-07/README.md)**
 
 [Lean 源码](verification/lean-07/ProductWords.lean) · [清单](verification/lean-07/manifest.json) · [复验](verification/lean-07/verify.py) · [预期输出](verification/lean-07/expected.txt)。将单因子闭包定理扩展到任意 m 个相同分量。完整矩阵允许混合分量；不包括上界。
