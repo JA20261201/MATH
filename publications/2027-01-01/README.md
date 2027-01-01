@@ -79,6 +79,7 @@ These are working manuscripts, not journal publications. Read the hypotheses in 
 | [权重二上同调中的联合检验](monodromy/fixed-weight-certificate-places.pdf) | Weight-two certificates · [TeX](monodromy/fixed-weight-certificate-places.tex) | 9 | 每个例子由同一代数对应从一个阿贝尔簇的二次上同调中选出；允许基域和系数域变化。 |
 | [符号环面上的两处判据](monodromy/sign-orbit-certificates.pdf) | Reciprocal sign orbits · [TeX](monodromy/sign-orbit-certificates.tex) | 10 | 指定权重二环面类中无四元符号关系时，有限证书存在便至多需要两处。六维例子达到上界。 |
 | [自乘积的完整有限位极点与四项缺陷](monodromy/complete-tate-pole-defects.pdf) | Complete finite pole defects · [TeX](monodromy/complete-tate-pole-defects.tex) | 8 | 在指定的好位互反假设下，同时记录整体半单性、圈类和坏位单值算子的缺陷。 |
+| [带标记元组的恢复阈值](monodromy/marked-tuple-recovery.pdf) | Marked Frobenius tuples · [TeX](monodromy/marked-tuple-recovery.tex) | 9 | 需要共同整格标记及各精度联合统计；交换化维数给出普适界。 |
 | [半单性传递与双塔检验](monodromy/semisimplicity-transfer.pdf) | Semisimplicity transfer · [TeX](monodromy/semisimplicity-transfer.tex) | 5 | 从逐元素蕴含到代数像的映射；双塔检验需要同特征多项式和精确极限。 |
 | [相同分布与不同群结构](monodromy/unipotent-haar-distributions.pdf) | Single-element distributions · [TeX](monodromy/unipotent-haar-distributions.tex) | 8 | 任给有限组 ℓ ≥ 5，可选同一个扩域；比较分布而非同一元素。 |
 | [有限元组上的同时整共轭](monodromy/bounded-tuples.pdf) | Simultaneous integral conjugacy · [TeX](monodromy/bounded-tuples.tex) | 6 | 对每个给定的 k ≥ 2 构造混合权重族；所有地方的整 Tate 模均同构，整体表示却不同。 |

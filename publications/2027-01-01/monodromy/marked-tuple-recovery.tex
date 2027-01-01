@@ -1,0 +1,857 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1.08in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Frob}{Frob}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Ga}{\mathbb G_a}
+\newcommand{\Gm}{\mathbb G_m}
+\title{Marked Frobenius Tuples and the Sharp Arity\\
+for Unipotent Radical Recovery}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Fix a coefficient prime $\ell$ and an actual Galois
+representation with open semisimple image and open
+unipotent kernel in its algebraic envelope. We extend
+the spectral identity-fiber extraction to marked tuples
+of independent Frobenii, using one common spectral
+depth. Taking the ratio of weighted and unweighted
+coefficients at the top exponent gives the joint
+Haar means on the actual unipotent kernel. The marked
+observations require a common finite integral module;
+they can be supplied by cardinalities of finite systems
+of intertwining equations rather than by recording
+entire simultaneous conjugacy classes. For a connected
+unipotent radical $U$, joint integral laws on
+$r=\dim U/[U,U]$ elements determine the represented
+algebraic subgroup up to integral conjugacy. The
+arity is sharp for every $r\ge2$, by actual mixed
+one-motive examples, including a two-parameter
+Kronecker-pencil pair. This differs from recovery by
+ordinary unmarked Frobenius polynomials, and does not
+assert recovery of the compact image subgroup or the
+Galois representation itself. No finite-prime inference
+or unconditional semisimplicity claim is made.
+\end{abstract}
+
+\noindent\textit{AI-led research draft; no human peer
+review has been performed.}
+
+\section{Statement and scope of the observations}
+
+Fix $F=\Q_\ell$ for a rational prime $\ell$.
+Let $V$ be an actual continuous, finitely ramified
+$N$-dimensional $F$-representation of a number-field
+Galois group $G_K$ and let $L$ be a stable full
+$\Z_\ell$-lattice. Write $G$ and $\Gamma$
+for the algebraic envelope and compact image on $V$,
+and $H$ and $\Gamma_s$ for the corresponding objects
+on the actual semisimplification $V^{\rm ss}$.
+Then the algebraic quotient $\pi:G\to H$ has
+unipotent kernel $U=R_u(G^\circ)$, by the composition
+filtration. Let
+\[
+       \Delta=\ker(\Gamma\to\Gamma_s)
+                   =\Gamma\cap U(F),\qquad
+       \Delta_0=\ker(G_K\to\Gamma_s).
+\]
+We assume $\Gamma_s$ is open in $H(F)$ and
+$\Delta$ is open in $U(F)$, which hold for actual
+Hodge--Tate representations at every coefficient place.
+These are actual-image hypotheses, not consequences
+of bare matching of characteristic polynomials.
+
+For $q$ elements of a compact subgroup of
+$\GL_N(\Z_\ell)$, its joint integral law means the
+pushforward of the product normalized Haar measure
+to the simultaneous conjugacy classes of the
+$q$-tuples modulo $\ell^m$ for every $m\ge1$.
+The conjugation is by a \emph{single} element of
+$\GL_N(\Z/\ell^m)$ on the tuple, not separately
+on each coordinate. This law is meaningful for
+different lattices after choosing integral bases;
+the choices do not change the law up to conjugacy.
+
+A preceding single-element extraction~\cite{Fibers}
+uses the classical zero-orbit germ to determine
+Haar means over the actual unipotent kernel.
+Another preceding example~\cite{Bounded}
+has identical integral comparisons on bounded
+tuples despite distinct represented envelopes.
+We show how marked joint statistics recover the
+unipotent radical with a sharp universal arity.
+
+\begin{theorem}[Recovery and sharp arity]\label{thm:main}
+Suppose the above actual-image hypotheses hold.
+From the ordinary spectral depth densities and the
+marked, joint finite-integral statistics of
+Section~\ref{sec:marked}, one recovers the joint
+integral laws on $\Delta$ at any supplied tuple
+arity $q$. The statistics can equivalently be
+finite intertwiner cardinality means as in
+Section~\ref{sec:counts}.
+
+For any two such represented unipotent radicals of
+the same dimension in $\GL_N(F)$, let
+$r_i=\dim U_i/[U_i,U_i]$. If their joint integral
+laws agree at $q\ge r_1$, then the algebraic
+subgroups $U_1,U_2$ are conjugate by a matrix in
+$\GL_N(\Z_\ell)$ in the chosen mother lattice bases.
+The same statement holds with $r_2$ instead.
+Equality of the single-element marginals also
+determines equality of their dimensions.
+
+The sufficient arity $r$ is sharp as a universal
+bound for every $r\ge2$: there are actual
+one-motive representations with unipotent radicals
+of abelianization dimension $r$, with all joint
+integral laws of arity at most $r-1$ equal, and
+nonconjugate represented algebraic radicals even
+over $\overline F$.
+\end{theorem}
+
+The marked arithmetic inputs are defined explicitly:
+they require a common finite integral module and
+the marked finite Galois action for the tuples.
+No claim is made that ordinary point counts,
+unmarked local conjugacy classes, or a compatible
+polynomial system supply that information.
+The reconstruction concerns the algebraic
+unipotent radical embedded in $\GL_N$,
+not the compact subgroup $\Delta$ itself,
+the full algebraic envelope, its extension
+classes, or the Galois homomorphism.
+
+\section{Joint identity-fiber extraction}
+
+Let $d_H=\dim H$ and let $Q_n\subset\Gamma_s$
+consist of elements whose eigenvalues $\lambda$
+on $V^{\rm ss}$ all satisfy $v_\ell(\lambda-1)\ge n$,
+with $v_\ell(\ell)=1$. These conditions depend
+only on the characteristic polynomial, hence are
+read from $V$ itself. They are conjugation-invariant
+and clopen.
+For a locally constant function $f$ on $\Gamma_s$
+set
+\[
+                       I_k(f)=\int_{Q_{2k}} f\,d\mu_s ,
+\]
+where Haar on the compact group has mass one.
+The identity-fiber theorem of~\cite{Fibers},
+using the classical Shalika-germ expansion,
+Rogawski zero germ and parabolic descent, gives
+the eventual exact expansion
+\begin{equation}\label{eq:single}
+        I_k(f)=\sum_{i=0}^{d_H}c_i(f)\ell^{-2ki},
+            \qquad c_{d_H}(f)=\kappa f(1),
+                 \quad\kappa\ne0 .
+\end{equation}
+There is no quasi-split assumption and no
+semisimple lattice is required. The coefficient
+at $d_H$ is the fastest allowed decay term,
+not the leading conditional probability.
+
+For a locally constant statistic $a$ on
+$G_K^q$, let $f$ be its fiberwise Haar average
+on $\Gamma_s^q$ against $\Delta_0^q$.
+The average is well-defined and locally constant,
+by passage to finite quotients and openness
+of the compact-group quotient. Compact Haar
+disintegration gives the unnormalized mean
+\begin{align}
+ I_k^{(q)}(a)
+  &:=\int_{G_K^q} a(g_1,\ldots,g_q)
+        \prod_{i=1}^q\mathbf1_{Q_{2k}}(\pi_s(g_i))
+                                      \,d\mu^q \notag\\
+  &=\int_{Q_{2k}^q}f(h_1,\ldots,h_q)\,d\mu_s^q.
+                  \label{eq:product}
+\end{align}
+Here $\pi_s:G_K\to\Gamma_s$ is the actual
+semisimple image map and $\mu$ is Haar probability
+on $G_K$.
+
+By compactness a locally constant function on a
+finite product of profinite groups factors
+through a product of finite quotients. Hence it
+is a finite linear combination of products of
+one-variable locally constant functions. Apply
+\eqref{eq:single} to each factor. The use of
+one common spectral depth in all coordinates yields
+\begin{equation}\label{eq:multi}
+ I_k^{(q)}(a)=\sum_{i=0}^{q d_H}C_i(a)\ell^{-2ki},
+ \qquad
+ C_{q d_H}(a)=\kappa^q
+                       \int_{\Delta_0^q}a .
+\end{equation}
+Indeed only the term with index $d_H$ in
+\emph{every} factor can reach the extreme index
+$q d_H$. For each fixed statistic only finitely
+many one-variable expansions are used, so the
+common eventual assertion holds.
+
+For completeness, on sequences indexed by
+$k$, write $T$ for forward shift and set
+$z_i=\ell^{-2i}$. For the bound $B=qN^2$ introduce
+\begin{equation}\label{eq:projector}
+ \mathcal P_j=
+   \prod_{\substack{0\le i\le B\\i\ne j}}
+                \frac{T-z_i}{z_j-z_i}.
+\end{equation}
+These polynomials project onto the individual
+eventual exponential terms. The value of $d_H$
+is the largest nonzero coefficient index in
+\eqref{eq:single} with $f=1$, known from
+the ordinary spectral densities. Since
+$I_k^{(q)}(1)=I_k(1)^q$, we obtain the exact
+eventual ratio
+\begin{equation}\label{eq:extract}
+      \frac{(\mathcal P_{q d_H} I^{(q)}(a))_k}
+           {(\mathcal P_{q d_H} I^{(q)}(1))_k}
+                    =\int_{\Delta_0^q}a .
+\end{equation}
+The denominator is nonzero at sufficiently
+large depth, equal there to
+$\kappa^q\ell^{-2kq d_H}$.
+This signed coefficient extraction is different
+from taking a conditional probability limit.
+Its onset can depend on the fixed statistic,
+and no approximation or numerical stability
+assertion is made. Normalized Haar on
+$\Delta_0^q$ pushes to product normalized Haar
+on $\Delta^q$. Thus \eqref{eq:extract} gives
+the joint observation needed in
+Theorem~\ref{thm:main}.
+
+\section{An actual marked arithmetic protocol}\label{sec:marked}
+
+At each fixed precision $m$ suppose that the
+finite shared module $L/\ell^mL$, with its
+actual Galois action, supplies the specified
+tuple statistic. It is allowed to be invariant
+under simultaneous conjugation without being
+invariant under separate conjugation of each
+coordinate. We describe the precise arithmetic
+sampling convention for the required means;
+this is a theoretical prime-density statement,
+not an effective procedure.
+
+Fix spectral depth $2k$ and take
+$M\ge\max\{m,2kN\}$. The condition $Q_{2k}$
+is intrinsic to the characteristic polynomial
+of the actual matrix: the $j$th coefficient
+after shifting the eigenvalues by $-1$ must
+have valuation at least $2kj$ for each $j$.
+Equivalently the roots of the polynomial
+after scaling by $\ell^{-2k}$ are integral.
+The condition therefore factors through the
+actual matrix action on $L/\ell^M L$.
+Let $C$ be the finite image and $K_M/K$ the
+finite Galois extension cut out by its kernel,
+with this shared action on the mother module.
+If an additional finite statistic requires
+another finite quotient, take the appropriate
+compositum. No integral action of $V^{\rm ss}$
+is invoked.
+
+For each good unramified \emph{base} prime $v$
+of $K$, average uniformly over all primes $w$
+above $v$ in $K_M$. The Frobenius at that marked
+prime relative to the unramified extension
+$K_M/K$ is an element $\sigma_w$ of $C$.
+It is not the Frobenius at $w$ in the
+absolute Galois group of $K_M$.
+The $w$ form the cosets of the decomposition
+subgroup $\langle\sigma_w\rangle$ and the
+values $\sigma_w$ range over its conjugacy
+class. Each class element occurs with the
+same multiplicity
+$|Z_C(\sigma_w)|/|\langle\sigma_w\rangle|$,
+where $Z_C$ denotes the centralizer.
+Hence this uniform mark average is the
+uniform average on the conjugacy class.
+Finite Chebotarev for base primes gives the
+class weight equal to its cardinality
+divided by $|C|$. Combining these facts
+gives the uniform measure on $C$.
+
+Now choose $q$ base primes independently
+with norm at most $x$ and independently
+average their marks in the shared finite
+quotient. Omitting the tuples with repeated
+base primes does not change the limit.
+Normalize by the number of all good base
+prime tuples, with each mark weighted as
+above, and multiply the statistic by the
+$q$ spectral indicators. The limit as
+$x\to\infty$ is precisely
+\eqref{eq:product}, by the product of the
+individual finite Chebotarev limits and
+the finite table of the statistic on $C^q$.
+The norm cutoff is on base primes, not
+their marks. The prime-density limit is
+taken at each fixed $k,m,q$, only afterwards
+is the signed spectral-depth extraction
+\eqref{eq:extract} used.
+
+This specifies an actual marked finite
+module observation. In a geometric
+setting the shared finite action can come
+from the actual integral cohomological
+lattice; unmarked cohomology cardinalities
+of unrelated reductions alone do not
+give the tuple comparison. An exhaustive
+uncompressed list of the finite module
+actions could also specify the compact
+image by inverse limits; our claim is
+sufficiency of compressed simultaneous
+tuple laws, not that acquiring them is
+necessarily cheaper. Choosing arbitrary
+representatives of separate unmarked
+conjugacy classes would not be this protocol.
+
+For perspective, V. Lafforgue's excursion
+construction~\cite[Proposition~8.2, (8.5) and
+the ensuing uniqueness discussion]{VL}
+uses the diagonal algebraic quotient of
+tuples to recover simultaneous conjugacy
+up to semisimplification of semisimple
+Langlands parameters. Our observation is
+different from those algebraic invariant
+functions on tuples. In characteristic
+zero a tuple in a common unipotent matrix
+group is simultaneously upper
+unitriangular over the algebraic closure.
+A diagonal cocharacter contracting all
+strictly upper triangular entries puts
+the identity tuple in its simultaneous
+orbit closure. Thus every regular
+invariant function on tuples has the
+same value at it as on the identity
+tuple. In particular traces of all words
+in the tuple do not resolve the radical.
+The integral simultaneous laws used here
+are not a formal consequence of those GIT
+invariants, nor ordinary reciprocity
+matching.
+
+\section{An interface using only intertwiner counts}
+\label{sec:counts}
+
+Instead of recording simultaneous conjugacy classes
+directly, one can use the following counts.
+At a fixed finite precision put
+$R=\Z/\ell^m$ and $V_R=L/\ell^mL$.
+A $q$-tuple $\mathbf g=(g_1,\ldots,g_q)$
+makes $V_R$ a finite $R$-module equipped
+with $q$ specified automorphisms.
+Its isomorphism class for this structure
+is exactly the simultaneous conjugacy
+class of $\mathbf g$ under $\GL_N(R)$.
+
+A test object $X$ is a finite $R$-module
+equipped with $q$ specified automorphisms
+$S_1,\ldots,S_q$, with $|X|\le|V_R|$.
+Define the count
+\begin{equation}\label{eq:hom}
+ h_X(\mathbf g)=
+ \big|\{f\in\Hom_R(X,V_R):
+                          g_i f=fS_i\text{ for all }i\}\big|.
+\end{equation}
+This is the size of the kernel of a finite
+system of linear intertwining equations
+on the shared module, invariant under
+simultaneous conjugation. There are only
+finitely many isomorphism classes of test
+objects for the fixed bound.
+
+\begin{lemma}[Finite count inversion]\label{lem:counts}
+For any law on the finite simultaneous
+conjugacy classes of tuples in $\GL_N(R)$,
+the means of \eqref{eq:hom} over the test
+objects with $|X|\le|V_R|$ determine that
+law uniquely, by a linear recursion.
+No higher moments of these counts are
+necessary.
+\end{lemma}
+
+\begin{proof}
+In the category of $R$-modules with the
+$q$ specified automorphisms, every
+homomorphism from $X$ to the tuple module
+has a unique invariant kernel $K\subset X$.
+The induced map from $X/K$ is injective.
+Conversely every such injection determines
+one homomorphism with that kernel.
+Thus, writing $j_X$ for the corresponding
+injective intertwiner count,
+\begin{equation}\label{eq:recursion}
+                     h_X=\sum_K j_{X/K},
+\end{equation}
+where $K$ runs over the actual invariant
+submodules. Every nonzero $K$ has a
+strictly smaller quotient. Recursion on
+$|X|$ computes the means of all $j_X$
+from those of $h_X$, including the term
+$K=0$ separately. All quotient tests remain
+within the given size bound.
+
+When $|X|=|V_R|$, an injection is an
+isomorphism. Thus
+\[
+\mathbb E j_X=|\Aut(X;S_1,\ldots,S_q)|\cdot
+\Pr(\text{the tuple module is isomorphic to }X).
+\] These exact probabilities
+for the free underlying modules of rank $N$
+are precisely the desired class probabilities.
+\end{proof}
+
+This kernel-quotient count is classical
+Lov\'asz-type finite homomorphism counting.
+For the original method see
+Lov\'asz~\cite{Lovasz}; for a general
+categorical formulation and its antecedents
+see Reggio~\cite[Theorem~4.3 and
+Remark~4.4]{Reggio}. We include the elementary
+module recursion because its \emph{linear}
+form works directly for means and needs no
+joint moment inversion. It is not a new
+finite-structure isomorphism theorem.
+
+Each $h_X$ is a locally constant joint
+statistic on the shared actual finite module.
+Use the marked averages and signed extraction
+of Sections~2--3 to obtain its mean on
+$\Delta^q$. Lemma~\ref{lem:counts} then
+gives the desired joint integral law at
+precision $m$. Thus complete class labels
+need not themselves be the input: the
+finite linear-system cardinality means
+suffice. These still require shared marks
+and the actual finite module actions;
+they are not ordinary finite-field point
+counts or unmarked separate fixed-group
+cardinalities.
+
+\section{Recovering the represented radical}
+
+We now give the group-theoretic step.
+Let $U_1,U_2$ be connected unipotent
+algebraic $F$-subgroups of $\GL_N$ with
+compact open subgroups $\Delta_1,\Delta_2$
+preserving the specified lattices. Choose
+integral bases in the mother lattices.
+Put $\mathfrak u_i=\Lie U_i$ and
+\[
+               r_i=\dim_F
+                    (\mathfrak u_i/[\mathfrak u_i,\mathfrak u_i]).
+\]
+It equals $\dim U_i/[U_i,U_i]$ by characteristic-zero
+exponential and logarithm.
+
+\begin{lemma}[Algebraic generators]\label{lem:generators}
+For a connected unipotent group $U$ in
+characteristic zero and an open subgroup
+$\Delta$ of $U(F)$, the least number of
+elements of $\Delta$ that can algebraically
+generate $U$ is
+$r=\dim U/[U,U]$.
+\end{lemma}
+
+\begin{proof}
+A Lie subalgebra $\mathfrak s$ of the
+nilpotent Lie algebra $\mathfrak u$ which
+surjects to its abelianization is all of
+$\mathfrak u$. Indeed, if $\gamma_j$ denotes
+the lower central series, then
+$\mathfrak u=\mathfrak s+\gamma_2$.
+Expanding length-$j$ brackets with this
+identity gives
+$\gamma_j\subset\mathfrak s+\gamma_{j+1}$,
+since any factor from $\gamma_2$ increases
+the bracket length. Nilpotence gives
+$\mathfrak u=\mathfrak s$.
+This is the classical nilpotent Frattini
+generation property.
+
+Choose $r$ vectors $X_i$ in $\mathfrak u(F)$
+whose images form an abelianization basis,
+and multiply them by sufficiently small
+nonzero scalars so that $\exp X_i\in\Delta$
+by openness. Any algebraic subgroup containing
+these elements also contains each one-parameter
+group $\exp(tX_i)$, since the integer powers
+are Zariski dense in that additive group.
+Its Lie algebra thus contains all of
+$\mathfrak u$ by the preceding argument.
+Conversely fewer vectors cannot generate
+the algebraic vector-group abelianization.
+\end{proof}
+
+\begin{proposition}[Reconstruction from the joint law]
+\label{prop:reconstruct}
+Suppose $\dim U_1=\dim U_2$ and the
+simultaneous integral $q$-tuple distributions
+of $\Delta_1,\Delta_2$ agree at every finite
+precision for $q\ge r_1$. Then $U_1$ and $U_2$
+are conjugate in the chosen mother lattices
+by a matrix of $\GL_N(\Z_\ell)$.
+\end{proposition}
+
+\begin{proof}
+Choose $r_1$ algebraic generators of $U_1$
+as in Lemma~\ref{lem:generators}, padded by
+identity elements to a $q$-tuple.
+For any precision $m$ its simultaneous
+conjugacy class modulo $\ell^m$ has strictly
+positive probability under the joint Haar
+law of $\Delta_1^q$, since a neighborhood
+of the tuple has that fixed reduction.
+By equality of laws some tuple in
+$\Delta_2^q$ is simultaneously conjugate
+to that precision.
+
+Lift the conjugating matrices to
+$\GL_N(\Z_\ell)$. In the compact product
+$\GL_N(\Z_\ell)\times\Delta_2^q$ the sets
+satisfying the simultaneous conjugation
+congruences at precision $m$ are nonempty,
+closed and nested. Their intersection
+gives an exact integral conjugator $P$
+and a tuple in $\Delta_2^q$.
+Since the source tuple algebraically
+generates $U_1$, we have
+$PU_1P^{-1}\subset U_2$. Equal dimensions
+and connectedness give equality.
+\end{proof}
+
+The dimension hypothesis is accessible:
+even the single-element marginal law
+gives the probability of the identity
+modulo $\ell^m$ in $\Delta_i$. The compact
+Lie congruence exponent of that probability
+is $\dim U_i$, by openness, as in
+\cite{CC}. In geometric situations the
+unconditioned cohomological dimension
+exponent and the one-variable identity
+extraction also give the dimension, by
+\cite{Fibers}. This proves the recovery
+part of Theorem~\ref{thm:main} without
+a separate dimension assumption when the
+single-element law is supplied.
+
+\begin{remark}[Finding the arity]\label{rem:arity}
+For nontrivial $U$, the threshold itself can be
+identified from the family of joint observations.
+For a $q$-tuple of unipotent matrices
+$g_1,\ldots,g_q$ in $\Delta$, the polynomial
+logarithms $X_i=\log g_i$ generate a
+nilpotent Lie algebra whose dimension is
+the rank of the array of their iterated
+brackets of length at most $N-1$.
+These suffice by simultaneous strict
+upper triangularity over the algebraic
+closure. A fixed nonzero power of
+$\ell$ clears the denominators in the
+truncated logarithms; scaling the
+generators leaves the Lie algebra
+unchanged. Nonvanishing of some rank
+minor is the union over $m$ of the
+conditions that some minor is nonzero
+modulo $\ell^m$. The latter depend on
+finite reduction tuples and are invariant
+under simultaneous integral conjugation:
+$\operatorname{Ad}(P)$ is an invertible
+linear map of the integral endomorphism
+module, preserving the ideals of minors.
+Thus the joint laws specify the law of
+this generated dimension. One can even
+use the same truncated polynomial
+statistic on arbitrary actual matrices
+before the identity-fiber extraction,
+which restricts to genuine unipotents.
+
+The least $q$ for which generated
+dimension $\dim U$ has positive
+probability is $r$: below $r$ it is
+impossible, whereas at or above $r$
+spanning the abelianization is a
+nonempty algebraic open condition on
+$U^q$ and has full Haar measure on
+$\Delta^q$. This again is an exact
+law assertion, not an effective finite
+precision or finite sampling claim.
+\end{remark}
+
+Neither Proposition~\ref{prop:reconstruct}
+nor Remark~\ref{rem:arity} asserts that the
+compact arithmetic subgroups themselves
+are conjugate. Algebraic generation is
+sufficient for the stated recovery of the
+represented algebraic subgroup.
+
+\section{Sharpness: a two-parameter arithmetic example}
+
+We first give a small example for $r=2$.
+For $n\ge1$ let $L_n(x,y)$ be the
+$(n+1)\times n$ linear pencil with columns
+$x e_i+y e_{i+1}$, $1\le i\le n$.
+Over every field and every nonzero
+$(x,y)$ it has full column rank: use
+the first $n$ rows when $x\ne0$, and the
+last $n$ rows when $x=0$.
+Take the two integral $6\times4$ pencils
+\[
+ M(x,y)=L_1(x,y)\oplus L_3(x,y),\qquad
+ M'(x,y)=L_2(x,y)\oplus L_2(x,y).
+\]
+Their combined column images span the
+target six-dimensional space, and their
+parameter maps are injective. These are
+classical singular Kronecker blocks; see
+\cite[Theorem~5]{KCF} for the general
+matrix-pencil canonical form.
+
+For every prime $\ell$ and every
+$(a,b)\in\Z_\ell^2$, the matrices $M(a,b)$
+and $M'(a,b)$ have the same Smith
+invariants. For a nonzero vector let
+$s=\min\{v_\ell(a),v_\ell(b)\}$.
+After dividing by $\ell^s$, the primitive
+parameter vector gives full column rank
+modulo $\ell$. All four nonzero invariant
+factors are therefore $\ell^s$ times units.
+For the zero parameter both matrices are
+zero. Thus the matrices are individually
+left-right equivalent integrally.
+
+Realize these pencils by two actual
+toric one-motives over $\Q$. If
+$M(x,y)=x M_1+y M_2$, define the morphism
+$\Z^4\to\Gm^6$ by sending basis vector $i$
+to the six entries
+\[
+                       2^{(M_1)_{a i}}3^{(M_2)_{a i}},
+                       \qquad 1\le a\le6 ,
+\]
+and use $M'$ for the second motive.
+With common integral Kummer cocycles
+$a(g),b(g)$ for $2,3$ and compatible
+choices of roots, the actual Tate lattices
+have the block actions
+\begin{equation}\label{eq:pencil}
+ \rho_M(g)=
+ \begin{pmatrix}
+    \chi_\ell(g)I_6 & M(a(g),b(g))\\
+    0              & I_4
+ \end{pmatrix}
+\end{equation}
+and likewise for $M'$. This is the usual
+Kummer realization of a toric one-motive
+(see~\cite{Bounded} for the general construction).
+The Smith equivalences are implemented by
+block diagonal integral conjugations in
+\eqref{eq:pencil}, for each given $g$.
+Hence the two rows have pointwise
+single-element integral conjugacy at all
+coefficient primes.
+
+Their unipotent radicals are the respective
+two-dimensional pencil translation groups.
+Indeed the Kummer classes are independent
+by valuations at $2$ and $3$, also after
+any finite base extension. Restriction to
+the cyclotomic kernel remains independent,
+because inflation from the abelian
+cyclotomic image has zero first cohomology
+with the nontrivial one-dimensional
+cyclotomic character (compare the cocycle
+equation with a central element of
+nonidentity character value).
+The two additive Kummer coordinates
+therefore span $\Q_\ell^2$ on that
+kernel, and the compact additive image
+is open. Both actual kernel laws come
+from Haar on this same compact additive
+image. Their single-element integral
+laws agree at every precision.
+
+Nevertheless the two represented
+unipotent radicals are not conjugate over
+$\overline{\Q}_\ell$, without using the
+grading torus. In the ten-dimensional
+space, the sum of the images of the
+pencil Lie matrices and their common
+kernel both equal the distinguished
+six-dimensional target space, since each
+nonzero pencil map is injective on the
+four-dimensional quotient and the combined
+column images span the target. Thus a
+conjugacy of the algebraic vector radicals
+induces left-right pencil equivalence
+up to an invertible linear change of the
+two parameter variables.
+
+On $\mathbb P^1$ a block $L_n$ defines
+an injective bundle map
+$\mathcal O(-1)^n\to\mathcal O^{n+1}$
+with line bundle cokernel of degree $n$,
+hence $\mathcal O(n)$.
+The two full pencils therefore have
+cokernel bundles
+\[
+                       \mathcal O(1)\oplus\mathcal O(3)
+                 \quad\text{and}\quad \mathcal O(2)^{\oplus2}.
+\]
+Their twists by $\mathcal O(-3)$ have
+respectively one and zero global sections.
+They are nonisomorphic, even after a
+projective change of variables which
+preserves each line-bundle degree.
+This rules out unmarked conjugacy of
+the unipotent radicals. It is an actual
+two-parameter example in which arity
+one fails. These representations need
+not be indecomposable; this suffices
+for the universal bound at $r=2$.
+
+\section{Sharpness for every larger arity}
+
+For $r\ge3$ put $k=r-1\ge2$.
+Use the bounded-tuple one-motive
+family of~\cite[Theorem~1 and the section
+on global distinction and sharpness]{Bounded}.
+It has $k+1$ independent common Kummer
+directions, and its actual integral Tate
+representations, at every coefficient
+prime and after every finite base
+extension, have simultaneous pointwise
+integral conjugacy for every tuple of at
+most $k$ Galois elements.
+
+Its translation radicals are vector groups
+of dimension $k+1$. Their represented
+algebraic subgroups are nonconjugate even
+over the algebraic closure, not merely
+their extensions by the scalar torus.
+We recall why the unmarked qualification
+holds. The common fixed block of the
+translation group is the pencil target,
+because all nonzero pencil maps are
+injective, and their combined images
+span that target. This is intrinsic to
+the radical. Any conjugacy of the
+translation groups must preserve the
+intrinsic block and induce an invertible
+linear change of their parameter spaces
+as well as left-right equivalence.
+The kernel-subspace invariant of the
+cited construction excludes such a
+conjugacy.
+
+On the common cyclotomic kernel, the
+actual compact images of these
+translations are the pushforwards of
+the same compact full-span Kummer
+vector image, with normalized Haar in
+each case. Their product Haar
+observations on $q\le k$ independent
+elements therefore have equal marginal
+simultaneous integral distributions:
+the tuplewise integral conjugations
+apply pointwise to the shared Kummer
+parameters and preserve every such
+statistic.
+
+It follows that for any arity less
+than $r$ these laws can agree for
+nonconjugate represented radicals with
+abelianization dimension exactly $r$.
+Together with the two-parameter
+construction of Section~6, this proves
+sharpness for each $r\ge2$.
+For $r=1$ a nontrivial connected
+unipotent group with one-dimensional
+abelianization is itself
+one-dimensional, by
+Lemma~\ref{lem:generators}. The
+upper assertion is then the single-element
+case; we require no nonempty lower
+example at arity below one.
+
+The arguments combine a classical
+zero-germ extraction, marked finite
+Chebotarev, elementary finite-module
+count inversion, the nilpotent
+generation property and sharp actual
+arithmetic examples. The precise
+additional marked observations are
+essential. The results neither derive
+them from ordinary local spectra or
+separate local cohomology counts nor
+assert them from reciprocity. They
+identify the represented algebraic
+unipotent radical from the indicated
+joint laws; no claim is made about
+a uniform effective bound for the
+required precision, the prime sample,
+or reconstruction of the full Galois
+representation.
+
+\begin{thebibliography}{99}
+\bibitem{Bounded}
+Simultaneous integral conjugacy on bounded tuples
+for Tate lattices of toric 1-motives, companion note (2027).
+\href{https://github.com/JA20261201/MATH/blob/a8e83c07e740a62e6364d74505be225bf4a23bb6/publications/2027-01-01/monodromy/bounded-tuples.pdf}{Fixed version}.
+
+\bibitem{CC}
+Congruence densities, finite-coefficient cohomology,
+and the unipotent radical of monodromy,
+companion note (2027).
+\href{https://github.com/JA20261201/MATH/blob/bf7a382583769fe1b74692ad02a23167695bc534/publications/2027-01-01/monodromy/congruence-cohomology.pdf}{Fixed version}.
+
+\bibitem{Fibers}
+Leading spectral tubes and identity-fiber extraction
+for actual Galois monodromy, companion note (2027).
+\href{https://github.com/JA20261201/MATH/blob/bf3f7edf074e450a4c9f955cfaface0f388eb34c/publications/2027-01-01/monodromy/spectral-identity-fibers.pdf}{Fixed version}.
+
+\bibitem{KCF}
+A.~Dmytryshyn, S.~Johansson, B.~K{\aa}gstr\"om
+and P.~Van~Dooren,
+Geometry of matrix polynomial spaces,
+\emph{Found. Comput. Math.} \textbf{20} (2020), 423--450.
+\href{https://doi.org/10.1007/s10208-019-09423-1}{DOI}.
+
+\bibitem{VL}
+V.~Lafforgue,
+Shtukas for reductive groups and Langlands
+correspondence for function fields, ICM report (2018).
+\href{https://arxiv.org/abs/1803.03791v1}{arXiv:1803.03791v1}, Proposition~8.2.
+
+\bibitem{Lovasz}
+L.~Lov\'asz, Operations with structures,
+\emph{Acta Math. Acad. Sci. Hungar.}
+\textbf{18} (1967), 321--328.
+
+\bibitem{Reggio}
+L.~Reggio, Polyadic sets and homomorphism counting,
+\emph{Adv. Math.} \textbf{410} (2022), 108712.
+\href{https://arxiv.org/abs/2110.11061}{arXiv:2110.11061},
+Theorem~4.3 and Remark~4.4.
+\end{thebibliography}
+\end{document}
