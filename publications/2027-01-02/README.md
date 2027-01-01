@@ -60,6 +60,12 @@
 
 在分裂局部代数直积上给出随分量数线性增长的普通子秩缺口。截断自由词在 b>(m−1)(a+2) 时普通子秩可加。未断言所有参数下可加。
 
+## 群上同调 · Group cohomology
+
+**[固定循环作用下的一阶限制缺陷 / Restriction in degree one with a fixed cyclic action](groups/FixedAction/FixedAction.pdf)** · 4 页 · [TeX](groups/FixedAction/FixedAction.tex) · [说明与命令](groups/FixedAction/README.md) · [Lean](groups/FixedAction/Chains.lean) · [有限复算](groups/FixedAction/check_defect.py)
+
+固定第二因子的模作用，确定两个循环 p 群直积中不能提升的不变类的独立维数范围，并刻画满维取等情形。
+
 ## Lean 形式化 · Selected formal proofs
 
 **[第十七批：补群作用与不变类提升 / Lifting fixed classes](verification/lean-17/README.md)** · [Lean](verification/lean-17/Compare.lean) · [非互素例子](verification/lean-17/Nonlift.lean) · [有限复算](verification/lean-17/check_compare.py) · [清单](verification/lean-17/manifest.json)

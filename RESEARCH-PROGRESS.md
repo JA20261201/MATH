@@ -10,6 +10,8 @@
 
 ### 已复核 · Checked
 
+- [固定循环作用下的一阶限制缺陷 / Restriction with a fixed cyclic action](publications/2027-01-02/groups/FixedAction/README.md)：对特征 p 上的两个非平凡循环 p 群，固定第二因子作用，缺陷恰可取 0 到满长 Jordan 块数之间的每个整数；两个二阶因子则以满长块数的一半下取整为上界且全部可达。附条件性 Lean 独立性证明及 1,029 组有限复算。AI 生成并经独立 AI 复核，未经人类同行评审，不主张已确认首创。
+
 - [补群作用与不变类提升 / Lifting fixed classes](publications/2027-01-02/verification/lean-17/README.md)：在两个顶点集上对齐补群作用，给出模逆条件下的显式提升。另用 Lean 逐类验证非互素四维模的不变类不一定能提升。两个模块共新增 40 个核对目标。补验 [Hexagon 2701.00270v1](https://hexagonmath.org/2701.00270v1) 的部分步骤，非全文形式化，未经人类同行评审。
 
 - [棱柱同伦与模型比较 / Homogeneous prism comparison](publications/2027-01-02/verification/lean-16/README.md)：在齐次等变模型中用显式棱柱算子证明不同截面诱导相同的正次数上同调映射，且与投影拉回互逆。补验 [Hexagon 2701.00270v1](https://hexagonmath.org/2701.00270v1) 所用的模型比较，新增 24 个 Lean 目标，附四组非零上同调比较。非全文形式化，未经人类同行评审。

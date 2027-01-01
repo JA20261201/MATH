@@ -1,0 +1,300 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[hmargin=26mm,vmargin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\codim}{\operatorname{codim}}
+\title{How many invariant classes fail to lift?\\Restriction in degree one with a fixed cyclic action}
+\author{}
+\date{January 2, 2027\\\small AI-generated mathematical manuscript; independently AI-checked, not human peer-reviewed}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a direct product of two nontrivial cyclic $p$-groups over a
+field of characteristic $p$, fix the representation of the second
+factor. Vary the commuting action of the first. We determine the
+entire range of dimensions of the cokernel of restriction in degree
+one to the invariant classes on the first factor. The maximum equals
+the number of full Jordan blocks of the second factor, except for
+two involutions, when one needs two such blocks per missing
+dimension. We give a loss formula and describe the modules
+achieving the dimension bound without remainder. In the exceptional
+case maximal loss with no remainder forces a unique module type;
+in the other cases
+even an arbitrary invertible matrix up to similarity can occur.
+\end{abstract}
+
+\section{The fixed-action problem}
+Let $k$ be any field of characteristic $p>0$, let $r,s$ be positive
+powers of $p$ with $r,s\ge2$, and put
+$P=C_r=\langle x\rangle$, $Q=C_s=\langle y\rangle$.
+On an $n$-dimensional $k$-space $M$, write $x=1+N$, $y=1+T$ for
+the actions. Thus
+\[
+ N^r=T^s=0,\qquad NT=TN.
+\]
+These conditions are also sufficient; the actions need not be faithful.
+Throughout, $P$ is the factor to which we restrict. Define
+\[
+ D(N,T)=\dim_k\operatorname{coker}\big(
+ H^1(P\times Q,M)\xrightarrow{\res} H^1(P,M)^Q\big).
+\]
+The codomain consists of \emph{invariant classes}, not arbitrary
+classes and not a choice of invariant representatives.
+
+\begin{theorem}\label{thm:range}
+Fix $T$ with $T^s=0$, and let $f=\rk T^{s-1}$, the number of
+Jordan blocks of length $s$. As $N$ varies with $NT=TN$ and
+$N^r=0$, the possible values of $D(N,T)$ are exactly the integers
+from zero to
+\[
+ \begin{cases}
+  \lfloor f/2\rfloor,& r=s=2,\\
+  f,&\text{otherwise}.
+ \end{cases}
+\]
+Consequently, allowing both actions to vary on a fixed space of
+dimension $n$, the respective maxima are $\lfloor n/4\rfloor$
+and $\lfloor n/s\rfloor$.
+\end{theorem}
+
+Equivalently, the relevant statistic of the fixed $kQ$-module is
+the multiplicity of its free indecomposable summand:
+$kQ\simeq k[t]/(t^s)$ with $t=y-1$. In particular if that
+multiplicity vanishes, every invariant class lifts, for every
+commuting $P$-action. Whenever the upper endpoint in Theorem~\ref{thm:range} is
+positive, the other action matters: taking $N=0$ always gives zero defect.
+
+\paragraph{Relation to standard results.}
+The five-term sequence of Hochschild and Serre \cite{HS}
+identifies the cokernel with the image of transgression in
+$H^2(Q,M^P)$, or equivalently the kernel of inflation from this
+group. The explicit transgression formulation in \cite[Section
+10.2]{DHW} and the resolutions in \cite[Section 1]{DP} give
+standard approaches to the cocycle calculation below. In particular
+we do not claim a new transgression formula. Even for a split
+extension, a splitting of groups need not yield a lift of invariant
+classes with these coefficients. The Klein four modules themselves
+are classical; see \cite[Theorem 2.1]{CM}. The question here is
+extremal and relative to a \emph{specified factor action}, rather
+than classification of all modules. We give direct arguments and
+make no claim of priority.
+
+\section{A quotient that records the missing classes}
+Write $K=\ker N^{r-1}$ and $L=\ker T^{s-1}$. In expressions such as
+$TK$, the second symbol denotes a subspace, and the first denotes
+its image under the indicated operator.
+
+\begin{lemma}\label{lem:quot}
+There is an isomorphism of vector spaces
+\begin{equation}\label{eq:quot}
+ \operatorname{coker}(\res)\simeq
+ \frac{TK\cap NM}{TK\cap NL}.
+\end{equation}
+In particular,
+\begin{equation}\label{eq:loss}
+ D(N,T)=f-\dim T^{s-1}(\ker N)
+       -\codim_{NM}\big(NL+(TK\cap NM)\big).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For a crossed homomorphism $z$, use the convention
+$z(gh)=z(g)+g z(h)$. Its values $u=z(x)$ and $v=z(y)$ satisfy
+\begin{equation}\label{eq:pair}
+ u\in K,\qquad v\in L,\qquad Tu=Nv.
+\end{equation}
+Indeed the norm polynomial of a cyclic group of order $r$ at
+$1+N$ is $N^{r-1}$, by the polynomial identity
+$((1+X)^r-1)/X=X^{r-1}$ in $k[X]$, and likewise for $s$.
+The last equation expresses commutativity. Conversely these three
+conditions suffice: the affine maps $w\mapsto xw+u$ and
+$w\mapsto yw+v$ commute and have $r$th and $s$th powers the
+identity, so the translation part of this affine action is the
+required cocycle.
+
+Locally $H^1(P,M)=K/NM$. A class represented by $u\in K$ is fixed
+precisely when $Tu\in NM$. On these fixed classes take the map
+\[
+ [u]\longmapsto Tu+NL\quad\text{in } NM/NL.
+\]
+This is well defined: adding $Nw$ changes $Tu$ by $NTw$, and
+$Tw\in L$. By \eqref{eq:pair} the kernel is exactly the image of
+restriction. Its image is $(NL+(TK\cap NM))/NL$, giving
+\eqref{eq:quot}. The intersection in the denominator is essential:
+for $T=0$ and $N\ne0$ one has $TK=0$ but $NL=NM\ne0$.
+
+Finally $NM/NL\simeq M/(L+\ker N)$ via $N$, of dimension
+$f-\dim T^{s-1}(\ker N)$. Subtracting the codimension of the
+displayed image proves \eqref{eq:loss}.
+\end{proof}
+
+Thus $D=f$ if and only if
+\begin{equation}\label{eq:eq}
+ \ker N\subseteq L,\qquad NM\subseteq TK+NL .
+\end{equation}
+For the second condition, an element of $NM$ written as a sum
+from $TK$ and $NL$ automatically has its first term in $NM$.
+Outside the exceptional case, \eqref{eq:eq} characterizes
+maximal defect for the fixed action. In all cases the defect adds
+under direct sums by \eqref{eq:quot}.
+
+\section{Independent chains and constructions}
+Let $d=D(N,T)$. Choose $u_i\in K$ and $v_i\in M$ for $1\le i\le d$
+so that $Tu_i=Nv_i$ represent a basis of \eqref{eq:quot}. Equivalently
+their images in $NM/NL$ are a basis of the obstruction image.
+
+\begin{lemma}\label{lem:chains}
+The $sd$ vectors $T^jv_i$ with $0\le j<s$ are independent.
+If $r=s=2$, the $4d$ vectors $u_i,v_i,Tu_i,Tv_i$ are independent
+and span a submodule which is a direct sum of $d$ four-dimensional
+blocks.
+\end{lemma}
+\begin{proof}
+If $\sum a_iT^{s-1}v_i=0$, then $\sum a_iv_i\in L$, so
+$\sum a_iTu_i\in NL$, forcing all $a_i=0$. Thus the tops
+$T^{s-1}v_i$ are independent. In a putative nonzero relation
+among the chains, apply $T^{s-1-j}$ where $j$ is the smallest
+exponent with a nonzero coefficient. This contradicts top
+independence.
+
+Now let $r=s=2$. If $w=\sum(a_i u_i+b_i v_i)$ satisfies $Tw=0$,
+then $w\in L$ and $Nw=\sum b_iTu_i\in NL$ because $Nu_i=0$.
+Hence every $b_i$ vanishes, then so does every $a_i$ since the
+$Tu_i$ are independent. Thus $Tu_i,Tv_i$ together are independent.
+Applying $T$ once to a relation among all $4d$ vectors now proves
+the assertion because $T^2=0$. Each block is stable under $T$ and
+$N$: besides $Nv_i=Tu_i$, the other three basis vectors are
+killed by $N$ by commutation and square-zero relations.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:range}]
+The preceding proof gives $d\le f$ and, for $r=s=2$, $2d\le\rk T=f$.
+It remains to realize each allowed $d$ while keeping $T$ unchanged.
+Choose a Jordan basis for this nilpotent operator over $k$.
+
+\emph{Case $s\ge3$.} On a selected length-$s$ block generated by $v$
+take $N=T^{s-1}$ and $u=T^{s-2}v$. Then $N^2=0$, $Nu=0$
+since $2s-3\ge s$, and $Tu=Nv\ne0$ while $NL=0$ on this block.
+Thus this choice contributes exactly one.
+
+\emph{Case $s=2$, $r>2$.} On a selected block generated by $v$
+take $N=T$, $u=v$. Here $N^{r-1}=0$ and again $Tu=Nv\ne0$,
+$NL=0$ on the block.
+
+\emph{Case $r=s=2$.} Pair two full blocks with generators $u,v$.
+Set $Nv=Tu$ and let $N$ kill $u,Tu,Tv$. The operators commute,
+$NL=0$ on the pair, and $Tu$ gives one missing dimension.
+
+Use the corresponding construction $d$ times and set $N=0$
+on all unused blocks. This proves the fixed-action statement.
+Finally $f\le\lfloor n/s\rfloor$, with equality possible by using
+full blocks and a trivial remainder. This proves the dimension
+statement as well.
+\end{proof}
+
+\section{Rigidity at full dimension}
+The bounds carry different structural information in the two
+cases. Module isomorphisms here respect the specified generators;
+we do not additionally divide out by automorphisms of the group.
+
+\begin{proposition}\label{prop:rigidity}
+If $r=s=2$ and $n=4d$ with $D=d$, the module is the direct sum
+of $d$ copies of the four-dimensional block in the proof above.
+In the other cases let $n=sd$ and $d\ge1$. Then $D=d$ if and
+only if one can write
+\[
+ A=k[t]/(t^s),\qquad M=A^d,\qquad T=t,\qquad N=tB
+ \quad\text{for } B\in\operatorname{Mat}_d(A)
+\]
+with
+\begin{equation}\label{eq:ring}
+ \ker(tB)\subseteq tM,\qquad t^{r-1} B^r=0 .
+\end{equation}
+In particular, for $s=2$ and $r>2$ the full-dimensional extremizers
+are parametrized by the similarity classes in $\mathrm{GL}_d(k)$.
+\end{proposition}
+\begin{proof}
+The first assertion follows from Lemma~\ref{lem:chains}: the
+independent blocks exhaust the space. Without the dimension
+equality the proof only produces a submodule, not necessarily
+a direct summand.
+
+In the other cases $D=d$ forces $f=d$, hence every $T$-block has
+length $s$. This gives $M=A^d$ and $L=tM$. Commutation makes $N$
+an $A$-linear operator. As $NL=TNM\subseteq TK$, condition
+\eqref{eq:eq} now reads $\ker N\subseteq tM$ and $NM\subseteq tK$.
+In particular $N=tB$ for some $B$. Since $\ker t=t^{s-1}M$
+is then killed by $N$, we have $\ker t\subseteq K$. It follows
+that $tBM\subseteq tK$ is equivalent to $BM\subseteq K$, which
+is precisely the second relation in \eqref{eq:ring}. Conversely,
+\eqref{eq:ring} implies $N^r=0$ and the two conditions just
+derived, hence $D=d$.
+
+For $s=2$, $r>2$, write $N=tB_0$ with a unique constant matrix
+$B_0$. The second relation is automatic and the first says that
+$B_0$ is invertible. Every $A$-linear isomorphism conjugating
+$tB_0$ to $tB'_0$ reduces modulo $t$ to a similarity of $B_0$
+and $B'_0$. Conversely a constant change of basis suffices.
+\end{proof}
+
+For $s\ge3$, the family $N=t^{s-1}B_0$ with $B_0\in
+\mathrm{GL}_d(k)$ also gives extremizers, since $\ker N=tM$
+and $N$ kills $NM$; directly $t^{r-1}(t^{s-2}B_0)^r=0$.
+The same reduction argument recovers the similarity class of
+$B_0$. This exhibits a family, not a classification by constant
+matrices for general $s$.
+
+\paragraph{The first example.}
+For two involutions take a basis $e_1,e_2,e_3,e_4$ and set
+\[
+ Ne_2=e_1,\qquad Te_2=e_3,\qquad Te_4=e_1,
+\]
+with all other images zero. Then $H^1(P,M)$ has basis
+$[e_3],[e_4]$, both fixed. The first lifts with $v=0$; the
+second would require $Nv=e_1$ and $Tv=0$, which are incompatible.
+This is the exceptional block with $u=e_4,v=e_2$. In particular,
+group splitting alone is not a substitute for the invertibility
+of the index in the usual transfer argument.
+
+\paragraph{Verification and scope.}
+The accompanying Lean file verifies the linear independence
+arguments of Lemma~\ref{lem:chains} for finite coefficient arrays
+under explicit relation hypotheses. It does not formalize the
+cohomological identification, Jordan structure or the complete
+theorems. A finite program compares the quotient calculation with
+cocycle equations and, in selected examples, full cochain matrices.
+These checks do not replace the general proofs. We treat only
+degree one for two cyclic $p$-groups and finite-dimensional
+coefficients over a field of characteristic $p$.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{CM}
+S.~K. Chebolu and J. Min\'a\v{c},
+\href{https://arxiv.org/abs/1209.4074}{Representations of the
+miraculous Klein group}, Ramanujan Math. Soc. Newsletter
+\textbf{22} (2012), no.~1, 135--145.
+\bibitem{DHW}
+K. Dekimpe, M. Hartl and S. Wauters,
+\href{https://arxiv.org/abs/1103.4052}{A seven-term exact
+sequence for the cohomology of a group extension}, arXiv:1103.4052.
+\bibitem{DP}
+Y.~A. Drozd and A.~I. Plakosh,
+\href{https://arxiv.org/abs/1709.05616}{Cohomologies of finite
+abelian groups}, Algebra Discrete Math. \textbf{24} (2017), 144--157.
+\bibitem{HS}
+G. Hochschild and J.-P. Serre,
+\href{https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/hochschild-serre.pdf}{Cohomology of group extensions},
+Trans. Amer. Math. Soc. \textbf{74} (1953), 110--134.
+\end{thebibliography}
+\end{document}
