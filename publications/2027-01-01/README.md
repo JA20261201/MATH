@@ -1,6 +1,6 @@
 # 研究手稿 · Research manuscripts | 2027-01-01
 
-本目录收录两个方向的研究稿。推荐先读[**代数与连续分离秩的无界差距**](geometry/AlgebraicContinuousSeparators.pdf)及其[有限 p 群前篇](geometry/FiniteGroupSeparators.pdf)，或把**单标记与分裂域**和**张量标记的最优次数**对照阅读。数论方向可先看[整等价但局部不同构的数域](monodromy/integral-not-local.pdf)，再对照[局部域仍可不同](monodromy/matched-ramification.pdf)与[整数迹格必定局部等距](monodromy/wild-trace-lattices.pdf)。文件数量不代表独立发现的数量。
+本目录收录两个方向的研究稿。推荐先读[**代数与连续分离秩的无界差距**](geometry/AlgebraicContinuousSeparators.pdf)及其[有限 p 群前篇](geometry/FiniteGroupSeparators.pdf)，或把**单标记与分裂域**和**张量标记的最优次数**对照阅读。数论方向可先看[整等价但局部不同构的数域](monodromy/integral-not-local.pdf)，再对照[局部域仍可不同](monodromy/matched-ramification.pdf)与[整数迹格必定局部等距](monodromy/wild-trace-lattices.pdf)，最后看[保持单位元的整体定理](monodromy/marked-trace.pdf)。文件数量不代表独立发现的数量。
 
 These are working manuscripts, not journal publications. Read the hypotheses in each statement: the reciprocity applications are conditional. No proof of general Langlands reciprocity or the Mumford–Tate conjecture is claimed here.
 
@@ -89,6 +89,7 @@ These are working manuscripts, not journal publications. Read the hypotheses in 
 | [权重二上同调中的联合检验](monodromy/fixed-weight-certificate-places.pdf) | Weight-two certificates · [TeX](monodromy/fixed-weight-certificate-places.tex) | 9 | 每个例子由同一代数对应从一个阿贝尔簇的二次上同调中选出；允许基域和系数域变化。 |
 | [符号环面上的两处判据](monodromy/sign-orbit-certificates.pdf) | Reciprocal sign orbits · [TeX](monodromy/sign-orbit-certificates.tex) | 10 | 指定权重二环面类中无四元符号关系时，有限证书存在便至多需要两处。六维例子达到上界。 |
 | [自乘积的完整有限位极点与四项缺陷](monodromy/complete-tate-pole-defects.pdf) | Complete finite pole defects · [TeX](monodromy/complete-tate-pole-defects.tex) | 8 | 在指定的好位互反假设下，同时记录整体半单性、圈类和坏位单值算子的缺陷。 |
+| [保持单位元的迹格等距](monodromy/marked-trace.pdf) | Marked trace isometries · [TeX](monodromy/marked-trace.tex) | 9 | 局部等距可保持 1；有复位时可在整数上整体实现。这样的迹格仍不能确定局部域。 |
 | [野惯性稳定子与整数迹格](monodromy/wild-trace-lattices.pdf) | Wild stabilizers and trace lattices · [TeX](monodromy/wild-trace-lattices.tex) | 4 | 模 p 嵌入置换模决定 p 进整数迹格，包括 p=2。 |
 | [惯性作用一致但局部域不同](monodromy/matched-ramification.pdf) | Pointwise matched inertia · [TeX](monodromy/matched-ramification.tex) | 11 | 各选定素数可独立指定任意有限分组，逐点固定惯性群；经过适当的非分歧扩张后差异消失。 |
 | [指定整等价数域的局部差异](monodromy/abelian-integral-tests.pdf) | Prescribed local differences · [TeX](monodromy/abelian-integral-tests.tex) | 11 | 从密度 1/32 的素数集中任选有限多个，指定局部同构分组，其余各处一致。 |
