@@ -1,0 +1,827 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1.08in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\PGL}{PGL}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Out}{Out}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\ad}{ad}
+\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Ql}{\overline{\Q}_\ell}
+\setlength{\emergencystretch}{2em}
+\title{Weak rank-one divisors and disconnected monodromy}
+\author{}\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let \(V\) be a finitely ramified Lie-irreducible
+\(\ell\)-adic representation of a number field. A character
+weakly divides \(V\) if its Frobenius eigenvalue occurs
+in \(V\) at a density-one set of common unramified places.
+We show that weak characters exist precisely when the
+connected derived monodromy group has weight zero in
+\(V\). In that case the complete set of weak characters is
+a single coset of the character group of the
+\emph{projective} component group. The same criterion
+with the full connected monodromy group determines
+existence of a nonzero weak Artin divisor.
+The key algebraic statement is that, in the
+highest-weight-normalized extension of an irreducible
+zero-weight representation of an adjoint semisimple group
+to its diagram stabilizer, every element in a component
+of order \(m\) has all \(m\)-th roots of unity as
+eigenvalues. The proof uses tensor cycles, simple-root
+orbits and one separate calculation in type \(A_2\).
+This extends the rank-one characterization for
+projectively connected monodromy to arbitrary component
+groups, without asserting an analogous multiplicity
+formula for higher-dimensional divisors.
+\end{abstract}
+\noindent{\small\itshape AI-led research draft; not human peer reviewed.}
+
+\section{Statement and context}
+
+Let \(K\) be a number field, and put \(k=\Ql\).
+All Galois representations in this paper are continuous,
+defined over finite extensions of \(\Q_\ell\) inside \(k\),
+and unramified outside a finite set of finite places.
+We call a nonzero representation \(V\)
+Lie-irreducible if it remains absolutely irreducible
+over every finite extension of \(K\).
+For two representations \(U,V\), say that \(U\)
+\emph{weakly divides} \(V\), written \(U\mid_w V\), if
+\[
+ \det(X-U(\operatorname{Frob}_v))
+ \ \mid\ \det(X-V(\operatorname{Frob}_v))
+ \quad\text{in }k[X]
+\]
+on a set of common unramified places of Dirichlet
+density one. In particular a weak character is a
+one-dimensional weak divisor; it need not have finite
+order. An Artin representation here means a
+representation of finite image.
+
+Let \(H\subset\GL(V)\) be the algebraic monodromy
+group, \(D=(H^\circ)^{\rm der}\), and let
+\[
+ P=\operatorname{im}(H\longrightarrow\PGL(V)),\qquad
+ \Gamma=P/P^\circ.
+\]
+Write \(\bar\rho:G_K\longrightarrow\Gamma(k)\)
+for the component homomorphism of the representation.
+We use \(\Gamma\) also for the corresponding finite group.
+A weight zero always means a weight of the indicated
+group with respect to a maximal torus.
+
+\begin{theorem}\label{thm:main}
+Let \(V\) be Lie-irreducible.
+\begin{enumerate}
+\item There is a weak character of \(V\) if and only if
+\(V\) has weight zero for \(D\). Equivalently, \(D\)
+is adjoint, where the trivial group is allowed.
+\item When these conditions hold, \(P^\circ=D\)
+under the natural identification, and a choice of
+pinning identifies \(P\) with
+\(D\rtimes\Gamma\subset D\rtimes\Out(D)\).
+There is a character \(\kappa:H\to\mathbb G_m\)
+such that, writing also \(\kappa\) for its composition
+with the Galois representation, the complete set
+of weak characters of \(V\) is
+\[
+       \bigl\{\kappa(\eta\circ\bar\rho):
+                 \eta\in\Hom(\Gamma,k^\times)\bigr\}.
+       \tag{1}\label{eq:coset}
+\]
+The character \(\kappa\) itself is a weak divisor.
+It is obtained by normalizing the extension of the
+irreducible \(D\)-module on its highest weight line.
+For every \(g\in G_K\),
+\[
+    \kappa(g)\,\mu_{\ord(\bar\rho(g))}
+                 \ \subset\ \operatorname{Spec}(V(g)),
+       \tag{2}\label{eq:roots}
+\]
+where \(\mu_m\) is the group of all \(m\)-th roots
+of unity in \(k\), and the inclusion concerns distinct
+values.
+\item A nonzero weak Artin divisor exists if and only if
+\(V\) has weight zero for \(H^\circ\).
+Equivalently \(D\) is adjoint and \(H^\circ=D\).
+In this case the character \(\kappa\) in
+\eqref{eq:coset} has finite order, and every weak character
+has finite order. Moreover, if \(U\) is any weak Artin
+divisor, then \(U\otimes\kappa^{-1}\) factors through
+\(\Gamma\), and
+\[
+      \dim U\ \le\ \dim V^{T_H},
+       \tag{3}\label{eq:dim}
+\]
+where \(T_H\) is a maximal torus of \(H^\circ\).
+\end{enumerate}
+\end{theorem}
+
+Formula \eqref{eq:coset} classifies individual
+rank-one divisors, not the multisets formed from them.
+For example, it does not imply that the sum of all
+the characters in the coset weakly divides \(V\).
+The component group is projective: a finite scalar
+component of \(H\) is accounted for by \(\kappa\),
+rather than providing additional independent weak
+characters. In the projectively connected case
+\(\Gamma=1\), so that a nonempty set of weak characters
+consists of one character.
+
+This question has a direct precedent in the work of
+B\"ockle and Hui~\cite{BH}. Their Definition~2.3,
+Proposition~2.4 and Lemma~2.6 supply, respectively,
+the notion of weak divisibility, its all-elements
+criterion and the zero-weight scalar decomposition for
+projectively connected irreducible monodromy.
+Their Lemma~2.8, Proposition~2.9 and Corollary~2.10
+analyze weak characters and weak abelian direct summands
+under projective-connectedness hypotheses on the
+irreducible blocks, together with restrictions on
+finite-order differences of scalar characters when
+several blocks are compared. We consider a single
+Lie-irreducible representation without the
+projective-connectedness hypothesis, and identify the
+rank-one spectrum in every component. In the
+\(E\)-rational setting their Theorem~1.1 already
+establishes local algebraicity of weak abelian
+summands; no new local algebraicity assertion is
+needed here.
+
+In representation theory the property that every
+element has eigenvalue \(1\) is often called
+unisingularity; see \cite{CZ,ZS}. For a connected
+group the zero-weight criterion is classical
+(\cite{ZS}, Lemmas~12--13).
+Weights and spectra in diagram extensions also appear
+in \cite{ZGraph}, in particular Proposition~2.3.
+Our algebraic input is the inclusion of the
+\emph{entire} group of roots of unity of order given
+by the component, for arbitrary products of simple
+groups and arbitrary allowed diagram automorphisms.
+The argument below is given independently of
+arithmetic realization.
+
+\section{Reduction to a normalized action}
+
+First, weak divisibility holds at every element of
+\(G_K\) if it holds on a density-one set of places.
+Indeed a failure is an open conjugation-invariant
+condition on the compact joint image, since
+divisibility of monic polynomials is a closed condition
+(the polynomial remainder has regular coefficients).
+If nonempty, this open set contains the inverse
+image of a conjugacy class in a finite quotient, which
+has positive Frobenius density by Chebotarev.
+The same closed condition then holds on the full
+joint algebraic monodromy group.
+
+\begin{lemma}\label{lem:factor}
+A weak character, or a weak Artin divisor, factors
+as an algebraic representation through \(H\).
+In the Artin case it factors through \(H/H^\circ\).
+\end{lemma}
+
+\begin{proof}
+Let \(U\) be the divisor in question and
+\(J\subset\GL(V)\times\GL(U)\) the joint algebraic
+monodromy group. Its first projection onto \(H\)
+is surjective. An element of its kernel has first
+matrix \(1\); the second must have all its
+eigenvalues equal to \(1\). This forces the second
+matrix to be \(1\) if \(U\) has rank one, or if
+\(U\) has finite image (the second projection then
+lies in a finite group, whose elements are semisimple
+in characteristic zero). The first projection
+is therefore an isomorphism of algebraic groups in
+characteristic zero. This proves the asserted
+factorization. A finite-image algebraic representation
+of \(H\) is trivial on \(H^\circ\).
+\end{proof}
+
+The restriction of \(V\) to \(H^\circ\) is
+irreducible, by Lie-irreducibility and the finite
+extension of \(K\) cut out by \(H/H^\circ\).
+Its unipotent radical has nonzero invariants,
+which are \(H^\circ\)-stable, and is consequently
+trivial by faithfulness. Thus \(H^\circ\)
+is reductive. Its connected center acts by scalars
+by Schur's lemma, so that \(V\) is also irreducible
+as a \(D\)-module.
+
+A weak character \(\chi\) is trivial on \(D\)
+by Lemma~\ref{lem:factor}. Hence \(1\) is an
+eigenvalue of every element of \(D\).
+For a maximal torus, the union of the zero loci
+of the finitely many functions \(\lambda(t)-1\),
+where \(\lambda\) runs over the weights, covers
+the torus only if one of these weights is zero.
+The converse assertion for connected \(D\) alone
+holds by the same torus calculation and density of
+semisimple elements.
+
+Assume that \(V\) has zero weight for \(D\).
+Every element of the center of \(D\) acts as a
+scalar, and lies in a maximal torus of \(D\).
+It fixes the zero-weight space, and consequently
+is the identity. Thus \(D\) is adjoint; also
+\(D\cap\mathbb G_m=1\), where \(\mathbb G_m\)
+denotes the subgroup of scalar matrices in
+\(\GL(V)\). Conversely an irreducible
+representation of an adjoint simple group has
+highest weight in the root lattice and has zero
+weight in characteristic zero
+(\cite{ZS}, Lemma~13). The same holds for an
+external tensor product of such representations.
+This proves the claimed equivalence with the
+adjoint property, including \(D=1\).
+
+\begin{lemma}\label{lem:normalization}
+If \(D\) is adjoint, the natural homomorphism
+\(P\longrightarrow\Aut(D)\) is injective,
+\(P^\circ=D\), and after choosing a pinning
+there is an algebraic representation
+\[
+ S:P=D\rtimes\Gamma\longrightarrow\GL(V)
+\]
+extending the given action of \(D\), normalized
+on the highest weight line for the diagram part.
+There is an algebraic character
+\(\kappa:H\to\mathbb G_m\) such that
+\[
+        h=\kappa(h)S(p(h))\quad (h\in H),
+       \tag{4}\label{eq:normalization}
+\]
+where \(p:H\to P\) is the projectivization.
+For \(cI\in H\) one has \(\kappa(cI)=c\).
+\end{lemma}
+
+\begin{proof}
+Since the center of \(H^\circ\) acts by scalars
+and \(D\) is adjoint, the projective connected
+group identifies with \(D\). Conjugation by
+\(H\) acts on \(D\) and factors through \(P\).
+If an element of \(P\) centralizes \(D\), a
+lift to \(H\) commutes with every element of
+\(D\) (the commutators are in \(D\) and their
+projective images are trivial). The lift
+is scalar by Schur's lemma. This proves
+injectivity. The standard pinned description
+\(\Aut(D)=D\rtimes\Out(D)\) identifies the
+image with \(D\rtimes\Gamma\): it contains all
+inner automorphisms, so it is the inverse
+image of its diagram subgroup.
+
+The diagram subgroup preserves the highest weight
+of \(V\), because its automorphisms are induced
+by conjugation through invertible linear maps.
+Fix a nonzero highest weight vector \(v_+\).
+For each pinned automorphism in this subgroup,
+there is a unique intertwiner implementing it
+and fixing \(v_+\). Existence follows from
+preservation of the highest weight and its
+one-dimensional line; uniqueness follows from
+Schur's lemma. The product of two such
+intertwiners is the prescribed intertwiner for
+the product automorphism. The representation
+of the semidirect product given by these
+intertwiners and the original action of \(D\)
+is \(S\).
+
+For each \(h\in H\), the matrices \(h\) and
+\(S(p(h))\) induce the same automorphism of \(D\).
+Their quotient is scalar by irreducibility.
+Its scalar coefficient defines \(\kappa(h)\),
+which is multiplicative by the representation
+property of \(S\). It is algebraic by
+\eqref{eq:normalization}; on a scalar matrix
+it is that scalar. All of this also applies
+to \(D=1\), in which case irreducibility forces
+\(\dim V=1\) and \(S=1\).
+\end{proof}
+
+\section{Roots of unity in diagram components}
+
+We now prove the eigenvalue assertion used in
+Theorem~\ref{thm:main}.
+
+\begin{theorem}\label{thm:spectral}
+Let \(D\) be an adjoint semisimple group over an
+algebraically closed field of characteristic zero,
+acting faithfully and irreducibly on \(V\).
+Let \(\Theta\) be a subgroup of its pinned
+automorphism group (diagram automorphisms, including
+permutations of simple factors) preserving the
+highest weight of \(V\). Use the extension
+\(S\) to \(D\rtimes\Theta\) normalized on
+a fixed highest weight vector.
+Then for every \((h,\theta)\in D\rtimes\Theta\)
+the spectrum of \(S(h,\theta)\) contains
+\(\mu_{\ord(\theta)}\).
+\end{theorem}
+
+\subsection{A simple factor and the fixed torus}
+
+Let \(D_0\) be simple adjoint, \(W\) a nontrivial
+irreducible module of \(D_0\) with weight zero,
+and \(\sigma\) a pinned automorphism preserving its
+highest weight, of order \(d\in\{1,2,3\}\).
+Write \(A_\sigma\) for its normalized intertwiner
+on \(W\), so \(A_\sigma^d=1\).
+Let \(T\) be the pinned maximal torus of \(D_0\),
+and put \(T_0=(T^\sigma)^\circ\).
+
+\begin{lemma}\label{lem:twisted}
+Conjugates by \(D_0\) of the elements
+\(z\sigma\), \(z\in T_0\), are Zariski dense
+in the component \(D_0\sigma\).
+\end{lemma}
+
+\begin{proof}
+Consider the map
+\[
+ (x,z)\longmapsto xz\sigma(x)^{-1}\sigma
+       \quad (x\in D_0,\ z\in T_0).
+\]
+Every root restricts nontrivially to \(T_0\):
+its average over \(\sigma\) is nonzero, since
+the terms are all positive or all negative
+roots. On the root spaces of any \(\sigma\)-orbit,
+the operator \(\Ad(z)\sigma\) is the product
+of the common restricted root value and a
+finite-order operator. For generic \(z\), it
+has no eigenvalue \(1\) there. On the pinned
+Cartan algebra the fixed subspace is
+\(\operatorname{Lie}T_0\). The operator
+\(\Ad(z)\sigma\) is semisimple because
+its two factors commute and are semisimple.
+It follows that the image of
+\(1-\Ad(z)\sigma\), together with
+\(\operatorname{Lie}T_0\), spans
+\(\operatorname{Lie}D_0\). This is the
+surjectivity of the displayed map's differential
+at \((1,z)\), in coordinates translated to
+the identity. Thus the map is dominant.
+\end{proof}
+
+We recall two elementary weight observations.
+Some simple root occurs as a weight of \(W\):
+otherwise every simple raising operator annihilates
+the nonzero zero-weight space, giving a highest
+weight vector of highest weight zero in a
+nontrivial irreducible module. The Weyl group
+then supplies the negative root as well.
+In a simply laced group it supplies all roots,
+since the Weyl group is transitive on roots.
+All types with nontrivial pinned automorphism
+are simply laced.
+
+\begin{lemma}\label{lem:single}
+For the factor \(D_0,W,\sigma\) above and
+every \(a\in D_0\), the spectrum of
+\(aA_\sigma\) on \(W\) contains \(\mu_d\).
+\end{lemma}
+
+\begin{proof}
+It suffices by Lemma~\ref{lem:twisted} and
+closedness of divisibility by \(X^d-1\) to
+check \(a=z\in T_0\). For \(d=1\) the
+zero weight gives eigenvalue \(1\).
+
+Suppose \(d>1\). First exclude type \(A_2\).
+In each remaining Dynkin diagram with a
+nontrivial automorphism of order \(d\),
+there is an orbit of \(d\) pairwise orthogonal
+simple roots \(\alpha_1,\ldots,\alpha_d\).
+For the reversal in \(A_n\), \(n\ge3\), take
+the two endpoints; for \(D_n\) take the
+permuted outer vertices; and for \(E_6\) take
+the two exchanged endpoints. This includes
+the three outer vertices permuted by triality
+in \(D_4\).
+
+If any difference \(\alpha_i-\alpha_j\),
+\(i\ne j\), is a weight of \(W\), its orbit
+under \(\sigma\) has length \(d\):
+the simple roots are linearly independent,
+and \(d=2\) or \(3\). All the orbit's
+weights restrict trivially to \(T_0\).
+Starting with a nonzero vector of this
+weight, its successive images under
+\(A_\sigma\) are linearly independent,
+belonging to distinct weight spaces.
+They span a space on which \(zA_\sigma\)
+acts by the cyclic permutation of length
+\(d\). This gives every root in \(\mu_d\).
+
+It remains to treat the case where no such
+difference is a weight. Let \(W_0\) be the
+zero-weight space, and choose the usual
+root operators \(E_i,F_i,H_i=[E_i,F_i]\)
+for the orthogonal simple roots.
+Put \(M_i=F_iE_i W_0\subset W_0\).
+Each \(M_i\) is nonzero, and \(E_i\) is
+injective on \(M_i\). Indeed the root
+\(\alpha_i\) occurs as a weight. The
+\(\mathfrak{sl}_2\) for that root has
+injective lowering on the \(H_i\)-weight
+\(2\) subspace, and \(E_iF_i\) has no
+kernel there. Thus \(E_i\) is nonzero on
+\(W_0\). On the \(H_i\)-weight-zero
+subspace the operator \(F_iE_i\) is
+semisimple, with kernel equal to the kernel
+of \(E_i\), by the decomposition into
+finite-dimensional \(\mathfrak{sl}_2\)-modules.
+The full torus-zero space is stable under
+\(F_iE_i\); these assertions restrict to it.
+They give the claimed nonzero image and
+injectivity.
+
+For \(j\ne i\), orthogonality yields
+\([E_j,F_i]=[E_j,E_i]=0\). For \(w\in W_0\),
+\[
+ \begin{split}
+ E_jF_iE_i w
+   &=F_iE_iE_jw\\
+   &=E_iF_iE_jw-H_iE_jw=0 .
+ \end{split}
+\]
+Here \(F_iE_jw=0\) by the missing
+difference weight, and \(H_iE_jw=0\) by
+orthogonality. Thus \(E_j\) kills \(M_i\)
+for \(j\ne i\). Applying the various
+\(E_j\) to any relation proves that
+\(\sum_iM_i\) is a direct sum.
+The pinned intertwiner permutes the \(M_i\)
+cyclically, and \(T_0\) fixes each
+pointwise. Iterates of a nonzero vector of
+\(M_1\) therefore give once again a cyclic
+permutation module of length \(d\), proving
+the assertion.
+
+For \(A_2\) the highest weight, being fixed
+by diagram reversal, is \((b,b)\) for some
+\(b\ge1\), in fundamental-weight coordinates.
+Use a three-dimensional standard space \(E\)
+for the simply connected cover \(\mathrm{SL}_3\).
+In the model
+\[
+  P_b=\Sym^b E\otimes\Sym^b E^\vee
+       =k[x_1,x_2,x_3,y_1,y_2,y_3]_{(b,b)}
+\]
+let \(Q_0=\sum_i x_i y_i\), of bidegree
+\((1,1)\). Multiplication by \(Q_0\) maps
+\(P_{b-1}\) injectively into \(P_b\);
+the quotient is the irreducible module of
+highest weight \((b,b)\). To see this,
+the highest monomial \(x_1^b y_3^b\)
+has nonzero class, and the quotient has
+dimension
+\[
+ \binom{b+2}{2}^2-\binom{b+1}{2}^2
+             =(b+1)^3,
+\]
+which is the Weyl dimension of this highest weight.
+Complete reducibility gives the assertion.
+These representations descend to the adjoint
+group.
+
+The pinned graph involution is induced by
+inverse transpose followed by conjugation
+by the symmetric antidiagonal matrix \(J_0\)
+with antidiagonal entries \(1,-1,1\).
+The corresponding action on \(P_b\)
+interchanges the \(x\)- and \(y\)-variables
+using \(J_0\); it fixes \(Q_0\), is an
+involution, and fixes the highest monomial.
+On the zero-weight space of \(P_b\) the
+diagonal monomials \(x^a y^a\),
+\(a_1+a_2+a_3=b\), are a basis.
+The signs cancel, and the involution reverses
+the exponent triple. Its trace on this
+space is \(\lfloor b/2\rfloor+1\).
+Since multiplication by \(Q_0\) is equivariant
+and preserves weights, the quotient has
+zero-weight dimension \(b+1\) and involution
+trace
+\[
+       \lfloor b/2\rfloor-\lfloor(b-1)/2\rfloor.
+\]
+This is \(0\) or \(1\), and \(b+1\ge2\).
+Both \(+1\) and \(-1\) therefore occur.
+The quotient action is exactly the normalized
+intertwiner, since it fixes the highest
+weight vector. The torus \(T_0\) acts
+trivially on this space. This settles \(A_2\)
+and completes the proof.
+\end{proof}
+
+\subsection{Cycles of simple factors}
+
+For an invertible map \(A\) of \(W\) and
+\(t\ge1\), denote by \(C_t(A)\) the operator
+on \(W^{\otimes t}\) given by
+\[
+  w_1\otimes\cdots\otimes w_t\longmapsto
+  Aw_t\otimes w_1\otimes\cdots\otimes w_{t-1}.
+\]
+An eigenbasis of \(A\) makes this the cyclic
+shift of the corresponding tensor words,
+with scalar coefficients. A word of full
+cyclic period \(t\), whose eigenvalues in
+the slots multiply to \(c\), gives an
+invariant space with characteristic polynomial
+\(X^t-c\): the shift returns after \(t\)
+steps with multiplier \(c\), and the \(t\)
+intermediate words are distinct.
+
+\begin{lemma}\label{lem:cycle}
+In the setting of Lemma~\ref{lem:single}, for
+every \(a\in D_0\) and \(t\ge1\), the spectrum
+of \(C_t(aA_\sigma)\) contains \(\mu_{td}\).
+\end{lemma}
+
+\begin{proof}
+The case \(t=1\) is Lemma~\ref{lem:single}.
+For \(t\ge2\) we can again check the assertion
+on \(a=z\in T_0\) for generic \(z\).
+Indeed conjugation of the closing map
+conjugates the cyclic operator by the tensor
+product of the conjugator. The required
+divisibility by \(X^{td}-1\) is closed;
+Lemma~\ref{lem:twisted} then applies.
+On this torus, \(zA_\sigma\) is semisimple
+because its two factors commute and are
+semisimple.
+
+If \(d=1\) choose eigenvectors on the weights
+\(\alpha,-\alpha,0\) for a simple root
+\(\alpha\) which occurs as a weight. Denote
+their eigenvalues by \(x,x^{-1},1\).
+Use a tensor word with one vector of weight
+\(\alpha\), one of weight \(-\alpha\), and
+\(t-2\) of weight zero. This word has full
+period, since each of the first two labels
+occurs just once. The product is \(1\).
+Its shift orbit gives all \(t\)-th roots
+of unity.
+
+If \(d>1\), take a simple-root orbit of
+length \(d\). All these roots occur as
+weights. Its common restricted weight
+on \(T_0\) takes value \(x\), say.
+By cyclically permuting weight spaces,
+\(A_\sigma\) has all \(d\)-th roots of
+unity on the span of the iterates of a
+nonzero vector of one of the spaces.
+Thus the eigenvalues of \(zA_\sigma\)
+include \(x\mu_d\); the negative-root
+orbit similarly gives \(x^{-1}\mu_d\).
+Choose also a zero-weight eigenvector of
+\(A_\sigma\) of eigenvalue \(u\in\mu_d\).
+For generic \(z\), these chosen vectors
+from the positive, negative and zero
+weights belong to disjoint eigenspaces
+of \(z\); they can be included in an
+eigenbasis. A tensor word with one label
+from the positive orbit, one from the
+negative orbit, and \(t-2\) copies of the
+chosen zero-weight label has full
+period. Its product can be any \(c\in\mu_d\):
+the two choices contribute
+\((x\zeta)(x^{-1}\zeta')u^{t-2}\).
+For each such value we obtain the
+roots of \(X^t-c\). Together these
+give all \(td\)-th roots of unity.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:spectral}]
+If \(D=1\), faithfulness and irreducibility
+give the trivial one-dimensional normalized
+action, and the assertion is immediate.
+Otherwise write \(D=\prod_iD_i\) as its
+product of adjoint simple factors, and
+\(V=\bigotimes_iW_i\) as the corresponding
+irreducible external tensor product.
+Each \(W_i\) is nontrivial by faithfulness
+and has weight zero by the root-lattice
+criterion.
+
+For \((h,\theta)\) in the statement, the
+permutation of the factors by \(\theta\)
+decomposes into disjoint cycles. On each
+cycle the maps between the corresponding
+modules implementing the pinned isomorphisms
+are normalized to take one chosen highest
+weight vector to the next. Their tensor
+action, including the permutation of tensor
+positions, implements \(\theta\) and fixes
+the highest tensor. It is therefore the
+prescribed extension by uniqueness. Incorporate
+the simple-factor coordinates of \(h\) in
+these maps. By transporting the bases along
+a cycle of length \(t\), all intermediate
+maps can be identified with the identity;
+its action becomes \(C_t(aA_\sigma)\).
+Here \(a\in D_0\) acts on the first
+factor module and \(\sigma\) is the product
+of the pinned automorphisms around the cycle,
+of order \(d=1,2\) or \(3\).
+The closing intertwiner has the required
+highest-weight normalization before
+multiplication by the group elements, so
+there is no extra scalar ambiguity in this
+description.
+
+The total action is the tensor product of
+these cycle operators. Its spectrum contains
+the products of their respective \(\mu_{td}\)
+by Lemma~\ref{lem:cycle}. The product of
+these finite cyclic subgroups of \(k^\times\)
+is \(\mu_m\), where \(m\) is the least
+common multiple of the cycle numbers \(td\).
+The order of the decorated permutation
+\(\theta\) is exactly this least common
+multiple: on a cycle the \(t\)-th power
+fixes every factor and acts there by
+conjugate pinned automorphisms of order
+\(d\). Thus \(m=\ord(\theta)\), as required.
+\end{proof}
+
+\section{The coset of weak characters and the Artin test}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The necessity of zero weight for a weak
+character was established in Section~2.
+Assume this weight exists. Apply
+Lemma~\ref{lem:normalization} and
+Theorem~\ref{thm:spectral} to the
+projective group \(P=D\rtimes\Gamma\).
+For each \(h\in H\), let \(\gamma\in\Gamma\)
+be its projective component. Formula
+\eqref{eq:normalization} gives
+\[
+         \kappa(h)\mu_{\ord(\gamma)}
+                        \subset\operatorname{Spec}(h).
+\]
+In particular every character
+\(\eta:\Gamma\to k^\times\) gives a
+weak character \(\kappa\eta\), since
+\(\eta(\gamma)^{\ord(\gamma)}=1\).
+This proves sufficiency and
+\eqref{eq:roots}.
+
+Conversely let \(\chi\) be a weak
+character. By Lemma~\ref{lem:factor}
+it is an algebraic character of \(H\)
+and is an eigenvalue at every element.
+In particular on a scalar matrix \(cI\)
+in \(H\), its value is \(c\).
+The ratio \(\chi/\kappa\) is thus
+trivial on the scalar kernel of \(H\to P\)
+and descends to an algebraic character of
+\(P\). It is trivial on \(P^\circ=D\)
+as the latter is semisimple, so it
+factors through \(\Gamma\).
+This proves the exact coset
+\eqref{eq:coset}. Its description is
+intrinsic; choosing another normalization
+can only replace the representative by
+a character in the same coset.
+
+For the Artin assertion, let \(U\ne0\)
+be a weak Artin divisor. By
+Lemma~\ref{lem:factor}, \(U\) is an
+algebraic representation of \(H\) trivial
+on \(H^\circ\). Its dimension therefore
+cannot exceed the generic multiplicity
+of eigenvalue \(1\) on a maximal torus
+of \(H^\circ\); this multiplicity is
+the zero-weight dimension. In particular
+there is such a weight, proving necessity
+and \eqref{eq:dim}.
+
+Conversely, zero weight for \(H^\circ\)
+implies zero weight for \(D\).
+Since the connected center acts by scalars,
+the full connected zero weight also forces
+this center to act trivially, hence to
+be trivial by faithfulness. Thus
+\(H^\circ=D\), and \(\kappa\) is trivial
+on it. This algebraic character has finite
+image, and is a nonzero weak Artin
+divisor by the preceding argument.
+Conversely \(H^\circ=D\) with \(D\)
+adjoint gives the connected zero weight
+by the root-lattice criterion. This proves
+all the equivalent conditions.
+
+Finally suppose \(U\) is a weak Artin
+divisor and these conditions hold.
+On every \(cI\in H\), weak divisibility
+forces \(U(cI)\) to have all its
+eigenvalues equal to \(c=\kappa(cI)\).
+Since it has finite order it is
+semisimple, so \(U(cI)=cI_U\),
+where \(I_U\) denotes the identity of
+the divisor's space. Hence
+\(U\otimes\kappa^{-1}\) is trivial
+on the scalar kernel. It descends to
+\(P\), and is trivial on the connected
+group \(P^\circ\) since it has finite
+image. The required factorization through
+\(\Gamma\) follows.
+\end{proof}
+
+\begin{remark}
+The two kinds of weight zero are genuinely
+different. For a representation with adjoint
+connected derived group and infinite scalar
+torus, a weak line exists, but there is no
+nonzero weak Artin divisor. For example an
+infinite-order character times any
+Lie-irreducible representation with
+connected semisimple adjoint monodromy has this
+property if its scalar torus is infinite.
+The theorem normalizes the scalar before
+using the projective components, without
+any purity or de Rham hypothesis.
+\end{remark}
+
+\begin{corollary}
+When a weak character exists, let \(A\)
+be any representation of the finite group
+\(\Gamma\), regarded as a Galois representation
+via \(\bar\rho\). For every \(g\in G_K\), each
+\emph{distinct} eigenvalue of
+\(\kappa(g)A(\bar\rho(g))\) occurs in
+\(V(g)\).
+\end{corollary}
+
+\begin{proof}
+All eigenvalues of \(A(\gamma)\) are
+\(\ord(\gamma)\)-th roots of unity. Apply
+\eqref{eq:roots}.
+\end{proof}
+
+This last assertion explains why the
+rank-one classification is rigid but a
+higher-dimensional classification needs more
+information. Multiplicities in the spectrum,
+even the multiplicity of \(1\) on the
+identity component, are not determined by
+the abstract projective component group.
+Thus neither the corollary nor the coset
+formula alone gives polynomial divisibility
+for an arbitrary sum of characters or an
+arbitrary Artin row. The argument is a
+characteristic-zero statement at one
+coefficient place, and uses no reciprocity
+or independence-of-\(\ell\) assumption.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{BH}
+G.~B\"ockle and C.-Y.~Hui,
+\emph{Weak abelian direct summands and irreducibility
+of Galois representations},
+Math. Ann. (2025),
+\href{https://doi.org/10.1007/s00208-025-03252-0}
+{doi:10.1007/s00208-025-03252-0}.
+
+\bibitem{CZ}
+J.~Cullinan and A.~Zalesski,
+\emph{Unisingular representations in arithmetic and Lie theory},
+\href{https://arxiv.org/abs/2011.04390v2}{arXiv:2011.04390v2}.
+
+\bibitem{ZS}
+A.~Zalesski,
+\emph{Fixed point free actions of group elements in
+linear groups and finite group representations},
+\href{https://arxiv.org/abs/2509.24018v1}{arXiv:2509.24018v1},
+especially Section~5.1, Lemmas~12--13.
+
+\bibitem{ZGraph}
+A.~Zalesski,
+\emph{Matrices of simple spectrum in irreducible
+representations of cyclic extensions of simple
+algebraic groups},
+\href{https://arxiv.org/abs/2104.10882}{arXiv:2104.10882}.
+\end{thebibliography}
+\end{document}
