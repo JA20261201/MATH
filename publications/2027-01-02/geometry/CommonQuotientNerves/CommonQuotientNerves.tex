@@ -1,0 +1,405 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\VecCat}{\mathrm{Vec}}
+\newcommand{\RefCat}{\mathrm{Ref}}
+\newtheorem{setup}[theorem]{Setup}
+\theoremstyle{definition}
+\newtheorem{exampleblock}[theorem]{Example}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\rep}{\operatorname{rep}}
+\newcommand{\cone}{\mathcal C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\title{Common quotient lines at a node:\\compatibility, dimension and sharp tests}
+\author{}
+\date{January 2, 2027\\\small AI-generated mathematical manuscript; independently AI-checked, not human peer-reviewed}
+\begin{document}
+\maketitle
+\begin{abstract}
+Fix a nodal curve, a rank-one sheaf and a punctured elliptic
+parameter curve. Several families of inclusions are to have this
+same fixed end and the same quotient line on the base, with
+specified normalization defects. Even with all exceptional sets
+pairwise disjoint, the sublists that can be realized together
+form an arbitrary finite simplicial complex. We describe the
+obstruction by strict cones in the rational Picard group. Under
+a half-space condition the least dimension of the span of the
+point classes is exactly one plus the convex representability
+dimension. If one branch per label has at most \(k\) exceptional
+points, checking \(k+1\) labels at a time suffices, and is necessary
+in general.
+\end{abstract}
+
+\section{What is held fixed}
+Let \(X\) be an integral complex projective curve smooth except
+for an ordinary node \(x\), with normalization \(\nu:N\to X\),
+ordered points \(y_1,y_2\) above \(x\), and put
+\(B=\nu_*\OO_N\). Let \(S\) be a smooth integral affine complex
+curve. A label \(i\) specifies two disjoint finite subsets
+\(D_i,T_i\) of \(S(\C)\). A sublist is compatible if there is
+a single line bundle \(L\) on \(S\) and, for every selected label,
+an exact sequence on \(X\times S\)
+\begin{equation}\label{seq}
+ 0\longrightarrow P_i\longrightarrow Q_i
+ \longrightarrow k_x\boxtimes L\longrightarrow0
+\end{equation}
+of coherent \(S\)-flat sheaves, the first two with rank-one
+reflexive fibers. Here \(k_x\) is the residue skyscraper.
+On a complex fiber pull the inclusion to \(N\), divide both
+sides by torsion, and take the two cokernel lengths at \(y_1,y_2\).
+Use either of the following conventions throughout:
+\[
+\begin{array}{c|c|c}
+ &\text{fixed end}&\text{lengths}\\ \hline
+ \text{target}&Q_i=B\boxtimes\OO_S&
+ ({\bf1}_{T_i},{\bf1}_{D_i})\\
+ \text{source}&P_i=B\boxtimes\OO_S&
+ (1-{\bf1}_{D_i},1-{\bf1}_{T_i}).
+\end{array}
+\]
+The choice of \(L\) may change when the sublist changes.
+Its class is not prescribed. The zero sets below are specified
+as sets, not with vanishing orders. These distinctions matter:
+for a preassigned \(L\), separate realizations with that \(L\)
+can simply be used together.
+
+\begin{theorem}\label{main}
+Fix \(X\) and let \(S=E\setminus\{o\}\) for any complex elliptic
+curve with origin \(o\). On any finite label set, every
+downward-closed family containing the empty set is the family of
+compatible sublists. All exceptional sets can be taken nonempty
+and pairwise disjoint across both branches and all labels.
+The same data work in both conventions. They have these
+additional properties:
+\begin{enumerate}
+\item Zariski locally on \(S\), the whole list works with the
+trivial quotient line.
+\item If the fixed end may be \(B^{\oplus n}\boxtimes\OO_S\)
+with the same prescribed lengths and quotient of fiber dimension
+one, every incompatible sublist has minimum \(n=2\), attained
+with trivial quotient line.
+\end{enumerate}
+\end{theorem}
+
+We also determine a minimum Picard dimension under a positivity
+condition (Theorem~\ref{dimension}) and the sharp test size for
+bounded supports (Theorem~\ref{helly}). The setup differs from
+the fixed trivial quotient problem of \cite{node}: only the
+common line bundle varies. The convex description is related to
+the use of positive cones in rational class groups to study
+radicals of principal ideals \cite[Section 4]{spirito}. We need
+exact supports for several divisors with one unknown class, not
+just a test for a principal radical. Abstract convex nerves are
+classical; see \cite{tancer}. The issue here is their realization
+in a single fixed rank-one problem.
+
+\section{From the node to a common divisor class}
+\begin{lemma}\label{sections}
+In the target convention, compatibility amounts to a line bundle
+with two nonzero global sections per label having zero sets
+\(D_i,T_i\), respectively. In the source convention these are
+sections of the dual quotient line.
+\end{lemma}
+\begin{proof}
+In the completion let \(R\) be pairs of series with equal constants
+in \(A=\C[[u]]\times\C[[v]]\). The conductor is the maximal ideal
+\(\mathfrak m=(u,v)A\), with \((u,v)\) the pair of uniformizers.
+For a fixed target, a map to the quotient is a row of two sections
+of \(L\), by the two branch residues of \(B\). It is surjective
+precisely when the sections never vanish together. In a fiber the
+kernel contains \(\mathfrak m\), with residue equation
+\(a w_1+b w_2=0\). Its first branch loses one residue precisely
+when \(b=0\), and the second precisely when \(a=0\).
+
+For fixed source put \(B^+=\nu_*\OO_N(y_1+y_2)\).
+Multiplication by the ideal of \(x\) maps the middle term of
+\eqref{seq} into the source. Thus it maps canonically into the
+pullback of \(\mathcal Hom_X(\mathcal I_x,B)=B^+\), as is also
+seen from \((A:\mathfrak m)=(u,v)^{-1}A\).
+The map is injective on each fiber by torsion-freeness and
+agreement away from \(x\); the original sequence stays exact on
+fibers. We get a fiberwise injection
+\(L\to\OO_S^2\) into the space of simple pole coefficients
+of \(B^+/B\), after choosing bases. This gives two sections of
+\(L^\vee\) without simultaneous zeros. Each branch gains one
+precisely where its coefficient is nonzero.
+
+Conversely take the kernel in the first case and the inverse
+image of the indicated line subbundle in the second. They are
+flat over \(S\) by the exact sequences, and have torsion-free
+fibers by the lattice inclusions. Torsion-free fibers are
+reflexive on the Gorenstein curve \(X\), or use the elementary
+lattice check in \cite[Section 2]{node}. Finiteness of the
+prescribed zero sets excludes identically zero sections.
+\end{proof}
+
+Write \([p]\) for the class of \(\OO_S(p)\) in
+\(V=\Pic(S)\otimes_{\mathbb Z}\QQ\). For a finite set \(D\) put
+\[
+ \cone(D)=\left\{\sum_{p\in D}a_p[p]:a_p\in\QQ,\ a_p>0\right\},
+ \qquad \cone(\varnothing)=\{0\},\qquad
+ K_i=\cone(D_i)\cap\cone(T_i).
+\]
+These are rational convex sets. We do not adjoin the origin;
+it belongs only if the formula gives it.
+
+\begin{proposition}\label{class}
+In either convention a sublist \(I\) is compatible exactly when
+\(\bigcap_{i\in I}K_i\ne\varnothing\). One may equivalently use
+real coefficients in the realification.
+\end{proposition}
+\begin{proof}
+A nonzero section with zero set \(D\) identifies its bundle with
+\(\OO_S(\sum_{p\in D} n_p p)\), all \(n_p\) positive integers.
+Conversely this divisor gives a section. Given a common rational
+point, clear denominators in all of its expressions. The resulting
+effective divisors have classes differing by torsion in \(\Pic(S)\).
+Multiply all by the same positive integer killing the finitely many
+differences. This gives actual isomorphic bundles, with the same
+supports as before. Use Lemma~\ref{sections}, dualizing the chosen
+line for the source convention. Real solvability gives rational
+solvability by density in the kernel of the rational linear
+equations equating the sums: all coefficient inequalities are strict.
+The empty list is automatic.
+\end{proof}
+
+For \(S=E\setminus\{o\}\), restriction identifies
+\(\Pic(S)=\Pic(E)/\mathbb Z[\OO_E(o)]\) with \(E(\C)\):
+subtract the degree times \(o\), then use the usual elliptic
+Abel map. Thus the class of a point is that point in the group
+law. There are arbitrarily many rationally independent classes:
+the torsion subgroup is countable (each order gives a finite set),
+whereas \(E(\C)\) is uncountable and finite-dimensional rational
+spaces are countable.
+
+\begin{lemma}\label{place}
+Embed any finite-dimensional rational vector space into \(V\).
+Finitely many lists of nonzero vectors can be used as point lists
+on \(S\), without changing their strict cones or rational spans,
+with every point distinct.
+\end{lemma}
+\begin{proof}
+For each occurrence choose a positive integral multiple represented
+by an actual group element, clearing denominators. Further positive
+multiples yield infinitely many distinct points as the class is not
+torsion. Avoid the origin and all preceding choices. Positive
+rescaling of individual generators preserves the strict cone.
+\end{proof}
+
+\section{Arbitrary compatibility}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Let \(\mathcal F\) be the collection of maximal faces and
+take independent vectors \(e_f\), one for each \(f\in\mathcal F\).
+For a label in at least one face, write \(J_i=\{f:i\in f\}\)
+and choose \(a\in J_i\). Use two copies of the following list,
+one for each branch, placed by Lemma~\ref{place}:
+\begin{equation}\label{facets}
+ e_a,\qquad \pm(e_f-e_a)\quad(f\in J_i\setminus\{a\}).
+\end{equation}
+Its strict cone is exactly the vectors supported on \(J_i\)
+with strictly positive coordinate sum. Indeed the coefficient
+of \(e_a\) as a generator is the sum, and each nonanchor
+coordinate can be any difference of two strictly positive
+rationals. This also works over the integers before rescaling.
+A common vector must have nonempty support in the intersection
+of the \(J_i\); conversely any common \(f\) supplies \(e_f\).
+For a label in no face, use a nonzero vector and its negative,
+one on each side, so the two strict rays do not meet.
+Proposition~\ref{class} now gives exactly the prescribed family.
+
+Around any parameter point each of the finitely many reduced
+effective divisors supported on the given sets is principal on
+a common open neighborhood. Its local equation is a section of
+the trivial line with precisely the required zeros there. This
+proves local compatibility.
+
+For rank two use two functions per branch with the given common
+zero set. Such a pair exists on the affine curve: choose a nonzero
+function vanishing on the finite set and another vanishing there
+but equal to one at all other zeros of the first, by the Chinese
+remainder theorem. The empty set needs only a unit. The combined
+four coordinates never vanish together. In the target case they
+give a surjective row on the two pairs of branch residues. On the
+first branch one linear condition survives exactly when the other
+branch pair is zero, and similarly on the second. In the source
+case the column of pole coefficients adds one dimension wherever
+the respective pair is nonzero. The kernel and inverse-image
+arguments of Lemma~\ref{sections} apply verbatim. A nonzero
+quotient precludes rank zero, proving the stated minimum.
+\end{proof}
+
+For instance, three labels can work in pairs but not all at once,
+even though at any parameter point at most one of their six
+exceptional sets is encountered. The next section quantifies the
+class group resources needed for such examples.
+
+\section{The dimension of the point classes}
+Here \(S=E\setminus\{o\}\) as above. Let \(K\) be a finite
+simplicial complex on a nonempty set of vertices, with every
+singleton a face. Let \(\rep(K)\) be the smallest \(q\ge0\) for
+which \(K\) is the nerve of convex sets in \(\RR^q\): a sublist
+is a face just when the intersection is nonempty. This is finite,
+for example by taking the convex hulls of incident facet basis
+vectors. Let \(\rho(K)\) be the least rational dimension of the
+span of the point classes realizing \(K\), requiring all the
+supports nonempty and pairwise disjoint. Define \(\rho_+(K)\)
+likewise but require a single real linear functional strictly
+positive on all the point classes in that realified span.
+
+\begin{theorem}\label{dimension}
+We have
+\[
+ \rep(K)\le\rho(K)\le\rho_+(K)=\rep(K)+1 .
+\]
+Both endpoints for \(\rho\) occur. More precisely, \(\rho(K)\)
+is the minimum ambient dimension for a nerve representation by
+relative interiors of rational polyhedral cones, allowing
+lineality and the zero cone.
+\end{theorem}
+\begin{proof}
+Use real coefficients in Proposition~\ref{class}. The sets \(K_i\)
+give a convex representation in the realified span. With a
+positive functional we can slice at value one without changing
+any nonempty intersections, decreasing the ambient dimension
+by one.
+
+Conversely take a convex representation in dimension
+\(q=\rep(K)\). Choose one witness for each maximal face and for
+each vertex take the convex hull of the witnesses for its incident
+faces. These nonempty compact sets have the same nerve. Sufficiently
+small closed neighborhoods still have no new faces: otherwise a
+sequence of spurious witnesses for a fixed nonface has a convergent
+subsequence limiting to a common point. Enclose each hull in the
+interior of a rational full-dimensional polytope in its neighborhood.
+For example cover it by interiors of finitely many small rational
+boxes in that convex neighborhood and take their convex hull.
+Thus even the interiors have nerve \(K\). This includes \(q=0\)
+with the single point as its own interior.
+
+For each polytope take its vertices \(w\) lifted to \((w,1)\),
+using two copies placed by Lemma~\ref{place}. Strict combinations
+slice at height one in exactly the interior of the polytope.
+Indeed a positive weighted average of all vertices lies on no
+proper supporting face, and one can split off a small positive
+multiple of the barycenter from any interior point. Hence
+\(\rho_+(K)\le q+1\).
+
+For the intrinsic cone description, a strict span of finitely
+many vectors is the relative interior of their nonnegative
+cone: a proper supporting face omits a generator, and from a
+relative interior point one can subtract a sufficiently small
+positive multiple of the sum of all generators and remain in
+the cone. When two relative interiors meet, their intersection
+is the relative interior of the intersection. Indeed a common
+relative interior point has a neighborhood in the intersection
+of the two spans, and any relative interior point of the
+intersection distinct from it lies on an open segment joining
+it to another point of the intersection. Thus every nonempty
+\(K_i\) has the required form. Intersections preserve rational
+polyhedrality, for instance by linear elimination.
+Conversely use any finite nonzero rational generators of each
+nonzero rational polyhedral cone, including opposite directions
+as needed, and place two copies. For the zero cone use distinct
+nonidentity torsion points, avoiding all other choices; there
+are infinitely many. This proves the characterization.
+
+Four isolated vertices have \(\rep=1\) but \(\rho=2\): in one
+dimension the only nonempty possibilities are the two open
+rays, the origin and the whole line. At most three can be
+pairwise disjoint. The other endpoint follows from the simplex
+boundaries below.
+\end{proof}
+
+\section{How many labels must be tested?}
+\begin{theorem}\label{helly}
+On any smooth integral affine complex parameter curve, if
+\(\min(|D_i|,|T_i|)\le k\) for each label, compatibility of
+all sublists of size at most \(k+1\) implies compatibility.
+For \(k\ge1\) the test size is sharp even on the fixed punctured
+elliptic curve with every support of size \(k\) and all supports
+pairwise disjoint.
+\end{theorem}
+\begin{proof}
+Work in the finite real span of all point classes.
+Each \(K_i\) is contained in a linear subspace of dimension
+at most \(k\). For a minimal incompatible sublist of size \(n\)
+choose \(x_i\) witnessing compatibility after omitting \(i\).
+The witnesses are affinely independent: an affine dependence
+gives disjoint nonempty sets of indices whose convex hulls
+meet by normalizing the positive and negative coefficients.
+For each label one of those hulls uses no witness of that
+index, putting the common point in every \(K_i\).
+If \(n\ge k+2\), the linear rank is at least \(n-1\ge k+1\).
+Choose \(k+1\) linearly independent witnesses. An omitted index
+exists, and its set contains them all, a contradiction.
+This elementary Radon argument uses the linear span restriction;
+compare the sharp \(k+2\) bound for arbitrary convex sets of affine
+dimension at most \(k\) in \cite[Corollary 3.1 and Theorem 3.2]{gls}.
+
+For sharpness use \(k+1\) coordinates, \(k\ge1\), and set
+\[
+ v_j={\bf1}-(k+1)e_j,\qquad
+ g_{ij}=2k v_j+v_i\quad(j\ne i).
+\]
+All vectors have coordinate sum zero. Label \(i\) uses two
+copies of its list of \(k\) generators \(g_{ij}\) placed by
+Lemma~\ref{place} in an embedded copy of the zero-sum space.
+Every generator for \(i\) has \(i\)-th coordinate \(k>0\), so
+there is no common vector for all labels. After omitting \(l\),
+each remaining \(i\) has the same witness, since
+\[
+ \sum_{j\ne i}g_{ij}+k g_{il}
+       =-k v_i+k(2k v_l+v_i)=2k^2 v_l .
+\]
+All coefficients are strictly positive before rescaling, and
+rescaling preserves the rational cones. This realizes the
+boundary of the \(k\)-simplex in span dimension at most \(k\).
+Its convex representability dimension is at least \(k\) by
+the affine independence argument above, giving
+\(\rho=\rep=k\) and completing Theorem~\ref{dimension} as well.
+\end{proof}
+
+\paragraph{Verification scope.}
+The accompanying Lean files verify the integral facet construction
+\eqref{facets} for labels belonging to faces and the arithmetic
+simplex witnesses for arbitrary \(k\ge1\). A separate finite replay
+tests the facet construction through five vertices. The sheaf
+criterion, Picard realization, convex dimension comparison and
+the general upper test bound are not claimed as formal proofs.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{gls}
+J.~Gao, M.~Langberg and L.~J.~Schulman,
+\href{https://doi.org/10.1007/s00454-008-9107-5}{Analysis of incomplete data and an intrinsic-dimension Helly theorem},
+Discrete Comput. Geom. 40 (2008), 537--560.
+\bibitem{node}
+\href{https://github.com/JA20261201/MATH/blob/fb98f7f685e5447a3f9daa329db235f3228b86b6/publications/2027-01-02/geometry/RankCostAtANode/RankCostAtANode.pdf}{The rank cost of branch lengths at a node},
+companion manuscript (2027).
+\bibitem{spirito}
+D.~Spirito,
+\href{https://arxiv.org/abs/2002.07556}{Radicals of principal ideals and the class group of a Dedekind domain}, arXiv:2002.07556.
+\bibitem{tancer}
+M.~Tancer,
+\href{https://arxiv.org/abs/1107.1170}{\(d\)-representability of simplicial complexes of fixed dimension}, arXiv:1107.1170.
+\end{thebibliography}
+\end{document}
