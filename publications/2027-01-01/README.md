@@ -43,6 +43,7 @@ These are working manuscripts, not journal publications. Read the hypotheses in 
 | [三变量同余与四轨道检验](geometry/ThreeVariableOrbitCriteria.pdf) | Three-variable orbit criteria · [TeX](geometry/ThreeVariableOrbitCriteria.tex) | 10 | 在前篇的中心循环核假设下，只需检验至多四个原始标签轨道，且三个不够。 |
 | [任意商秩下的交换子块判据](geometry/CommutatorBlockSeparation.pdf) | Commutator blocks · [TeX](geometry/CommutatorBlockSeparation.tex) | 12 | 允许每个素数。离散模型下适用于任意轨道数，有限高模型下对单轨道得到充要条件。 |
 | [非仿射基底上的保秩轨迹](geometry/BasesAndRankLoci.pdf) | Rank loci beyond affine bases: global functions, vector bundles and quotient twists · [TeX](geometry/BasesAndRankLoci.tex) | 16 | 一般有限型复基底的可实现轨迹由向量丛截面零集的有限布尔组合刻画。 |
+| [逐分支控制与固定端障碍 · 修订版](geometry/BranchControlV2.pdf) | Independent branch control and a fixed-end obstruction · v2 · [TeX](geometry/BranchControlV2.tex) | 11 | 新增第 6、7 节，完整分类分裂普通多重点在分支闭包互不相交并同构映到像、参数基底整仿射时的固定端反身长度及支撑。 |
 | [多项保秩检验的逐分支控制与固定端障碍](geometry/BranchControl.pdf) | Independent branch control and a fixed-end obstruction for simultaneous rank loci · [TeX](geometry/BranchControl.tex) | 8 | 实际常商下，两端可变时可逐分支控制；固定一端则反身性会限制多项检验。 |
 | [固定射影簇上的刚性或普适性 · 修订版](geometry/RigidityOrUniversality.pdf) | Rigidity or universality for rank loci on a fixed projective variety · v2 · [TeX](geometry/RigidityOrUniversality.tex) | 9 | 下列 7 页稿的加强版。刚性一旦失效，在同一簇上单项测试就能实现全部允许轨迹。 |
 | [保秩性质何时刚性](geometry/RigidityOfRankLoci.pdf) | When is rank preservation rigid? A criterion on the normalization · [TeX](geometry/RigidityOfRankLoci.tex) | 7 | 对逐纤维无挠的平坦族，归一化的非正规分支是否能加入每组例外支撑给出充要条件。 |
