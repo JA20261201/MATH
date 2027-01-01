@@ -192,6 +192,16 @@ These working files and the submitted sources have different checksums. Cite the
 
 ## 复核范围 · Verification
 
+### Lean 形式化 · Selected formal proofs 01
+
+[范围与复跑说明](verification/lean-01/README.md) · [声明和投稿版本](verification/lean-01/manifest.json) · [工具链](verification/lean-01/lean-toolchain) · [运行程序](verification/lean-01/verify.py) · [预期输出](verification/lean-01/expected.txt) · [包内校验](verification/lean-01/SHA256SUMS)
+
+6 篇公开预印本中的选定结论，8 个模块，71 项声明（含定义及辅助引理）。经 Lean 4.37.1 内核和 Nanoda 核对；几何及算术输入以说明中逐项列出的边界为准。These are selected statements under explicit hypotheses, not complete proofs of the papers.
+
+- 近似关系提升 [RelationLifts](verification/lean-01/RelationLifts.lean) · 极化行列式 [Certificates](verification/lean-01/Certificates.lean) · 平方判据 [SquareTest](verification/lean-01/SquareTest.lean)
+- 有限覆盖：[消失子空间](verification/lean-01/Vanishing.lean) · [Sylow 对齐](verification/lean-01/SylowAlignment.lean) · [带权覆盖](verification/lean-01/Weights.lean)
+- 欧拉极点 [PoleRecovery](verification/lean-01/PoleRecovery.lean) · 图判据 [GraphBits](verification/lean-01/GraphBits.lean)
+
 **数学验算 · Mathematical checks**
 
 | 稿件版本 · Version | 验算说明 · Scope | 入口 · Run | 预期结果 · Expected | 版本记录 · Metadata |

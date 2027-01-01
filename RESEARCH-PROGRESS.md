@@ -14,6 +14,8 @@
 
 ### 已复核 · Checked
 
+- [首批 Lean 证明与逐项范围 / Selected formal results 01](publications/2027-01-01/verification/lean-01/README.md)：6 篇公开预印本，8 个模块，71 项指定声明（含辅助引理与定义）。Lean 4.37.1 编译、逐项公理核对、导出内核重放及 Nanoda 通过。包括近似关系提升的抽象代数证明、给定谱秩表后的最小证书数及其他条件性结论。不是 6 篇全文形式化，不改变学术平台认证状态。
+
 - [用分支长度识别共同截断展开 / Recognizing common jets](publications/2027-01-01/geometry/RecognizingCommonJets.pdf) · [验算 / Replay](publications/2027-01-01/verification/RecognizingCommonJets/README.md)：至少两个几何分支时，所有反身包含都符合普通长度限制，当且仅当完备局部环由各分支共用某个有限阶截断展开给出。相同剩余域次数下，固定端的可实现长度轨迹无法分辨共用的阶数。分裂时，秩至多二且商长度一的检验已足以识别这一类环；给出剩余域次数为四的反例说明非分裂时不能照搬。有限验算不替代一般证明。
 
 - [指定商与反身族的分支长度 / Prescribed quotients and branch lengths](publications/2027-01-01/geometry/PrescribedBranchQuotients.pdf) · [验算 / Replay](publications/2027-01-01/verification/PrescribedBranchQuotients/README.md)：半正规余维一点上，用剩余域次数加权即可处理非分裂分支。给出固定源或固定目标、商为约化除子结构层的指定份数时，哪些分支长度可在同一个反身族中实现；允许分支闭包相交及仿射基底可约、非约化。程序验证有限整数和矩阵实例，不是一般证明。
