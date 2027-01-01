@@ -42,6 +42,7 @@ These are working manuscripts, not journal publications. Read the hypotheses in 
 | [中心扩张下的有限同调判据](geometry/FiniteHomologySeparation.pdf) | Finite homology criterion · [TeX](geometry/FiniteHomologySeparation.tex) | 10 | 奇素数、非平凡中心循环核自由作用及指定秩三商。可用整数矩阵或预定层的第二陈类判断。 |
 | [三变量同余与四轨道检验](geometry/ThreeVariableOrbitCriteria.pdf) | Three-variable orbit criteria · [TeX](geometry/ThreeVariableOrbitCriteria.tex) | 10 | 在前篇的中心循环核假设下，只需检验至多四个原始标签轨道，且三个不够。 |
 | [任意商秩下的交换子块判据](geometry/CommutatorBlockSeparation.pdf) | Commutator blocks · [TeX](geometry/CommutatorBlockSeparation.tex) | 12 | 允许每个素数。离散模型下适用于任意轨道数，有限高模型下对单轨道得到充要条件。 |
+| [商秩五与三点障碍](geometry/TripleRelativeFiveAxisDescent.pdf) | Triple-relative descent · [TeX](geometry/TripleRelativeFiveAxisDescent.tex) | 13 | p ≥ 5，指定中心循环扩张的五轴判据；不含 p = 3。 |
 | [商秩四的负平方判据](geometry/SquareRefinedFourAxisSeparation.pdf) | Square-refined separation · [TeX](geometry/SquareRefinedFourAxisSeparation.tex) | 14 | 奇素数、商秩四时的多轨道充要条件。六轨道反例说明普通同调条件不足。 |
 
 补充证明 · [二幂阶核的变形塔分类 / Two-primary towers](geometry/TwoPrimaryTowers.md). This is a supplement to the punctured-curve paper, not a separate submission.
@@ -78,6 +79,8 @@ These are working manuscripts, not journal publications. Read the hypotheses in 
 | [权重二上同调中的联合检验](monodromy/fixed-weight-certificate-places.pdf) | Weight-two certificates · [TeX](monodromy/fixed-weight-certificate-places.tex) | 9 | 每个例子由同一代数对应从一个阿贝尔簇的二次上同调中选出；允许基域和系数域变化。 |
 | [符号环面上的两处判据](monodromy/sign-orbit-certificates.pdf) | Reciprocal sign orbits · [TeX](monodromy/sign-orbit-certificates.tex) | 10 | 指定权重二环面类中无四元符号关系时，有限证书存在便至多需要两处。六维例子达到上界。 |
 | [自乘积的完整有限位极点与四项缺陷](monodromy/complete-tate-pole-defects.pdf) | Complete finite pole defects · [TeX](monodromy/complete-tate-pole-defects.tex) | 8 | 在指定的好位互反假设下，同时记录整体半单性、圈类和坏位单值算子的缺陷。 |
+| [半单性传递与双塔检验](monodromy/semisimplicity-transfer.pdf) | Semisimplicity transfer · [TeX](monodromy/semisimplicity-transfer.tex) | 5 | 从逐元素蕴含到代数像的映射；双塔检验需要同特征多项式和精确极限。 |
+| [相同分布与不同群结构](monodromy/unipotent-haar-distributions.pdf) | Single-element distributions · [TeX](monodromy/unipotent-haar-distributions.tex) | 8 | 任给有限组 ℓ ≥ 5，可选同一个扩域；比较分布而非同一元素。 |
 | [有限元组上的同时整共轭](monodromy/bounded-tuples.pdf) | Simultaneous integral conjugacy · [TeX](monodromy/bounded-tuples.tex) | 6 | 对每个给定的 k ≥ 2 构造混合权重族；所有地方的整 Tate 模均同构，整体表示却不同。 |
 | [谱密度的主项与单位纤维](monodromy/spectral-identity-fibers.pdf) | Leading spectral tubes and identity fibers · [TeX](monodromy/spectral-identity-fibers.tex) | 10 | 从完整谱密度展开提取单位纤维的均值，去除相关方法中的拟分裂或预设伴随格要求。 |
 | [条件计数与 Jordan 块恢复](monodromy/generic-jordan-moments.pdf) | Generic Jordan partitions · [TeX](monodromy/generic-jordan-moments.tex) | 7 | 从各次自乘恢复一般位置的幺幂 Jordan 分拆；有限的张量次数不等于有限的素位样本。 |
