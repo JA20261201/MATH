@@ -1,0 +1,251 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\Sect}{\operatorname{Sect}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\hocolim}{\operatorname{hocolim}}
+\newcommand{\holim}{\operatorname{holim}}
+\title{Away-primary section-space comparison\\and specified integral descent}
+\author{}\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a fixed finite \(p\)-group extension of a homocyclic quotient, consider the prescribed finite inflations and their discrete lattice pullback. For any simply connected target with the given finite group action, we prove a homotopy Cartesian comparison square of actual finite-stage section spaces using localization over \(\mathbb Z[1/p]\). No finite-generation hypothesis on the target homotopy groups is needed. The relative localization fiber is simple, with \(p\)-primary torsion homotopy, enabling comparison of every finite parameter family relative to its prescribed boundary. In particular the colimit of finite-stage integral section components classifies discrete sections together with a specified away-primary matching path. A prescribed full discrete section descends in every finite stage exactly when its away-primary localization matches the fixed reference, or equivalently when its integral map on some allowed pure-power torus cover is ordinarily nullhomotopic. This applies to separating bundles both with and without a determinant trivialization. Taking the Postnikov homotopy limit gives a formal solution space with a precise homotopy-pullback description; a scalar sphere action demonstrates that the inverse stage limit and direct inflation colimit cannot be interchanged, even at the level of nonemptiness.
+\end{abstract}
+\noindent\textbf{2020 Mathematics Subject Classification.} 55P60, 55R40, 55S35, 20J06.\\
+\textbf{Keywords.} section spaces; localization; finite-group inflation; integral descent.
+
+\section{Comparison and descent statements}\label{sec:statement}
+Fix a prime \(p\), integers \(m,d\ge1\), and an extension of finite \(p\)-groups
+\[
+1\longrightarrow C\longrightarrow G_0\longrightarrow A_m=(C_{p^m})^d
+\longrightarrow 1 .
+\]
+We use only the prescribed coordinate reductions in the pullbacks
+\begin{equation}\label{eq:groups}
+\begin{gathered}
+\displaystyle G_L=G_0\times_{A_m}(C_{p^L})^d,\qquad L\ge m,\\
+\Gamma=G_0\times_{A_m}\mathbb Z^d,\\
+K_L=\ker(\Gamma\to G_L)=\{(1,p^Lv):v\in\mathbb Z^d\}.
+\end{gathered}
+\end{equation}
+In particular \(G_m=G_0\) and \(K_m=\ker(\Gamma\to G_0)\). All maps from the discrete group and between finite levels are the actual prescribed homomorphisms. We make no centrality or cyclic assumption on \(C\).
+
+Let \(T\) be a simply connected space of CW homotopy type with a given \(G_0\)-action. Neither 2-connectivity nor finite generation of its homotopy groups is assumed. Use compatible fiberwise Postnikov and localization models over \(BG_0\), and pull them back to each indicated base. In particular write
+\[
+T_j=P_jT,\qquad U_j=P_j(T[1/p]),
+\]
+where \(T[1/p]\) is nilpotent localization over \(\mathbb Z[1/p]\), inverting \(p\) only, not \(p\)-completion or rationalization. The natural maps \(T_j\to U_j\) use the compatibility of simple-fiber localization and Postnikov truncation \cite{BK,Sullivan74}. This construction can be made in simplicial models with the finite group action; no invariant basepoint of \(T\) is required. Let
+\[
+ S_j(BH)=\Sect_{BH}(T_j//H),\qquad A_j(BH)=\Sect_{BH}(U_j//H)
+\]
+for \(H=G_0,G_L,\Gamma\), and \(S(BH),A(BH)\) for the full respective fibers. These are derived section spaces of the actual associated fibrations, using fibrant models and the specified homomorphisms to \(G_0\).
+
+Fix an actual section \(s\) of the away-primary fibration \(T[1/p]//G_0\to BG_0\), and compatible truncations \(s_j\). Existence follows by obstruction induction: multiplication by \(p\) is invertible on each localized coefficient group, so all positive cohomology of a finite \(p\)-group with those local coefficients vanishes by transfer. The relative Postnikov tower with these actual sections gives a full section by completeness. Denote its pullbacks by \(s_{j,L}\), \(s_{j,\Gamma}\) and \(s_\Gamma\). We prove below that the away-primary section spaces over the finite groups are connected and simply connected.
+
+\begin{theorem}[The homotopy Cartesian comparison]\label{thm:square}
+For every finite \(j\), the actual natural square
+\begin{equation}\label{eq:square}
+\begin{array}{ccc}
+\displaystyle\hocolim_{L\ge m} S_j(BG_L)&\longrightarrow&S_j(B\Gamma)\\[6pt]
+\downarrow &&\downarrow\\[-2pt]
+\displaystyle\hocolim_{L\ge m} A_j(BG_L)&\longrightarrow&A_j(B\Gamma)
+\end{array}
+\end{equation}
+is homotopy Cartesian. The natural map from \(A_j(BG_0)\) to its bottom-left corner is a weak equivalence. Taking the homotopy inverse limit in \(j\) gives
+\begin{equation}\label{eq:full}
+\mathcal S_{\mathrm{formal}}=
+\holim_j\hocolim_{L\ge m}S_j(BG_L)
+\ \simeq S(B\Gamma)\times^h_{A(B\Gamma)} A(BG_0).
+\end{equation}
+The order of the two limits in \eqref{eq:full} cannot in general be interchanged, even for nonemptiness.
+\end{theorem}
+
+In particular if \(P_j(\Gamma,s)\) denotes the space of pairs \((f_j,h)\), with an ordinary relative \(T_j\)-section \(f_j\) over \(B\Gamma\) and an actual homotopy of localized sections
+\(h:f_j[1/p]\simeq s_{j,\Gamma}\), then
+\begin{equation}\label{eq:pi0}
+ \mathop{\rm colim}_{L\ge m}\pi_0 S_j(BG_L)
+ \ \cong\ \pi_0 P_j(\Gamma,s).
+\end{equation}
+For a prescribed ordinary component \([f_j]\), if its localized image lies in the reference component, the fiber of forgetting the matching path is the coset set of the based \(\pi_1(A_j(B\Gamma),s_{j,\Gamma})\) modulo the image of \(\pi_1(S_j(B\Gamma),f_j)\) transported along one chosen matching path. The subgroup need not be normal. If there is no away match the fiber is empty. There is the analogous component and path classification for the full formal solution space \eqref{eq:full}. In particular, \eqref{eq:square} is not an ordinary Cartesian square of sets of section components.
+
+The second result concerns a \emph{specified} ordinary discrete section, rather than selecting a new one.
+
+\begin{theorem}[Specified integral descent]\label{thm:specified}
+Let \(f\) be a specified actual ordinary section over \(B\Gamma\). The following are equivalent.
+\begin{enumerate}
+\item[(i)] For every \(j\) some allowed \(L\) admits an integral relative \(T_j\)-section whose pullback lies in the ordinary component of \(f_j\) over \(B\Gamma\). The level may depend on \(j\).
+\item[(ii)] The away localization \(f[1/p]\) is homotopic to \(s_\Gamma\) as a full section. The matching need only be checked through relative stage \(d\).
+\item[(iii)] On \(BK_m\), the ordinary map representing \(f\), in the actual product trivialization from \(K_m\to G_0\) being trivial, is nullhomotopic after \(\mathbb Z[1/p]\)-localization.
+\item[(iv)] On some allowed pure-power torus cover \(BK_{L_0}\), \(L_0\ge m\), the map representing the specified ordinary \(f\) is ordinarily nullhomotopic into \(T\), with the corresponding actual product trivialization.
+\end{enumerate}
+\end{theorem}
+
+Theorems~\ref{thm:square} and \ref{thm:specified} refine the existence-only comparison in \cite{Rational} by keeping the integral component and the away-primary matching path. In that earlier existence criterion a rationally matched ordinary section can have to be replaced by another integral section; the criterion here detects descent of the one given.
+
+For geometric applications take \(T=\operatorname{Conf}_{\Lambda}(\mathbb C^r)//K\), where \(\Lambda\) is any nonempty finite \(G_0\)-set, \(r\ge2\), and \(K=SU(r)\) or \(U(r)\). The ordered configuration is 2-connected (indeed \((2r-2)\)-connected), and both classifying spaces are simply connected. Actual sections of the associated Borel fibration specify actual separating bundles of rank \(r\), with a chosen determinant trivialization for \(SU(r)\) and without that constraint for \(U(r)\). Thus the results concern the full configuration data and the actual separating cover, not just the homotopy class of its underlying vector bundle. No assumption of freeness of the retained label action is needed.
+
+\section{The simple relative localization fiber}\label{sec:fiber}
+At stage \(j\), form the homotopy pullback over the base along the fixed section \(s_j\):
+\begin{equation}\label{eq:fiber}
+ \mathcal F_j=BG_0\times^h_{U_j//G_0}(T_j//G_0)
+ \longrightarrow BG_0 .
+\end{equation}
+The homotopy-pullback paths here remain in fibers over \(BG_0\). Write \(F_j\) for the ordinary homotopy fiber of \(T_j\to U_j\) at a reference point. It is connected, a \(j\)-type, and for \(i\ge2\) the sequence of the fiber gives
+\begin{equation}\label{eq:homotopy}
+\begin{split}
+0&\longrightarrow\operatorname{coker}
+       (\pi_{i+1}T_j\longrightarrow\pi_{i+1}T_j\otimes\mathbb Z[1/p])\\
+ &\longrightarrow\pi_i F_j\longrightarrow
+       \ker(\pi_iT_j\longrightarrow\pi_iT_j\otimes\mathbb Z[1/p])
+       \longrightarrow0.
+\end{split}
+\end{equation}
+For any abelian group the kernel of the localization map consists of elements killed by some power of \(p\), and a class of \(u/p^a\) in its cokernel is killed by \(p^a\). Hence the two exterior groups, and the middle groups, are \(p\)-primary torsion, possibly infinite. In degree one, because \(T_j\) and \(U_j\) are simply connected, the sequence identifies \(\pi_1F_j\) with the abelian cokernel of \(\pi_2T_j\to\pi_2U_j\). It is again \(p\)-primary torsion. This group need not be trivial.
+
+\begin{lemma}\label{lem:simple}
+The fiber \(F_j\) is simple: its abelian fundamental group acts trivially on its higher homotopy groups.
+\end{lemma}
+\begin{proof}
+Model the homotopy fiber by points and Moore paths to the reference point. Based Moore loops in \(U_j\) act by concatenation at the reference endpoint. Evaluation at the basepoint of \(F_j\) gives \(\Omega U_j\to F_j\), whose map on fundamental groups is surjective by the homotopy sequence and simple connectivity of \(T_j\). A loop in \(\Omega U_j\) from the identity to itself acts on a based \(i\)-sphere in \(F_j\), yielding a homotopy from that sphere to itself as the basepoint follows the evaluation loop. This shows that change of basepoint around the corresponding element of \(\pi_1F_j\) acts trivially on \(\pi_iF_j\). Surjectivity gives the conclusion for every such element.
+\end{proof}
+
+Consequently the relative Postnikov stages of \eqref{eq:fiber} have local coefficient modules \(M_i=\pi_iF_j\) induced from the actual \(G_0\)-action on the fiber homotopy groups. The action is well-defined without choosing a fiber path: the ambiguity of such a path is precisely the now trivial fiber fundamental-group action. At stage one the fiber is \(K(M_1,1)\) with abelian \(M_1\), classified by the usual twisted extension class in degree two. Its lift obstruction, difference of lifts and loop data are in degrees two, one and zero, respectively. Later stages use the ordinary twisted relative \(K(M_i,i)\) lifting torsors with these same actual local systems. This is the point where simple connectivity of \(T\), rather than 2-connectivity, suffices.
+
+\section{Natural coefficient and parameter comparisons}\label{sec:cohom}
+For a finite \(p\)-primary \(G_0\)-module \(M\) the natural comparison
+\begin{equation}\label{eq:cohom}
+ \mathop{\rm colim}_{L\ge m}H^q(G_L;M)\xrightarrow{\cong}
+ H^q(\Gamma;M)\qquad(q\ge0)
+\end{equation}
+is the twisted cyclic-resolution comparison applied to the LHS spectral sequences of the prescribed extensions. Recall the calculation from \cite[\S2]{Discrete}: in the tensor product of cyclic periodic resolutions, inflation across an exponent increase \(t\) has multiplier \(p^{t\sum_i\lfloor a_i/2\rfloor}\) on multi-degree \((a_i)\). For finite \(p\)-primary coefficients, the surviving direct-limit degrees have every \(a_i\) equal to 0 or 1, giving the Koszul group resolution of \(\mathbb Z^d\). Apply this to the fixed finite modules \(H^b(C;M)\) on the quotient, retaining their actual action. Filtered exactness and the finite filtration in each total degree give the comparison on the abutments.
+
+For any \(p\)-primary torsion \(G_0\)-module \(M\), its finite invariant submodules form a filtered system: adjoining the finite \(G_0\)-orbit of a finite subset generates a finite \(p\)-primary subgroup. The classifying models have finitely many cells in each degree (for the discrete group use \((EG_0\times\mathbb R^d)/\Gamma\), first quotienting by the pure lattice and then by the finite group). Their cellular cochain groups and cohomology commute with filtered coefficient colimits. Interchange the two colimits to obtain \eqref{eq:cohom} for arbitrary \(p\)-primary torsion as in \cite[\S2]{Rational}. This includes the homotopy groups of \(F_j\); it is not an assertion of finiteness of their cohomology.
+
+For every finite CW parameter pair \((P,A)\), with coefficients pulled back from the group factor, there is also the actual relative comparison
+\begin{equation}\label{eq:relativecohom}
+\begin{gathered}
+\displaystyle \mathop{\rm colim}_{L\ge m}H^q(BG_L\times P,BG_L\times A;M)\\
+\xrightarrow{\cong} H^q(B\Gamma\times P,B\Gamma\times A;M).
+\end{gathered}
+\end{equation}
+Filter the finite relative cell structure of \(P\) with \(A\) fixed. The cohomology of the pair adding finitely many \(n\)-cells is the sum of the shifted coefficient groups on the group factor by excision and the cellular pair calculation, with the same twisted system. Apply \eqref{eq:cohom} on each such relative group and induct by the long exact sequences of triples and exactness of filtered colimits. This gives \eqref{eq:relativecohom}, including degree zero. Thus the comparisons apply to actual families parametrized by spheres, disks, cylinders and their finite boundary pairs.
+
+For the away-primary modules \(V\), multiplication by \(p\) is invertible, so for every finite \(G_L\) the groups \(H^q(G_L;V)\) vanish for \(q>0\) and \(H^0(G_L;V)=V^{G_0}\) by the surjective structure map. This compares isomorphically from \(G_0\) to every \(G_L\). At each relative away-primary Postnikov stage \(k\ge2\), the fiber of the section-space projection, over a specified lower section admitting a lift, is a translate of the twisted Eilenberg--Mac Lane section space. Its homotopy groups, in degree \(n\le k\), are \(H^{k-n}(G_L;\pi_k U_j)\); its component set is a torsor under \(H^k\). The obstruction to lifting also vanishes by averaging. Thus these fibers are connected and simply connected, and the pullback induces equivalences on the fibers, including the invariant groups in homotopy degree \(k\). Induction in the finite tower gives the natural weak equivalences
+\begin{equation}\label{eq:awaycomp}
+ A_j(BG_0)\xrightarrow{\simeq} A_j(BG_L),
+\end{equation}
+with both spaces connected and simply connected, compatibly in \(j,L\). They are not asserted to be contractible; their higher invariant homotopy groups can survive.
+
+\section{The relative family comparison and the homotopy square}\label{sec:comparison}
+Write \(E_j(BH)=\Sect_{BH}(\mathcal F_j|_{BH})\). By actual section adjunction these are homotopy fibers of \(S_j(BH)\to A_j(BH)\) at the chosen pulled-back reference \(s_{j,H}\). The paths in this identification are paths of actual sections. We prove the weak equivalence
+\begin{equation}\label{eq:Ecomp}
+ \hocolim_{L\ge m} E_j(BG_L)\xrightarrow{\simeq} E_j(B\Gamma).
+\end{equation}
+For this purpose we establish a relative family claim, rather than comparing just individual section components.
+
+\begin{lemma}[Comparison of finite parameter families]\label{lem:families}
+Let \((P,A)\) be a finite CW pair, and prescribe an actual finite boundary family \(A\to E_j(BG_{L_0})\). Every discrete family \(P\to E_j(B\Gamma)\) extending that pulled-back boundary is homotopic relative to the boundary to the pullback of an actual finite family at some allowed \(L\ge L_0\), with exactly the pulled-back finite boundary.
+\end{lemma}
+\begin{proof}
+View families as sections over the group factor times \(P\), with the given sections on the product with \(A\). Induct through the actual relative Postnikov stages of the fiber in Section~\ref{sec:fiber}. Maintain a chosen finite lower family, its specified matching homotopy to the discrete lower family relative to the boundary, and the pulled-back finite boundary data. The first nontrivial stage may be \(K(M_1,1)\) with abelian \(M_1\); its relative obstruction and difference use degrees two and one of the pair. At any stage \(i\), the obstruction to a lift with the given boundary lies in
+\[
+ H^{i+1}(BG_L\times P,BG_L\times A;M_i).
+\]
+It restricts to zero because the given discrete lift exists. Comparison \eqref{eq:relativecohom} therefore makes the obstruction zero after an allowed increase of exponent. Pull back the same lower family and boundary, and choose an actual upper lift. Transport the discrete upper family along the matching lower homotopy, keeping its boundary fixed by the relative path lifting. Now the restricted finite upper family and the transported discrete upper family are lifts over precisely the same lower family and with the same boundary. Their vertical component difference is in \(H^i(B\Gamma\times P,B\Gamma\times A;M_i)\). By \eqref{eq:relativecohom} it is represented by a finite relative class after a further allowed increase. Translate the finite lift by this class, with the appropriate sign, and update the matching homotopy relative to the boundary. The finite relative tower gives the actual family at the end.
+
+The local systems throughout are those from the actual fixed base: by Lemma~\ref{lem:simple} the fiber fundamental group acts trivially on its homotopy groups, so a passage to a parameter family does not silently discard a new coefficient action. The argument concerns actual fixed-lower lift torsors and homotopies, not independent choices of upper components modulo unspecified lower loops.
+\end{proof}
+
+Taking the parameter pair to be a point and empty boundary, or an interval and its endpoints, proves surjectivity and injectivity on components in \eqref{eq:Ecomp}. Taking a sphere and its basepoint gives surjectivity on based homotopy groups, and taking a disk with its prescribed sphere boundary proves injectivity. These tests apply to every basepoint coming from a finite level, and all components admit such a representative. Compact parameter tests in the sequential homotopy colimit represent a sphere, path or homotopy at some common finite stage (equivalently use finite simplicial parameters and filtered Kan models). Thus the comparison is a weak equivalence of spaces, not only a bijection on components.
+
+Now form the square \eqref{eq:square} using coherent reference basepoints and mapping-path fibration models for the maps to the away-primary section spaces. Filtered homotopy colimits of spaces commute with finite homotopy limits \cite[Proposition 5.3.3.3]{Lurie}. In this sequential situation one may also see the needed fiber comparison directly from natural Kan path-fibration replacements: filtered colimits of Kan fibrations are Kan fibrations since horns are finite, and their fibers at the coherent reference point are the filtered colimits of the individual fibers, which compute the filtered homotopy colimit on these models. The homotopy fiber of the left arrow at the reference point in the lower-left corner is therefore the left side of \eqref{eq:Ecomp}; the comparison to the homotopy fiber of the right arrow is \eqref{eq:Ecomp}, an equivalence. The lower-left is connected and weakly equivalent to \(A_j(BG_0)\) by \eqref{eq:awaycomp}. The canonical map from upper-left to the homotopy pullback of the other three entries is thus an equivalence on homotopy fibers at one reference point. Transport along paths over the connected base and the homotopy-group exact sequences give an equivalence of the total spaces, including components. This proves the finite-stage assertion of Theorem~\ref{thm:square}.
+
+For each finite group the away-primary section space is connected and simply connected by \eqref{eq:awaycomp}. Consequently forgetting the away path \(E_j(BG_L)\to S_j(BG_L)\) gives a bijection on components, natural under the specified inflations. With \eqref{eq:Ecomp} this proves \eqref{eq:pi0}. For a discrete ordinary component \([f_j]\) whose away image is matched to the reference, choose one matching path. All other relative path components over the prescribed \(f_j\) form a torsor under the fundamental group of the away section space at the reference. Allowing a loop of the integral section acts by its localized loop transported along the chosen matching path. Hence the fiber over the ordinary component is precisely the coset set specified after \eqref{eq:pi0}; there is no normality or group-quotient hypothesis. A nonmatched component has empty fiber.
+
+For example, take \(C=1,d=2,T=K(\mathbb Z,3)\) with trivial action, and \(j\ge3\). On \(\Gamma=\mathbb Z^2\) there is only one integral section component since \(H^3(\mathbb Z^2;\mathbb Z)=0\). The away-primary section-space fundamental group at the reference is \(H^2(\mathbb Z^2;\mathbb Z[1/p])=\mathbb Z[1/p]\), and the integral loop image is \(\mathbb Z\). Thus \eqref{eq:pi0} has component fiber \(\mathbb Z[1/p]/\mathbb Z\), reproducing the finite-stage Prüfer phenomenon in \cite{Discrete}. Similarly \(d=1,T=K(\mathbb Z,2)\) gives this same path fiber from \(H^1\), even with the now non-2-connected target. In both examples the finite components collapse after forgetting the away path. A set-theoretic Cartesian square on ordinary components could not record this phenomenon.
+
+All the comparisons are natural in \(j\) with the actual compatible reference truncations. Taking the homotopy inverse limit of \eqref{eq:square} preserves its homotopy pullback. Relative Postnikov completeness and preservation of homotopy limits by the derived section functor give the two full spaces on the right. The compatible weak equivalences \eqref{eq:awaycomp} identify the bottom-left with \(A(BG_0)\); hence \eqref{eq:full}. This full reference section space is also connected and simply connected: lift paths of sections through the relative tower with the given endpoints, using vanishing positive cohomology, and for nullhomotopies of loops use the relative \((D^2,S^1)\)-family lifting problem with obstruction in \(H^{k-1}(G_0;\pi_k T[1/p])\), zero for all \(k\ge2\). Compatible actual extensions through the tower give a full extension by completeness. Thus in \eqref{eq:full}, fixing the away reference gives the claimed component classification by full integral discrete sections and their actual away matching paths, with the same coset interpretation. This does not presume an absence of phantom issues for arbitrary integral section homotopies, or exchange a truncation limit with an inflation colimit.
+
+\section{Criterion for a specified ordinary integral section}\label{sec:specified}
+Let \(f\) be the actual full ordinary section in Theorem~\ref{thm:specified}. By \eqref{eq:pi0}, for each \(j\) the component of \(f_j\) is realized at some finite level exactly when the localized section lies in the component of the reference. Thus (ii) implies (i), and (i) through stage \(d\) gives the relative away-primary \(d\)-stage match. To pass from this stage to an actual full matching homotopy, note that for any module \(V\) in which multiplication by \(p\) is invertible, LHS over the retained finite \(p\)-group gives
+\[
+ H^q(\Gamma;V)=H^q(\mathbb Z^d;V^C)=0\qquad(q>d).
+\]
+After a prescribed localized lower path is chosen, the relative cylinder obstruction to extending it with its two given upper endpoints at each stage \(j>d\) is \(H^{j+1}(B\Gamma\times I,B\Gamma\times\partial I;V)=H^j(\Gamma;V)=0\). Lift the actual path at each successive stage with these endpoints, and pass to the compatible full paths using the complete relative tower. This establishes (i) implies (ii) and the cutoff.
+
+Assuming (i), the component of \(f_d\) is pulled back from some actual \(BG_{L_0}\). Restrict the comparison homotopy to the actual pure-lattice \(K_{L_0}\) of \eqref{eq:groups}. Its homomorphism to \(G_{L_0}\) is trivial, so the corresponding finite \(T_d\)-section pulls back to a constant map on this product-trivialized torus. Thus the \(d\)-truncation of the specified ordinary \(f|_{BK_{L_0}}\) is null. On the finite \(d\)-torus, \(T\to P_dT\) detects actual ordinary homotopy classes: lift a homotopy over a CW cylinder of dimension at most \(d+1\), relative to its given endpoints, using the \(d\)-connected homotopy fiber. It follows that the full ordinary map \(f|_{BK_{L_0}}\) is nullhomotopic, proving (iv).
+
+The inclusion \(K_{L_0}\hookrightarrow K_m\) is, in the actual lattice identifications, the pure \(p^{L_0-m}\)-power covering of the torus, a \(\mathbb Z[1/p]\)-homology equivalence. Precomposition with it induces a bijection on homotopy classes into the simply connected localized target \(T[1/p]\) by the defining local-target property \cite[Chapter V, Proposition 3.3(iv)]{BK}. Hence (iv) implies (iii). Also (ii) implies (iii): the pulled-back reference is ordinarily null on the initial pure-lattice torus, factoring through the contractible \(EG_0\) in the actual trivialization.
+
+For (iii) implies (ii), we adapt the finite-cover comparison of \cite[\S6]{Rational} to localization over \(\mathbb Z[1/p]\), keeping its finite-group homotopy data. The actual CW model of this initial cover is
+\[
+ Y=EG_0\times(\mathbb R^d/p^m\mathbb Z^d),\qquad Y/G_0=B\Gamma,
+\]
+with free deck action via the action on \(EG_0\) and the quotient translations on the torus. The given away-primary section and the reference correspond to equivariant maps on \(Y\) whose underlying ordinary maps are nullhomotopic by (iii). At their \(d\)-th away stage these maps are points of
+\[
+ X=\Map(Y,U_d)_0,
+\]
+the ordinary null component. The actual \(G_0\)-action preserves this component, not necessarily individual constant maps. Nonequivariantly \(Y\) has the homotopy type of a finite torus. M\o ller's component nilpotence and localization theorems \cite[Theorems 4.1 and 5.3]{Moller} imply that the component is a nilpotent \(\mathbb Z[1/p]\)-local \(d\)-type; their finite-domain (or finitely anticonnected fiber) hypotheses do not require finite generation of the fiber homotopy groups. Thus \(\pi_1 X=N\) is a uniquely \(p\)-divisible nilpotent group, and the higher homotopy groups are abelian groups in which \(p\) is invertible. We have used the finite torus only to compute the nonequivariant component type; the equivariance is still on the genuine free deck model.
+
+The reference is a genuine point of the fixed subspace of \(X\), providing a splitting of the actual first relative Postnikov extension
+\[
+ 1\longrightarrow N\longrightarrow\pi_1(X//G_0)
+ \longrightarrow G_0\longrightarrow1 .
+\]
+Its first-stage section components correspond to splittings up to \(N\)-conjugacy, the nonabelian \(H^1(G_0;N)\) for the action supplied by this reference splitting. This set is a singleton. In fact the characteristic center of a uniquely \(p\)-divisible nilpotent group is uniquely \(p\)-divisible by uniqueness of roots under conjugation. The quotient by the center is also uniquely \(p\)-divisible: if \(x^{p^k}Z=y^{p^k}Z\), then \(x^{p^k}=y^{p^k}z\) for central \(z\); its unique \(p^k\)-root is central, so \(x\) differs from \(y\) by this root. Project a crossed homomorphism into the center quotient and trivialize by induction on nilpotency class. Conjugating by a lift gives a cocycle in the center, where averaging kills it because division by \(|G_0|\) is possible. This proves the nonabelian first-stage assertion. Every higher relative obstruction and difference uses positive group cohomology with a \(p\)-invertible module from the actual chosen lower lift, and vanishes. The fixed-endpoint path lifting in the finite relative tower shows that \(X^{hG_0}\) has exactly one component.
+
+The given equivariant maps on \(Y\) are therefore homotopic as homotopy fixed points in this component. By exponential adjunction this is an actual equivariant homotopy \(EG_0\times Y\times I\to U_d\), whose endpoints are the original two equivariant maps independent of the additional \(EG_0\)-coordinate. Restrict along the actual equivariant graph \(y\mapsto(\operatorname{pr}_{EG_0}(y),y)\). The result is an actual equivariant homotopy on \(Y\), hence a section homotopy of the away-primary \(d\)-stage over \(B\Gamma\). Extend by the cutoff already proved. This proves (ii), completing Theorem~\ref{thm:specified}. In particular we have not identified fixed points and homotopy fixed points for arbitrary \(G_0\)-spaces, or assumed that a fixed constant represents the null component.
+
+The contrast with the existence condition of \cite{Rational} matters. For example with \(C=1,d=3,p\) odd, a nonzero map into \(K(\mathbb Z/2,3)\) is rationally null on the torus but retains its class after every pure \(p\)-power covering. Thus that specified integral section does not descend at a finite stage detecting degree three, despite the existence of a trivial section that does. The away-primary, not just rational, path condition detects the chosen integral class.
+
+\begin{corollary}\label{cor:simply}
+The five equivalent existence conditions of \cite[Theorem 1]{Rational} hold for any simply connected \(T\) with finitely generated homotopy groups throughout, instead of requiring 2-connectivity. In particular they apply to the unitary configuration Borel targets of rank \(r\ge 2\).
+\end{corollary}
+\begin{proof}
+The ordinary rational-component finiteness and finite-torus comparison of \cite{Rational} require only simply connected fibers and finite generation in the integral component count. For sufficiency use the rational-reference fiber of \(T_{(p),j}\to T_{\mathbb Q,j}\), instead of \eqref{eq:fiber}. Lemma~\ref{lem:simple} applies equally here. Its homotopy groups, including its abelian fundamental group, are \(p\)-primary torsion by the same homotopy sequence with the coefficient localization \(\mathbb Z_{(p)}\to\mathbb Q\). Apply Lemma~\ref{lem:families} (with trivial parameter pair) to descend the prescribed lift to a finite level. Projection supplies the \(p\)-localized ordinary section there; for every positive degree the integral-to-p-localized coefficient comparison over a finite \(p\)-group is an isomorphism, since the cohomology is killed by the group order. The fixed-lower Postnikov lifting argument of \cite[\S5]{Rational} then reconstructs an actual finite integral truncated section. This proves that corollary with its stated finite-generation hypothesis. It does not require finite generation in Theorems~\ref{thm:square} and \ref{thm:specified}.
+\end{proof}
+
+\section{Failure of interchange of the two limits}\label{sec:limits}
+Take \(C=1,m=d=1,G_0=C_p\), so \(G_L=C_{p^L}\) and \(\Gamma=\mathbb Z\). Let \(T=S^3\subset\mathbb C^2\), with the action by two copies of a nontrivial scalar character of \(C_p\). The ordinary fibration over the discrete circle has an actual section: choose a point in \(S^3\) and a path to its monodromy translate. Its localized section matches the away reference over the circle since the target is simply connected. Thus there is an actual full ordinary discrete section with its actual matching path, and \eqref{eq:full} gives a coherent point of the formal solution space.
+
+Nevertheless no finite level admits any full section. The scalar action has no global fixed point even after inflation; by Jackowski's fixed-point theorem for finite \(p\)-group actions on such spaces \cite[Theorem A]{Jackowski}, this rules out an actual section. For an independent integral check use the K-theory Euler class: write \(x\) for the faithful character of \(C_{p^L}\), so the inflated character is \(x^{p^{L-1}}\). A section of the sphere fibration would give a nowhere-zero section of the associated sum of two complex lines, hence a trivial line subbundle. The K-theoretic Euler class \(\lambda_{-1}(W^*)\) of that sum would be zero on every finite submodel. This Euler class is the image of
+\[
+ (1-x^{-p^{L-1}})^2\quad\text{in}\quad
+ R(C_{p^L})=\mathbb Z[x]/(x^{p^L}-1).
+\]
+The finite-submodel kernel ideals of Atiyah--Segal \cite[Corollary 2.3]{AS}, applied to a point, define the augmentation-ideal topology. The displayed class would thus lie in every power of the augmentation ideal \(I=(x-1)\). Evaluation at a primitive \(p^L\)-th root \(\zeta\) in the complete cyclotomic domain \(\mathbb Z_p[\zeta]\) sends the augmentation ideal into \((\zeta-1)\), whose powers have zero intersection. Yet the class has nonzero value \((1-\zeta_p^{-1})^2\). This is impossible. The ordinary top Chern class can vanish after an exponent increase, so it would not provide the same conclusion here.
+
+Relative Postnikov completeness identifies \(\holim_j S_j(BG_L)\) with the actual section space at each fixed \(L\). Consequently the two orders have genuinely different outcomes:
+\begin{equation}\label{eq:limitfailure}
+ \holim_j\hocolim_L S_j(BG_L)\ne\varnothing,
+ \qquad \hocolim_L\holim_j S_j(BG_L)=\varnothing.
+\end{equation}
+This proves the final assertion of Theorem~\ref{thm:square}; the first nonempty space contains a coherent point via a full ordinary discrete section with a matching path, not merely a collection of independently nonempty Postnikov terms. The second empty space concerns actual sections at fixed finite levels. Neither of the classical fixed-point or completion obstructions is proposed as new; together they identify the real order-of-limits distinction for the prescribed inflations.
+
+\section{Antecedents and scope}\label{sec:prior}
+The finite-coefficient comparison behind \eqref{eq:cohom} is a homocyclic instance of abelian goodness (Boavida de Brito--Horel \cite[Proposition 3.5]{BH}), also treated directly with twisted coefficients in \cite{Discrete,Rational}. Related approaches to finite-quotient obstruction comparison and finite-coefficient homotopy types appear in Harpaz--Schlank \cite[Proposition 4.6 and Lemma 10.11]{HS} and Quick \cite[Remark 2.13 and Theorem 2.16]{Quick1}, \cite[Proposition 3.6]{Quick2}; these use profinite homotopy and continuous cohomology or profinite homotopy models. They provide closely related methods and finite-coefficient results, not an identification of the present integral section spaces with their profinite completions. In this paper, the relative localization fiber has \emph{discrete} \(p\)-primary torsion homotopy groups, potentially infinite; the coefficient-colimit argument and relative finite parameter pairs track the actual path data. The simple-fiber argument allows arbitrary abelian homotopy groups of a simply connected target. The classical nilpotent localization and section-space localization tools and filtered homotopy limit comparison have been credited above.
+
+The increment is the exact away-primary homotopy-pullback square in fixed finite Postnikov stages of the actual ordinary section spaces, its coherent formal limit, and the criterion for descent of a prescribed integral component. The explicit sphere example rules out reversing the two limits. The rational existence-only theorem of \cite{Rational} remains useful and has its own finite-generation hypothesis; it cannot be used by simply ignoring the away-primary path of the chosen integral section. The results do not assert a full actual section over one finite group for every formal solution, a general integral-to-completed homotopy equivalence, or global priority.
+\begin{thebibliography}{99}
+\bibitem{BK} A.~K. Bousfield and D.~M. Kan, \emph{Homotopy Limits, Completions and Localizations}, Lecture Notes in Mathematics 304, Springer, 1972, \href{https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/bk-yellow.pdf#page=139}{original scan}, Chapter V, Propositions 3.1 and 3.3 and \S4.1.
+\bibitem{Sullivan74} D.~Sullivan, Genetics of homotopy theory and the Adams conjecture, \emph{Ann. of Math.} \textbf{100} (1974), 1--79, \href{https://math.univ-cotedazur.fr/~cazanave/Gdt/ImJ/Sullivan.pdf#page=21}{original article}, \S2, Theorems 2.1 and 2.3.
+\bibitem{Rational} \href{https://github.com/JA20261201/MATH/blob/04683860be6fc49bfdc161e22ac64f87c6185e6d/publications/2027-01-01/geometry/RationalNullInflationCriteria.pdf}{Rational-null and integral torus criteria for sections under controlled abelian inflation}, companion research manuscript, fixed version.
+\bibitem{Discrete} \href{https://github.com/JA20261201/MATH/blob/15c50fc0bb2dc588f3997e8cb40c73e4213eb992/publications/2027-01-01/geometry/DiscreteInflationCriteria.pdf}{Discrete section criteria for controlled abelian inflation and finite-cover separation}, companion research manuscript, fixed version.
+\bibitem{Lurie} J.~Lurie, \emph{Higher Topos Theory}, Annals of Mathematics Studies 170, Princeton University Press, 2009, \href{https://www.math.ias.edu/~lurie/papers/HTT.pdf#page=412}{author's PDF}, Proposition 5.3.3.3.
+\bibitem{Moller} J.~M. M\o ller, Nilpotent spaces of sections, \emph{Trans. Amer. Math. Soc.} \textbf{303} (1987), 733--741, \href{https://doi.org/10.2307/2000693}{DOI 10.2307/2000693}, \href{https://web.math.ku.dk/~moller/reprints/nilpotent.pdf#page=9}{author's copy}, Theorems 4.1 and 5.3 and Corollary 5.4.
+\bibitem{Jackowski} S.~Jackowski, A fixed-point theorem for \(p\)-group actions, \emph{Proc. Amer. Math. Soc.} \textbf{102} (1988), 205--208, \href{https://doi.org/10.1090/S0002-9939-1988-0915745-9}{DOI 10.1090/S0002-9939-1988-0915745-9}, Theorem A.
+\bibitem{AS} M.~F. Atiyah and G.~B. Segal, Equivariant \(K\)-theory and completion, \emph{J. Differential Geom.} \textbf{3} (1969), 1--18, \href{https://doi.org/10.4310/jdg/1214428815}{DOI 10.4310/jdg/1214428815}, \href{https://webhomes.maths.ed.ac.uk/~v1ranick/papers/atiyahsegal1.pdf#page=5}{original article}, Corollary 2.3.
+\bibitem{BH} P.~Boavida de Brito and G.~Horel, On the formality of the little disks operad in positive characteristic, \emph{J. Lond. Math. Soc.} \textbf{104} (2021), 634--667, \href{https://doi.org/10.1112/jlms.12442}{DOI 10.1112/jlms.12442}, \href{https://arxiv.org/abs/1903.09191v2}{arXiv:1903.09191v2}, Proposition 3.5.
+\bibitem{HS} Y.~Harpaz and T.~M. Schlank, Homotopy obstructions to rational points, in \emph{Torsors, \'Etale Homotopy and Applications to Rational Points}, London Math. Soc. Lecture Note Ser. 405, Cambridge University Press, 2013, 280--413, \href{https://arxiv.org/abs/1110.0164}{arXiv:1110.0164}, Proposition 4.6 and Lemma 10.11.
+\bibitem{Quick1} G.~Quick, Continuous group actions on profinite spaces, \href{https://arxiv.org/abs/0906.0245v5}{arXiv:0906.0245v5}, Remark 2.13 and Theorem 2.16.
+\bibitem{Quick2} G.~Quick, Some remarks on profinite completion of spaces, \emph{Adv. Stud. Pure Math.} \textbf{63} (2012), 413--448, \href{https://www.uni-muenster.de/SFB878/publications/files/phpWikfzu8947.pdf#page=12}{author's PDF}, Proposition 3.6.
+\end{thebibliography}
+\end{document}

@@ -42,6 +42,7 @@ These are working manuscripts, not journal publications. Read the hypotheses in 
 | [中心扩张下的有限同调判据](geometry/FiniteHomologySeparation.pdf) | Finite homology criterion · [TeX](geometry/FiniteHomologySeparation.tex) | 10 | 奇素数、非平凡中心循环核自由作用及指定秩三商。可用整数矩阵或预定层的第二陈类判断。 |
 | [三变量同余与四轨道检验](geometry/ThreeVariableOrbitCriteria.pdf) | Three-variable orbit criteria · [TeX](geometry/ThreeVariableOrbitCriteria.tex) | 10 | 在前篇的中心循环核假设下，只需检验至多四个原始标签轨道，且三个不够。 |
 | [任意商秩下的交换子块判据](geometry/CommutatorBlockSeparation.pdf) | Commutator blocks · [TeX](geometry/CommutatorBlockSeparation.tex) | 12 | 允许每个素数。离散模型下适用于任意轨道数，有限高模型下对单轨道得到充要条件。 |
+| [指定截面与路径分类](geometry/AwayPrimarySectionComparison.pdf) | Specified section descent · [TeX](geometry/AwayPrimarySectionComparison.tex) | 10 | 给定截面逐阶下降的充要条件，及三维球面反例。主比较只要求单连通 CW 型。 |
 | [有限升层与环面零伦的等价判据](geometry/RationalNullInflationCriteria.pdf) | Torus nullity · [TeX](geometry/RationalNullInflationCriteria.tex) | 10 | 指定坐标升层，二连通且各阶同伦群有限生成。五个存在条件等价，不主张每个给定分量均下降。 |
 | [中心阶二的任意商秩判据](geometry/ScalarHorizontalAssembly.pdf) | All-axis separation · [TeX](geometry/ScalarHorizontalAssembly.tex) | 10 | 指定的同指数交换 2 群商及坐标扩张；共同水平丛允许同时处理全部轨道。 |
 | [五轴的带符号三点比较](geometry/SignedTripleFiveAxisSeparation.pdf) | Signed triple descent · [TeX](geometry/SignedTripleFiveAxisSeparation.tex) | 13 | 素数二的五轴判据，有限层修正消去带符号余不变量中的扭结。 |
@@ -85,6 +86,7 @@ These are working manuscripts, not journal publications. Read the hypotheses in 
 | [权重二上同调中的联合检验](monodromy/fixed-weight-certificate-places.pdf) | Weight-two certificates · [TeX](monodromy/fixed-weight-certificate-places.tex) | 9 | 每个例子由同一代数对应从一个阿贝尔簇的二次上同调中选出；允许基域和系数域变化。 |
 | [符号环面上的两处判据](monodromy/sign-orbit-certificates.pdf) | Reciprocal sign orbits · [TeX](monodromy/sign-orbit-certificates.tex) | 10 | 指定权重二环面类中无四元符号关系时，有限证书存在便至多需要两处。六维例子达到上界。 |
 | [自乘积的完整有限位极点与四项缺陷](monodromy/complete-tate-pole-defects.pdf) | Complete finite pole defects · [TeX](monodromy/complete-tate-pole-defects.tex) | 8 | 在指定的好位互反假设下，同时记录整体半单性、圈类和坏位单值算子的缺陷。 |
+| [图子群的局部限制](monodromy/hertweck-local-invisibility.pdf) | Local invisibility · [TeX](monodromy/hertweck-local-invisibility.tex) | 8 | 对所构造的图子群，局部同构对指定群的每个数域实现都成立。含中心商与全实族。 |
 | [整等价不推出可解等价](monodromy/integral-graphs.pdf) | Integral graphs · [TeX](monodromy/integral-graphs.tex) | 4 | 对 Sutherland 问题 3.6 的肯定回答。由 Hertweck 定理和经典双作用构造推出，非首创声明。 |
 | [哪些有限群能区分数域？](monodromy/quotient-tests.pdf) | Quotient tests · [TeX](monodromy/quotient-tests.tex) | 7 | 固定嵌入数检验的完整分类。所有对象可共用一个对称群正规闭包；第 4 节给出 L 函数解释。 |
 | [全部模数的首次区分长度分类](monodromy/divisor-profiles.pdf) | Divisor profiles · [TeX](monodromy/divisor-profiles.tex) | 9 | 任意有限族的两两门槛可同时实现；定理 1 和定理 4 给出完整分类。 |
