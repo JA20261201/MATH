@@ -88,7 +88,7 @@ These are working manuscripts, not journal publications. Read the hypotheses in 
 | [权重二上同调中的联合检验](monodromy/fixed-weight-certificate-places.pdf) | Weight-two certificates · [TeX](monodromy/fixed-weight-certificate-places.tex) | 9 | 每个例子由同一代数对应从一个阿贝尔簇的二次上同调中选出；允许基域和系数域变化。 |
 | [符号环面上的两处判据](monodromy/sign-orbit-certificates.pdf) | Reciprocal sign orbits · [TeX](monodromy/sign-orbit-certificates.tex) | 10 | 指定权重二环面类中无四元符号关系时，有限证书存在便至多需要两处。六维例子达到上界。 |
 | [自乘积的完整有限位极点与四项缺陷](monodromy/complete-tate-pole-defects.pdf) | Complete finite pole defects · [TeX](monodromy/complete-tate-pole-defects.tex) | 8 | 在指定的好位互反假设下，同时记录整体半单性、圈类和坏位单值算子的缺陷。 |
-| [惯性作用一致但局部域不同](monodromy/matched-ramification.pdf) | Pointwise matched inertia · [TeX](monodromy/matched-ramification.tex) | 7 | 逐点固定惯性群、保持剩余域商，仍可独立选择各指定处的局部同构类型。 |
+| [惯性作用一致但局部域不同](monodromy/matched-ramification.pdf) | Pointwise matched inertia · [TeX](monodromy/matched-ramification.tex) | 11 | 各选定素数可独立指定任意有限分组，逐点固定惯性群；经过适当的非分歧扩张后差异消失。 |
 | [指定整等价数域的局部差异](monodromy/abelian-integral-tests.pdf) | Prescribed local differences · [TeX](monodromy/abelian-integral-tests.tex) | 11 | 从密度 1/32 的素数集中任选有限多个，指定局部同构分组，其余各处一致。 |
 | [整等价但局部不同构的数域](monodromy/integral-not-local.pdf) | Integral but not local · [TeX](monodromy/integral-not-local.tex) | 7 | 改造正规化子反例，并在 97 处实现指定分解群。一个全实数域能嵌入 ℚ₉₇，另一个不能。 |
 | [图子群的局部限制](monodromy/hertweck-local-invisibility.pdf) | Local invisibility · [TeX](monodromy/hertweck-local-invisibility.tex) | 8 | 对所构造的图子群，局部同构对指定群的每个数域实现都成立。含中心商与全实族。 |
