@@ -1,0 +1,375 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\VecCat}{\mathrm{Vec}}
+\newcommand{\RefCat}{\mathrm{Ref}}
+\newtheorem{setup}[theorem]{Setup}
+\theoremstyle{definition}
+\newtheorem{exampleblock}[theorem]{Example}
+\newcommand{\ara}{\operatorname{ara}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\AAff}{\mathbb A}
+\newcommand{\CH}{\operatorname{CH}}
+\title{The rank cost of branch lengths at a node}
+\author{}
+\date{January 2, 2027\\\small AI-generated mathematical manuscript; independently AI-checked, not human peer-reviewed}
+\begin{document}
+\maketitle
+\begin{abstract}
+How large a sheaf is needed to realize given normalization defects
+in families on a single nodal curve? For a simple fixed quotient the
+answer is an arithmetic rank plus an intersection indicator. For a
+quotient of dimension \(d\), we determine the worst cost on every
+affine cylinder and on smooth affine varieties carrying a non-torsion
+point class. With the same parameter dimension and the same minimum
+free summand at the node, the two costs differ by one. In particular,
+the worst cost need not increase on taking a product with an affine
+line. The upper bounds use simultaneous equations with a common
+first nonzero index; the lower bounds use a single point of rank drop.
+\end{abstract}
+
+\section{The problem and the sharp bounds}
+Fix an integral projective complex curve \(X\), smooth except for an
+ordinary node \(x\), with normalization \(\nu:N\to X\) and ordered
+preimages \(y_1,y_2\). Let \(S\) be a nonempty affine complex scheme
+of finite type, of dimension \(m\). Fix \(d\ge1\) and consider a
+nonempty finite list of exact sequences on \(X\times S\)
+\begin{equation}\label{seq}
+ 0\to P_a\to Q_a\to k_x^d\boxtimes\OO_S\to0.
+\end{equation}
+Here \(k_x\) is the residue skyscraper. The sheaves are coherent and
+flat over \(S\), and the fibers of the first two are reflexive of
+rank \(n\). Either all the sources or all the targets are the pullback
+of a single sheaf on \(X\), which we may choose.
+There is no compatibility required between the maps for different
+labels \(a\). On each complex fiber, pull back to \(N\) and divide
+by torsion on both sides. Record the two cokernel lengths at
+\(y_i\) as \(\lambda_{a,i}\).
+
+We refine the existence question in \cite{profiles} by minimizing \(n\).
+Use the following coordinates for prescribed lengths:
+\[
+ (r_a,s_a)=
+ \begin{cases}
+  (\lambda_{a,1},\lambda_{a,2})&\text{fixed source},\\
+  (d-\lambda_{a,2},d-\lambda_{a,1})&\text{fixed target}.
+ \end{cases}
+\]
+Call a list admissible if these are lower semicontinuous functions
+on \(S(\C)\) valued in \(\{0,\ldots,d\}\), for the Zariski topology.
+Define its shortage
+\[
+ t=\max_{a}\max_{z\in S(\C)}\max(0,d-r_a(z)-s_a(z)),
+\]
+where the maximum runs over labels and points independently.
+Write \(M_S(d,t)\) for the worst minimum \(n\) among admissible
+lists of shortage \(t\), separately for either choice of end.
+
+\begin{theorem}\label{cost}
+Exactly the admissible lists occur. In the completed fixed end,
+the least possible number of free summands is \(t\).
+For \(m\ge1\) and every \(0\le t\le d\), on either side,
+\[
+ m+d-1+t \ \le\ M_S(d,t)\ \le\ m+d+t.
+\]
+\begin{enumerate}
+\item On any cylinder \(S=Y\times\AAff^1\) with \(Y\) affine of
+finite type, the lower value is exact.
+\item On any smooth integral affine \(S\) having a closed point
+of infinite order in \(\CH_0(S)\), the upper value is exact.
+Such examples exist in every positive dimension.
+\end{enumerate}
+The upper constructions use precisely
+\(t\) free summands. For positive dimension the lower examples need only one label.
+For \(m=0\) the answer is \(d+t\).
+\end{theorem}
+
+In particular, for a base in (2),
+\(M_{S\times\AAff^1}(d,t)=M_S(d,t)\).
+This compares worst costs; it does not say that extending the base
+lowers the cost of a particular list. Indeed, pullback to the
+cylinder preserves the minimum for that list, by restriction to a
+constant section.
+
+\begin{theorem}\label{one}
+For \(d=1\) write \(Z_a=\{r_a=0\}\) and \(T_a=\{s_a=0\}\).
+The minimum for the actual list is
+\[
+ \max_a\{\ara_S Z_a,\ara_S T_a\}
+ +{\bf1}_{\{\exists a:\, Z_a\cap T_a\ne\varnothing\}} .
+\]
+Here \(\ara_S Z\) is the fewest global regular equations cutting
+out \(Z\) set-theoretically; \(\ara_S S=0\), \(\ara_S\varnothing=1\).
+\end{theorem}
+
+The scalar equation bound on cylinders is classical
+\cite{storch,ee,forster}. We synchronize its localization steps
+across several ideals and shift the rows to realize entire flags
+of ranks. This concerns prescribed fiber ranks, not generators of
+a given module. The cycle obstruction follows from Thom--Porteous;
+the use of zero-cycles to obstruct generation has substantial precedent,
+including \cite{bms,gor}. We make no priority claim for these inputs.
+
+\section{The matrix criterion}
+Write \(R=\widehat{\OO}_{X,x}\) and
+\(B=\C[[u]]\times\C[[v]]\). Then \(R\) consists of pairs with
+equal residues, and \(\mathfrak m=(u,v)B\) denotes the conductor
+and maximal ideal, with \((u,v)\) here the single pair in \(B\).
+A rank \(n\) torsion-free completed lattice of equal branch ranks
+has the form \(R^c\oplus B^h\), \(c+h=n\). Indeed, in its
+\(B\)-span \(B^n\) it contains \(\mathfrak m B^n\); modulo this
+submodule it gives a subspace projecting onto both factors of
+\(\C^n\oplus\C^n\). Modulo its two intersections with the factors
+it is the graph of an isomorphism. Choosing bases gives the asserted
+form, with \(c\) the dimension of that graph. These multiplicities
+are intrinsic since the residue dimension is \(c+2h\).
+For sheaves on \(X\) the lattice description applies by embedding
+a torsion-free stalk between two free lattices with finite-length
+difference and completing. Torsion-free and reflexive agree here:
+at the node the displayed summands are reflexive
+(\((R:B)=\mathfrak m,\ (R:\mathfrak m)=B\)), and completion
+faithfully detects the bidual map.
+
+\begin{proposition}\label{matrix}
+A list occurs with fixed end of type \((c,h)\) if and only if
+for each label there are regular matrices on \(S\)
+\[
+ [\,C\mid U\mid V\,],\qquad
+ C:d\times c,\qquad U,V:d\times h
+\]
+of joint rank \(d\) everywhere with ranks of \(U,V\) equal to
+\(r_a,s_a\), respectively.
+\end{proposition}
+\begin{proof}
+For a fixed target the map factors through its residue space,
+with coordinates \((w,b_1,b_2)\) of sizes \(c,h,h\).
+In each fiber the kernel contains the conductor times the target,
+which projects onto the whole first-order vanishing lattice on
+each branch. Its first branch residues are precisely the pairs
+\((w,b_1)\) with \(Cw+Ub_1\in\im V\). By joint surjectivity
+their codimension is \(d-\rk V\); the other codimension is
+\(d-\rk U\). The branch spans therefore give the required lengths.
+
+For a fixed source \(P=F\boxtimes\OO_S\), put
+\(F^+=\mathcal Hom_X(\mathcal I_x,F)\), viewed as a fractional
+enlargement by restriction off \(x\). Multiplication by the ideal
+of \(x\) sends \(Q_a\) into \(P\), giving a map
+\(Q_a\to F^+\boxtimes\OO_S\) extending the inclusion of \(P\).
+Here Hom commutes with flat pullback from \(X\) by finite
+presentation. On each fiber the map is injective since its
+kernel is supported at \(x\) and the fiber is torsion-free.
+Thus the induced map on quotients
+\[
+ \OO_S^d\longrightarrow (F^+/F)_x\otimes_\C\OO_S
+\]
+is fiberwise injective, also by exactness after base change.
+The right side has coordinates
+\[
+ (B/R)^c\oplus\big((u,v)^{-1}B/B\big)^h
+\]
+tensored with \(\OO_S\), computed by completion. These are finite
+residue spaces. The map is the transpose of the displayed block
+matrix. The first \(c\) coordinates separate residues but do not
+enlarge either normalized lattice. In the remaining coordinates
+the new simple poles on each branch span a space of dimension
+\(\rk U\), respectively \(\rk V\), as asserted.
+
+Conversely choose \(F=\OO_X^c\oplus(\nu_*\OO_N)^h\) once for
+all labels. Use the given rows as residue quotients for fixed
+target, or the column transposes as subbundles of the displayed
+quotient for fixed source, taking inverse images in the enlargement.
+Full rank at the closed points means the maximal minors generate
+the unit ideal, so these are locally split maps of vector bundles
+over \(S\), including for nonreduced \(S\). The kernel or extension
+is flat over \(S\) by \eqref{seq}, and the fiber constructions
+are torsion-free by inclusion in the fixed target or enlargement.
+This realizes the data on the original curve.
+\end{proof}
+
+Ranks are lower semicontinuous and \(c\ge t\) by the joint rank
+inequality. For \(d=1\), the two rows of length \(h\) must cut out
+their specified zero sets. Conversely use minimal equations padded
+with zeros to the largest width. A single constant \(1\) in the
+common block suffices if some pair intersects; otherwise omit that
+block. This proves Theorem~\ref{one}.
+
+\section{Synchronized equations}
+We give the upper bound in a form allowing other parameter
+spaces besides cylinders. Suppose \(S\to Y\) is a morphism to a
+finite type affine complex scheme of dimension \(b\), with the
+following property: over the generic point of every integral closed
+subvariety of \(Y\), every ideal in the coordinate ring of the
+fiber is principal. The empty fiber is harmless.
+This applies to the identity on \(S\), and to the projection of
+a cylinder. It also applies to the total space of any line bundle
+over an affine base, by triviality over fields.
+
+\begin{lemma}\label{sync}
+For finitely many ideals \(I_j\subset A=\Gamma(S,\OO_S)\) there
+are \(f_{j,0},\ldots,f_{j,b}\in I_j\) such that at each point
+\(z\in S(\C)\) there is an index \(l\) with
+\begin{enumerate}
+\item \(f_{j,k}(z)=0\) for every \(j\) and \(k<l\);
+\item \(f_{j,l}(z)\ne0\) for every \(j\) with \(z\notin V(I_j)\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Start with \(W=Y_{\rm red}\), at step \(l=0\).
+At any nonempty step write \(D=\Gamma(W,\OO_W)\) for the ring of
+the current reduced closed subscheme of \(Y\), \(L\) for its total
+quotient ring, \(H\) for the ring of \(S\times_Y W\), and
+\(J_j\) for the image of \(I_j\) in \(H\).
+Since \(L\) is a finite product of the generic fields, every ideal
+of \(H\otimes_D L\) is principal. Clearing a denominator, choose
+\(g_j\in J_j\) generating its localized ideal.
+As \(J_j/(g_j)\) is finitely generated over \(H\) and vanishes
+upon localization, a single nonzerodivisor \(s\) of \(D\)
+satisfies \(s J_j\subset(g_j)\) for every \(j\). This uses only
+finitely many ideals; \(H\) need not be finite as a \(D\)-module.
+
+Lift \(s g_j\) to \(f_{j,l}\in I_j\) and replace \(W\) by the
+reduced zero locus of \(s\) inside \(W\). Over the removed
+stratum, \(s g_j\) cuts out the same set as \(J_j\); over the
+new \(W\) it vanishes for every \(j\). The extra factor \(s\)
+is what synchronizes the first usable index. Dimension drops
+strictly, so after at most \(b+1\) steps we are done, padding by
+zeros if necessary. Every lift lies in its original ideal, so later
+steps cannot turn an inactive row on.
+\end{proof}
+
+\begin{proposition}\label{shift}
+Every admissible list is realizable with \(h=b+d\) and \(c=t\)
+under the preceding generic-fiber hypothesis.
+\end{proposition}
+\begin{proof}
+Apply Lemma~\ref{sync} to ideals defining all the closed sets
+\(\{r_a<i\},\{s_a<i\}\) for \(1\le i\le d\).
+For \(r_a\), place the corresponding tuple for threshold \(i\)
+in row \(i\), columns \(i,\ldots,i+b\), filling the rest with
+zeros. At \(z\), write \(r=r_a(z)\), \(s'=s_a(z)\).
+Rows after \(r\) vanish, and the first \(r\) have distinct first
+nonzero columns \(i+l\). They are independent by triangularity.
+Thus \(\im U\) is exactly the first \(r\) coordinate subspace.
+Do the same for \(s_a\), then reverse the order of the rows to
+obtain \(V\) with image the last \(s'\) coordinate subspace.
+
+The uncovered coordinates form an interval of length at most \(t\).
+When \(t>0\), let row \(i\) of \(C\) be the standard row vector
+indexed by \(1+((i-1)\bmod t)\). Restricted to that interval the
+rows are distinct basis vectors. Hence \(C\) surjects onto the
+quotient by the two images, even as the interval moves. For
+\(t=0\) there is no gap. Apply Proposition~\ref{matrix}.
+\end{proof}
+
+Taking the identity gives \(h=m+d\), and projection of a cylinder
+gives \(h=m+d-1\). In particular there is no dependence on the
+number of labels. For example, on the plane with coordinates
+\(u,v\), a rank jumping from zero at the origin to one along
+the punctured line \(u=0\) and two elsewhere is realized by
+\[
+ U=\begin{pmatrix}u&v&0\\0&u&0\end{pmatrix}.
+\]
+The general construction controls the image coordinates, not
+only this numerical rank.
+
+\section{One-point tests}
+For \(m>0\) choose a closed point \(p\) of local dimension \(m\).
+Consider the single prescription
+\begin{equation}\label{drop}
+ r(z)=\begin{cases}d&z\ne p,\\0&z=p,\end{cases}
+ \qquad s(z)=d-t .
+\end{equation}
+It has shortage \(t\). Necessarily \(h\ge d\); any realizing \(U\)
+has its non-surjectivity locus supported at \(p\).
+On a reduced irreducible component of dimension \(m\) through
+\(p\), this forces \(m\le h-d+1\). Indeed the locus of deficient
+\(d\times h\) matrices has codimension \(h-d+1\), by parametrizing
+the dense rank \(d-1\) stratum by its image hyperplane and
+surjection onto it. Intersect the product of that locus and the
+component with the graph of \(U\): the \(dh\) graph equations cut
+out a nonempty zero-dimensional intersection. The dimension
+inequality gives the claim. Together with \(c\ge t\) this proves
+the uniform lower bound, including equality on cylinders.
+For \(m=0\) use instead constant \(r=d,s=d\) if \(t=0\).
+For \(t>0\) use two labels with \((r,s)=(d,d),(0,d-t)\):
+these force \(h\ge d,c\ge t\), also on a single point.
+
+Now take \(S\) smooth integral of positive dimension with
+\([p]\) of infinite order. If \(h=m+d-1\), apply the
+Thom--Porteous formula to
+\[
+ U^{\mathsf t}:\OO_S^d\longrightarrow\OO_S^{m+d-1}.
+\]
+The scheme of maximal minors has the expected codimension
+\(m\) in a Cohen--Macaulay base. Writing \(D\) for that scheme, we have
+\[
+ 0<\ell=\operatorname{length}\OO_{D,p},\qquad
+ [D]=\ell[p]=c_m(\OO_S^{m+d-1}-\OO_S^d)\cap[S]=0
+                 \quad\text{in }\CH_0(S)
+\]
+by \cite[Theorem 14.4 and Example 14.4.1]{ful}, a contradiction.
+No assumption that the rank drops by just one at \(p\) is needed.
+For examples take an affine open defined over \(\overline{\mathbb Q}\)
+in the \(m\)-fold product of a smooth projective curve of positive
+genus over that field, then extend to \(\C\). A point of
+transcendence degree \(m\) has nonzero rational zero-cycle class
+by the proof of \cite[Theorem 1]{gor}. This proves
+Theorem~\ref{cost}.
+
+\begin{remark}
+On a smooth integral affine base, the same argument excludes
+\(h=m+d-1\) if the nonempty finite rank-drop set admits no
+positive integral combination of its points rationally equivalent
+to zero. Conversely, vanishing of the whole zero-cycle group
+removes this obstruction but supplies no synchronized equations
+by the argument above. Whether it suffices in general for the
+lower cost is not decided here.
+\end{remark}
+
+\paragraph{Verification scope.}
+The accompanying Lean files treat the scalar minimum after matrix
+reduction, shifted row independence and the common gap block.
+A separate binary computation tests both residue formulas and
+shifted examples. Neither check formalizes the geometric reduction,
+the localization argument or the intersection theory.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{bms} S.~Bloch, M.~P.~Murthy and L.~Szpiro,
+\href{https://www.numdam.org/article/MSMF_1989_2_38__51_0.pdf}{Zero cycles and the number of generators of an ideal},
+M\'em. Soc. Math. France (N.S.) 38 (1989).
+\bibitem{ee} D.~Eisenbud and E.~G.~Evans, Jr.,
+Every algebraic set in \(n\)-space is the intersection of \(n\)
+hypersurfaces, Invent. Math. 19 (1973), 107--112.
+\bibitem{forster} O.~Forster,
+\href{https://www.math.lmu.de/~forster/eprints/Compl_inter.pdf}{Complete intersections in affine algebraic varieties and Stein spaces},
+Lecture Notes in Math. 1092 (1984), 1--28, Theorem 1.4.
+\bibitem{ful} W.~Fulton, \emph{Intersection Theory}, 2nd ed.,
+Springer, 1998, \href{https://doi.org/10.1007/978-1-4612-1700-8_15}{Chapter 14}.
+\bibitem{gor} S.~Gorchinskiy,
+\href{https://arxiv.org/abs/1210.0233}{Generation of modules and transcendence degree of zero-cycles}, arXiv:1210.0233.
+\bibitem{profiles}
+\href{https://github.com/JA20261201/MATH/blob/eaf9bdba4a1d6c6d6312fd9cc4e23d7d1f50e15a/publications/2027-01-01/geometry/PrescribedBranchQuotients.pdf}{Prescribed quotients and branch lengths in reflexive families},
+companion manuscript (2027).
+\bibitem{storch} U.~Storch, Bemerkung zu einem Satz von M.~Kneser,
+Arch. Math. 23 (1972), 403--404.
+\end{thebibliography}
+\end{document}

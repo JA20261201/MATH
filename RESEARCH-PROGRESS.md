@@ -10,6 +10,8 @@
 
 ### 已复核 · Checked
 
+- [节点曲线上实现分支长度的秩成本 / Rank cost at a node](publications/2027-01-02/geometry/RankCostAtANode/README.md)：固定曲线、商维数与缺口后，同维参数空间的最坏最小秩可以不同。在具有非挠闭点零周类的光滑整仿射底上，乘以仿射直线后最坏成本不变。Lean 验证标量最优性、移位独立性及周期补位，另用 Python 核对 32,735 个满秩二元矩阵的两端公式；几何和交叉理论部分未形式化。
+
 - [图判据的重数归并 / Graph multiplicities](publications/2027-01-02/verification/lean-03/README.md)：对照 Hexagon 2612.13376v1，补上从重复记录到总重数、再到奇边路径判据的推理。Lean 与 Nanoda 复核 16 项指定声明（10 项新增）。只处理同一成分的重复直和，不是一般独立约束的合并，也不是几何构造的形式化。
 
 - [稳定吹起树的余长度半群 / Reflexive colengths](publications/2027-01-02/geometry/ReflexiveColengthTrees/README.md)：允许任意秩时，原始商长度与各正规分支长度的全部可实现组合由每个节点的两类数据生成。分支阶数全为一时，最小成本还能恢复不同的叶簇。Lean 验证了条件化的数值归纳及贪心最优性；Python 复核三个有限窗口的 6,635 对嵌套反身模。局部环构造、下降及识别界并非完整形式化。

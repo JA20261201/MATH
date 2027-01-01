@@ -7,6 +7,7 @@
 | 稿件 · Manuscript | 页数 | 验证 · Checks |
 | --- | ---: | --- |
 | [稳定吹起树上反身包含的余长度](geometry/ReflexiveColengthTrees/ReflexiveColengthTrees.pdf) · Normalized colengths on stable blowup trees · [TeX](geometry/ReflexiveColengthTrees/ReflexiveColengthTrees.tex) | 6 | [范围与命令](geometry/ReflexiveColengthTrees/README.md) · [Lean](geometry/ReflexiveColengthTrees/manifest.json) · [有限枚举](geometry/ReflexiveColengthTrees/check_lattices.py) |
+| [节点曲线上的最小秩](geometry/RankCostAtANode/RankCostAtANode.pdf) · The rank cost of branch lengths at a node · [TeX](geometry/RankCostAtANode/RankCostAtANode.tex) | 5 | [范围与命令](geometry/RankCostAtANode/README.md) · [Lean](geometry/RankCostAtANode/manifest.json) · [有限枚举](geometry/RankCostAtANode/replay.py) |
 
 ## Lean 形式化 · Selected formal proofs
 
