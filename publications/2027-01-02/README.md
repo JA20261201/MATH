@@ -62,6 +62,10 @@
 
 ## Lean 形式化 · Selected formal proofs
 
+**[第十四批：从余循环构造商群 / Homogeneous cocycles modulo coboundaries](verification/lean-14/README.md)** · [Lean](verification/lean-14/Classes.lean) · [有限复算](verification/lean-14/check_classes.py) · [清单](verification/lean-14/manifest.json)
+
+[有限覆盖分离](https://hexagonmath.org/2701.00270v1)：在齐次等变上链模型中构造商群和自然投影，正次数湮灭公式不再预设投影性质。具体群模型的识别和拓扑拼接尚未完整形式化。
+
 **[第十三批：正次数的群阶湮灭 / Annihilation by a homogeneous contraction](verification/lean-13/README.md)** · [Lean](verification/lean-13/Annihilate.lean) · [有限复算](verification/lean-13/check_contraction.py) · [清单](verification/lean-13/manifest.json)
 
 [有限覆盖分离](https://hexagonmath.org/2701.00270v1)：从交错删点和等变轨道求和构造余边界原像，推出给定齐次表示下的湮灭公式。具体群上同调模型与拓扑拼接仍需外部论证。
