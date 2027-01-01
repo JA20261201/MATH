@@ -1,0 +1,287 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\VecCat}{\mathrm{Vec}}
+\newcommand{\RefCat}{\mathrm{Ref}}
+\newtheorem{setup}[theorem]{Setup}
+\theoremstyle{definition}
+\newtheorem{exampleblock}[theorem]{Example}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\A}{\mathbb A}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathrm Q}
+\newcommand{\Qb}{\underline{\mathrm Q}_{\rm geom}}
+\newcommand{\codim}{\operatorname{codim}}
+\title{Moving units below scalar saturation:\\a linear deficit for ordered multiplication}
+\author{}
+\date{January 2, 2027\\\small AI-generated mathematical manuscript; independently AI-checked, not human peer-reviewed}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $k=(b+1)a$. In the ordered $k$-input multiplication tensor of a
+product of $m$ split local algebras, assume each radical has tangent
+dimension at most $b$ and vanishing $(ab+1)$st power. We prove that
+ordinary subrank falls short of $m(b+1)$ by at least
+$\max\{m/(a+1),bm/(b+a+2)\}$, over every field. The argument replaces
+inversion at full width by projection away from a controlled set of
+components. It also bounds the number of slots where second-order
+inputs can detect a given label. For truncated free words this proves
+ordinary additivity when $b>(m-1)(a+2)$, and for $b\ge3$ separates
+the direct-sum rate from geometric border subrank.
+\end{abstract}
+
+\section{Statement and context}
+Let $a,b,m$ be positive integers, $r=ab$, $q=b+1$, $k=r+a$.
+Over a field $\F$, take a finite-dimensional unital associative algebra
+\[
+ A=\prod_{c=1}^m A_c,\qquad A_c=\F 1_c\oplus J_c,\qquad
+ J_c^{r+1}=0,\qquad \dim_\F B_c\le b,\quad B_c=J_c/J_c^2,
+\]
+where $J_c$ is a two-sided ideal. No grading, commutativity or
+identification of different factors is required. Write $T$ for
+ordered $k$-input multiplication with an additional output mode.
+Ordinary subrank $\Q_\F(T)$ is the largest $n$ for which there are
+linear maps $X_j:\F^n\to A$ and functionals $L_h:A\to\F$ satisfying
+\begin{equation}\label{eq:real}
+ L_h\big(X_1(x_1)\cdots X_k(x_k)\big)
+    =\prod_{j=1}^k x_j(h)
+ \quad (h\in[n],\ x_j\in\F^n).
+\end{equation}
+Here $[n]=\{1,\ldots,n\}$. This is the diagonal restriction in coordinates,
+not a limit of restrictions.
+
+\begin{theorem}\label{thm:main}
+For every realization \eqref{eq:real} set $d=mq-n$. Then
+\[
+ (a+1)d\ \ge\ m,\qquad (b+a+2)d\ \ge\ bm .
+\]
+In particular $\Q_\F(T)\le mq-\lceil m\max\{1/(a+1),b/(b+a+2)\}\rceil$.
+\end{theorem}
+
+The scalar-incidence count and the full-width argument in
+\cite[Sections 1--2]{ju} already exclude $n=mq$ when all tangent
+dimensions are $b$. There the low input matrices are square at
+saturation. Below it, simply choosing one-sided inverses does not
+justify the same argument. Here we retain an independent collection
+of scalar coefficients even at smaller widths. One projected
+first-order image serves an entire slot, not a single output label.
+This uniform choice permits the coefficients to be counted.
+
+For context, higher structure tensors and their border subrank are
+studied in \cite{cgz}. The direct-sum rate and substantial
+nonadditivity phenomena for general tensors are studied in
+\cite{cui}. Our bounds exploit the ordered radical filtration, not
+a general additivity principle; no priority claim is made.
+
+\section{Scalar slots and second-order loss}
+Fix a realization. For each slot $j$ let $S_j:\F^m\to\F^n$ have
+as its $c$th column the scalar coordinate of $X_j$ in $A_c$,
+viewed as a vector via the standard pairing. Thus the actual list of
+scalars on $x$ is $S_j^{\mathsf T}x$. Write
+\[
+ H_j=\{h:e_h\in\im S_j\},\quad
+ u_j=m-|H_j|,\quad \delta_j=m-\rk S_j,\quad 0\le\delta_j\le u_j.
+\]
+We call $j$ a hit for $h$ if $h\in H_j$; let $t_h$ be the number of
+hits. At each non-hit there exists $x_j\in\ker S_j^{\mathsf T}$ with
+$x_j(h)=1$, by separation of $e_h$ from the scalar image. Use these
+inputs at all non-hits, and $e_h$ at hits. The right side of
+\eqref{eq:real} equals one. A product with at least $r+1$ radical
+inputs vanishes, even if those inputs are not adjacent. Hence
+$t_h\ge a$, the scalar count from \cite{ju}. Put
+\[
+ s_h=t_h-a,\quad E=\sum_h s_h,\quad
+ e=\#\{h:s_h>0\}.
+\]
+Call a label tight if $s_h=0$, and weak otherwise. Double counting gives
+\begin{equation}\label{eq:count}
+ e\le E,\qquad \sum_j u_j=km-na-E=ad-E.
+\end{equation}
+In particular $d\ge0$. Denote by $f_j$ the number of weak labels in
+$H_j$, so $\sum_j f_j=ae+E$.
+
+Let $J=\prod_c J_c$. The joint first-order map and its kernel are
+\[
+ R_j:\ker S_j^{\mathsf T}\longrightarrow\bigoplus_c B_c,\qquad
+ x\longmapsto X_j(x)\bmod J^2,\qquad K_j=\ker R_j.
+\]
+Set $P_j=\{h:\exists x\in K_j,\ x(h)\ne0\}$ and $p_j=|P_j|$.
+\begin{lemma}\label{lem:second}
+Each label $h$ belongs to at most $s_h$ sets $P_j$. In particular
+\[
+ P_j\cap H_j=\varnothing,\qquad
+ p_j\le e-f_j,\qquad \sum_jp_j\le E,\qquad
+ \codim(\im R_j)\le d+p_j-\delta_j .
+\]
+\end{lemma}
+\begin{proof}
+The disjointness follows from $K_j\subseteq\ker S_j^{\mathsf T}$.
+At every slot with $h\in P_j$ choose an input in $K_j$ with
+$h$-coordinate one. These slots contribute radical degree at least
+two each. At all remaining non-hits use the radical inputs above,
+and at hits use $e_h$. The degree is at least $k-t_h+\#\{j:h\in P_j\}$,
+and cannot exceed $r$ by \eqref{eq:real}. This proves the incidence
+and support bounds. Since $K_j$ is supported on $P_j$,
+$\rk R_j\ge n-\rk S_j-p_j$. Subtract from $mb$ for the last bound.
+\end{proof}
+
+\section{A projected obstruction at one slot}
+Fix $j$. Delete a set $D$ of at most $d+p_j-\delta_j$ components so
+that the projection of $\im R_j$ onto the remaining components
+$C=[m]\setminus D$ is surjective. Indeed, take a full row rank
+matrix of equations for $\im R_j$ in component bases. Delete the
+components containing pivot columns. Given the retained coordinates,
+set all other nonpivot entries to zero and solve for the pivots.
+This works also for zero-dimensional summands and no equations.
+
+For every tight $h\in H_j$, pick any non-hit $t=t(h)$ such that
+every slot strictly between $j$ and $t$ is a hit for $h$. Such a
+choice exists since $k-a=r>0$. Write $T_j$ for any set of slots
+containing all the chosen $t(h)$, not containing $j$.
+\begin{lemma}\label{lem:shift}
+For this choice,
+\begin{equation}\label{eq:local}
+ m-u_j-f_j \ \le\ d+p_j-\delta_j+\sum_{t\in T_j}\delta_t.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix a tight $h\in H_j$. Keep the $r$ non-hit inputs radical with
+$h$-coordinate one as above, use $e_h$ in the other hit slots,
+and leave the input at $j$ free. All $r$ radical inputs may be
+read modulo $J^2$, and all hit inputs may be read modulo $J$,
+since any extra degree kills the product. Multiplication therefore
+defines in component $c$ a multilinear map $B_c^r\to J_c^r$ in the
+order of the non-hits. Write $\beta_{h,c}$ for its value after
+applying $L_h$ on that component and multiplying by the scalar
+entries of all fixed hits. By \eqref{eq:real},
+\[
+ S_j\beta_h=e_h.
+\]
+Thus the $m-u_j-f_j$ vectors $\beta_h$ are linearly independent.
+
+Now leave $t=t(h)$ free instead, keeping the other slots fixed except
+for $j$, where the input is any $x\in\ker S_j^{\mathsf T}$.
+There are again $r$ radical slots. Denote the new scalar coefficient
+vector at $t$ by $\gamma(x)$. The identity in the free input at $t$
+gives $S_t\gamma(x)\in\F e_h$. Since $e_h\notin\im S_t$, this means
+$\gamma(x)\in\ker S_t$.
+
+The coefficient $\gamma_c(x)$ is linear in $(R_jx)_c$ alone.
+It equals $\beta_{h,c}$ when this class equals the old first-order
+class at $t$ in component $c$. Indeed, all intermediate factors
+between $j$ and $t$ are now scalars, so this replacement keeps the
+ordered list of radical classes unchanged. This is the only move of
+a unit used in the argument; moving it past another radical without
+tracking the order would not be justified.
+
+For $c\in C$ with $\beta_{h,c}\ne0$, choose $x$ so that the retained
+first-order classes vanish except at $c$, where we prescribe the old
+class at $t$. This is possible by the joint surjectivity above.
+With $\pi_C$ denoting projection to $C$, we have
+\[
+ \pi_C\gamma(x)=\beta_{h,c} e_c,\qquad e_c\in\pi_C(\ker S_t).
+\]
+Only the projection is controlled; entries on $D$ need not vanish.
+For each fixed $t$ at most $\delta_t$ distinct coordinate axes lie
+in this projected kernel. Consequently all the independent vectors
+$\beta_h$ are supported in $D$ together with at most
+$\sum_{t\in T_j}\delta_t$ additional coordinates. This proves
+\eqref{eq:local}.
+\end{proof}
+
+\section{Two ways to sum the obstruction}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+First use all slots other than $j$ as $T_j$. By $p_j+f_j\le e$,
+$\delta_t\le u_t$ and \eqref{eq:count}, we get
+\[
+ m\le d+e+\sum_t u_t=(a+1)d+e-E\le(a+1)d.
+\]
+For the second estimate take $1\le j\le r$. For each tight hit use
+the first non-hit to its right. It is within $a$ steps, since the
+label hits just $a$ slots including $j$. Thus we may take
+$T_j=\{j+1,\ldots,j+a\}$. Each $t$ belongs to at most $a$ such
+windows. Put $\Delta=\sum_t\delta_t\le ad-E$. Summing
+\eqref{eq:local} and extending the nonnegative costs
+$p_j,f_j,u_j-\delta_j$ to all slots gives
+\begin{align*}
+ r(m-d)&\le E+(ae+E)+(ad-E-\Delta)+a\Delta\\
+        &=ad+ae+E+(a-1)\Delta\\
+        &\le a^2d+2E\le a(a+2)d.
+\end{align*}
+Here we used $e\le E\le ad$. Divide by $a$ and use $r=ba$.
+\end{proof}
+
+\begin{corollary}\label{cor:rate}
+Let $U$ be the ordered multiplication tensor for the free associative
+algebra on $b$ letters truncated beyond length $ab$.
+For every field,
+\[
+ mb\le \Q_\F(U^{\oplus m})\le mb+\left\lfloor
+ \frac{(a+2)m}{b+a+2}\right\rfloor .
+\]
+In particular the ordinary subrank is additive for these copies
+when $b>(m-1)(a+2)$. For $b\ge3$ we have
+\[
+ \lim_{m\to\infty}\frac{\Q_\F(U^{\oplus m})}{m}
+ \le b+1-\max\left\{\frac1{a+1},\frac{b}{b+a+2}\right\}
+ <\Qb(U)=b+1.
+\]
+\end{corollary}
+\begin{proof}
+The lower bound follows from disjoint restrictions of width $b$:
+assign disjoint sets of $a$ slots to each letter. For a target
+label, feed the unit on its assigned slots and its letter elsewhere;
+the output tests for the corresponding pure power of length $r$.
+Indeed, to produce that power its own assigned slots must use units,
+and no further units fit. The upper estimates follow from the theorem.
+Superadditivity under direct sum and the linear upper bound give
+existence of the limit by Fekete's lemma. The geometric border value
+over an algebraic closure is the ordered-word theorem of \cite{ju}.
+\end{proof}
+
+The limit uses repeated direct sums, not tensor powers. For fixed
+$a$ the possible excess per copy above $b$ tends to zero as $b$
+increases. These estimates do not determine whether any positive
+excess actually occurs in this family.
+
+\paragraph{Verification scope.}
+The accompanying Lean files address selected linear algebra and
+counting steps, with explicit hypotheses, and the finite program
+checks the order constraint and projected-kernel mechanism. The
+general algebra argument is a written proof, not an end-to-end Lean
+formalization.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{cgz} C.-Y. Chang, F. Gesmundo and J. Zuiddam,
+\href{https://arxiv.org/abs/2604.19872}{Border subrank of higher order tensors and algebras},
+arXiv:2604.19872 (2026).
+\bibitem{cui} K. Cui,
+\href{https://hexagonmath.org/2612.10002v2}{Prescribing Tensor Subrank Growth under Direct Sums},
+Hexagon 2612.10002v2 (2026).
+\bibitem{ju} A. Ju,
+\href{https://hexagonmath.org/2612.13386v1}{Symmetry, ordered words and arithmetic at scalar saturation of multiplication tensors},
+Hexagon 2612.13386v1 (2026), Sections 1--2, 4 and 6.
+\end{thebibliography}
+\end{document}

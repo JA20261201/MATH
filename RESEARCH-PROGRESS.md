@@ -10,6 +10,8 @@
 
 ### 已复核 · Checked
 
+- [移动单位与线性缺口 / Moving units below scalar saturation](publications/2027-01-02/tensors/MovingUnits/README.md)：k=(b+1)a 个输入，m 个分裂局部代数的直积，每个根基 J 满足 J 的 ab+1 次幂为零，J/J² 维数至多 b。在任意域上，m(b+1) 减普通子秩至少为 max{m/(a+1), bm/(b+a+2)}。对截断自由词，推出 b>(m−1)(a+2) 时的普通可加性，以及 b≥3 时直和率与几何边界子秩的严格差距。19 项 Lean 声明与有限域复算覆盖部分步骤，非全文形式化。
+
 - [普通与几何边界子秩的严格差距 / Ordinary versus border subrank](publications/2027-01-02/verification/lean-09/README.md)：Lean 在词基坐标中验证 Hexagon 2612.13386v1 的有序自由词定理。对 b、a、m ≥ 1，任意域上单因子普通子秩为 b，直积普通子秩至少 mb、严格小于 m(b+1)。实际限制中的标量轴归属、满宽掩码及移动单位的矛盾均由证明导出。结合 b ≥ 3 的几何等式即得严格差距。有限基域的几何读法须转到无限代数闭包；未验证普通可加性或论文全文。
 
 - [有序词乘法的几何边界子秩等式 / Exact geometric width for ordered words](publications/2027-01-02/verification/lean-08/README.md)：对应 Hexagon 2612.13386v1 中相同截断自由词代数直积的几何等式。Lean 在统一的矩阵限制闭包定义下证明 m(b+1) 可达、所有更大宽度不可达。上界使用逐行展开、空词列碰撞与交替多项式分离。无限域、b ≥ 3、a ≥ 1；不包括普通子秩、代数闭包的构造和全文形式化。

@@ -14,6 +14,12 @@
 | [有理节点曲线与单位秩](geometry/RationalNodesAndUnitRank/RationalNodesAndUnitRank.pdf) · Rational nodes and unit rank · [TeX](geometry/RationalNodesAndUnitRank/RationalNodesAndUnitRank.tex) | 5 | [范围与命令](geometry/RationalNodesAndUnitRank/README.md) · [Lean](geometry/RationalNodesAndUnitRank/manifest.json) · [精确复算](geometry/RationalNodesAndUnitRank/check_nodes.py) |
 | [相容模式的表示代价](geometry/CostOfCompatibility/CostOfCompatibility.pdf) · The cost of compatibility · [TeX](geometry/CostOfCompatibility/CostOfCompatibility.tex) | 5 | [范围与命令](geometry/CostOfCompatibility/README.md) · [Lean](geometry/CostOfCompatibility/manifest.json) · [符号判据复算](geometry/CostOfCompatibility/check_signs.py) |
 
+## 有序乘法张量 · Ordered multiplication tensors
+
+**[未满宽时移动单位 / Moving units below scalar saturation](tensors/MovingUnits/MovingUnits.pdf)** · 4 页 · [TeX](tensors/MovingUnits/MovingUnits.tex) · [范围与命令](tensors/MovingUnits/README.md) · [Lean](tensors/MovingUnits/manifest.json) · [有限域验算](tensors/MovingUnits/check_shift.py)
+
+在分裂局部代数直积上给出随分量数线性增长的普通子秩缺口。截断自由词在 b>(m−1)(a+2) 时普通子秩可加。未断言所有参数下可加。
+
 ## Lean 形式化 · Selected formal proofs
 
 **[第九批：有序词的普通与几何边界子秩 / Ordinary versus border subrank](verification/lean-09/README.md)**
