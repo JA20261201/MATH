@@ -16,6 +16,10 @@
 
 ## 有序乘法张量 · Ordered multiplication tensors
 
+**[插值如何突破逐标签分配 / Interpolation beyond scalar support packing](tensors/EvaluationRigidity/EvaluationRigidity.pdf)** · 6 页 · [TeX](tensors/EvaluationRigidity/EvaluationRigidity.tex) · [范围与命令](tensors/EvaluationRigidity/README.md) · [Lean](tensors/EvaluationRigidity/manifest.json) · [构造检验](tensors/EvaluationRigidity/check_interpolation.py) · [刚性复算](tensors/EvaluationRigidity/check_rigidity.py)
+
+指定拉格朗日标量行时，单字母情形得到精确最少样本数及取等分类。一般参数给出多项式张量判据和样本数界。
+
 **[不可替代的标量积与容量判据 / Indispensable scalar products in ordered multiplication](tensors/IndispensableProducts/OneGate.pdf)** · 5 页 · [TeX](tensors/IndispensableProducts/OneGate.tex) · [范围与命令](tensors/IndispensableProducts/README.md) · [Lean](tensors/IndispensableProducts/manifest.json) · [支撑检验](tensors/IndispensableProducts/check_supports.py) · [标记反例](tensors/IndispensableProducts/check_markers.py)
 
 在命中数、坐标张成和不可替代支撑假设下，截断自由词上的实现等价于容量条件。任意域上构造缺少张成条件时的反例。
