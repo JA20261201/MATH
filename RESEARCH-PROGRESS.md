@@ -12,6 +12,8 @@
 
 ### 已复核 · Checked
 
+- [谱密度的主项与单位纤维 / Leading spectral tubes and identity fibers](publications/2027-01-01/monodromy/spectral-identity-fibers.pdf)：在文中紧开像等假设下，未归一化谱密度展开中衰减最快的非零项给出约化群维数；加权与无权的对应系数之比给出单位纤维上的均值。结合实际有限系数上同调计数，可在不要求拟分裂、不预先指定半单化整格的情况下还原幺幂根维数及一般元素的 Jordan 分拆。仅取主项可能丢失这些信息，文中给出混合权重反例。提取需要精确密度与有序极限，不是有限样本算法。局部关键先例见 [Rogawski 的单位轨道公式](https://www.numdam.org/item/CM_1980__42_3_417_0.pdf#page=3)。
+
 - [商秩四的负平方判据 / Square-refined separation](publications/2027-01-01/geometry/SquareRefinedFourAxisSeparation.pdf)：对文中的奇素数中心循环扩张，普通同调检验还须匹配同一证书的负平方条件。对商秩四，这一加强判据可有限计算且为秩二分离的充要条件；更高商秩仅证必要性。每个奇素数都存在一个六轨道例子，离散模型可分离且通过普通同调检验，却无法在任意高有限模型上作秩二分离。
 
 - [条件计数与 Jordan 块恢复 / Generic Jordan partitions](publications/2027-01-01/monodromy/generic-jordan-moments.pdf)：给定贝蒂数，在总上同调的同一半单化同余条件下，有限多个自乘次数的计数极限足以恢复幺幂根中一般元素在各次上同调的 Jordan 分拆。仍需依次取素位密度和两个深度极限。混合权重 Kummer 例子说明它能区分普通 Frobenius 多项式和幺幂根维数未能区分的结构；该例不是光滑固有簇的反例。正向矩公式和端点方法分别参见 [Coulembier 等](https://arxiv.org/abs/2301.00885v2) 和 [Zhou](https://arxiv.org/abs/1512.04142v1)。
@@ -138,10 +140,6 @@
 - [四次环复验证书](publications/2026-12-31/quartic-parity-certificates/README.md)：补齐两篇张量稿的五个 Python 文件和三项入口的复验记录。前一批稿件见 [2026-12-31](publications/2026-12-31/README.md)。
 
 ### 复核中 · In review
-
-- 谱密度主项与零轨道项：在紧开像等假设下，完整展开中衰减最快的非零项可恢复群维数，对加权与无权系数取比可提取单位纤维上的均值，不再要求拟分裂。主项与零轨道推导均已通过两路 AI 数学核查。一对混合权重表示有相同的主项极限矩，却有不同的幺幂根 Jordan 分拆。整合稿待审。关键先例包括 [Rogawski 的单位轨道公式](https://www.numdam.org/item/CM_1980__42_3_417_0.pdf#page=3)。这里讨论精确密度的极限，不是有限样本估计。
-
-- 多轨道相容性 / Four-orbit test：在上文有限同调判据的假设下，全体能在任意高有限模型上作行列式一的秩二分离，当且仅当每个至多含四个原始轨道的子族都能如此分离。有任意三个都能分离、四个合起来不能分离的例子。整同调证明和三变量同余算法已通过两路 AI 数学核查，英文稿待核。抽象陪集的 Helly 界有 [Domokos–Szabó 引理 2.2](https://arxiv.org/pdf/0911.0404v2#page=2) 等先例。
 
 - 符号轨道的交叠：内部研究笔记通过两路 AI 数学复核。对两个满足条件的轨道，是否存在非空符号选择使总权为零，可以归约为共同支撑上的有限傅里叶检验。已核实支撑交叠本身不够。该判据不处理任意多个轨道，也不单独成篇。
 
