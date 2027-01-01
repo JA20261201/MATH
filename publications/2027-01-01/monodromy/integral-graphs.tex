@@ -1,0 +1,265 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1.08in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\setlength{\emergencystretch}{2em}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\mult}{mult}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\GSp}{\mathrm{GSp}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\title{Integral equivalence without solvable equivalence\\
+from Hertweck's normalizer counterexample}
+\author{}\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give an affirmative answer to the existence question in
+Sutherland's \emph{Stronger arithmetic equivalence}, Question~3.6.
+The two transitive permutation lattices come from the diagonal
+and the graph of an outer automorphism which is inner in the
+integral group ring. Hertweck's normalizer counterexample lets
+the ambient group itself be metabelian. We also isolate a single
+solvable quotient test and realize arbitrarily large finite
+families in one symmetric Galois closure over the rationals.
+\end{abstract}
+\noindent{\small\itshape AI-led research draft; not human peer reviewed.}
+
+\section{The question and the input}
+
+Two subgroups $H_0,H_1$ of a finite group $A$ are
+\emph{integrally equivalent} if the two permutation lattices
+$\Z[A/H_i]$ are isomorphic as $\Z[A]$-modules. They are
+\emph{solvably equivalent} if for every solvable $K\le A$
+the two coset spaces are isomorphic as $K$-sets. We use left
+actions; inversion converts the right coset convention to this
+one. Sutherland \cite[Definition~3.5 and Question~3.6]{S}
+asks whether the first condition can hold without the second.
+The answer is yes.
+
+\begin{theorem}\label{main}
+There is a finite metabelian group $A$ with two isomorphic
+nonconjugate subgroups $H_0,H_1$ such that
+$\Z[A/H_0]\simeq\Z[A/H_1]$ as $\Z[A]$-modules.
+In particular the subgroups are rationally equivalent but
+not solvably equivalent. Both coset actions can be made faithful.
+\end{theorem}
+
+The input is Hertweck's Theorem~A \cite{H}, as also stated
+in \cite[Theorem~3.4]{MR}: there is a metabelian group $G$
+of order $2^{25}\cdot97^2$ with an automorphism $\alpha$
+which is not inner in $G$ but is induced by conjugation by a
+unit in $\Z[G]$. This is the counterexample to the normalizer
+problem, not the larger example concerning nonisomorphic
+group bases. Write
+\[
+               \alpha(g)=ugu^{-1}\quad(g\in G),
+               \qquad u\in\Z[G]^\times.
+\]
+The module calculation below is the classical double action
+formalism \cite[Proposition~2.2]{MR}. We spell it out to make
+clear why it gives \emph{transitive} integral permutation
+modules in this problem. The point of this note is the deduction
+for Sutherland's question; no novelty is claimed for the
+underlying group, the formalism or the normalizer theorem.
+
+\section{The graph calculation}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Take $A=G\times G$ and put
+\[
+   H_0=\{(g,g):g\in G\},\qquad
+   H_1=\{(\alpha(g),g):g\in G\}.
+\]
+For $\phi=\mathrm{id}$ or $\alpha$ use the action of $A$ on the
+set $G$ given by
+\[
+                    (a,b)x=a x\phi(b)^{-1}.
+\]
+It is transitive by the first factor and the stabilizer at $1$
+is exactly the corresponding $H_i$. Linearizing gives two
+actions on the abelian group $\Z[G]$. From the first to the
+second use right multiplication by $u^{-1}$. This is an
+integral isomorphism with inverse right multiplication by $u$,
+and for $x\in\Z[G]$ one has
+\[
+       (a x b^{-1})u^{-1}
+          =a(xu^{-1})\alpha(b)^{-1}.
+\]
+Thus we have an actual isomorphism of the two permutation
+lattices, not just an isomorphism after localization or
+stabilization.
+
+If $(a,b)$ conjugated $H_0$ to $H_1$ then for every $g\in G$
+we would have $a g a^{-1}=\alpha(b g b^{-1})$. This makes
+$\alpha$ conjugation by $ab^{-1}$, a contradiction. Take the
+solvable subgroup $K=H_0$. It fixes the identity coset in
+$A/H_0$ but no coset in $A/H_1$: such a coset would give
+containment in a conjugate of $H_1$, hence equality by order.
+This proves the required failure. Rational equivalence follows
+by scalar extension.
+
+Finally $\alpha$ fixes $Z(G)$ pointwise because central group
+elements commute with every group-ring unit. The common kernel
+of the two actions is $\{(z,z):z\in Z(G)\}$: an element acting
+trivially satisfies $a=\phi(b)$ at $x=1$ and then $a$ must be
+central. Passing to the quotient by this kernel preserves the
+two sets, the module isomorphism and the fixed-point discrepancy,
+and the quotient is still metabelian. The two stabilizers in
+the quotient are both isomorphic to $G/Z(G)$.
+\end{proof}
+
+\section{Isolating a single obstruction}
+
+For a finite group $U$ say that it distinguishes two $A$-sets
+if some homomorphism $U\to A$ has image with different fixed-point
+counts on them. This is the quotient test of \cite{Q}.
+There is a version of the graph construction for which we can
+describe all such $U$ without first computing a table of marks.
+
+\begin{proposition}\label{minimal}
+There is a nontrivial metabelian group $P$ and a pair of
+integrally equivalent transitive sets for a finite metabelian
+group distinguished by $U$ exactly when $U$ surjects onto $P$.
+The group $P$ is not cyclic modulo any prime.
+\end{proposition}
+\begin{proof}
+Choose a subgroup $P\le G$ minimal under inclusion such that
+$\alpha|_P$ is not conjugation on $P$ by a single element of
+$G$. Such a choice exists by the hypothesis on $G$. Use
+$A=G\times P$ and the two graphs
+$H_\phi=\{(\phi(b),b):b\in P\}$, with $\phi=\mathrm{id}|_P$
+or $\alpha|_P$. The preceding module isomorphism restricts to
+these actions; they are still transitive.
+
+For a homomorphism $(f,h):U\to G\times P$, a fixed letter is
+an $x\in G$ satisfying
+\[
+                     f(v)=x\phi(h(v))x^{-1}
+                      \qquad(v\in U).
+\]
+If $h(U)<P$, the two maps $h$ and $\alpha h$ into $G$ are
+conjugate, giving a bijection of the two solution sets. If
+$h$ is onto, take $f$ to be $h$ followed by inclusion. There
+is a fixed letter for the first action and none for the second.
+This proves the claim about $U$. The choice here is by existence;
+we do not identify the isomorphism type or order of a minimal $P$.
+
+A group cyclic modulo $p$ has cyclic quotient by its largest
+normal $p$-subgroup. By \cite[Proposition~3.1]{S}, isomorphic
+permutation lattices over $\Z_p$ have equal marks on all such
+subgroups. Applying this to the first graph of $P$ proves the
+last assertion, for every $p$.
+\end{proof}
+
+\section{A number-field consequence}
+
+\begin{theorem}
+For any $r\ge2$ there are $r$ pairwise nonisomorphic totally real
+number fields of equal degree with one common symmetric normal
+closure over $\Q$. Their permutation lattices on embeddings are
+mutually isomorphic over the integral group ring of the closure
+group, and their local algebras are isomorphic at every place.
+Nevertheless each pair fails solvable equivalence, and the
+distinguishing groups for every pair are exactly the groups
+admitting the same quotient $P$ of Proposition~\ref{minimal}.
+\end{theorem}
+
+\begin{proof}
+Choose $k$ with $2^k\ge r$ and use $r$ distinct binary strings
+of length $k$. In $B=(G\times P)^k$ form stabilizers $D_i$
+by taking the product of the graphs chosen by each string.
+Their coset lattices are the external tensor products of the
+factor lattices and so are integrally isomorphic. Fixed-point
+counts for a map $U\to B$ multiply over the projected maps.
+If $U$ does not surject onto $P$, all counts agree. Otherwise
+use one coordinate where the strings differ, the map from the
+proof of Proposition~\ref{minimal} there, and trivial maps on
+the remaining coordinates.
+
+For completeness, use the subgroup-conjugacy reflecting
+embedding of \cite[Lemma~3]{Q}. Enumerate the subgroup conjugacy
+classes of $B$ by representatives $J_i$ starting at $i=0$.
+For $b>|B|$ an integer, take six copies of the disjoint union
+of $b^i$ copies of $B/J_i$ over all $i$. The resulting
+$\rho:B\hookrightarrow S_N$ is faithful by the regular orbit.
+Equality of fixed-letter counts for two subgroups recovers
+each individual count by division by six and base-$b$ digits;
+testing their own stabilizer classes then gives conjugacy in
+$B$ by containment in both directions. Thus conjugacy of
+subgroups in $S_N$ reflects conjugacy in $B$. For $J,D\le B$,
+counting conjugates contained in $D$ gives
+\[
+ |(S_N/\rho(D))^{\rho(J)}|
+  =\frac{|N_{S_N}(\rho(J))|}{|N_B(J)|}\, |(B/D)^J|.
+\]
+Subgroups not conjugate into $\rho(B)$ have all marks zero.
+Hence the distinguishing groups are unchanged. Crucially, the
+integral isomorphisms persist as well, by ordinary induction:
+\[
+ \Z[S_N/\rho(D_i)]
+    \simeq \Z[S_N]\otimes_{\Z[B]} \Z[B/D_i].
+\]
+
+By Kedlaya \cite[Corollary~1.3]{Ked}, realize $S_N$ by the
+normal closure of a totally real degree-$N$ field of odd
+squarefree discriminant. Take fixed fields of $\rho(D_i)$.
+Every nonidentity element of $\rho(B)$ moves at least six
+letters. Thus the stabilizers contain neither transpositions
+nor three-cycles, have trivial core in $S_N$, and all the
+fields have the indicated normal closure. The distinguishing
+graph in one coordinate is solvable, and unequal marks exclude
+conjugacy of stabilizers, hence also field isomorphism.
+
+At each ramified prime the natural inertia is generated by
+one transposition: discriminant exponent one forces a single
+ramified local factor of residue degree one and ramification
+index two, all others being unramified. Every noncyclic
+subgroup of a decomposition group contains this transposition,
+as the quotient by inertia is cyclic. Such subgroups have zero
+marks for all our coset sets. Cyclic marks agree by integral
+equivalence, including at unramified and infinite places.
+Thus all marks agree on each decomposition group, giving
+isomorphic restricted sets and hence isomorphic local algebras
+as in \cite[Lemma~4]{Q}.
+\end{proof}
+
+\noindent The last construction does not show that integral
+equivalence can fail to imply local isomorphism. Its separating
+solvable subgroups need not occur as decomposition groups.
+
+\begin{thebibliography}{99}\small\raggedright
+\bibitem{H} M.~Hertweck, A counterexample to the isomorphism
+problem for integral group rings, \emph{Ann. of Math.} (2)
+\textbf{154} (2001), 115--138, Theorem~A.
+\href{https://annals.math.princeton.edu/articles/10997}{Publisher}.
+\bibitem{Ked} K.~S.~Kedlaya, A construction of polynomials with
+squarefree discriminants, Corollary~1.3.
+\href{https://arxiv.org/abs/1103.5728v2}{arXiv:1103.5728v2}.
+\bibitem{MR} L.~Margolis and \'A.~del R\'io, Finite subgroups of
+group rings: a survey, \emph{Advances in Group Theory and Applications}
+\textbf{8} (2019), 1--37, Proposition~2.2 and Theorem~3.4.
+\href{https://www.advgrouptheory.com/journal/Volumes/8/Margolis\%20delRio.pdf}{Full text}.
+\bibitem{Q} Which finite groups distinguish number fields?
+Quotient tests and simultaneous realization, companion research draft.
+\href{https://github.com/JA20261201/MATH/blob/de183354560cae53f5cce2082c5e4929b3db5442/publications/2027-01-01/monodromy/quotient-tests.pdf}{Fixed version}.
+\bibitem{S} A.~V.~Sutherland, Stronger arithmetic equivalence,
+\emph{Discrete Analysis} 2021:23, Definition~3.5 and Question~3.6.
+\href{https://arxiv.org/pdf/2104.01956v4\#page=11}{arXiv:2104.01956v4, p.~11}.
+\end{thebibliography}
+\end{document}
