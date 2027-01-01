@@ -1,0 +1,360 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\Conf}{\operatorname{Conf}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cor}{\operatorname{cor}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\infl}{\operatorname{inf}}
+\title{Mixed-orientation inertia and weighted determinant\\compatibility for stable surface separation}
+\author{}\date{}
+\begin{document}
+\maketitle
+\begin{center}\small AI-generated research manuscript; checked by independent AI reviewers, not human peer-reviewed.\end{center}
+\begin{abstract}
+We establish stable ordinary and flat determinant-one separation criteria over nonorientable surfaces for arbitrary normal finite \(2\)-group kernels and arbitrary finite labels. Orientable inertia covers carry integral degree variables and scalar-period constraints; nonorientable inertia covers carry torsion bits. Their contributions to the descended determinant are the irreducible dimensions times cohomological transfers, not orbit-size multiples. Rank-one collision hyperplanes impose additional normal-line equations on actual inertia subgroups, including nonabelian internal stabilizers. Necessity for arbitrary ordinary bundles follows from completed section differences and actual centered or unordered-pair sections. Sufficiency realizes a common bundle and corrects its remaining meridian commutators by orientable handles. Cofinal finite-high flat necessity uses finiteness of the actual isotypic multiplicity-bundle classes, rather than inference from the ordinary criterion. Ordinary rank is at most twice the basic detection rank, sharply, while flat rank can be unbounded relative to that rank. An explicit inversion extension has ordinary minimum \(2\) and flat minimum \(2^t+1\), even at the original genus: the orientable inertia period gives a lower bound \(2^t\), and a separate nonorientable determinant obstruction excludes equality.
+\end{abstract}
+\noindent\textbf{2020 Mathematics Subject Classification.} 20F36, 55R40, 55S35, 57M10.\\
+\textbf{Keywords.} nonorientable surfaces; inertia groups; cohomological transfer; normal-line torsion; flat separation.
+
+\section{The mixed-orientation criterion}
+
+Let \(B=\pi_1 N_h\) for a closed connected nonorientable surface \(N_h\) of genus \(h\ge3\), with a specified surjection \(B\to P_0\). Consider an extension of finite \(2\)-groups, with no centrality or commutativity assumption on the kernel,
+\[
+  1\longrightarrow C\longrightarrow G_0\longrightarrow P_0\longrightarrow1,
+                 \qquad \Pi=G_0\times_{P_0}B .
+\]
+Fix a nonempty finite \(G_0\)-set \(\Lambda\), allowing arbitrary stabilizers and repeated orbits. A separator is a continuous fiberwise injection of the associated label cover into a complex vector bundle over the same base. An ordinary separator uses a bundle with determinant trivialization; a flat separator uses a bundle associated to an actual homomorphism to \(SU(r)\).
+
+Fix \(r\ge2\) and a prescribed kernel representation \(\rho:C\to SU(r)\). Write
+\[
+ V=\bigoplus_\sigma V_\sigma\otimes\C^{k_\sigma},
+                  \qquad d_\sigma=\dim_\C V_\sigma ,
+\]
+where \(\sigma\) runs over irreducible complex types and \(k_\sigma\) is its multiplicity. Each \(d_\sigma\) is a power of two. Require fusion invariance: \(k_\sigma\) is invariant under conjugation by \(G_0\). For one representative \(\sigma\) of each present orbit \(\mathcal O\) of types, let \(P_\sigma\) be its inertia subgroup in \(P_0\), \(B_\sigma\le B\) its inverse image, and \(\Pi_\sigma\le\Pi\) the corresponding inverse image. The inertia surface \(\Sigma_\sigma\) with fundamental group \(B_\sigma\) may be orientable or nonorientable. Put \(B_0=\ker(B\to P_0)\); its inverse image is the actual direct product \(C\times B_0\).
+
+The \emph{basic test} is nonvanishing of every literal evaluation-difference map on the strict assignment space
+\[
+        \mathcal V=\operatorname{Map}_C(\Lambda,V)
+                    \cong \bigoplus_i V^{H_i},
+\]
+where the index \(i\) chooses one representative of each literal \(C\)-orbit, with stabilizer \(H_i\). Equivalently, for every occurring \(H<C\) and \(c\notin H\) require
+\begin{equation}\label{eq:basic}
+ \dim V^H>\dim V^{\langle H,c\rangle}, \qquad
+               |\Lambda^C|\ge2\ \Longrightarrow\ \dim V^C\ge1 .
+\end{equation}
+Here the first condition applies to proper stabilizers; the second is independent of that first condition. The difference in a single orbit is \((\rho(c)-1)v\) on its fixed space. Distinct orbits have independent sources, both zero only for fixed labels if the first condition holds. Thus the test is equivalent to the strict configuration complement being nonempty. It does not presume normality of the stabilizers.
+
+A rank-one difference map is the direct sum by types of maps tensored with the multiplicity identity. Exactly one type, necessarily of multiplicity one, is responsible for a rank-one map. Refer to all such types as \emph{constrained}. They form a union of type orbits when fusion invariance holds. Only their distinct collision hyperplanes will require normal-line tests, not all equations of higher rank.
+
+\subsection{Inertia reference data}
+
+We specify a reference for every present type orbit; the construction is detailed in Section~\ref{sec:reference}. Choose a finite \(2\)-power scalar multiplier group \(\mu_m\) for the projective extension of \(\sigma\) to \(\Pi_\sigma\). There is an auxiliary extension \(\widetilde\Pi_\sigma\) of \(\Pi_\sigma\) by \(\mu_m\), with retained \(K_\sigma=C\times\mu_m\), a genuine finite-image representation \(\widetilde T_\sigma\) extending \(\sigma\), with the scalar factor acting by its inclusion, and the scalar character \(\xi(c,\zeta)=\zeta^{-1}\) of \(K_\sigma\). For an oriented \(\Sigma_\sigma\), let \(e_\sigma\), \(0\le e_\sigma<m\), evaluate the induced cyclic extension \(\widetilde\Pi_\sigma/C\) in \(\xi\)-coordinates on the chosen oriented fundamental class. Set
+\[
+                 s_\sigma=e_\sigma/m,\qquad
+                 a_\sigma=\text{denominator of }s_\sigma .
+\]
+Use an actual equivariant line \(\mathcal A_\xi\) extending \(\xi\) on the universal surface cover, normalized by \(m c_1(\mathcal A_\xi)=\infl(e_\sigma\omega_\sigma)\) in Borel cohomology, where \(\omega_\sigma\) evaluates to one. The case \(m=1\) uses the trivial reference line. On nonorientable inertia use a genuine finite-\(2\)-image scalar reference extending \(\xi\), permitting a square root of the lifted crosscap-relator scalar. Put \(a_\sigma=1\) there for notation only; we do not assign an oriented fractional slope. For oriented \(a_\sigma=1\) choose a finite scalar reference of normalized degree zero.
+
+In each case the actual equivariant reference
+\[
+                     W_\sigma^{\rm ref}=\widetilde T_\sigma
+                                                   \otimes\mathcal A_\xi
+\]
+descends through the auxiliary scalar kernel to a \(\Pi_\sigma\)-equivariant rank-\(d_\sigma\) bundle over the universal surface cover. In the two indicated finite scalar reference cases it is an actual finite-\(2\)-image representation, denoted \(\widehat\sigma\). Induce to \(\Pi\) over the finite coset set, and form the appropriate repeated sums \(W_{\rm ref}\) with kernel type \(\rho\). Its determinant is trivial on \(C\), so descends to an actual base line. Write
+\[
+                       D_{\rm ref}=c_1(\det W_{\rm ref}/C)
+                                                 \in H^2(B;\Z)=\Z/2 .
+\]
+This is the determinant class on the nonorientable base, not its restriction to an even cover.
+
+For a constrained oriented inertia type require \(a_\sigma=1\) to proceed to the following test. Thus every constrained type then has an actual finite reference representation. Induce these representations on the constrained blocks to one finite-image representation. The combined action on strict assignments in those blocks is the value action composed with the inverse label permutation. The diagonal \(C\)-action is trivial, so \(B\) acts on the collision hyperplanes. Every rank-one hyperplane of the full assignment space is the inverse image of such a hyperplane in the constrained blocks. Let \(B_L\le B\) be the inertia subgroup of a representative \(L\) of their orbits. Choose representatives so that the responsible type \(\sigma\) is the chosen representative of its type orbit. Then \(B_L\le B_\sigma\), and the complex normal quotient line has a genuine finite scalar character \(\nu_L\) of \(B_L\). The normal character is computed on the actual quotient line. Its identification with actual subgroup configuration obstructions, including nonabelian stabilizers, is proved in Section~\ref{sec:normal}.
+
+Throughout, \(\Z_2\) in completed cohomology denotes the \(2\)-adic integers, and \(\F_2=\Z/2\). Integral \(H^2\) of an oriented surface embeds in \(H^2(-;\Z_2)\) as \(\Z\to\Z_2\); for a nonorientable surface the map is an isomorphism of the groups of order two. A finite scalar character \(\nu\) has \(c_1(\nu)\) the Chern class of its flat line, equivalently the corresponding integral Bockstein.
+
+The ordinary system consists of fusion invariance and the basic test, together with variables
+\[
+             u_\sigma\in H^2(B_\sigma;\Z)
+                 =\begin{cases}\Z&\Sigma_\sigma\text{ orientable},\\
+                                 \Z/2&\Sigma_\sigma\text{ nonorientable}.
+                   \end{cases}
+\]
+Every constrained oriented type must have \(a_\sigma=1\) and \(u_\sigma=0\). Impose
+\begin{align}
+ D_{\rm ref}+\sum_{\mathcal O}d_\sigma\cor_{B_\sigma}^B u_\sigma
+                   &=0\qquad\text{in } H^2(B;\Z),\label{eq:det}\\
+ \res_{B_L}^{B_\sigma} u_\sigma+c_1(\nu_L)
+                   &=0\qquad\text{in } H^2(B_L;\Z)
+                      \quad\text{for every selected }L.\label{eq:normal}
+\end{align}
+Here \(\cor\) is cohomological transfer, not restriction multiplied by a degree. It sends an oriented degree to its parity, and a nonorientable bit to itself, regardless of the index. In particular only irreducible dimensions one can adjust the total determinant parity. For constrained oriented inertia the normal rows are automatic. For constrained nonorientable inertia an oriented subcover has no torsion row, an even-index nonorientable cover receives zero on \(H^2\) by restriction, and an index-one row fixes the corresponding bit.
+
+The flat system adds, for \emph{every} oriented inertia type, the exact signed conditions
+\begin{equation}\label{eq:flat}
+                     a_\sigma\mid k_\sigma,\qquad
+                            u_\sigma=-k_\sigma s_\sigma .
+\end{equation}
+There is no corresponding fractional degree formula for nonorientable inertia. These systems are independent of reference choices: changing a base reference line shifts \(u_\sigma\) by minus \(k_\sigma\) times its class and shifts the determinant offset by the corresponding weighted transfer. At a constrained type \(k_\sigma=1\), so the normal equation is also invariant. The prescribed normalization fixes the oriented slope.
+
+\begin{theorem}[Stable ordinary and flat compatibility]\label{thm:stable}
+For the specified kernel representation an ordinary separator exists after some finite stabilization by orientable handles if and only if the ordinary system is solvable. A genuine flat separator after such stabilization exists if and only if the flat system is solvable; in the affirmative case it may be chosen with finite \(2\)-image. Both systems are necessary at the original genus, and the tests are invariant under the indicated stabilization. If there are no rank-one hyperplanes, sufficiency holds at the original genus. No general unstabilized sufficiency for constrained inputs is asserted.
+\end{theorem}
+
+Here stabilization means \(N_h\#sT^2\) with the pinch onto the original surface, and the quotient map is composed with that pinch. Only new \emph{orientable} handles are added with trivial quotient-generator values.
+
+A cofinal finite \(2\)-quotient tower is chosen for the selected original or stabilized surface group \(B'\), with quotients \(B'\to P_j\) over \(P_0\) and \(Q_j=G_0\times_{P_0}P_j\). Pulling back an old tower along a pinch need not be cofinal.
+
+\begin{theorem}[Cofinal finite-high separation]\label{thm:finite}
+At any fixed selected genus and in rank \(r\ge2\), separation on arbitrarily high classifying skeleta at allowed tower levels is equivalent, in the ordinary case, to actual ordinary separation over the discrete pullback group. In the flat case it is equivalent to separation there with a genuine finite-\(2\)-image flat representation.
+
+Consequently a positive system in Theorem~\ref{thm:stable} gives a sufficient genus chosen before dimension and level. For every \(N\) some allowed level then permits separation of all \(Q_j\)-torsors on bases of homotopy CW dimension at most \(N\). In the flat affirmative case one fixed finite-origin representation is inflated. If no rank-\(r\) restriction meets the corresponding system, at every separately fixed original or stabilized genus a common high-skeleton threshold excludes all levels in that rank. These statements give the corresponding minima on the projective complete-intersection models at each sufficiently high dimension, with the level allowed to depend on dimension in the positive direction.
+\end{theorem}
+
+We do not assert that one fixed level works in all dimensions. Nor do we replace a finite-\(2\)-image flat representation by an arbitrary infinite-image representation in the first assertion for flat separation.
+
+The oriented degree constraints, single-character nonorientable system, and basic inertia methods have precedents in the related constructions \cite{Constrained,Torsion,Inertia,Orbitwise}. Classical equivariant isotype decomposition and induced twisted blocks appear in \cite{GU}; ordinary and completed centralizer comparisons appear in \cite{BK}. The point here is the combination for arbitrary normal finite \(2\)-group kernels: the weighted determinant equation on the original nonorientable base, actual rank-one normal lines even for nonnormal stabilizers, and finite-high necessity within the flat class. The examples in Section~\ref{sec:examples} distinguish mixed-inertia periods from the additional determinant bit.
+
+\section{Reference bundles and completed section differences}\label{sec:reference}
+
+\subsection{Actual reference data}
+
+For a type \(\sigma\), choose a normalized section \(q\mapsto s_q\) of \(G_{0,\sigma}\to P_\sigma\), and intertwiners \(U_q\in SU(d_\sigma)\) for the conjugation action of \(s_q\) on \(C\). Unitary intertwiners exist by inertia, and multiplication by a scalar normalizes determinant. Schur's lemma gives
+\[
+ U_qU_{q'}=\alpha(q,q')\,\sigma(s_qs_{q'}s_{qq'}^{-1})U_{qq'}.
+\]
+Taking determinants shows that \(\alpha(q,q')^{d_\sigma}\) is a root of unity of \(2\)-power order. Since \(d_\sigma\) is a power of two, all these finitely many scalars lie in one finite \(\mu_m\) of \(2\)-power order. The scalar multiplier is normalized and satisfies the cocycle identity. Writing \(\gamma=(cs_q,b)\in\Pi_\sigma\), let \(T_\sigma(\gamma)=\sigma(c)U_q\). The auxiliary multiplication is
+\[
+ (\zeta,\gamma)(\eta,\gamma')=
+            (\zeta\eta\alpha(q,q'),\gamma\gamma'),
+    \qquad \widetilde T_\sigma(\zeta,\gamma)=\zeta T_\sigma(\gamma).
+\]
+It defines the genuine finite-\(2\)-image representation used above (it factors through the corresponding finite scalar extension). Its retained group is \(K_\sigma=C\times\mu_m\), with the scalar factor central. The construction is the classical projective inertia method; see \cite[Theorems 2.5 and 3.2]{GU}, and \cite[\S2]{Orbitwise} and \cite[\S3]{Constrained} for the oriented surface multiplicity calculation.
+
+In the oriented case, let \(F\) be the normalized mod-\(m\) cocycle of \(\widetilde\Pi_\sigma/C\) in the scalar coordinates \(\xi\), so its cocycle uses the exponent of \(\alpha^{-1}\) because \(\xi(c,\zeta)=\zeta^{-1}\). Choose an integral cocycle \(E\) representing \(e_\sigma\omega_\sigma\), with \(F-\bar E=\delta h\) modulo \(m\). An integral lift \(T_1\) of the kernel coordinate plus \(h\) on the base satisfies \(\delta T_1\equiv-\bar E\). Thus
+\begin{equation}\label{eq:line}
+ A_\xi=[(\delta T_1+\infl E)/m],\qquad
+                  mA_\xi=\infl(e_\sigma\omega_\sigma)
+\end{equation}
+is the required integral class restricting to \(\xi\). Pull this class to \(\widetilde\Pi_\sigma\). A genuine equivariant line extending \(\xi\) exists: the diagonal graph group \((\widetilde\Pi_\sigma\times U(1))/\operatorname{diag}(K_\sigma,\xi)\) is an extension of \(B_\sigma\) by \(U(1)\). Its classifying projection has fiber \(BU(1)\), simply connected, so lifts over the surface exist. Pulling back the corresponding graph bundle constructs an actual line on the universal surface cover with the specified group action. This is the graph-quotient construction of \cite{Lashof}, in the form used in \cite[\S4]{Constrained}. Its class and \eqref{eq:line} differ by a base integral class by the low-degree extension sequence (\(H^1(K_\sigma;\Z)=0\)); tensor by a base line to correct the class. For oriented period one, the cyclic quotient relation is trivial in the scalar factor, so setting the lifted oriented generators to value one gives a finite scalar extension of \(\xi\); its class equals \eqref{eq:line} since base \(H^2\) is torsion-free.
+
+For a nonorientable \(\Sigma_\sigma\), use actual lifted crosscap generators in the cyclic scalar quotient. Their product of squares is a retained scalar. Give one lifted generator a square root of the value of that scalar under \(\xi\), and the remaining generators value one. This gives a character extending \(\xi\), with values allowed in \(\mu_{2m}\). We do not assert that the initial multiplier in \(\mu_m\) already cobounds there. The product \(\widetilde T_\sigma\otimes\mathcal A_\xi\) has trivial auxiliary scalar action and descends to the actual reference \(W_\sigma^{\rm ref}\). In the finite reference cases it is a genuine finite-\(2\)-image representation. All reference induction is actual equivariant induction over the universal surface cover: on a coset represented by \(t\), take the fiber at \(t^{-1}x\), and use the appropriate inertia element when a group element moves that coset. The total reference determinant is trivial on the retained kernel and descends to the base.
+
+\subsection{Relative differences and multiplicity extraction}
+
+Suppose now that \(W\) is an arbitrary ordinary separating bundle over \(B\Pi\) with its kernel restriction represented after completion by \(\rho\). This uses the representation correspondence of \cite[Proposition 7.5]{BK}, including its classification of components. Fusion invariance follows from conjugation by \(\Pi\), and the restricted representation has determinant one. Use the derived fiberwise mapping fibration for \(BC\to B\Pi\to BB\), with the invariant component of \(B\rho\) into \(BU(r)^\wedge_2\). Denote it by \(F_\rho\to BB\). Canonical completed centralizer evaluation \cite[Proposition 7.5]{BK} identifies each fiber up to weak equivalence with
+\[
+                  \prod_{\sigma\ {\rm present}} BU(k_\sigma)^\wedge_2.
+\]
+It is simply connected and its \(\pi_2\) local system is the permutation lattice
+\(\mathcal L=\bigoplus_{\sigma\ {\rm present}}\Z_2\).
+In fact conjugation and intertwiners carry each multiplicity block to its conjugate type by a complex unitary identification, with other choices inducing inner maps on it. The \(\pi_2\) generators are determinant generators, so transport permutes them without signs. The completed \(W_{\rm ref}\) provides an actual reference section.
+
+The component of a section compared to this reference has a difference class \(t\in H^2(B;\mathcal L)\). To see this directly, choose fiberwise homotopies at vertices and over edges, using simple connectivity of the fibers. The obstruction to continuation over the two-cell cylinders lies in \(\pi_2\) of the fibers and hence is a cellular two-cocycle with these local coefficients. Changing choices on the edges adds a coboundary. Vanishing permits a full vertical homotopy, since the base is two-dimensional. Conversely, sphere insertions on the two-cells realize every difference class. This is equivalently the first relative Postnikov stage with the reference section. It gives a torsor for \(H^2(B;\mathcal L)\) and is natural under maps and pullbacks of the fibrations. By Shapiro its coordinates \(t_\sigma\) are in \(H^2(B_\sigma;\Z_2)\), obtained by restriction to \(B_\sigma\) and projection on the chosen \(\sigma\)-coordinate.
+
+We identify these coordinates precisely, without presuming that \(W\) splits integrally. On \(B\widetilde\Pi_\sigma\), pull \(W\) back and tensor by the actual dual \(\widetilde T_\sigma^*\). On the retained \(K_\sigma\) the multiplicity of the type \(\xi\) equals \(k_\sigma\), by Schur's lemma. Over \(BB_\sigma\) this whole list of \(\xi\)-types and its complementary list are invariant. The completed block-sum map of the corresponding derived mapping fibrations to the full-type fibration is a fiberwise weak equivalence: canonical centralizer evaluation identifies it on each fiber with the product of the centralizers of the disjoint lists. It therefore extracts the entire \(\xi\)-block of the given completed tensor. Twist that block by the actual \(\mathcal A_\xi^{-1}\). Its type is now trivial. The constant-on-fiber map from \(BB_\sigma\times BU(k_\sigma)^\wedge_2\) into the trivial-type derived mapping fibration is again a fiberwise equivalence. It gives a completed base multiplicity map \(M_{\sigma,2}\).
+
+For \(W_{\rm ref}\) this procedure extracts \(\mathcal A_\xi^{\oplus k_\sigma}\) before the line twist and gives the trivial base map afterward. On \(\pi_2\), tensoring and extracting the \(\xi\)-block sends the original \(\sigma\)-multiplicity group to its very same \(U(k_\sigma)\) action on the multiplicity of the one-dimensional intertwiner space \(\operatorname{Hom}_C(V_\sigma,V_\sigma)\). Other blocks do not contribute. Consequently naturality of the two-dimensional difference construction identifies \(t_\sigma\) with \(c_1(M_{\sigma,2})\), without a factor \(d_\sigma\). The irreducible dimension enters only in the determinant computation below.
+
+\section{Weighted transfer and oriented periods}\label{sec:transfer}
+
+The determinant map sends \(F_\rho\) to the trivial-character derived \(BU(1)^\wedge_2\) component. On \(\pi_2\) the map from \(\mathcal L\) to \(\Z_2\) is the weighted sum with weights \(d_\sigma\): multiplication on the \(k_\sigma\)-multiplicity space by \(A\) has determinant \(\det(A)^{d_\sigma}\). The target is equivalent to the constant base \(BU(1)^\wedge_2\)-fibration. Its reference section has base class \(D_{\rm ref}\). Therefore the determinant of the given section has descended class exactly
+\begin{equation}\label{eq:transfer}
+                    D_{\rm ref}+\sum_{\mathcal O}
+                              d_\sigma\cor_{B_\sigma}^B(t_\sigma).
+\end{equation}
+Shapiro followed by trace (the sum on the coinduced orbit coordinates) is precisely corestriction, as in \cite[Chapter VII, \S7, Exercise 3]{SerreLocal}. It is not multiplication by orbit size. The actual determinant trivialization makes \eqref{eq:transfer} zero, since the trivial restriction component is the base component. Alternatively inflation on \(H^2(B;\Z_2)\) is injective, since \(H^1(C;\Z_2)=0\).
+
+Top-degree corestriction on actual surface covers with mod-two coefficients sends the generator to the generator: evaluation on the base mod-two fundamental class is evaluation on its homological transfer, the covering fundamental class (each lifted simplex occurs once). Reduction modulo two identifies \(H^2(N_h;\Z_2)\) with its mod-two top group. On an oriented inertia surface it reduces the integral \(2\)-adic degree to its parity; on a nonorientable one it identifies the two-element groups. The same calculation holds for integral classes. Consequently corestriction has the precise parity effect in \eqref{eq:det}, regardless of the inertia index. The weights \(d_\sigma\) are powers of two.
+
+Now suppose \(\Sigma_\sigma\) is oriented. Then so is its actual \(B_0\)-cover. On the pure product \(K_\sigma\times B_0\) the auxiliary representation \(\widetilde T_\sigma\) is pulled solely from \(K_\sigma\). The reference line has degree \([B_\sigma:B_0]s_\sigma\) on this pure surface by \eqref{eq:line}. Untwisting the multiplicity extraction above consequently gives the \(\sigma\)-multiplicity determinant degree of \(W\) on \(C\times B_0\) as
+\begin{equation}\label{eq:slope}
+                       [B_\sigma:B_0](k_\sigma s_\sigma+t_\sigma).
+\end{equation}
+This is an equality in the \(2\)-adic coefficient interpretation, using the integral degree of the reference on the pure cover; it agrees with the pure product calculation of \cite[\S3]{Constrained}.
+
+A rank-one collision responsible for \(\sigma\) has a unique trivial retained component in the centered or difference tensor on the corresponding actual retained subgroup: for an internal pair it is the difference of dimensions in \eqref{eq:basic}, and for a cross-orbit pair it is the one-dimensional literal common fixed line (the zero-source case reduces to an internal collision). On the pure cover the corresponding tensor is on an actual product with \(B_0\), and the unique-trivial-summand argument \cite[\S2]{Constrained} forces its multiplicity line to have zero degree. We give the subgroup argument with all inertia actions in Section~\ref{sec:normal}. Here \(k_\sigma=1\), so \eqref{eq:slope} implies \(s_\sigma+t_\sigma=0\) in \(\Q_2\). Since \(s_\sigma\) has \(2\)-power denominator, \(0\le s_\sigma<1\), and \(t_\sigma\in\Z_2\), this implies \(a_\sigma=1\), \(s_\sigma=t_\sigma=0\). Thus finite references are available for all constrained oriented types of an actual separating bundle. This use of the pure cover does not attempt to detect nonorientable torsion by restriction to it.
+
+If \(W\) is flat, its actual representation satisfies the scalar period condition \(a_\sigma\mid k_\sigma\) on every oriented inertia by the oriented projective multiplicity test \cite[\S\S2--3]{Orbitwise}. Moreover its \(\sigma\)-multiplicity representation on the actual centralizing pure factor \(B_0\) is flat, so its determinant degree on this oriented surface is zero. Equation \eqref{eq:slope} yields the exact value \(t_\sigma=-k_\sigma s_\sigma\). For nonorientable inertia the scalar-extension construction above gives no analogous oriented degree restriction; its difference coordinate is a bit. These are exactly \eqref{eq:flat}.
+
+\section{Actual subgroup normal lines for arbitrary kernels}\label{sec:normal}
+
+The basic test is necessary for arbitrary ordinary bundles, not only strict ones. Restrict to \(BK\) where \(K=\langle H,c\rangle\) for a proper \(H\) and \(c\notin H\); the centered values on the actual homogeneous suborbit \(K/H\) supply a nowhere-zero section of the tensor with its reduced permutation module. Its trivial retained multiplicity is \(\dim V^H-\dim V^K\) by Frobenius reciprocity, irrespective of normality of \(H\). A nowhere-zero section gives a stabilization of its complementary ordinary bundle, so completed representation correspondence requires at least one trivial summand. For two literal \(C\)-fixed labels the difference gives the second count. This is the centered criterion of \cite{Constrained,Centroid}; related classical nonvanishing-section obstructions use differences of sheets after pullback \cite[Theorem 1 and Corollary 5]{Edmonds}.
+
+We use the following form of the unique-trivial-component test, which also works for nontrivial finite retained subgroup extensions.
+
+\begin{lemma}\label{lem:zero}
+Let \(K\to T\to B_e\) be an extension with retained finite \(2\)-group \(K\) and a surface covering group \(B_e\). Suppose an ordinary bundle over \(BT\) has a nowhere-zero section. Suppose its completed map splits as a pulled-back completed base line of trivial retained type and a complement with no trivial retained summand. The base line class must vanish in \(H^2(B_e;\Z_2)\).
+\end{lemma}
+\begin{proof}
+The block-sum map of the derived fiberwise components for the trivial line and the complementary list to the full list is fiberwise a weak equivalence by completed centralizer evaluation; their lists are invariant. The actual section gives another decomposition with that unique trivial line constant and with the actual rank-one-smaller complement. The lifts agree up to homotopy, so the specified pulled-back base line is trivial. Inflation on the base \(H^2\) is injective because \(H^1(K;\Z_2)=0\). The zero-rank complement is interpreted as a point. This is the subgroup-extension argument of \cite{Torsion}, not a claim of an actual integral isotypic splitting.
+\end{proof}
+
+For the rank-one equations, all constrained types now have genuine finite reference representations. Inducing them gives an actual finite-\(2\)-image reference on the constrained space; the combined value/label action is trivial on diagonal \(C\) and hence acts on the hyperplanes through \(B\). A hyperplane stabilizer fixes its responsible type, giving \(B_L\le B_\sigma\) after choosing representatives. The completed \(\sigma\)-block of the given \(W\), restricted to \(\Pi_\sigma\), can be extracted by the same disjoint-list fiberwise equivalence as before. Since here \(k_\sigma=1\), tensoring the actual \(\widehat\sigma\) reference with a completed base line gives a fiberwise map from \(BB_\sigma\times BU(1)^\wedge_2\) into this component. It is a fiberwise weak equivalence, because the centralizer of the irreducible \(\sigma\) in \(U(d_\sigma)\) is \(U(1)\). The extracted block therefore has the form of this actual reference times a completed base line. Its base class is \(t_\sigma\), by naturality of the difference construction (the reference and the \(\pi_2\) generator agree). No inverse nonabelian representation as if it were a scalar character is used.
+
+\subsection{Internal collisions}
+
+Take a literal representative \(\lambda\) of a \(C\)-orbit with stabilizer \(H\), and a rank-one collision at \(\lambda,c\lambda\), \(c\notin H\). In that orbit's source \(V^H\) the hyperplane is
+\[
+                           L_i=V^{\langle H,c\rangle}.
+\]
+It includes the other types' entire \(H\)-fixed spaces. Put
+\begin{equation}\label{eq:K}
+                  K=\{d\in C:\rho(d)v=v\ \text{for every }v\in L_i\}.
+\end{equation}
+This actual pointwise stabilizer contains \(H,c\), and \(V^K=L_i\) by both inclusions. In particular \(K\lambda\cong K/H\) is a genuine homogeneous \emph{set}, not presumed to be a quotient group.
+
+The inertia \(B_L\) preserves the literal \(C\)-orbit, since only its independent coordinate supports the rank-one equation. For \(b\in B_L\), choose a lift \(\gamma=(g,b)\), adjusted by \(C\) to fix \(\lambda\) literally. It conjugates \(H\) to itself. A full unitary intertwiner under this lift extending the prescribed constrained reference exists by fusion invariance. It preserves \(V^H\) and \(L_i\): on the constrained blocks this is the hyperplane stabilizer condition, and all unconstrained \(H\)-fixed spaces belong to \(L_i\) and are transported to themselves as a sum. It follows from \eqref{eq:K} that \(\gamma\) conjugates \(K\) to itself. Therefore it preserves the actual suborbit \(K\lambda\). Let \(T\) be the setwise stabilizer of \(K\lambda\) over \(B_L\) in \(\Pi\). The preceding lifts prove that \(T\to B_L\) is onto. Its kernel is exactly \(K\): a retained element carrying \(\lambda\) into \(K\lambda\) belongs to \(K\) since \(H\le K\). Every lift in \(T\) can be adjusted by an element of \(K\) to fix \(\lambda\). We thus have a true extension \(K\to T\to B_L\), not an abstract stabilizer quotient.
+
+Center the actual values of \(W\) on \(K\lambda\) over \(BT\). They yield a nowhere-zero section of \(W\) tensored with the reduced permutation module of the suborbit (using the self-dual permutation module). The multiplicity of the trivial \(K\)-type is
+\(\dim V^H-\dim V^K=1\), solely from \(\sigma\). For the actual reference \(\widehat\sigma\) tensor that reduced permutation module. Its \(K\)-invariant line is \(T\)-invariant because \(K\) is the kernel of \(T\to B_L\). Its action on the base is precisely \(\nu_L\): identify the invariants with centered \(K\)-equivariant lists on \(K\lambda\). Evaluation at \(\lambda\) identifies them with the orthogonal complement of \(V_\sigma^K\) in \(V_\sigma^H\), since averaging a homogeneous list over \(K\) projects to the \(K\)-fixed space. This one-dimensional complement identifies the normal quotient. For a lift fixing \(\lambda\), evaluation intertwines the combined reference action with \(\widehat\sigma(\gamma)\) on that quotient. For an arbitrary lift, adjusting by \(K\) does not change the action on the equivariant list. Thus this is the exact normal character, with no index or extra permutation sign.
+
+In the completed tensor of \(W\) over \(BT\), the unique trivial \(K\)-type is this actual reference line times the completed base multiplicity line restricted from \(B_\sigma\) to \(B_L\). All other parts have no trivial retained summand, by the dimension count and natural block extraction. Lemma~\ref{lem:zero} forces its base class \(t_\sigma|_{B_L}+c_1(\nu_L)\) to vanish.
+
+\subsection{Cross-orbit collisions}
+
+For two distinct \(C\)-orbits a difference of rank one has independent evaluation sources whose image span is one-dimensional. If one source is zero, that label must be \(C\)-fixed by the basic test. The nonzero source is a line for a proper stabilizer: two fixed labels would have the same fixed subspace. Every nonzero point of this line has exact stabilizer \(H\), by the basic test, so the vanishing of this coordinate is already an internal hyperplane.
+
+If both sources are nonzero, their literal value lines coincide. The basic test implies that their exact stabilizers coincide, say \(H\), even if the initial chosen representatives of their \(C\)-orbits had different stabilizers. This common line is \(V^H\), within the responsible multiplicity-one \(\sigma\)-block. Let \(q=\{\lambda,\mu\}\) be the actual unordered pair at the two literal labels. Its equation on those independent values is \(u=v\). For a translated pair \(\{c\lambda,d\mu\}\) in the same two orbits, equality of its collision hyperplane with this one implies
+\[
+                    \rho(c)w=\rho(d)w\qquad(w\in V^H).
+\]
+Hence \(c^{-1}d\in H\), and the translated pair is a simultaneous \(C\)-translate; the converse holds too. Reversing the source order makes no difference to the hyperplane. No other \(C\)-orbit can occur because both independent sources are nonzero. Thus the inertia \(B_L\) of this hyperplane is exactly the inertia of the \(C\)-orbit of this literal unordered pair. The actual setwise pair stabilizer \(T\) over \(B_L\) surjects by adjusting lifts by \(C\); its kernel is \(H\), since \(C\) cannot interchange distinct \(C\)-orbits. Write \(\epsilon\) for its swap sign, trivial on \(H\).
+
+The difference of the two actual values on this pair is a nowhere-zero section over \(BT\) of \(W\otimes\epsilon\). Its unique trivial \(H\)-type comes from the \(\widehat\sigma\otimes\epsilon\) reference fixed line times the restricted multiplicity base line. Since \(H\) is normal in \(T\) the reference fixed line is invariant; its scalar over \(B_L\) is the actual normal quotient action (including the swap sign), hence \(\nu_L\). Lemma~\ref{lem:zero} again forces \(t_\sigma|_{B_L}+c_1(\nu_L)=0\). This proves the normal rows without assuming abelianity of \(C\) or normality of the original label stabilizers.
+
+We have obtained the necessary equations in completed coefficients. A constrained oriented type has \(t_\sigma=0\) and all its covers are oriented, so its finite normal-character classes vanish. A constrained nonorientable type has \(t_\sigma\) an actual bit; each covering surface's integral \(H^2\) injects into its \(\Z_2\) version, proving the integral row. For the remaining unconstrained oriented coordinates the ordinary condition needs only their parity, so choose integral \(u_\sigma\) with the corresponding parities. Keep the nonorientable bits and constrained oriented zeros. In the flat case use the forced integral values \eqref{eq:flat} on oriented inertia. Together with \eqref{eq:transfer}, this proves necessity of the asserted integral systems.
+
+\section{Sufficiency with one common bundle}
+
+\subsection{Actual ordinary and flat constructions}
+
+For a solution of the ordinary system choose an actual rank-\(k_\sigma\) unitary bundle \(M_\sigma\) on each \(\Sigma_\sigma\) with determinant class \(u_\sigma\) (a line of that class plus trivial copies). On the universal surface cover form \(W_\sigma^{\rm ref}\otimes M_\sigma\) with the actual \(\Pi_\sigma\)-equivariance, and induce and sum over the type orbits. This is a single actual equivariant bundle \(W\) with kernel \(\rho\). Its difference coordinate on each inertia is exactly \(u_\sigma\) by the reference extraction in Section~\ref{sec:reference}. Its descended determinant class is given by \eqref{eq:det}, using the same actual determinant calculation \eqref{eq:transfer} and integral-to-completed comparison. The vanishing is integral because the base has \(H^2(B;\Z)\cong H^2(B;\Z_2)\). Choose a genuine determinant trivialization. No flatness is required in this construction.
+
+For a solution of the flat system proceed independently. On an oriented inertia use \(a_\sigma\mid k_\sigma\) and the actual finite-\(2\)-image projective-multiplicity construction of \cite[\S\S2--3]{Orbitwise} to extend \(\sigma^{\oplus k_\sigma}\) to a representation into \(U(d_\sigma k_\sigma)\) of \(\Pi_\sigma\). For a constrained oriented type use the chosen finite reference itself. Its multiplicity degree relative to the reference is exactly \(-k_\sigma s_\sigma\) by the genuine pure-cover degree calculation \eqref{eq:slope}. On a nonorientable inertia take the chosen finite reference \(\widehat\sigma\) tensored with the base multiplicity representation \(\operatorname{diag}(\epsilon_\sigma^{u_\sigma},1,\ldots,1)\), where \(\epsilon_\sigma\) is a sign character with generating Chern class on that inertia surface. Induce and sum these representations to \(\Pi\). The image is a finite \(2\)-group: each block representation has finite \(2\)-image, and permutations of the blocks factor through the finite \(2\)-quotient of inertia cosets. In induced block coordinates the image is contained in the corresponding group of block matrices with finite \(2\)-group entries and finite \(2\)-group permutation action.
+
+The resulting determinant is a finite base character, since \(\det\rho=1\). Its class vanishes by the weighted equation \eqref{eq:det}. Hence the character kills the integral abelianization's torsion summand: for a nonorientable surface the exponential sequence identifies exactly this condition with \(c_1=0\). On the free abelianization choose finite \(2\)-power roots of its inverse values so that the resulting base scalar character has \(r\)-th power the inverse determinant, and take value one on the torsion. Multiplying the whole representation by this character gives an actual finite-\(2\)-image \(SU(r)\) representation. The correction has \(c_1=0\), so changes none of the degree classes or normal-line classes. Thus the flat construction uses the exact period conditions; it is not deduced from the ordinary construction.
+
+\subsection{Actual configuration lifting by orientable handles}
+
+For either actual common bundle, consider the strict assignment vector bundle over \(N_h\) obtained from the universal surface cover and the combined label/value action, diagonal \(C\) acting trivially. Locally trivialize the isotypic multiplicity blocks and label representatives, so the collision strata in a local vector fiber are the stated finite linear subspaces. They all have positive complex codimension, and the fiber \(P\) of injective strict assignments is their complement. For rank-one hyperplanes the responsible multiplicity is one. On the actual inertia cover \(B_L\) the normal quotient line is the reference \(\nu_L\) line tensored with the restricted base multiplicity line of class \(u_\sigma|_{B_L}\). In the flat construction the common scalar correction has zero Chern class. Hence its class is exactly the left side of \eqref{eq:normal}.
+
+The associated strict configuration fibration has connected fiber \(P\). The abelianization \(H_1(P;\Z)\) is free on the positively oriented meridians of its distinct rank-one hyperplanes: by disk transversality one can avoid the higher-codimension strata and the intersections of distinct hyperplanes; the meridians generate and the normal evaluation to each nonzero quotient coordinate gives the independent winding numbers. Monodromy permutes these positive meridians, since the normal lines are complex. Over the inertia cover of a chosen hyperplane the fiberwise quotient evaluation to its normal line minus zero sends its meridian to one and all the other meridians to zero. The base is aspherical, so this identifies the corresponding coordinate pushout of the total fundamental-group extension, after abelianizing the kernel, with that of the actual normal circle bundle. Its class is the first Chern class up to the harmless common sign of the extension convention.
+
+More explicitly, Shapiro for the permutation meridian module identifies the original abelian-kernel extension class with the tuple obtained by restriction to each inertia group and evaluation on its selected meridian. The actual quotient evaluation computes precisely those coordinates; there is no transfer index multiplier at this step. All vanish by \eqref{eq:normal}, after imposing \eqref{eq:det}. This is the normal-line lifting argument of \cite[\S3]{Torsion}; the use of meridian lattices and stabilization in related braided-cover settings is classical, e.g. \cite{Marin,FP}, and the orientable annular lifting argument in \cite{Annular}.
+
+Choose a splitting of the resulting extension with abelianized kernel. Lift its old generator values to the actual configuration fundamental group (not merely arbitrary lifts of the original group generators). The product of the old nonorientable relator's squares belongs to the commutator subgroup of the actual kernel. Its inverse is a finite product of kernel commutators. Add one orientable handle for each such commutator, mapping both new generators to the corresponding kernel elements. The original relator followed by the new handle commutators now holds in the actual fundamental group. Choosing loops and a nullhomotopy of that word realizes a map from the stabilized surface to the configuration total space. Its projection is homotopic to the pinch because the base is aspherical and the induced fundamental-group maps agree. Rectification over the fibration gives an actual section. Pulling back the common bundle along this stabilization yields the desired separator over the discrete pullback group; in the flat case its representation is the pullback of the same finite-image representation.
+
+If there are no rank-one hyperplanes, all collision strata have complex codimension at least two. General position then gives \(P\) two-connected, so the actual fibration admits a section over the original two-dimensional base with no stabilization.
+
+The systems are unchanged by the allowed stabilization. The pinch pulls back the orientation character, so all actual inertia covers preserve their orientation type. The induced pinch on each such cover has mod-two degree one, and signed degree one in the oriented case with compatible orientations (use a disk away from the new handles). Hence pullback on top \(H^2\) is an isomorphism in the respective degree or bit interpretation. References and normal characters pull back, induction agrees with these actual pullbacks, and the normalized oriented slopes are unchanged. By the transfer calculation the determinant equation is the same parity equation. The normal rows are unchanged by the commutative restriction and pinch maps. Thus necessity before stabilization also proves necessity from any stabilized separator; sufficiency just proved Theorem~\ref{thm:stable}. We do not make this invariance claim for adding nonorientable crosscaps instead.
+
+\section{Finite-high equivalences and a universal ordinary bound}\label{sec:finite}
+
+\subsection{Cofinal comparison}
+
+For any fixed original or stabilized surface group, the cofinal finite \(2\)-tower is eventually contained in the orientation-double cover. At a sufficiently deep oriented surface kernel, pass to the characteristic kernel of all of its \(\F_2\)-characters. It is normal of \(2\)-power index in the original group and is attained by cofinality. Restriction kills \(H^1(-;\F_2)\); restriction kills top \(H^2\) because that covering degree is even; higher groups were zero. The extension spectral sequences for these actual normal surface kernels, with their natural inflation-restriction comparisons, have vanishing positive kernel rows under filtered colimit. This proves the mod-two cohomological comparison. The finite-module filtration and retained-extension argument of \cite{Good} give it for the actual \(\Pi\)-tower with arbitrary retained \(C\) and finite \(2\)-primary twisted coefficients factoring through some finite level. The same proof over nonorientable surfaces is given in \cite[\S5]{Torsion}.
+
+For \(r\ge2\), \(\Conf_\Lambda(\C^r)//SU(r)\) is two-connected and has finitely generated homotopy groups. A discrete ordinary separating section restricts to an ordinarily null section in the actual product trivialization on a pure surface cover, by two-dimensionality and two-connectivity. Specified-stage inflation comparison \cite{Good} therefore gives the finite-high ordinary affirmative direction by descending enough Postnikov stages and then lifting on the desired finite skeleton. Conversely take unbounded-dimensional finite witnesses and pull the corresponding sections to the discrete group. The degree-\(j\) obstruction and difference groups for these section Postnikov stages have finite component sets: the first possible stage is \(j\ge3\), and in total degree \(j\) the extension spectral sequence over the two-dimensional surface only has positive finite-kernel degrees, with finitely generated homotopy coefficients. There are finitely many such terms, each finite. Thus each section stage has a finite set of possible components. The truncations of the unbounded witnesses give a nonempty finitely branching compatible system. Choose a compatible sequence, rectify the successive homotopies, and obtain an actual full section over the discrete group by its Postnikov tower. These are the same ordinary hypotheses and argument as in \cite{Surface,Good,Torsion}, now applied to the nonorientable base.
+
+If a discrete flat separator using a finite-\(2\)-image representation is chosen, that representation factors through some allowed finite quotient: its kernel intersected with the pure \(B_0\) factor is normal of \(2\)-power index in \(B\). For the tail of that tower use the \emph{fixed} actual representation and label action, with fiber just \(\Conf_\Lambda(\C^r)\). Its section is ordinarily null on a pure surface cover where the representation and label action are trivial, again by two-connectivity. Specified-stage comparison descends the finite stages of this fixed fibration, giving actual finite-high separators without changing the representation except by inflation.
+
+\subsection{Flat negativity requires a fixed actual bundle}
+
+The converse for flat witnesses is not implied by ordinary compactness or the oriented scalar-period conditions alone. Suppose finite flat witnesses exist in arbitrarily high dimensions, with actual representations \(R_j:Q_{L_j}\to SU(r)\) which may vary. There are finitely many conjugacy classes of their restricted \(C\)-representations in that rank. Pass to an unbounded subsequence with one fixed exact \(\rho\) after unitary identifications (the conjugacies can be made determinant one by scalar multiplication). Pull these actual flat representations to \(\Pi\).
+
+Work on the universal surface cover \(EB\). The pulled-back flat vector bundle for \(R_j\) has genuine \(C\)-isotypic subbundles; for a representative \(\sigma\) the actual isotypic subbundle \(W_{\sigma,j}\) is preserved by \(\Pi_\sigma\). Use the genuine reference of Section~\ref{sec:reference} and take
+\begin{equation}\label{eq:actualHom}
+                      M_{\sigma,j}=
+                   \operatorname{Hom}_C(W_\sigma^{\rm ref},W_{\sigma,j}).
+\end{equation}
+This is an actual rank-\(k_\sigma\) complex bundle on \(EB\). Its inertia action is the conjugated Hom action of the two actual bundle actions, so the retained \(C\) acts trivially and the bundle descends to \(\Sigma_\sigma\). Evaluation \(W_\sigma^{\rm ref}\otimes M_{\sigma,j}\to W_{\sigma,j}\) before descent is a genuine equivariant isomorphism by Schur's lemma. Induction and sum over the orbit representatives recover the original actual pulled-back equivariant bundle. This is an actual-isotype use of the classical method \cite{GU}, not an integral splitting inference from a completed comparison.
+
+On each two-dimensional inertia surface a rank-\(k_\sigma\) complex bundle is classified by its first Chern class (\(BU(k_\sigma)\) is simply connected with \(\pi_2=\Z\)). At fixed \(\rho\), the oriented class \(c_1(M_{\sigma,j})=-k_\sigma s_\sigma\) is one fixed signed integer: on the pure oriented cover, its degree plus that of the repeated reference is the degree of the actual flat multiplicity determinant, which is zero. This is the actual, not merely completed, version of \eqref{eq:slope}; it holds without any separator assumption. On each nonorientable inertia there are only two possibilities for \(c_1(M_{\sigma,j})\). Thus there are finitely many tuples of these actual bundle classes. Choose an unbounded subsequence with one tuple, and choose one of its actual finite-origin flat representations \(R_0\).
+
+By \eqref{eq:actualHom} and classification of the base bundles, all pulled-back equivariant bundles of this subsequence are actually equivariantly isomorphic to the one for \(R_0\) (and their Borel bundles over \(B\Pi\) are isomorphic). The isomorphisms need not preserve the determinant trivializations: transport of configurations needs only complex-linear fiberwise isomorphisms, while the target already is the particular \(SU(r)\) flat bundle of \(R_0\). The label cover remains unchanged. The cellular pullbacks of the arbitrarily high finite-stage witnesses now give sections over arbitrarily high skeleta of \(B\Pi\) in this one fixed configuration fibration. Its two-connected fiber has finitely generated homotopy groups. Over the base surface the same extension spectral sequence finiteness for total degrees at least three gives finite sets of discrete section-stage components. A finitely branching compatible sequence and actual rectification produce a full separator in the \emph{same} \(R_0\) flat bundle. In particular the ordinary and flat necessity arguments apply to a genuine flat separator with finite \(2\)-image. This proves the stronger, fixed-genus flat equivalence in Theorem~\ref{thm:finite} and the uniform negative gate when its system has no solution. It does not infer flat necessity from separation in an arbitrary ordinary bundle.
+
+For the specified cofinal group tower, the transfer to high projective complete-intersection models is the finite free approximation of \cite[\S4]{Finite}, using \cite[\S20, Proposition 15]{SerreGS}. In the affirmative direction choose enough skeleton dimension for the given projective dimension, then an allowed level; in the negative direction the common high-skeleton bound excludes all levels on sufficiently high-dimensional models. Rank one with \(SU(1)\) cannot distinguish a proper \(C\)-orbit. For entirely \(C\)-fixed labels the planar stable versus finite-high tests of \cite{Torsion} apply to the action factoring through \(P_0\); in particular the finite-high planar obstruction for nontrivial effective finite action uses the torsion-free planar braid group \cite[Theorem 8]{FN}. The rank-\(r\ge2\) statements proved here do not assert rank-one sufficiency without the appropriate planar criterion.
+
+\subsection{Sharp ordinary doubling, and its flat limitation}
+
+Let \(r_0\ge2\) be the least determinant-one rank of a fusion-invariant kernel restriction satisfying the basic test, ignoring all degree and period constraints. This minimization is nonempty: use the label permutation representation of \(G_0\) with an inverse determinant line, and pad if necessary. Its restriction has an obvious injective strict assignment. Construct \(W_{\rm ref}\) of rank \(r_0\) for this type, regardless of oriented periods, using the actual ordinary references. The descended determinant is a line on the nonorientable base with class in \(\Z/2\), so the determinant of \(W_{\rm ref}\oplus W_{\rm ref}\) is topologically trivial. Every literal collision rank doubles. The strict complement is therefore two-connected, giving an ordinary separator on the original genus at rank \(2r_0\). Thus
+\[
+                    r_0\ \le\ r_{\rm ordinary}\ \le\ 2r_0
+\]
+both for the original and stabilized ordinary minima in rank at least two, and their corresponding cofinal finite-high minima. This bound is sharp by the elementary-abelian intrinsic even-cover family of \cite{Torsion}. For central kernels all inertia surfaces are nonorientable and the reference can be chosen finite flat, so the same doubled construction with scalar determinant correction also gives a flat bound in that setting. For arbitrary noncentral kernels the next section shows why no such flat bound holds.
+
+\section{Mixed-orientation examples}\label{sec:examples}
+
+\subsection{An inertia period and one further determinant dimension}
+
+Fix \(n=2^t\ge4\). Let \(D_n\) denote the ordinary finite Heisenberg group, with generators \(x,y,z\) of order \(n\), \([x,y]=z\) central, of order \(n^3\). The assignment
+\[
+                       v:x\mapsto x^{-1},\quad y\mapsto y,\quad
+                                      z\mapsto z^{-1}
+\]
+defines an involutive automorphism. Take \(G_0=D_n\rtimes C_2(v)\), \(C=\langle z\rangle\), \(P_0=C_n^2\rtimes C_2\) with inversion on the first coordinate. Thus \(C\) is normal but noncentral. Use regular labels \(\Lambda=G_0\).
+
+Take \(B=\pi_1(\mathbb{RP}^2\#gT^2)\), \(g\ge1\), with relator \(a^2R=1\), where \(R=\prod_{i=1}^g[b_i,c_i]\). The orientation character is nontrivial on \(a\) and trivial on the handle loops. Send \(a\) to \(v\), send \(b_1,c_1\) to the quotient images of \(x,y\), and the remaining generators to one. This surjects onto \(P_0\). The literal lifts of these generators to \(\Pi\) satisfy \(a^2R=z\).
+
+For every primitive \(\chi(z)=\zeta_n^j\), \(j\) odd, the type orbit is \(\{\chi,\chi^{-1}\}\), with inertia exactly the orientation double. In the Schreier presentation of this actual orientable cover take generators \(a^2,b_i,c_i,ab_i a^{-1},ac_i a^{-1}\). Eliminating \(a^2\) using the original and conjugate relators gives the orientable genus-\(2g\) relator \(R(aRa^{-1})^{-1}\), up to orientation. Its literal lifts have value \(z(z^{-1})^{-1}=z^2\). The scalar period on this inertia is therefore exactly \(n/2\) for every primitive character, rather than an unoriented trivial-coefficient degree of the original surface.
+
+The regular label set requires faithful restriction to \(C\), hence some primitive character. The restriction \(\chi\oplus\chi^{-1}\) has determinant one, is fusion invariant, and all its collision maps have rank at least two because its retained labels are free and no nonidentity retained element fixes a vector other than zero. Its single oriented inertia has dimension-one weight and unconstrained degree; the parity transfer in \eqref{eq:det} is onto, so choose a degree canceling the determinant. Theorem~\ref{thm:stable} in the no-hyperplane case gives an ordinary separator already at the original genus, and rank one is impossible. Its ordinary minimum is exactly two.
+
+For a flat separator the multiplicity \(k\) of a primitive orbit is divisible by \(n/2\), giving rank at least \(n\). At rank \(n\) all the dimensions are consumed by one primitive orbit of multiplicity \(k=n/2\), an even integer. For an actual representation \(F:\Pi\to SU(r)\), the image of \(a\) interchanges its two \(k\)-dimensional blocks. In an off-diagonal block matrix form its determinant is \((-1)^k\det(F(a^2)|_\chi)\). Each handle generator preserves the two blocks; the determinant of each handle commutator on the \(\chi\)-block is one. The literal lifted relation therefore implies
+\begin{equation}\label{eq:extra}
+              \det(F(a^2)|_\chi)=\chi(z)^k=-1,\qquad
+                         \det F(a)=(-1)^k(-1)=-1 .
+\end{equation}
+This contradicts determinant one. The additional obstruction is genuinely on the nonorientable base: \(a\) represents its order-two integral abelianization class. An even-rank common base scalar twist cannot change this torsion determinant.
+
+The oriented inertia construction at multiplicity \(n/2\) gives an actual finite-\(2\)-image \(U(n)\) representation after induction, with faithful retained restriction and determinant trivial on \(C\). Append its inverse-determinant base character to give an actual finite-\(2\)-image \(SU(n+1)\) representation. The free retained labels have strict collision codimension at least two, as before using a primitive conjugate pair, so a separator exists on the original surface in this flat bundle. Thus the ordinary and flat minima are respectively
+\[
+                              2,\qquad n+1 .
+\]
+The lower bounds persist under addition of the allowed orientable handles and the finite-high minima agree on every cofinal tower of the given surface by Theorem~\ref{thm:finite}. At fixed prime two this gives an unbounded ratio relative even to the basic rank \(r_0=2\). The strict extra dimension in \eqref{eq:extra} distinguishes the torsion determinant obstruction from the oriented inertia period.
+
+\subsection{Even weights and the fixed-label constraint}
+
+A separate example illustrates the parity weight of a nonabelian kernel. Let \(C=Q_8\), with center generated by \(z=-1\), and take the central product \(G_0=Q_8*_{\langle z\rangle} C_4(t)\), with \(t^2=z\) and \(t\) commuting with \(C\). The quotient \(P_0\) is \(C_2\). Use a nonorientable base mapping one crosscap to \(tC\), the others to one. The lifted relator has value \(z\). The unique faithful irreducible \(\sigma\) of \(Q_8\) has dimension two, with determinant one. (All linear types kill \(z\).) Its inertia is the whole nonorientable surface. A genuine unitary extension gives the first lifted crosscap scalar \(i\), the others one; its determinant is \(-1\) on the torsion abelianization element. Thus \(D_{\rm ref}=1\). The weight \(d_\sigma=2\) cannot change this determinant bit via any multiplicity degree. In particular no ordinary determinant-one extension of that faithful two-dimensional restricted type exists.
+
+Take free regular labels with one additional \(G_0\)-fixed singleton. Adding a trivial retained line with a base sign corrects the determinant. At rank three no rank-one collisions occur: within each free orbit a nonidentity quaternionic element has no eigenvalue \(1\) in the faithful two-dimensional block, and the free-orbit value comparison with a fixed label has image of dimension at least two. The actual flat bundle thus has an original-genus separator. Rank two was excluded, so both minima are three. Instead take two fixed singleton labels. Rank three would require the faithful \(\sigma\) and one trivial line (a fixed-label difference requires the trivial type). The pair of fixed labels locks that line's degree to zero, since its trivial reference has normal character one. The faithful block contributes zero parity regardless of its degree, so the determinant offset cannot be canceled. With two trivial lines, one with the correcting base sign, the genuine determinant-one rank-four representation has all collision ranks at least two and separates at the original genus. Both minima are now four. This is a weighted torsion analogue of the oriented fixed-pair degree obstruction in \cite{Constrained}.
+
+\section{Scope}
+
+The linked companion manuscripts are cited at fixed versions. The stable criterion combines the oriented constrained-block degree problem of \cite{Constrained}, the noncentral inertia-character problem of \cite{Inertia}, and the central abelian torsion-lock system of \cite{Torsion}. The primary algebraic and homotopical ingredients are the classical inertia decomposition and projective intertwiners, completed centralizer evaluation, determinant trace and Shapiro, and the meridian abelianization of arrangement complements. For other planar nonorientable cover phenomena and actual cyclic actions see \cite{GGL}; no general fixed-small-genus claim for rank-one arrangements is made here. The new structural feature of the stated separation criterion is the simultaneous presence of oriented fractional slopes and nonorientable torsion degrees with their weighted determinant transfer, including actual normal-line necessity for nonabelian retained stabilizers and a separate actual-bundle compactness argument in the finite-high flat problem. None of the classical representation or meridian ingredients is asserted to be new.
+
+\begin{thebibliography}{99}
+\footnotesize
+\setlength{\itemsep}{0pt}
+\bibitem{Constrained} \href{https://github.com/JA20261201/MATH/blob/a2b01b0ef2c0fc0cd199cce29a2bbcb6ac0ca932/publications/2027-01-01/geometry/ConstrainedBlockSeparation.pdf}{Constrained collision blocks and the determinant equation for stable surface separation}, companion manuscript.
+\bibitem{Torsion} \href{https://github.com/JA20261201/MATH/blob/d205c091bc7663b27f0082370d08813cef35b4a8/publications/2027-01-01/geometry/TorsionNormalLineSeparation.pdf}{Torsion normal-line compatibility and sharp doubling over nonorientable surfaces}, companion manuscript.
+\bibitem{Inertia} \href{https://github.com/JA20261201/MATH/blob/768022e05ebff93185a724d933d855ef09025376/publications/2027-01-01/geometry/InertiaCharacterSeparation.pdf}{Inertia-character phases and nonfree separation over surface groups}, companion manuscript.
+\bibitem{Orbitwise} \href{https://github.com/JA20261201/MATH/blob/9fe37dbb833a3e2965545b07f50ed4f323243f27/publications/2027-01-01/geometry/OrbitwiseFlatSurfaceSeparation.pdf}{Orbitwise flat multiplicities and finite-image separation over surface groups}, companion manuscript.
+\bibitem{Annular} \href{https://github.com/JA20261201/MATH/blob/83dd0ba4a5669d2538bc7231c3bf875ad5ac1dfe/publications/2027-01-01/geometry/StableAnnularCentralSeparation.pdf}{Stable annular winding lifts and separation over arbitrary central surface extensions}, companion manuscript.
+\bibitem{Centroid} \href{https://github.com/JA20261201/MATH/blob/d84d5bd689ad24a945c3a8e05d7876cd7d939c9b/publications/2027-01-01/geometry/CentroidStabilizerSeparation.pdf}{Centered stabilizer obstructions and exact nonfree separation over surface groups}, companion manuscript.
+\bibitem{Surface} \href{https://github.com/JA20261201/MATH/blob/caef079fed6af3be7856b1d206f51c4c9146326b/publications/2027-01-01/geometry/SurfaceComponentSeparation.pdf}{Surface component obstructions and flat versus ordinary separation under cofinal inflation}, companion manuscript.
+\bibitem{Good} \href{https://github.com/JA20261201/MATH/blob/6204fed2d466e969824d939f36cdbcae10fa1c7c/publications/2027-01-01/geometry/CohomologicalBoundariesForInflation.pdf}{Cohomological boundaries for inflation of section spaces and separation over free bases}, companion manuscript.
+\bibitem{Finite} \href{https://github.com/JA20261201/MATH/blob/0c1c3ef4d8abaf8781b71927c41684ef52a2f5a7/publications/2027-01-01/geometry/FiniteGroupSeparators.pdf}{When variable vector bundles cannot save rank: finite \(p\)-groups and separation of covers}, companion manuscript.
+\bibitem{BK} C.~Broto and N.~Kitchloo, Classifying spaces of Kac--Moody groups, \emph{Math. Z.} \textbf{240} (2002), 621--649, \href{https://math.jhu.edu/~nitu/papers/fulltext-2.pdf#page=26}{author's PDF}, Propositions 7.2 and 7.5; the Dwyer--Zabrodsky correspondence and centralizer evaluation.
+\bibitem{GU} J.~M. G\'omez and B.~Uribe, A decomposition of equivariant \(K\)-theory in twisted equivariant \(K\)-theories, \emph{Internat. J. Math.} \textbf{28} (2017), 1750016, \href{https://arxiv.org/abs/1604.01656}{arXiv:1604.01656}, Theorems 2.5 and 3.2.
+\bibitem{Lashof} R.~Lashof, Equivariant bundles over a single orbit type, \emph{Illinois J. Math.} \textbf{28} (1984), 34--42, \href{https://doi.org/10.1215/ijm/1256046151}{DOI 10.1215/ijm/1256046151}, Lemma 1.4, Proposition 1.6, Theorem 1.9.
+\bibitem{SerreLocal} J.-P. Serre, \emph{Local Fields}, translated by M.~J. Greenberg, Graduate Texts in Mathematics \textbf{67}, Springer, 1979, Chapter VII, \S7, pp.~118--120, especially Exercise 3, p.~120, \href{https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/Serre-Local.pdf#page=126}{scan}.
+\bibitem{Edmonds} A.~L. Edmonds, Embedding coverings in bundles, \emph{Canad. Math. Bull.} \textbf{42} (1999), 52--55, \href{https://doi.org/10.4153/CMB-1999-006-8}{DOI 10.4153/CMB-1999-006-8}, Theorem 1 and its proof, pp. 52--54, and Corollary 5.
+\bibitem{Marin} I.~Marin, Crystallographic groups and flat manifolds from complex reflection groups, \emph{Geom. Dedicata} \textbf{182} (2016), 233--247, \href{https://arxiv.org/abs/1509.06213}{arXiv:1509.06213}, \S2.2.
+\bibitem{FP} L.~Funar and P.~G. Pagotto, Braided surfaces and their characteristic maps, \emph{New York J. Math.} \textbf{29} (2023), 580--612, \href{https://nyjm.albany.edu/j/2023/29-24v.pdf}{journal version}. Journal Lemma 3.8 and Propositions 3.4--3.5 correspond to Lemma 3.2 and Propositions 3.2--3.3 of \href{https://arxiv.org/abs/2004.09174v2}{arXiv:2004.09174v2}.
+\bibitem{GGL} D.~L. Gon\c calves, J.~Guaschi and V.~C. Laass, Free cyclic actions on surfaces and the Borsuk--Ulam theorem, \emph{Acta Math. Sin. (Engl. Ser.)} \textbf{38} (2022), 1803--1822, \href{https://arxiv.org/abs/2204.02065v1}{arXiv:2204.02065v1}, Theorem 1.1 and \S5.
+\bibitem{SerreGS} J.-P. Serre, Sur la topologie des vari\'et\'es alg\'ebriques en caract\'eristique \(p\), \emph{Symposium internacional de topolog\'ia algebraica}, Mexico (1958), 24--53, \S20, Proposition 15.
+\bibitem{FN} E.~Fadell and L.~Neuwirth, Configuration spaces, \emph{Math. Scand.} \textbf{10} (1962), 111--118, \href{https://ncatlab.org/nlab/files/FadellNeuwirth-ConfigSpaces.pdf#page=8}{original scan}, Theorem 8, p. 118.
+\end{thebibliography}
+\end{document}
+

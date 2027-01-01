@@ -42,6 +42,7 @@ These are working manuscripts, not journal publications. Read the hypotheses in 
 | [中心扩张下的有限同调判据](geometry/FiniteHomologySeparation.pdf) | Finite homology criterion · [TeX](geometry/FiniteHomologySeparation.tex) | 10 | 奇素数、非平凡中心循环核自由作用及指定秩三商。可用整数矩阵或预定层的第二陈类判断。 |
 | [三变量同余与四轨道检验](geometry/ThreeVariableOrbitCriteria.pdf) | Three-variable orbit criteria · [TeX](geometry/ThreeVariableOrbitCriteria.tex) | 10 | 在前篇的中心循环核假设下，只需检验至多四个原始标签轨道，且三个不够。 |
 | [任意商秩下的交换子块判据](geometry/CommutatorBlockSeparation.pdf) | Commutator blocks · [TeX](geometry/CommutatorBlockSeparation.tex) | 12 | 允许每个素数。离散模型下适用于任意轨道数，有限高模型下对单轨道得到充要条件。 |
+| [混合定向与平坦分离](geometry/MixedInertiaSeparation.pdf) | Mixed inertia · [TeX](geometry/MixedInertiaSeparation.tex) | 15 | 非中心核也适用。普通稳定秩至多为基本秩的两倍，平坦秩与基本秩之比无界。 |
 | [不可定向曲面上的二元障碍](geometry/TorsionNormalLineSeparation.pdf) | Torsion normal lines · [TeX](geometry/TorsionNormalLineSeparation.tex) | 13 | 中心 2 群核下的稳定判据。两倍上界可达，增加平凡维度未必足够。 |
 | [任意有限 p 群核的稳定分离](geometry/ConstrainedBlockSeparation.pdf) | Constrained collision blocks (corrected §3) · [TeX](geometry/ConstrainedBlockSeparation.tex) | 14 | 在基本表示与周期条件满足后，行列式方程最多再需一个平凡维度。 |
 | [非中心交换核的标签分离](geometry/InertiaCharacterSeparation.pdf) | Inertia-character phases · [TeX](geometry/InertiaCharacterSeparation.tex) | 11 | 障碍须在特征稳定子对应的覆盖上检验。平坦与普通最小秩之比可以无界。 |
@@ -96,6 +97,7 @@ These are working manuscripts, not journal publications. Read the hypotheses in 
 | [权重二上同调中的联合检验](monodromy/fixed-weight-certificate-places.pdf) | Weight-two certificates · [TeX](monodromy/fixed-weight-certificate-places.tex) | 9 | 每个例子由同一代数对应从一个阿贝尔簇的二次上同调中选出；允许基域和系数域变化。 |
 | [符号环面上的两处判据](monodromy/sign-orbit-certificates.pdf) | Reciprocal sign orbits · [TeX](monodromy/sign-orbit-certificates.tex) | 10 | 指定权重二环面类中无四元符号关系时，有限证书存在便至多需要两处。六维例子达到上界。 |
 | [自乘积的完整有限位极点与四项缺陷](monodromy/complete-tate-pole-defects.pdf) | Complete finite pole defects · [TeX](monodromy/complete-tate-pole-defects.tex) | 8 | 在指定的好位互反假设下，同时记录整体半单性、圈类和坏位单值算子的缺陷。 |
+| [局部单值与根系识别](monodromy/principal-monodromy-markers.pdf) | Principal monodromy · [TeX](monodromy/principal-monodromy-markers.tex) | 11 | 局部二阶矩达到形式上界时可识别根系，不必预设群型。 |
 | [带标记根系的跨系数比较](monodromy/marked-root-independence.pdf) | Marked root comparison · [TeX](monodromy/marked-root-independence.tex) | 9 | 在所列群型条件下，复数上的表示群共轭，实际阿贝尔部分相容。允许任意多个 A₅ 因子。 |
 | [阿贝尔部分的有理性](monodromy/abelian-rationality.pdf) | Rationality of the abelian part · [TeX](monodromy/abelian-rationality.tex) | 8 | Böckle–Hui 猜想 2.14 的几乎单导出群情形，以及底域无 CM 子域等情形。 |
 | [高维 Artin 弱因子的重数判据](monodromy/artin-saturation.pdf) | Weak Artin divisors and permutation saturation · [TeX](monodromy/artin-saturation.tex) | 9 | 纯置换下，零权重数给出的维数上限已充分。带图自同构时须逐分量检验。 |
