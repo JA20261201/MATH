@@ -14,6 +14,8 @@
 
 ### 已复核 · Checked
 
+- [关联丛与半稳定丛的检测差异 / Universal subgroup detection for algebraic separation](publications/2027-01-01/geometry/AlgebraicBundleDetectorGaps.pdf)：对维数至少为 2 的固定光滑射影自由群作用模型，给出任意代数丛的检测充要条件。若不满足，可用行列式平凡、对每个极化都斜率半稳定的同一个丛见证失败。文中两族例子把关联丛的最少测试次数与一般代数丛作对比：从 q+1 次变为所有真子群都不够，或从 q+1 次变为 q²+q+1 次。这里比较的是子群数量，不是丛的秩。
+
 - [二步幂零群的联合检测与仿射关联 / Universal subgroup detection and affine incidence sets](publications/2027-01-01/geometry/ClassTwoDetectorIncidence.pdf)：对于幂零类至多为 2 的有限群及其忠实传递作用，给出了子群族检测每个给定表示的充要条件。构造中，奇素数域上有限组二次方程的解对应指定测试族中不可省略的非中心方向。代数结论针对指定关联丛；连续情形限定于有限 p 群、指定秩上限与充分高维模型。
 
 - [固定奇素数下的分离秩差异 / Orbit repair costs and fixed-prime gaps](publications/2027-01-01/geometry/FixedPrimeOrbitRepairGaps.pdf)：对文中两族足够高维的连通覆盖，固定奇素数 p 后，整体分离秩与各真子群分别选丛时所需最大秩的差仍可任意大。这个现象本身已有经典例子。文中求出二次相位扩张在指定低秩区间的精确修复代价，并展示某组子群能测准最小秩，却会漏掉某个给定表示的分离失败。
@@ -271,7 +273,7 @@
 
 ### 复核中 · In review
 
-- 仿射作用与一般代数丛：正在整理不限制真子群阶数时的检测族分类，另行核查关联丛判据能否延伸到一般代数丛。
+- 固定曲线上的检测：核查同一对标签在某一点始终碰撞的判据、一般反例的有界性及高维情形的差异。
 
 - 数域上的表示比较：正检验带标记的 Hodge 条件能否从各构件的系数下降推进到群的局部内型，并区分局部判据和整体拼接所需的额外条件。
 

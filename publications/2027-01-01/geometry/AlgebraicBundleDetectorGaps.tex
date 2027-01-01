@@ -1,0 +1,762 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Cl}{\operatorname{cl}}
+\newcommand{\Irr}{\operatorname{Irr}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\soc}{\operatorname{soc}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\title{Universal subgroup detection for algebraic separation:\\
+the gap between representation bundles and semistable bundles}
+\author{}
+\date{January 1, 2027\\\small AI-generated mathematical manuscript; independently AI-checked, not human peer-reviewed}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let \(T\to Y\) be a connected smooth projective complex torsor under a finite group \(G\), and let \(\Lambda\) be a finite \(G\)-set. A family of proper subgroups detects separation in a class of vector bundles if, for every one fixed bundle on \(Y\) in that class, algebraic separation of the full label set on all the corresponding covers implies separation on \(Y\). For arbitrary algebraic bundles we give an exact criterion in terms of containments of pair-difference subspaces of the complex regular representation. Every failure of this criterion is realized on the \emph{original} torsor in dimension at least two by a determinant-trivial bundle which is slope-semistable for every polarization. On the other hand, for associated bundles, bundles with nef dual, and slope-zero semistable bundles on curves, the detector problem reduces to equivariant injections into representations. For \(G=B\rtimes S\) with \(B\) finite abelian and \(\Lambda=G/S\), we determine these representation detectors and their absolute minimum cardinalities, without restrictions on the orders or types of test subgroups. When \(B\) is elementary abelian, arbitrary-bundle detection instead becomes the ordinary module-covering problem for the \emph{entire} module by proper submodules, not merely its simple directions. A family of solvable groups with faithful nonregular transitive labels, using only the primes \(2,3\), gives the two sharp comparisons \(q+1\) versus no proper detector family at all, and \(q+1\) versus \(q^2+q+1\), with \(q\) unbounded. The group, the label set and the torsor are unchanged in each comparison. The new conclusions concern detector families and their algebraic realization, not ordinary continuous separation or the classical module-covering number itself.
+\end{abstract}
+\noindent\textbf{2020 Mathematics Subject Classification.} 14E20, 14F06, 20C15, 20D25, 16D60.\\
+\textbf{Keywords.} Finite covers; separating bundles; subgroup detection; semistable bundles; evaluation kernels; affine groups; module coverings.
+
+\section{The problem and the two detection properties}
+
+Throughout, \(G\) is finite, \(T\) is a connected smooth projective variety over \(\C\) with a free left action of \(G\), and \(p:T\to Y=T/G\) is its quotient torsor. Let \(\Lambda\) be a finite left \(G\)-set, with at least two elements. Write \(X=(T\times\Lambda)/G\). By an algebraic separator in a specified vector bundle \(E\to Y\) we mean an algebraic map \(X\to E\) over \(Y\) that is injective on every geometric fiber. In particular, the connected cover associated with transitive labels \(\Lambda=G/S\) is \(X=T/S\).
+
+For a subgroup \(H\le G\) put \(Y_H=T/H\) and \(X_H=X\times_Y Y_H\). The latter is \((T\times\Lambda)/H\); its labels are \emph{all} of \(\Lambda|_H\), including every actual orbit. Denote the pullback of \(E\) by \(E_H\). A family \(\HH\) of proper subgroups is a detector for a given class of bundles if, for every one fixed \(E\) in that class,
+\begin{equation}
+ \left(\, X_H\longrightarrow E_H
+       \text{ a separator over }Y_H\text{ for every }H\in\HH\,\right)
+       \quad\Longrightarrow\quad
+       X\longrightarrow E\text{ a separator over }Y.
+ \label{eq:algdetect}
+\end{equation}
+The local maps may be chosen independently, but the root bundle is the same, not merely its rank. Conjugating a subgroup gives an isomorphic pullback problem by the \(G\)-action on \(T\) and the labels, so replacing the family by its conjugacy saturation does not affect the implication. No claim of equality between independently minimized ranks, or of gluing the chosen local separating maps themselves, is meant.
+
+An associated algebraic bundle is \(E_V=(T\times V)/G\) for a finite-dimensional complex representation \(V\). Since \(T\) is connected projective, maps \(T\to V\) are constant. Thus the detection property for all associated bundles, on any one of these torsors, is precisely the following implication for every \(V\):
+\begin{equation}
+ \left(\,\Lambda|_H\hookrightarrow V|_H
+    \text{ equivariantly for every } H\in\HH\,\right)
+       \quad\Longrightarrow\quad
+       \Lambda\hookrightarrow V\text{ equivariantly}.
+ \label{eq:repdetect}
+\end{equation}
+We call this \emph{representation detection}. In our earlier work \cite{ClassTwo} we gave subgroup criteria for this property, in particular for core-free stabilizers in groups of nilpotency class at most two. The pointwise-stabilizer formalism and equivariant orbit configurations themselves are classical; see Balodi--Palcoux \cite{BP}, Hill \cite{Hill}, and, for the related but distinct problem of detecting the transfer systems of representation-universes, Rubin \cite[Section~4.1, for Steiner operads]{Rubin}. We will recall the support test needed for \eqref{eq:repdetect} and make no priority claim for the orbit formalism.
+
+The two detection properties are genuinely different. The distinction arises from the evaluation on \(T\) of a section of an arbitrary pulled-back bundle. This evaluation can have a nonzero kernel at some points even when the bundle is semistable of slope zero and determinant trivial. A group representation, by contrast, has constant values upstairs, so a nonzero difference remains nonzero at every point.
+
+We prove the precise arbitrary-bundle criterion in Section~\ref{sec:general}, including a construction on every fixed torsor of dimension at least two. Section~\ref{sec:boundary} gives the curve statement and positivity boundaries. For split affine actions \(G=B\rtimes S\), \(\Lambda=G/S\), Section~\ref{sec:associated} determines the representation detector families for arbitrary finite abelian \(B\), and then their exact minimum cardinalities. Section~\ref{sec:affinealg} computes the arbitrary-bundle criterion when \(B\) is elementary abelian, even when the action of \(S\) on \(B\) is not semisimple. The algebraic minimum then agrees with an ordinary module-covering number, whose computation we explicitly attribute to Chen--Swartz--Werner \cite[Theorem~1.5 and its proof]{CSW}. Section~\ref{sec:examples} proves the two large gaps asserted in the abstract. Every geometric example uses this same cover and these actual full label sets on all subgroups.
+
+\section{A universal criterion for arbitrary algebraic bundles}
+\label{sec:general}
+
+\subsection{Pair-difference subspaces}
+
+For a finite-dimensional complex \(G\)-module \(W\) and distinct labels \(a,b\in\Lambda\), define
+\begin{equation}
+ D_H(a,b;W)=
+ \left\{u(a)-u(b):u\in\Hom_H(\C[\Lambda],W)\right\}
+ \ \subseteq W.
+ \label{eq:diff}
+\end{equation}
+Here a linear map from the permutation module is identified with its function on the labels. If \(A=H_a\) and \(B=H_b\) are the actual stabilizers, then
+\begin{equation}
+ D_H(a,b;W)=
+ \begin{cases}
+   W^A+W^B,&a,b\text{ in distinct }H\text{-orbits},\\
+   (1-h)W^A,&b=ha,\ h\in H.
+ \end{cases}
+ \label{eq:diff-formula}
+\end{equation}
+Indeed, one chooses a vector fixed by the stabilizer for each orbit seed, independently across orbits, and the other values on that orbit are its translates. Let \(R=\C[G]\) be the left regular module. In this module these subspaces are right ideals or their sums, using \(R^A=e_A R\), where \(e_A=|A|^{-1}\sum_{a\in A}a\).
+
+Direct sums and intertwiners respect \eqref{eq:diff}. In particular, all containments of these subspaces (even after left \(G\)-translation) which hold in \(R\) hold in every finite-dimensional \(G\)-representation \(W\): such a representation is a direct summand of a finite direct sum of regular modules. One can apply the \(G\)-equivariant projection to each containment on that sum. Its image on the difference subspace equals the corresponding subspace of \(W\).
+
+Consider the following finite-group condition:
+\begin{equation}
+ \begin{gathered}
+ \text{For every }a\ne b\text{ in }\Lambda,\text{ there exist }
+       H\in\HH,\ c\ne d\text{ in }\Lambda,\ k\in G\\
+ \text{such that}\qquad
+      D_H(c,d;R)\ \subseteq\ kD_G(a,b;R).
+ \end{gathered}
+ \tag{D}
+ \label{eq:algcriterion}
+\end{equation}
+Equivalently one can use the conjugacy saturation of \(\HH\) and omit \(k\), since the corresponding conjugate pair gives the translated difference space. It suffices to make the test for one pair in every \(G\)-orbit of ordered pairs. The translation, or the saturation, is essential to the formulation with a general family.
+
+\begin{theorem}[Arbitrary bundles on a fixed torsor]
+\label{thm:alg}
+For every connected smooth projective complex free \(G\)-torsor \(T\) of dimension at least two, and any nonempty family \(\HH\) of proper subgroups, the following are equivalent:
+\begin{enumerate}
+ \item \(\HH\) detects separators for all algebraic vector bundles \(E\) on \(Y=T/G\).
+ \item \(\HH\) detects separators for all determinant-trivial vector bundles \(E\) on \(Y\) that are slope-semistable with respect to every polarization (of slope zero).
+ \item Condition\/ \eqref{eq:algcriterion} holds.
+\end{enumerate}
+The criterion is sufficient in all dimensions. Necessity for unrestricted bundles, including determinant-trivial ones, on suitable projective curves is proved in Theorem~\ref{thm:curves} below. No change of \(T\) is required for the dimension-at-least-two assertion.
+\end{theorem}
+
+\begin{proof}[Sufficiency]
+Put \(F=p^*E\), with its actual \(G\)-linearization, and \(W=H^0(T,F)\), a finite-dimensional \(G\)-module. Descent identifies maps \(X_H\to E_H\) with maps \(\Lambda\to W\) equivariant under \(H\). Such a map separates if and only if every one of its difference sections in \eqref{eq:diff} is nowhere zero on \(T\).
+
+For a global pair \(a\ne b\) consider the locus of parameters \(u\in\Hom_G(\C[\Lambda],W)\) for which the section \(u(a)-u(b)\) vanishes at some point of \(T\). This locus is Zariski closed: the zero incidence is closed in the parameter space times \(T\), and projection is proper. Thus parameters separating this one pair comprise a Zariski open subset.
+
+Assume all the local separators exist. For given \(a\ne b\), use \eqref{eq:algcriterion}, valid also in \(W\), and take the difference of the indicated local separator on \(c,d\). This is a nowhere zero section and lies in \(kD_G(a,b;W)\). There exists a global parameter whose difference on \(a,b\) is its translate by \(k^{-1}\), which is nowhere zero since \(G\) acts on the base and linearly on the fibers. Hence the open set for \(a,b\) is nonempty. Finitely many nonempty Zariski open subsets of the affine parameter space have nonempty intersection. One parameter separates all pairs, proving (1). Implication (1) to (2) is immediate.
+\end{proof}
+
+The remainder of the proof constructs a bundle witnessing every failure of \eqref{eq:algcriterion}. We first make a common choice of local data.
+
+\begin{lemma}[A finite collection of difference vectors]
+\label{lem:diffchoice}
+If \eqref{eq:algcriterion} fails and \(\HH\ne\varnothing\), there are a proper nonzero subspace \(L=D_G(a,b;R)\) for some \(a\ne b\), and maps \(u_H\in\Hom_H(\C[\Lambda],R)\), for every \(H\in\HH\), whose differences on any two distinct labels lie outside every \(kL\), \(k\in G\).
+\end{lemma}
+\begin{proof}
+Choose a failing pair. Its difference image \(L\) is nonzero: the regular representation admits an injection of any finite \(G\)-set, using as the seed for an orbit a sum of regular basis elements over its stabilizer and choosing distinct positive norms across the orbits. Since \(\HH\ne\varnothing\) and there are at least two labels, \(L\ne R\), otherwise there would be a containment in \eqref{eq:algcriterion}. By failure of the condition, for each \(H,c,d,k\) the subspace \(D_H(c,d;R)\) is not contained in \(kL\). The inverse images of all \(kL\) under all the local difference maps are therefore a finite collection of proper linear subspaces of \(\Hom_H(\C[\Lambda],R)\). Choose \(u_H\) outside their union. There are only finitely many distinct subgroups and pairs.
+\end{proof}
+
+\subsection{A semistable realization of the evaluation kernels}
+
+\begin{proof}[Necessity in Theorem~\ref{thm:alg}]
+Take \(L,u_H\) as in Lemma~\ref{lem:diffchoice}. Set \(d=\dim T\ge2\), choose an even integer \(N>d\), and write
+\[
+ V=R^{\oplus N},\quad L'=L^{\oplus N},\quad
+ v=\dim_\C V,\quad l=\dim_\C L',\quad U=\C^l .
+\]
+The representation on \(U\) is trivial. Regard each \(u_H\) as taking values in the first summand of \(V\); let \(\Delta\) be the finite nonempty set of all their distinct-label difference vectors. These lie outside every \(kL'\). Also \(v-l>d\) and \(\det(V)\) is a trivial \(G\)-character, since the regular representation is a permutation representation and \(N\) is even.
+
+Fix \(t_0\in T\) and its image \(y_0\in Y\). Take a sufficiently high very ample line bundle \(B_0\) on \(Y\) and write \(A=p^*B_0\), which may also be taken very ample. There are two sections \(f_0,g_0\) of \(B_0\) vanishing at \(y_0\) that form a regular sequence. Indeed the very ample linear system with this assigned point has no other basepoint. After choosing its nonzero first section, one chooses the second to avoid every divisor component of the first (each has a point other than \(y_0\) since \(d\ge2\)). On smooth \(Y\) this gives a nonempty pure codimension-two complete intersection. Pull them back to \(f,g\) on \(T\), and denote their common zero scheme by \(Z\). It contains the orbit \(Gt_0\). The pullback preserves the regular sequence since \(p\) is \'{e}tale.
+
+The following is the actual Koszul resolution, with its pullback \(G\)-linearizations:
+\begin{equation}
+ 0\longrightarrow A^{-2}\otimes U
+ \xrightarrow{\,(-g,f)\,} (A^{-1}\otimes U)^{\oplus2}
+ \longrightarrow I_Z\otimes U\longrightarrow0 .
+ \label{eq:koszul}
+\end{equation}
+We will push it out along an equivariant morphism
+\[
+       \beta:A^{-2}\otimes U\longrightarrow \OO_T\otimes V
+\]
+satisfying
+\begin{equation}
+ \begin{split}
+   &\im\beta(t_0)=L',\\
+   &\beta(t)\text{ injective, and }\im\beta(t)\cap\C d'=0
+       \quad\text{for every }t\in Z,\ d'\in\Delta .
+ \end{split}
+ \label{eq:beta}
+\end{equation}
+Here the image is regarded as a subspace of the fixed \(V\)-fiber.
+
+We give the simultaneous choice of this \(\beta\) explicitly. Prescribe one full-column-rank value with image \(L'\) at \(t_0\), and prescribe its \(G\)-translates at the other points of the free orbit. These values already avoid the lines \(\C d'\). Let \(\mathcal P\) be the affine space of all equivariant morphisms with these prescribed values. It is nonempty, and for each point \(t\notin Gt_0\) its evaluation at \(t\) is surjective onto
+\(\Hom((A^{-2}\otimes U)_t,V)\). To see this, sufficiently high powers of a very ample bundle interpolate arbitrary values at any list of at most \(2|G|\) distinct points: for a selected point take products of hyperplanes through each other point but not the selected point, and fill the degree by a linear form nonzero there. Choose the power in \(B_0\), and hence in \(A^{2}\), large enough for that interpolation. Prescribe compatible matrix values on the two disjoint free orbits \(Gt_0,Gt\), interpolate, and average over \(G\), which retains all prescribed values. This proves the evaluation assertions for the \emph{one} parameter space \(\mathcal P\).
+
+For each \(d'\in\Delta\), the condition that the matrix \(\beta(t)\) followed by \(V\to V/\C d'\) drops column rank is determinantal of codimension
+\[
+       (v-1)-l+1=v-l>d .
+\]
+Full rank in the quotient is precisely injectivity together with the avoidance of the line. Over \(T\setminus Gt_0\) the evaluation surjectivity gives this same codimension in the parameter fibers. Thus the bad incidence in \(\mathcal P\times(T\setminus Gt_0)\) has dimension less than \(\dim\mathcal P\), using \(\dim T=d\). Its image has proper closure in \(\mathcal P\). Avoid the finitely many such closures. This gives simultaneous avoidance at every point outside \(Gt_0\), and avoidance on \(Gt_0\) was prescribed. In particular, \eqref{eq:beta} holds on the entire \(Z\).
+
+Now take the bundle cokernel
+\begin{equation}
+ F=\operatorname{coker}\left[
+ A^{-2}\otimes U
+ \xrightarrow{\,((-g,f),\beta)\,}
+ (A^{-1}\otimes U)^{\oplus2}\oplus(\OO_T\otimes V)
+ \right].
+ \label{eq:coker}
+\end{equation}
+The matrix has full column rank at all points: outside \(Z\) one of its first two scalar entries is nonzero, and on \(Z\) use \eqref{eq:beta}. Hence \(F\) is locally free of rank \(v+l\), with a genuine \(G\)-linearization. This is the simple complete-intersection instance of the classical ideal-sheaf extension construction (compare Arrondo \cite[Section~1, equations~(1)--(2) and Theorem~1]{Arrondo}); our use is to prescribe both the forbidden and the surviving difference data. Exactness of \eqref{eq:koszul} gives
+\begin{equation}
+ 0\longrightarrow \OO_T\otimes V\longrightarrow F
+       \longrightarrow I_Z\otimes U\longrightarrow0.
+ \label{eq:extension}
+\end{equation}
+Since \(T\) is connected projective and \(Z\ne\varnothing\),
+\(H^0(T,I_Z)=0\). Consequently
+\[
+     H^0(T,F)=V
+\]
+as \(G\)-modules. The first map in \eqref{eq:extension} is injective as a sheaf map, but on some fibers it has a kernel. Indeed, directly in the fiber of \eqref{eq:coker}, the kernel of evaluation on \(V\) is zero outside \(Z\) and is \(\im\beta(t)\) at \(t\in Z\). At \(t_0\) this is exactly \(L'\).
+
+Each \(u_H\), as a tuple of global sections of \(F\), separates the full label set at every point of \(T\): outside \(Z\) evaluation is injective, and on \(Z\) every difference in \(\Delta\) avoids its kernel. In contrast, the difference on the chosen global pair of \emph{any} \(G\)-equivariant tuple lies in \(D_G(a,b;V)=L'\), hence vanishes at \(t_0\). Descend \(F\) along the free action to \(E\) on \(Y\). We have actual algebraic separators for every specified pullback \(E_H\), while \(E\) has no separator on the root. All these claims concern this same \(E\).
+
+The determinant from \eqref{eq:coker} is equivariantly trivial: the powers of \(A\) cancel in the determinant line and \(\det V=1\) as a \(G\)-character. Thus \(\det E\simeq\OO_Y\). The two torsion-free sheaves on the ends of \eqref{eq:extension} are slope-semistable of slope zero for every polarization on \(T\). Indeed \(I_Z\otimes U\) has rank \(l\) and first Chern class zero, since the quotient from the trivial \(U\)-bundle is supported in codimension two. Every subsheaf of a trivial bundle has nonpositive degree: take the double dual of its top exterior power and a nonzero determinant coordinate in the trivial exterior power. The same degree bound applies to subsheaves of \(I_Z\otimes U\). An extension of equal-slope semistable torsion-free sheaves is semistable, by applying these bounds to the intersection and image of a subsheaf in the exact sequence. Pulling back any destabilizing subsheaf on \(Y\) would contradict this on \(T\), the degrees for the pulled-back polarization being multiplied by \(|G|\). Thus \(E\) is slope-semistable for every polarization on \(Y\).
+
+In particular this is a slope-zero semistable realization of the failed detector on the original torsor. It is not an assertion of stability: the proper first subsheaf of \eqref{eq:extension} descends at the same slope. Further, with \(a_0=c_1(A)\), \eqref{eq:coker} gives
+\[
+ c(F)=(1-a_0)^{2l}(1-2a_0)^{-l},
+ \qquad c_2(F)=l[Z].
+\]
+The latter class has positive intersection with the \((d-2)\)-fold power of any ample class. Thus it is not a numerically flat example. This proves necessity, and finishes Theorem~\ref{thm:alg}.
+\end{proof}
+
+Only standard vector-bundle constructions have been used in this proof; the new assertion is the exact relation between the group-algebra containments and the global evaluation failure with all of the required local maps on the fixed \(T\).
+
+There is no implication here of an ordinary continuous obstruction. In fact the constructed rank \(v+l\) exceeds \(d\). At this rank any finite smooth cover over a real \(2d\)-dimensional manifold admits a smooth separator into the given complex bundle by general position: choose finitely many smooth parameter sections of the pulled-back bundle supported in individual sheets over evenly covered charts, so difference evaluation at each ordered distinct-sheet pair is surjective onto the common bundle fiber. Generic parameters give a transverse difference section on the distinct-sheet pair cover. Real codimension \(2(v+l)>2d\) excludes zeros. Our failed separation is specifically algebraic.
+
+\section{Curves and section-evaluation rigidity}
+\label{sec:boundary}
+
+In dimension one the general-bundle criterion still gives sharp obstructions, but not necessarily with semistability. The following construction can use one fixed sufficiently high degree complete-intersection curve, independently of the failing test family.
+
+\begin{theorem}[Unrestricted algebraic bundles on curves]
+\label{thm:curves}
+Let \(p:T\to Y\) be a connected smooth projective free \(G\)-curve. Suppose there is an orbit \(D=\sum_{k\in G}kt_0\) such that \(h^0(T,\OO_T(D))=1\). Then condition~\eqref{eq:algcriterion} is equivalent to the detector property for arbitrary algebraic bundles on \(Y\), also with the determinant-trivial requirement. For every finite \(G\) there exist such free \(G\)-curves, with the displayed equality holding for every orbit \(D\).
+\end{theorem}
+\begin{proof}
+Sufficiency has already been proved. For failure, take \(L\subseteq R\) and the tuples \(u_H\) from Lemma~\ref{lem:diffchoice}. Make the inverse elementary transformation of the trivial \(R\)-bundle on \(T\) along the orbit \(D\), with allowed residue subspace \(kL\) at \(kt_0\):
+\[
+ F=\left\{
+ s\in\OO_T(D)\otimes R:
+ s\text{ has pole class at }kt_0
+     \text{ in }(\OO_T(D)/\OO_T)_{kt_0}\otimes kL
+              \ \text{for all }k
+       \right\}.
+\]
+This is the usual inverse elementary transformation along the points, as in the elementary-transform formalism of Maruyama \cite[pp.~1--2, equation~(0.1) and its inverse]{Maruyama}. In a local coordinate \(z\) at \(kt_0\), splitting \(R=kL\oplus W_k\), its local lattice is
+\(z^{-1}\OO_T\otimes kL\oplus\OO_T\otimes W_k\); this describes a locally free \(G\)-linearized sheaf, independent of the choice of complement. The trivial \(R\)-bundle maps into it, with evaluation kernel \(kL\) on the regular constant sections at \(kt_0\) and zero elsewhere. The assumption \(h^0(\OO_T(D))=1\) implies \(H^0(F)=R\), because \(F\) lies between \(\OO_T\otimes R\) and \(\OO_T(D)\otimes R\). Thus the same local tuples \(u_H\) give separators after descent, while the global pair difference \(L\) vanishes at \(t_0\) in every \(G\)-equivariant tuple.
+
+Write \(E=F/G\). Since \(\det F\) has positive degree \(\dim L\cdot\deg D\), its inverse has no global sections. Replacing \(E\) by \(E\oplus\det(E)^{-1}\) preserves exactly the section space upstairs and the difference-zero conditions, and makes the determinant trivial. This need not be a semistable bundle.
+
+For existence of the curves, use the classical Godeaux--Serre construction of free smooth projective complete intersections for a finite group, as described explicitly by Totaro \cite[Section~5, p.~15 of the author version]{Totaro}. Take sufficiently many copies of a regular representation so that the locus of points of projective space with nontrivial stabilizer has codimension greater than one. Embed the quotient projective variety by a sufficiently high power of an ample line bundle. A general linear section of dimension one lies in the free, smooth locus, and pulls back to a smooth complete-intersection curve in projective space. The curve is connected, and the defining degrees can be taken as high as necessary (use higher powers of the ample bundle before taking linear sections). Adjunction gives
+\[
+             K_T=\OO_T(a_0),\qquad a_0\ge |G|-1
+\]
+for sufficiently high degrees. For the \(|G|\) distinct points in any orbit \(D\), products of separating hyperplanes of total degree \(|G|-1\), filled to degree \(a_0\) by a linear form nonzero at each selected point, interpolate arbitrary values of \(K_T\) on \(D\). Hence \(h^0(K_T(-D))=g(T)-|G|\). Riemann--Roch gives \(h^0(\OO_T(D))=1\), as required.
+\end{proof}
+
+Theorem~\ref{thm:curves} does not assert necessity for unrestricted bundles on an arbitrary fixed low-genus curve. The high-degree condition is an elementary sufficient condition for the needed evaluation control. It is not automatic for a free torsor: Landesman--Litt \cite[Theorem~1.2 and Remark~1.3]{Prill} construct degree \(36\) connected \'{e}tale covers of every genus-two curve for which every fiber moves in a pencil. A Galois closure is still finite \'{e}tale and has this same property, by pullback of sections of the fiber divisors. Thus some free projective \(G\)-curves have \(h^0(\OO_T(D))\ge2\) for every orbit \(D\). This is a limitation of the inverse-elementary-transform argument, not a counterexample to the pair-difference criterion itself. We next give a positive result that applies to every free projective curve, without such a condition.
+
+\begin{proposition}[Evaluation-rigid classes]
+\label{prop:rigid}
+Let \(T\to Y\) be any of our torsors and \(\HH\) a nonempty family. For each of the following classes of bundles the universal detector property is exactly the representation detector property \eqref{eq:repdetect}.
+\begin{enumerate}
+ \item Associated finite-representation bundles.
+ \item Bundles \(E\) with nef dual \(E^\vee\), in particular numerically flat bundles.
+ \item Slope-polystable bundles of slope zero on a polarized \(Y\).
+ \item If \(\dim Y=1\), slope-semistable bundles of degree zero.
+\end{enumerate}
+In each case restricting to determinant-trivial bundles does not change the universal detector families.
+\end{proposition}
+
+\begin{proof}
+The common sufficient mechanism is \emph{injectivity at every point} of evaluation of global sections of \(F=p^*E\):
+\begin{equation}
+               H^0(T,F)\longrightarrow F_t,\qquad t\in T .
+ \label{eq:evaluation}
+\end{equation}
+Indeed, if \eqref{eq:evaluation} is injective then any nonzero difference section is nowhere zero. By descent as in Section~\ref{sec:general}, separation on every specified subgroup and globally is exactly equivariant injection into the \(G\)-representation \(H^0(T,F)\). For an associated bundle \(F\) is the trivial bundle, so \eqref{eq:evaluation} holds.
+
+For the nef-dual case, recall the classical proposition of Demailly--Peternell--Schneider \cite[Proposition~1.16]{DPS}: a nonzero section of the dual of a nef bundle on a connected compact complex manifold is nowhere zero. It applies to \(F\) since \(F^\vee\) is the pullback of the nef dual. One can also see the required implication by restricting in the projective setting to a smooth complete-intersection curve through a zero and a point where the section is nonzero; saturation would give a positive-degree subline on that curve, whose dual is a negative-degree quotient of the nef dual, a contradiction. Thus \eqref{eq:evaluation} holds. Numerically flat bundles are a special case. The usual numerical-flat filtration and vanishing of real Chern classes are in \cite[Theorem~1.18 and Corollary~1.19]{DPS}; they accord with the obstruction \(c_2(F)=l[Z]\) in the preceding section.
+
+If \(Y\) is a curve and \(E\) is degree-zero semistable, then \(F\) is degree-zero semistable. Otherwise its canonical maximal destabilizing subbundle is \(G\)-equivariant, by uniqueness of the Harder--Narasimhan filtration \cite[Proposition~1.3.4 and Lemma~1.3.7]{HN}. Descending that subbundle contradicts semistability of \(E\), because the degrees scale by the degree of the torsor. A nonzero section of \(F\) cannot have a zero: saturation of its image gives a line \(\OO_T(D_s)\) with \(D_s\) effective and of positive degree if the section has a zero. This contradicts degree-zero semistability (or degree zero itself in rank one). This proves \eqref{eq:evaluation} for the curve class.
+
+To see the polystable assertion, first suppose \(E\) is slope-\emph{stable} of slope zero. If \(H^0(T,F)\ne0\), the sheaf image of evaluation is an equivariant torsion-free subsheaf with nonnegative degree since it is generically generated by global sections. Its descent cannot have smaller positive rank than \(E\) by stability. Thus it has full rank. Choose \(\rk E\) sections independent at the generic point; their determinant is a nonzero section of \(\det F\), a line bundle of degree zero for the pulled-back polarization. The zero divisor of such a section must be empty, since any nonzero effective divisor has positive ample intersection. Therefore the sections are a global trivialization of \(F\), so \eqref{eq:evaluation} holds. Triviality of \(F\) also shows that \(E\) is associated to a finite representation: in this trivialization the \(G\)-linearization has matrix coefficients constant on \(T\). This representation is irreducible by stability. If \(H^0(T,F)=0\), evaluation is vacuously injective. Applying this to each stable summand proves the assertion for polystable bundles of slope zero.
+
+Conversely all associated bundles belong to each of the relevant classes. They become trivial on the finite \'{e}tale cover, so their duals are nef and the bundle is of slope zero and semistable. For polystability, an associated bundle of an irreducible representation is stable. In fact any saturated equal-slope subsheaf of smaller rank would pull back to a saturated subsheaf of the trivial bundle with determinant of degree zero. The nonzero coordinates of its determinant into the trivial top exterior power are nowhere vanishing sections of the dual determinant line, which consequently is trivial; all coordinates are then constant. It follows that its Pl\"ucker subspace is a constant subspace at the generic point of \(T\). The pulled-back quotient is torsion-free, so saturation makes this subsheaf precisely the corresponding constant subbundle. Equivariance would give a proper invariant subspace of the irreducible representation, which is impossible. In the determinant argument for a torsion-free subsheaf we use the double dual of its top exterior power, a line on the smooth \(T\), and the determinant map extends across codimension two. Direct sums now give polystability.
+
+Finally the determinant-one restriction in the associated class is immaterial. For a finite group \(V\) can be made unitary, and \(V^\vee\) is equivariantly anti-linearly isomorphic to \(V\). They have the same pointwise stabilizers of invariant subspaces. The direct sum \(V\oplus V^\vee\) has these same pointwise stabilizers and the same pattern of zero or nonzero invariant subspaces; thus the existence of injections of any restricted finite label set is unchanged (choose orbit representatives with exact stabilizer and distinct norms). The sum has determinant one. Hence every failure of representation detection has a determinant-one witness within every one of the listed classes.
+\end{proof}
+
+This rigidity is a property of the evaluation map, not an assertion that every nef-dual or semistable bundle itself comes from a finite representation. On a curve the degree-zero semistable class enjoys it, whereas in higher dimension our construction shows that even determinant-one semistability for all polarizations does not suffice.
+
+We have taken nonempty families and at least two labels in the general statements to avoid irrelevant degeneracies. One or zero labels impose no condition. For nontrivial transitive labels the empty family never detects, even in the trivial one-dimensional representation. For arbitrary labels the empty family fails the general algebraic detector property on any positive-dimensional projective \(Y\): a bundle \(B\oplus B^{-1}\) with \(B\) ample has only sections of the positive line upstairs, each nonzero section of that line vanishing somewhere. If all labels are fixed and a semistable degree-zero counterexample for the empty family in dimension at least two is wanted, one can take a stable bundle of rank at least \(\max(2,\dim Y)\) and determinant \(\OO_Y\), using the classical existence result \cite[Theorem~0.4]{Maruyama}. It has no nonzero global sections on \(Y\). None of these empty-family cases is needed for the substantial comparisons below.
+
+\section{Representation detection for split abelian kernels}
+\label{sec:associated}
+
+We turn to a group-theoretic computation of the representation detector families, which applies by Proposition~\ref{prop:rigid} to their algebraic classes. The general support criterion is as in \cite{ClassTwo}; we recall it for clarity and then give the abelian-kernel analysis.
+
+\subsection{The support witness criterion}
+
+Let \(\Lambda=G/S\) with \(S<G\). For any representation \(W\) and \(A\le G\), put
+\[
+       \Cl_W(A)=\{g\in G:g\text{ fixes every vector of }W^A\}.
+\]
+This is the pointwise stabilizer of the fixed space and contains \(A\). A vector of exact stabilizer \(A\) exists in \(W^A\) if and only if \(\Cl_W(A)=A\). Indeed for each \(g\) outside this closure the subspace fixed by \(g\) in \(W^A\) is proper, and a finite union of such proper subspaces cannot cover \(W^A\). In particular \(G/S\) embeds in \(W\) equivariantly exactly when \(\Cl_W(S)=S\). This is the standard fixed-space argument (see \cite[Definition~3.5 and Lemma~3.7]{BP}).
+
+Call \(K>S\) an atom if there is no strict intermediate subgroup. For each atom define the \(G\)-module
+\begin{equation}
+ W_K=\bigoplus_{\substack{U\in\Irr(G)\\ U^S=U^K}} U,
+ \label{eq:WK}
+\end{equation}
+one representative per indicated isomorphism class. The trivial representation belongs to this sum. Every \(W_K\) fails globally, and every representation failing globally has its irreducible support within that of some \(W_K\): indeed choose an atom \(K\le\Cl_W(S)\), so \(W^S=W^K\). Hence representation detection is equivalent to the following test:
+\begin{equation}
+ \text{For every atom }K>S,\text{ some }H\in\HH
+       \text{ fails to admit }\Lambda|_H\hookrightarrow W_K|_H .
+ \label{eq:atom}
+\end{equation}
+To justify the sufficiency of just these witnesses, the existence of an orbit embedding depends only on exact stabilizer existence, and is preserved when the irreducible support is enlarged, since fixed-space closures can only become smaller. A collection of orbit embeddings can be chosen with different norms to keep distinct orbits apart. For \(W_K\) every invariant space is nonzero because it contains the trivial module (for arbitrary \(W\), if several labels are \(H\)-fixed one also needs \(W^H\ne0\)). Thus whenever \(\Lambda|_H\) embeds in a candidate failing \(W\), it also embeds in the corresponding \(W_K\). In terms of all its actual orbit representatives \(gS\), the witness \(W_K\) fails on \(H\) precisely if
+\[
+       H\cap\Cl_{W_K}(H\cap gSg^{-1})
+          > H\cap gSg^{-1}
+\]
+for at least one orbit. The direct sum \(W_K\oplus W_K^\vee\) gives the same tests with determinant one, by the dual observation above. This avoids any need to presume that taking one copy of each allowed irreducible has determinant one.
+
+\subsection{The exact fixed-space closure}
+
+Let now \(B\ne0\) be any finite abelian group, written additively, on which the finite group \(S\) acts, and let
+\begin{equation}
+          G=B\rtimes S,\qquad \Lambda=G/S\simeq B .
+ \label{eq:split}
+\end{equation}
+The action is the affine action of \(G\) on \(B\); it is faithful exactly when \(S\) acts faithfully on \(B\), since an element fixing \(0\) lies in \(S\) and then fixes all points exactly when it acts trivially on \(B\). A nontrivial faithful \(S\) gives a nonregular transitive action. We view \(B\) and its subgroups invariant under \(S\) as finite \(\Z[S]\)-modules.
+
+Every intermediate subgroup containing \(S\) is \(L\rtimes S\) for an \(S\)-submodule \(L\le B\), by extracting the translation part using the contained complement. Accordingly the atoms are \(K=L\rtimes S\) for the simple nonzero submodules \(L\le B\). Such a simple module is elementary abelian for some prime (its primary component and then its elements killed by that prime are invariant), and is normal in \(G\).
+
+For \(A\le S\) define
+\begin{equation}
+        J_A(B)=\bigcap_{s\in S\setminus A}(s-1)B ,
+        \qquad J_S(B)=B .
+ \label{eq:JA}
+\end{equation}
+We use \(J_A\) for this intersection, to distinguish it from the pair-difference spaces \(D_H\). The intersection is \(A\)-invariant; indeed conjugation by \(A\) permutes the elements of \(S\setminus A\), and \(a((s-1)B)=(asa^{-1}-1)B\). Also \(J_{s_0As_0^{-1}}(B)=s_0J_A(B)\) for \(s_0\in S\), and \(J_A(B)\subseteq J_{A'}(B)\) if \(A\le A'\le S\). It need not itself be \(S\)-invariant.
+
+\begin{proposition}
+\label{prop:closure}
+For an atom \(K=L\rtimes S\) and every \(A\le S\),
+\begin{equation}
+           \Cl_{W_K}(A)=(L\cap J_A(B))\rtimes A .
+ \label{eq:closure}
+\end{equation}
+In particular \(\Cl_{W_K}(S)=K\).
+\end{proposition}
+
+\begin{proof}
+Write \(B^*=\Hom(B,\C^\times)\) with its contragredient \(S\)-action. For \(\chi\in B^*\) put \(I_\chi=\{s\in S:s\chi=\chi\}\). The split Wigner--Mackey little-group description of all irreducibles is
+\begin{equation}
+      U_{\chi,\tau}=
+      \Ind_{B\rtimes I_\chi}^{G}(\chi\otimes\tau),
+      \qquad \tau\in\Irr(I_\chi),
+ \label{eq:little}
+\end{equation}
+with one \(\chi\) per \(S\)-orbit. Here the character extends by the trivial \(I_\chi\)-action since it is invariant. This classical description is stated, for example, in Venkataraman \cite[Theorem~4.1]{Ven}. It also follows directly: diagonalize the action of \(B\) in an irreducible, and \(S\) acts transitively on the weights; each weight space is irreducible for its inertia subgroup, and taking their translates recovers the induced module. Conversely, any nonzero submodule of the induced module splits into weight spaces; the inertia irreducibility and transitivity then imply it is the whole module.
+
+Restriction of \eqref{eq:little} to \(S\) is \(\Ind_{I_\chi}^S\tau\). Its \(S\)-fixed space vanishes unless \(\tau\) is trivial, in which case it is the orbit-sum line with nonzero components on all the weight lines. For trivial \(\tau\) this line is \(L\)-fixed if and only if \(\chi|_L=1\) since \(L\) is \(S\)-invariant. Consequently the constituents of \(W_K\) are precisely the \(U_{\chi,\tau}\) with \(\tau\) nontrivial, together with the constituents with trivial \(\tau\) and \(\chi|_L=1\).
+
+The inflated regular representation of \(G/L\) has allowed constituents, since the images of \(S\) and \(K\) coincide in this quotient. In that representation, the pointwise stabilizer of the \(A\)-fixed space is \(AL\), by the indicator vector of the subgroup image of \(A\) in the regular representation of \(G/L\). Hence \(\Cl_{W_K}(A)\le AL\). Since \(A\) itself fixes all of \(W_K^A\), it remains to identify the elements of \(L\) that fix this space.
+
+For a weight \(\chi\) of an allowed constituent (allowing translates of our chosen orbit representatives), some \(A\)-fixed vector has a nonzero component in the \(\chi\)-weight space if and only if
+\(\tau^{A\cap I_\chi}\ne0\): its components are the translates along the actual \(A\)-orbit of an invariant vector for this stabilizer. If \(\chi|_L\ne1\), the allowed \(\tau\)'s must be nontrivial. A nontrivial \(I_\chi\)-irreducible with this invariant space nonzero exists exactly when \(I_\chi\not\le A\). For a proper subgroup \(A\cap I_\chi<I_\chi\), the permutation module of its cosets has a nontrivial constituent with that invariance by Frobenius reciprocity; if the groups are equal, none exists. Characters trivial on \(L\) impose no constraint.
+
+Consequently the subgroup of \(L\) fixing every vector in \(W_K^A\) is the annihilator in \(L\) of the subgroup of \(L^*\) generated by the restrictions of the characters with \(I_\chi\not\le A\). The latter subgroup is generated by the restrictions of the fixed character groups \((B^*)^s\) for \(s\in S\setminus A\). For each such \(s\),
+\[
+       (B^*)^s=\Ann_{B^*}((s-1)B).
+\]
+Its restriction to \(L\) is exactly \(\Ann_{L^*}(L\cap(s-1)B)\): every character of the image of \(L\) in the finite abelian quotient \(B/(s-1)B\) extends to that quotient. Taking the annihilator of the generated subgroup gives
+\[
+            L\cap\bigcap_{s\in S\setminus A}(s-1)B
+                  =L\cap J_A(B).
+\]
+This proves \eqref{eq:closure}, also when \(A=S\). No assumption of semisimplicity of the \(S\)-module \(B\) was used.
+\end{proof}
+
+\begin{theorem}[Exact representation detectors for affine labels]
+\label{thm:affinerep}
+For the finite split group and labels \eqref{eq:split}, a family of proper subgroups \(\HH\) has property \eqref{eq:repdetect} if and only if for every simple \(S\)-submodule \(L\le B\), there are \(H\in\HH\) and \(x\in B\) with
+\begin{equation}
+      (H\cap L)\cap J_{A_x}(B)\ne 0,
+      \qquad A_x=x^{-1}Hx\cap S.
+ \label{eq:repcriterion}
+\end{equation}
+Here \(x\) in the conjugation denotes its embedded translation element of \(G\).
+\end{theorem}
+
+\begin{proof}
+Each actual label is \(xS\) for a translation \(x\in B\), and its \(H\)-stabilizer is \(xA_xx^{-1}\). Conjugate \eqref{eq:closure} by \(x\). Since \(B\) is abelian, the conjugation fixes \(L\cap J_{A_x}(B)\) elementwise. Thus the local pointwise stabilizer within \(H\) for the witness \(W_K\) is
+\[
+ H\cap x\Cl_{W_K}(A_x)x^{-1}
+       =(xA_xx^{-1})\big(H\cap L\cap J_{A_x}(B)\big).
+\]
+The two factors have trivial intersection because the first is conjugate into the complement and the second lies in \(B\). This is larger than the actual orbit stabilizer exactly when the second factor is nontrivial. The equivalence follows from \eqref{eq:atom}. The proof is for the actual orbit stabilizers and includes subgroups projecting onto \(S\) that do not contain a conjugate of the specified complement.
+\end{proof}
+
+\subsection{Complete cardinality classification}
+
+Let \(\delta_{\rm rep}(G,S)\) denote the least cardinality of a detecting family of proper subgroups for \eqref{eq:repdetect}; write \(\infty\) if no such family exists. Since \(B\ne0\), a trivial representation already shows that the empty family is not detecting.
+
+For the minimization, Theorem~\ref{thm:affinerep} permits a useful replacement of an arbitrary test subgroup. Write \(\pi:G\to S\) for the projection. If \(A=\pi(H)<S\), then \(H\le B\rtimes A\). For \(B\rtimes A\) all the \(A_x\) are precisely \(A\), because this is the full preimage of \(A\). Thus this subgroup tests exactly the simple \(L\)'s satisfying \(L\cap J_A(B)\ne0\). For the original \(H\) one has \(A_x\le A\) for every \(x\), and the monotonicity of \(J_A\) shows that replacing \(H\) by \(B\rtimes A\) loses no tested atom.
+
+If instead \(\pi(H)=S\), put \(W=H\cap B\). It is a proper \(S\)-submodule (conjugation by \(H\) acts through \(S\) on \(B\), and \(W=B\) would force \(H=G\)). If \(H\) tests a simple \(L\), then \(W\cap L\ne0\) by \eqref{eq:repcriterion}, hence \(L\le W\). The actual proper subgroup \(W\rtimes S\) tests exactly the simple \(L\)'s contained in \(W\), using the identity label \(S\) with \(A_x=S\) and \(J_S(B)=B\). This subgroup therefore dominates \(H\)'s tests. This replacement does not require the given \(H\) to contain or to be conjugate to the chosen complement.
+
+It follows that in minimizing the number of tests, it is enough to use the two forms
+\begin{equation}
+         B\rtimes A\quad (A<S),
+             \qquad W\rtimes S\quad(W<B\text{ an }S\text{-submodule}).
+ \label{eq:canonical}
+\end{equation}
+This is a domination of the sets of witness atoms detected, not an identification or conjugacy assertion about the arbitrary original subgroup, nor about its individual injections.
+
+\pagebreak[3]
+\begin{theorem}[Absolute representation detector number]
+\label{thm:repnumber}
+Let \(B\) be a nonzero finite abelian \(S\)-module as in \eqref{eq:split}.
+\begin{enumerate}
+ \item If \(B\) is not semisimple as a \(\Z[S]\)-module, then
+       \(\delta_{\rm rep}(G,S)=1\).
+ \item Suppose \(B\) is semisimple with decomposition
+       \(B=\bigoplus_{i=1}^t M_i^{r_i}\), with pairwise nonisomorphic simple modules \(M_i\). Then \(\delta_{\rm rep}(G,S)=1\) if and only if there is a proper \(A<S\) such that
+       \[
+                      J_A(M_i)\ne0\quad\text{for every }i.
+       \]
+ \item In the semisimple case with \(t\ge2\) and no such common \(A\), the number is \(2\).
+ \item In the isotypic semisimple case \(B=M^r\) with \(J_A(M)=0\) for every proper \(A<S\), put \(q=|\End_S M|\). Then
+       \begin{equation}
+              \delta_{\rm rep}(G,S)=
+              \begin{cases}
+                    q+1,&r\ge2,\\
+                    \infty,&r=1.
+              \end{cases}
+       \label{eq:repnumber}
+       \end{equation}
+\end{enumerate}
+The minimum is over \emph{all} proper subgroups, not over a specified subgroup type or order. The same numbers hold for determinant-one representations and, on our torsors, for the corresponding algebraic classes in Proposition~\ref{prop:rigid}.
+\end{theorem}
+
+\begin{proof}
+If \(B\) is not semisimple, its socle \(\soc_S B\), the sum of its simple submodules, is proper, and \((\soc_S B)\rtimes S\) detects all the atoms by \eqref{eq:canonical}. Indeed a finite module with socle equal to itself is semisimple (choose a maximal direct sum of simple submodules and use simplicity to adjoin any simple not already contained). This proves (1).
+
+In the semisimple case each simple submodule \(L\) has some type \(M_i\) and an invariant complement. As a consequence,
+\[
+        L\cap(s-1)B=(s-1)L,\qquad
+        L\cap J_A(B)=J_A(L)
+\]
+for every \(A\le S\). Thus the test \(B\rtimes A\) detects either all the simple directions of that type or none, precisely according as \(J_A(M_i)\ne0\) or equals zero. A test with full projection to \(S\) cannot be a singleton detector in the semisimple case: its proper submodule \(H\cap B\) misses some simple submodule, since the simples sum to \(B\). This proves (2), including its necessity.
+
+For (3), take two different isotypic parts and, for each, omit that part from \(B\), obtaining two proper submodules \(W_1,W_2\). Every simple is contained in one isotypic part, so it lies in at least one of \(W_1,W_2\). The two testers \(W_j\rtimes S\) detect all simple directions. There was no singleton detector by (2).
+
+In (4) no proper-projection test detects any atom. By Schur's lemma and Wedderburn's little theorem, \(\End_S M\) is a finite field \(\F_q\). Submodules of the semisimple isotypic module \(M^r\) correspond to linear subspaces of \(\Hom_S(M,M^r)\simeq\F_q^r\): each line gives the image of a simple embedding, and the space of homomorphisms into a submodule is its multiplicity subspace. Thus simple submodules correspond exactly to projective points, and each proper-projection test detects none, while a test with full projection detects at most the directions in one proper multiplicity subspace. Conversely \(W\rtimes S\) realizes the test of exactly those directions in that subspace. Therefore the minimum is the classical minimum number of proper subspaces covering \(\F_q^r\) when \(r\ge2\). At most \(q\) proper subspaces cover at most
+\(q q^{r-1}-(q-1)<q^r\) vectors (they share zero), whereas the \(q+1\) hyperplanes through a codimension-two subspace cover all the vectors. See Khare \cite[Theorem~1.2]{Khare} for the classical subspace-covering result. When \(r=1\), the only nonzero simple submodule is the whole module and it cannot be tested by any of the proper subgroups in \eqref{eq:canonical}. This completes the proof.
+\end{proof}
+
+In particular, a semisimple module can have a small representation detector family even if it cannot be covered by proper submodules as a set: the test in Theorem~\ref{thm:affinerep} is on the atoms, or simple directions, rather than on every vector of \(B\). With arbitrary finite abelian kernels no split-extension or characteristic hypothesis beyond \eqref{eq:split} was used. In a nonsplit extension without the specified complement, both the inertia representations and the orbit stabilizers would need to be examined differently; we make no such claim.
+
+\section{Arbitrary-bundle detection for elementary abelian affine kernels}
+\label{sec:affinealg}
+
+We next compute the stronger property of Theorem~\ref{thm:alg} for elementary abelian affine kernels. We begin with an observation in any transitive \(G\)-set, clarifying the extra restriction introduced by testing pair differences.
+
+\subsection{Which local pairs can contribute?}
+
+Suppose \(\Lambda=G/S\), \(S<G\), \(m=[G:S]\). For the global pair \((S,gS)\) with \(g\notin S\), put \(L_g=(1-g)R^S\). Since the kernel of \(1-g\) on \(R^S\) equals \(R^{\langle S,g\rangle}\), we have
+\begin{equation}
+        \dim L_g=[G:S]-[G:\langle S,g\rangle]<m.
+ \label{eq:dimL}
+\end{equation}
+On the other hand, for two labels \(a,b\) in distinct \(H\)-orbits,
+\(\dim D_H(a,b;R)\ge\dim R^{H_a}\ge m\), by \eqref{eq:diff-formula}. For \(b=ha\) in one orbit, \(A=H\cap G_a\), \(h\notin A\), and
+\[
+    \dim D_H(a,b;R)=[G:A]-[G:\langle A,h\rangle]
+                     \ \ge\ [G:A]/2.
+\]
+If \(A\) is proper in \(G_a\), this is at least \(m\). Hence an inclusion of a local difference space in a translate of \(L_g\) is possible only in the following case:
+\begin{equation}
+ \begin{gathered}
+       a=uS,\quad b=huS,\quad uSu^{-1}\le H,\quad
+             h\in H\setminus uSu^{-1},\\
+   (1-u^{-1}hu)R^S\ \subseteq\ k'L_g
+                \quad\text{for some }k'\in G .
+ \end{gathered}
+ \label{eq:onlypairs}
+\end{equation}
+The last line is the result of translating the first label back to \(S\). In particular, unlike the atom tests for representation detection, local tests from subgroups with no conjugate of the full point stabilizer cannot contribute to the arbitrary-bundle criterion in a transitive action.
+
+\begin{corollary}[Primitive control case]
+\label{cor:primitive}
+If \(S\) is a maximal proper subgroup of \(G\), then no family of proper subgroups detects arbitrary algebraic separators on any fixed free smooth connected projective torsor of dimension at least two. More precisely, a single determinant-trivial slope-zero semistable bundle on that torsor admits full separators on every proper subgroup cover but not on the root. There are also unrestricted determinant-trivial curve examples for these labels.
+\end{corollary}
+\begin{proof}
+The only proper subgroup \(H\) containing \(uSu^{-1}\) is that conjugate itself, so it contains no \(h\) as required by \eqref{eq:onlypairs}. Hence \eqref{eq:algcriterion} fails even for the family of all proper subgroups. Theorems~\ref{thm:alg} and~\ref{thm:curves} give the claimed actual bundles. No faithfulness assumption is needed for this implication.
+\end{proof}
+
+\subsection{The elementary abelian computation}
+
+Return to \eqref{eq:split}, and now suppose \(B\) is nonzero elementary abelian of exponent \(p\) (with arbitrary finite \(S\)-action, which can be modular). We say that \(H\) is eligible if it contains a conjugate of \(S\). For an eligible \(H\) put \(U_H=H\cap B\). After conjugating the included complement to \(S\), the subgroup is \(U_H\rtimes S\); here the conjugation may be by a translation, which leaves \(U_H\) unchanged. Its translation part is an actual \(S\)-submodule (its projection is all \(S\)). If \(H\) is proper, so is \(U_H<B\).
+
+\begin{theorem}[The entire-module criterion]
+\label{thm:fullmodule}
+For an elementary abelian \(B\) and the split affine labels \eqref{eq:split}, the arbitrary-bundle detector condition \eqref{eq:algcriterion} is equivalent to
+\begin{equation}
+                  B=\bigcup_{\substack{H\in\HH\\
+                                       H\text{ eligible}}} U_H .
+ \label{eq:fullcover}
+\end{equation}
+Consequently, on every fixed connected smooth projective free \(G\)-torsor of dimension at least two, the detector families for arbitrary algebraic bundles, or even determinant-trivial bundles slope-semistable for every polarization, are precisely the families with \eqref{eq:fullcover}. The same assertion applies to unrestricted determinant-trivial bundles on the high-degree curves of Theorem~\ref{thm:curves}. In particular, no proper detector family exists in these classes exactly when \(B\) is cyclic as an \(\F_p[S]\)-module.
+\end{theorem}
+
+\begin{proof}
+If \eqref{eq:fullcover} holds, for every \(g\ne0\) in \(B\) an eligible \(H\), conjugated as above to \(U_H\rtimes S\), contains both \(S\) and the translation \(g\). For its local pair \(S,gS\) the difference subspace is exactly \(L_g\). Since conjugacy saturation does not change \eqref{eq:algcriterion}, this proves that condition.
+
+Conversely apply \eqref{eq:algcriterion} to the pair \(S,gS\) for each nonzero \(g\in B\). By \eqref{eq:onlypairs}, some \(H\) is eligible, and after conjugation to \(U_H\rtimes S\) its element \(u^{-1}hu\) has the form \(b s\) with \(b\in U_H\setminus\{0\}\), \(s\in S\). On \(R^S\), \(1-bs=1-b\). We obtain an inclusion
+\begin{equation}
+        (1-b)R^S\subseteq k(1-g)R^S,\qquad
+                k=t a,\quad t\in B,\ a\in S .
+ \label{eq:inclusion}
+\end{equation}
+Decompose the regular module into its character spaces for the commuting right translations by \(B\). For a complex character \(\chi\in B^*\), the \(\chi\)-weight space for right translation has basis
+\[
+             e_{s,\chi}=\sum_{x\in B}\chi(x)^{-1}e_{s x},
+                  \qquad s\in S,
+\]
+where \(e_r\) denotes the regular basis vector indexed by \(r\in G\). Left multiplication by \(S\) permutes these basis vectors, and left translation by \(t\in B\) acts on \(e_{s,\chi}\) by the scalar \(\chi(s^{-1}t)\). The \(S\)-invariant line in this weight space is spanned by \(\sum_s e_{s,\chi}\). All left operators preserve these right weight spaces. Thus on this block the inclusion \eqref{eq:inclusion} compares the spans of two vectors with coordinates
+\begin{equation}
+         1-\chi(s^{-1}b),\qquad
+         \chi(s^{-1}t)\big(1-\chi(s^{-1}a g)\big),
+                   \qquad s\in S,
+ \label{eq:fourier}
+\end{equation}
+respectively. Whenever the second has zero coefficient at \(s=1\), the first does also, including when the second vector is zero. Therefore
+\[
+              \chi(a g)=1\quad\Longrightarrow\quad\chi(b)=1
+                    \qquad(\chi\in B^*).
+\]
+Characters separate the quotient \(B/\langle a g\rangle\), so \(b\in\langle a g\rangle\). Since \(B\) has exponent \(p\) and \(b\ne0\), the element \(b\) is a nonzero prime-field multiple of \(a g\). Since \(U_H\) is \(S\)-invariant, \(b\in U_H\) implies \(g\in U_H\). This works for every nonzero \(g\), proving \eqref{eq:fullcover}. (The zero belongs to every \(U_H\) in any such successful nonempty family.) The geometric assertions follow from the exact criterion of Theorem~\ref{thm:alg} and its curve version.
+
+For the last assertion, every proper \(S\)-submodule \(U<B\) is realized as the translation intersection of the eligible subgroup \(U\rtimes S\). The union of all proper submodules is \(B\) precisely if no one element generates \(B\) as an \(S\)-module. This is exactly the stated criterion for nonexistence of a proper detector family.
+\end{proof}
+
+The proof makes clear why, unlike Theorem~\ref{thm:affinerep}, no proper-projection test can help with arbitrary bundles. It uses the actual regular-module difference of each pair, not just the supports of irreducibles or relative stabilizers of a single invariant subspace.
+
+\subsection{The exact cardinality and the classical covering number}
+
+The minimum number of arbitrary-bundle tests in Theorem~\ref{thm:fullmodule} is exactly the usual module covering number: eligible subgroups give the submodules of \eqref{eq:fullcover}, and every proper submodule \(U<B\) is realized by \(U\rtimes S\). It is useful to recall the exact formula, which is a known algebraic ingredient for us. In particular, Chen--Swartz--Werner \cite[Lemmas~6.1--6.2 and proof of Theorem~1.5, p.~15 of arXiv:2509.18915v2]{CSW} give the reduction to a semisimple head and the value for its isotypic summands. Their results concern genuine module coverings, not the representation detector property.
+
+Let \(J_B\) be the intersection of the maximal proper \(S\)-submodules of \(B\). Write its semisimple head as
+\[
+       B/J_B=\bigoplus_{i=1}^t M_i^{r_i},\qquad
+       q_i=|\End_S(M_i)|,\quad d_i=\dim_{\F_{q_i}} M_i ,
+\]
+where the \(M_i\)'s are pairwise nonisomorphic simple modules. The quotient embeds into the sum of all maximal simple quotients, hence is semisimple. The finite field \(\End_S M_i\) acts on \(M_i\) commuting with \(S\).
+
+\begin{corollary}
+\label{cor:algnumber}
+In the ranges of Theorem~\ref{thm:fullmodule}, the least cardinality \(\delta_{\rm alg}(G,S)\) of an arbitrary algebraic-bundle detector family is
+\begin{equation}
+       \delta_{\rm alg}(G,S)
+          =\min_{\{i:r_i>d_i\}}\frac{q_i^{d_i+1}-1}{q_i-1},
+ \label{eq:algnum}
+\end{equation}
+where the minimum over an empty index set is \(\infty\). This is the minimum over all proper subgroups. It is unchanged by the determinant-one restriction, and in dimension at least two by the slope-zero semistability restriction of Theorem~\ref{thm:alg}.
+\end{corollary}
+
+\begin{proof}
+Here is a self-contained finite-module calculation. Every proper submodule is contained in a maximal one and every maximal contains \(J_B\), so a cover of \(B\) by proper submodules can be replaced by a cover of its head by maximals. Conversely a cover of the head lifts to a cover of \(B\). Thus the minimum is unchanged.
+
+For one isotypic component \(M^r\) put \(q=|\End_S M|\) and \(d=\dim_{\F_q}M\). Every maximal submodule is the kernel of a nonzero map \(M^r\to M\), given by a nonzero row \((a_1,\ldots,a_r)\in\F_q^r\), up to scalar. A tuple \(x=(x_1,\ldots,x_r)\in M^r\) lies in this maximal submodule if and only if that row lies in the kernel of the \(\F_q\)-linear map
+\[
+                \F_q^r\to M,\qquad
+                (a_1,\ldots,a_r)\longmapsto\sum_j a_j x_j .
+\]
+All such linear maps occur by choosing the tuple \(x\). When \(r\le d\) there is an injective such map, whose corresponding element is in no proper submodule. When \(r>d\), the problem is to choose a set of projective points \([a]\) of \(\F_q^r\) meeting every \((r-d)\)-dimensional linear subspace. Every such subspace occurs as a kernel, and every other kernel contains one of this dimension. The set of all projective points of a fixed \((d+1)\)-dimensional subspace suffices by dimension, and has
+\(\theta_d(q)=1+q+\cdots+q^d\) points.
+
+Fewer than \(\theta_d(q)\) points cannot suffice. Beginning with the zero subspace, enlarge a linear subspace \(U\) disjoint (projectively) from the chosen points. For \(k=\dim U<r-d\), the quotient \(\F_q^r/U\) has at least \(\theta_d(q)\) projective points, whereas each chosen point projects to just one. Choose an unused quotient point and adjoin its line to \(U\), attaining dimension \(k+1\) while still disjoint from the chosen points. At dimension \(r-d\) this is a missed subspace, contradiction. Thus the isotypic module covering number is exactly \(\theta_d(q)\) when \(r>d\).
+
+Finally, in the sum of distinct isotypic components, each maximal submodule contains all components except one, in which its intersection is maximal. If the chosen maximals of every type fail to cover that type, choose an element in each type missed by those maximals. Their sum is missed by every chosen maximal of the total module. Thus at least one type must have a full cover, and conversely a cover of one type gives a full cover by extending each of its submodules by all other types. This yields the minimum in \eqref{eq:algnum}, agreeing with the cited module-covering calculation. The geometric detector number agrees with it by Theorem~\ref{thm:fullmodule}.
+\end{proof}
+
+The preceding proof of the geometric equality was stated for elementary abelian \(B\). A short additional observation describes one broader case and one genuine limitation of that restriction.
+
+\paragraph{Beyond exponent \(p\).}
+For arbitrary finite abelian \(B\), the Fourier calculation \eqref{eq:fourier} remains valid and implies \(b\in\langle a g\rangle\) in \eqref{eq:inclusion}. Suppose \(\langle b\rangle\) is strictly smaller than \(\langle a g\rangle\). For every character \(\chi\in\Ann(\langle b\rangle)\setminus\Ann(\langle a g\rangle)\), the first vector in \eqref{eq:fourier} has zero coefficient at \(s=1\) while the second has nonzero coefficient there. Inclusion of their spans means the entire first vector must vanish. Thus these characters kill the whole orbit \(S b\). They generate \(\Ann(\langle b\rangle)\), since they are its elements outside a proper subgroup. It follows that \(\langle b\rangle\) itself is \(S\)-invariant. In particular it has a characteristic subgroup of prime order, a simple \(S\)-submodule. If \(B\) has no \(S\)-invariant subgroup of prime order, the strictly smaller case is impossible, and the proof of \eqref{eq:fullcover} goes through for arbitrary finite abelian \(B\). In that case \eqref{eq:algnum} also applies with the simple types of the finite \(\Z[S]\)-module head (each type is elementary abelian at its own prime). This observation requires no extra assumption of semisimplicity.
+
+Without such a hypothesis the exponent-\(p\) simplification cannot be asserted. For example, let \(B\) be odd cyclic of order \(p^2\) and \(S=C_2\) act by inversion. The subgroup \(H=pB\rtimes S\) is a singleton detector for arbitrary bundles in the sense of \eqref{eq:algcriterion}, although the module \(B\) cannot be covered by its proper submodules. Indeed if \(0\ne g\in pB\), use the identical pair on \(H\). Otherwise take \(b=p g\ne0\) and \(t=(b-g)/2\) in \(B\). In a right character block the two coefficient vectors from \eqref{eq:fourier}, indexed by the two elements of \(S\), are
+\[
+ (1-\chi(b),1-\chi(-b)),\quad
+ \big(\chi(t)(1-\chi(g)),\ \chi(-t)(1-\chi(-g))\big).
+\]
+If \(\chi(b)=1\) the former is zero; otherwise \(\chi(g)\ne1\) as \(b=p g\), and its two coordinates have ratio
+\(-\chi(b)=-\chi(2t+g)\), which is the ratio for the latter. Thus the inclusion \eqref{eq:inclusion} with this \(t\) holds for all characters. This supplies the required test on every global pair. It is a boundary example, not a general classification of non-elementary abelian kernels.
+
+\section{The same affine actions, two sharp geometric gaps}
+\label{sec:examples}
+
+We construct faithful nonregular transitive actions of solvable groups whose orders use exactly two fixed primes, and on which the minimum detector-family size for associated bundles tends to infinity even with all proper subgroups allowed. More strongly, the \emph{same} actions and torsors exhibit the difference between representation detection and arbitrary-bundle detection.
+
+For \(k\ge1\), put
+\[
+       f=3^{k-1},\qquad q=2^f,\qquad M=\F_{q^2}.
+\]
+Let \(\zeta\in\F_{q^2}^\times\) have order \(3^k\). For completeness, \(v_3(4^{3^j}-1)=j+1\) by induction, using \(v_3(a^2+a+1)=1\) when \(a\equiv1\pmod 3\). Hence the order of 2 modulo \(3^k\) is \(2f\): it is even and divides \(2f\), and a smaller even divisor of \(2f\) would violate this valuation calculation. In particular \(\zeta\) exists and \(\F_2[\zeta]=\F_{q^2}\). Since \(f\) is odd, \(q\equiv-1\pmod{3^k}\) (the square of \(q\) is 1 and \(q\not\equiv1\pmod3\)).
+
+Let \(S\) be the dihedral group of order \(2\cdot3^k\), acting on the additive group \(M\) as follows:
+\begin{equation}
+ S=\langle r,\sigma\mid r^{3^k}=\sigma^2=1,\ 
+                \sigma r\sigma=r^{-1}\rangle,\qquad
+        r(x)=\zeta x,\quad \sigma(x)=x^q .
+ \label{eq:dihedral}
+\end{equation}
+The Frobenius relation holds by the calculation of \(q\) modulo \(3^k\). This action is faithful: rotations are distinct, and a reflection \(r^j\sigma\) acting trivially would force \(\zeta^j=1\) by evaluating at \(1\), then \(\sigma=1\), impossible on \(\F_{q^2}\). It is irreducible over \(\F_2\) because the rotation alone generates the field \(\F_{q^2}\). Endomorphisms commuting with that rotation are the multiplications by elements of \(\F_{q^2}\), and commuting also with \(\sigma\) forces the multiplying element to be in \(\F_q\). Thus
+\[
+            \End_S M=\F_q,\qquad \dim_{\F_q}M=2 .
+\]
+The general representation theory of dihedral groups in characteristic two is classical (see Bondarenko \cite{Bondarenko}); the specific fixed-space calculation needed here is elementary and is proved next.
+
+For each reflection \(r^j\sigma\), its action \(R_j\) on the two-dimensional \(\F_q\)-space \(M\) is a nonidentity involution. In characteristic two \((R_j-1)^2=0\), so \(R_j-1\) has rank one and its image equals its fixed line. Distinct reflections have distinct fixed lines: a common nonzero fixed element \(x\) would give the same value \(\zeta^j=x^{1-q}\) for both. Every proper subgroup \(A<S\) omits at least two reflections. If \(A\) contains any reflection, its set of reflections has cardinality \(|A\cap\langle r\rangle|\le 3^{k-1}\), since otherwise it would contain the whole rotation group and a reflection, hence the whole of \(S\); if it contains no reflection the assertion is immediate. Therefore
+\begin{equation}
+           J_A(M)=\bigcap_{s\notin A}(s-1)M=0
+                     \qquad(A<S),
+ \label{eq:dihedralbad}
+\end{equation}
+since two of the omitted reflections already give distinct image lines, whose intersection is zero.
+
+For any \(r_0\ge2\) set
+\[
+           B=M^{r_0},\qquad G=B\rtimes S,\qquad
+                    \Lambda=G/S .
+\]
+These groups are solvable, of order \(2^{2fr_0+1}3^k\), using only the fixed primes \(2,3\). The action on \(\Lambda\) is faithful, transitive and nonregular, by faithfulness and nontriviality of the complement. The point stabilizer is nonmaximal for \(r_0\ge2\). In particular the geometry below is not the primitive-control case of Corollary~\ref{cor:primitive}.
+
+By Theorem~\ref{thm:repnumber}, \eqref{eq:dihedralbad} gives
+\begin{equation}
+             \delta_{\rm rep}(G,S)=q+1
+                    \qquad(r_0\ge2).
+ \label{eq:example-rep}
+\end{equation}
+For \(r_0=2\) this also has a direct interpretation: each subgroup with proper projection into \(S\) misses every atom witness, and each subgroup with full projection can detect at most one simple direction. The \(q+1\) simple submodules \(L\) give the matching tests \(L\rtimes S\). For higher \(r_0\), the hyperplane pencil in the multiplicity space gives the matching \(q+1\) tests. In both cases there is no restriction on which proper subgroups were allowed when deriving the lower bound.
+
+Now let \(T\to Y\) be \emph{any} fixed connected smooth projective free \(G\)-torsor of dimension at least two, and use \(X=T/S\to Y\) with this same action. Such torsors exist for these finite groups in any of these dimensions by the Godeaux--Serre construction cited above. The root cover is connected; all the pullback covers are finite \'{e}tale, with their actual (possibly disconnected) full label sets. On this same \(T\), Proposition~\ref{prop:rigid} makes \eqref{eq:example-rep} the universal minimum number for all associated bundles, bundles with nef dual (in particular numerically flat bundles), and slope-zero polystable bundles. By Corollary~\ref{cor:algnumber}, the arbitrary algebraic-bundle minimum (and that for slope-zero semistable determinant-trivial bundles) is instead
+\[
+ \delta_{\rm alg}(G,S)=
+       \begin{cases}
+          \infty,&r_0=2,\\
+          q^2+q+1,&r_0\ge3 .
+       \end{cases}
+\]
+The difference already has its full strength at \(r_0=2,3\). We record the two consequences separately:
+\begin{enumerate}
+ \item For \(r_0=2\), choose \(x,y\in M\) linearly independent over \(\F_q\). The vector \((x,y)\in M^2\) does not lie in any proper \(S\)-submodule (each such nonzero submodule is simple and is the image of \(z\mapsto(az,bz)\) for some \(a,b\in\F_q\)). Thus there is no cover of \(B\) by proper \(S\)-submodules at all. Nevertheless \(q+1\) proper subgroups detect every associated bundle. Taking as \(\HH\) the \emph{entire} collection of proper subgroups in the failed criterion of Theorem~\ref{thm:alg}, we obtain one determinant-one slope-zero semistable bundle on this very \(Y\) in which every full proper-subgroup pullback has a separator and in which the original cover has no separator.
+ \item For \(r_0=3\), covering all simple directions in the three-dimensional multiplicity space still takes \(q+1\) proper subgroups. Covering the entire \(M^3\) instead takes \(q^2+q+1\) proper subgroups. This finite-to-finite increase has unbounded ratio as \(k\) grows. Both numbers are actual minima over all proper subgroup types and orders, and correspond to the same label action on every such fixed \(T\). In the arbitrary-bundle class every smaller family fails in a determinant-one semistable bundle on \(Y\).
+\end{enumerate}
+For comparison, on any fixed free \(G\)-curve the associated number remains \(q+1\) for slope-zero semistable bundles, while on the high complete-intersection curves of Theorem~\ref{thm:curves} the two unrestricted algebraic-bundle numbers above also hold, including their determinant-one versions. The examples in higher dimension do not require any restriction theorem or passage to larger projective models; the evaluation kernels were realized on the given \(T\).
+
+These numbers should not be confused with the ordinary covering number of the group by proper subgroups, studied for solvable groups, for example, by Tomkinson \cite[Section~1 and Theorem~2.2]{Tomkinson}. Here \(G\) surjects onto \(S\) and then onto \(D_6\simeq S_3\). The latter is a union of four proper subgroups (one of order 3 and three of order 2). Their preimages give a cover of \(G\) by four proper subgroups. Nevertheless, their projections into the original \(S\) are proper and they test none of the atom witnesses, by \eqref{eq:dihedralbad}. Ordinary group covers, representation detectors, and the full-module covers in the arbitrary algebraic-bundle criterion are distinct invariants. The latter ordinary module-covering formula for modules over possibly noncommutative rings is already in \cite{CSW}; see also Khare--Tikaradze \cite{KT} for covers of modules over commutative rings. The new point in the affine case is the precise change of the geometric detector problem from simple directions to the entire module.
+
+\section{Scope}
+
+The detector conditions quantify over one fixed bundle in each class, not independently chosen ranks or a prescribed collection of local maps. No ordinary continuous comparison for representation bundles in the mixed-prime examples on a fixed projective model is assumed: the bounded-rank comparison for finite \(p\)-groups in \cite{ClassTwo} has a different scope. Necessity of the arbitrary-bundle criterion is established by actual equivariant locally free sheaves, not a cohomological approximation. For \(r_0=2\) even the family of \emph{all} proper subgroups fails.
+
+The ingredients in these arguments include the classical little-group construction, representation pointwise stabilizers, elementary transformations, the Hartshorne--Serre method and finite-module covers. The claimed structural advance is their precise relation to universal separation detection: the atom formula \eqref{eq:closure} and the resulting detector classification, the pair-difference criterion \eqref{eq:algcriterion} with its fixed-base semistable realization, and the exact equivalence \eqref{eq:fullcover}. We do not assert priority for the classical ingredients or for the module covering numbers. Nor do we assert a classification for arbitrary nonsplit abelian extensions, unrestricted bundles on all low-genus free curves, or ordinary continuous separation for mixed-prime groups.
+
+\begin{thebibliography}{99}
+\small\raggedright
+
+\bibitem{Arrondo}
+E. Arrondo,
+\href{https://arxiv.org/pdf/math/0610015v1\#page=3}{A home-made Hartshorne--Serre correspondence},
+\emph{Rev. Mat. Complut.} \textbf{20} (2007), 423--443,
+Section~1, equations~(1)--(2) and Theorem~1 (arXiv:math/0610015v1, p.~3).
+\href{https://doi.org/10.5209/rev_REMA.2007.v20.n2.16502}{doi:10.5209/rev\_REMA.2007.v20.n2.16502}.
+
+\bibitem{BP}
+M. Balodi and S. Palcoux,
+\href{https://arxiv.org/pdf/1604.06765v7\#page=6}{On Boolean intervals of finite groups},
+\emph{J. Combin. Theory Ser. A} \textbf{157} (2018), 49--69,
+Definitions~3.5--3.6 and Lemma~3.7.
+
+\bibitem{Bondarenko}
+V. M. Bondarenko,
+\href{https://doi.org/10.1070/SM1975v025n01ABEH002197}{Representations of dihedral groups over a field of characteristic 2},
+\emph{Math. USSR-Sb.} \textbf{25} (1975), 58--68.
+
+\bibitem{CSW}
+M. H. W. Chen, E. Swartz and N. J. Werner,
+\href{https://arxiv.org/pdf/2509.18915v2\#page=15}{Covering rings by proper ideals},
+arXiv:2509.18915v2, Theorem~1.5, Lemmas~6.1--6.2 and proof of Theorem~1.5 (p.~15 of this version);
+\emph{Comm. Algebra},
+\href{https://doi.org/10.1080/00927872.2026.2642375}{doi:10.1080/00927872.2026.2642375}.
+
+\bibitem{DPS}
+J.-P. Demailly, T. Peternell and M. Schneider,
+\href{https://www-fourier.univ-grenoble-alpes.fr/~demailly/source_files/pdf/dps1.pdf\#page=15}{Compact complex manifolds with numerically effective tangent bundles},
+\emph{J. Algebraic Geom.} \textbf{3} (1994), 295--345,
+Proposition~1.16, Theorem~1.18 and Corollary~1.19.
+
+\bibitem{HN}
+G. Harder and M. S. Narasimhan,
+\href{https://www.math.uni-bielefeld.de/~sek/sem/stability/Harder.pdf\#page=6}{On the cohomology groups of moduli spaces of vector bundles on curves},
+\emph{Math. Ann.} \textbf{212} (1975), 215--248,
+Proposition~1.3.4 and Lemma~1.3.7 (pp.~219--220).
+
+\bibitem{Hill}
+M. A. Hill,
+\href{https://arxiv.org/pdf/1709.02005v1\#page=4}{On the algebras over equivariant little disks},
+\emph{J. Pure Appl. Algebra} \textbf{226} (2022), Art.~107052,
+Definitions~2.5 and~2.7, Propositions~2.6 and~2.8, Theorem~2.9 of arXiv:1709.02005v1.
+
+\bibitem{Khare}
+A. Khare,
+\href{https://arxiv.org/pdf/0803.2746v4\#page=1}{Vector spaces as unions of proper subspaces},
+\emph{Linear Algebra Appl.} \textbf{431} (2009), 1681--1686,
+Theorem~1.2.
+\href{https://doi.org/10.1016/j.laa.2009.06.001}{doi:10.1016/j.laa.2009.06.001}.
+
+\bibitem{KT}
+A. Khare and A. Tikaradze,
+\href{https://arxiv.org/abs/0906.1023}{Covering modules by proper submodules},
+\emph{Comm. Algebra} \textbf{50} (2022), 498--507.
+\href{https://doi.org/10.1080/00927872.2021.1959922}{doi:10.1080/00927872.2021.1959922}.
+
+\bibitem{Prill}
+A. Landesman and D. Litt,
+\href{https://arxiv.org/pdf/2209.12958v2\#page=1}{Prill's problem},
+\emph{Algebraic Geometry} \textbf{11} (2024), 290--295,
+Theorem~1.2 and Remark~1.3.
+\href{https://doi.org/10.14231/ag-2024-009}{doi:10.14231/ag-2024-009}.
+
+\bibitem{Maruyama}
+M. Maruyama,
+\href{https://seminariomatematico.polito.it/rendiconti/cartaceo/44-4/1.pdf}{On a generalization of elementary transformations of algebraic vector bundles},
+\emph{Rend. Sem. Mat. Univ. Politec. Torino} \textbf{44}, special issue (1986), 1--13,
+equation~(0.1) and Theorem~0.4 (pp.~1--2).
+
+\bibitem{Rubin}
+J. Rubin,
+Detecting Steiner and linear isometries operads,
+\emph{Glasgow Math. J.} \textbf{63} (2021), 307--342;
+\href{https://arxiv.org/pdf/1903.08723v2\#page=17}{arXiv:1903.08723v2, Characterizations of equivariant Steiner and linear isometries operads},
+Section~4.1, Lemma~4.1, Proposition~4.5 and Theorem~4.6 (pp.~17--18 of this version, for Steiner operads).
+
+\bibitem{Tomkinson}
+M. J. Tomkinson,
+\href{https://journals.msp.org/mscand/article/download/1027/1026/1058}{Groups as the union of proper subgroups},
+\emph{Math. Scand.} \textbf{81} (1997), 191--198, Section~1 and Theorem~2.2 (p.~192).
+
+\bibitem{Totaro}
+B. Totaro,
+\href{https://www.math.ucla.edu/~totaro/papers/public_html/chowBG.pdf\#page=15}{The Chow ring of a classifying space},
+in \emph{Algebraic K-Theory}, Proc. Sympos. Pure Math. \textbf{67}, Amer. Math. Soc., 1999, 249--281,
+Section~5 (Godeaux--Serre construction, pp.~14--15 of the author version).
+
+\bibitem{Ven}
+G. Venkataraman,
+\href{https://arxiv.org/pdf/0908.0026v1\#page=8}{On irreducibility of induced modules and an adaptation of the Wigner--Mackey method of little groups},
+\emph{J. Korean Math. Soc.} \textbf{50} (2013), 1213--1222, Theorem~4.1
+(pp.~8--10 of arXiv:0908.0026v1).
+\href{https://doi.org/10.4134/JKMS.2013.50.6.1213}{doi:10.4134/JKMS.2013.50.6.1213}.
+
+\bibitem{ClassTwo}
+\href{https://github.com/JA20261201/MATH/blob/87fc0d0399bda0fedf124b4f7fc19904df1826b1/publications/2027-01-01/geometry/ClassTwoDetectorIncidence.pdf}{Universal subgroup detection for separation: class-two groups and affine incidence sets},
+companion mathematical manuscript, fixed public version (Sections~2--3 and~6).
+
+\end{thebibliography}
+
+\end{document}
