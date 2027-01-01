@@ -16,6 +16,10 @@
 
 ## Lean 形式化 · Selected formal proofs
 
+**[第七批：相同因子直积的几何下界 / Lower bound for identical factors](verification/lean-07/README.md)**
+
+[Lean 源码](verification/lean-07/ProductWords.lean) · [清单](verification/lean-07/manifest.json) · [复验](verification/lean-07/verify.py) · [预期输出](verification/lean-07/expected.txt)。将单因子闭包定理扩展到任意 m 个相同分量。完整矩阵允许混合分量；不包括上界。
+
 **[第六批：从有序词到一般矩阵限制的闭包 / Word restriction closure](verification/lean-06/README.md)**
 
 [Lean 源码](verification/lean-06/WordClosure.lean) · [清单](verification/lean-06/manifest.json) · [复验](verification/lean-06/verify.py) · [预期输出](verification/lean-06/expected.txt)。任意无限域上的单因子下界，含所有基词求和及多项式闭包；不包括上界和多因子情形。

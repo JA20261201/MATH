@@ -10,6 +10,8 @@
 
 ### 已复核 · Checked
 
+- [相同因子直积的几何下界 / Lower bound for identical factors](publications/2027-01-02/verification/lean-07/README.md)：对照 Hexagon 2612.13386v1 的有序词定理，Lean 在无限域上证明宽度 m(b+1) 的对角张量属于 m 个相同分量的矩阵限制闭包。证明覆盖混合坐标消失及多项式拉回。138 项指定声明含 123 项复用；不是上界、普通子秩或整篇论文的形式化。
+
 - [相容模式的表示代价 / The cost of compatibility](publications/2027-01-02/geometry/CostOfCompatibility/README.md)：把有理节点曲线的最少删点数与每标签至多四个严格不等式的表示成本联系起来，误差至多线性。单一极小冲突只需二次代价，但几乎所有标号复形需要指数代价。Lean 检查仿射提升和极小核支撑；Python 复算 17,853 个有理案例，符号计数及几何结论未整体形式化。
 
 - [一般矩阵限制与闭包 / Word restriction closure](publications/2027-01-02/verification/lean-06/README.md)：对照 Hexagon 2612.13386v1 的单因子下界，在无限域上证明宽度 b+1 的对角张量属于有序乘法的一般矩阵限制闭包。Lean 从全词基求和证明稀疏构造的合法性，再通过多项式专化与有限根论证处理零参数。123 项指定声明包含已复用引理；不含相应上界、普通子秩和多因子结论。
