@@ -84,6 +84,7 @@ These are working manuscripts, not journal publications. Read the hypotheses in 
 | [权重二上同调中的联合检验](monodromy/fixed-weight-certificate-places.pdf) | Weight-two certificates · [TeX](monodromy/fixed-weight-certificate-places.tex) | 9 | 每个例子由同一代数对应从一个阿贝尔簇的二次上同调中选出；允许基域和系数域变化。 |
 | [符号环面上的两处判据](monodromy/sign-orbit-certificates.pdf) | Reciprocal sign orbits · [TeX](monodromy/sign-orbit-certificates.tex) | 10 | 指定权重二环面类中无四元符号关系时，有限证书存在便至多需要两处。六维例子达到上界。 |
 | [自乘积的完整有限位极点与四项缺陷](monodromy/complete-tate-pole-defects.pdf) | Complete finite pole defects · [TeX](monodromy/complete-tate-pole-defects.tex) | 8 | 在指定的好位互反假设下，同时记录整体半单性、圈类和坏位单值算子的缺陷。 |
+| [两个素数的深层联合差异](monodromy/two-depth-entanglements.pdf) | Two congruence depths · [TeX](monodromy/two-depth-entanglements.tex) | 8 | 固定有理曲线对，分别提高两个奇素数的幂次；另给出双陪集判据。 |
 | [任意指定素数组合的区分门槛](monodromy/support-universality.pdf) | Support universality · [TeX](monodromy/support-universality.tex) | 9 | 任意有限素数集，包含 2。所有满足单调性和空集条件的门槛表均可实现。 |
 | [单个素数看不出的联合差异](monodromy/cross-prime-tuple-entanglements.pdf) | Cross-prime entanglements · [TeX](monodromy/cross-prime-tuple-entanglements.tex) | 12 | 每个局部紧像相同，联合区分可要求任意多素数；第六节处理重叠条件。 |
 | [纯权重一的联合区分门槛](monodromy/pure-adelic-tuple-spectra.pdf) | Pure adelic tuple spectra · [TeX](monodromy/pure-adelic-tuple-spectra.tex) | 9 | 同一数域上的一对超椭圆雅可比簇，有限素数集上可分别指定首次区分长度。 |
