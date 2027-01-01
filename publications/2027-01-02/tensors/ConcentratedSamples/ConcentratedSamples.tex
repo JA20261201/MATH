@@ -1,0 +1,543 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[hmargin=25mm,vmargin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\rk}{\operatorname{rk}}
+\title{Concentrated samples and a growing tangent bound\\for sharp prescribed evaluation lengths}
+\author{}
+\date{January 2, 2027\\\small AI-generated mathematical manuscript; independently AI-checked, not human peer-reviewed}
+\begin{document}
+\maketitle
+\begin{abstract}
+In the prescribed Lagrange model for ordered multiplication,
+we obtain an exact evaluation count when the tangent dimension
+bound grows as $b=o(n^{2/3})$ with the number $n$ of labels,
+uniformly in the number of prescribed scalar inputs per block.
+The local degree loss is strengthened by summing several
+coefficient-span estimates for a maximizing set of samples.
+A largest pool with proper span then gives a dichotomy: either
+there are enough unused samples to force these local losses,
+or it is better to concentrate residual tensor constraints in
+whole odd-sized assignments. This matches rotating interpolation
+in a quadratic range of remainders, rather than only a linear
+range. We also give conditional obstructions from pools of
+higher codimension. The result concerns the prescribed
+model, not unrestricted ordinary subrank.
+\end{abstract}
+
+\section{Model and exact count}
+Let $a,b\ge1$, $n\ge2$ and $m\ge1$ be integers. Set
+\[
+ r=ab,\qquad k=a+r,\qquad D=a(n-1),\qquad K=D+1.
+\]
+Over a field $\F$, choose pairwise distinct target and sample
+nodes $x_1,\ldots,x_n,t_1,\ldots,t_m$. For $V=\F^n$ write
+$e_h$ for its coordinate vectors and $\epsilon_h$ for the
+coordinate forms. The prescribed Lagrange scalar row at $z$ is
+\[
+ s(z)=\sum_h\lambda_h(z)\epsilon_h,\qquad
+ \lambda_h(z)=\prod_{i\ne h}\frac{z-x_i}{x_h-x_i}.
+\]
+Consider a product $\mathcal A=\prod_{u=1}^m\mathcal A_u$ of
+finite-dimensional associative unital algebras satisfying
+\[
+ \mathcal A_u=\F1_u\oplus J_u,\qquad J_u^{r+1}=0,
+ \qquad \dim(J_u/J_u^2)\le b,
+\]
+where $J_u$ is a two-sided ideal. A realization is a choice of
+linear maps $X_i:V\to\mathcal A$ and $L:\mathcal A\to V$ with
+scalar rows $s(t_u)$ in the first $a$ inputs and zero scalar
+rows in the remaining $r$ inputs of component $u$, and
+\begin{equation}\label{eq:diag}
+ L(X_1(y_1)\cdots X_k(y_k))=\sum_h e_h\prod_{i=1}^k\epsilon_h(y_i).
+\end{equation}
+The input order is fixed. Let $\mu$ be the smallest realizable
+prefix length for a prescribed ordered supply of sample nodes.
+All lower bounds hold for each choice of distinct nodes; upper
+bounds assume enough nodes are available.
+
+Write $n=bq+c$, $0\le c<b$, in the range $n\ge b$. Set
+\[
+ B=K+a(n-b),\qquad
+ U=B+\left\lceil\frac{ac(b-c)}n\right\rceil.
+\]
+The bounds of \cite{disjoint} give
+$B+\mathbf1_{c>0}\le\mu\le U$. Adaptive padding
+\cite{adaptive} gives equality for a range of remainders linear
+in $q$. We replace that allocation by one which concentrates
+sample constraints, and obtain a quadratic range.
+
+\begin{theorem}\label{thm:concentrate}
+Suppose $q\ge2$, $1\le c<b$, and there is an integer $\ell$ with
+\begin{equation}\label{eq:condition}
+ 1\le\ell\le q-1,\quad \ell^2\ge c,\qquad
+ q-1\ge2\ell,\quad (q-1-2\ell)^2\ge2c.
+\end{equation}
+Then $\mu=U$ for every $a\ge1$. In particular, for any fixed
+$0<\kappa<(2+\sqrt2)^{-2}$ and sufficiently large $q$, this
+holds whenever $1\le c\le\kappa q^2$ and $c<b$.
+\end{theorem}
+The last assertion follows by taking $\ell=\lceil\sqrt c\rceil$:
+the integer conditions are equivalent to
+$q-1\ge2\ell+\sqrt{2c}$ together with $\ell^2\ge c$ and the
+range of $\ell$.
+
+\begin{corollary}\label{cor:growing}
+Let $b=b(n)=o(n^{2/3})$ be a sequence of positive integers.
+Then, for all sufficiently large $n$, the prescribed model has
+$\mu=U$ for every $a\ge1$, uniformly in $a$ and over every
+field with the requisite distinct nodes.
+\end{corollary}
+\begin{proof}
+Eventually $n\ge b$, and $q=\lfloor n/b\rfloor\to\infty$.
+The divisible case $c=0$ is exact by the bounds above. Otherwise
+$c/q^2\le b/q^2\sim b^3/n^2\to0$; hence \eqref{eq:condition}
+holds eventually. These conditions depend only on $q,c$, not $a$.
+\end{proof}
+
+\section{Polynomial and numerical preliminaries}
+We include the polynomial reduction and module estimates used in
+the proof, recalling the disjoint-sample argument of
+\cite{disjoint} and the saturation count of \cite{adaptive}.
+
+Put $W=V^*$. Since $J_u^{r+1}=0$, only scalar parts of the
+first $a$ inputs and first radical classes of the last $r$ can
+contribute to \eqref{eq:diag}. There are resulting tensors
+$T_u\in V\otimes W^{\otimes r}$ and subspaces $E_{ju}\subset W$
+($1\le j\le r$) of dimension at most $b$ containing all the
+mode-$j$ columns of $T_u$. These subspaces come from the duals
+of the radical-class maps. Products of $a$ Lagrange polynomials
+span the polynomials of degree at most $D$: expand monomials
+of degree at most $n-1$ in the Lagrange basis and split each
+exponent at most $D$ into $a$ such exponents. Consequently
+\[
+ \sum_u t_u^i T_u=\sum_h x_h^i e_h\otimes\epsilon_h^{\otimes r}
+ \qquad(0\le i\le D).
+\]
+Write $T_{u,h}$ for output row $h$ and $P(z)=\prod_u(z-t_u)$.
+The polynomial tensors
+\[
+ M_h(z)=-\frac{P(z)(z-x_h)}{P(x_h)}
+ \left(\sum_u\frac{T_{u,h}}{z-t_u}
+             -\frac{\epsilon_h^{\otimes r}}{z-x_h}\right)
+\]
+have degree at most $e=m-K$ by the moment identities and
+expansion at infinity, and satisfy
+\begin{equation}\label{eq:poly}
+ M_h(x_h)=\epsilon_h^{\otimes r},\qquad
+ \text{mode-$j$ columns of }M_h(t_u)\text{ lie in }E_{ju}.
+\end{equation}
+In particular $e\ge0$. A pool of more than $e$ samples spans
+$W$ in every mode: interpolate the polynomial columns in
+\eqref{eq:poly}, including the target axes.
+
+For a set $S$ of samples assigned to mode $j$ define the
+full-rank free $\F[z]$-module
+\[
+ \mathcal M_j(S)=\{v\in W[z]:v(t_u)\in E_{ju}\ (u\in S)\}.
+\]
+It contains $\prod_{u\in S}(z-t_u)W[z]$. A basis can be chosen
+with independent leading coefficient vectors: cancel a leading
+relation by an elementary polynomial operation on a column of
+largest degree in the relation, strictly decreasing the sum
+of degrees. Write its degrees in increasing order $d_1\le
+\cdots\le d_n$. The basis matrix is invertible at every target
+node and, indeed, away from the assigned nodes. Its independent
+leading vectors also imply the predictable degree property:
+a nonzero polynomial combination has degree equal to the
+maximum of the degrees of its nonzero summands. Let $w_j(h)$
+be the largest used degree in the expansion of $\epsilon_h$
+in this basis evaluated at $x_h$.
+
+\begin{lemma}\label{lem:weights}
+For pairwise disjoint sample assignments to selected modes,
+let $T(z)$ have degree at most $d$ and satisfy the assigned
+column conditions in these modes. If its value at $x_h$ is a
+nonzero pure coordinate tensor in the selected modes, with
+axis $\epsilon_h$ in each and a nonzero remaining tensor factor,
+then $\sum_{j\ {\rm selected}}w_j(h)\le d$.
+\end{lemma}
+\begin{proof}
+Transform $T$ into the selected polynomial bases, treating the
+remaining modes as an ordinary ambient factor. The rational
+core coefficients have no finite poles. At a node assigned to
+one mode, local membership in its module means divisibility
+of coordinates outside $E_{ju}$ by $z-t_u$, which holds by
+hypothesis. All other selected bases are invertible in that
+local ring by disjointness. Away from assigned nodes every
+basis is locally invertible. The core is therefore polynomial.
+Independent leading vectors give independent leading tensors;
+thus for each nonzero core entry the sum of the corresponding
+basis degrees and its own degree is at most $d$. At the target
+the pure tensor expansion has a nonzero entry with each
+selected index of largest used degree, proving the bound.
+\end{proof}
+
+Fix one mode assigned $L$ samples. For a prefix of length $s$,
+set $B_s=\sum_{i\le s}(d_i+1)$ and let $C_s$ be its saturation
+in $W[z]$ (its rational span intersected with $W[z]$). It is a
+direct summand since the quotient is torsion-free over the PID.
+Let $\Delta_s$ be the degree of the transition determinant
+from a reduced saturated basis to the original prefix. By
+exterior products of independent-leading bases, the saturated
+coefficient span has dimension at most $B_s-\Delta_s$. It is
+also the coefficient span of the original prefix: constant
+functionals killing either one kill the rational span. At
+any sample $u$, if the original prefix has rank $r_u$, the
+transition determinant vanishes to order at least $s-r_u$.
+Indeed the saturated basis has full evaluation rank, and
+constant row operations extract a factor $z-t_u$ for each
+vanishing row. Hence $\Delta_s\ge L(s-b)_+$.
+
+Write $N_t=\#\{h:w_j(h)\le t\}$. The corresponding independent
+axes lie in the coefficient span of the prefix of degrees
+at most $t$. The preceding saturation estimate gives, for
+$0\le t<L$,
+\begin{equation}\label{eq:cap}
+ N_t\le C(t):=\sum_{\substack{i\le b\\d_i\le t}}(d_i+1)
+          -\sum_{\substack{i>b\\d_i\le t}}(L-d_i-1).
+\end{equation}
+Summing these thresholds gives the local bound
+\begin{equation}\label{eq:local}
+ \sum_h(L-w_j(h))_+\le b\left\lfloor\frac{(L+1)^2}{4}\right\rfloor.
+\end{equation}
+We briefly recover the numerical interval used below. Assign
+all $m$ samples to the $r$ modes with cardinalities differing
+by at most one. Lemma~\ref{lem:weights} applied to each $M_h$
+gives total truncated weight at least $nK$. The piecewise
+linear interpolation of $g(L)=\lfloor(L+1)^2/4\rfloor$ agrees
+with $p(z-p+1)$ on $2p-2\le z\le2p$ for integers $p\ge1$.
+Thus \eqref{eq:local} for the balanced cardinalities yields
+$m\ge r(p-1)+nK/(bp)$ for some such $p$. Its difference from
+$B$ is
+\[
+ \frac{(bp-n)\big(a(bp-n+1)-1\big)}{bp},
+\]
+nonnegative, and strictly positive if $bp\ne n$. Taking
+ceilings proves the stated lower bound, including the extra
+unit for $c>0$.
+
+For completeness the rotating interpolation upper count of
+\cite{disjoint} is obtained as follows. In each radical mode
+partition the $n$ labels into $b$ groups of sizes $q$ and $q+1$,
+with $c$ large groups. Use successive cyclic blocks of length
+$c(q+1)$ for the labels in the large groups; each label belongs
+to at most $\lceil rc(q+1)/n\rceil$ large groups. In a component
+take the free algebra on $b$ letters truncated above length $r$.
+In each radical input, give each letter the group-local
+Lagrange form on its group. For output $h$, select the length-$r$
+word whose letters are the groups of $h$ in the consecutive
+modes. The coefficient polynomial for that word specializes
+at $x_h$ to the desired diagonal monomial; its degree is
+at most $D+r(q-1)+\lceil rc(q+1)/n\rceil$. Interpolation
+therefore gives a linear readout using $K+r(q-1)+
+\lceil rc(q+1)/n\rceil=U$ samples, with the prescribed first
+$a$ scalar rows. This works in every field with enough nodes.
+
+\section{Odd assignments and fresh maximizing subsets}
+From here on assume $q\ge2$ and $1\le c<b$ unless stated otherwise.
+For the rest of this section set $L=2q-1$. The deficit is
+$\delta=bq^2-\sum_h(L-w_j(h))_+$. Equation \eqref{eq:cap}
+gives the following exact nonnegative decomposition:
+\begin{align}
+ \delta&=\sum_{i\le b}P_i+\sum_{i>b}G_i+\sum_{t=0}^{L-1}\tau_t,
+                                                          \label{eq:loss}\\
+ P_i&=\begin{cases}(d_i-q+1)^2,&d_i<L,\\q^2,&d_i\ge L,\end{cases}
+ &G_i&=\begin{cases}(L-d_i-1)(L-d_i),&d_i<L,\\0,&d_i\ge L,\end{cases}
+ \notag\\
+ \tau_t&=C(t)-N_t.\notag
+\end{align}
+Indeed a primary column of degree $d<L$ contributes
+$(d+1)(L-d)$ to the sum of $C(t)$; the other columns incur
+the displayed negative margins. Note the bounded primary loss
+for degrees at least $L$.
+
+For a subset $H$ of assigned nodes put $h=|H|$,
+$W_H=\sum_{u\in H}E_{ju}$ and $D_H=\dim W_H$. For any primary
+prefix of $s\le b$ columns the coefficient span of its
+saturation has dimension at most $B_s-\Delta_s$, while the
+sum of its evaluation rank drops at the nodes of $H$ is at
+most $\Delta_s$. Each $E_{ju}$ contributes at most $b-r_u$
+residual dimensions outside that common coefficient span.
+Adding gives
+\begin{equation}\label{eq:span}
+ D_H\le B_s+(b-s)h.
+\end{equation}
+In particular $D_H\le bq+\delta$: take
+$s=\min(b,\#\{i:d_i<L\})$ and charge each included excess
+$d_i+1-q$ to $P_i$ and each omitted primary to its loss
+$q^2\ge h$. A subset spanning $W$ forces $\delta\ge c$.
+
+Let $p_u=\dim(W_H/W_{H\setminus\{u\}})$ and $P_H=\sum_{u\in H}p_u$.
+The map from $W_H$ to the direct sum of these quotients is
+onto: $E_{ju}$ maps only to its own summand and maps onto it.
+Thus the omit-one spans intersect in dimension $D_H-P_H$.
+Interpolation from the $h-1$ remaining nodes for every
+omission gives
+\begin{equation}\label{eq:essential}
+ N_t\le D_H-P_H\qquad(0\le t\le h-2).
+\end{equation}
+
+\begin{lemma}\label{lem:fresh}
+Let $h=q+\ell$ with $1\le\ell\le q-1$. Suppose a subset of $h$
+assigned nodes maximizes span dimension among the $h$-subsets
+of a pool spanning $W$. Then its eventual odd assignment has
+loss $\delta\ge\min(c,\ell^2)$, regardless of its other nodes.
+\end{lemma}
+\begin{proof}
+If $H$ spans $W$, the bound $\delta\ge c$ was proved above.
+Otherwise every sample of $H$ is essential to that span:
+a redundant sample could be replaced by a pool sample outside
+the enlarged proper span, increasing the dimension. Thus
+$P_H\ge h$. If $d_b\ge h-1$, the single primary cost $P_b$ is
+at least $\ell^2$ (also when $d_b\ge L$). Otherwise put
+$x=\max(0,d_b-q+1)$, so $0\le x\le\ell-1$. All $b$ primary
+columns are included throughout the $\ell-x$ thresholds
+$t=q-1+x,\ldots,h-2$. Equations \eqref{eq:span} and
+\eqref{eq:essential} give, at each of them,
+\[
+ P_H\le D_H-N_t\le B_b-N_t
+      =\sum_{\substack{i>b\\d_i\le t}}(L-d_i-1)+\tau_t.
+\]
+Summing those distinct thresholds charges each extra margin
+at most $G_i$ and each slack at most once. In addition
+$P_b\ge x^2$, so \eqref{eq:loss} gives
+\[
+ \delta\ge x^2+(\ell-x)h\ge\ell^2.
+\]
+For the last inequality the difference is
+$(\ell-x)(h-\ell-x)\ge0$. This proves the assertion without
+requiring $\ell^2\le h$ or $\ell^2\ge h$.
+\end{proof}
+
+\section{Concentrating residual samples}
+\begin{proof}[Proof of Theorem~\ref{thm:concentrate}]
+The case $m\ge2qr$ follows by assigning $2q$ nodes per mode,
+leaving any excess unused. By Lemma~\ref{lem:weights} and
+\eqref{eq:local} this gives $n(2qr-e)\le brq(q+1)$, so
+\begin{equation}\label{eq:target}
+ m\ge K+2qr-\frac{brq(q+1)}n
+   =K+a(n-b)+\frac{ac(b-c)}n.
+\end{equation}
+Otherwise let $A=2qr-m>0$. Since $c>0$ the preceding numerical
+lower bound is $m\ge B+1$, and $K=qr+a(c-1)+1\ge qr$. Hence
+\begin{equation}\label{eq:budget}
+ A\le a(b+1-2c)-2<r,\qquad K\ge qr\ge q(A+1).
+\end{equation}
+We will assign $2q-1$ nodes to $A$ special modes and $2q$ to
+all other modes; these cardinalities sum to $m$. It suffices
+to force total deficit at least $cA$ in the odd modes.
+
+Let $p_*$ be the maximum size of a pool with proper span in
+some mode (allow the empty pool). Interpolation in
+\eqref{eq:poly} shows $0\le p_*\le e$. Fix a maximizing pool
+$P$, its mode $j_0$, and an axis $\epsilon_h$ outside that
+span. Choose a functional vanishing on the span and nonzero
+on $\epsilon_h$. Contract $M_h$ in mode $j_0$ by this functional
+and divide by $\prod_{u\in P}(z-t_u)$. One obtains a polynomial
+tensor $T(z)$ of degree at most $\varepsilon=e-p_*$ in the
+other $r-1$ modes. At $x_h$ its value is a nonzero multiple of
+$\epsilon_h^{\otimes(r-1)}$, and its columns at each node of
+$S=P^{\rm c}$ satisfy the remaining mode conditions. The
+complement $S$ has size $K+\varepsilon$. Every pool of more
+than $p_*$ nodes spans $W$ in every mode by maximality.
+
+Write $H_0=q+\ell$, with $\ell$ as in \eqref{eq:condition}.
+First suppose $H_0A\le K+\varepsilon$. In each of the $A$ odd
+modes successively choose a fresh maximizing $H_0$-subset from
+the unused nodes. Before each choice the unused pool contains
+at least $m-H_0(A-1)\ge p_*+H_0>p_*$ nodes, so it spans $W$.
+Lemma~\ref{lem:fresh} gives loss at least $c$ in every odd
+mode. Complete the assignments arbitrarily to their prescribed
+sizes. This forces the target total deficit.
+
+Now suppose $H_0A>K+\varepsilon$. As $qA\le K$,
+$\varepsilon<\ell A$. Put $p=\lceil A/2\rceil$. By
+\eqref{eq:budget}, $p(2q-1)\le q(A+1)\le K$, so we can give
+$p$ odd modes, chosen outside $j_0$, whole $(2q-1)$-sample
+assignments in $S$, disjointly. This is a concentration of
+residual constraints rather than a uniform allocation across
+all odd modes. Apply Lemma~\ref{lem:weights} to $T$ in only
+those $p$ modes. Their weights $v_j$ for $\epsilon_h$ satisfy
+$\sum v_j\le\varepsilon$. Each such raw module contains a
+nonzero vector of degree at most $v_j$ attaining $\epsilon_h$
+at $x_h$ (use the target's constant expansion in its basis).
+In particular its smallest degree is at most $v_j$.
+Consequently its first primary cost alone gives
+\begin{equation}\label{eq:single}
+ \delta_j\ge(q-1-v_j)_+^2.
+\end{equation}
+The convex decreasing function on the right and $p\ge A/2$
+show that these $p$ modes already contribute at least
+\[
+ p(q-1-\varepsilon/p)_+^2
+ \ \ge\ \frac A2(q-1-2\ell)^2\ \ge\ cA .
+\]
+Equivalently, this estimate needs only an integer tangent
+inequality. For $u=q-1-2\ell\ge0$ and $v\ge0$,
+\begin{equation}\label{eq:tangent}
+ (q-1-v)_+^2\ge u^2+2u(2\ell-v).
+\end{equation}
+When $v\le q-1$ the difference is $(v-2\ell)^2$; otherwise
+its right side is nonpositive. Summing gives at least $pu^2$,
+because $2\ell p\ge\ell A>\varepsilon$. By \eqref{eq:condition}
+this is at least $cA$. There is no divisor in the single-axis
+loss \eqref{eq:single}. Complete the remaining assignments,
+leaving these full assignments unchanged. All other deficits
+are nonnegative.
+
+In both regimes apply Lemma~\ref{lem:weights} to each $M_h$
+with the final disjoint assignments. Each label contributes at
+least $m-e=K$ to the total truncated weights. The even bounds
+and the established odd losses therefore give
+\[
+ nK\le A bq^2+(r-A)bq(q+1)-cA
+     =brq(q+1)-nA.
+\]
+Substitution of $A=2qr-m$ proves \eqref{eq:target}; taking
+the ceiling and using the rotating upper bound proves equality.
+\end{proof}
+
+\section{Higher-codimension pools: conditional criteria}
+The same mechanism yields obstructions from a whole profile
+of proper pools, but not yet an unconditional result for all
+remainders. For $1\le s\le n$, let $p_s$ be the largest number
+of nodes whose span has codimension at least $s$ in some mode;
+put $\varepsilon_s=e-p_s$. Thus $p_s\le e$. Choose a maximizing
+pool and a mode, and choose $s$ distinct coordinate axes $I$
+whose images modulo that span are independent. For each
+$h\in I$, contract with a functional killing the span and
+nonzero on $\epsilon_h$, and divide by the pool product
+as above. This gives $s$ residual tensors of degree at most
+$\varepsilon_s$ with pure target values and the other mode
+conditions on the complement $S$, where $|S|=K+\varepsilon_s$.
+
+Assume $m<2qr$ and use the notation $A,L$ of the proof.
+For disjoint selected seed assignments in modes other than
+the contracted mode, use the same raw basis for every $h\in I$.
+Write $v_j(h)$ for the residual weights. Lemma~\ref{lem:weights}
+implies $\sum_{j\ {\rm selected}}v_j(h)\le\varepsilon_s$
+for each $h\in I$. Two criteria follow.
+
+\begin{proposition}\label{prop:profile}
+Assume $q\ge2$, $1\le c<b$, $m<2qr$, and the prescribed
+polynomial conditions above. If $q\ge3$
+and for some $s$ one has
+\begin{equation}\label{eq:profile1}
+ s\left(\frac{q}{1+\varepsilon_s/(r-1)}-1\right)_+\ge c,
+\end{equation}
+then $m\ge U$. Alternatively, if a positive integer $p\le A$
+satisfies $pL\le K+\varepsilon_s$ and
+\begin{equation}\label{eq:profile2}
+ ps\frac{(q-1-\varepsilon_s/p)_+^2}{1+\varepsilon_s/p}\ge cA,
+\end{equation}
+then $m\ge U$. For $s=1$ the second criterion can omit the
+denominator, by \eqref{eq:single}.
+\end{proposition}
+\begin{proof}
+For \eqref{eq:profile1}, reserve disjoint $q$-node seeds in
+all $r-1$ noncontracted modes, since $q(r-1)\le K$. In one
+such seed $H$, let $d_i$ be the seed basis degrees and
+$R_H=\dim W_H$. Take the prefix of all degrees $d_i<q-1$.
+Saturation of that prefix subtracts the same determinant
+defect from the upper bound on the coefficient span and the
+lower bound on the sum of its evaluation ranks across the
+$q$ nodes. The direct-sum kernel dimension of these evaluation
+spaces, and hence of the sample spaces, is therefore at least
+$\sum_{d_i<q-1}(q-d_i-1)$. In particular
+\begin{equation}\label{eq:multi}
+ bq-R_H\ge \sum_{h\in I}\left(\frac q{1+v_j(h)}-1\right)_+.
+\end{equation}
+To see the last inequality, assign each axis to a column with
+$d_i\le v_j(h)$ and capacity $d_i+1$. Such an assignment exists
+by the nested coefficient-prefix counts: sort axes by weight
+and fill eligible column capacities successively, using their
+linear independence. A column with $d_i<q-1$ contributes
+$q-d_i-1$, sufficient to cover its assigned axes at the
+per-axis amount on the right. The other columns contribute
+zero, as do their assigned axes. This argument does not
+presume generic independence of polynomial witnesses chosen
+for different axes.
+
+The local seed estimate of \cite[Lemma~3.1]{adaptive} is
+$\delta\ge bq-R_H$ for any $q$-subset of an odd assignment,
+$q\ge3$. We recall its derivation to specify the use of ranks.
+For the final raw basis, projection modulo $W_H$ makes each
+basis column divisible by the product of the $q$ seed factors.
+Comparing the resulting coefficient-span bound to
+\eqref{eq:cap} gives, for any $t<L$,
+\[
+ R_H\ge\sum_{\substack{i\le b\\d_i\le t}}\min(q,d_i+1)
+       -\sum_{\substack{i>b\\d_i\le t}}(L-\min(q,d_i+1))-\tau_t.
+\]
+Take $t=\lfloor(3q-3)/2\rfloor$. In subtracting the right
+side from $bq$, an included primary's deficit is bounded by
+$P_i$, an omitted primary costs $q\le P_i$, and each included
+extra penalty is at most $G_i$. Here
+$(t-q+2)^2\ge q$ and $(L-t-1)(L-t)\ge q-1$ for $q\ge3$,
+by checking $q$ even and odd. The threshold slack is charged
+once in \eqref{eq:loss}. This proves the seed estimate.
+Now keep the $A$ seeds with smallest mean residual weight,
+freeing the other seeds. The sum of the means across all
+$r-1$ modes is at most $\varepsilon_s$. Convexity of
+$(q/(1+x)-1)_+$ on $x\ge0$, together with \eqref{eq:multi},
+gives total odd loss at least the left side of
+\eqref{eq:profile1} times $A$. Arbitrarily fill the assignments.
+
+For \eqref{eq:profile2}, instead give $p$ selected odd modes
+whole $L$-sample assignments in $S$. The same capacity
+assignment sends each axis to a column with $d_i\le v_j(h)$.
+For $d_i<q-1$, the cost in \eqref{eq:loss}, primary or extra,
+is at least $(q-1-d_i)^2$, sufficient to cover its assigned
+axes at the per-axis amount $(q-1-v_j(h))_+^2/(1+v_j(h))$.
+Indeed the latter function is decreasing and the capacity is
+$d_i+1$. The function is convex on $x\ge0$: below $q-1$ it
+is $q^2/(1+x)-2q+(1+x)$, and above it is zero, with matching
+derivative. Jensen's inequality now gives total loss at least
+the left side of \eqref{eq:profile2}. In either criterion the
+required total deficit $cA$ proves \eqref{eq:target}.
+\end{proof}
+
+These are profile-dependent obstructions to a shorter
+realization. We do not know that one of them must hold for
+arbitrary remainders outside Theorem~\ref{thm:concentrate} and
+the previous exact ranges. A maximal proper pool may have
+only one missing coordinate direction while pools of larger
+codimension are much smaller; the corresponding residual
+budgets can then be too large for either criterion. This is a
+limitation of the estimates, not a counterexample to the
+rotating count.
+
+\section*{Scope and verification}
+The polynomial reduction, numerical interval, and rotating
+interpolation are those of \cite{disjoint}; the starting
+adaptive-pool argument is from \cite{adaptive}. Our result
+changes the assignment of residual constraints and strengthens
+the local essential-sample loss. We make no priority claim
+and do not assert exactness for all remainders, unrestricted
+ordinary subrank, or fields without the required nodes. The
+accompanying Lean material covers selected numerical statements,
+including the integer concentration inequalities; the
+polynomial-module and sample-choice arguments are not
+formalized end to end. This verification is not human peer
+review.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{disjoint} \href{https://github.com/JA20261201/MATH/tree/a4ac3b183c462652971b941b5f86af85feac9752/publications/2027-01-02/tensors/DisjointSamples}{Disjoint sample constraints and sharp asymptotics for prescribed evaluation tensors}, research manuscript (2027).
+\bibitem{adaptive} \href{https://github.com/JA20261201/MATH/tree/204f8f403f8b40665579662806b0c77d17566337/publications/2027-01-02/tensors/AdaptivePadding}{Adaptive padding and sharp evaluation lengths in a range of nonzero remainders}, research manuscript (2027).
+\end{thebibliography}
+\end{document}

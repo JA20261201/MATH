@@ -16,6 +16,10 @@
 
 ## 有序乘法张量 · Ordered multiplication tensors
 
+**[集中分配样本与增长参数下的精确公式 / Concentrated samples and a growing tangent bound](tensors/ConcentratedSamples/ConcentratedSamples.pdf)** · 7 页 · [TeX](tensors/ConcentratedSamples/ConcentratedSamples.tex) · [范围与命令](tensors/ConcentratedSamples/README.md) · [Lean](tensors/ConcentratedSamples/manifest.json) · [有限复算](tensors/ConcentratedSamples/check_concentration.py)
+
+在指定拉格朗日模型中，若 b=o(n^(2/3))，则对所有充分大的 n，最少样本数的精确公式对所有 a≥1 同时成立，前提是域中有足够的互异节点。
+
 **[自适应补点与最优求值长度 / Adaptive padding and sharp evaluation lengths](tensors/AdaptivePadding/AdaptivePadding.pdf)** · 6 页 · [TeX](tensors/AdaptivePadding/AdaptivePadding.tex) · [范围与命令](tensors/AdaptivePadding/README.md) · [Lean](tensors/AdaptivePadding/manifest.json) · [有限复算](tensors/AdaptivePadding/check_adaptive.py)
 
 指定求值模型中，从不能张成全空间的最大样本池构造残余张量，按剩余次数预算自适应选点。证明一段非零余数范围内的轮换构造最优。

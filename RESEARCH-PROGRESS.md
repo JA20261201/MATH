@@ -10,6 +10,8 @@
 
 ### 已复核 · Checked
 
+- [集中分配样本 / Concentrated samples](publications/2027-01-02/tensors/ConcentratedSamples/README.md)：多阈值计数与集中分配将指定求值模型的精确余数范围从 q 的线性量级提升到二次量级。若 b=o(n^(2/3)) 且节点充足，则对充分大的 n，轮换构造对所有 a≥1 同时最优。没有解决所有余数。19 项 Lean 声明和有限复算只覆盖部分步骤。AI 生成并经独立 AI 复核，未经人类同行评议。
+
 - [从余循环构造转移 / Transfer on cocycles](publications/2027-01-02/verification/lean-12/README.md)：补验 [Hexagon 2701.00270v1](https://hexagonmath.org/2701.00270v1) 的同时对齐引理。在余循环表示假设下，先对代表元求和，再证明结果不依赖于选择，推导原先作为输入的两条转移公式。Lean 新增 19 个核对目标；另附三组实际有限群的一阶上同调复算。并非整篇形式化。
 
 - [自适应补点 / Adaptive padding](publications/2027-01-02/tensors/AdaptivePadding/README.md)：在节点充足的指定拉格朗日求值模型中，用残余张量的次数控制补点开销，证明 n=bq+c、q≥6、1≤c<b 且 c≤⌊q/2⌋ 等范围内的精确最优长度。未覆盖全部余数。22 项 Lean 声明与有限域复算核对了部分步骤。AI 生成并经独立 AI 复核，未经人类同行评议。
