@@ -1,0 +1,1649 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\VecCat}{\mathrm{Vec}}
+\newcommand{\RefCat}{\mathrm{Ref}}
+\title{Reflection on singular varieties:\\bundle targets and preservation of rank}
+\author{}
+\date{January 1, 2027\\\small AI-generated mathematical manuscript; independently AI-checked, not human peer-reviewed}
+\begin{document}
+\maketitle
+\begin{abstract}
+Fix finitely many generically surjective maps of vector bundles on a singular integral projective complex surface. Consider the bundles \(E\) for which every map from the source of each test to \(E\) extends uniquely to its target. We prove that this full subcategory is reflective precisely when the tests have equal source and target ranks, their determinant divisors miss the singular locus, and the distinct curves in their combined support have negative-definite intersection matrix. We allow empty support and do not assume normality. A countable family supported on one negative curve shows that reflectivity of all finite subfamilies does not suffice. The proof rests on a criterion for any set of generically surjective coherent sheaf maps on an integral projective complex scheme. It tests for positive line bundle maps into local bundles at the closed points whose local rings are not regular of dimension at most two.
+
+A second theorem in arbitrary dimension determines when the universal maps into local reflexive sheaves preserve generic rank. For finitely many generically invertible coherent tests, remove from the normalization precisely the prime divisors where a test fails to be invertible modulo torsion. Rank is preserved if and only if every nonnegative power of a fixed ample line bundle has a finite-dimensional space of sections on this complement. Otherwise every fixed coherent sheaf reflects to zero after sufficiently positive twisting. The proof works even for distinct branches over the same nonnormal point.
+\end{abstract}
+\noindent\textbf{2020 Mathematics Subject Classification.} 14F06, 14C20, 14J17, 18A40.\\
+\textbf{Keywords.} Vector bundles; reflection; singular surfaces; exceptional divisors.
+
+\section{Introduction}
+A morphism \(f:P\to Q\) of vector bundles imposes a unique extension condition on a target \(E\): each morphism \(P\to E\) must be the composite of \(f\) with exactly one morphism \(Q\to E\). Call \(E\) \emph{local} if it satisfies the conditions imposed by all the given tests. We ask whether each bundle \(U\) has a map \(U\to R\) to a local bundle through which all maps from \(U\) to local bundles factor uniquely. Such a map is a \emph{reflection}. All bundles have finite rank, and zero is allowed.
+
+The contrast between two divisors on a single surface illustrates the issue. Blow up a smooth point of a projective quadric cone, leaving its singular vertex untouched. Let \(D\) be the exceptional curve, and let \(H\) be a very ample section avoiding the vertex. Each of
+\[
+ \OO_X\longrightarrow\OO_X(D),\qquad
+ \OO_X\longrightarrow\OO_X(H)
+\]
+is an isomorphism near every singular point. Every bundle admits a reflection for the first test. For the second test this is false. The distinction is the sign of an intersection form, not the behavior at the vertex alone.
+
+\paragraph{From a point to the whole surface.}
+For a set of generically surjective maps a universal target is always available among coherent reflexive sheaves \cite[Theorem~2.1]{c244:Two}. Such a target is locally free wherever the local ring is regular of dimension at most two. The difficulty is to decide whether a different universal target could work among bundles when the reflexive one is not locally free.
+
+We first show that any putative reflection unit in the bundle category must be injective on fibers at the remaining closed points, provided the local class contains arbitrarily negative powers of a very ample bundle. A presentation of the maximal ideal at one point produces a double dual which detects precisely the obstruction there. It follows that for a nonzero local class the existence of reflections can be tested by maps from positive powers of that ample line bundle, one point at a time (Theorem~\ref{c244:thm:criterion}).
+
+On a singular curve this condition leaves only the whole category as a nonzero reflective class for generically surjective tests (Theorem~\ref{c244:thm:curve}). On a singular surface, by contrast, the determinant supports away from the singular locus carry additional information. A nonzero nef combination of their components forces successive divisibility of any sufficiently positive test map. A negative-definite matrix instead gives twists which make all the required extensions possible. Theorem~\ref{c244:thm:surface} makes this criterion exact, including the sheaf-dual formulation for coherent tests. Proposition~\ref{c244:prop:infinite} treats infinite families and identifies the additional simultaneous condition.
+
+\paragraph{The rank question.}
+A universal map into the local \emph{reflexive} sheaves can lose generic rank. For a finite family, Theorem~\ref{c245:thm:rank} detects this loss on the normalization. Its geometric input is the classical theory of exceptional families of divisors. The main step in relating it to ordinary Hom is to turn an unbounded supply of poles into an obstruction to extending a map through a test. We do this using a multiplier ideal on a resolution and all generators of the conductor downstairs. A single chosen conductor section could cancel the very pole that must be detected. The criterion for bundles and the criterion for rank answer different questions; in particular, preserving rank does not ensure a universal target among bundles.
+
+\section{Local reflection and bad points}
+\label{c244:sec:point}
+
+Throughout this paper, \(X\) is an integral projective scheme over
+\(\C\), \(A\) is a very ample line bundle on \(X\), and \(F(n)\)
+denotes \(F\otimes A^n\).
+In particular, \(X\) need not be normal or nonsingular.
+Write \(\VecCat(X)\) for the category of finite-rank vector bundles,
+including zero, and \(\RefCat(X)\) for the category of coherent
+reflexive sheaves, with ordinary sheaf morphisms.
+For a set \(\Sigma=\{f_i:P_i\to Q_i\}_{i\in I}\) of coherent
+sheaf morphisms let \(\mathcal L=\Sigma^\perp\) be its right
+Hom-orthogonality class in \(\RefCat(X)\); explicitly a reflexive
+sheaf \(E\) belongs to \(\mathcal L\) if precomposition gives a
+bijection
+\[
+ \Hom_X(Q_i,E)\xrightarrow{\ \sim\ }\Hom_X(P_i,E)
+ \qquad(i\in I).
+\]
+In the vector-bundle category we use the full subcategory
+\(\mathcal D=\mathcal L\cap\VecCat(X)\).
+The sheaves \(P_i,Q_i\) can in particular be bundles.
+Unless expressly stated otherwise we assume the arrows \(f_i\)
+are generically surjective, meaning that their maps on the
+generic fiber of \(X\) are surjective.
+Call a closed point \(x\in X\) \emph{bad} if the local ring
+\(\OO_{X,x}\) is not a regular local ring of dimension at most
+two. Thus if \(\dim X\geq3\), all closed points are bad; in
+dimensions at most two the bad points are precisely the singular
+closed points.
+
+\subsection{Reflexive hulls, generic rank, and negative twists}
+
+We recall the finite-rank epireflection result of the companion
+paper \cite[Theorem~2.1]{c244:Two}, giving the argument here so
+that the results below do not require the earlier proofs.
+For a coherent sheaf \(F\) write
+\(F^*=\mathcal Hom_{\OO_X}(F,\OO_X)\). We use \((-)^*\) for
+sheaf duals; precomposition of maps on Hom spaces will always
+be described explicitly. Over an integral Noetherian scheme,
+coherent duals are torsion-free and coherent, and the evaluation
+map \(F^*\to F^{***}\) is an isomorphism. Indeed its composition
+with the dual of \(F\to F^{**}\) is the identity, and the
+complement has generic rank zero and is a subsheaf of a
+torsion-free sheaf. Moreover \(F\to F^{**}\) is injective when
+\(F\) is torsion-free. This follows locally by embedding a
+finite torsion-free module over a domain into a finite free
+module, using generic coordinates and clearing denominators.
+These facts do not require normality.
+For a reflexive \(E\), passage to the double dual induces
+a bijection
+\begin{equation}
+ \Hom_X(F^{**},E)\xrightarrow{\ \sim\ }\Hom_X(F,E).
+ \label{c244:eq:hull}
+\end{equation}
+Existence follows by taking double duals and uniqueness by
+generic agreement, since morphisms into a torsion-free sheaf
+are determined by their generic germs.
+In particular \(F^{**}\) is reflexive and, if \(F\subset E\)
+with \(E\) reflexive, the induced map \(F^{**}\to E\) is
+injective and extends that inclusion; see also
+\cite[Section~31.13]{c244:SP}.
+
+\begin{lemma}[Reflexive epireflection]
+\label{c244:lem:ref}
+Let \(\Sigma\) be any set of generically surjective coherent
+sheaf arrows on an integral Noetherian scheme.
+For every coherent sheaf \(U\) there exists a generically
+surjective map \(u:U\to R\), with \(R\in\mathcal L\), such that
+precomposition with \(u\) identifies
+\(\Hom_X(R,L)\) with \(\Hom_X(U,L)\) for every
+\(L\in\mathcal L\).
+\end{lemma}
+
+\begin{proof}
+Intersect the generic kernels of all maps from \(U\) to
+members of \(\mathcal L\) in the finite-dimensional generic
+fiber of \(U\). This intersection is attained by a finite
+subcollection, since any strict decrease lowers dimension.
+Take their direct sum \(E\), which is local, and the induced
+map \(U\to E\). Denote its image by \(F\).
+Every map from \(U\) into a local object factors through \(F\):
+it kills the kernel of the map to \(E\) at the generic point,
+and its target is torsion-free.
+By \eqref{c244:eq:hull} this factorization extends uniquely
+through \(V_0=F^{**}\subset E\).
+
+If \(V\subset E\) is a coherent reflexive subsheaf in this
+construction, extend every \(\varphi:P_i\to V\) to a map
+\(\psi_\varphi:Q_i\to E\) using locality of \(E\).
+The extension is unique by generic surjectivity.
+Enlarge \(V\) to the hull of
+\[
+ S=V+\sum_{i,\varphi}\im(\psi_\varphi)\ \subset E .
+\]
+The sum is attained by a finite subsum, by Noetherianity.
+The enlargement \(V^+=S^{**}\subset E\) has the same generic
+fiber as \(V\) because every \(f_i\) is generically surjective.
+For any map \(b:V\to L\) to a local object, its composites
+with the \(\varphi\)'s extend to unique maps \(Q_i\to L\).
+These extensions agree generically with \(b\) on the
+corresponding added images. Using a finite subsum defining
+\(S\), the maps to \(L\) kill every relation in the map onto
+\(S\), because they kill all relations generically and \(L\) is
+torsion-free. They therefore give a map \(S\to L\) and then
+a unique extension \(V^+\to L\) by \eqref{c244:eq:hull}.
+Thus every enlargement preserves the Hom bijections into local
+objects. The ascending chain inside the fixed coherent sheaf
+\(E\) terminates. At its terminal term every required
+extension has image in the term itself, which is consequently
+local. The composite from \(U\) is the asserted generically
+surjective universal map.
+\end{proof}
+
+The common-target enlargement is classical in the orthogonal
+subcategory problem, going back to Freyd--Kelly
+\cite[Theorem~4.1.3 and its proof]{c244:FK}. We use the finite
+coherent-rank version here as a tool for the geometric criterion.
+
+On an integral projective \(X\), generically surjective
+bundle arrows are exactly the categorical epimorphisms in
+\(\VecCat(X)\). A generically surjective map cancels on the
+right because every bundle is torsion-free. Conversely the
+cokernel of a map not generically surjective has positive
+rank. Its quotient by torsion embeds into a positive sum of
+line twists: take the injection into its double dual and
+dualize a generating surjection onto a sufficiently high
+twist of the dual. Composing to this sum gives a nonzero
+bundle-target map killing the original arrow. We use the
+same elementary embedding construction below.
+
+\begin{lemma}[Negative tail]
+\label{c244:lem:tail}
+If \(\mathcal D\) contains any nonzero bundle and all the
+arrows in \(\Sigma\) are generically surjective, then
+\(A^{-n}\in\mathcal D\) for every sufficiently large \(n\).
+If \(\dim X>0\), for a finite list of coherent arrows, even
+without generic surjectivity, all sufficiently negative powers
+of \(A\) are local.
+\end{lemma}
+
+\begin{proof}
+A right Hom-orthogonality class is closed under finite direct
+sums. For generically surjective tests, any subbundle with
+locally free quotient of a local bundle is again local.
+Indeed extend into the ambient local bundle; the map to its
+quotient vanishes generically by generic surjectivity and hence
+vanishes everywhere. This supplies the unique extension into
+the subbundle.
+
+For any given nonzero \(E\in\mathcal D\), the sections of
+\(E(n)\) generate its fibers for all sufficiently large \(n\).
+A tuple consisting of generating sections gives an injection
+\(A^{-n}\to E^{\oplus r}\) which is injective on every fiber.
+Its cokernel is locally free, so \(A^{-n}\) is local.
+For a finite list of coherent arrows on positive-dimensional
+\(X\), both Hom spaces into \(A^{-n}\) are zero for \(n\)
+sufficiently large:
+each sheaf dual of a fixed source or target is coherent
+torsion-free, embeds in a positive line sum as above, and
+therefore has no sections after sufficiently negative twisting.
+One \(n\)-bound suffices for the finite list.
+\end{proof}
+
+\subsection{Pointwise rigidity at nonregular or high-dimensional points}
+
+The essential obstruction is an isolated nonfree reflexive
+hull. This extends the construction for smooth varieties
+of dimension at least three in
+\cite[Theorem~2.5, Section~2.3]{c244:Two} to arbitrary bad
+points, including nonnormal singularities.
+
+\begin{lemma}[An isolated nonfree reflexive hull]
+\label{c244:lem:bad}
+For each bad closed point \(x\) there is an injective column
+of sections
+\begin{equation}
+ s:A^{-1}\longrightarrow\OO_X^{\oplus N},\qquad
+ T_0=\operatorname{coker}(s)
+ \label{c244:eq:column}
+\end{equation}
+such that the entries of \(s\) generate
+\(\mathcal I_x\otimes A\), and \(T_0^{**}\) is nonfree precisely
+at \(x\).
+\end{lemma}
+
+\begin{proof}
+In the embedding given by \(A\), the hyperplanes through
+\(x\) generate \(\mathcal I_x\otimes A\). Choose a basis
+of the corresponding section space, giving \(s\).
+The column is a sheaf injection since \(X\) is integral
+and it is generically nonzero. It is injective on fibers
+away from \(x\), so \(T_0\) there is locally free.
+At \(x\), let \(S=\OO_{X,x}\), \(\mathfrak m\) its
+maximal ideal, and identify the line twists in
+\eqref{c244:eq:column} locally with \(S\).
+Dualization identifies \((T_0^*)_x\) with the kernel
+of the row \(S^N\to S\), whose image is \(\mathfrak m\).
+If \((T_0^{**})_x\) were free, its dual
+\((T_0^{***})_x=(T_0^*)_x\) would be free. Thus
+\[
+ 0\longrightarrow (T_0^*)_x\longrightarrow S^N
+ \longrightarrow S\longrightarrow S/\mathfrak m
+ \longrightarrow0
+\]
+would be a free resolution of the residue field of length at
+most two. By the Auslander--Buchsbaum--Serre characterization
+of regular local rings, finite projective dimension of the
+residue field forces regularity and its projective dimension
+is then the dimension of the ring
+\cite[Section~10.110, in particular Lemma~10.110.3 and
+Proposition~10.110.5]{c244:SP}.
+This contradicts the definition of \(x\).
+The double dual is always reflexive by the facts above,
+and agrees with \(T_0\) off \(x\).
+No depth estimate, torsion-freeness assertion for \(T_0\)
+itself, or normality assumption at \(x\) is needed.
+\end{proof}
+
+\begin{theorem}[Bad-point rigidity of reflection units]
+\label{c244:thm:units}
+Let \(\mathcal D_0\) be any full replete reflective
+subcategory of \(\VecCat(X)\) containing \(A^{-n}\) for an
+unbounded set of positive integers \(n\). For every bundle
+\(P\) and its reflection \(u:P\to L\) into
+\(\mathcal D_0\), the fiber map of \(u\) at every bad closed
+point is injective.
+\end{theorem}
+
+\begin{proof}
+We recall first a comparison principle about actual kernel
+diagrams, also used in \cite[Theorem~2.4]{c244:Two}.
+Suppose \(R\) is a coherent sheaf which is the sheaf kernel
+of an arrow \(E\to E'\) between objects of \(\mathcal D_0\),
+and suppose a map \(w:U\to R\) from a bundle induces
+bijections on Hom into every member of \(\mathcal D_0\).
+Precomposition with \(w\) then also induces a bijection
+\(\Hom_X(R,R)\to\Hom_X(U,R)\): apply the two Hom functors
+to the kernel diagram of \(R\) and take kernels of the
+bijections into \(E,E'\).
+If \(u_0:U\to V\) is the reflection of \(U\) in
+\(\mathcal D_0\), factor \(U\xrightarrow{w}R\to E\)
+through \(u_0\) as \(j:V\to E\).
+Its composite to \(E'\) is zero after precomposition by
+\(u_0\), and hence is zero by the universal property of
+\(u_0\). Thus \(j\) factors through \(R\) as \(t:V\to R\),
+with \(tu_0=w\).
+Conversely \(w\) gives \(a:R\to V\) with \(aw=u_0\).
+The bijections into \(V\) and into \(R\) give
+\(at=\operatorname{id}_V\) and \(ta=\operatorname{id}_R\),
+respectively. It follows that \(R\) must be locally free.
+This argument does not assert that sheaf kernels of arbitrary
+maps of bundles are bundles.
+
+Suppose now that at a bad point \(x\), the map \(u:P\to L\)
+has a nonzero fiber kernel vector \(v\).
+Use \(s,T_0\) from Lemma~\ref{c244:lem:bad} and put
+\(T_1=T_0^{**}\).
+We first construct a kernel diagram for a sufficiently negative
+twist of \(T_1\), with both vertices in \(\mathcal D_0\).
+A generating surjection
+\(\OO_X(-h)^{\oplus a}\twoheadrightarrow T_1^*\)
+gives, by dualizing, a sheaf injection
+\(T_1\to\OO_X(h)^{\oplus a}\) whose quotient \(Q_1\) is
+torsion-free, since it is a subsheaf of the dual of the
+kernel of the surjection. Embed \(Q_1\) in
+\(\OO_X(h')^{\oplus b}\) by the usual dual-generation
+argument.
+For a large \(n\) with \(A^{-n}\in\mathcal D_0\), twisting
+gives
+\[
+ T_1(-h-n)=\ker\left(
+       \OO_X(-n)^{\oplus a}\longrightarrow
+       \OO_X(h'-h-n)^{\oplus b}\right).
+\]
+To allow the hypothesis of only an unbounded set of negative
+powers, fix one \(A^{-n_0}\in\mathcal D_0\).
+For \(n\) sufficiently large the line \(A^{h'-h-n}\)
+embeds as a sheaf in \(A^{-n_0}\) by multiplication with a
+nonzero section of \(A^{n+h-h'-n_0}\).
+Composing, we obtain
+\begin{equation}
+ T_1(-h-n)=\ker\left(
+       \OO_X(-n)^{\oplus a}\longrightarrow
+       \OO_X(-n_0)^{\oplus b}\right).
+ \label{c244:eq:local-kernel}
+\end{equation}
+Both vertices here belong to \(\mathcal D_0\), since a full
+replete reflective subcategory is closed under finite products,
+which are the direct sums in the bundle category.
+
+We will now choose \(n\) before choosing the column defining
+a bundle \(U\). Consider the fixed coherent sheaf
+\[
+ J=\ker\left(P(h+1)\oplus L(h)^{\oplus N}
+       \longrightarrow L(h+1)\right),\qquad
+ (p,\ell_1,\ldots,\ell_N)\longmapsto
+ u(p)-\sum_{i=1}^N s_i\ell_i .
+\]
+Trivialize the line fibers and twists at \(x\).
+There is an element of the fiber of \(J\) whose first component
+is \(v\). To see this, lift \(v\) to a germ of \(P\) at \(x\).
+Its image under \(u\) lies in \(\mathfrak m_x L_x\);
+the germs \(s_i\) generate \(\mathfrak m_x\) in a local
+trivialization of \(A\). Express that image as the sum
+\(\sum s_i\ell_i\) of germs. The resulting element of the
+stalk of \(J\) has the required value in its fiber.
+This argument does not assume that fibers preserve kernels.
+
+Choose \(n\) in the unbounded set with \(J(n)\) globally
+generated and with \eqref{c244:eq:local-kernel} valid.
+The generating sections of \(J(n)\) give a section with the
+prescribed fiber at \(x\). Its components give maps
+\[
+ \beta:A^{-h-n-1}\longrightarrow P,\qquad
+ \ell:(A^{-h-n})^{\oplus N}\longrightarrow L
+\]
+with
+\begin{equation}
+ u\beta=\ell s',\qquad
+ s':A^{-h-n-1}\longrightarrow (A^{-h-n})^{\oplus N},
+ \label{c244:eq:cancel}
+\end{equation}
+where \(s'\) is the twist of the column \eqref{c244:eq:column}
+and \(\beta\) has nonzero value at \(x\).
+Form the coherent cokernels
+\[
+ \begin{aligned}
+ U&=\operatorname{coker}\bigl((s',\beta):
+       A^{-h-n-1}\to(A^{-h-n})^{\oplus N}\oplus P\bigr),\\
+ R_0&=\operatorname{coker}\bigl((s',u\beta):
+       A^{-h-n-1}\to(A^{-h-n})^{\oplus N}\oplus L\bigr).
+ \end{aligned}
+\]
+The first column is injective on each fiber, by \(s'\) off
+\(x\) and by \(\beta\) at \(x\). Hence \(U\) is a vector
+bundle. In the second target the triangular automorphism
+\((a,b)\mapsto(a,b-\ell a)\) changes the column to
+\((s',0)\) by \eqref{c244:eq:cancel}.
+Consequently
+\[
+ R_0\simeq T_0(-h-n)\oplus L,\qquad
+ R:=R_0^{**}\simeq T_1(-h-n)\oplus L .
+\]
+The latter is nonfree at \(x\). Indeed its first summand is
+nonfree there by Lemma~\ref{c244:lem:bad}, and a direct
+summand of a free module over a local ring is free.
+Adjoining \(L\) to the first vertex of the kernel diagram
+\eqref{c244:eq:local-kernel}, with zero map on that summand,
+realizes \(R\) as the coherent sheaf kernel of an arrow
+between objects of \(\mathcal D_0\).
+
+Finally \(U\to R_0\) is the coherent sheaf pushout of \(u\)
+along \(P\to U\), directly from the cokernel presentations.
+For every \(E\in\mathcal D_0\), a map \(U\to E\) restricts
+on \(P\) to a map factoring uniquely through \(u\). The
+pushout thus gives a bijection
+\(\Hom_X(R_0,E)\to\Hom_X(U,E)\).
+By \eqref{c244:eq:hull}, the same is true for the composite
+\(w:U\to R_0^{**}=R\).
+Applying the comparison principle to \(R\) forces it to
+be locally free, contrary to its nonfree stalk at \(x\).
+This proves fiber injectivity of \(u\) at every bad point.
+\end{proof}
+
+\subsection{An exact positive-generation criterion}
+\label{c244:sec:criterion}
+
+\begin{theorem}[Reflection in the bundle category]
+\label{c244:thm:criterion}
+Let \(X\) be integral projective over \(\C\) and let \(\Sigma\)
+be any set of generically surjective coherent sheaf arrows.
+The class \(\mathcal D\) of local vector bundles is reflective
+in \(\VecCat(X)\) if and only if one of the following holds:
+\begin{enumerate}
+\item \(\mathcal D\) is the zero subcategory;
+\item at every bad closed point \(x\), for arbitrarily large
+integers \(n\) there exists \(E\in\mathcal D\) and a map
+\begin{equation}
+                  A^n\longrightarrow E
+ \label{c244:eq:positive}
+\end{equation}
+with nonzero value on the fiber at \(x\).
+\end{enumerate}
+If \(\mathcal D\neq0\) and these conditions hold, its
+reflections are restrictions of the actual reflexive
+reflections of Lemma~\ref{c244:lem:ref}. They are categorical
+epimorphisms of vector bundles and are isomorphisms of stalks
+at every bad point.
+\end{theorem}
+
+\begin{proof}
+The zero class is always reflective. If \(\mathcal D\ne0\)
+is reflective, Lemma~\ref{c244:lem:tail} gives the negative
+tail. Theorem~\ref{c244:thm:units} then shows that the unit
+from \(A^n\), for every \(n\), is fiberwise injective at each
+bad point, establishing \eqref{c244:eq:positive}.
+
+Conversely suppose condition~2 holds. For any bundle \(U\)
+let \(u:U\to R\) be its reflexive reflection supplied by
+Lemma~\ref{c244:lem:ref}. Fix a bad point \(x\).
+Choose \(n\) so large that \(U\) embeds as a subbundle in
+\((A^n)^{\oplus r}\) (dualize a generating surjection onto a
+large twist of \(U^*\)), and with \eqref{c244:eq:positive}
+nonzero at \(x\). The nonzero fiber map of the line bundle
+is injective; hence the composite
+\[
+              U\longrightarrow(A^n)^{\oplus r}
+                         \longrightarrow E^{\oplus r}
+\]
+is injective on the fiber at \(x\).
+It factors through \(u\) because \(E^{\oplus r}\) is
+reflexive and local. Between the free stalks of \(U\) and
+\(E^{\oplus r}\) at \(x\), a morphism injective on the
+residue-field fiber has a local left inverse: some maximal
+column minor is a unit. The factorization therefore splits
+\(u_x\) as a map of stalks, not only of fibers.
+Since \(u\) is generically surjective, the complementary
+summand of \(R_x\) has rank zero. The module \(R_x\) is
+torsion-free over the local domain, so that summand is zero.
+Thus \(R_x\simeq U_x\) is free.
+
+At every other closed point the local ring is regular of
+dimension at most two and the reflexive stalk is automatically
+free \cite[Lemma~31.13.15]{c244:SP}.
+A coherent sheaf with all closed stalks free is locally free
+on \(X\) (the nonfree locus is closed and every nonempty
+closed subset contains a closed point).
+Thus \(R\) is a local bundle and its reflexive universal map
+is also the desired bundle reflection. Generic surjectivity
+makes the latter a categorical epimorphism.
+\end{proof}
+
+The condition for a nonzero class is vacuous when there are
+no bad points. It also follows that when \(\dim X\geq3\),
+a nonzero reflective class of the indicated kind is the full
+bundle category: at every closed point the reflection from
+each bundle is a stalk isomorphism. In that situation the
+only possibilities are zero and the full category. This
+extends the corresponding result on smooth varieties in
+\cite[Theorem~2.5]{c244:Two}.
+
+\begin{corollary}[Sharp universal epimorphism boundary]
+\label{c244:cor:universal}
+For an integral projective complex scheme \(X\), every
+right Hom-orthogonality class in \(\VecCat(X)\) defined by a
+set of categorical epimorphisms of bundles is reflective if
+and only if \(X\) is regular and \(\dim X\leq2\).
+If this geometric condition fails, already one generic
+isomorphism between line bundles exhibits failure.
+\end{corollary}
+
+\begin{proof}
+When \(X\) is regular of dimension at most two,
+\(\RefCat(X)=\VecCat(X)\), so Lemma~\ref{c244:lem:ref}
+applies. Otherwise fix a bad closed point and choose an
+effective Cartier hyperplane divisor \(D\) containing it.
+The inclusion \(f:\OO_X\to\OO_X(D)\) is a generic
+isomorphism and a bundle epimorphism in the categorical sense.
+For a local bundle \(E\), every section of \(E\) is the
+composite of a map \(\OO_X(D)\to E\) with \(f\), hence
+vanishes on \(D\). The class is nonzero by
+Lemma~\ref{c244:lem:tail}, but its reflection unit out of
+\(\OO_X\), if it existed, would have zero fiber at the
+chosen bad point, contrary to
+Theorem~\ref{c244:thm:units}.
+\end{proof}
+
+For example, on a singular integral projective curve a
+single such arrow still obstructs reflection, although on
+a nonsingular curve all generically surjective tests have
+reflections. For arbitrary arrows without generic surjectivity,
+the distinct boundary for smooth projective varieties
+(including the point and projective line) is discussed in
+\cite[Theorem~3.1]{c244:Two}; it is not needed here.
+
+\section{Classification on singular curves and surfaces}
+\label{c244:sec:low}
+
+We retain the assumption that \(\Sigma\) consists of
+generically surjective coherent arrows. Put
+\begin{equation}
+                  g_i=f_i^*:Q_i^*\longrightarrow P_i^*,
+ \label{c244:eq:dual}
+\end{equation}
+using the sheaf dual of each arrow.
+For a bundle \(E\) there is an identification
+\(\mathcal Hom_X(P_i,E)=P_i^*\otimes E\), and the analogous
+one for \(Q_i\), since \(E\) is locally free.
+Under them the local condition is exactly that the
+global-section map of \(g_i\otimes E\) is bijective.
+We formulate the low-dimensional statements with the arrows
+\(g_i\) so that they apply also to coherent tests.
+For bundle arrows this is just the dual of the given bundle
+map. In particular in the bundle case \(g_i\) is an
+isomorphism if and only if \(f_i\) is one.
+
+\begin{lemma}
+\label{c244:lem:dual-at-bad}
+Suppose \(\mathcal D\ne0\) is reflective.
+Then each \(g_i\) is an isomorphism on stalks at every
+bad point. If there is a bad point, each \(g_i\) is therefore
+generically an isomorphism.
+\end{lemma}
+
+\begin{proof}
+Fix \(i,x\) and choose \(n\) so that
+\(P_i^*\otimes A^n\) is globally generated, with a local
+bundle \(E\) and a map \(a:A^n\to E\) nonzero on the
+fiber at \(x\), using Theorem~\ref{c244:thm:criterion}.
+Take the generating global maps \(P_i\to A^n\).
+Their composites into \(E\) extend through \(f_i\)
+since \(E\) is local. At the stalk \(x\), \(a\) has a
+left inverse, since it is a map from a line into a free
+module and is nonzero on the residue-field fiber.
+Composing the extensions with that inverse gives a local
+lift through \(g_i\) of each of the generators of
+\(P_i^*\otimes A^n\). Thus \(g_i\) is surjective on the
+stalk at \(x\). It is injective as a sheaf map: generic
+surjectivity of \(f_i\) makes \(g_i\) injective generically,
+and \(Q_i^*\) is torsion-free. It follows that \(g_i\)
+is an isomorphism on the stalk. Its generic rank
+equality follows as soon as there is one such stalk.
+\end{proof}
+
+For a variety of dimension one or two, the two duals in
+\eqref{c244:eq:dual} are reflexive and hence locally free on
+the smooth locus. If there is a singular point and
+\(\mathcal D\ne0\) is reflective, Lemma~\ref{c244:lem:dual-at-bad}
+therefore gives an equal-rank injection on the smooth locus,
+and an isomorphism on an open neighborhood of the singular
+locus. Its determinant vanishes on an effective Cartier
+divisor \(\Delta_i\) contained in the smooth locus (possibly
+the empty divisor). This divisor is unambiguously extended
+by the empty divisor where \(g_i\) is an isomorphism.
+All its irreducible components are themselves effective
+Cartier divisors on \(X\): on their support the local rings
+are regular and they have codimension one; away from their
+support the ideal of the divisor is the unit ideal.
+For bundle arrows these are exactly the determinant
+divisors of the original equal-rank maps.
+
+We give the following simple observation about a component
+of a determinant divisor. Suppose all \(g_i\)'s are
+generically isomorphisms and are isomorphisms near the
+singular locus; let \(C\) be an integral component of
+\(\Delta_i\), and \(M\) a line bundle on \(X\).
+If \(P_i^*\otimes M\) is generated by its global sections
+and \(a:M\to E\) is a map into a local bundle, then
+\begin{equation}
+                       a|_C=0.
+ \label{c244:eq:strip}
+\end{equation}
+Indeed at any closed point \(y\) of \(C\), the map
+\(g_i(y)\) on the fiber is not surjective, because its
+determinant is zero and both duals are bundles there.
+Choose a global section of \(P_i^*\otimes M\) whose fiber
+does not belong to the image of \(g_i(y)\otimes M_y\).
+If \(a_y\neq0\), its composite section of \(P_i^*\otimes E\)
+is still outside the image of \(g_i(y)\otimes E_y\): tensoring
+the nonzero quotient vector with the nonzero value from the
+line cannot give zero over the residue field. This contradicts
+surjectivity on global sections for the local bundle \(E\).
+Thus the restriction to \(C\) is zero on all its closed
+fibers. Since \(C\) is integral, it vanishes as a section
+of a bundle on \(C\). The exact sequence for the effective
+Cartier divisor \(C\) now extends \(a\) to a unique map
+\(M(C)\to E\), whose restriction along \(M\to M(C)\) is
+\(a\). In more familiar language one can divide by the
+defining section of \(C\). A nonzero \(a\) remains nonzero
+under this operation.
+
+\subsection{Singular curves}
+
+\begin{theorem}[The singular-curve dichotomy]
+\label{c244:thm:curve}
+Let \(X\) be a singular integral projective complex curve.
+Let \(\Sigma\) be any set of generically surjective coherent
+arrows and suppose \(\mathcal D\ne0\).
+Then \(\mathcal D\) is reflective if and only if every
+\(g_i=f_i^*\) is an isomorphism. In that case every bundle
+is local.
+For bundle tests this says precisely that every \(f_i\)
+is an isomorphism. In particular the statement holds for
+any finite family of such tests, whose local class is
+automatically nonzero.
+\end{theorem}
+
+\begin{proof}
+If every \(g_i\) is an isomorphism, the local class is the
+full category, which is reflective.
+Suppose on the other hand that \(\mathcal D\ne0\)
+is reflective. By Lemma~\ref{c244:lem:dual-at-bad},
+each \(g_i\) is a generic isomorphism, with its determinant
+divisor supported entirely at regular points.
+Suppose one has a nonempty determinant divisor and choose
+a regular point \(y\) on it, which is an effective Cartier
+divisor of degree one. Choose \(n\) so large that
+\[
+ H^1(X,P_i^*\otimes A^n(-y))=0,
+\]
+and that Theorem~\ref{c244:thm:criterion} supplies a nonzero
+map \(a:A^n\to E\) into a local bundle (choose any singular
+point for its nonzero value).
+Adding any nonnegative number of copies of \(y\) to the
+last sheaf preserves the first-cohomology vanishing,
+by the exact sequences with quotient supported at \(y\).
+It follows in particular that for every \(k\ge0\),
+\(P_i^*\otimes A^n(ky)\) is generated at \(y\) by global
+sections. This is all that is needed for
+\eqref{c244:eq:strip} when \(C=y\).
+
+Apply that observation repeatedly at \(y\), beginning with
+\(a\). It gives nonzero maps \(A^n(ky)\to E\) for every
+\(k\ge0\). This is impossible, for a fixed \(E,n\):
+embed \(E\) into a sum of line twists \(A^b\); for \(k\)
+large \(A^{b-n}(-ky)\) has negative degree, and has no
+nonzero sections on the integral projective curve.
+Thus every \(\Delta_i\) is empty.
+Each \(g_i\) is a generic isomorphism already invertible
+near singular points; its absence of determinant zeros
+makes it invertible everywhere.
+\end{proof}
+
+In the infinite-family case the zero subcategory is of
+course also reflective. The nonzero hypothesis in
+Theorem~\ref{c244:thm:curve} is included for that reason.
+The proof does not assume a Gorenstein curve or invoke
+Serre duality for an invertible canonical sheaf on a
+singular curve.
+
+\subsection{Finite tests on singular surfaces}
+\label{c244:sec:surface}
+
+Let now \(X\) be a singular integral projective complex
+surface. For a finite family of generically surjective
+coherent arrows, consider the following two conditions:
+\begin{enumerate}
+\item each \(g_i\) is a generic isomorphism and is an
+isomorphism on stalks at every singular point;
+\item for the distinct integral curves \(C_1,\ldots,C_s\)
+appearing in the support of the determinant divisors
+\(\Delta_i\) on the smooth locus, the matrix
+\begin{equation}
+                      M=(C_j\cdot C_l)_{j,l=1}^s
+ \label{c244:eq:matrix}
+\end{equation}
+is negative definite.
+\end{enumerate}
+The empty matrix is permitted and is considered negative
+definite for this condition. The matrix is defined after
+condition~1 has been imposed. Each participating curve is
+an effective Cartier divisor supported on the smooth
+locus, so the intersection numbers are ordinary integral
+intersection numbers. In particular no fractional
+intersection pairing at nonnormal points is used here.
+
+\begin{theorem}[Negative-definite classification]
+\label{c244:thm:surface}
+On a singular integral projective complex surface, the
+right Hom-orthogonality class in \(\VecCat(X)\) of a finite
+family of generically surjective coherent arrows is reflective
+if and only if conditions~1 and~2 above hold.
+
+For maps between bundles, equivalently all arrows have
+equal source and target ranks, their determinant divisors
+avoid the singular locus, and the intersection matrix of
+the distinct participating curves is negative definite.
+This includes the case of empty determinant support.
+The class can be a proper nonzero reflective subcategory.
+\end{theorem}
+
+To prove this, we first record the exact elementary matrix
+facts being used. A symmetric real matrix \(M\) with
+nonnegative off-diagonal entries, as in
+\eqref{c244:eq:matrix}, has the following properties.
+If it is not negative definite, there is a nonzero vector
+\(b\ge0\) such that \(Mb\ge0\). Indeed add a sufficiently
+large scalar multiple of the identity, so that all entries
+are nonnegative, and take a nonnegative eigenvector for the
+largest eigenvalue by the Perron--Frobenius theorem.
+That eigenvalue for the original \(M\) is nonnegative.
+For the existence of the desired vector no irreducibility
+is required. Here \(M\) is integral, so a rational choice
+is possible: the nonempty polytope
+\(Mb\ge0,\ b\ge0,\ \sum b_j=1\) is rational and has
+a rational point. Clearing denominators gives an integral
+vector. On the other hand, if \(M\) is negative definite,
+there is a vector \(b>0\) with \(Mb<0\).
+For example minimize
+\[
+       \tfrac12 b^t(-M)b-\sum_j b_j
+\]
+over \(\mathbb R^s\). The strictly convex positive-definite
+quadratic has a unique minimizer satisfying
+\((-M)b=(1,\ldots,1)^t\). Replacing entries by absolute
+values cannot increase the quadratic and improves the
+linear term if any entry was negative; hence the minimizer
+is nonnegative. A zero entry would make the corresponding
+entry of \((-M)b\) nonpositive, since the off-diagonal
+entries of \(-M\) are nonpositive. Thus all entries are
+positive. Since \(M\) is integral the solution is rational
+and again can be scaled to an integral one.
+
+\begin{proof}[Proof of necessity in Theorem~\ref{c244:thm:surface}]
+The class is nonzero by Lemma~\ref{c244:lem:tail}.
+If reflective, condition~1 follows from
+Lemma~\ref{c244:lem:dual-at-bad}. Suppose \(M\) is not
+negative definite. By the first matrix fact choose an
+effective nonzero divisor of the form
+\[
+              N=\sum_{j=1}^s b_j C_j,\qquad
+              N\cdot C_j\ge0\quad\text{for all }j,
+\]
+with integral \(b_j\ge0\). It is nef.
+Indeed its intersection with each curve not in its
+support is nonnegative, as it is an effective Cartier
+divisor no component of which is that curve. On its
+support the inequalities above apply. This uses only
+intersection degrees of Cartier divisors and proper
+integral curves on the given surface.
+
+Choose a finite sequence of additions of components
+(with repetitions) from the zero divisor to \(N\).
+The intermediate divisors will be denoted \(F\).
+Each step adds a single \(C_j\) in the support, and each
+such component belongs to some \(\Delta_i\).
+We choose \(m\) so that all the bundles or sheaves
+\begin{equation}
+             P_i^*\otimes A^m(kN+F)
+ \label{c244:eq:uniformgeneration}
+\end{equation}
+are generated by global sections for all intermediate
+\(F\), all \(i\), and all integers \(k\ge0\).
+This is an instance of Fujita vanishing, uniform in nef
+twists, and its consequence by Castelnuovo--Mumford
+regularity. In the precise version of Keeler
+\cite[Theorem~1.5 and Corollary~5.19]{c244:Keeler},
+for any fixed coherent sheaf \(G\) on a projective scheme
+there is a bound \(m_0\) such that
+\(G\otimes A^m\otimes L\) is generated by global
+sections for \(m\ge m_0\) and every nef line bundle \(L\).
+This applies on an integral possibly nonnormal scheme.
+Take \(G=P_i^*\otimes\OO_X(F)\) and
+\(L=\OO_X(kN)\).
+There are only finitely many pairs \(i,F\) and hence a
+common bound. This is the only uniform-in-\(k\)
+ampleness input in the proof.
+
+Make \(m\) also large enough to use the necessary
+condition in Theorem~\ref{c244:thm:criterion} at one
+singular point of \(X\).
+It supplies a nonzero map \(a:A^m\to E\) for a local
+bundle \(E\). Fix this \(E\).
+Starting with \(k=0,F=0\), at each step apply
+\eqref{c244:eq:strip} with \(M\) there equal to the
+current line \(A^m(kN+F)\). It permits division by
+the specified component, yielding the map for the
+next prefix \(F+C_j\).
+After traversing the sequence of prefixes to reach
+\(N\), repeat, increasing \(k\) by one.
+All maps remain nonzero, and
+\eqref{c244:eq:uniformgeneration} ensures that every
+successive division is legitimate for the very same
+target \(E\). In particular, for all \(k\ge0\) we
+obtain nonzero maps \(A^m(kN)\to E\).
+
+This is impossible. Embed \(E\) in a fixed positive
+line sum \((A^b)^{\oplus r}\).
+Since \(N\) is nonzero effective on a projective surface
+and \(A\) is ample, \(A\cdot N>0\), so
+\[
+       c_1(A^{b-m}(-kN))\cdot c_1(A)<0
+\]
+for sufficiently large \(k\). A line bundle with such
+negative ample intersection has no nonzero section:
+a nonzero section would define an effective Cartier
+divisor or a trivialization, with nonnegative ample
+intersection. Hence \(\Hom(A^m(kN),E)=0\) for large
+\(k\), a contradiction. The matrix \(M\) must therefore
+be negative definite.
+\end{proof}
+
+\begin{proof}[Proof of sufficiency in Theorem~\ref{c244:thm:surface}]
+If the determinant support is empty, condition~1
+identifies all \(g_i\) with isomorphisms and every bundle
+is local, so the assertion is immediate.
+Otherwise, by the second matrix fact choose a divisor
+\[
+             Z=\sum_{j=1}^s b_j C_j,\qquad b_j>0,
+                  \quad Z\cdot C_j<0\quad(1\leq j\leq s),
+\]
+with integral coefficients. Fix any positive integer \(m\).
+We claim that the actual line bundle
+\begin{equation}
+                           E=A^m(kZ)
+ \label{c244:eq:positiveline}
+\end{equation}
+is local for all sufficiently large \(k\).
+For each \(i\), choose a finite sequence of prefixes \(F\)
+from zero to \(\Delta_i\), adding one component at a time,
+with its given multiplicity in the determinant.
+For each component \(C_j\) and the prefixes occurring
+in this finite list, the restriction
+\[
+        \bigl(P_i^*\otimes E(-F)\bigr)|_{C_j}
+\]
+has no nonzero sections for \(k\) sufficiently large.
+Indeed \(P_i^*\) is a bundle near \(C_j\), and on the
+normalization of the integral curve \(C_j\) the restriction
+is the twist of a fixed bundle by a line of degree
+\(k(Z\cdot C_j)\), which tends to minus infinity.
+The vanishing on the normalization implies the vanishing
+on the integral curve. For example, on the normalization
+one may embed the fixed bundle in a finite sum of positive
+line twists to obtain vanishing. A common bound for \(k\)
+works for the finitely many tests and prefixes, for the
+particular \(m\) under consideration.
+
+Any global section of \(P_i^*\otimes E\) therefore vanishes
+along the first component in the sequence for \(\Delta_i\),
+and factors through the twist by its negative. Applying the
+same restriction argument to this factored section and then
+to each successive prefix, every section factors through
+\begin{equation}
+                         P_i^*\otimes E(-\Delta_i)
+                         \ \longrightarrow\ P_i^*\otimes E .
+ \label{c244:eq:divisibility}
+\end{equation}
+The restriction sequences at each step are exact:
+multiplication by the local equation of the effective
+Cartier component is injective, since \(P_i^*\) is
+torsion-free, and the quotient is its restriction.
+
+Where \(g_i\) is an isomorphism, a section of \(P_i^*\otimes E\)
+has its unique inverse image in \(Q_i^*\otimes E\).
+Near \(\Delta_i\), both dual sheaves are bundles of
+equal rank. In local frames the inverse of the matrix of
+\(g_i\) on the generic fiber is its adjugate divided by
+its determinant. By \eqref{c244:eq:divisibility}, every
+section is divisible by an equation for that determinant
+with its full multiplicities, so the inverse image is a
+regular section there as well. The local inverse images
+agree on overlaps by generic equality in a torsion-free
+sheaf. Consequently the global-section map of
+\(g_i\otimes E\) is surjective; it is also injective by its
+generic injectivity. This proves locality of \(E\) for all
+the tests.
+
+The canonical inclusion \(A^m\to A^m(kZ)\) is nonzero on
+the fiber at every singular point, since the support of
+\(Z\) avoids the singular locus.
+Thus the local lines \eqref{c244:eq:positiveline},
+constructed for each \(m\) as large as desired, satisfy
+condition~2 of Theorem~\ref{c244:thm:criterion}. It follows
+that the class is reflective.
+\end{proof}
+
+The classification uses the ordinary intersection matrix
+on the given surface, rather than an exceptional divisor
+on a resolution. Negative-definite intersection matrices
+are classical in the study of exceptional curves and
+contractions; see for example the explicit intersection
+calculation in \cite[Section~1, p.~6]{c244:Mumford}.
+Our matrix facts are included above, and no contraction
+theorem is invoked. In particular we do not assert that
+negative definiteness alone gives an algebraic contraction
+or that the local subcategory is a category of sheaves on a
+contracted surface. The new criterion is for a reflection
+defined by the indicated actual Hom conditions on \(X\).
+
+\subsection{An exact extension and a limitation for infinite families}
+\label{c244:sec:infinite}
+
+For an arbitrary set \(\Sigma\) of generically surjective
+tests on a singular integral projective surface, suppose
+its local class is nonzero. The criterion
+in Theorem~\ref{c244:thm:criterion} still applies.
+If the class is reflective, each \(g_i\) is an
+isomorphism near the singular locus and a generic
+isomorphism by Lemma~\ref{c244:lem:dual-at-bad}.
+Moreover the union of the determinant supports consists of
+\emph{finitely many} distinct integral curves, all in the
+smooth locus, and their intersection matrix is negative
+definite. Here the finiteness of the conclusion does not
+require finiteness of the test family.
+
+Indeed, for any finite subfamily its local class contains the
+whole local class. The positive witnesses of
+Theorem~\ref{c244:thm:criterion} for the latter are positive
+witnesses for the subfamily, so the subfamily is reflective
+and Theorem~\ref{c244:thm:surface} applies.
+In particular any finite collection of distinct curves from
+the union has negative-definite intersection matrix: choose
+finitely many tests accounting for those curves and use a
+principal submatrix of the resulting negative-definite
+matrix. These Cartier curves have independent numerical
+classes, for any linear relation among their numerical
+classes would, by intersection against the same curves,
+give a vector in the kernel of the matrix.
+The group of numerical classes of Cartier divisors has
+finite rank on a projective scheme
+\cite[Theorem~1.4]{c244:Keeler}.
+Thus the number of distinct curves is bounded by this rank,
+and their full intersection matrix is negative definite.
+
+There is also a reduction of the positive witnesses for the
+entire infinite family to line bundles. We state it with its
+necessary quantifiers.
+
+\begin{proposition}[Infinite-family reduction]
+\label{c244:prop:infinite}
+Let \(X\) be a singular integral projective complex surface
+and let \(\Sigma\) be any set of generically surjective
+coherent arrows, with \(\mathcal D\ne0\).
+Then \(\mathcal D\) is reflective if and only if all of the
+following conditions hold:
+\begin{enumerate}
+\item every \(g_i\) is a generic isomorphism and is an
+isomorphism at the singular points;
+\item the union of the determinant supports consists of
+finitely many curves \(C_1,\ldots,C_s\) in the smooth locus,
+with negative-definite intersection matrix (empty support
+is allowed);
+\item for arbitrarily large \(m\) there exists an effective
+divisor \(Z_m\) supported on \(\bigcup_j C_j\) such that
+\(A^m(Z_m)\) itself is local for \emph{every} arrow in
+\(\Sigma\).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Necessity of conditions~1 and~2 was proved above.
+Assume the class reflective and fix one singular point \(x\).
+Theorem~\ref{c244:thm:criterion} provides maps
+\(a:A^m\to E\) into local bundles nonzero on the fiber at
+\(x\), for arbitrarily large \(m\).
+For a given such map, at the generic point of each \(C_j\),
+its stalk is a column in a free module over a discrete
+valuation ring. Remove its full common vanishing order
+there. More explicitly let \(d_j\ge0\) be the minimum
+of the valuations of its entries after local trivializing
+the source and choosing a basis of the target.
+This is independent of those choices.
+Since \(a\) is nonzero generically, each \(d_j\) is finite.
+Let \(Z_m=\sum_jd_jC_j\).
+There is an extension \(a':A^m(Z_m)\to E\):
+divide by the Cartier factors \(C_j\) according to their
+orders, one at a time. Each division is valid as a global
+map because vanishing at the generic point of the integral
+\(C_j\) implies zero restriction there, and restriction
+to \(C_j\) is a bundle section on an integral scheme.
+This removes exactly the common order just defined.
+Consequently \(a'\) is nonzero on the residue-field fiber
+at the generic point of each \(C_j\). In particular it
+is a split injection on the stalk there as a map from an
+invertible module into a free module over the local
+discrete valuation ring. Its value at \(x\) is still
+nonzero since all divisors added avoid \(x\).
+
+Put \(L=A^m(Z_m)\). We claim that \(L\) is itself local,
+not just that it maps to a local bundle. Given any map
+\(P_i\to L\), compose with \(a'\) to obtain a map
+\(P_i\to E\), which extends uniquely through \(f_i\).
+There is a rational inverse image of the original map to
+\(L\) through \(f_i\), since \(f_i\) has equal generic
+ranks (equivalently \(g_i\) is a generic isomorphism).
+At any generic point of \(C_j\), the local splitting of
+\(a'\) shows that this rational inverse image is regular:
+compose the regular extension into \(E\) with a local
+left inverse to \(a'\). At every other point where \(g_i\)
+is an isomorphism, the inverse image is automatically
+regular, using the description by \(g_i\otimes L\).
+On the smooth locus the latter source and target sheaves
+are locally free, and a rational section of a vector bundle
+regular at all codimension-one points extends on the
+normal scheme there. This is the standard codimension-one
+test for sections of a reflexive sheaf on a normal scheme
+\cite[Section~31.13]{c244:SP}. On the complement of
+\(\operatorname{Supp}(\Delta_i)\) the inverse exists as a
+sheaf map even at nonnormal points, by condition~1 and the
+definition of the determinant support. These regular maps
+agree generically and glue, yielding a map \(Q_i\to L\)
+extending the original map \(P_i\to L\).
+Its uniqueness holds by generic surjectivity of \(f_i\).
+This proves locality of \(L\) for every arrow, and hence
+condition~3.
+
+Conversely suppose the stated conditions hold. The
+canonical maps \(A^m\to A^m(Z_m)\) are nonzero on the
+fibers at all singular points. By condition~3 these are
+actual local line-bundle witnesses for arbitrarily large
+\(m\). Theorem~\ref{c244:thm:criterion} gives reflectivity.
+\end{proof}
+
+For finite families, the proof of sufficiency in
+Theorem~\ref{c244:thm:surface} shows that condition~3
+follows from conditions~1 and~2. This need not be true
+for an infinite family. The reason is not just the
+technical need to choose a common vanishing bound.
+For example, suppose \(X\) has a negative curve \(D\)
+contained in its smooth locus, so \(D^2<0\).
+Consider the countable family of bundle arrows
+\begin{equation}
+    \OO_X(nD)\longrightarrow\OO_X((n+1)D)
+              \quad(n=0,1,2,\ldots)
+ \label{c244:eq:infexample}
+\end{equation}
+given by the canonical inclusion.
+Its local bundle class consists exactly of bundles \(E\)
+with \(H^0(X,E)=0\).
+Indeed locality means that each of the inclusions
+\[
+ H^0(X,E(-(n+1)D))\longrightarrow H^0(X,E(-nD))
+\]
+is surjective. Identifying these spaces with subspaces of
+\(H^0(X,E)\) by the indicated canonical sections, this
+forces every global section to vanish to all orders along
+\(D\). At the generic point of \(D\), a free module over
+a discrete valuation ring has zero intersection of all
+positive powers of its maximal ideal, so the section is
+zero there as a germ, hence zero on the integral \(X\).
+Conversely if \(H^0(E)=0\), all displayed subspaces are
+zero and the bundle is local.
+
+The local class of \eqref{c244:eq:infexample} contains
+the sufficiently negative line twists and is nonzero.
+But no local bundle receives a nonzero map from any
+sufficiently positive \(A^m\) (in fact any \(m\ge0\)):
+compose such a map with a nonzero section of \(A^m\);
+a composite of two nonzero generically defined arrows
+from lines is nonzero. Thus
+Theorem~\ref{c244:thm:criterion} forbids reflection on
+this singular surface. Every finite subfamily of
+\eqref{c244:eq:infexample}, however, has a reflective
+local class, by Theorem~\ref{c244:thm:surface}.
+The determinant support of the full family remains the
+same negative curve. This gives a countable intersection
+of reflective local classes that is not reflective,
+entirely within the present vector-bundle setting.
+
+\subsection{Positive and negative examples on one fixed singular surface}
+\label{c244:sec:examples}
+
+Take an integral quadric cone \(X_0\subset\mathbb P^3_\C\)
+with its isolated singular vertex and blow up a smooth
+closed point \(p\) distinct from the vertex. The resulting
+surface \(X\) is integral and projective. Near the exceptional
+curve the blowup is the usual blowup of a smooth surface
+at a regular point; the exceptional curve \(D\) is
+\(\mathbb P^1\) with normal line bundle \(\OO_{\mathbb P^1}(-1)\),
+hence \(D^2=-1\). This curve lies in the smooth locus of
+\(X\), which is still singular at the untouched vertex.
+Apply Theorem~\ref{c244:thm:surface} to
+\[
+                         \OO_X\longrightarrow\OO_X(D).
+\]
+The determinant support is \(D\), with negative-definite
+matrix \((-1)\), so its local bundle class is reflective.
+It is nonzero by Lemma~\ref{c244:lem:tail}, and proper:
+\(\OO_X\) is not local since
+\(H^0(X,\OO_X(-D))=0\) whereas \(H^0(X,\OO_X)=\C\).
+Equivalently, the positive witnesses other than the
+universal targets are the actual local lines \(A^m(kD)\)
+for large enough \(k\) depending on \(m\).
+This is a proper nonzero reflective class on a singular
+surface, contrasting with the singular-curve dichotomy.
+
+On the \emph{same} surface \(X\), choose a very ample
+hyperplane section \(H\) not containing the singular
+vertex. The determinant support of
+\(\OO_X\to\OO_X(H)\) again lies entirely in the smooth
+locus. But its intersection matrix cannot be negative
+definite: writing the effective divisor \(H\) as the sum
+of its integral components with multiplicities, its
+coefficient vector has self-intersection \(H^2>0\).
+Therefore this other local class is not reflective, even
+though the testing arrow is an isomorphism at all
+singular points. The nonreflective class of the infinite
+family \eqref{c244:eq:infexample} can also be realized on
+this surface using \(D\).
+
+Our conclusions concern ordinary Hom right orthogonality,
+not arbitrary nongenerically-surjective arrows on singular
+schemes or derived perpendicular categories. The classical
+inputs are distinguished from the bad-point test and the
+resulting classification of local categories.
+
+\section{When an epireflection preserves generic rank}
+\label{c245:sec:rank}
+
+The geometric boundary for reflection in bundles is distinct from
+the boundary for preservation of rank by the reflexive reflector.
+We establish the latter for finite families of generically surjective
+coherent tests in all dimensions. In contrast with the surface
+criterion for bundle targets, defects along the singular locus
+are allowed.
+
+\subsection{A classical positivity condition on the complement}
+
+Let \(Y\) be a smooth integral complex projective variety, let \(H\)
+be a very ample divisor, and write \(D=\sum_{j=1}^s D_j\) for a reduced
+effective divisor. Put \(V=Y\setminus\operatorname{Supp}(D)\).
+We use the modified nef (movable divisor) cone in \(N^1(Y)_{\mathbb R}\).
+Following Boucksom \cite[Definition~3.10]{c245:Boucksom}, the
+family of prime divisors \(D_1,\ldots,D_s\) is called exceptional
+if the nonnegative cone generated by their numerical classes meets
+the modified nef cone only at zero. The empty family is exceptional.
+This terminology does not require the existence of a contraction.
+
+We recall the relevant classical statements explicitly.
+For a pseudoeffective divisor \(L\), let \(\sigma_\Gamma(L)\) be
+Nakayama's minimal multiplicity along a prime divisor \(\Gamma\).
+For big rational \(L\) this is the infimum of the multiplicities of
+effective rational divisors rationally linearly equivalent to \(L\);
+at the pseudoeffective boundary it is defined by the limit under an
+arbitrarily small ample perturbation. The functions are nonnegative,
+homogeneous, lower semicontinuous on the pseudoeffective cone and
+depend only on numerical class. The vanishing of all
+\(\sigma_\Gamma(L)\) characterizes the modified nef cone. The negative
+part of the divisorial Zariski decomposition is
+\(N_\sigma(L)=\sum_\Gamma\sigma_\Gamma(L)\Gamma\).
+For an effective divisor \(D\) as above,
+\begin{equation}
+  (D_j)_{j=1}^s\text{ is exceptional}
+      \quad\Longleftrightarrow\quad N_\sigma(D)=D.
+  \label{c245:eq:exceptional}
+\end{equation}
+These are the algebraic and analytic descriptions of the same
+divisorial decomposition on a smooth projective variety; see
+\cite[Definition~3.1, Proposition~3.2(ii), Definition~3.10,
+Proposition~3.11, and Appendix~A.1]{c245:Boucksom} and
+\cite[Definition~3.2 and Proposition~3.3]{c245:Lehmann}.
+In particular, \eqref{c245:eq:exceptional} is an existing result.
+
+For clarity, we give a direct derivation of the complement formulation
+that we will use. One other classical input is the following form of
+Nadel vanishing and Castelnuovo--Mumford regularity. If \(G\geq0\) is
+an effective rational divisor, \(M\) an integral divisor, and
+\[
+                 M-iH-K_Y-G
+          \quad\text{is ample for }1\leq i\leq \dim Y ,
+\]
+then \(\OO_Y(M)\otimes\mathcal J(G)\) is globally generated.
+Indeed, Nadel vanishing gives the higher cohomology vanishings for
+the indicated negative twists, and regularity gives generation.
+At the generic point of a prime \(\Gamma\), its multiplier ideal
+\(\mathcal J(G)\) is the ideal of
+\(\lfloor\operatorname{mult}_\Gamma G\rfloor\Gamma\).
+See \cite[Exercise~1.2, Theorem~2.4, Lemma~2.13 and the proof of
+Theorem~2.11]{c245:Lazarsfeld}. No new vanishing or
+multiplier-ideal theorem is implicit in its use here.
+
+\begin{lemma}[Complement and exceptional family]
+\label{c245:lem:geometry}
+For \(Y,H,D,V\) as above the following are equivalent:
+\begin{enumerate}
+\item \(H^0(V,\OO_Y(mH)|_V)\) is finite dimensional for every
+      integer \(m\geq0\);
+\item \((D_j)_{j=1}^s\) is exceptional.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For \(D=0\) the assertion is immediate. Otherwise, fix \(m\).
+Each nonzero section on \(V\) is a rational section of \(\OO_Y(mH)\).
+Its minimal effective pole divisor is \(B=\sum b_jD_j\),
+where \(b_j=\max(0,-\operatorname{ord}_{D_j}(s))\).
+As a section of \(\OO_Y(mH+B)\) it extends over \(Y\)
+by normality. Its zero divisor \(F\) is effective, satisfies
+\(F\sim mH+B\), and contains no \(D_j\) with \(b_j>0\).
+If the pole coefficients of all such sections are bounded, all of
+them belong to a single finite-dimensional projective section
+space. In particular, if the dimension in (1) is infinite for
+some fixed \(m\), there is a sequence of pole divisors \(B_\ell\)
+with \(q_\ell=\sum_j b_{\ell,j}\to\infty\).
+
+After a subsequence, the divisors \(B_\ell/q_\ell\) converge
+coefficientwise to a nonzero effective real divisor \(B_\infty\)
+supported on \(D\). Its numerical class is nonzero since
+\(B_\infty\cdot H^{\dim Y-1}>0\).
+If \(D_j\) occurs in \(B_\infty\), then \(b_{\ell,j}>0\)
+eventually; the divisors \(F_\ell/q_\ell\) give
+\(\sigma_{D_j}((mH+B_\ell)/q_\ell)=0\).
+Lower semicontinuity gives
+\(\sigma_{D_j}(B_\infty)=0\). For any other prime this
+multiplicity is zero because \(B_\infty\) is effective and does
+not contain that prime. Thus \(B_\infty\) gives a nonzero class in
+the modified nef cone and in the cone generated by the \(D_j\).
+This excludes exceptionality.
+
+Conversely suppose that the family is not exceptional.
+By \eqref{c245:eq:exceptional}, there is an index \(j\)
+with \(\sigma_{D_j}(D)<1\), since an effective representative
+bounds all the minimal multiplicities by its coefficients.
+Fix \(\epsilon>0\) small enough that
+\(\sigma_{D_j}(D)<1-2\epsilon\).
+For every sufficiently large integer \(k\), there is an
+effective rational divisor
+\[
+                  G_k\sim_{\mathbb Q}kD+H,\qquad
+               \operatorname{mult}_{D_j}G_k<(1-\epsilon)k.
+\]
+This follows from the definition for big rational divisors,
+homogeneity, and
+\(\sigma_{D_j}(D+H/k)\to\sigma_{D_j}(D)\).
+
+Fix an integer \(m\) so large that
+\((m-1-i)H-K_Y\) is ample for \(1\leq i\leq\dim Y\).
+The classical generation statement above applied to \(G_k\) and
+\(M=kD+mH\) shows that
+\(\OO_Y(kD+mH)\otimes\mathcal J(G_k)\) is globally generated,
+with this same \(m\) for every \(k\).
+There is a section whose order along \(D_j\), as a section
+of \(\OO_Y(kD+mH)\), is exactly
+\(\lfloor\operatorname{mult}_{D_j}G_k\rfloor\):
+take a generator at that generic point of its invertible
+stalk there. Regarded as a section of \(\OO_Y(mH)|_V\),
+it has pole order
+\[
+                  k-\lfloor\operatorname{mult}_{D_j}G_k\rfloor
+                         >\epsilon k
+\]
+along \(D_j\). This is incompatible with finite dimension:
+the pole orders at a fixed divisor of elements of a
+finite-dimensional space of rational sections are bounded
+by the largest among the pole orders of a basis.
+This proves the converse.
+\end{proof}
+
+Thus the finiteness condition is a formulation of the classical
+divisorial positivity theory, not a new characterization of
+exceptional families in that theory. For a smooth projective surface,
+exceptionality is equivalently negative definiteness of the
+intersection matrix of the \(D_j\)
+\cite[Theorem~4.5]{c245:Boucksom}. The use of these conditions to
+govern an actual finite-rank Hom reflector is the issue below.
+
+\subsection{Normalization and the defect divisors}
+
+Let \(\nu:N\to X\) be the finite normalization, put \(L=\nu^*A\),
+and write \(\widehat P=\nu^*P/\mathrm{torsion}\) for the
+torsion-free pullback of a coherent sheaf \(P\). Let
+\(\Sigma=\{f_i:P_i\to Q_i\}\) be finite and consist of generically
+surjective coherent sheaf maps. If all of them are generically
+invertible, form the reduced Weil divisor
+\[
+ D=\sum_j D_j\quad\text{on }N,\qquad V=N\setminus\operatorname{Supp}D ,
+\]
+whose components are precisely the prime divisors at whose generic
+points at least one \(\widehat f_i:\widehat P_i\to\widehat Q_i\)
+is not an isomorphism. This list is finite by generic invertibility.
+The definition treats separately all branches over a given divisor of
+\(X\). It requires neither that \(D\) be Cartier nor that \(X\) be
+regular in codimension one. For tests between bundles, its support
+is the inverse image of the union of the determinant supports.
+
+Choose a projective resolution \(\rho:Y\to N\) that is an isomorphism
+over the regular locus of \(N\), and put \(\pi=\nu\rho\). Let
+\(\Delta\) be the reduced union of all divisorial components of
+\(\rho^{-1}(\operatorname{Supp}D)\), including the exceptional
+components lying over the support. Fix a very ample divisor \(H\) on \(Y\).
+
+\begin{lemma}[Change of polarization]
+\label{c245:lem:resolve}
+All \(H^0(V,L^m)\), \(m\geq0\), are finite dimensional if and
+only if the components of \(\Delta\) form an exceptional family.
+\end{lemma}
+\begin{proof}
+Normality gives \(\rho_*\OO_Y=\OO_N\). Thus
+\(H^0(V,L^m)=H^0(\rho^{-1}V,\pi^*A^m)\).
+Replacing \(\rho^{-1}V\) by \(Y\setminus\operatorname{Supp}\Delta\)
+does not change the latter space, since the difference has codimension
+at least two and \(Y\) is smooth. For fixed \(m\), a nonzero section of
+\(\OO_Y(cH)\otimes\pi^*A^{-m}\) for \(c\gg0\) gives an injection of
+this space into the corresponding section space for \(cH\).
+Conversely, a nonzero section of \(\pi^*A^c\otimes\OO_Y(-mH)\)
+exists for \(c\gg0\) by the projection formula and global generation of
+\(\pi_*\OO_Y(-mH)\otimes A^c\), a twist of a coherent rank-one sheaf.
+Multiplication gives the opposite comparison. Apply
+Lemma~\ref{c245:lem:geometry} to \(Y,H,\Delta\).
+\end{proof}
+
+\begin{lemma}[Conductor and reflexive pushforward]
+\label{c247:lem:cond}
+For any coherent reflexive \(F\) on \(N\), the sheaf \(\nu_*F\)
+is reflexive on \(X\).
+\end{lemma}
+\begin{proof}
+Work on an affine open with coordinate ring \(S\), normalization
+\(B\) and common fraction field \(K\). The conductor
+\(\mathfrak c=(S:B)=\{z\in K:zB\subset S\}\) is a nonzero ideal
+of both rings: clear denominators of a finite set of generators of
+\(B\) over \(S\). We have
+\begin{equation}
+                     (S:\mathfrak c)=B.
+             \label{c247:eq:cond}
+\end{equation}
+Indeed \(z\mathfrak c\subset S\) implies
+\((z\mathfrak c)B\subset S\), hence \(z\mathfrak c\subset\mathfrak c\).
+The determinant trick on this nonzero finite ideal shows that \(z\)
+is integral over \(B\), so \(z\in B\); the reverse inclusion is clear.
+Identifying homomorphisms between rank-one fractional ideals with
+multiplication in \(K\), we see that \(B\) is reflexive over \(S\).
+
+Over \(B\), dualizing a finite presentation of the dual of \(F\)
+exhibits its module as a kernel of a map \(B^p\to B^q\).
+This remains a kernel over \(S\). Such a kernel \(M\) is reflexive:
+its \(S\)-double dual injects into \(B^p\) by generic injectivity and
+torsion-freeness, lands in the kernel by generic agreement, and
+contains \(M\). This proves the assertion.
+\end{proof}
+
+\subsection{The rank criterion}
+
+\begin{theorem}[Preservation or eventual loss of rank]
+\label{c245:thm:rank}
+For the finite generically surjective family above, the following
+conditions are equivalent:
+\begin{enumerate}
+\item the unit \(W\to R(W)\) of Lemma~\ref{c244:lem:ref} preserves
+      rank for every coherent \(W\);
+\item \(R(A^n)\ne0\) for arbitrarily large integers \(n\);
+\item all tests are generically invertible and
+      \(H^0(V,L^m)\) is finite dimensional for every \(m\geq0\);
+\item all tests are generically invertible and the components of
+      \(\Delta\) on the resolution form an exceptional family.
+\end{enumerate}
+If these conditions fail, then for every fixed coherent \(W\)
+one has \(R(W(n))=0\) for all sufficiently large \(n\).
+The bound can depend on \(W\).
+\end{theorem}
+
+\begin{proof}
+Clearly (1) implies (2), and (3) is equivalent to (4) by
+Lemma~\ref{c245:lem:resolve}.
+
+\smallskip\noindent\emph{Finite sections give rank preservation.}
+Assume (3). Fix \(W\) and set \(F=(\widehat W)^{**}\) on \(N\),
+where the duals are taken on \(N\). For each \(i\) write
+\[
+ T_i=\mathcal Hom_N(\widehat P_i,F),\qquad
+ S_i=\mathcal Hom_N(\widehat Q_i,F).
+\]
+Both are reflexive: a local presentation of the source realizes each
+as a kernel between sums of \(F\). Over \(V\) precomposition
+identifies \(S_i\) with \(T_i\), since it does so in codimension one
+there and the scheme is normal.
+The vector space \(H^0(V,T_i)\) is finite dimensional since \(T_i\)
+embeds in a finite sum of powers of \(L\) by generation of a sufficiently
+positive twist of its dual. Here \(L\) is ample by finiteness of \(\nu\).
+
+For \(k\geq0\) put \(F_k=(F\otimes\OO_N(kD))^{**}\), using
+the divisorial sheaf of the Weil divisor \(kD\).
+The inclusions are understood in the common generic fiber. Both
+\[
+ \Hom_N(\widehat Q_i,F_k),\qquad\Hom_N(\widehat P_i,F_k)
+\]
+embed, compatibly with precomposition, into the same space
+\(H^0(V,T_i)\). Each increases to the entire space. Indeed a map over
+\(V\) has bounded poles at the finitely many missing prime divisors,
+as is seen on any finite collection of local generators near their
+generic points. After allowing these poles, it extends by reflexivity
+of the Hom sheaf on \(N\). Hence both spaces stabilize at the entire
+space. Choose one \(k\) working for all tests. By adjunction and
+torsion-freeness, \(\nu_*F_k\) is local for the original tests. It is
+reflexive by Lemma~\ref{c247:lem:cond}. The map \(W\to\nu_*F_k\)
+induced by \(\nu^*W\to F\to F_k\) is generically an isomorphism.
+It factors through the generically surjective unit, proving (1).
+
+\smallskip\noindent\emph{Eliminating generic kernels.}
+If some test has nonzero generic kernel, then for all large \(n\),
+global sections of \(P_i^*(n)\) span its generic fiber. A nonzero
+map \(A^n\to E\) to any local reflexive \(E\) is generically injective.
+Composing it with a row \(P_i\to A^n\) which is nonzero on this kernel
+contradicts locality. Thus (2) implies generic invertibility of
+all tests.
+
+\smallskip\noindent\emph{Uniform choices.}
+Suppose all tests are generically invertible but \(H^0(V,L^m)\)
+is infinite dimensional for some fixed \(m\geq0\).
+Let \(\mathfrak c\) denote the conductor sheaf on \(X\).
+Choose \(a,b\geq0\) such that the sheaves
+\[
+       (\nu_*(\widehat P_i^\vee))\otimes A^a,\qquad
+       \mathfrak c\otimes A^b
+\]
+are globally generated as \(\OO_X\)-modules for all \(i\).
+Here \(\vee\) denotes the dual on \(N\).
+Choose \(r\) so large that \((r-\ell)H-K_Y\) is ample for
+\(1\leq\ell\leq\dim Y\). Finally choose \(c\) such that
+\(\rho_*\OO_Y(-rH)\otimes L^c\) is globally generated on \(N\).
+Set \(n\geq m+c+a+b\). Suppose for a contradiction that
+\(\alpha:A^n\to E\) is nonzero for some local reflexive \(E\).
+
+\smallskip\noindent\emph{A pole meeting a prescribed order.}
+Write \(y_j\) for the generic point of \(D_j\) and
+\(x_j=\nu(y_j)\). In local frames of the line bundles put
+\[
+ w_j=\min_{\psi\in(E^*)_{x_j}}\operatorname{ord}_{y_j}
+                   (\psi\alpha),\qquad Z=\sum_jw_jD_j .
+\]
+Each minimum is finite and nonnegative: one may use finitely many
+generators, and the dual separates generic vectors.
+There is a nonzero section \(s\in H^0(V,L^m)\) whose pole
+orders \(b_j=\max(0,-\operatorname{ord}_{y_j}s)\)
+satisfy \(b_j>w_j\) for some \(j\); otherwise all sections
+would lie in \(H^0(N,L^m\otimes\OO_N(Z))\) by normality.
+Set
+\[
+                 t=\min_{b_j>0} w_j/b_j\in[0,1)
+\]
+and fix an index \(j_0\) attaining the minimum. On \(Y\) let
+\(Z'\) be the strict transform of \(Z\) plus a sufficiently large
+effective integral divisor on the exceptional primes of \(\rho\) so that
+\[
+                G=Z'+t\,\operatorname{div}(\rho^*s)\geq0 .
+\]
+Here the divisor of the rational section is signed; the inequalities
+at nonexceptional primes hold by the choice of \(t\). The coefficient
+of \(G\) at the strict transform of \(D_{j_0}\) is zero, even when
+\(t=0\). In additive notation for line bundles, put
+\(M=Z'+m\pi^*A+rH\). Then
+\[
+   M-\ell H-K_Y-G
+    \sim_{\mathbb Q}(1-t)m\pi^*A+(r-\ell)H-K_Y
+\]
+is ample for the indicated \(\ell\), as the first term is nef.
+By the generation statement above, \(\OO_Y(M)\otimes\mathcal J(G)\)
+is globally generated. The ideal is the unit ideal at the chosen
+generic point, so a section of \(\OO_Y(M)\) can be taken nonvanishing
+there. Multiply by a section of \(\pi^*A^c\otimes\OO_Y(-rH)\)
+nonvanishing there, available by the choice of \(c\) since
+\(\rho\) is an isomorphism over that generic point. Multiply also
+by a section of \(\pi^*A^{n-a-b-m-c}\) nonvanishing there.
+Reading the resulting rational section on \(N\) at all its
+codimension-one points gives
+\[
+ h\in H^0(N,L^{n-a-b}\otimes\OO_N(Z)),\qquad
+                \operatorname{ord}_{y_{j_0}} h=-w_{j_0}.
+\]
+Thus the arbitrary exceptional coefficients in \(Z'\) impose
+no extra requirement on \(N\). All preliminary twists were
+independent of \(E,\alpha,Z,s\).
+
+\smallskip\noindent\emph{Descent and detection on a single branch.}
+For any of the chosen global rows
+\(p:\widehat P_i\to L^a\) and each member \(\kappa\) of a global generating set
+of \(\mathfrak c\otimes A^b\), consider the generic map
+\[
+                  \kappa\, h\,\alpha\,p:P_i\dashrightarrow E .
+\]
+It extends to a morphism on \(X\). Indeed, after pairing with any
+local section \(\psi\) of \(E^*\), the product
+\(h(\psi\alpha)p\) evaluated on a local section of \(P_i\)
+is regular upstairs on the corresponding open of \(N\), with
+twists locally trivialized. At the \(D_j\) this follows from
+the defining bounds on \(w_j\); at all other prime divisors
+every factor is regular. Normality then gives regularity everywhere
+upstairs. Multiplication by \(\kappa\) puts each such value in
+\(\OO_X\) by the conductor property. The resulting pairings give
+a map to \(E^{**}=E\), as asserted.
+
+Now take \(y=y_{j_0}\), \(x=\nu(y)\), and an \(i\) with
+\(\widehat f_i\) defective at \(y\). Its inverse between the generic
+fibers has a pole in some matrix entry in free bases over the
+discrete valuation ring at \(y\). The global rows generate the
+dual of \(\widehat P_i\) there, and the images of \(Q_{i,x}\)
+generate \(\widehat Q_{i,y}\) there. Hence we can choose a row
+\(p\) and \(q\in Q_{i,x}\) such that
+\(p\,\widehat f_i^{-1}(q)\) has negative valuation at \(y\).
+Choose \(\psi\in(E^*)_x\) attaining \(w_{j_0}\). In local frames,
+the rational scalar
+\[
+                   z=h(\psi\alpha)\,p\,\widehat f_i^{-1}(q)
+\]
+has negative valuation at \(y\). But for every chosen \(\kappa\),
+locality gives an extension of \(\kappa h\alpha p\) through \(f_i\).
+Pair that extension on \(q\) with \(\psi\). It gives
+\(\kappa z\in\OO_{X,x}\). Since the \(\kappa\)'s generate the
+conductor as an \(\OO_{X,x}\)-module in these frames,
+\(z\mathfrak c_x\subset\OO_{X,x}\). By \eqref{c247:eq:cond}
+applied over this local ring, \(z\in(\nu_*\OO_N)_x\),
+contradicting the pole at \(y\). This proves (2) implies (3).
+
+\smallskip\noindent\emph{Eventual vanishing.}
+In each failure case we proved that no local reflexive object
+receives a nonzero map from \(A^n\) for any sufficiently large
+\(n\), uniformly in the target. For fixed coherent \(W\) choose
+\(q\) such that \(W(q)\) is globally generated. Then \(W(n)\)
+is a quotient of a finite sum of copies of \(A^{n-q}\), so its
+unit is zero for all large \(n\). Generic surjectivity and
+torsion-freeness imply \(R(W(n))=0\).
+\end{proof}
+
+\begin{corollary}[Tests between bundles]
+For finite generically invertible bundle tests, let \(U\subset X\)
+be the complement of all determinant supports. Rank is preserved
+if and only if \(H^0(U,A^m)\) is finite dimensional for all \(m\geq0\).
+\end{corollary}
+\begin{proof}
+Here \(V=\nu^{-1}U\). Pullback is injective. Conversely, multiplication
+by a fixed nonzero section of \(\mathfrak c\otimes A^b\) for \(b\)
+large embeds \(H^0(V,L^m)\) into \(H^0(U,A^{m+b})\).
+\end{proof}
+
+For example, when the determinant divisors on a singular surface
+avoid the singularities, their intersection matrix is unchanged on
+the indicated resolution. There the rank criterion recovers the
+negative-definite condition in Theorem~\ref{c244:thm:surface}.
+In contrast, on the blowup of a smooth projective threefold at a
+point, the exceptional divisor \(D\) gives a rank-preserving test
+\(\OO_X\to\OO_X(D)\): sections on its complement extend across
+the missing point downstairs after taking the reflexive hull of the
+proper pushforward of each line bundle. But a bundle reflection
+would require a positive witness at every point of \(D\), whereas
+locality forces every section of a local bundle to vanish along
+\(D\). Thus the two criteria are genuinely distinct.
+
+
+
+\begin{thebibliography}{99}
+\small\raggedright\setlength{\itemsep}{3pt}
+
+
+\bibitem{c244:Two}
+\href{https://github.com/JA20261201/MATH/blob/29ee3c478eb3191804abb0516eb659ff6ee36351/publications/2027-01-01/geometry/TwoReflectionBoundaries.pdf}{\emph{Two boundaries for reflection in finite-rank vector bundles}},
+companion mathematical manuscript, revised version (v2), January 1, 2027,
+Theorems~2.1, 2.4, 2.5 and 3.1.
+
+\bibitem{c244:FK}
+P.~J. Freyd and G.~M. Kelly,
+\href{https://people.math.rochester.edu/faculty/doug/otherpapers/Freyd-Kelly.pdf\#page=17}
+{Categories of continuous functors, I},
+\emph{J. Pure Appl. Algebra} \textbf{2} (1972), 169--191,
+Theorem~4.1.3 and its proof.
+\href{https://doi.org/10.1016/0022-4049(72)90001-1}{doi:10.1016/0022-4049(72)90001-1}.
+
+\bibitem{c244:SP}
+The Stacks Project Authors,
+The Stacks Project,
+\href{https://stacks.math.columbia.edu/tag/00OC}
+{Section~10.110: Regular rings and global dimension},
+in particular Lemma~10.110.3 and Proposition~10.110.5;
+\href{https://stacks.math.columbia.edu/tag/0AVT}
+{Section~31.13: Reflexive modules}, in particular
+Lemmas~31.13.4, 31.13.7--31.13.8, 31.13.13--31.13.15 and Remark~31.13.9.
+
+\bibitem{c244:Keeler}
+D.~S. Keeler,
+\href{https://arxiv.org/pdf/math/0108068v5}{Ample filters of invertible sheaves},
+\emph{J. Algebra} \textbf{259} (2003), 243--283,
+Theorems~1.4--1.5 and Corollary~5.19;
+the linked arXiv version includes the subsequent erratum.
+\href{https://doi.org/10.1016/S0021-8693(02)00557-4}
+{doi:10.1016/S0021-8693(02)00557-4}.
+
+\bibitem{c244:Mumford}
+D.~Mumford,
+\href{https://www.numdam.org/item/PMIHES_1961__9__5_0/}
+{The topology of normal singularities of an algebraic surface and a criterion
+for simplicity},
+\emph{Publ. Math. IH\'ES} \textbf{9} (1961), 5--22,
+Section~1, p.~6.
+\href{https://doi.org/10.1007/BF02698717}
+{doi:10.1007/BF02698717}.
+
+\bibitem{c245:Boucksom}
+S.~Boucksom,
+\href{https://www.numdam.org/article/ASENS_2004_4_37_1_45_0.pdf}
+{Divisorial Zariski decompositions on compact complex manifolds},
+\emph{Ann. Sci. \'Ecole Norm. Sup.} (4) \textbf{37} (2004), 45--76,
+Definitions~3.1 and~3.10, Propositions~3.2 and~3.11,
+Theorem~4.5 and Appendix~A.1.
+\href{https://doi.org/10.1016/j.ansens.2003.04.002}{doi:10.1016/j.ansens.2003.04.002}.
+
+\bibitem{c245:Lehmann}
+B.~Lehmann,
+\href{https://arxiv.org/pdf/1103.0440v5}{Comparing numerical dimensions},
+\emph{Algebra Number Theory} \textbf{7} (2013), 1065--1100,
+Definition~3.2 and Proposition~3.3 of the cited arXiv version,
+which recall the divisorial Zariski decomposition of
+N.~Nakayama, \emph{Zariski-decomposition and abundance},
+MSJ Memoirs, vol.~14, Mathematical Society of Japan, Tokyo, 2004.
+
+\bibitem{c245:Lazarsfeld}
+R.~Lazarsfeld,
+\href{https://arxiv.org/pdf/0901.0651}{A short course on multiplier ideals},
+Exercise~1.2, Theorem~2.4, Theorem~2.11 and Lemma~2.13,
+\emph{Analytic and Algebraic Geometry}, IAS/Park City Math. Ser.,
+\textbf{17}, Amer. Math. Soc., Providence, RI, 2010, 451--494.
+
+\end{thebibliography}
+\end{document}
