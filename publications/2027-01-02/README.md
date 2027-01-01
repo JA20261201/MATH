@@ -42,6 +42,10 @@
 
 ## Lean 形式化 · Selected formal proofs
 
+**[第十一批：不可替代分量的容量上界 / Ordered transfer and capacity](verification/lean-11/README.md)**
+
+[主证明](verification/lean-11/Transfer.lean) · [清单](verification/lean-11/manifest.json) · [复验](verification/lean-11/verify.py) · [预期输出](verification/lean-11/expected.txt)。从标量与根基项的坐标展开推导容量定理，包含联合核分离、满射和整列保序转移。抽象代数与坐标间的对应仍为书面论证。
+
 **[第十批：独立代表与同时消去 / Independent representatives and simultaneous cancellation](verification/lean-10/README.md)**
 
 [主证明](verification/lean-10/IndependentRepresentatives.lean) · [清单](verification/lean-10/manifest.json) · [复验](verification/lean-10/verify.py) · [预期输出](verification/lean-10/expected.txt)。补充统一缺口稿：在抽象秩结构下证明 Rado 充分性、配额调度及强制分量的组合论结论。具体域上的实现和后续张量步骤未全部形式化。

@@ -10,6 +10,8 @@
 
 ### 已复核 · Checked
 
+- [不可替代分量的容量上界 / Ordered transfer and capacity](publications/2027-01-02/verification/lean-11/README.md)：Lean 已在有序乘积坐标模型中证明容量定理。由实际行张成条件和对角展开推出，在给定条件下 b+1 个标签中必有一个可省去指定分量。49 项声明含前稿 4 项，非全文或外部抽象代数库的形式化。
+
 - [不可替代的标量积 / Indispensable scalar products](publications/2027-01-02/tensors/IndispensableProducts/README.md)：若每个标签恰命中 a 次、每个位置的标量行张成坐标空间，且不可替代的标量积足以表示各自目标，则容量 b 给出截断自由词上的精确实现判据。缺少张成条件时，a≥3、b≥a+1 有任意域反例，只否定局部容量界。14 项 Lean 声明与有限复算覆盖部分步骤。
 
 - [混合标量的分离判据与反例 / Separating mixed scalar rows](publications/2027-01-02/tensors/ScalarJetSeparation/README.md)：在规定的命中数与分离假设下，给出截断自由词的实现判据。任意域、a,b≥3 时，仅有全部命中位置的一阶分离，仍能让同一主分量承担 b+1 个标签。反例使用辅助分量，不是普通子秩非可加性的反例。23 项 Lean 声明和两个有限复算程序仅覆盖部分证明。
