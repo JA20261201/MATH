@@ -1,0 +1,384 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\VecCat}{\mathrm{Vec}}
+\newcommand{\RefCat}{\mathrm{Ref}}
+\newtheorem{setup}[theorem]{Setup}
+\theoremstyle{definition}
+\newtheorem{exampleblock}[theorem]{Example}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\A}{\mathbb A}
+\title{The cost of compatibility:\\linear representations of nodal support patterns}
+\author{}
+\date{January 2, 2027\\\small AI-generated mathematical manuscript; independently AI-checked, not human peer-reviewed}
+\begin{document}
+\maketitle
+\begin{abstract}
+How many finite closed points must be removed from an affine
+line over the rationals to realize a given compatibility pattern
+by pairs of split nodes? We compare this cost, up to additive
+linear error, with a minimum over rational linear representations
+using at most four strict inequalities per label. A count of
+polynomial sign patterns then shows that almost all patterns
+require at least a constant times \(2^{n/2}/n^{3/4}\) punctures.
+In contrast, a single minimal obstruction of size \(n\) costs
+only quadratically many. The counting argument eliminates the
+linear equations before counting signs; the remaining positivity
+test has size bounded by the number of labels, independently of
+the ambient dimension.
+\end{abstract}
+
+\section{Two measures of cost}
+Throughout, \(K\) is a complex on \(n\ge1\) labeled vertices,
+containing every singleton. A realization over \(\QQ\) starts
+with \(\A^1\) minus \(R\) finite closed points, then identifies
+disjoint pairs of distinct rational points by equating residues.
+For each vertex specify two nodes, with all \(2n\) nodes distinct.
+Additional nodes are allowed. A subfamily is a face if and only
+if there is one line bundle with, for each of its designated
+nodes, a section having that node as its exact zero set.
+The bundle may depend on the subfamily. Let \(\mu(K)\) be
+the minimum \(R\). A missing irreducible polynomial counts
+once, not by degree. The companion paper \cite{nodes} proves
+universality and gives \(2n^2+O(n)\) for the boundary of
+the simplex on \(n\) vertices.
+
+Define a \emph{linear representation} in a rational vector
+space \(V\) by subspaces \(V_i\subset V\) and at most four
+linear forms on each \(V_i\). Its tests are
+\[
+  T_i=\{x\in V_i:\text{all the specified forms at }i
+                          \text{ are strictly positive on }x\}.
+\]
+No forms means the entire subspace. Require that \(K\) is
+the nerve: a subset is a face precisely if the corresponding
+tests have a common vector. We take \(V=\sum_i V_i\) and put
+\[
+  D=\dim V,\qquad d_i=\dim V_i,\qquad
+  C(K)=\min\left(2\sum_i d_i-D\right).
+\]
+All spaces in this definition are finite-dimensional. The
+rational and real nerves of fixed rational data agree by
+density of rational solutions to homogeneous linear equations
+inside the real solution space, with strict inequalities open.
+A representation always exists: take a basis indexed by the
+maximal faces, for each vertex the span of the incident basis
+vectors, and require positive coordinate sum there. Also
+\(D\le\sum_i d_i\), so the cost controls both dimensions.
+
+\begin{theorem}\label{compare}
+For every such complex,
+\[
+ C(K)-4n\le\mu(K)\le C(K)+2n .
+\]
+\end{theorem}
+
+\begin{theorem}\label{count}
+For an absolute \(c>0\), the fraction of complexes on \(n\)
+labeled vertices satisfying
+\[
+   \mu(K)\ge c\,2^{n/2}n^{-3/4}
+\]
+tends to one as \(n\to\infty\), with uniform counting measure.
+\end{theorem}
+
+These bounds concern a constrained representation, not the
+dimension of an arbitrary convex nerve. For enumeration in
+the latter setting see Bukh and Jeffs \cite{bj}. With just
+one shared positivity test and subspaces defined by annihilating
+lists of vectors, infeasibility means the shared form belongs
+to the span of the selected lists, by linear duality. This
+is the basic monotone span program test; see \cite[Section 2.1]{pr}.
+Our forms can depend on the label and the cost counts local
+dimensions rather than the number of defining equations.
+The sign estimate below is classical \cite{alon}.
+
+\section{From nodes to linear data}
+We recall the two ingredients of \cite{nodes} that will be
+used, to make the role of the punctures explicit.
+For a node set \(J\) put \(H=\QQ^\times\otimes_{\mathbb Z}\QQ\)
+in additive notation. The rationalized Picard group is a
+quotient \(\pi:H^J\to H^J/B\), with \(B\) the span of
+evaluation-ratio vectors of the units. Its dimension
+\(\dim B\) is at most \(R\). For a designated node \(j\)
+with marked pair \((a_j,b_j)\), the possible rationalized
+classes, allowing positive rational orders, are
+\begin{equation}\label{shape}
+ \pi(H_j)+\QQ_{>0}\pi(v_j)+\QQ_{>0}\pi(w_j)
+\end{equation}
+where \(H_j\) is the coordinate summand.
+At \(k\ne j\), \(v_j\) is the class of
+\((a_k-a_j)/(b_k-a_j)\), and \(w_j\) uses \(b_j\)
+instead; both have zero \(j\)-coordinate. Indeed one pulls
+back to the principal ideal domain of the normalization
+and takes the two positive orders there. The gluing scalar
+at \(j\) is free and those at other nodes are the indicated
+ratios up to units. Clearing denominators and killing finitely
+many torsion differences restores actual common sections.
+Thus each label tests the intersection of two sets \eqref{shape}.
+
+\begin{proof}[Lower bound in Theorem~\ref{compare}]
+Choose one witness \(x_f\) per maximal face in the quotient,
+and put \(V_i=\Span\{x_f:i\in f\}\),
+\(V=\Span\{x_f\}\). For a node of label \(i\), the image of
+\(V_i\) modulo \(\pi(H_j)\) lies in the span of the two
+directions. In that span the positive combinations are given
+by at most two strict inequalities. Indeed for independent
+directions use their two coordinate forms. In dimension one
+the combinations give either the full line or an open ray;
+in dimension zero there is no inequality. Pulling back and
+intersecting both node tests gives the stated representation
+on \(V_i\). It retains each chosen witness and cannot create
+a new face. As maximal faces are nonempty, \(V=\sum V_i\).
+
+For each of the two nodes \(j\) of \(i\), the intersection
+\(V_i\cap\pi(H_j)\) has dimension at least \(d_i-2\).
+Lift a basis to its own summand \(H_j\). The lifted families
+are jointly independent by directness before quotienting,
+and lie in \(\pi^{-1}(V)\). Hence
+\[
+  2\sum_i d_i-4n\le D+\dim B\le D+R ,
+\]
+as required.
+\end{proof}
+
+\section{Compressing the required unit relations}
+We spell out the freedom in the construction of \cite{nodes}.
+Given one subspace \(U_j\subset V\) and two directions
+\(u_j,u'_j\in V\) per tested node, one can choose rational
+marks and a map \(\Phi:H^J\to V\), before deleting points, with
+\begin{equation}\label{project}
+ \Phi(H_j)=U_j,\qquad\Phi(v_j)=u_j,\qquad\Phi(w_j)=u'_j .
+\end{equation}
+Use one extra pair \(0,1\). Take each remaining marked point
+to be \(l/(l-1)\) for its own prime \(l\), so its ratio at
+the extra pair is \(l\). Send those prime coordinates there
+to the prescribed directions. At a tested node send fresh
+prime coordinates onto a basis of \(U_j\), avoiding primes
+in the other marks' branch ratios. Kill unused primes and
+sum these maps.
+
+Any finite-dimensional \(B_0\subset\ker\Phi\) can now be
+made \emph{exactly} the unit-image span \(B\), at cost
+\(\dim B_0\). Clear the coordinates of a basis in the prime
+basis of \(H^J\) to obtain tuples of positive rationals.
+For each tuple \((r_j)\) remove one distinct irreducible with
+evaluation ratios \(r_j^{p-1}\) at all marked pairs, including
+the auxiliary one. Such interpolation is proved by the shifted
+Eisenstein construction of \cite[Section 3]{nodes}. Since
+these polynomials generate all the units modulo constants,
+their evaluation classes span precisely \(B_0\).
+
+\begin{proof}[Upper bound in Theorem~\ref{compare}]
+Start with any representation and choose \(x_f\) in the
+intersection for each maximal face. We can replace \(V_i\)
+and \(V\) by the spans of the incident and of all witnesses,
+respectively, restricting the forms. No new faces appear.
+If the local dimensions drop by \(e_i\), the ambient dimension
+drops by at most \(\sum e_i\), since the original subspaces
+span. Hence the cost does not increase. Apply this to a
+minimizer and continue to denote the dimensions by \(d_i,D\).
+
+Split the forms on \(V_i\) into two groups of at most two,
+one per node. For each group choose \(U_j,u_j,u'_j\)
+so its test within \(V_i\) is exactly
+\[
+  U_j+\QQ_{>0}u_j+\QQ_{>0}u'_j
+\]
+as a subset of \(V\). Moreover for points \(x\) in the test,
+choose the two positive coefficients \(\alpha(x),\beta(x)\)
+as affine-linear functions on \(V_i\).
+For independent forms use their joint kernel and lifts of
+the two standard basis vectors; take their values as coefficients.
+Dependent forms reduce to one since the test is nonempty.
+For one form take its kernel and use the same direction of value one
+twice, using half the value for each coefficient.
+With no forms use \(U_j=V_i\), zero directions and coefficients
+one. In every case \(x-\alpha(x)u_j-\beta(x)u'_j\) lies in
+\(U_j\) on all of \(V_i\), with positivity needed only on the test.
+
+Choose \(\Phi\) by \eqref{project} and a linear right inverse
+\(s_j:U_j\to H_j\) for its restriction. Lift by
+\[
+ y_j(x)=\alpha(x)v_j+\beta(x)w_j+
+ s_j\big(x-\alpha(x)u_j-\beta(x)u'_j\big).
+\]
+For fixed \(j\) the lift is affine-linear and therefore the
+span of its values has dimension at most \(d_i+1\). Keep only
+the \(y_j(x_f)\) for nodes of vertices in \(f\).
+Their joint span \(Y\) maps onto \(V\), since the \(x_f\)
+span and each has at least one representative.
+Kill \(B_0=Y\cap\ker\Phi\) as above. Then
+\[
+  \dim B_0=\dim Y-D\le2\sum_i(d_i+1)-D .
+\]
+All representatives of each face witness are now equal in
+the quotient; conversely \(\Phi\) factors through it, so any
+compatibility implies an intersection in the original tests.
+This proves the upper bound.
+\end{proof}
+
+\section{Counting the representations}
+\begin{proposition}\label{enum}
+For \(L\ge1\), the number \(N(n,L)\) of complexes on the given
+vertices with \(C(K)\le L\) satisfies
+\[
+ \log_2 N(n,L)=O\big(L^2(n+\log_2(L+1))\big)
+\]
+with an absolute implied constant.
+\end{proposition}
+\begin{proof}
+Take integer \(L\), rounding down if necessary.
+Fix \(D,d_1,\ldots,d_n\) and the numbers of forms at each label.
+We have \(D\le\sum d_i\le L\). Encode \(V_i\) by a matrix
+\(X_i\) of \(d_i\) basis columns in \(V=\QQ^D\), and its
+forms by a matrix \(Y_i\) with \(d_i\) columns and at most
+four rows. All parameters together number at most
+\[
+             (D+4)\sum d_i\le (L+4)L .
+\]
+We bound the number of possible sign patterns over the
+reals, including parameter values not used as bases.
+
+For a fixed nonempty sublist, its membership test is
+\[
+     X_i z_i=x,\qquad Y_i z_i>0
+\]
+for the selected labels, with strict inequalities entrywise.
+Write this as \(Bz=0,\ Az>0\) in the combined variables,
+including \(x\). There are \(m\le 2L\) columns, and \(A\)
+has \(k\le4n\) rows. All entries are affine-linear in the
+parameters. With no inequalities the test always succeeds;
+with no variables and at least one inequality it always fails.
+
+\paragraph{Eliminating the equations.}
+Let \(P\) be the orthogonal projector onto \(\ker B\).
+The Gram matrix \(G=APA^{\mathsf t}\) admits a nonzero
+nonnegative kernel vector precisely when the test fails.
+In fact take the convex hull of the projected row vectors
+of \(A\) in \(\ker B\). If it contains zero, a convex
+combination gives such a kernel vector; conversely a
+nonnegative kernel vector normalizes to that combination
+since \(y^{\mathsf t}Gy=\|PA^{\mathsf t}y\|^2\).
+If the hull misses zero, its nearest point to zero has
+strictly positive inner product with each projected row:
+differentiate squared norm toward that row. This gives
+a solution. This is the strict alternative in elementary form.
+
+\begin{equation}\label{minor}
+ \text{Failure}\quad\Longleftrightarrow\quad
+ \exists\,\varnothing\ne I\subseteq\{1,\ldots,k\}:
+ \quad \det G_{II}=0,\quad \adj(G_{II})>0
+                    \text{ entrywise}.
+\end{equation}
+Indeed take a nonnegative nonzero kernel vector with inclusion-minimal
+support \(I\). The kernel on that support is one-dimensional.
+Otherwise a second independent kernel direction can be subtracted
+up to a first zero coordinate without losing nonnegativity,
+reversing its sign if needed. Any vector in the principal kernel
+extends by zero to the full kernel by the squared norm identity.
+The positive semidefinite principal matrix of corank one has
+adjugate a positive multiple of the outer product of its
+positive kernel generator with itself, by orthogonal diagonalization.
+For a one by one zero matrix the adjugate is \((1)\).
+Conversely a positive column of the adjugate in \eqref{minor}
+is a positive principal kernel vector and extends by zero.
+
+\paragraph{Counting signs without listing all large minors.}
+With indeterminate \(t\), form
+\[
+ d(t)=\det(B^{\mathsf t}B+tI_m),\qquad
+ M(t)=tA\,\adj(B^{\mathsf t}B+tI_m)A^{\mathsf t}.
+\]
+The first nonzero coefficient \(d_l\) in ascending powers
+is positive. Orthogonal diagonalization shows that
+\(t(B^{\mathsf t}B+tI_m)^{-1}\to P\) as \(t\downarrow0\).
+Consequently \(M_l=d_l G\), including if \(G=0\).
+It suffices to record the signs of the \(d_j\), and for
+each coefficient matrix \(M_j\), \(0\le j\le m\), all the
+determinants and adjugate entries in \eqref{minor}.
+Using a positive multiple does not change those tests.
+
+This gives at most \(2^n(2L+1)(1+2^{4n}(1+16n^2))\)
+polynomials for all sublists. Their degrees are
+\(O((L+1)(n+1))\): matrix coefficients have degree at most
+\(2m\), and the remaining determinants have size at most \(k\).
+It matters here that we do not enumerate the minors of
+arbitrary size of the large equation matrix.
+
+For \(s\) real variables and total sum of degrees \(r\ge1\)
+after discarding constants, the number of sign patterns
+including zeros is at most \(4r(8r-1)^s\) by
+\cite[Theorem 2.2 and Remark 2.3]{alon}. If no polynomials
+remain there is only one pattern. Taking logarithms gives
+the asserted order for fixed dimensions and numbers of forms.
+There are at most \((L+1)^{n+1}5^n\) such choices, whose
+logarithm is absorbed in the bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{count}]
+All subsets of cardinality below \(\lfloor n/2\rfloor\),
+followed by an arbitrary choice on that middle level, already
+give \(2^{\binom n{\lfloor n/2\rfloor}}\) complexes for \(n\ge4\).
+The central binomial coefficient is bounded below by a positive
+constant times \(2^n/\sqrt n\).
+If \(\mu(K)<c\,2^{n/2}n^{-3/4}\), then
+\(C(K)\le\mu(K)+4n\) by Theorem~\ref{compare}.
+For sufficiently large \(n\) this is at most
+\(L=2c\,2^{n/2}n^{-3/4}\). Proposition~\ref{enum} bounds
+the logarithm of their number by an absolute constant times
+\(c^2 2^n/\sqrt n\) for fixed \(0<c<1\) and sufficiently
+large \(n\). Choose \(c\) small enough to make this at most
+half the central binomial coefficient. The fraction tends
+to zero.
+\end{proof}
+
+This is a counting lower bound; it does not exhibit a particular
+sequence attaining it. The comparison is over rational data.
+We use real parameter spaces only to bound the number of
+possible signs and do not assume arbitrary real representations
+can be rationalized.
+
+\paragraph{Verification scope.}
+The Lean proofs address affine selection and the one-dimensional
+kernel step under explicit linear hypotheses. The finite replay
+compares the projection, adjugate and direct feasibility tests
+over the rationals. These checks do not formalize the geometric
+construction, sign-pattern theorem or asymptotic count.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{alon} N.~Alon,
+\href{https://doi.org/10.1112/S0025579300013875}{The number of polytopes, configurations and real matroids},
+Mathematika 33 (1986), 62--71.
+\bibitem{bj} B.~Bukh and R.~A.~Jeffs,
+\href{https://arxiv.org/abs/2203.12063}{Enumeration of interval graphs and \(d\)-representable complexes},
+arXiv:2203.12063.
+\bibitem{pr} T.~Pitassi and R.~Robere,
+\href{https://www.cs.toronto.edu/~toni/Papers/pr-stoc18.pdf}{Lifting Nullstellensatz to monotone span programs over any field},
+STOC 2018, Section 2.1.
+\bibitem{nodes}
+\href{https://github.com/JA20261201/MATH/blob/7a277ce519e30d7b341551b7cc40c83df3d76bec/publications/2027-01-02/geometry/RationalNodesAndUnitRank/RationalNodesAndUnitRank.pdf}{Singleton supports on rational nodal curves: universality and a quadratic unit cost}, companion manuscript (2027).
+\end{thebibliography}
+\end{document}

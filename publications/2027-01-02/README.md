@@ -12,6 +12,7 @@
 | [仿射曲线的行列式判据与五阶障碍](geometry/DeterminantWindows/DeterminantWindows.pdf) · Prescribed block ranks · [TeX](geometry/DeterminantWindows/DeterminantWindows.tex) | 6 | [范围与命令](geometry/DeterminantWindows/README.md) · [Lean](geometry/DeterminantWindows/manifest.json) · [有限复算](geometry/DeterminantWindows/check_widths.py) |
 | [保留除子关系的捏合](geometry/PinchingWithPrescribedSupports/PinchingWithPrescribedSupports.pdf) · Pinching with prescribed supports · [TeX](geometry/PinchingWithPrescribedSupports/PinchingWithPrescribedSupports.tex) | 5 | [范围与命令](geometry/PinchingWithPrescribedSupports/README.md) · [Lean](geometry/PinchingWithPrescribedSupports/manifest.json) · [有限复算](geometry/PinchingWithPrescribedSupports/orbits.py) |
 | [有理节点曲线与单位秩](geometry/RationalNodesAndUnitRank/RationalNodesAndUnitRank.pdf) · Rational nodes and unit rank · [TeX](geometry/RationalNodesAndUnitRank/RationalNodesAndUnitRank.tex) | 5 | [范围与命令](geometry/RationalNodesAndUnitRank/README.md) · [Lean](geometry/RationalNodesAndUnitRank/manifest.json) · [精确复算](geometry/RationalNodesAndUnitRank/check_nodes.py) |
+| [相容模式的表示代价](geometry/CostOfCompatibility/CostOfCompatibility.pdf) · The cost of compatibility · [TeX](geometry/CostOfCompatibility/CostOfCompatibility.tex) | 5 | [范围与命令](geometry/CostOfCompatibility/README.md) · [Lean](geometry/CostOfCompatibility/manifest.json) · [符号判据复算](geometry/CostOfCompatibility/check_signs.py) |
 
 ## Lean 形式化 · Selected formal proofs
 
