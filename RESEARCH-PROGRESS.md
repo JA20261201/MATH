@@ -14,6 +14,8 @@
 
 ### 已复核 · Checked
 
+- [光滑射影覆盖的分离秩差异 / Proper-cover rank gaps and common-bundle detection](publications/2027-01-01/geometry/ProperCoverProjectiveRankGaps.pdf)：对每个奇素数 p，构造连通的有限 étale 覆盖。模型维数充分高时，整体最小分离秩至少为 n+p，所有真子群拉回各自的最小分离秩的最大值恰为 n。若要求分离丛来自同一个整体丛，在构造中只检验一个指定真子群就能得到整体最小秩。连续丛和代数丛均适用；这是加法差距，不是比值无界的结论。
+
 - [真子群覆盖与二次型族分类 / Coherent proper-cover separation and quadratic pencils](publications/2027-01-01/geometry/CoherentProperCoverSeparation.pdf)：在文中的齐次二次型模型内，固定忠实不可约核表示和一个正则轨道。对奇素数 p、秩 b ≥ 2 的初等阿贝尔商群，存在同一提升在所有真子群覆盖上都允许分离、整体却对任意标量均无解的例子，当且仅当 b ≥ 3，或 b = 2 且 p ≥ 5。文中还分类了任意有限维空间上两个独立齐次二次型的共同仿射张成水平集何时存在。
 
 - [循环检验与整体分离 / Cyclic scalar compatibility and Veronese frames](publications/2027-01-01/geometry/CyclicScalarFrameSeparation.pdf)：在文中固定表示类型的有限基底上，各循环覆盖可分别分离，却未必能共用一个标量。另有例子即便使用同一标量，各循环覆盖都能分离，但任何标量都无法实现整体分离。给出了二元齐次二次型铅笔的分类。
@@ -265,7 +267,7 @@
 
 ### 复核中 · In review
 
-- 光滑射影覆盖：在足够高维的模型中，研究不预先指定核表示时的最小分离秩。各真子群拉回分别选丛与共用一个整体丛的差别已通过两路 AI 初审，正在整理合稿。
+- 固定素数的分离秩差异：正核查在同一个奇素数下，加法差距何时仍能任意增大。低秩公式与两个构造已通过两路 AI 初审，英文稿整理中。
 
 - 数域上的表示比较：正检验带标记的 Hodge 条件能否从各构件的系数下降推进到群的局部内型，并区分局部判据和整体拼接所需的额外条件。
 
