@@ -40,6 +40,7 @@ These are working manuscripts, not journal publications. Read the hypotheses in 
 | [单轨道恢复秩二分离](geometry/TransitiveRankTwoDescent.pdf) | Transitive rank-two descent · [TeX](geometry/TransitiveRankTwoDescent.tex) | 8 | 核自由作用且只有一个标签轨道时，离散扩张上可分离等价于任意高有限模型上可分离。 |
 | [多轨道秩二分离的完整斜率判据](geometry/RelativePairDirectionDescent.pdf) | Relative pair-direction lifting · [TeX](geometry/RelativePairDirectionDescent.tex) | 13 | 指数为奇素数的 Heisenberg 模型。只需检查投影为二维平面的稳定子，根基直线的斜率不受限。 |
 | [中心扩张下的有限同调判据](geometry/FiniteHomologySeparation.pdf) | Finite homology criterion · [TeX](geometry/FiniteHomologySeparation.tex) | 10 | 奇素数、非平凡中心循环核自由作用及指定秩三商。可用整数矩阵或预定层的第二陈类判断。 |
+| [三变量同余与四轨道检验](geometry/ThreeVariableOrbitCriteria.pdf) | Three-variable orbit criteria · [TeX](geometry/ThreeVariableOrbitCriteria.tex) | 10 | 在前篇的中心循环核假设下，只需检验至多四个原始标签轨道，且三个不够。 |
 
 补充证明 · [二幂阶核的变形塔分类 / Two-primary towers](geometry/TwoPrimaryTowers.md). This is a supplement to the punctured-curve paper, not a separate submission.
 
