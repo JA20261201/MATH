@@ -42,6 +42,7 @@ These are working manuscripts, not journal publications. Read the hypotheses in 
 | [中心扩张下的有限同调判据](geometry/FiniteHomologySeparation.pdf) | Finite homology criterion · [TeX](geometry/FiniteHomologySeparation.tex) | 10 | 奇素数、非平凡中心循环核自由作用及指定秩三商。可用整数矩阵或预定层的第二陈类判断。 |
 | [三变量同余与四轨道检验](geometry/ThreeVariableOrbitCriteria.pdf) | Three-variable orbit criteria · [TeX](geometry/ThreeVariableOrbitCriteria.tex) | 10 | 在前篇的中心循环核假设下，只需检验至多四个原始标签轨道，且三个不够。 |
 | [任意商秩下的交换子块判据](geometry/CommutatorBlockSeparation.pdf) | Commutator blocks · [TeX](geometry/CommutatorBlockSeparation.tex) | 12 | 允许每个素数。离散模型下适用于任意轨道数，有限高模型下对单轨道得到充要条件。 |
+| [二步幂零群的联合检测与仿射关联](geometry/ClassTwoDetectorIncidence.pdf) | Universal subgroup detection and affine incidence sets · [TeX](geometry/ClassTwoDetectorIncidence.tex) | 13 | 对忠实传递作用，刻画哪些子群合起来能检测每个给定表示的分离失败。奇素数域上的二次方程组可实现为必要检测方向。 |
 | [固定奇素数下的分离秩差异](geometry/FixedPrimeOrbitRepairGaps.pdf) | Orbit repair costs and fixed-prime gaps · [TeX](geometry/FixedPrimeOrbitRepairGaps.tex) | 16 | 在二次相位扩张中，低于两倍中心块秩时求出精确修复代价；固定奇素数 p，加法差距仍可任意大。 |
 | [光滑射影覆盖的分离秩差异](geometry/ProperCoverProjectiveRankGaps.pdf) | Proper-cover rank gaps and common-bundle detection · [TeX](geometry/ProperCoverProjectiveRankGaps.tex) | 16 | 对文中足够高维的连通覆盖，各真子群分别选丛时，最小秩的最大值为 n；共用整体丛时，最小秩等于整体分离秩，至少为 n+p。 |
 | [真子群覆盖与二次型族分类](geometry/CoherentProperCoverSeparation.pdf) | Coherent proper-cover separation and quadratic pencils · [TeX](geometry/CoherentProperCoverSeparation.tex) | 14 | 固定核表示的齐次二次型模型中，给出同一提升通过所有真子群检验但整体仍无解的精确秩边界。 |

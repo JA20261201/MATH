@@ -1,0 +1,464 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Cl}{\operatorname{cl}}
+\newcommand{\Irr}{\operatorname{Irr}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\Id}{\operatorname{id}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Inj}{\operatorname{Inj}}
+\title{Universal subgroup detection for separation:\\class-two groups and affine incidence sets}
+\author{}
+\date{January 1, 2027\\\small AI-generated mathematical manuscript; independently AI-checked, not human peer-reviewed}
+\begin{document}
+\maketitle
+\begin{abstract}
+Fix a transitive finite \(G\)-set \(G/S\). A family of proper subgroups detects separation universally if, for every one fixed complex \(G\)-representation, embeddings of the full restricted label sets on that family imply a \(G\)-embedding of \(G/S\). We prove a character-free criterion for this implication when \(G\) is finite of nilpotency class at most two and \(S\) is core-free, without restrictions on the exponent or center. The two tests involve commutators of stabilizer elements with the group, and genuine conjugacy classes of certain minimal overgroups of the stabilizer. A class-two matrix-space construction turns the latter condition into diagonalizability over the prime field. It produces equal basic group orders with exponentially different smallest singleton-detector orders, and unbounded detector-family sizes at a fixed odd prime when the orders of the individual subgroups are capped, even with unrestricted subgroup types under that cap. The necessary noncentral directions in another instance realize any specified finite affine quadratic incidence set. These statements concern detection in a specified representation, not equality of minimum separating ranks. They give exact corresponding tests for specified associated algebraic bundles on connected projective torsors, and bounded-rank associated continuous bundle tests on sufficiently high projective models of \(p\)-groups.
+\end{abstract}
+\noindent\textbf{2020 Mathematics Subject Classification.} 20C15, 20D15, 55R40, 14E20, 15A30.\\
+\textbf{Keywords.} Subgroup detection; separating bundles; pointwise stabilizers; class-two groups; diagonalizable directions; finite incidence sets.
+
+\section{Introduction}
+
+Let \(G\) be a finite group and \(S<G\). We consider injections of the finite label set \(\Lambda=G/S\), with its actual left action, into a finite-dimensional complex representation \(V\). For a subgroup \(H\le G\) the restricted set \(\Lambda|_H\) includes all the labels and all the actual \(H\)-orbits, not just one orbit through \(S\). For a family \(\mathcal H\) of proper subgroups, say that \(\mathcal H\) \emph{detects} on \(G/S\) if for every one fixed \(G\)-representation \(V\),
+\begin{equation}
+  \left(\ \Lambda|_H \hookrightarrow V|_H
+       \text{ equivariantly for every }H\in\mathcal H\ \right)
+       \quad\Longrightarrow\quad
+       \Lambda\hookrightarrow V\text{ equivariantly}.
+  \label{eq:detect}
+\end{equation}
+The reverse implication always holds, by restriction. The local injections need not be restrictions of a single previously selected map, but the representation in \eqref{eq:detect} is the same throughout. In particular, this is not an equality of independently minimized dimensions or even of common-root minimum dimensions. Such rank comparisons and examples in specific quadratic phase groups were considered in \cite[Sections~5--8]{ProperGap}. Here we give structural group-theoretic detection criteria.
+
+We use the standard correspondence between orbits in a representation and exact point stabilizers. The fixed-subspace and pointwise-stabilizer formalism is that of Balodi--Palcoux \cite[Definition~3.5 and Lemma~3.7]{BP}; their work concerns, among other things, existence of irreducibles with specified pointwise stabilizer. The orbit configuration spaces in Hill \cite[Definitions~2.5 and~2.7, Propositions~2.6 and~2.8, Theorem~2.9]{Hill} give the actual space of injections of an \(H\)-set into a representation. For a closely related viewpoint on restriction of orbit embeddings and intersections of stabilizers under direct sums, see Rubin \cite[Lemma~4.1, Proposition~4.5 and Theorem~4.6]{Rubin}. That work studies transfer systems realized by representation-universes; it determines transfers of a fixed universe from its ambient group orbits. Our question instead fixes a single transitive label set and asks for the universal implication \eqref{eq:detect} across all representations. We do not claim a new general orbit-configuration formalism or a classification of transfer systems.
+
+For arbitrary finite groups there is a finite irreducible-support test for \eqref{eq:detect}. For \(p\)-groups a simple normalizer argument also shows that faithful nonregular transitive labels always have a single proper detector. Thus an unbounded \emph{unconstrained} minimum number of detectors is not a possible phenomenon in that class. The quantitative questions pursued here are the order of the smallest individual detector and the number of necessary tests when the subgroups are required to be small. In finite groups of class at most two we obtain actual commutator conditions with no reference to an irreducible-character table.
+
+Here and below an atom above \(S\) means a minimal strict overgroup of \(S\). For a subgroup \(S\) of a class-two group, let \(Z=Z(G)\). If \(S\) is core-free, then \(S\cap Z=1\). For each prime-order subgroup \(L\le Z\), define
+\begin{equation}
+ T_L=\left\langle s\in S:L\not\le [s,G]\right\rangle.
+ \label{eq:TL}
+\end{equation}
+The elementwise commutator image \([s,G]\) is a subgroup, by the class-two condition. For an atom \(K>S\) with \(K\cap Z=1\), choose \(x\in K\setminus S\) and define
+\begin{equation}
+ D_K=\bigcap_{s\in S}[xs,G]\le Z .
+ \label{eq:DK}
+\end{equation}
+We will prove that \(D_K\) is independent of this choice of \(x\).
+
+\begin{theorem}[Class-two detection]\label{thm:class}
+Let \(G\) be finite, with \([G,G]\le Z(G)\), and \(S<G\) be core-free. A family \(\mathcal H\) of proper subgroups detects on \(G/S\) if and only if it satisfies both of the following:
+\begin{enumerate}
+ \item[\rm(C)] For every prime-order \(L\le Z\), there exist \(H\in\mathcal H\) and \(g\in G\) with \(L\le H\) and \(gT_Lg^{-1}\le H\).
+ \item[\rm(N)] For every atom \(K>S\) with \(K\cap Z=1\) and \(D_K=1\), some \(H\in\mathcal H\) contains a \(G\)-conjugate of \(K\).
+\end{enumerate}
+The same criterion holds if \eqref{eq:detect} is required only for determinant-one representations.
+\end{theorem}
+
+This criterion applies to finite groups of class at most two, not only to odd-exponent groups. In particular the conjugate containment in condition (N) is containment of the genuine subgroup, with any central components in its lifts, not containment of a subgroup of a quotient. The proof in Section~\ref{sec:class} also identifies the pointwise stabilizers of the worst representations, and explains why the atoms with \(D_K\ne1\) need no additional test.
+
+The application in Sections~\ref{sec:matrices}--\ref{sec:incidence} identifies certain required overgroups in a class-two exponent-\(p\) group with diagonalizable directions in a matrix space. Their possible incidence sets include the rational points of any specified affine quadratic system over the prime field. We obtain an explicit difference between smallest detector orders in two groups with the same group order, center order, stabilizer order, and stabilizer-normalizer order. In the diagonal-matrix example, capping the subgroup order gives an unbounded minimum number of tests at fixed \(p\), even when the subgroups are not required to contain the center. Finally we explain the geometric interpretation for specified associated bundles, with the rank restriction needed in the continuous category.
+
+\section{Fixed spaces and finite detector tests}\label{sec:general}
+
+For a representation \(V\) and subgroup \(A\le G\), put
+\[
+ \Cl_V(A)=\{g\in G:g v=v\ \text{for all }v\in V^A\}.
+\]
+There exists a vector with stabilizer precisely \(A\) if and only if \(\Cl_V(A)=A\), by avoiding the finitely many proper fixed subspaces inside \(V^A\). The zero vector is allowed for \(A=G\). This proves the transitive orbit test. On restriction to \(H\), take one representative \(g\) of each double coset in \(H\backslash G/S\) and put \(A_g=H\cap gSg^{-1}\). The full set injects if and only if
+\begin{equation}
+ H\cap\Cl_V(A_g)=A_g\quad\text{for all these }g,
+ \label{eq:orbit}
+\end{equation}
+together with \(V^H\ne0\) if there is more than one \(H\)-fixed label. Indeed choose exact-stabilizer vectors, nonzero for the nonsingleton orbits, and distinct norms on the chosen orbit images, with respect to an invariant Hermitian metric. A single fixed label can use zero; two or more such labels require a nonzero fixed space. This is the orbit-space criterion of \cite{Hill} in the form needed here.
+
+\begin{proposition}[Universal finite witnesses]\label{prop:witness}
+For every atom \(K>S\), let
+\begin{equation}
+ W_K=\bigoplus_{\substack{U\in\Irr(G)\\ U^S=U^K}} U,
+ \label{eq:WK}
+\end{equation}
+using one representative of each irreducible. Then a family \(\mathcal H\) detects if and only if for every atom \(K>S\) there exist \(H\in\mathcal H\) and \(g\in G\) such that
+\begin{equation}
+        H\cap\Cl_{W_K}(H\cap gSg^{-1})>H\cap gSg^{-1}.
+ \label{eq:finitewitness}
+\end{equation}
+This test is unchanged under the determinant-one convention. Each failure of detection has a determinant-one witness of dimension at most \(2|G|\).
+\end{proposition}
+\begin{proof}
+The module \(W_K\) contains the trivial representation, and \(W_K^S=W_K^K\); hence it fails globally. Its support is maximal among representations with this fixed-space equality. Neither the pointwise stabilizers nor the existence of a nonzero fixed space changes by adding multiplicities of already occurring irreducibles. If a representation \(V\) fails globally, choose an atom \(K\) inside \(\Cl_V(S)\), so \(V^S=V^K\). Every irreducible summand of \(V\) occurs in \(W_K\), and the pointwise stabilizers of \(W_K\) are contained in the corresponding ones for \(V\). Thus whenever \(V\) passes a local injection test, \(W_K\) also passes it, including the fixed-label condition since \(W_K\) contains the trivial representation. This proves sufficiency of \eqref{eq:finitewitness}; necessity follows by testing the offending \(W_K\) itself.
+
+For a unitary realization, the dual has an anti-linear equivariant identification with the representation and thus identical pointwise stabilizers and fixed-space dimensions. Replacing \(W_K\) by \(W_K\oplus W_K^\vee\) gives trivial determinant and preserves every injection condition. The degree sum bound \(\sum_{U\in\Irr(G)}\dim U\le\sum_U(\dim U)^2=|G|\) gives the rank bound.
+\end{proof}
+
+For a Gelfand pair \((G,S)\), whose \(G/S\)-permutation representation is multiplicity-free, the constituents of the \(G/K\)-permutation representation all have exactly one \(S\)-fixed dimension and exactly one \(K\)-fixed dimension. Thus they occur in \(W_K\). The vector at the coset \(K\) in that permutation representation is \(S\)-fixed with stabilizer \(K\). Consequently \(\Cl_{W_K}(S)=K\) in this special case. The general computation of \(\Cl_{W_K}\) is the additional problem addressed below.
+
+\subsection{Prime-power groups: a subgroup-only support test}
+
+For a finite \(p\)-group, every irreducible is induced from a linear character of a subgroup. One elementary proof is to pass to the faithful quotient of the irreducible. If this quotient is not abelian, take a normal abelian noncentral subgroup \(B\), for instance generated by the center and a noncentral element of the second center. There must be more than one \(B\)-weight, because a single weight would make \(B\) scalar, contradicting faithfulness. The weights are transitively permuted, a weight space is irreducible for its proper inertia subgroup, and the representation is induced from it. Induction on the group order, with inflation from the faithful quotient, proves the assertion.
+
+Thus one can restate \eqref{eq:finitewitness} using only subgroups and double cosets. For each pair \(D\triangleleft B\le G\) with cyclic quotient \(B/D\), define the integer
+\begin{equation}
+ \nu_{B,D}(A)=
+ \#\{AgB\in A\backslash G/B:B\cap g^{-1}Ag\le D\}.
+ \label{eq:nu}
+\end{equation}
+This is the fixed dimension on \(A\) of \(\Ind_B^G\chi\) for a linear character of kernel \(D\): each \(A\)-orbit of coset lines gives one invariant dimension if its stabilizer acts trivially on the line, and zero otherwise. The calculation is independent of the choice of primitive character of the cyclic quotient. Among these pairs choose all with \(\nu_{B,D}(S)=\nu_{B,D}(K)\). Their induced modules have support exactly that of \(W_K\): every constituent is allowed, and the monomial description realizes every allowed irreducible. Equation \eqref{eq:finitewitness} is therefore equivalent to the following subgroup test: for every atom \(K>S\), there exist an \(H\in\mathcal H\), a \(g\in G\), and a minimal strict overgroup \(L\) of \(A=H\cap gSg^{-1}\) in \(H\), such that \(\nu_{B,D}(A)=\nu_{B,D}(L)\) for every selected pair. This is a finite mathematical test not requiring a character table; the class-two result will remove even the induced-module support calculation.
+
+We record a cardinality boundary. Let \(G\) be a finite \(p\)-group and \(N=N_G(S)\). The group \(N\) preserves \(V^S\) and normalizes \(\Cl_V(S)\). If \(\Cl_V(S)>S\), the normalizer condition for \(p\)-groups gives \(N_{\Cl_V(S)}(S)>S\). Hence
+\[
+             \bigl(\Cl_V(S)\cap N\bigr)/S
+\]
+is a nontrivial normal subgroup of \(N/S\), and contains a central subgroup of order \(p\). So in Proposition~\ref{prop:witness} it suffices to use preimages of the order-\(p\) subgroups of \(\Omega_1 Z(N/S)\), where \(\Omega_1\) of an abelian \(p\)-group denotes its subgroup of elements killed by \(p\). If \(S\) is not normal in \(G\), then \(N\) itself is a single proper detector: the orbit through \(S\) already detects the strict pointwise stabilizer. This is the familiar normalizer property for subgroup atoms (compare the proof of Corollary~3.26 in \cite{BP}).
+
+For completeness, the complementary normal-stabilizer case also has an exact description.
+
+\begin{proposition}[Normal stabilizer]\label{prop:normal}
+Let \(G\) be finite, \(S\triangleleft G\), and \(Q=G/S\ne1\). A family detects if and only if, for every minimal nontrivial normal subgroup \(L\triangleleft Q\), some \(H\in\mathcal H\) contains \(S\) and has \((H/S)\cap L\ne1\).
+\end{proposition}
+\begin{proof}
+In this case \(V^S\) is a representation of \(Q\) and \(\Cl_V(S)/S\) is its kernel. Every nontrivial such kernel contains a minimal nontrivial normal subgroup. For \(H\) containing \(S\), all restricted orbits have stabilizer \(S\) and are regular \(H/S\)-sets. A subgroup as in the stated condition detects the nontrivial kernel, proving sufficiency.
+
+Conversely if a minimal normal \(L\) is missed, take \(W\) to be the sum of all irreducibles not inflated from \(Q\), and the inflated regular representation of \(Q/L\). Its \(S\)-fixed space has kernel \(L\) in \(Q\), so \(W\) fails globally but passes every test with \(H\ge S\). If \(H\not\ge S\), put \(T=H\cap S\). For any irreducible \(U\) of \(H/T\), the induced module \(\Ind_H^G U\) has dimension \([G:H]\dim U\), whereas its \(S\)-fixed space has dimension \([G:HS]\dim U\): the \(S\)-orbits on \(G/H\) have stabilizers conjugate to \(T\), acting trivially on the corresponding coordinate space. The latter dimension is strictly smaller, so some noninflated irreducible constituent restricts with \(U\) by Frobenius reciprocity. Consequently the \(T\)-fixed space of \(W\) contains every irreducible of \(H/T\), and a generic vector has exact \(H\)-stabilizer \(T\). Every restricted label orbit has this stabilizer. Thus \(W\) also passes these tests, including distinct singleton labels by its trivial summand. Use \(W\oplus W^\vee\) for trivial determinant.
+\end{proof}
+
+For a \(p\)-group \(Q\), the minimal nontrivial normal subgroups are exactly the order-\(p\) lines in \(\Omega_1 Z(Q)\). If \(\Omega_1 Z(Q)<Q\), its preimage is a singleton proper detector. If \(Q\) is elementary abelian of rank at least two, the minimum number of proper detectors is \(p+1\): the images must cover all lines; \(p\) proper subspaces cannot cover since each has at most \(|Q|/p\) elements and they all contain zero, whereas \(p+1\) hyperplanes through a fixed codimension-two subspace cover \(Q\). If \(Q=C_p\), no proper detector family exists. Together with the normalizer argument this gives the absolute minimum cardinality for \(p\)-groups. In particular, for faithful nonregular transitive labels (\(S\) nontrivial and core-free), the minimum is always one. It remains meaningful to ask how small such a single subgroup can be, or how many tests are necessary when each test subgroup is required to have small order.
+
+\section{Class-two computation}\label{sec:class}
+
+Assume the hypotheses of Theorem~\ref{thm:class}. Since \(S\cap Z=1\) and \([S,S]\le S\cap Z\), the group \(S\) is abelian. Moreover
+\begin{equation}
+ N_G(S)=C_G(S).
+ \label{eq:normalizer}
+\end{equation}
+Indeed commutators with elements of a normalized \(S\) belong to \(S\cap Z\). If an atom \(K>S\) meets \(Z\) nontrivially, then \(K=SL\) for a prime-order subgroup \(L\le K\cap Z\). Otherwise \(K\) is abelian, \([K:S]\) is prime, and \(K=S\langle x\rangle\) for any \(x\in K\setminus S\). In particular \(x\notin SZ\).
+
+We use a basic character fact for groups of class at most two. For an irreducible \(U\), let \(\chi:Z\to\C^\times\) be its scalar central character and put
+\[
+ R_\chi=\{u\in G:\chi([u,G])=1\}.
+\]
+An element of \(R_\chi\) acts by a scalar, by Schur's lemma and the commutator identity. The resulting scalar character \(\theta:R_\chi\to\C^\times\) extends \(\chi\). Outside \(R_\chi\) the trace is zero, since conjugating an operator multiplies it by a nontrivial scalar. After quotienting by \(\ker\chi\le Z\), the image of \(R_\chi\) is precisely the center, and every specified character of that center is realized in an irreducible, by inducing the character and taking an irreducible summand. Any compatible values on a subgroup of this abelian center can be extended to it. This is the standard character-radical description; compare Benson--Kessar--Linckelmann \cite[Section~3, Proposition~3.1]{BKL} for a faithful derived character after quotienting (see the proof wording correction in \cite[Section~7]{BKLErr}), and Bardestani--Mallahi-Karai--Salmasian \cite[Theorem~3.9 and Corollary~3.10]{BMS} for the nondegenerate commutator case. We have recalled the direct trace proof needed also in the degenerate case.
+
+In particular, for \(A\le S\), averaging over \(A\) gives
+\begin{equation}
+ \dim U^A=\frac{\dim U}{|A|}\sum_{a\in A\cap R_\chi}\theta(a).
+ \label{eq:dimfixed}
+\end{equation}
+Thus \(U^A\ne0\) if and only if \(\theta\) is trivial on \(A\cap R_\chi\).
+
+\subsection{Central atoms}
+
+\begin{lemma}\label{lem:central}
+For a prime-order subgroup \(L=\langle z\rangle\le Z\), and every \(A\le S\),
+\begin{equation}
+     \Cl_{W_{SL}}(A)=
+        \begin{cases}
+          AL,&T_L\le A,\\
+          A,&T_L\not\le A,
+        \end{cases}
+ \label{eq:centralcl}
+\end{equation}
+where \(T_L\) is given in \eqref{eq:TL}.
+\end{lemma}
+\begin{proof}
+Each irreducible trivial on \(L\) belongs to \(W_{SL}\). In particular the regular representation of \(G/L\), inflated to \(G\), has all its constituents in \(W_{SL}\). Its \(A\)-fixed space has pointwise stabilizer precisely \(AL\): the indicator vector of the subgroup image of \(A\) in the regular basis has exactly that stabilizer. Therefore
+\[
+                     A\le\Cl_{W_{SL}}(A)\le AL.
+\]
+For an irreducible with \(\chi(z)\ne1\), the equality \(U^{SL}=U^S\) holds precisely if \(U^S=0\). Such an allowed irreducible has \(U^A\ne0\) precisely when its scalar character \(\theta\) is trivial on \(A\cap R_\chi\) but not on \(S\cap R_\chi\), by \eqref{eq:dimfixed}. Such a \(\theta\) exists for a given \(\chi\) if and only if \(S\cap R_\chi\not\le A\). To see sufficiency, take a character of \(S\cap R_\chi\) trivial on \(A\cap R_\chi\) but nontrivial on the former group. On the subgroup generated by \(Z\) and \(S\cap R_\chi\) prescribe this character and \(\chi\); they are compatible since \(S\cap Z=1\). They descend and extend in the abelian center \(R_\chi/\ker\chi\) of the quotient. The resulting scalar character is realized as above.
+
+Existence of a \(\chi\) with \(\chi(z)\ne1\) and an \(s\in S\setminus A\) in \(R_\chi\) is equivalent to existence of an \(s\in S\setminus A\) with \(z\notin[s,G]\). Indeed finite abelian character separation in \(Z/[s,G]\) gives exactly such a \(\chi\). The absence of such an \(s\) is equivalent to \(T_L\le A\). If such \(s,\chi\) exist, the corresponding allowed irreducible has nonzero \(A\)-fixed space with nontrivial \(z\)-action, ruling out the nontrivial cosets of \(A\) in \(AL\) in the pointwise stabilizer. Otherwise every \(A\)-fixed summand is trivial on \(L\), so \(AL\) fixes it. This proves \eqref{eq:centralcl}.
+\end{proof}
+
+For an actual \(H\)-orbit with stabilizer \(A_g=H\cap gSg^{-1}\), conjugate \eqref{eq:centralcl} by \(g\). Since \(L\) is central, disjoint from \(S\), and has prime order, the intersection \(H\cap(A_gL)\) strictly contains \(A_g\) exactly when \(L\le H\). It follows that the family fails \(W_{SL}\) on some local orbit precisely when (C) holds for \(L\). This statement does not assume \(H\) contains \(S\) or any conjugate of \(S\).
+
+\subsection{Noncentral atoms}
+
+\begin{lemma}\label{lem:noncentral}
+Let \(K>S\) be an atom with \(K\cap Z=1\). Then
+\begin{equation}
+                   \Cl_{W_K}(S)=K D_K .
+ \label{eq:noncentralcl}
+\end{equation}
+In particular \(D_K=\Cl_{W_K}(S)\cap Z\) is intrinsic. When \(D_K=1\), one has \(\Cl_{W_K}(A)=A\) for every proper subgroup \(A<S\).
+\end{lemma}
+\begin{proof}
+Fix \(x\in K\setminus S\). For every \(s\in S\), the normal closure of \(xs\) is \(R_s=\langle xs,[xs,G]\rangle\). The images of \(K\) and \(S\) in \(G/R_s\) are the same. Hence every constituent of the inflated regular representation of \(G/R_s\) is allowed in \(W_K\). The pointwise stabilizer of its \(S\)-fixed space is \(SR_s=K[xs,G]\), by the indicator-vector argument. Using \(K\cap Z=1\), the intersection of these subgroups over all \(s\) is \(KD_K\). Thus \(\Cl_{W_K}(S)\le KD_K\).
+
+Conversely for any allowed irreducible \(U\) with \(U^S\ne0\), the element \(x\) fixes \(U^S\) pointwise. Write \(e_S=|S|^{-1}\sum_{s\in S}\rho_U(s)\) for the invariant-space projection. Then
+\[
+ \operatorname{tr}(\rho_U(x)e_S)=\dim U^S>0.
+\]
+The left-hand side is an average of \(\operatorname{tr}\rho_U(xs)\). At least one \(xs\) therefore belongs to the radical \(R_\chi\) of this irreducible. Its central character is trivial on \([xs,G]\), hence on \(D_K\). This shows that \(KD_K\) fixes \(W_K^S\), proving \eqref{eq:noncentralcl}. The equality with the intersection on \(Z\) follows.
+
+Suppose \(D_K=1\) and \(A<S\). All linear characters of \(G/Z\) that are trivial on the image of \(A\) but not on the image of \(S\) are allowed, since their \(S\)-fixed space is zero. Their common kernel, pulled back to \(G\), is \(AZ\). Indeed in the abelian quotient \(G/AZ\) the characters nontrivial on the nonzero subgroup \(SZ/AZ\) generate the full dual: a character trivial there is a quotient of two characters nontrivial there. Thus \(\Cl_{W_K}(A)\le AZ\). On the other hand, \(W_K^A\supseteq W_K^S\) gives \(\Cl_{W_K}(A)\le K\) from \eqref{eq:noncentralcl}. Because \(K\cap Z=1\), one has \(AZ\cap K=A\). Hence \(\Cl_{W_K}(A)=A\), as asserted.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:class}]
+The central atoms are exactly the \(SL\) with \(L\le Z\) prime-order. Lemma~\ref{lem:central} and the orbit test give condition (C), necessarily and sufficiently for the central witnesses.
+
+For an atom \(K>S\) with \(K\cap Z=1\) but \(D_K\ne1\), choose a prime-order subgroup \(L\le D_K\). By \eqref{eq:noncentralcl}, every allowed constituent of \(W_K\) has its \(S\)-fixed space also fixed by \(L\). Its support is thus among that of \(W_{SL}\). A local failure of \(W_{SL}\) forces failure of \(W_K\); consequently (C) already tests these atoms.
+
+For \(K\cap Z=1\) and \(D_K=1\), Lemma~\ref{lem:noncentral} shows that on an orbit with \(A_g<gSg^{-1}\) there is never a failure of the orbit-stabilizer test for \(W_K\). On an orbit with \(A_g=gSg^{-1}\), the intersection \(H\cap gKg^{-1}\) strictly contains \(A_g\) precisely when \(gKg^{-1}\le H\), by minimality. Therefore failure of \(W_K\) on some local orbit is exactly (N). All the witnesses contain the trivial summand and so cannot fail solely because of multiple fixed labels. Proposition~\ref{prop:witness} finishes the proof, including the determinant convention.
+\end{proof}
+
+\begin{corollary}[Smallest single test]\label{cor:singleton}
+Suppose in addition that \(Z\) is elementary abelian. Let \(J_*\) be the subgroup generated by \(Z\), all subgroups \(T_L\) in (C), and all atoms \(K\) in (N). Then a singleton family \(\{H\}\) detects if and only if \(J_*\le H\). In particular if \(J_*<G\) it is the unique smallest singleton detector, and otherwise no proper singleton detector exists.
+\end{corollary}
+\begin{proof}
+A singleton detector must contain all prime-order subgroups of \(Z\), hence \(Z\). For a subgroup containing \(Z\), containment of the conjugate of any subgroup is equivalent to containment of the original subgroup, since all commutators are central. It follows that (C) and (N) demand exactly \(J_*\le H\), and Theorem~\ref{thm:class} gives sufficiency as well.
+\end{proof}
+
+\section{Matrix spaces and genuine subgroup tests}\label{sec:matrices}
+
+Fix an odd prime \(p\), let \(M=\F_p^m\) with \(m\ge1\), and let \(E\le\End(M)\) be a prime-field linear space containing the identity \(I\). Define a group \(G_E\) on triples \((A,v,z)\in E\oplus M\oplus M\) by
+\begin{equation}
+ (A,v,z)(B,w,u)=(A+B,v+w,z+u+Aw).
+ \label{eq:matrixgroup}
+\end{equation}
+The bilinear cocycle gives associativity, and the commutator is \((0,0,Aw-Bv)\). The odd-prime hypothesis gives exponent \(p\) since the power formula has last coordinate \(kz+\binom{k}{2}Av\). The center is exactly \(Z=0\oplus0\oplus M\): taking all \(w\) forces \(A=0\), then taking \(B=I\) forces \(v=0\). In fact \([G_E,G_E]=Z\). Let
+\[
+          S=\F_p(I,0,0),\qquad N=N_{G_E}(S)=C_{G_E}(S)=E\oplus0\oplus M.
+\]
+The group \(S\) is core-free of order \(p\), since its intersection with the center is trivial and a nontrivial normal subgroup of a finite \(p\)-group meets the center. In particular \(G_E/S\) is a faithful nonregular transitive label set. The subgroup \(N\) is elementary abelian. Every nonzero \(s\in S\) has \([s,G_E]=Z\), so all the \(T_L\) of \eqref{eq:TL} are trivial: (C) simply requires all center lines to be covered.
+
+Each atom disjoint from the center lies in \(N\), and has the form
+\[
+ K(A,z)=\langle S,(A,0,z)\rangle,\qquad A\notin\F_p I,\ z\in M.
+\]
+It is a two-dimensional prime-field subgroup, indeed every such subgroup is an atom disjoint from \(Z\). Its test in (N) is determined by
+\begin{equation}
+          D_{K(A,z)}=\bigcap_{\lambda\in\F_p}\im(A+\lambda I).
+ \label{eq:matrixD}
+\end{equation}
+By annihilator duality, this intersection is zero precisely when the sum of the kernels of \(A^*+\lambda I\) spans \(M^*\), where \(A^*\) is the dual endomorphism. Those kernels are the eigenspaces over \(\F_p\); their spanning condition is equivalent to diagonalizability of \(A\) over \(\F_p\).
+
+Define a set of projective directions
+\begin{equation}
+ \mathcal D(E)=\{[A+\F_p I]\in\mathbb P(E/\F_p I):
+                          A\text{ is diagonalizable over }\F_p\}.
+ \label{eq:directions}
+\end{equation}
+The projective brackets exclude scalar \(A\). Adding a scalar identity or multiplying by a nonzero scalar preserves diagonalizability, so the condition is well defined. This description does not require simultaneous diagonalizability of all matrices in \(E\).
+
+Here central lifts really are distinct. For a fixed representative \(A\) of a direction, different \(z\)'s give nonconjugate standard atoms \(K(A,z)\) containing the specified \(S\). To verify this, conjugation by \((B,w,u)\) acts on \((I,0,0)\) and \((A,0,z)\) by sending them to
+\begin{equation}
+                 (I,0,-w),\qquad(A,0,z-Aw).
+ \label{eq:lift}
+\end{equation}
+In \(K(A,z')\) the unique element with \(E\)-coordinate \(I\) has center coordinate zero, since \(I,A\) are independent. Thus a conjugation from \(K(A,z)\) to \(K(A,z')\) forces \(w=0\), and then \(z=z'\). Different directions cannot be conjugate because the projection to \(E\) is unchanged. Replacing \(A\) by \(aA+bI\) with \(a\ne0\) changes the standard representative of the same atom by replacing \(z\) with \(az\).
+
+Combining this calculation with Theorem~\ref{thm:class} gives the following exact application.
+
+\begin{theorem}[Matrix-space detector]\label{thm:matrix}
+For the group \eqref{eq:matrixgroup} with stabilizer \(S\), a family of proper subgroups detects if and only if it covers every line of \(Z\) and contains a conjugate of \(K(A,z)\) in some test subgroup for each direction in \(\mathcal D(E)\) and every \(z\in M\), taking one representative \(A\) of each direction. All central lifts are required as conjugacy classes.
+
+Put \(D(E)=\spn_{\F_p}\{A\in E:A\text{ is diagonalizable over }\F_p\}\), including \(I\). The unique smallest singleton detector is
+\begin{equation}
+ J_*=
+ \begin{cases}
+     Z,&\mathcal D(E)=\varnothing,\\
+     D(E)\oplus0\oplus M,&\mathcal D(E)\ne\varnothing .
+ \end{cases}
+ \label{eq:mintest}
+\end{equation}
+It has order \(p^m\) in the first case and \(p^{m+\dim D(E)}\) in the second.
+\end{theorem}
+\begin{proof}
+Theorem~\ref{thm:class}, with \eqref{eq:matrixD}, says exactly that the family must cover the center lines and, for each atom with diagonalizable \(A\), contain a conjugate in one member. This is the first assertion.
+
+Any singleton detector contains \(Z\), by (C). For such a subgroup \(H\), conjugate containment of \(K(A,z)\) is equivalent to containment of that atom, hence to containment of the plane \(\spn_{\F_p}(I,A)\) in the \emph{\(E\)-projection of \(H\cap N\)}. Indeed all the lifts differ only by elements of \(Z\), already in \(H\). We cannot use the \(E\)-projection of arbitrary elements outside \(N\). If \(\mathcal D(E)\) is empty there are no noncentral tests; otherwise these planes together span \(D(E)\), so Corollary~\ref{cor:singleton} gives \eqref{eq:mintest}. Both indicated subgroups are proper, with \(v\)-coordinate zero.
+\end{proof}
+
+\subsection{Different subgroup orders, and restricted family sizes}
+
+A first contrast uses \(M=\F_{p^m}\) as a prime-field space and \(E\) the field-multiplication subspace, where \(m\ge2\). For a nonscalar field multiplier its minimal polynomial over \(\F_p\) is irreducible of degree greater than one, so it is not diagonalizable over \(\F_p\). Thus \(\mathcal D(E)\) is empty and the smallest singleton detector is \(Z\), of order \(p^m\).
+
+Instead take \(E'\) to be the full diagonal algebra on \(\F_p^m\). Every element is diagonalizable. Both groups have order \(p^{3m}\), center order \(p^m\), stabilizer order \(p\), and stabilizer-normalizer order \(p^{2m}\), since \(\dim E=\dim E'=m\). But in the diagonal case a singleton detector must contain the entire normalizer \(E'\oplus0\oplus M\), of order \(p^{2m}\). Thus these basic orders do not determine even the order of the smallest singleton detector, and the ratio between the two required orders is \(p^m\), unbounded at a fixed prime. This is a subgroup-order comparison, not a separating representation rank comparison.
+
+For an arbitrary \(E\), consider a prescribed available family consisting of \(Z\) and the subgroups
+\[
+      H_\ell=\spn_{\F_p}(I,A)\oplus0\oplus M,
+       \qquad \ell=[A+\F_p I]\in\mathbb P(E/\F_p I).
+\]
+Every \(H_\ell\) contains \(Z\) and all the central lifts of its own direction, and no nonscalar atom of a different direction. Condition (N) forces the presence of each \(H_\ell\) with \(\ell\in\mathcal D(E)\), and they suffice if the direction set is nonempty. If it is empty any singleton in the prescribed family suffices, including \(Z\); the empty family does not detect, as the trivial representation does not separate \(G_E/S\). Thus the minimum size of a detecting subfamily is
+\begin{equation}
+                         \max(1,|\mathcal D(E)|).
+ \label{eq:restrictedmin}
+\end{equation}
+For a nonempty direction set these necessary subgroups are the unique inclusion-minimal subfamily. The same lower and upper bound applies if the allowed subgroups are all proper subgroups containing \(Z\) for which the \(E\)-projection of \(H\cap N\) has dimension at most two: each can test at most one necessary direction and the displayed plane subgroups are available. In the diagonal example the exact prescribed-family minimum is \((p^{m-1}-1)/(p-1)\).
+
+This is a restricted-family assertion; arbitrary subgroups not containing \(Z\) may test several directions but only some of their lifts. We next count those genuine lift incidences to show that even an order cap alone forces a growing family.
+
+\begin{theorem}[Order-capped detection families]\label{thm:cap}
+Let \(E\) be the full diagonal algebra on \(\F_p^m\), \(m\ge2\). Impose only the bound \(|H|\le p^{m+2}\) on every test subgroup. Every detecting family satisfies
+\begin{equation}
+                          |\mathcal H|\ge p^{\lceil m/2\rceil-3}.
+ \label{eq:familybound}
+\end{equation}
+Such families exist for every \(m\), for instance the plane subgroups above. Thus the minimum under this order cap grows without bound at fixed \(p\), even if test subgroups may omit parts of the center.
+\end{theorem}
+\begin{proof}
+For a test subgroup \(H\) of the indicated order, take \(J=H\cap N\). The subgroup \(N\) is elementary abelian and normal (kernel of the \(v\)-coordinate), and every conjugate of every required atom is in \(N\). Put \(B=\operatorname{pr}_E J\), \(C=J\cap Z\) (viewed in \(M\)), \(b=\dim B\), and \(c=\dim C\). Then \(b+c\le m+2\), and \(J\) is given by the graph modulo \(C\) of a linear map \(\psi:B\to M/C\). If \(I\notin B\) this test contains no conjugate of a required noncentral atom. Otherwise choose a direction represented by \(A\in B\). By \eqref{eq:lift}, a conjugate of the standard atom \(K(A,z)\) is in \(H\) if and only if some \(w\) satisfies
+\[
+       -w\bmod C=\psi(I),\qquad z-Aw\bmod C=\psi(A).
+\]
+The admitted values of \(z\) therefore form an affine coset of \(C+AC\), of cardinality at most \(p^{\min(m,2c)}\). There are at most \((p^{b-1}-1)/(p-1)\le p^{b-1}\) possible directions. Hence \(H\) can test at most
+\[
+        p^{b-1+\min(m,2c)}\le p^{m+\lfloor m/2\rfloor+1}
+\]
+of the required conjugacy classes of atoms: if \(c\le m/2\) the exponent is at most \(m+1+c\), and if \(c\ge m/2\) it is at most \(2m+1-c\).
+
+On the other hand all directions in \(\mathbb P(E/\F_p I)\) are required, and for a chosen representative of each there are \(p^m\) distinct, nonconjugate standard lifts. Thus their total number is
+\[
+      p^m\frac{p^{m-1}-1}{p-1}\ \ge\ p^{2m-2}.
+\]
+For detection they must all be tested by condition (N). Division gives \eqref{eq:familybound}. The plane subgroups containing the center all have order \(p^{m+2}\) and test every required lift, so the stipulated families actually exist.
+\end{proof}
+
+We do not assert the exact smallest family size under the unrestricted order cap. The absolute unconstrained minimum is one, by Theorem~\ref{thm:matrix}. The bound \eqref{eq:familybound} concerns the number of tests with limited subgroup orders and uses the actual noncentral atoms including their distinct lifts, not only a quotient direction count.
+
+\section{Affine quadratic incidence sets}\label{sec:incidence}
+
+The directions \(\mathcal D(E)\) need not form a projective linear subspace. We show that prescribed affine quadratic incidence sets arise exactly in the preceding subgroup tests. The construction is an elementary matrix identity. In a different context the connection between class-two groups and finite-field points of varieties has substantial antecedents: for example du Sautoy \cite[Theorem~1.1, Section~5]{duSautoy} attaches elliptic-curve point counts to local subgroup zeta functions of nilpotent groups. The invariant here is unrelated to subgroup zeta functions. Nor do we classify linear spaces all of whose matrices are diagonalizable, a different matrix-space question studied for example in \cite{Pazzis}.
+
+\begin{theorem}[Realization of affine quadratic directions]\label{thm:incidence}
+Fix an odd prime \(p\), and let \(X\subseteq\F_p^d\) be the common set of solutions of any finite list of affine polynomial equations of degree at most two over \(\F_p\). There is a matrix space \(E\le\End(\F_p^m)\) containing \(I\), with a specified linear identification \(E/\F_p I\cong\F_p^{d+1}\), such that
+\begin{equation}
+                     \mathcal D(E)=\{[1:x]:x\in X\}.
+ \label{eq:realization}
+\end{equation}
+For the group \eqref{eq:matrixgroup}, if \(X=\varnothing\), the smallest singleton detector is \(Z\), of order \(p^m\). Otherwise if \(h\) is the affine-span dimension of \(X\), the smallest singleton detector has order \(p^{m+h+2}\). Within the prescribed family of plane subgroups containing the center, together with \(Z\), the minimum number of tests is \(\max(1,|X|)\); if \(X\ne\varnothing\), its unique inclusion-minimal detecting subfamily consists of the plane subgroup for each \(x\in X\).
+\end{theorem}
+\begin{proof}
+Write the affine polynomials as \(q_1(x),\ldots,q_r(x)\), and homogenize each to degree two as \(Q_j(t,x)\). Put \(L(t,x)=(t,x_1,\ldots,x_d)\), a row vector of length \(d+1\). Since every homogeneous quadratic is a sum of variables times linear forms, there is a \((d+1)\times r'\) matrix \(M(t,x)\) of linear forms with
+\[
+ L(t,x)M(t,x)=(Q_1(t,x),\ldots,Q_r(t,x),0,\ldots,0),
+ \qquad r'\ge\max(1,r).
+\]
+The extra zero columns only ensure a positive last block dimension. Set \(m=1+(d+1)+r'\) and define the linear family
+\begin{equation}
+ D(t,x)=
+ \begin{pmatrix}
+ 0 & L(t,x) & 0\\
+ 0 & t I_{d+1} & M(t,x)\\
+ 0 & 0 & 0_{r'}
+ \end{pmatrix},
+ \qquad E=\F_p I_m\oplus\{D(t,x):(t,x)\in\F_p^{d+1}\}.
+ \label{eq:linearfamily}
+\end{equation}
+The sum is direct and the parameter map is injective: the top-left diagonal entry of \(D(t,x)\) is zero, and the row \(L\) records all parameters. Thus the desired quotient identification is specified.
+
+If \(t=0\), \(D(0,x)\) is nilpotent, so diagonalizability implies it is zero and \(x=0\). If \(t\ne0\), the only eigenvalues of the block upper triangular matrix \(D(t,x)\) are \(0,t\). It is diagonalizable over \(\F_p\) exactly when it is annihilated by the separable polynomial \(T(T-t)\), that is, when \(D(t,x)^2=tD(t,x)\). Direct multiplication yields
+\[
+ D(t,x)^2-tD(t,x)=
+ \begin{pmatrix}
+ 0&0&L(t,x)M(t,x)\\
+ 0&0&0\\
+ 0&0&0
+ \end{pmatrix}.
+\]
+Thus for \(t\ne0\) diagonalizability is equivalent to \(Q_j(t,x)=0\) for each \(j\). Normalize the projective coordinate to \(t=1\). Adding scalars or rescaling does not alter diagonalizability, proving \eqref{eq:realization}.
+
+If \(X\ne\varnothing\), the linear span of the vectors \((1,x)\), \(x\in X\), has dimension \(h+1\): subtract any one of these vectors to span the affine differences with first coordinate zero. Thus the linear span of the diagonalizable matrices in \(E\), including \(I_m\), has dimension \(h+2\). Formula \eqref{eq:mintest} gives the singleton order in both the empty and nonempty cases, and formula \eqref{eq:restrictedmin} gives the stated prescribed-family minimum. This conclusion is about actual subgroups and the necessary conjugacy classes, since every selected plane subgroup contains the center and hence all lifts.
+\end{proof}
+
+For example an empty list of equations gives \(X=\F_p^d\), the entire affine chart of \(p^d\) distinct necessary directions. Choosing equations changes the set of those directions and its linear span, while the original stabilizer order remains \(p\). The result identifies a concrete finite affine incidence geometry with the detection conditions for a faithful nonregular transitive action. We make no claim about the efficiency of finding such detectors or about any computational problem.
+
+\section{Associated bundles and ordinary comparison}\label{sec:geometry}
+
+For a finite group \(G\), let \(T\) be a connected smooth projective variety over \(\C\) with free algebraic \(G\)-action. Put
+\[
+              Y=T/G,\qquad X=T/S,\qquad Y_H=T/H .
+\]
+The map \(X\to Y\) is finite \'{e}tale and connected, and its base change to \(Y_H\) is the full associated cover \(T\times_H (G/S)\). For a specified complex \(G\)-representation \(V\), the associated algebraic vector bundle is \(\mathcal E_V=T\times_G V\). Separating a cover means an injective map on each finite fiber into a vector bundle over the base, algebraic or continuous as specified.
+
+\begin{proposition}[Associated bundle detection]\label{prop:geometry}
+For algebraic separation into the specified associated bundles \(\mathcal E_V\), the detection condition on the actual base changes \(Y_H\), with a single such bundle on \(Y\), is exactly \eqref{eq:detect}, for all ranks. The same statement holds in the determinant-one convention with associated trivial determinant.
+
+If \(G\) is a finite \(p\)-group, fix any finite rank cap \(R\ge2|G|\). On sufficiently high-dimensional free linearized smooth projective complete-intersection models \(T\) of \(G\), the same universal detection conditions characterize ordinary continuous separation into the specified associated bundles of ranks at most \(R\), with one such bundle on \(Y\) and its actual restricted bundles on all \(Y_H\). Here the dimension threshold is for the fixed group and fixed rank cap.
+\end{proposition}
+\begin{proof}
+For algebraic separation into \(\mathcal E_V\), pull back to \(T\), obtaining a \(G\)-equivariant morphism \(T\to\Inj(G/S,V)\), where the target is the open locus of tuples of distinct vectors in the affine vector space \(V^{G/S}\). The coordinate functions are constant since \(T\) is connected smooth projective. Consequently the tuple is a fixed point for the \(G\)-action on the configuration space, exactly an equivariant injection of \(G/S\) into the given \(V\). Conversely such an injection gives a constant equivariant map and hence a separating morphism; disjoint graphs after the torsor base change give a closed immersion over the base. The same reasoning for any \(H\) uses its entire label set. This proves the algebraic assertion without requiring a dimension threshold for \(T\).
+
+For the ordinary assertion, we use the fixed-representation finite-skeleton test \cite[Lemma~3]{FiniteGroup}, with its actual high-model comparison \cite[Section~4]{FiniteGroup}; see also \cite[Corollary~5 and its proof]{ProperGap}. Recall the central input: absence of an equivariant injection for a finite \(p\)-group acting on the labels and on a representation yields a configuration space whose fixed locus is empty. Project orthogonally to the complement of the fixed subspace in the ambient tuple representation, then normalize to its unit sphere (a configuration has nonzero projection because there are no fixed configurations). The sphere has no group-fixed point. The finite-skeleton fixed-point obstruction in the cited lemma therefore excludes equivariant maps from sufficiently high finite free universal-group models to this configuration space. Only the fixed graph and the actual specified representation are used here; no change of the underlying bundle or its component is needed. On a sufficiently high free linearized complete intersection \(T\), the comparison in the cited section supplies an equivariant map from the required finite universal model of \(G\) to \(T\); its restrictions provide the maps from the subgroup models compatible with the same torsor and hence the same associated bundle. An ordinary separator on the \(H\)-base change would pull back along these maps to the forbidden map for that \(H\). The positive direction is a constant equivariant injection as before.
+
+For a fixed finite group and a finite rank cap there are only finitely many complex representation types in the range, and only finitely many subgroup tests. Take a common high-model threshold for all of them. The bound in Proposition~\ref{prop:witness} ensures that whenever a family fails the all-rank representation criterion, at least one negative witness, even with trivial determinant, lies within this cap. It gives positive local separators and no continuous global separator for its specified associated bundle on the high model. Conversely if the family passes the representation criterion, every associated bundle in the capped range passes the continuous criterion by the test just proved. This yields the equivalence of detection properties stated in the proposition.
+\end{proof}
+
+For the core-free examples above, the free projective models of \cite[Section~4]{FiniteGroup} may be taken of dimension at least two, so that the connected complete intersection \(T\) is simply connected and the actual étale cover has faithful \(G\)-monodromy. The constructions with \(G_E\) thus give genuine geometric tests on connected covers and their actual restricted label sets, rather than tests on arbitrary abstract lists of stabilizers. Those of arbitrary finite class at most two have the algebraic interpretation for any connected projective free torsor as in the first part of Proposition~\ref{prop:geometry}; the ordinary finite-skeleton assertion is made for \(p\)-groups and fixed bounded rank. In particular we are not asserting that all ordinary, possibly nonassociated bundles can be identified with a prescribed representation, or that one fixed model works uniformly for unbounded rank. Minimum-rank comparisons with freely chosen bundles require additional arguments of the kind used in \cite{ProperGap}.
+
+\section*{Conclusion}
+
+The central distinction in Theorem~\ref{thm:class} is between a bad overgroup whose forced pointwise stabilizer contains an additional central subgroup, and a genuinely noncentral atom with trivial common commutator intersection. The latter must be tested by a subgroup containing a conjugate of the actual atom. This distinction gives the matrix-space and affine-incidence descriptions without an irreducible-character table. It also accounts for the separate effect of central lifts when the allowed subgroups are small. The examples show that the absolute number of unconstrained tests, the order of a smallest individual test, and the minimum cardinality under a subgroup-order restriction are different invariants, even at a fixed odd prime and a fixed nontrivial stabilizer order. Our geometric statements retain the specified associated bundle throughout and do not identify the separate minimum or map-gluing questions.
+
+\begin{thebibliography}{12}
+\setlength{\itemsep}{2pt}
+\bibitem{BP}
+M. Balodi and S. Palcoux,
+\href{https://arxiv.org/pdf/1604.06765v7\#page=6}{On Boolean intervals of finite groups},
+\emph{J. Combin. Theory Ser. A} \textbf{157} (2018), 49--69,
+Definitions~3.5--3.6, Lemma~3.7 and the proof of Corollary~3.26.
+
+\bibitem{BMS}
+M. Bardestani, K. Mallahi-Karai and H. Salmasian,
+\href{https://arxiv.org/pdf/1505.00626v3\#page=5}{Minimal dimension of faithful representations for \(p\)-groups},
+arXiv:1505.00626v3 (2016), Section~3.2, Theorem~3.9 and Corollary~3.10;
+published in \emph{J. Group Theory},
+\href{https://doi.org/10.1515/jgth-2016-0003}{doi:10.1515/jgth-2016-0003}.
+
+\bibitem{BKL}
+D. Benson, R. Kessar and M. Linckelmann,
+\href{https://arxiv.org/pdf/1808.07317\#page=4}{Blocks with normal abelian defect and abelian \(p'\) inertial quotient},
+\emph{Q. J. Math.} \textbf{70} (2019), 1437--1448, Section~3, Proposition~3.1.
+
+\bibitem{BKLErr}
+D. Benson, R. Kessar and M. Linckelmann,
+\href{https://arxiv.org/abs/2201.11715}{Structure of blocks with normal defect and abelian \(p'\) inertial quotient},
+\emph{Forum Math. Sigma} \textbf{11} (2023), e13, Section~7 (errata to \cite{BKL}).
+
+\bibitem{Pazzis}
+C. de Seguins Pazzis,
+\href{https://arxiv.org/abs/1606.00381}{From trivial spectrum subspaces to spaces of diagonalizable real matrices},
+arXiv:1606.00381 (2016).
+
+\bibitem{duSautoy}
+M. du Sautoy,
+\href{https://marcusdusautoy.com/wp-content/uploads/2016/05/duSautoyPublication6.pdf\#page=3}{Counting subgroups in nilpotent groups and points on elliptic curves},
+\emph{J. Reine Angew. Math.} \textbf{549} (2002), 1--21, Theorem~1.1 and Section~5.
+
+\bibitem{Hill}
+M. A. Hill,
+\href{https://arxiv.org/pdf/1709.02005v1\#page=4}{On the algebras over equivariant little disks},
+\emph{J. Pure Appl. Algebra} \textbf{226} (2022), Art.~107052,
+Definitions~2.5 and~2.7, Propositions~2.6 and~2.8, Theorem~2.9 in arXiv:1709.02005v1.
+
+\bibitem{Rubin}
+J. Rubin,
+Detecting Steiner and linear isometries operads,
+\emph{Glasgow Math. J.} \textbf{63} (2021), 307--342;
+\href{https://arxiv.org/pdf/1903.08723v2\#page=17}{arXiv:1903.08723v2, Characterizations of equivariant Steiner and linear isometries operads},
+Section~4.1, Lemma~4.1, Proposition~4.5 and Theorem~4.6 (pages~17--18 of this version, for Steiner operads).
+
+\bibitem{FiniteGroup}
+\href{https://github.com/JA20261201/MATH/blob/5d63718db6fe61476590832f80a202fec6ef6e86/publications/2027-01-01/geometry/FiniteGroupSeparators.pdf}{When variable vector bundles cannot save rank: finite \(p\)-groups and separation of covers},
+companion mathematical manuscript, fixed public version (Theorem~1, Lemma~3, Section~4).
+
+\bibitem{ProperGap}
+\href{https://github.com/JA20261201/MATH/blob/6713cc3e3d656454ca4d49e36613fdf3b3052ed5/publications/2027-01-01/geometry/ProperCoverProjectiveRankGaps.pdf}{Proper-cover rank gaps on smooth projective varieties and common-bundle obstructions},
+companion mathematical manuscript, fixed public version (Corollary~5 and Sections~5--8).
+
+\end{thebibliography}
+\end{document}
