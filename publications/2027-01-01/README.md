@@ -1,6 +1,6 @@
 # 研究手稿 · Research manuscripts | 2027-01-01
 
-本目录收录两个方向的研究稿。推荐先读[**代数与连续分离秩的无界差距**](geometry/AlgebraicContinuousSeparators.pdf)及其[有限 p 群前篇](geometry/FiniteGroupSeparators.pdf)，或把**单标记与分裂域**和**张量标记的最优次数**对照阅读。文件数量不代表独立发现的数量。
+本目录收录两个方向的研究稿。推荐先读[**代数与连续分离秩的无界差距**](geometry/AlgebraicContinuousSeparators.pdf)及其[有限 p 群前篇](geometry/FiniteGroupSeparators.pdf)，或把**单标记与分裂域**和**张量标记的最优次数**对照阅读。数论方向可先看[整等价但局部不同构的数域](monodromy/integral-not-local.pdf)。文件数量不代表独立发现的数量。
 
 These are working manuscripts, not journal publications. Read the hypotheses in each statement: the reciprocity applications are conditional. No proof of general Langlands reciprocity or the Mumford–Tate conjecture is claimed here.
 
@@ -86,6 +86,7 @@ These are working manuscripts, not journal publications. Read the hypotheses in 
 | [权重二上同调中的联合检验](monodromy/fixed-weight-certificate-places.pdf) | Weight-two certificates · [TeX](monodromy/fixed-weight-certificate-places.tex) | 9 | 每个例子由同一代数对应从一个阿贝尔簇的二次上同调中选出；允许基域和系数域变化。 |
 | [符号环面上的两处判据](monodromy/sign-orbit-certificates.pdf) | Reciprocal sign orbits · [TeX](monodromy/sign-orbit-certificates.tex) | 10 | 指定权重二环面类中无四元符号关系时，有限证书存在便至多需要两处。六维例子达到上界。 |
 | [自乘积的完整有限位极点与四项缺陷](monodromy/complete-tate-pole-defects.pdf) | Complete finite pole defects · [TeX](monodromy/complete-tate-pole-defects.tex) | 8 | 在指定的好位互反假设下，同时记录整体半单性、圈类和坏位单值算子的缺陷。 |
+| [整等价但局部不同构的数域](monodromy/integral-not-local.pdf) | Integral but not local · [TeX](monodromy/integral-not-local.tex) | 7 | 改造正规化子反例，并在 97 处实现指定分解群。一个全实数域能嵌入 ℚ₉₇，另一个不能。 |
 | [图子群的局部限制](monodromy/hertweck-local-invisibility.pdf) | Local invisibility · [TeX](monodromy/hertweck-local-invisibility.tex) | 8 | 对所构造的图子群，局部同构对指定群的每个数域实现都成立。含中心商与全实族。 |
 | [整等价不推出可解等价](monodromy/integral-graphs.pdf) | Integral graphs · [TeX](monodromy/integral-graphs.tex) | 4 | 对 Sutherland 问题 3.6 的肯定回答。由 Hertweck 定理和经典双作用构造推出，非首创声明。 |
 | [哪些有限群能区分数域？](monodromy/quotient-tests.pdf) | Quotient tests · [TeX](monodromy/quotient-tests.tex) | 7 | 固定嵌入数检验的完整分类。所有对象可共用一个对称群正规闭包；第 4 节给出 L 函数解释。 |

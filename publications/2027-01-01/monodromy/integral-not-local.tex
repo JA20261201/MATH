@@ -1,0 +1,553 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1.08in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\Gal}{Gal}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\id}{\mathrm{id}}
+\setlength{\emergencystretch}{2em}
+\title{Integrally equivalent number fields\\
+with nonisomorphic local algebras}
+\author{}\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We construct two totally real number fields with a common
+symmetric Galois closure and isomorphic integral permutation
+lattices on their embeddings. At $97$ one field has a completion
+equal to $\Q_{97}$ and the other does not. Thus integral
+equivalence does not force local isomorphism or isomorphism
+of topological adele rings. The construction changes a cyclic
+factor in a normalizer counterexample of Hertweck. It preserves
+the integral intertwiner but makes the obstruction to permutation
+equivalence visible on a group which occurs over $\Q_{97}$.
+\end{abstract}
+\noindent{\small\itshape AI-led research draft; not human peer reviewed.}
+
+\section{The question}
+
+For number fields $K_i$ with common normal closure $L/\Q$,
+write $\mathcal G=\Gal(L/\Q)$ and $\mathcal H_i=\Gal(L/K_i)$.
+Integral equivalence means an isomorphism
+$\Z[\mathcal G/\mathcal H_0]\simeq\Z[\mathcal G/\mathcal H_1]$
+of $\Z[\mathcal G]$-modules. Local isomorphism means isomorphism
+of the two algebras $K_i\otimes_{\Q}\Q_v$ at every place $v$.
+We answer in the negative the question asked by
+Sutherland \cite[Question~2, slide~13]{Talk} in the context
+of Prasad's work \cite{Pra}; see also \cite[pp.~2 and~11,
+Remark~3.8]{S}. Local \emph{integral}
+equivalence, which tests permutation modules over each $\Z_p$
+separately, is a weaker hypothesis. Sutherland
+\cite[Section~4.2]{S} already gives a counterexample under
+that weaker hypothesis, using the decomposition group's
+fixed cosets to distinguish local factors. We use the same
+diagnostic. The extra requirement here is a single integral
+intertwiner over $\Z$, compatible with a locally realizable
+witness.
+
+\begin{theorem}\label{main}
+There are integrally equivalent totally real number fields
+$K_0,K_1$ of equal degree with a common symmetric normal closure
+such that
+\[
+ \operatorname{Hom}_{\Q}(K_0,\Q_{97})\ne\varnothing,\qquad
+ \operatorname{Hom}_{\Q}(K_1,\Q_{97})=\varnothing.
+\]
+In particular their local algebras at $97$ are nonisomorphic.
+They have the same Dedekind zeta function but nonisomorphic
+topological adele rings.
+\end{theorem}
+
+The distinction is between linearizing a finite action over
+$\Z$ and knowing the actual set on restriction to a decomposition
+group. The graph construction in \cite{IG}, based on the
+double action formalism \cite[Proposition~2.2]{MR}, gives a
+solvable subgroup that separates two integrally equivalent
+actions. Solvability alone is not a local realization theorem.
+In fact for the presentation in \cite{LI} every local test
+on that particular graph pair fails to separate it.
+
+Here we change the order of a cyclic factor from $256$ to $2048$
+and its action exponent from $5$ to $97$. The crucial point is
+that a generator of tame inertia can now be paired with an
+involution in the group while retaining the exact Frobenius
+relation. This forces an obstruction to a single conjugating
+element without affecting the group-ring unit. We include the
+unit calculation, adapted from Hertweck's construction
+\cite{H,Jan,LI}, so no normalizer theorem for the modified
+group is assumed.
+
+\section{A modified group and a local test subgroup}
+
+We use right conjugation $b^c=c^{-1}bc$, and left actions
+on coset sets. Use the finite semidirect product
+\[
+ P=
+ (C_{32}(u)\times C_4(v)\times C_8(w)\times C_{2048}(h))
+ \rtimes (C_{64}(a)\times C_2(g)),
+\]
+where the actions on the first, abelian factor are
+\[
+\begin{array}{llll}
+ u^a=u,&v^a=u^{16}v,&w^a=u^4w,&h^a=h^{97},\\
+ u^g=u,&v^g=v^{-1}u^{-8},&w^g=w,&h^g=h .
+\end{array}
+\]
+These are commuting automorphisms of the required orders.
+In particular the image $v^{-1}u^{-8}$ has fourth power one;
+applying the $g$-action twice gives $v$, and composing the two
+actions in either order on $v$ gives $u^8v^{-1}$.
+In fact $97$ has order exactly $64$ modulo $2048$:
+$v_2(97^{2^i}-1)=5+i$ for $i\ge0$, by successive squaring.
+Thus $|P|=2^{28}$.
+
+Define $\pi:P\to\Z/64\Z$ by
+\[
+ \pi(a)=1,\qquad \pi(w)=-8,\qquad
+ \pi(u)=\pi(v)=\pi(h)=\pi(g)=0 .
+\]
+The relations above show that this is a homomorphism.
+Let $Q=\F_{97}^2$ additively, and put $G=Q\rtimes P$,
+where the right action on $Q$ factors through $\pi$ and
+the image of $1$ acts by
+\[
+ M=\begin{pmatrix}0&1\\\zeta&0\end{pmatrix},
+ \qquad \zeta\in\F_{97}^{\times}\text{ of order }32.
+\]
+Since $M^2=\zeta I$, the order of $M$ is 64.
+The element $\zeta$ is not a square in $\F_{97}^\times$,
+a cyclic group of order 96, so $M$ and every odd power of
+$M$ are irreducible over $\F_{97}$. Write $K=\ker\pi$,
+which centralizes $Q$. The subgroup generated by
+$Q,u^4,v^2,h^4$ is abelian and normal, with abelian quotient.
+In particular $G$ is metabelian.
+
+The automorphism is
+\[
+ \alpha(a)=u^{16}a,\qquad
+ \alpha|_{\langle Q,u,v,w,h,g\rangle}=\id .
+\]
+It is an involution: it multiplies an element by the central
+involution $u^{16}$ exactly when its $a$-coordinate is odd.
+Moreover, $\alpha|_P$ is conjugation by $w^4$, since
+$a^{w^4}=u^{-16}a=u^{16}a$.
+
+
+Set
+\[
+        t=hg,\qquad R=\langle t,a\rangle,\qquad D=Q\rtimes R.
+\]
+Then $t$ has order $2048$, $\langle t\rangle\cap\langle a\rangle=1$
+and $t^a=h^{97}g=t^{97}$. Hence
+\[
+       R=C_{2048}\rtimes C_{64}.
+\]
+The action of $t$ on $Q$ is trivial and that of $a$ is $M$.
+
+\begin{lemma}\label{obstruction}
+No $c\in G$ satisfies $\alpha(b)=b^c$ for all $b\in D$.
+\end{lemma}
+\begin{proof}
+We first show $C_P(R)\subseteq K$. Write an element in normal
+form $u^iv^jw^kh^l a^r g^s$. Projection onto the semidirect
+product on $h,a$ takes $t$ to $h$. Commutation with $t$ therefore
+requires $64\mid r$. Now the element commutes with $h$ and
+must commute with $g$. The $v$-component gives
+$v^{2j}=1$ and the $u$-component gives $u^{8j}=1$,
+so $4\mid j$. Commutation with $a$ forces $u^{4k}=1$,
+hence $8\mid k$. Its $\pi$-value is zero, as claimed.
+
+A putative $c$ fixes $Q$ pointwise by conjugation. Its projection
+$\bar c$ to $P$ belongs to $K$ since $M$ has order $64$.
+Projecting the equality on $R$ to $P$ shows that $\bar c$
+and $w^4$ induce the same conjugation there. Thus
+$\bar c(w^4)^{-1}\in C_P(R)$, impossible since $\pi(w^4)=32$.
+\end{proof}
+
+\section{An integral intertwiner}\label{unit}
+
+\begin{lemma}\label{unitlemma}
+There is a unit $T\in\Z[G]^\times$ with
+$\alpha(b)=T^{-1}bT$ for every $b\in G$.
+\end{lemma}
+\begin{proof}
+The following computation uses the classical normalizer
+construction of Hertweck, in the notation of \cite{LI};
+compare \cite[Section~6.1]{Jan}. The changed generator $h$
+acts trivially on $Q$ and commutes with $u,v,w$, so it commutes
+with all terms defining the unit. In particular the argument
+does not depend on the old relation for $h^a$.
+
+Write $q=|Q|=97^2$, $L=\langle u^4\rangle$ (of order 8)
+and, for a finite subgroup $S$, use the averaging idempotent
+\[
+ e_S=\frac1{|S|}\sum_{b\in S}b\quad\text{in }\Q[G].
+\]
+The idempotents $e_L,e_Q$ are central.
+Choose integers $x,y$ with
+\[
+ x^2-2y^2=1,\quad q\mid x,\quad x\equiv1\bmod8,\quad
+ y\equiv0\bmod8.
+\]
+One choice is $x+y\sqrt2=(3+2\sqrt2)^{12\cdot97}$.
+Indeed
+\[
+ (3+2\sqrt2)^{12}=768398401+543339720\sqrt2.
+\]
+The rational coefficient is divisible by 97 and congruent
+to 1 modulo 8, and the irrational coefficient is divisible
+by 8. In the rational part of the 97th power the term having
+exactly one factor of the old rational coefficient has
+binomial coefficient 97, and all other terms have at least
+three such factors. This gives divisibility by $97^2$;
+the congruences modulo 8 persist. Put $r=x/q$ and $s=y/8$.
+
+\subsection*{Three elements of the group ring}
+
+First put
+\[
+ f=\frac{1+w^4}{2},\qquad
+ \theta=f+(1-f)(x+y(w+w^{-1})).
+\]
+The element $\theta$ and the expression changing the sign of
+$y$ are integral by parity. They are inverse units in
+$\Z[\langle w\rangle]$, since
+$(1-f)(w+w^{-1})^2=2(1-f)$ and $x^2-2y^2=1$. Also
+\begin{align*}
+ \theta^{\pm2}
+ &=w^4+(1-w^4)(x^2\pm xy(w+w^{-1}))\\
+ &=1+(1-w^4)(2y^2\pm xy(w+w^{-1})).
+\end{align*}
+It follows that
+\begin{equation}\label{cong}
+ \theta^{\pm2}\equiv w^4\pmod q,\qquad
+ \theta^{\pm2}\equiv1\pmod8.
+\end{equation}
+
+Next, define orthogonal central idempotents
+\[
+ e_1=1-e_{\langle u^{16}\rangle},\quad
+ e_2=e_{\langle u^{16}\rangle}-e_{\langle u^8\rangle},\quad
+ e_3=e_{\langle u^8\rangle}-e_L .
+\]
+Their sum is $1-e_L$ and their denominators divide 8.
+Set
+\[
+ B_8=8\big[e_1(u^4v+u^{-4}v^{-1})
+       +e_2(u^2+u^{-2})+e_3(u+u^{-1})\big]\in\Z[G].
+\]
+The elements $u^{16},u^8,u^4$ act as $-1$ on the
+respective idempotents. For example the square of
+$u^4v+u^{-4}v^{-1}$ on $e_1$ is
+$(u^8+u^{24})v^2+2=2$ there. The other two squares are
+similarly 2 on their idempotents. Hence
+\[
+ B_8^2=128(1-e_L).
+\]
+Conjugation by $a$ multiplies $B_8$ by $u^{16}$;
+conjugation by $g$ interchanges the two terms in
+$u^4v+u^{-4}v^{-1}$ and fixes the other expressions.
+The other generators, including $Q$, commute with $B_8$.
+We obtain
+\begin{equation}\label{B8}
+ bB_8=B_8\alpha(b)\quad(b\in G),\qquad e_L B_8=0 .
+\end{equation}
+
+Finally, the elements $e_S-e_Q$, for the 98 lines
+$S\leq Q$, are mutually orthogonal rational idempotents
+with sum $1-e_Q$. This follows, for example, by testing
+on the characters of the elementary abelian group $Q$:
+a nontrivial character has exactly one line as kernel.
+The element $a$ permutes the lines in pairs since
+$M^2$ is scalar and $M$ is irreducible. Choose one line
+from each pair, and let $E$ and $F$ be the sums of the
+idempotents of the chosen and complementary lines.
+Thus $E+F=1-e_Q$. The action of $a$ interchanges
+$E$ and $F$, and all elements of even $\pi$-value fix
+them. Define
+\[
+ B_q=q(E+u^{16}F)\in\Z[G].
+\]
+Its integrality follows from the denominators dividing $q$.
+Orthogonality and the action just described give
+\begin{equation}\label{Bq}
+ \begin{split}
+  B_q^2&=q^2(1-e_Q),\\
+  bB_q&=B_q\alpha(b)\quad(b\in G),\\
+  e_LB_q&=q e_L(1-e_Q),\qquad e_QB_q=0 .
+ \end{split}
+\end{equation}
+The elements $B_q,B_8$ commute since $u,v$ centralize $Q$.
+
+\subsection*{The four blocks and integrality}
+Form the following element of $\Q[G]$:
+\begin{equation}\label{T}
+\begin{split}
+ T={}&(1-e_L)(1-e_Q)(rB_q+sB_8)+e_L(1-e_Q)\\
+    &+(1-e_L)e_Q(xw^4+sB_8)+e_Le_Qw^4\theta^2.
+\end{split}
+\end{equation}
+Its inverse is obtained by replacing $s$ by $-s$ and
+$\theta^2$ by $\theta^{-2}$. The four central
+idempotents are orthogonal and sum to one.
+On the first and third blocks the product of the indicated
+terms and their inverse terms is the block idempotent
+times $x^2-128s^2=x^2-2y^2=1$. Here $B_q,B_8$ commute,
+and so do $w^4,B_8$. On the remaining two blocks the
+inverse identity is immediate.
+
+The first block of \eqref{T} intertwines by
+\eqref{B8}--\eqref{Bq}. On the third block $Q$ acts
+trivially and the term involving $w^4$ intertwines
+because $\alpha|_P$ is its conjugation. On the other
+two blocks $\alpha$ acts trivially since $e_L$ kills
+the $u^{16}$ twist; the last term is central on its
+block because there $Q$ acts trivially and $w$ commutes
+with $P$ modulo $L$.
+Thus
+\[
+ bT=T\alpha(b)\qquad(b\in G).
+\]
+
+For completeness, integrality can be proved without a genus
+or pullback argument. Regroup \eqref{T}, using the idempotent
+identities, into
+\begin{equation}\label{int}
+\begin{split}
+ T={}&rB_q+sB_8+x e_Q w^4+(1-x)e_L\\
+    &+e_Le_Q[(x-1)+w^4(\theta^2-x)].
+\end{split}
+\end{equation}
+The first two terms are integral by construction, and the
+next two because $q\mid x$ and $8\mid(1-x)$.
+The bracket in the last term is divisible by $8q$ in
+$\Z[G]$: it vanishes modulo 8 and modulo $q$, by
+\eqref{cong}, and $\gcd(8,q)=1$.
+The denominators of $e_Le_Q$ divide $8q$.
+Exactly the same argument applies to the inverse.
+Consequently
+\[
+                   T\in\Z[G]^\times,\qquad
+                   \alpha(b)=T^{-1}bT .
+\]
+\end{proof}
+
+\section{Realizing the subgroup over \texorpdfstring{$\Q_{97}$}{Q97}}
+
+\begin{lemma}\label{local}
+There is a finite Galois extension of $\Q_{97}$ with group $D$.
+\end{lemma}
+\begin{proof}
+Put $p=97$, $F=\Q_p$, and take the unramified extension $E/F$
+of degree $64$. Let $\sigma$ be arithmetic Frobenius on $E$,
+inducing $z\mapsto z^p$ on the residue field $k=\F_{p^{64}}$.
+We arrange that $a$ lifts $\sigma^{-1}$, in keeping with our
+right conjugation convention.
+
+Since $2048\mid p^{64}-1$, the field $E$ contains all $2048$-th
+roots of unity. Then $V=E(p^{1/2048})$ is cyclic, totally and
+tamely ramified over $E$ of degree $2048$, by Eisenstein's
+criterion and the presence of the roots of unity. It is Galois
+over $F$. Lift $\sigma^{-1}$ by fixing the chosen radical; this
+has order $64$. For a generator of $\Gal(V/E)$ multiplying the
+radical by a primitive root of unity, right conjugation by this
+lift raises the generator to the $p$-th power.
+
+For the wild part, let $U_i=1+p^i\mathcal O_E$ for $i\ge1$.
+The map $1+pz\mapsto\bar z$ identifies $U_1/U_2$ with the
+additive group of $k$, equivariantly for $\sigma$. By the
+normal basis theorem this is the regular $\F_p[C_{64}]$-module,
+with the generator $\sigma$ acting by cyclic shift. It therefore
+has a quotient on which $\sigma$ acts as $M$: use
+\[
+     \F_p[X]/(X^{64}-1)\longrightarrow
+     \F_p[X]/(X^2-\zeta)
+\]
+and the basis $(X,1)$, or any basis giving the stated matrix.
+Indeed $X\cdot X=\zeta$ and $X\cdot1=X$. Extend the quotient
+map on principal units to a surjection $E^\times\to Q$ by
+killing $p$ and the Teichm\"uller roots of unity in the
+decomposition
+\[
+              E^\times=p^\Z\times\mu_{p^{64}-1}\times U_1.
+\]
+Its kernel is open, of finite index and stable under $\sigma$.
+
+By local class field theory (e.g. \cite[Chapter~I, Theorems~1.1
+and 1.4; see also Theorem~1.13]{Milne}) this kernel gives an abelian extension $W/E$
+with group $Q$. It is totally ramified since the units already
+surject. The extension $W/F$ is Galois by the stability of the
+kernel. More precisely, naturality of local reciprocity under
+field isomorphisms gives conjugation by a lift of $\sigma$ on
+$\Gal(W/E)$ as the action induced by $\sigma$ on the quotient
+of $E^\times$. This naturality also follows from uniqueness of
+the reciprocity map, by transporting it along the field
+automorphism. Hence \emph{right} conjugation by a lift of
+$\sigma^{-1}$ is $M$. By Schur--Zassenhaus we can choose this
+lift in $\Gal(W/F)$ of order $64$.
+
+The two extensions over $E$ are linearly disjoint by coprime
+degrees. Thus $\Gal(VW/F)$ is the fiber product over
+$\Gal(E/F)$, with kernel $C_{2048}\times Q$. Pairing the
+chosen lifts gives an element of order $64$ acting on both
+factors exactly as required. This identifies the group with $D$.
+\end{proof}
+
+\section{Transitive sets and a prescribed decomposition group}
+
+Let $A=G\times D$ and take the two subgroups
+\[
+    H_0=\{(b,b):b\in D\},\qquad
+    H_1=\{(\alpha(b),b):b\in D\}.
+\]
+For $\phi$ the inclusion or the restriction of $\alpha$,
+the action $(a,b)x=ax\phi(b)^{-1}$ on $G$ is transitive,
+with the corresponding stabilizer at $1$. From the untwisted
+lattice to the twisted one, right multiplication by $T$ is an
+integral isomorphism by Lemma~\ref{unitlemma}:
+\[
+       a(xT)\alpha(b)^{-1}=(a x b^{-1})T .
+\]
+The subgroups are not conjugate in $A$: conjugation of $H_0$
+onto $H_1$ by $(a,b)$ would implement $\alpha|_D$ by a single
+conjugation in $G$, contrary to Lemma~\ref{obstruction}.
+
+\begin{lemma}\label{embed}
+There is an embedding $\rho:A\to S_N$ under which
+$\rho(H_0),\rho(H_1)$ are still nonconjugate, core-free and
+integrally equivalent.
+\end{lemma}
+\begin{proof}
+Use the permutation action on $A/H_0$ together with three
+copies of the regular $A$-set. It is faithful. On these $N$
+letters $H_0$ has a fixed point but $H_1$ does not, since
+the subgroups have equal orders and are not conjugate in $A$.
+This distinguishes the subgroups even up to $S_N$-conjugacy.
+Each nonidentity element of $\rho(A)$ moves at least six letters,
+so neither subgroup contains a three-cycle. Since $N\ge5$,
+both cores in $S_N$ are trivial. Finally induction gives actual
+integral isomorphism by applying
+$\Z[S_N]\otimes_{\Z[A]}-$ to the two coset lattices.
+\end{proof}
+
+\begin{lemma}\label{global}
+For a finite Galois extension $Y/\Q_p$ with group $D$
+and a faithful action of $D$ on $N\ge5$ letters, there is
+a totally real $S_N$-extension of $\Q$ whose decomposition group
+at $p$ in the natural action is conjugate to this permutation
+group.
+\end{lemma}
+\begin{proof}
+For each orbit with stabilizer $J$ choose a primitive element
+of $Y^J/\Q_p$. Its orbit has the required action. Translate
+the elements by scalars in $\Q_p$ to keep all orbits disjoint,
+even for repeated orbits. Their union gives the roots of a
+separable monic degree-$N$ polynomial over $\Q_p$.
+
+All sufficiently close monic polynomials of the same degree
+have the same action: take small disjoint balls of equal radius
+in $Y$ about the roots. By Hensel's lemma each contains a root
+of the perturbed polynomial, necessarily unique by the degree.
+The Galois action permutes the balls isometrically and hence
+permutes the new roots in the same way. Faithfulness ensures
+that their splitting field over $\Q_p$ is exactly $Y$.
+
+At three distinct auxiliary primes greater than $N$ and
+different from $p$, impose monic squarefree reductions of
+factor degrees $(N)$, $(N-1,1)$ and $(2,1,\ldots,1)$,
+respectively. Impose also the real open condition of having
+$N$ distinct real roots. Weak approximation applied to the
+coefficients over $\Q$ meets all these conditions and the
+$p$-adic condition simultaneously. The first auxiliary prime
+gives transitivity; the second gives an $(N-1)$-cycle and hence
+double transitivity. The third gives a transposition, whose
+conjugates then generate $S_N$. The splitting field is totally
+real, and its decomposition action at $p$ is the prescribed one
+up to conjugacy.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Apply Lemma~\ref{global} to Lemma~\ref{local} with $D$ acting via
+$D\simeq H_0\xrightarrow{\rho}S_N$. In the resulting splitting
+field $L$ choose a place above $97$ with decomposition group
+$\rho(H_0)$ after identifying the global group with $S_N$.
+Let $K_i=L^{\rho(H_i)}$. By Lemma~\ref{embed} these fields
+have normal closure $L$ and are integrally equivalent.
+The embeddings into $\Q_{97}$ correspond exactly to the
+fixed cosets on $S_N/\rho(H_i)$ under the decomposition group.
+For $i=0$ the identity coset works. For $i=1$ a fixed coset
+would conjugate $\rho(H_0)$ into $\rho(H_1)$, hence onto it,
+which is impossible. Equivalently one local algebra has a
+$\Q_{97}$ factor and the other has none.
+
+Equality of zeta functions follows by rational equivalence.
+The assertion about adele rings follows from the criterion
+for local isomorphism; see \cite[Theorems~2.10 and 2.16]{S}.
+Indeed a topological ring isomorphism must match the minimal
+nonzero idempotents and hence the individual completions as
+topological fields. Such a match fixes the rational subfields,
+so it preserves residue characteristic and is linear over the
+corresponding completion of $\Q$.
+\end{proof}
+
+\begin{remark}
+The local realization is essential. The same two subgroups
+of $S_N$ can also be used in a totally real realization with
+isomorphic local algebras everywhere. Indeed, choose the
+splitting field of a degree-$N$ field of odd squarefree
+discriminant as in \cite[Corollary~1.3]{Ked}. At a ramified
+prime the natural inertia is generated by a transposition
+(discriminant exponent one). Every noncyclic subgroup of the
+decomposition group contains that transposition, since the
+quotient by inertia is cyclic. It therefore fixes no coset for
+either subgroup by the support condition in Lemma~\ref{embed}.
+Cyclic marks agree by integral equivalence. Thus all marks
+on each decomposition group agree, giving isomorphic restricted
+sets and hence isomorphic local algebras \cite[Proposition~2.19]{S}.
+\end{remark}
+
+\begin{thebibliography}{99}\small\raggedright
+\bibitem{LI} Local invisibility of Hertweck's integral graph
+equivalences, companion research draft, Sections~2--3.
+\href{https://github.com/JA20261201/MATH/blob/0776727e82a2514d8b79be4a70646326bce3cb03/publications/2027-01-01/monodromy/hertweck-local-invisibility.pdf}{Fixed version}.
+\bibitem{IG} Integral equivalence without solvable equivalence
+from Hertweck's normalizer counterexample, companion research draft.
+\href{https://github.com/JA20261201/MATH/blob/8e1dae0917a93bf5454233e071f214ed8bbb6de0/publications/2027-01-01/monodromy/integral-graphs.pdf}{Fixed version}.
+\bibitem{H} M.~Hertweck, A counterexample to the isomorphism
+problem for integral group rings, \emph{Ann. of Math.} (2)
+\textbf{154} (2001), 115--138.
+\href{https://annals.math.princeton.edu/articles/10997}{Publisher}.
+\bibitem{Jan} G.~Janssens, \emph{The Isomorphism Problem for
+Integral Group Rings of Finite Groups}, master's thesis, Vrije
+Universiteit Brussel (2012), Section~6.1.
+\href{https://researchportal.vub.be/en/studentTheses/the-isomorphism-problem-for-integral-group-rings-of-finite-groups/}{Institutional record}.
+\bibitem{Ked} K.~S.~Kedlaya, A construction of polynomials with
+squarefree discriminants, \href{https://arxiv.org/abs/1103.5728v2}{arXiv:1103.5728v2}.
+\bibitem{MR} L.~Margolis and \'A.~del R\'io, Finite subgroups
+of group rings: a survey, \emph{Adv. Group Theory Appl.}
+\textbf{8} (2019), 1--37, Proposition~2.2.
+\href{https://doi.org/10.32037/agta-2019-009}{DOI}.
+\bibitem{Milne} J.~S.~Milne, \emph{Class Field Theory},
+\href{https://www.jmilne.org/math/CourseNotes/CFT.pdf}{course notes},
+Chapter~I.
+\bibitem{Pra} D.~Prasad, A refined notion of arithmetically
+equivalent number fields, and curves with isomorphic Jacobians,
+\href{https://arxiv.org/abs/1409.3173}{arXiv:1409.3173}.
+\bibitem{Talk} A.~V.~Sutherland, \emph{Stronger arithmetic
+equivalence}, June 28, 2021,
+\href{https://www.alinacarmencojocaru.com/AFDRT2021-AndrewVSutherland.pdf\#page=13}{slides}.
+\bibitem{S} A.~V.~Sutherland, Stronger arithmetic equivalence,
+\emph{Discrete Analysis} 2021:23.
+\href{https://arxiv.org/abs/2104.01956v4}{arXiv:2104.01956v4}.
+\end{thebibliography}
+\end{document}

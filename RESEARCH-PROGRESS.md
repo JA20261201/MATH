@@ -12,6 +12,8 @@
 
 ### 已复核 · Checked
 
+- [整等价但局部不同构的数域 / Integral equivalence without local isomorphism](publications/2027-01-01/monodromy/integral-not-local.pdf)：针对 [Sutherland 2021 年讲义第 13 页问题 2](https://www.alinacarmencojocaru.com/AFDRT2021-AndrewVSutherland.pdf#page=13)，构造共同对称群正规闭包下的一对全实数域。两者在整数上置换模同构，ζ 函数相同，但只有一方可嵌入 ℚ₉₇，故拓扑阿代尔环不同构。这里改变了前篇模型的循环因子和作用；不是在前篇原群中找到了被排除的局部分解群。沿用 Sutherland §4.2 的固定陪集检验，区别在于证明整体整等价而非仅逐素数整等价。不作首解声明。
+
 - [图子群的局部限制 / Local invisibility](publications/2027-01-01/monodromy/hertweck-local-invisibility.pdf)：对文中明确的 Hertweck 模型，虽然可解子群能区分两组作用，实际局部分解群却不能。论证包含中心取商，在指定群与图子群的每个数域实现中都成立。另可构造任意有限规模的全实数域族，共享一个正规闭包，其伽罗瓦群的交换子群为阿贝尔群，并指定有限多个素数完全分裂。没有证明一般整等价必然推出局部同构。
 
 - [指定截面与路径分类 / Specified integral descent](publications/2027-01-01/geometry/AwayPrimarySectionComparison.pdf)：在指定的有限 p 群升层下，给定的整截面能否逐阶下降由其倒置 p 后的比较判定。保留同伦路径可描述不同下降方式。主比较适用于单连通 CW 型目标，前篇的存在性推论仍保留有限生成假设。三维球面的例子表明，逐阶可实现不代表一个有限层能实现全部截断。
@@ -184,6 +186,8 @@
 - [四次环复验证书](publications/2026-12-31/quartic-parity-certificates/README.md)：补齐两篇张量稿的五个 Python 文件和三项入口的复验记录。前一批稿件见 [2026-12-31](publications/2026-12-31/README.md)。
 
 ### 复核中 · In review
+
+- 阿贝尔局部检验：正在独立核查能否进一步使区分见证为阿贝尔群。此路线不是上文反例的前提。
 
 - 非交换升层：正在检验截面空间比较与有限 p 群商的上同调比较何时等价，特别检查单射与满射能否分别失败。
 
