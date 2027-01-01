@@ -42,6 +42,7 @@ These are working manuscripts, not journal publications. Read the hypotheses in 
 | [中心扩张下的有限同调判据](geometry/FiniteHomologySeparation.pdf) | Finite homology criterion · [TeX](geometry/FiniteHomologySeparation.tex) | 10 | 奇素数、非平凡中心循环核自由作用及指定秩三商。可用整数矩阵或预定层的第二陈类判断。 |
 | [三变量同余与四轨道检验](geometry/ThreeVariableOrbitCriteria.pdf) | Three-variable orbit criteria · [TeX](geometry/ThreeVariableOrbitCriteria.tex) | 10 | 在前篇的中心循环核假设下，只需检验至多四个原始标签轨道，且三个不够。 |
 | [任意商秩下的交换子块判据](geometry/CommutatorBlockSeparation.pdf) | Commutator blocks · [TeX](geometry/CommutatorBlockSeparation.tex) | 12 | 允许每个素数。离散模型下适用于任意轨道数，有限高模型下对单轨道得到充要条件。 |
+| [任意有限 p 群核的稳定分离](geometry/ConstrainedBlockSeparation.pdf) | Constrained collision blocks · [TeX](geometry/ConstrainedBlockSeparation.tex) | 14 | 在基本表示与周期条件满足后，行列式方程最多再需一个平凡维度。 |
 | [非中心交换核的标签分离](geometry/InertiaCharacterSeparation.pdf) | Inertia-character phases · [TeX](geometry/InertiaCharacterSeparation.tex) | 11 | 障碍须在特征稳定子对应的覆盖上检验。平坦与普通最小秩之比可以无界。 |
 | [指定绕数与曲面标签分离](geometry/StableAnnularCentralSeparation.pdf) | Stable annular lifts · [TeX](geometry/StableAnnularCentralSeparation.tex) | 11 | 任意有限 p 群中心扩张，亏格充分大时有精确判据，门槛只依赖标签数。 |
 | [曲面上的一般标签分离](geometry/CentroidStabilizerSeparation.pdf) | Centered stabilizer obstructions · [TeX](geometry/CentroidStabilizerSeparation.tex) | 14 | 指定中心扩张类中的任意有限标签作用；普通、平坦两类判据，另述秩一例外。 |
@@ -94,6 +95,7 @@ These are working manuscripts, not journal publications. Read the hypotheses in 
 | [权重二上同调中的联合检验](monodromy/fixed-weight-certificate-places.pdf) | Weight-two certificates · [TeX](monodromy/fixed-weight-certificate-places.tex) | 9 | 每个例子由同一代数对应从一个阿贝尔簇的二次上同调中选出；允许基域和系数域变化。 |
 | [符号环面上的两处判据](monodromy/sign-orbit-certificates.pdf) | Reciprocal sign orbits · [TeX](monodromy/sign-orbit-certificates.tex) | 10 | 指定权重二环面类中无四元符号关系时，有限证书存在便至多需要两处。六维例子达到上界。 |
 | [自乘积的完整有限位极点与四项缺陷](monodromy/complete-tate-pole-defects.pdf) | Complete finite pole defects · [TeX](monodromy/complete-tate-pole-defects.tex) | 8 | 在指定的好位互反假设下，同时记录整体半单性、圈类和坏位单值算子的缺陷。 |
+| [几乎单导出群与阿贝尔部分的有理性](monodromy/abelian-rationality.pdf) | Rationality of the abelian part · [TeX](monodromy/abelian-rationality.tex) | 6 | Böckle–Hui 猜想 2.14 的几乎单情形，涵盖全部类型和同源型。 |
 | [高维 Artin 弱因子的重数判据](monodromy/artin-saturation.pdf) | Weak Artin divisors and permutation saturation · [TeX](monodromy/artin-saturation.tex) | 9 | 纯置换下，零权重数给出的维数上限已充分。带图自同构时须逐分量检验。 |
 | [一维弱因子与非连通单值群](monodromy/weak-line-cosets.pdf) | Weak rank-one divisors · [TeX](monodromy/weak-line-cosets.tex) | 8 | 非空的一维弱因子恰为投影分量群特征群的一个陪集，另有有限阶判据。 |
 | [容纳指定 Artin 弱因子所需的秩](monodromy/artin-rank-bounds.pdf) | Rank bounds for prescribed weak Artin divisors · [TeX](monodromy/artin-rank-bounds.tex) | 14 | 一维上限有精确公式：固定连通单值域看整个群，不固定时看阿贝尔化。 |
