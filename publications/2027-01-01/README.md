@@ -42,6 +42,7 @@ These are working manuscripts, not journal publications. Read the hypotheses in 
 | [中心扩张下的有限同调判据](geometry/FiniteHomologySeparation.pdf) | Finite homology criterion · [TeX](geometry/FiniteHomologySeparation.tex) | 10 | 奇素数、非平凡中心循环核自由作用及指定秩三商。可用整数矩阵或预定层的第二陈类判断。 |
 | [三变量同余与四轨道检验](geometry/ThreeVariableOrbitCriteria.pdf) | Three-variable orbit criteria · [TeX](geometry/ThreeVariableOrbitCriteria.tex) | 10 | 在前篇的中心循环核假设下，只需检验至多四个原始标签轨道，且三个不够。 |
 | [任意商秩下的交换子块判据](geometry/CommutatorBlockSeparation.pdf) | Commutator blocks · [TeX](geometry/CommutatorBlockSeparation.tex) | 12 | 允许每个素数。离散模型下适用于任意轨道数，有限高模型下对单轨道得到充要条件。 |
+| [有限升层与环面零伦的等价判据](geometry/RationalNullInflationCriteria.pdf) | Torus nullity · [TeX](geometry/RationalNullInflationCriteria.tex) | 10 | 指定坐标升层，二连通且各阶同伦群有限生成。五个存在条件等价，不主张每个给定分量均下降。 |
 | [中心阶二的任意商秩判据](geometry/ScalarHorizontalAssembly.pdf) | All-axis separation · [TeX](geometry/ScalarHorizontalAssembly.tex) | 10 | 指定的同指数交换 2 群商及坐标扩张；共同水平丛允许同时处理全部轨道。 |
 | [五轴的带符号三点比较](geometry/SignedTripleFiveAxisSeparation.pdf) | Signed triple descent · [TeX](geometry/SignedTripleFiveAxisSeparation.tex) | 13 | 素数二的五轴判据，有限层修正消去带符号余不变量中的扭结。 |
 | [标签对翻转与素数二的分离判据](geometry/FlippingPairSeparation.pdf) | Flipping pairs · [TeX](geometry/FlippingPairSeparation.tex) | 13 | 商秩三和四的充要条件，以及逐点检验会漏掉的两轨道反例。 |
