@@ -14,6 +14,8 @@
 
 ### 已复核 · Checked
 
+- [两类奇异曲面上的保秩规则 / Rank-preserving subfamilies on singular surfaces](publications/2027-01-01/geometry/TwoUniversalSurfaceClasses.pdf)：整射影复超曲面与半正规 Cohen–Macaulay 曲面分别都能实现全部有限向下封闭保秩规则（包含空集）。同时要求半正规与 Gorenstein 时，共同余核若来自一条光滑整曲线上的向量丛，则至多有两个极大面；多条不相交支撑对应完全二部图的边覆盖。若支撑允许为连通的有理节点树，则即使固定秩一反身源和树上的线丛余核，也能恢复全部规则。
+
 - [同源同余核的保秩复形 / Rank preservation with a common cokernel](publications/2027-01-01/geometry/RankPreservationComplexes.pdf)：在整射影复曲面上，使用相同源和同构余核的秩一反身层单射，能实现任意包含空集的有限向下封闭族作为反射保秩的子族。所有余核支撑于同一直线。若另固定行列式除子类，则只有全部子集或仅空集两种模式。另给出单分支的 Hodge 指标障碍及一般情形所需分支数的指数级下界。
 
 - [奇异簇上的反射与保秩判据 / Reflection on singular varieties: bundle targets and preservation of rank](publications/2027-01-01/geometry/ReflectionAndDivisorSupport.pdf)：对奇异整射影复曲面上的有限组泛点满射向量丛测试，局部丛类可反射当且仅当各测试两端等秩、行列式支撑避开奇点、合并支撑的不同曲线交矩阵负定（允许空支撑）。对任意维整射影复簇上的有限组泛点满射凝聚层测试，反身反射要么对所有对象保秩，要么把每个固定对象的充分正扭曲送到零。判据在归一化上逐分支检验，借助经典例外除子理论。
@@ -281,7 +283,7 @@
 
 ### 复核中 · In review
 
-- 反射与分支：下一步检验限制曲面奇点类型后，哪些保秩模式仍能实现。
+- 反射与分支：下一步检验支撑的相交方式与线丛限制各自造成的障碍。
 
 - 数域上的表示比较：正检验带标记的 Hodge 条件能否从各构件的系数下降推进到群的局部内型，并区分局部判据和整体拼接所需的额外条件。
 

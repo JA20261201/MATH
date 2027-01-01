@@ -1,0 +1,1309 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\VecCat}{\mathrm{Vec}}
+\newcommand{\RefCat}{\mathrm{Ref}}
+\newtheorem{setup}[theorem]{Setup}
+\title{Rank-preserving subfamilies on singular surfaces:\\two universal classes and their intersection}
+\author{}
+\date{January 1, 2027\\\small AI-generated mathematical manuscript; independently AI-checked, not human peer-reviewed}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study finite lists of sheaf injections with common source and
+isomorphic cokernels supported on one curve. We mark the sublists
+for which reflection into the right Hom-orthogonal reflexive sheaves
+preserves rank on all coherent inputs. Every finite downward-closed
+family containing the empty set occurs for rank-one reflexive tests
+on an integral hypersurface in projective three-space. The same
+universality holds on seminormal Cohen--Macaulay surfaces with
+singular locus a line. In contrast, if a surface is both seminormal
+and Gorenstein and the common cokernel is a vector bundle pushed
+forward from a smooth integral curve, there are at most two maximal
+faces. We determine the possible overlaps and give realizations.
+For disjoint support curves the classification is governed by
+biclique covers, with a further multipartite restriction in rank one.
+Allowing the support to be a connected nodal rational tree restores
+universality even under both conditions and with a common line bundle
+as quotient on the tree.
+\end{abstract}
+
+\section{Rank and branches}
+
+A test \(f:P\to Q\) on an integral complex projective surface \(X\)
+is a generically invertible morphism of coherent sheaves.
+A coherent reflexive sheaf \(E\) satisfies the test if precomposition
+induces a bijection
+\(\Hom_X(Q,E)\to\Hom_X(P,E)\). Reflexivity means that the evaluation
+map to the ordinary sheaf double dual is an isomorphism.
+For a finite list indexed by \(I\) and a subset \(J\subseteq I\),
+let \(W\to R_J(W)\) be the universal map from a coherent \(W\)
+to reflexive sheaves satisfying the tests in \(J\).
+This map exists and is generically surjective by
+\cite[Lemma~2.1]{c251:rank}. Define
+\[
+ \mathcal K=\{J\subseteq I:\rk R_J(W)=\rk W
+                             \text{ for all coherent }W\}.
+\]
+The unit for a larger sublist factors through that for a smaller one.
+Thus \(\mathcal K\) is downward closed, and it contains the empty set
+by double duality. We retain labels not in any face.
+
+The problem is to understand this complex when the sources are
+isomorphic and so are the cokernels. We impose no common-target
+hypothesis: fixing both source and target leaves only the full
+simplex or the empty face alone
+\cite[Proposition~2.3]{c251:common}. The distinction here is between
+imposing two natural local conditions separately and imposing both
+at once. Our geometric input for reading off the complex is the
+following earlier criterion.
+
+\begin{theorem}[Surface criterion]
+\label{c251:criterion}
+Let \(\nu:N\to X\) be the normalization. For each \(i\) let \(D_i\)
+be the reduced union of prime curves on \(N\) where the pullback of
+\(f_i\), modulo torsion on both sides, fails to be invertible at the
+generic point. Take a projective resolution of \(N\) that is an
+isomorphism over its regular locus. Then \(J\in\mathcal K\) if and
+only if the distinct curve components of the inverse image of
+\(\bigcup_{i\in J}\operatorname{Supp}D_i\) have negative-definite
+intersection matrix. The empty matrix is allowed.
+\end{theorem}
+\begin{proof}
+This is \cite[Theorem~1.1]{c251:common}, the surface form of
+\cite[Theorem~4.4]{c251:rank}.
+\end{proof}
+
+\begin{lemma}
+\label{c251:mcm}
+If the normalization \(Y\) of \(X\) is smooth, the direct image
+of every line bundle on \(Y\) is a rank-one reflexive maximal
+Cohen--Macaulay sheaf on \(X\).
+\end{lemma}
+\begin{proof}
+Reflexivity follows from \cite[Lemma~4.3]{c251:rank}.
+At a point of \(X\), a system of parameters remains a system of
+parameters at every point above it, since the map is finite and
+the corresponding local rings have the same dimension. It is
+therefore a regular sequence on the line bundle at each such point.
+Checking over the maximal ideals of the finite semilocal algebra
+gives regularity of the sequence on the direct image.
+\end{proof}
+
+\begin{setup}[The balanced divisors]
+\label{c251:setup}
+For any prescribed downward-closed family \(\mathcal K\) containing
+the empty set on a nonempty finite label set \(I\), use Steps~1--2
+of the proof of \cite[Theorem~2.1]{c251:common}.
+This gives a smooth rational projective surface \(Y\) fibered over
+\(\mathbf P^1\), reduced divisors \(D_i\) without shared components,
+and a very ample line bundle \(A\). Write \(D=\sum_iD_i\) and
+\(s_D\) for its defining section. The following are the properties
+needed below.
+\begin{enumerate}
+\item Each \(D_i\) is a disjoint union of \(r\geq 2\) smooth rational
+curves, and \(A\cdot D_i=d\) is independent of \(i\).
+The bundle \(A(-D)\) is very ample. We may replace \(A\)
+by any sufficiently large power, adjusting \(d\).
+\item The connected components of \(D\) are entire reduced chain
+fibers or single \((-1)\)-curves taken from separate two-component
+fibers. Each entire fiber corresponds to a minimal nonface, with
+its components indexed once each by the labels of that nonface.
+The intersection form of a chain on a coefficient vector \(x\)
+is \(-\sum_a(x_a-x_{a+1})^2\). Thus the reduced union selected
+by \(J\) is negative definite precisely when \(J\in\mathcal K\).
+\end{enumerate}
+\end{setup}
+
+Suppose a finite birational map \(\nu:Y\to X\) into a projective
+surface maps each component \(C\) of \(D\) onto one and the same
+line \(j:L\hookrightarrow X\), with degree \(A\cdot C\).
+Then the tests
+\[
+     \nu_*\omega_Y\ \hookrightarrow\ \nu_*\omega_Y(D_i)
+\]
+are rank-one reflexive injections by Lemma~\ref{c251:mcm}.
+Their torsion-free pullbacks recover the inclusions upstairs, since
+the multiplication maps back to the original line bundles are
+surjective and generically invertible. Their defective curves are
+therefore exactly the indicated \(D_i\). Their cokernels are all
+isomorphic to
+\[
+       j_*\bigl(\OO_L(-2)^{\oplus r}\oplus
+                      \OO_L(-1)^{\oplus(d-r)}\bigr).
+\]
+Indeed adjunction gives a copy of \(\omega_C\) on each component of
+\(D_i\); for a map of projective lines of degree \(e\), the direct
+image of the canonical bundle splits into one copy of \(\OO(-2)\)
+and \(e-1\) copies of \(\OO(-1)\), by rank, Euler characteristic and
+vanishing of global sections, as in \cite[Theorem~2.1, Step~4]{c251:common}.
+Theorem~\ref{c251:criterion} now recovers the prescribed family.
+If there are no labels, perform either construction with one label
+and then discard the test.
+
+\section{A four-coordinate realization}
+\label{c251p:projectionsec}
+
+We retain the data of Setup~\ref{c251:setup}:
+the smooth rational projective surface \(Y\), the reduced
+divisor \(D=\sum_iD_i\), its defining section \(s_D\),
+and the very ample line bundles \(A\) and \(A(-D)\).
+The divisor \(D\) is nonempty.  All its irreducible components
+are smooth rational curves, and each \(D_i\) is a disjoint
+union of such components.  Instead of the complete system
+of sections of \(A(-D)\), we use only two of them.
+
+\begin{theorem}
+\label{c251p:projection}
+For general choices
+\[
+  s_0,s_1\in H^0(Y,A),\qquad
+  t_0,t_1\in H^0(Y,A(-D)),
+\]
+the four sections
+\[
+                 s_0,\quad s_1,\quad s_Dt_0,\quad s_Dt_1
+\]
+define a finite birational morphism
+\(\nu:Y\to X\subset\mathbf P^3\), where \(X\) is given its
+reduced image structure. In particular \(X\) is an integral
+rational Gorenstein hypersurface, and \(\nu\) is its normalization.
+
+Let \(L\subset\mathbf P^3\) be the coordinate line on which
+the last two coordinates vanish. Then \(L\subset X\), and
+\(\nu^{-1}(L)=D\amalg Z\) scheme-theoretically, where \(Z\)
+is a finite subscheme disjoint from \(D\).
+Every component \(C\) of \(D\) dominates \(L\) with degree
+\(\deg(A|_C)\).
+
+There is a nonempty Zariski-open subset \(L^\circ\subset L\)
+such that at each complex point of \(L^\circ\) the reduced
+analytic germ of \(X\) consists of
+\[
+                     R=\sum_{C\subset D}\deg(A|_C)
+\]
+smooth surface branches. They contain the germ of \(L\)
+and have pairwise distinct tangent planes there. Every
+smooth analytic surface transverse to \(L\) at such a point
+cuts out an ordinary \(R\)-fold plane curve germ.
+\end{theorem}
+
+\begin{proof}
+Write \(\mathcal P\) for the affine parameter space
+\[
+       H^0(Y,A)^2\times H^0(Y,A(-D))^2
+\]
+and write \(N=\dim\mathcal P\). By a general choice we mean
+a nonempty Zariski-open subset of this irreducible parameter
+space. We use elementary incidence-dimension arguments,
+which remain valid for constructible incidences:
+if an incidence has dimension at most \(N+a\), its fibers
+over a suitable nonempty open subset of \(\mathcal P\)
+have dimension at most \(a\), or are empty.
+
+\smallskip
+\noindent\emph{Base points and finiteness.}
+For a fixed point \(y\in Y\setminus D\), each of the four
+section values can be independently prescribed; this follows
+from global generation and the fact that \(s_D(y)\ne0\).
+Vanishing of all four values imposes four independent
+linear conditions. As \(Y\setminus D\) has dimension two,
+the incidence of these base points has dimension at most
+\(N-2\). For \(y\in D\), a base point is equivalent to
+\(s_0(y)=s_1(y)=0\), imposing two conditions over a
+one-dimensional locus. Both incidences therefore have
+nondense projection to \(\mathcal P\).
+The same argument for \(t_0,t_1\) on \(D\) ensures that
+they have no common zero there.  Off \(D\), their common
+zero condition has codimension two, so a general pair has
+zero-dimensional common zero scheme \(Z\) on \(Y\), disjoint
+from \(D\).  We can also arrange that \(t_0\) does not vanish
+identically on any component of \(D\).
+
+The four sections now generate \(A\), giving the morphism
+\[
+ \phi:Y\longrightarrow\mathbf P^3,\qquad
+ y\longmapsto[s_0(y):s_1(y):s_D(y)t_0(y):s_D(y)t_1(y)] .
+\]
+Its hyperplane pullback is \(A\). Any curve in a fiber
+would have degree zero against \(A\), contrary to ampleness.
+Thus \(\phi\) has finite fibers and is proper, hence finite
+\cite{c251p:stacks}.
+Its reduced closed image \(X\) is integral and of dimension
+two.  On \(D\) the morphism takes values in the coordinate line
+\(L\), and its restriction to any component \(C\) has
+positive degree \(\deg(A|_C)\), since the pullback of
+\(\OO_L(1)\) is \(A|_C\).  In particular the image of \(C\)
+is \(L\), so \(L\subset X\).
+The pullback of the ideal of \(L\) is generated locally by
+the products \(s_Dt_0,s_Dt_1\); it is the product
+\(\mathcal I_D\mathcal I_Z\).  As the subschemes are disjoint,
+this proves the asserted scheme-theoretic inverse image.
+Since the two divisors meet properly, the length of \(Z\) is
+\(c_1(A(-D))^2>0\). The finite subscheme \(Z\) is the extra
+inverse image which must be retained when the complete
+system of sections of \(A(-D)\) is replaced by a pencil.
+
+\smallskip
+\noindent\emph{Birationality by a two-point incidence.}
+Take distinct points \(y,y'\) of \(Y\setminus D\).
+Very ampleness of a line bundle implies surjectivity of its
+evaluation on any two distinct points.  Applying this both
+to \(A\) and to \(A(-D)\), and noting that \(s_D\) is
+nonzero at both points, the linear evaluation from
+\(\mathcal P\) onto the two sets of four coordinate values
+is surjective, after trivializing the fibers.
+On the open set where neither four-vector is zero, equality
+in \(\mathbf P^3\) is the requirement that the two vectors
+be proportional. It has codimension three in the
+eight-dimensional space of values.
+
+The space of ordered distinct pairs of points of
+\(Y\setminus D\) has dimension four. Hence the incidence
+of such pairs with equal projective image has dimension
+at most \(N+1\). For general parameters, its fiber
+has dimension at most one, and the projection of this
+fiber to the first point is nondense in \(Y\).
+Outside that projection, outside \(D\), and outside the
+finite subscheme \(Z\), a point has no distinct point of
+\(Y\setminus D\) with the same image.  Nor can a point
+of \(D\) have that image, because it would lie on \(L\).
+Consequently the finite morphism \(Y\to X\) is generically
+one-to-one. Since the ground field has characteristic zero,
+it is birational. As \(Y\) is normal, it is the normalization
+\(\nu:Y\to X\). Rationality follows from that of \(Y\).
+
+The homogeneous prime ideal of an integral surface in
+\(\mathbf P^3\) has height one in the homogeneous coordinate
+polynomial ring. This ring is factorial, so that ideal is
+generated by one irreducible homogeneous polynomial. Thus
+\(X\) is a hypersurface and in particular Gorenstein.
+These assertions do not require a classification of its
+singularities away from \(L\).
+
+\smallskip
+\noindent\emph{Separating the normal directions.}
+On \(D\), the two ratios
+\[
+      y\longmapsto [s_0(y):s_1(y)],\qquad
+      y\longmapsto [t_0(y):t_1(y)]
+\]
+are both defined everywhere, by the base-point choices.
+For fixed distinct points \(y,y'\) of \(D\), very ampleness
+of \(A,A(-D)\) again gives surjectivity of the respective
+two-point evaluations. The equality of the first ratios
+at the two points imposes one condition, and the equality
+of the second ratios imposes another independent condition,
+because the two pairs of sections have independent
+parameters.  More explicitly, each condition is proportionality
+of two nonzero two-vectors, of codimension one.
+
+The incidence of distinct pairs in \(D\times D\) satisfying
+both equalities has dimension at most \(N+2-2=N\).
+Hence for general parameters it has zero-dimensional
+or empty fiber, and thus there are at most finitely many
+such pairs.  In particular, outside finitely many points
+of \(L\), distinct points of \(D\) above the same point
+of \(L\) have distinct second ratios. All the general
+parameter conditions used so far can be imposed together,
+by intersecting finitely many nonempty open subsets of
+\(\mathcal P\).
+
+Remove from \(L\) the images of those exceptional pairs,
+of the finite subscheme \(Z\), of intersections of distinct
+components of \(D\), and of the zeros of \(t_0\) on \(D\).
+Also remove the point on which the first projective
+coordinate vanishes and the branch values of all the finite
+maps \(C\to L\). Each component map is generically
+unramified in characteristic zero, and each of the removed
+sets is finite. Call the remaining nonempty Zariski-open
+subset \(L^\circ\).
+
+\smallskip
+\noindent\emph{The transverse analytic germ.}
+Fix a complex point \(\ell\in L^\circ\). Every point \(y\)
+above \(\ell\) lies on a unique component \(C\) of \(D\),
+at which \(C\to L\) is unramified. There are precisely
+\(\deg(A|_C)\) such points on each \(C\), so the fiber has
+\(R\) distinct points in total. Near \(\ell\), use affine
+coordinates
+\[
+              (x,v,w)=
+             (s_1/s_0,\ s_Dt_0/s_0,\ s_Dt_1/s_0)
+\]
+on the target, with \(L\) given by \(v=w=0\).
+Here these formulas describe the pullbacks of the affine
+coordinates as well.
+
+Near \(y\), the pullback of \(x\) is a local coordinate along
+\(C\), since the component map is unramified there.
+The pullback of \(v\) vanishes to order one on \(C\),
+because \(D\) is reduced, no other component meets \(y\),
+and \(t_0(y)\ne0\). Together \(x,v\) are local holomorphic
+coordinates on \(Y\). Thus the image of this neighborhood
+is an embedded analytic surface germ, a graph
+\[
+                  w=h_y(x,v),\qquad h_y(x,0)=0 .
+\]
+Its normal slope along \(L\) at \(\ell\) is
+\[
+             \frac{\partial h_y}{\partial v}(x(\ell),0)
+                =\frac{t_1}{t_0}(y)=:\lambda_y .
+\]
+The normal slopes for distinct points above \(\ell\) are
+pairwise different by the preceding incidence argument.
+
+The reduced analytic germ of the image is the union of
+these \(R\) graphs. Indeed the normalization is finite, and
+we have exhausted its fiber over \(\ell\); properness
+allows neighborhoods of those finitely many preimages to
+cover the image germ. Each graph is smooth and they are
+distinct by their tangent planes. The image is a reduced
+hypersurface also analytically. Equivalently, its local
+equation is, up to an analytic unit, the product
+\[
+                     \prod_{y\in\nu^{-1}(\ell)}
+                                   (w-h_y(x,v)).
+\]
+There are no repeated factors: a repeated factor along a
+surface branch would force the algebraic singular locus
+of the reduced irreducible hypersurface to have dimension
+two, contrary to generic smoothness in characteristic zero.
+In particular the tangent cone at \(\ell\) has equation
+\[
+                      \prod_{y\in\nu^{-1}(\ell)}
+                                         (w-\lambda_y v)=0.
+\]
+These are distinct planes containing the tangent line
+to \(L\). Restriction to any smooth analytic surface
+transverse to \(L\) identifies its two-dimensional tangent
+plane with the normal quotient to that line. The \(R\)
+linear equations then give distinct tangent lines and
+each restricted branch is smooth. This is precisely the
+ordinary \(R\)-fold transverse curve singularity asserted
+in the theorem.
+\end{proof}
+
+\begin{corollary}
+\label{c251p:realization}
+In the realization of Setup~\ref{c251:setup}, the integral
+rational projective surface \(X\) can be chosen to be a
+Gorenstein hypersurface in \(\mathbf P^3\). The single-source
+maps \(f_i:\nu_*\omega_Y\to\nu_*\omega_Y(D_i)\) are inclusions
+of rank-one maximal Cohen--Macaulay sheaves. Their cokernels
+have the same isomorphism type as in Setup~\ref{c251:setup},
+on the same reduced line \(L\). The subcollections which
+preserve all ranks in reflection in \(\RefCat(X)\) are
+exactly the prescribed faces of \(\mathcal K\).
+\end{corollary}
+
+\begin{proof}
+Use the projection in Theorem~\ref{c251p:projection}.
+The reduced defect supports on the normalization are
+unchanged since the maps are still pushforwards of the
+original line bundle inclusions. The rank assertion follows
+from Theorem~\ref{c251:criterion} and the original
+intersection matrices. Lemma~\ref{c251:mcm} supplies the
+maximal Cohen--Macaulay assertion.
+Every \(C\subset D\) maps to the same line with unchanged
+degree \(\deg(A|_C)\), so adjunction and the pushforward
+calculation in Setup~\ref{c251:setup} still give
+\[
+   \operatorname{coker} f_i
+       \simeq j_*\left(\OO_L(-2)^{\oplus r}
+                 \oplus\OO_L(-1)^{\oplus(d-r)}\right),
+              \qquad j:L\hookrightarrow X.
+\]
+The extra finite subscheme \(Z\) is disjoint from all the
+\(D_i\) and contributes nothing to these modules.
+Thus both the actual common isomorphism type of the
+cokernels and the prescribed rank-preservation system
+are retained.
+\end{proof}
+
+\begin{remark}[Scope of the transverse assertion]
+\label{c251p:scope}
+Ordinary transverse curve germs do not assert a local
+analytic product of a fixed plane curve germ with the
+line. For example, when there are at least four branches,
+the projective configuration of normal directions has
+cross-ratios which may vary along \(L\). A product claim
+would require additional control of that variation.
+Nor does the two-point dimension estimate imply that
+\(X\setminus L\) is nonsingular: it permits a one-dimensional
+double-image locus. The conclusion used here is the
+Gorenstein hypersurface property, together with the
+specified local geometry on \(L^\circ\), not a classification
+of every singular point of \(X\).
+\end{remark}
+
+
+\section{A seminormal Cohen--Macaulay pinching}
+\label{c252:sec:pinching}
+
+In Setup~\ref{c251:setup}, the projective image used for the
+common-cokernel realization \cite{c251:common} can be made an
+actual pushout of its normalization and the reduced line.
+This gives additional control of the ambient singular surface.
+We will use the entire basis of sections of \(A(-D)\), not just
+a subsystem defining a finite birational map.
+
+\begin{theorem}[The singular surface in the common-cokernel realization]
+\label{c252:thm:pinching}
+In Setup~\ref{c251:setup} one can choose the positive power of
+\(A\) so that the resulting integral projective surface \(X\)
+is seminormal and Cohen--Macaulay. Its normalization
+\(\nu:Y\to X\), the reduced divisor \(D=\sum_i D_i\), and the
+coordinate line \(L\subset X\) fit into a cartesian and cocartesian
+diagram of schemes
+\[
+ \begin{array}{ccc}
+  D&\xrightarrow{\ \ \iota\ \ }&Y\\
+  {\scriptstyle g}\downarrow&&\downarrow{\scriptstyle\nu}\\
+  L&\xrightarrow{\ \ j\ \ }&X ,
+ \end{array}
+\]
+where \(g:D\to L\) is the pencil restricted to \(D\), and is
+finite flat of some degree \(h\geq2\). The conductor ideal
+on \(Y\) is exactly \(\OO_Y(-D)\); as an ideal on \(X\)
+it is the ideal of the reduced line \(L\).
+The singular locus has underlying closed set \(L\).
+At every closed point \(l\) in a nonempty open subset of \(L\),
+the completed local ring of \(X\) is
+\begin{equation}
+ \widehat{\OO}_{X,l}\simeq
+   \C[[t,z_1,\ldots,z_h]]/
+                       (z_i z_j:1\leq i<j\leq h).
+ \label{c252:eq:axes}
+\end{equation}
+The rank-preservation complex and the common-cokernel formula
+of Setup~\ref{c251:setup} hold for the resulting surface, using
+the balanced degrees for the chosen power of \(A\).
+\end{theorem}
+
+\begin{proof}
+We first verify a uniform cohomological fact about \(D\).
+By construction its connected pieces are the full reduced
+chain fibers reserved for minimal nonfaces, and the isolated
+private components in distinct other fibers. The line bundle
+\(\OO_Y(-D)\) restricts trivially on a full chain fiber \(F\):
+the other pieces are disjoint from it, and the fiber divisor
+is pulled back from the base of the fibration.
+Moreover \(H^1(F,\OO_F)=0\); the normalization sequence
+of this reduced nodal tree of projective lines has a
+surjective difference-of-values map on global sections
+at the nodes, and each component has vanishing \(H^1\).
+On a private component \(C\), the restriction of
+\(\OO_Y(-D)\) is \(\OO_{\mathbf P^1}(1)\), because
+\(C^2=-1\) and no other selected component meets \(C\).
+Thus
+\begin{equation}
+                         H^1(D,\OO_D(-D))=0 .
+ \label{c252:eq:h1D}
+\end{equation}
+
+Take \(A\) sufficiently high that \(A,A(-D)\) are very
+ample and \(H^1(Y,A(-2D))=0\), by Serre vanishing.
+This is compatible with the balanced degrees in the setup.
+Choose the pencil sections \(s_0,s_1\) with no common zero
+on \(D\), and let \(t_1,\ldots,t_m\) be a basis of
+\(H^0(Y,A(-D))\).
+The finite birational image map is given by
+\[
+                       s_0,\ s_1,\ s_Dt_1,\ldots,s_Dt_m .
+\]
+Its scheme-theoretic inverse image of \(L\) is exactly \(D\):
+the last coordinates generate the ideal of \(D\), since
+the \(t_j\) generate \(A(-D)\).
+The pencil on \(D\) is nonconstant on every prime component,
+by positivity of its \(A\)-degree.
+It is therefore finite and surjective, and is flat:
+\(g_*\OO_D\) is torsion-free over the smooth curve \(L\).
+Indeed a nonzero base germ remains nonzero at every
+component generic point of the reduced curve \(D\).
+Thus \(g_*\OO_D\) is locally free, of rank \(h\).
+The rank is the sum of the degrees on the components,
+at least two since the construction always uses at least
+two selected components, including the auxiliary construction
+if the indexing set is empty.
+Also \(A|_D=g^*\OO_L(1)\) as line bundles.
+
+For a closed point \(l\in L\) let \(D_l\) denote its
+scheme-theoretic fiber in \(D\). Flatness and the last
+line-bundle identification give an exact sequence
+\[
+ 0\longrightarrow\OO_D(-D)
+ \longrightarrow A(-D)|_D
+ \longrightarrow A(-D)|_{D_l}
+ \longrightarrow0 :
+\]
+the first term is \(A(-D)|_D\otimes g^*\OO_L(-l)\).
+By \eqref{c252:eq:h1D}, the restriction to \(D_l\)
+is surjective on global sections.
+The restriction from \(Y\) to \(D\) is also surjective
+on global sections of \(A(-D)\) by
+\(H^1(Y,A(-2D))=0\).
+We have proved that for \emph{every} closed \(l\in L\)
+\begin{equation}
+       H^0(Y,A(-D))\longrightarrow H^0(D_l,A(-D)|_{D_l})
+                 \quad\text{is surjective}.
+ \label{c252:eq:fiber}
+\end{equation}
+This uses the vanishing for the particular rational chain
+and private curves, not a generic interpolation assertion
+for a fiber whose length itself increases with \(A\).
+
+\paragraph{The coordinate image is the pushout.}
+The pushout in the displayed diagram is a classical pinching
+in the sense of Ferrand
+\cite[Theorems~5.4 and~7.1]{c252:Ferrand}; the hypotheses
+for its existence as a scheme hold since \(Y\) and \(L\)
+are projective. Instead of separately choosing an ample
+line bundle on this pushout, we prove that the already
+projective coordinate image is precisely the pushout.
+
+Off \(L\), the image map is an isomorphism: projection
+from \(L\) recovers the closed embedding by \(A(-D)\)
+on \(Y\setminus D\), and this gives a regular inverse.
+The projection factors through that embedded \(Y\)
+because the domain is reduced and the containment holds
+on underlying points.
+
+At a closed \(l\in L\), write
+\[
+   T=\OO_{X,l}, \qquad
+   B=(\nu_*\OO_Y)_l,\qquad
+   J=\mathcal I_{L,l}\subset T,\qquad
+   I=JB\subset B .
+\]
+Here \(B\) is finite over \(T\), semilocal and normal,
+and \(I\) is the invertible ideal of \(D\) in \(B\).
+Put \(S=T/J=\OO_{L,l}\) and \(C=B/I\).
+The induced map \(S\to C\) is finite faithfully flat,
+with rank \(h\). In particular it is injective.
+The fiber product ring
+\[
+                       R=B\times_C S
+\]
+is thus identified with the preimage of \(S\subset C\)
+in \(B\). We have \(T\subset R\subset B\),
+and \(R\) is a finite \(T\)-module, since \(T\) is
+Noetherian and \(B\) is finite over it.
+It is a local ring: all its maximal ideals lie over
+the maximal ideal of \(T\), and by lying over in \(B\)
+they contain \(I=JB\). Since \(R/I=S\) is local,
+there is only one such maximal ideal \(\mathfrak m_R\).
+
+The ideal \(J\) is generated by the last coordinate
+functions in a chart where \(s_0\) or \(s_1\) is used
+as the nonzero denominator. Such a denominator is
+a trivialization of \(A\) on the semilocal inverse image
+of the chart near \(l\). In that trivialization the
+generators of \(J\) are the sections \(t_j\) multiplied
+by \(s_D\) and divided by the denominator, and are
+elements of \(I\).
+We claim that their images span \(I/\mathfrak m_R I\).
+In fact
+\[
+              \mathfrak m_R B/I=\mathfrak m_S C,
+ \qquad
+ I/\mathfrak m_R I=I\otimes_B (B/\mathfrak m_R B).
+\]
+The quotient \(B/\mathfrak m_R B=C/\mathfrak m_S C\)
+is the coordinate ring of \(D_l\).
+The indicated identification of \(A(-D)\) with \(I\)
+in the chart now shows that the claim is exactly
+\eqref{c252:eq:fiber}.
+Nakayama's lemma over \(R\) implies \(JR=I\).
+On the other hand \(R=T+I\), since the restriction
+of \(T\) onto \(S\) is surjective.
+It follows that the finite \(T\)-module \(R/T\) satisfies
+\[
+                             R/T=J(R/T).
+\]
+A second application of Nakayama's lemma, this time
+over \(T\), gives \(R=T\).
+
+This proves the fiber-product description of the
+structure sheaf at every closed point of \(L\), and
+hence everywhere, by finiteness of the sheaves involved.
+Together with the set-theoretic identification (the finite
+surjective image map identifies exactly the fibers of
+\(g\) along \(D\) and is an isomorphism elsewhere),
+this is the usual description of the Ferrand pushout;
+see also \cite[Proposition~37.67.3]{c252:Stacks}.
+In particular no assertion that arbitrary pinchings of
+projective schemes are projective is needed, an implication
+which is false in general
+\cite[Section~6]{c252:Ferrand}.
+
+\paragraph{The conductor and Cohen--Macaulay property.}
+We can use the notation just established at all stalks
+on \(L\), with \(T=B\times_C S\).
+The conductor \((T:B)\) contains \(I\).
+If an element of the conductor has nonzero image in
+\(C\), that image belongs to \(S\) and its product with
+\(C\) is contained in \(S\). Passing to the generic
+field \(K=\operatorname{Frac}(S)\), the nonzero scalar
+is invertible, so this would imply \(C\otimes_S K=K\).
+This contradicts its rank \(h\geq2\).
+Here \(C\) is torsion-free over \(S\), so zero after
+passing to the generic field implies zero in \(C\).
+Consequently \((T:B)=I\) at every such stalk.
+Thus the conductor pulled back to \(Y\) is precisely
+\(\OO_Y(-D)\), and in \(T\) it is exactly \(J\),
+the ideal of \(L\).
+
+The inclusion \(S\to C\) has the \(S\)-linear retraction
+given by the trace of multiplication divided by \(h\)
+(over \(\C\), \(h\) is invertible). Thus \(C/S\)
+is a locally free \(S\)-module of rank \(h-1>0\).
+In the fiber-product description it is the \(T\)-module
+\(B/T\), so we have an exact sequence
+\[
+                         0\to T\to B\to C/S\to0 .
+\]
+At a closed point of \(L\) the local ring \(T\) has
+dimension two. A system of parameters of \(T\) is
+a system of parameters in every maximal localization
+of \(B\) since \(B\) is finite over \(T\).
+These latter rings are regular local rings of
+dimension two, being stalks on the smooth surface \(Y\).
+It is a regular sequence on \(B\), as can be checked
+at those localizations; hence
+\(\operatorname{depth}_T B=2\).
+The \(T\)-module \(C/S\) has depth one,
+since its action factors through the quotient \(S\)
+and it is free of positive rank over this regular
+one-dimensional local ring.
+The depth lemma now gives \(\operatorname{depth}T=2\).
+At the generic point of \(L\) the local ring is
+a one-dimensional domain, hence Cohen--Macaulay,
+and elsewhere the scheme is smooth.
+It follows that \(X\) is Cohen--Macaulay.
+
+\paragraph{Seminormality.}
+We verify directly the square-and-cube condition in the
+fraction field of the local domain \(T\)
+(the seminormality criterion, equivalently the definition
+in \cite[Definition~29.48.1]{c252:Stacks} for a domain).
+Suppose \(z^2,z^3\in T\) for an element \(z\in\operatorname{Frac}(T)\).
+Then \(z\in B\) by integrality and the normality of \(B\).
+Write \(\bar z\) for its residue in \(C=B/I\).
+Its square and cube belong to the subring \(S\).
+If \(\bar z^2=0\), then \(\bar z=0\), because \(C\)
+is reduced (\(D\) is reduced).
+Otherwise, writing \(a=\bar z^2\) and \(b=\bar z^3\),
+the image of \(\bar z\) in \(C\otimes_S K\) is the
+scalar \(b/a\in K\).
+This scalar satisfies its monic quadratic equation
+over \(S\); since \(S\) is integrally closed it belongs
+to \(S\). The injection \(C\hookrightarrow C\otimes_S K\)
+then gives \(\bar z\in S\).
+In both cases \(z\in B\times_C S=T\).
+For the stated square-and-cube definition, if two elements
+\(x,y\in T\) satisfy \(x^3=y^2\) and \(x\ne0\), take
+\(z=y/x\); the case \(x=0\) is immediate since \(T\) is
+a domain. Thus the local rings on \(L\) are seminormal,
+and the other local rings are smooth.
+
+\paragraph{Singular locus and general local form.}
+At every point of \(L\) the module \(B/T=C/S\)
+has positive rank over \(S\), so the local ring is not
+normal and therefore not regular. The normalization is an
+isomorphism on the complement of \(L\), so the underlying
+singular locus is exactly \(L\).
+
+Remove from \(L\) the finitely many images of nodes of \(D\)
+and branch points of the restrictions of \(g\) to its
+components. The remaining open subset is nonempty,
+since over characteristic zero these nonconstant maps
+of projective lines are generically separable.
+At a closed point \(l\) in it, \(D_l\) consists of \(h\)
+distinct smooth points of \(D\) at which \(g\) is
+\'etale. In particular the completed semilocal rings and
+their maps in the fiber product are
+\[
+  \widehat S=\C[[t]],\qquad
+  \widehat B=\prod_{i=1}^h\C[[t,z_i]],\qquad
+  \widehat C=\prod_{i=1}^h\C[[t]].
+\]
+Here \(t\) is a parameter on \(L\); its pullback to
+the smooth curve germ of \(D\) at each point is a parameter,
+and the second coordinate \(z_i\) cuts out that germ of
+\(D\) in \(Y\).
+The middle-to-right map sets \(z_i=0\), and the left-to-right
+map is the diagonal. Since all the rings and modules
+in the original fiber-product exact sequence are finite
+over the local ring \(T\), completion preserves that
+sequence and its ring structure.
+The completed fiber product consists of tuples of
+series in \(\C[[t,z_i]]\) whose specializations at
+\(z_i=0\) coincide. This is exactly
+\eqref{c252:eq:axes}.
+In the transverse direction this is the ordinary union of
+\(h\) coordinate axes. We make no assertion that the
+branches split at the generic point of \(L\) over its
+unextended residue field, nor that this description holds
+at the removed branch or node images.
+
+Finally the degree balancing of Setup~\ref{c251:setup}
+is not changed except by the common positive factor from
+the further power of \(A\); the same two balanced integers
+continue to be independent of the testing label.
+The actual common vector bundle on \(L\) giving the
+cokernels therefore has the prescribed common splitting
+type. The normalization and the actual defect sets \(D_i\)
+are unchanged, so their rank-preservation complex is
+unchanged by Theorem~\ref{c251:criterion}.
+The sheaves obtained by pushing forward the specified line
+bundles from the smooth normalization retain the
+maximal Cohen--Macaulay property of
+Lemma~\ref{c251:mcm}.
+This proves all assertions.
+\end{proof}
+
+The construction thus realizes the same arbitrary finite
+rank-preservation complexes on seminormal Cohen--Macaulay
+projective surfaces having an explicitly prescribed reduced
+conductor curve. The pinching operation itself is classical.
+The role of the special divisors here is to make the
+full-coordinate image an actual pushout, while preserving
+the simultaneous rank and cokernel constraints. No
+hypersurface or Gorenstein assertion is made.
+
+
+\section{The seminormal Gorenstein boundary}
+\label{c253:sec}
+
+The possibility of many branches over a common downstairs curve is essential to the preceding unrestricted constructions. We now impose seminormality and the Gorenstein condition at just the generic point of that curve, and obtain a sharp restriction. Here a simplex on a subset \(J\) of the ground set \(I\) means \(2^J\); labels outside the union of the vertex sets of the simplices are permitted and are not faces as singletons.
+
+\begin{theorem}\label{c253:classification}
+Let \(X\) be an integral complex projective surface, \(L\subset X\) a smooth integral curve, and \(I\) a finite ground set. Suppose that the local ring of \(X\) at the generic point of \(L\) is seminormal and Gorenstein. Let the tests be injections between coherent reflexive sheaves of equal generic rank, with common source and mutually isomorphic nonzero cokernels of the form \(j_*U\), for \(j:L\hookrightarrow X\) and a vector bundle \(U\) of positive rank on \(L\).
+\begin{enumerate}
+\item In arbitrary rank, the rank-preservation complex is the union of at most two simplices, possibly with intersecting vertex sets.
+\item If the common source has rank one, the rank-preservation complex is the union of at most two simplices with disjoint vertex sets (or a single simplex), with arbitrary labels outside that union allowed. In particular, a union with two incomparable maximal faces cannot have a common vertex.
+\item These restrictions are sharp: every complex in (2) can be realized in rank one on an integral projective surface which is seminormal and Gorenstein everywhere, with common cokernel \(j_*\OO_{\mathbb P^1}(-2)\) on the same smooth rational curve \(L\). Every complex in (1) can be so realized in rank two, again with a common source and that same common cokernel.
+\end{enumerate}
+\end{theorem}
+
+We first give the local calculation. It is related to the classical characterization of seminormal Gorenstein varieties by ordinary double singularities in codimension one, due to Greco \cite{c253:Greco}. The calculation is phrased over the actual residue field of the generic point, not its algebraic closure.
+
+\begin{lemma}\label{c253:local}
+Let \(R\) be a one-dimensional seminormal Gorenstein Noetherian local domain with finite normalization \(B\), maximal ideal \(\mathfrak m\), residue field \(k\) of characteristic zero, and fraction field \(K\). If \(R\ne B\), its conductor is
+\[
+ \mathfrak c=(R:B)=\mathfrak m=\operatorname{rad}B,
+ \qquad B/\mathfrak c\simeq k\times k
+       \quad\text{or a quadratic field extension of }k.
+\]
+Every finite torsion-free rank-one \(R\)-module can be identified, after multiplication by a scalar in \(K^\times\), with either \(R\) or \(B\).
+\end{lemma}
+\begin{proof}
+The conductor is nonzero by finiteness and is radical as an ideal of \(B\). Indeed, if \(b^N\in\mathfrak c\) and \(a\in B\), then \((ba)^n\in R\) for all \(n\geq N\). Repeated application of the seminormality condition \(z^2,z^3\in R\Rightarrow z\in R\) gives \(ba\in R\). Thus \(b\in\mathfrak c\).
+Since \(\mathfrak c\ne R\), it lies in \(\mathfrak m\); every maximal ideal of \(B\) lies over \(\mathfrak m\) and contains \(\mathfrak c\). The semilocal normal domain \(B\) has dimension one, so the radical nonzero ideal \(\mathfrak c\) is its Jacobson radical. Taking contractions shows \(\mathfrak c=\mathfrak m\).
+
+For the length calculation the semilocal Dedekind domain \(B\) allows us to write \(\mathfrak c=aB\) with \(a\ne0\). The quotient \(T=R/aR\) is an Artinian Gorenstein local ring. The ideal \(J=\mathfrak c/aR\) in \(T\) is its own annihilator, because \(r\mathfrak c\subset aR\) is equivalent to \(rB\subset R\). Artinian Gorenstein duality therefore gives
+\[
+ \operatorname{length}_R(B/R)
+ =\operatorname{length}_R(\mathfrak c/aR)
+ =\operatorname{length}_R(R/\mathfrak c)=1.
+\]
+In the first equality we multiply by \(a\); the second uses the equality of the length of an annihilator in \(T\) and that of its corresponding quotient. Consequently \(B/\mathfrak c\) is a reduced \(k\)-algebra of dimension two, containing \(k=R/\mathfrak c\) diagonally. This gives the two asserted possibilities. In particular the nonsplit case has a single prime on the actual normalization.
+
+A rank-one torsion-free module is a fractional \(R\)-lattice \(M\subset K\). Since \(BM\) is a principal fractional \(B\)-ideal, scale \(M\) so that \(BM=B\). Then \(M\subset B\) and \(\mathfrak c=\mathfrak c BM=\mathfrak c M\subset M\). If the \(k\)-subspace \(M/\mathfrak c\) of \(B/\mathfrak c\) has dimension two, then \(M=B\). Otherwise it has dimension one and its generator projects nontrivially to every residue field of \(B\), because \(BM=B\). It lifts to a unit of \(B\); multiplying by the inverse of that unit makes \(M/\mathfrak c=k\), hence \(M=R\).
+\end{proof}
+
+\begin{proof}[Proof of the restrictions in Theorem~\ref{c253:classification}]
+Write \(R=\OO_{X,\eta_L}\), where \(\eta_L\) is the generic point of \(L\), and let \(B\) be the normalization algebra localized over it. Its residue fields may be extensions of \(k=\C(L)\). Every test is an isomorphism off \(L\), so its reduced divisorial defects on the normalization can occur only on the primes over \(\eta_L\). There is at most one such prime if \(R\) is regular, and at most two otherwise by Lemma~\ref{c253:local}.
+
+Apply the surface criterion of Theorem~\ref{c251:criterion}. With two primes, if their full union preserves rank, the complex is the full simplex. If it does not, the only possible preserving unions of primes are the empty union and those singleton primes which preserve rank. For each of the latter, the labels whose defects are contained in that singleton form a simplex. Labels with empty defect are in both simplices if both singletons preserve rank; if neither singleton does so, just the simplex of empty-defect labels remains. The argument with at most one prime is the same. This proves (1), without requiring equality of the sources or of the cokernels for that conclusion.
+
+In rank one, identify the common source stalk at \(\eta_L\) with a fractional lattice \(M\subset K=\operatorname{Frac}(R)\), and each target with a lattice \(N_i\supset M\), using the generic inverse of the indicated test. If \(l=\rk U>0\), then
+\[
+          \mathfrak m N_i\subset M,\qquad
+                       \dim_k(N_i/M)=l
+\]
+for every \(i\). The torsion-free pullbacks to the normalization at its codimension-one points are precisely the lattices \(BM\) and \(BN_i\). Thus the defective primes are the branches where these lattices differ.
+
+For a regular \(R\) all such quotients are nonzero and all defects are the same unique branch. Otherwise Lemma~\ref{c253:local} allows us to take \(M=R\) or \(M=B\) simultaneously for all the tests. If \(M=R\), then \(N_i\subset (R:\mathfrak c)=B\). For completeness, a scalar \(z\) satisfying \(z\mathfrak c\subset R\) stabilizes \(\mathfrak c\), hence is integral over the normal domain \(B\) and belongs to \(B\). As \(B/R\) has length one and the cokernels are nonzero, every \(N_i=B\). Their normalized defects are empty and the complex is full.
+
+If \(M=B\), then
+\[
+                  B\subset N_i\subset \mathfrak c^{-1}
+\]
+as lattices, where \(\mathfrak c^{-1}\) is the inverse fractional \(B\)-ideal. No such nonzero enlargement can have empty defect. In the split case, the \(k\)-space \(\mathfrak c^{-1}/B\) is the sum of two one-dimensional branch spaces. The nonzero subspace \(N_i/B\) is either one coordinate axis, a line with both coordinates nonzero, or the whole space. The corresponding defective branch sets are respectively the indicated singleton, both branches, or both branches. In the nonsplit case there is only one prime. In particular, if the full union of the two split primes is not a face while each singleton prime is a face, the rank-one complex is the union of the simplex of labels defective only on the first prime and that of labels defective only on the second; these vertex sets are disjoint. The other cases are a single simplex (possibly empty as a vertex set, so containing only the empty face) or the full simplex. This proves (2).
+\end{proof}
+
+We next realize the complexes geometrically. The surface is singular along its double curve. One point of that curve has a different local equation, but seminormality and the Gorenstein property hold there as well. We use the conductor pinching construction of Ferrand \cite[Sections~2.2, 5.4 and~6.1--6.3]{c252:Ferrand}; the matching of the ample pullbacks, checked explicitly below, is necessary for projectivity and is not automatic under a pinching.
+
+\begin{proof}[Proof of sharpness in Theorem~\ref{c253:classification}]
+Let \(Y\) be the blowup of \(\mathbb P^1\times\mathbb P^1\) at one point on a fiber of the first projection. Write \(C_1,C_2\) for the strict transform of this fiber and the exceptional curve. Each is a projective line of self-intersection \(-1\), and they meet transversely at one point. Their reduced sum \(D=C_1+C_2\) is a nodal tree. Choose isomorphisms from each component to a fixed copy \(L\simeq\mathbb P^1\) carrying their common point to the same point \(o\in L\). They give a finite flat degree-two morphism \(g:D\to L\). Indeed \(g\) is proper with finite fibers and \(g_*\OO_D\) is torsion-free of rank two on the smooth curve \(L\).
+
+Pinch \(Y\) along \(D\) by \(g\), giving a finite birational morphism \(\nu:Y\to X\) and a closed immersion \(j:L\hookrightarrow X\), with the structure sheaf of the pushout given locally by the fiber product
+\[
+                  \OO_X=\nu_*\OO_Y
+                      \mathbin{\times}_{j_*g_*\OO_D} j_*\OO_L .
+\]
+Here the notation means the inverse image of \(j_*\OO_L\) under the restriction map on \(\nu_*\OO_Y\).
+Both \(Y\) and \(L\) are projective, so the finite-set affine-neighborhood hypotheses for the existence of this pushout hold.
+The scheme \(X\) is integral because its affine rings embed in the function field of \(Y\), and \(Y\) is its normalization. It is proper by finiteness of \(\nu\) and the properness assertion for the pinching.
+
+To see projectivity, choose an ample line bundle \(H_Y\) of degree one on both \(C_1\) and \(C_2\). For instance take a divisor of degree two on the original fibers, subtract the exceptional curve from its pullback, and add a sufficiently positive pullback from the base; the resulting line bundle is relatively ample by its positive degrees on every fiber component and becomes ample after that base twist. Since \(D\) is a tree of two rational curves, line bundles on \(D\) are determined up to isomorphism by their two component degrees (one may absorb the scalar gluing at the unique node). Hence \(H_Y|_D\simeq g^*\OO_L(1)\). The compatible line bundles descend under the pinching to a line bundle \(H_X\), whose pullback is ample and whose restriction to \(L\) is \(\OO_L(1)\). Ampleness descends along the finite surjection \cite[Lemma~30.17.2]{c253:Stacks}, so \(X\) is projective. We do not need \(L\) to be a line in any projective embedding.
+
+The normalization is an isomorphism off \(L\). For a closed point of \(L\setminus\{o\}\) the completed pinching ring is the ordinary double crossing
+\[
+                    \C[[t,x,y]]/(xy).
+\]
+At \(o\), choose formal parameters \(x,y\) on the smooth surface \(Y\) at the node of \(D\), with \(D=(xy=0)\), so that the pullback of a parameter on \(L\) is \(x+y\) modulo \(xy\). This is possible by the stipulated component isomorphisms. The completed pinching ring there is the inverse image of \(\C[[x+y]]\) in \(\C[[x,y]]/(xy)\), namely
+\[
+                    \C[[x+y]]+xy\,\C[[x,y]] .
+\]
+It is explicitly a hypersurface. With \(u=x+y\), \(v=xy\), and \(w=vx\), the normalization ring is free of rank two over \(\C[[u,v]]\) on \(1,x\), satisfying \(x^2-ux+v=0\). The pinching ring is its submodule on \(1,w\) and has the presentation
+\[
+                   \C[[u,v,w]]/(w^2-uv\,w+v^3).
+\]
+Thus \(X\) is Gorenstein at every closed point and hence everywhere. It is also seminormal: a rational element whose square and cube lie in a local pinching ring is integral over it and belongs to its normalization. On the reduced divisor \(D\), the two component restrictions of the element then have equal squares and equal cubes under the component identifications with \(L\); they must be equal as regular functions there. Because \(D\) is reduced and its components meet only at the identified point, the original restriction comes from \(\OO_L\). The fiber-product description puts the element in the pinching ring itself. This proves seminormality by the squares-and-cubes criterion.
+
+The intersection matrix of \(C_1,C_2\) on \(Y\) is
+\[
+                       \begin{pmatrix}-1&1\\1&-1\end{pmatrix}.
+\]
+Thus each singleton prime preserves rank and their union does not.
+
+Put \(P=\nu_*\omega_Y\). The two inclusions upstairs
+\(\omega_Y\hookrightarrow\omega_Y(C_i)\) yield the rank-one tests
+\[
+                 P\longrightarrow Q_i=\nu_*\omega_Y(C_i)
+                 \qquad (i=1,2).
+\]
+They have defects respectively \(C_1,C_2\), and each cokernel is \(j_*\omega_L=j_*\OO_L(-2)\) by adjunction on \(C_i\) and its isomorphism with \(L\). The source and these targets are reflexive by the finite-normalization argument: locally an invertible module over the semilocal normalization is free of rank one, and the normalization itself is reflexive by
+\(\Hom_R((R:B),R)=B\), by the same conductor argument for any local domain with finite normalization (the conductor is nonzero and a scalar preserving it is integral over \(B\)).
+
+To produce a label outside both simplices, we need a test with \emph{both} defects and the same cokernel. Let \(T_0=\nu_*\omega_Y(D)\). The exact adjunction sequence identifies
+\[
+                    T_0/P=j_*g_*\omega_D.
+\]
+Finite duality for \(g\) identifies
+\[
+                 g_*\omega_D
+                =\mathcal Hom_L(g_*\OO_D,\omega_L)
+\]
+as one can also see by applying Serre duality on both curves to
+\(H^1(D,g^*V)\) for locally free \(V\) on \(L\). Under this identification the two maps \(\omega_L\hookrightarrow g_*\omega_D\) from \(Q_i/P\) are the duals of the two restriction maps \(g_*\OO_D\to\OO_L\). This follows as well from the naturality of adjunction and finite duality for the component inclusions. A direct local description is useful: \(g_*\OO_D\) is the subsheaf of \(\OO_L^2\) consisting of pairs whose values agree at \(o\). Away from \(o\) the two restrictions are independent, while at \(o\) they agree on the residue-field fiber and their common value is nonzero (both take the unit to the unit). Consequently their sum gives an everywhere nonzero fiber map
+\[
+                  \omega_L\hookrightarrow g_*\omega_D
+\]
+which is a line subbundle; in characteristic zero its value at \(o\) is twice the common nonzero functional. Define \(Q_{12}\subset T_0\) as the inverse image of this subbundle pushed forward by \(j\). It satisfies \(Q_{12}/P\simeq j_*\omega_L\), with the desired common cokernel. Generically along the split double curve the selected line has both coordinates nonzero in the quotient, so \(P\to Q_{12}\) has both normalized defects, by the lattice calculation in the proof of necessity.
+
+We check that \(Q_{12}\) is reflexive. It is the kernel of the surjection from \(T_0\) to the pushforward by \(j\) of the line-bundle quotient of \(g_*\omega_D\) by the indicated line subbundle. At each closed point of \(L\), \(T_0\) is maximal Cohen--Macaulay: it is an invertible module on the finite nonsingular normalization, and a system of parameters of the local surface ring remains a system of parameters at the normalization stalks. The pushforward of the line-bundle quotient has depth one there, so the depth lemma gives \(\operatorname{depth}(Q_{12})\geq2\) at every closed point. Off \(L\) it is locally free; at its remaining height-one stalk on \(L\) it is one of the rank-one lattices classified in Lemma~\ref{c253:local}, up to scaling, and both possibilities are reflexive by the conductor calculation. These assertions imply reflexivity globally by the criterion of \cite[Lemma~31.13.10]{c253:Stacks}. Thus all three tests have compatible rank-one reflexive terms and exactly the same nonzero cokernel.
+
+Given two disjoint vertex sets, use the first and second tests on their respective labels, and the test \(P\to Q_{12}\) for every label outside their union. Repeated tests are allowed, since the family is indexed by the ground set. The prime criterion realizes exactly the union of the two disjoint simplices. Taking one or both vertex sets empty gives a single simplex with arbitrary excluded labels, or the complex consisting only of the empty face. The full simplex is obtained by using only the first test. This proves rank-one sharpness.
+
+To allow a common intersection of two maximal simplices, enlarge the common source to
+\[
+                         P\oplus H_X^{-1}.
+\]
+For each of the preceding three defect types use the indicated test on \(P\) and the identity on \(H_X^{-1}\). For a label in both simplices use instead the identity on \(P\) and the map
+\[
+             H_X^{-1}\longrightarrow \nu_*\OO_Y\otimes H_X^{-1}
+\]
+induced by normalization. Its target is reflexive by the conductor calculation, and it has empty normalized defect. By the fiber-product description, the quotient \(\nu_*\OO_Y/\OO_X\) is \(j_*(g_*\OO_D/\OO_L)\). Taking the difference of the two branch values identifies \(g_*\OO_D/\OO_L\) with \(\OO_L(-o)\), since the difference must vanish at \(o\). As \(H_X^{-1}|_L=\OO_L(-1)\), the new test again has cokernel \(j_*\OO_L(-2)\), the very same nonzero sheaf. For any desired vertex sets \(J_1,J_2\), assign the first type to \(J_1\setminus J_2\), the second to \(J_2\setminus J_1\), the empty-defect type to \(J_1\cap J_2\), and the double-defect type to the remaining labels. The criterion gives \(2^{J_1}\cup 2^{J_2}\). The empty ground set is realized by forgetting all tests. This proves rank-two sharpness.
+\end{proof}
+
+The local double-branch bound is classical; the conclusions here concern its precise consequences for the rank-preservation complex under a fixed source and fixed ordinary quotient. The construction also shows why the rank-one common-source condition has a genuine effect: at a split double point it forbids empty and nonempty defects from coexisting in the same nonzero-cokernel family, whereas rank two already permits this.
+
+
+\section{Disjoint supports and biclique covers}
+\label{c254:sec}
+
+The one-curve boundary has an exact extension to disjoint curves.
+We keep the assumptions of seminormality and Gorensteinness. Suppose
+the tests are injections between reflexive sheaves of a fixed positive rank
+with common source, and the cokernels are isomorphic to the same
+\[
+                 \bigoplus_{a=1}^s (j_a)_*F_a ,
+                 \qquad s\geq1 ,
+\]
+where \(j_a:L_a\hookrightarrow X\) are pairwise disjoint smooth
+integral curves, and each \(F_a\) is a vector bundle of positive rank.
+Discard the \emph{ghosts}, meaning labels whose singletons are not
+faces, and call the remaining set \(V\). On \(V\) make two vertices
+adjacent when their pair is not a face. This defines the conflict
+graph \(G\). A biclique cover is a family of complete bipartite
+subgraphs whose edge sets cover all edges. Neither induced subgraphs
+nor an edge partition are required; see, for instance,
+\cite[Section~1]{c254:cover} for the usual terminology.
+
+\begin{theorem}
+\label{c254:graphs}
+The following conditions on a finite family of subsets containing
+the empty set and closed under taking subsets are necessary and
+sufficient for realization as above:
+\begin{enumerate}
+\item After deleting ghosts, the faces are exactly the independent
+sets of \(G\).
+\item The graph \(G\) admits a biclique cover of size at most \(s\).
+\end{enumerate}
+Rank two suffices. For realization in rank one, replace condition
+\textup{(2)} by the requirement that \(G\) be complete multipartite
+with at most \(2^s\) parts. We allow the empty graph on zero vertices.
+In both cases an arbitrary set of ghosts can be included, and the
+realizations may use rational curves with \(F_a=\OO_{\mathbf P^1}(-2)\).
+\end{theorem}
+
+\begin{proof}
+All defective primes lie over the specified curves. In the surface
+criterion the total supports lying over different \(L_a\) are disjoint,
+so their intersection matrix is block diagonal. At a fixed curve we
+may apply the generic-point argument of the preceding section, since
+only its own summand of the cokernel is present there.
+There are at most two primes above this curve. On the surviving
+vertices each defect subset is individually allowed in this block.
+A failure for a collection of surviving vertices is therefore possible
+only if the two single primes are separately allowed, their union is
+forbidden, and both are selected. In such a block each surviving label
+uses the first prime, uses the second, or has empty defect. The conflict
+edges from the block form precisely the biclique between the first two
+groups. This proves necessity of (1) and (2).
+
+In rank one, in every block contributing an edge the empty option is
+impossible for surviving labels: by the common-source lattice argument,
+an empty defect forces all defects there to be empty. Thus each such
+block assigns a bit to every vertex. Two vertices are adjacent exactly
+when their bit strings differ, giving the multipartite bound.
+
+Conversely, write down the bicliques of a cover and pad the list to
+length \(s\) with empty edge sets. For each coordinate use the two
+sides as the two single-branch choices, and assign every remaining
+vertex the empty defect in that coordinate. Give each ghost the
+two-branch choice in every coordinate. In the rank-one case, assign
+distinct bit strings of length \(s\) to the parts, using the
+corresponding one-branch choices everywhere and the same two-branch
+rule for ghosts.
+
+To realize the choices simultaneously, blow up one point on each of
+\(s\) distinct fibers of the first projection of
+\(\mathbf P^1\times\mathbf P^1\). Fold the two components of each
+modified fiber onto its own copy of \(\mathbf P^1\) as in the
+preceding construction. These pinchings are disjoint, so the local
+rings are unchanged from the one-fiber models. For projectivity,
+the pullback of the degree-two class from the second factor minus
+the sum of the exceptional divisors has degree one on each component
+of each modified fiber. Twisting by a sufficiently positive class
+from the base gives an ample line bundle, still of these degrees.
+It descends with \(\OO_{L_a}(1)\) on every folded curve, by the
+same gluing argument. Denote the descended line bundle by \(H\).
+
+Write \(P=\nu_*\omega_Y\) for the common rank-one source, with \(Y\)
+the blown-up surface. In rank two use \(P\oplus H^{-1}\).
+On the open obtained by deleting the other folded curves, use the
+one-fiber constructions: the two axes and the diagonal on the first
+summand, and, for an empty defect, the identity on the first summand
+and \(H^{-1}\to \nu_*\OO_Y\otimes H^{-1}\) on the second.
+Unused summands carry the identity. On pairwise overlaps every
+chosen injection is an isomorphism and identifies its target
+canonically with the common source. These identifications satisfy
+the cocycle condition, so the targets and maps glue. Reflexivity is
+local, and the cokernels are the stated direct sum by disjointness.
+The block criterion proves exactly the prescribed face conditions.
+\end{proof}
+
+Thus for a nonempty conflict edge set in the unrestricted-rank
+case the minimum number of disjoint support curves is the biclique
+cover number. The graph argument is elementary; the content of this
+interpretation is that every cover can be implemented on a single
+surface with common source and common cokernel. The disjointness
+assumption is used in the block decomposition.
+
+
+
+\section{Allowing intersections restores universality}
+\label{c255:tree}
+
+The block decomposition fails more substantially than the presence
+of extra edges might suggest. One can now prescribe minimal nonfaces
+of arbitrary size. Throughout, a nodal rational tree means a connected
+projective nodal curve with smooth rational components and tree dual
+graph.
+
+\begin{theorem}[One line bundle on a connected tree]
+\label{c255:thm}
+Every downward-closed family containing the empty set on a finite
+ground set is the rank-preservation complex of rank-one reflexive
+injections with common source on an integral rational projective
+surface \(X\) which is both seminormal and Gorenstein. The common
+cokernel can be taken to be \(j_*U\), where \(j:L\hookrightarrow X\)
+is a nodal rational tree and \(U\) is a line bundle on \(L\).
+The singular locus of \(X\) has underlying set \(L\).
+\end{theorem}
+
+\begin{proof}
+Let \(\mathcal M\) be the collection of minimal nonfaces.
+If there are none, the full-simplex case of
+Theorem~\ref{c253:classification} suffices, including the empty
+ground set; a single smooth rational component is allowed.
+Suppose henceforth that \(\mathcal M\ne\varnothing\).
+
+\smallskip\noindent\emph{Paired fibers and a connecting section.}
+Take a degree-two map \(\beta:\mathbf P^1\to L_0=\mathbf P^1\)
+and choose distinct nonbranch values \(b_F\), one for each
+\(F\in\mathcal M\). On the first projection of
+\(\mathbf P^1\times\mathbf P^1\) take the pair of fibers over
+\(\beta^{-1}(b_F)\) and a constant section \(H\). Turn each of
+the two fibers into a reduced chain of \(2k+1\) rational curves,
+where \(k=|F|\). As in Setup~\ref{c251:setup}, blow up a smooth
+point away from \(H\), and thereafter a smooth point of the newest
+component away from the previous one. Denote the two chains by
+\(A_F,B_F\). In each chain, starting with the component meeting
+\(H\), assign the successive positions
+\[
+                0,\ s_1,\ i_1,\ s_2,\ i_2,\ \ldots,\ s_k,\ i_k ,
+\]
+where \(i_1,\ldots,i_k\) list \(F\). Position \(0\) will always
+use the first branch; each \(s_a\) will interpolate between its
+neighbors.
+
+Blow up further distinct points of \(H\) away from all the specified
+fibers, continuing to denote its strict transform by \(H\).
+We choose their number so that \(H\) together with \emph{any}
+proper subset of the components of each chain has negative-definite
+matrix. Indeed the union of the chosen proper subsets has
+negative-definite block matrix \(M\), by the chain calculation,
+and its intersection column \(v\) with \(H\) is unchanged by the
+new blowups. It suffices that \(H^2<v^t M^{-1}v\) by the
+Schur complement, or \(H^2<0\) for the empty selection.
+There are only finitely many choices and every new blowup decreases
+\(H^2\) by one. No selection containing a full chain is negative
+definite.
+
+Let \(Y\) be the resulting surface and set
+\(D=H+\sum_F(A_F+B_F)\), a reduced Cartier divisor.
+Form \(L\) from \(L_0\) by attaching one copy \(L_F\) of each
+chain at \(b_F\) by its initial component, away from the first
+internal node. There is a finite flat double cover \(g:D\to L\).
+Use \(\beta\) on \(H\) and isomorphisms from \(A_F,B_F\) onto
+\(L_F\) matching all the marked points. These maps agree at the
+nodes. The resulting map is proper with finite fibers. At every
+node downstairs there are two nodes upstairs, each mapping
+isomorphically on completed local rings, since the parameters
+on the two branches are carried to parameters. Thus the map is
+flat of degree two there, and this is clear also away from the
+nodes. Its only ramification is over the two branch values of
+\(\beta\), which are smooth points of \(L_0\).
+
+\smallskip\noindent\emph{Pinching.}
+Pinch \(Y\) along \(D\) via \(g\), with
+\(\nu:Y\to X\) the normalization and \(j:L\to X\) the closed
+immersion, using the same existence and properness argument as for
+Theorem~\ref{c253:classification}. For projectivity we spell out
+the compatibility of ample bundles. On each pair of modified fibers
+prescribe equal positive rational degrees on corresponding components,
+with total one on each fiber. On the two-component fibers produced
+by the further blowups assign degree \(1/2\) to each component.
+The construction of \cite[Theorem~2.1, Step~2]{c251:common}
+realizes these prescriptions up to common scale: at a blowup
+subtract a multiple of the exceptional curve to transfer the desired
+degree from the old component, then clear denominators and twist
+by a sufficiently positive base bundle. Squaring the resultant
+ample bundle makes its degree on \(H\) even. Its restriction to
+\(D\) now descends to \(L\): prescribe half the degree on \(H\)
+on \(L_0\), and the matching degrees on the components of each
+\(L_F\). On either tree a line bundle is determined by its
+multidegree, since gluing scalars at nodes can be absorbed successively
+from the leaves. Descent for the pinching and finite descent of
+ampleness give projectivity of \(X\).
+
+Here the local pinching rings are again seminormal.
+Indeed, an element whose square and cube are in the pinching ring
+is regular on the normalization. Its restriction to \(D\) has
+square and cube pulled back from \(L\). At each generic point of
+\(L\) its restriction is therefore a scalar from the base field
+of that component, by division or reducedness. Half its trace under
+the finite flat double cover is regular downstairs and pulls back
+to that very restriction generically, hence everywhere by reducedness.
+This proves the assertion.
+
+At any closed point of \(L\) away from the branch values, there
+are two smooth surface germs upstairs. Their completed rings are
+glued along the same plane curve germ with equation \(f=0\),
+where \(f=x\) or \(xy\). One can use matching coordinates, lifting
+the same branch parameters on the curve to parameters in the two
+smooth surfaces. The completed ring is thus
+\[
+ \C[[x,y]]\times_{\C[[x,y]]/(f)}\C[[x,y]]
+       \simeq \C[[x,y,z]]/(z(z-f)),
+ \qquad z\longmapsto (0,f).
+\]
+At a branch value choose a parameter \(t\) on \(H\) in which the
+base parameter pulls back to \(t^2\), and a transverse parameter
+\(x\). The completed ring is
+\[
+ \C[[t^2]]+x\C[[t,x]]
+        \simeq \C[[u,x,z]]/(z^2-u x^2),
+ \qquad u=t^2,\quad z=xt.
+\]
+These fiber-product calculations commute with completion by
+exactness on the finite modules involved. They give singular
+hypersurfaces at all closed points of \(L\); off \(L\) the
+normalization is an isomorphism. Therefore \(X\) is Gorenstein
+with the claimed singular locus.
+
+\smallskip\noindent\emph{Keeping the quotient invertible on the tree.}
+Set \(P=\nu_*\omega_Y\), \(T=\nu_*\omega_Y(D)\). By adjunction,
+\[
+                  T/P=j_*E,\qquad E=g_*\omega_D .
+\]
+The sheaf \(E\) is locally free of rank two by finite flatness and
+invertibility of the dualizing sheaf of the nodal curve. On \(L_F\)
+it splits as \(W_F\oplus W_F\), in the order \(A_F,B_F\), where
+\(W_F=\omega_{L_F}(b_F)\) includes the attachment point. Indeed
+the preimage of this subcurve consists of the two copies, and
+restriction of the dualizing sheaf to each includes the one node
+at which it meets \(H\). The fiber of \(E\) at the attachment
+thus has two specified coordinate lines.
+
+We construct a single line bundle \(U\) on \(L\) together with
+a subbundle map \(U\hookrightarrow E\) for each label \(i\).
+On \(L_0\), take \(U_0=\OO_{L_0}(-m)\) for \(m\) sufficiently
+large. Choose a nowhere zero section of
+\((E|_{L_0})\otimes U_0^{-1}\) whose value at every \(b_F\)
+is a prescribed nonzero vector in the first coordinate line,
+with a choice of frames at those points. Such interpolation holds by
+vanishing of the first cohomology after subtracting the marked points.
+The sections vanishing at the marks generate at all other points
+for large \(m\). Thus vanishing at any one unmarked point imposes two
+conditions in the affine space of interpolants. As the points vary
+in a curve, a general interpolant has no zero.
+Use this same section for every label.
+
+On \(L_F\) choose a line bundle \(M_F\) of degree two on each
+interpolating component \(s_a\) and zero on every other component.
+Set \(U|_{L_F}=W_F\otimes M_F^{-1}\). The required map there is
+a pair of sections of \(M_F\) without a common zero. At position \(0\)
+take the constant pair \((1,0)\). At position \(i_a\) take
+\((1,0)\) if \(i=i_a\), and \((0,1)\) otherwise. On \(s_a\) use
+coordinates \([u:v]\) with the two nodes at the coordinate points.
+For opposite endpoint choices take \((u^2,v^2)\) or its swap.
+For equal endpoint choices take \((u^2+v^2,uv)\) or its swap.
+These pairs have no common zero and both entries are generically
+nonzero. Choosing the endpoint frames and the gluing scalars
+accordingly, the pairs agree at every node. These choices of frames
+are independent of the label: the values at the endpoints are
+exactly the indicated unit vectors. The same holds at each attachment,
+where the first coordinate is always used. Thus after gluing to
+\(U_0\) we have a fixed \(U\) and the asserted subbundles, including
+at the nodes by nonvanishing on residue fibers.
+
+Let \(Q_i\subset T\) be the inverse image of \(j_*U\) for this
+subbundle map. Each quotient \(Q_i/P\) is the same up to isomorphism.
+Also \(T/Q_i\) is the pushforward of a line bundle on the nodal
+curve, of depth one at its closed points. By Lemma~\ref{c251:mcm}
+and the depth lemma, \(Q_i\) is maximal Cohen--Macaulay, being
+torsion-free at points of codimension one. It is reflexive by
+Gorenstein duality, or by the rank-one lattice calculation of
+Lemma~\ref{c253:local} and \cite[Lemma~31.13.10]{c253:Stacks}.
+
+At the generic point of a component of \(D\) the two bounding
+lattices upstairs differ by exactly one pole. Thus a component is
+defective for \(P\to Q_i\) precisely when the prescribed subbundle
+has nonzero projection there: a nonzero residue generates the
+one-step enlargement over the discrete valuation ring. Over \(L_0\)
+there is a single prime \(H\), with quadratic residue field extension,
+so it is always selected. In each pair of chains the component at
+position \(0\) on \(B_F\) is never selected. Both copies of every
+interpolating component are selected. For a nonempty sublist \(J\)
+the entire chain \(A_F\) is therefore selected if and only if
+\(F\subseteq J\). By the choice of \(H^2\) and
+Theorem~\ref{c251:criterion}, rank is preserved exactly when
+\(J\) contains no minimal nonface. The empty sublist always
+preserves rank, completing the proof.
+\end{proof}
+
+For instance, a minimal nonface of size three is impossible on
+disjoint supports under the hypotheses of Theorem~\ref{c254:graphs},
+but occurs with a single connected nodal support and an invertible
+quotient on that support. The intersections of components are
+therefore essential to this change of behavior.
+
+\begin{thebibliography}{99}
+\small\raggedright\setlength{\itemsep}{3pt}
+
+\bibitem{c251:rank}
+\href{https://github.com/JA20261201/MATH/blob/c430128764f4e2f3eefb7abd39f6c67c5fc7ebd9/publications/2027-01-01/geometry/ReflectionAndDivisorSupport.pdf}{\emph{Reflection on singular varieties:
+bundle targets and preservation of rank}}, companion manuscript,
+January 1, 2027.
+\bibitem{c251:common}
+\href{https://github.com/JA20261201/MATH/blob/9fdeea8fd7af873817a373df0debcef7b703dfa8/publications/2027-01-01/geometry/RankPreservationComplexes.pdf}{\emph{Rank preservation with a common cokernel:
+realization and a single-branch obstruction}}, companion manuscript,
+January 1, 2027.
+
+\bibitem{c251p:stacks}
+The Stacks Project Authors,
+\emph{The Stacks Project},
+Lemma 37.44.1 (proper quasi-finite morphisms are finite).
+\url{https://stacks.math.columbia.edu/tag/02LS}.
+
+
+\bibitem{c252:Ferrand}
+D.~Ferrand,
+\href{https://www.numdam.org/item/BSMF_2003__131_4_553_0.pdf}
+{Conducteur, descente et pincement},
+\emph{Bull. Soc. Math. France} \textbf{131} (2003), 553--585,
+Sections~2.2 and~6, Theorems~5.4 and~7.1.
+\href{https://doi.org/10.24033/bsmf.2455}{doi:10.24033/bsmf.2455}.
+
+\bibitem{c252:Stacks}
+The Stacks Project Authors, The Stacks Project,
+\href{https://stacks.math.columbia.edu/tag/0E25}
+{Proposition~37.67.3} (pushouts),
+\href{https://stacks.math.columbia.edu/tag/0EUL}
+{Definition~29.48.1} (seminormality) and
+\href{https://stacks.math.columbia.edu/tag/0EUP}
+{Lemma~29.48.4}.
+
+
+\bibitem{c253:Greco}
+S.~Greco,
+\emph{Seminormalit\`a delle variet\`a di Gorenstein},
+Atti Accad. Naz. Lincei Rend. Cl. Sci. Fis. Mat. Natur. (8)
+\textbf{58} (1975), 556--558,
+\url{https://bdim.dma.unina.it/item?id=RLINA_1975_8_58_4_556_0}.
+
+\bibitem{c253:Stacks}
+The Stacks Project Authors,
+\emph{The Stacks Project},
+Lemma~30.17.2 (finite surjective descent of ampleness),
+\url{https://stacks.math.columbia.edu/tag/0B5V};
+Section~31.13 (Reflexive modules), especially Lemma~31.13.10,
+\url{https://stacks.math.columbia.edu/tag/0AVT};
+Section~47.21 (Gorenstein rings),
+\url{https://stacks.math.columbia.edu/tag/0DW6};
+Section~49.15 (Comparison with duality theory), Lemma~49.15.2,
+\url{https://stacks.math.columbia.edu/tag/0BVI}.
+
+
+\bibitem{c254:cover}
+F.~Moazami and N.~Soltankhah,
+\href{https://arxiv.org/pdf/1301.4790v1}{On the biclique cover of the complete graph},
+arXiv:1301.4790v1 (2013), Section~1.
+
+\end{thebibliography}
+\end{document}
