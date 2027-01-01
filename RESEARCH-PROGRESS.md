@@ -8,6 +8,8 @@
 
 ## 2027-01-01
 
+**预印本公开记录 · Hexagon preprints**（2027-01-01，v1）：[极化行列式判据](https://hexagonmath.org/2701.00268v1)、[有限覆盖分离](https://hexagonmath.org/2701.00270v1)、[阿贝尔簇平方判据](https://hexagonmath.org/2701.00271v1)、[仿射超曲面形变](https://hexagonmath.org/2701.00272v1)、[有限欧拉极点](https://hexagonmath.org/2701.00273v1)。五篇公开页均已核对。Public preprints, not peer-reviewed publications.
+
 **预印本公开记录 · Hexagon preprints**（2026-12-31，v1）：[图判据](https://hexagonmath.org/2612.13376v1)、[粗扩张判据](https://hexagonmath.org/2612.13377v1)、[秩二障碍](https://hexagonmath.org/2612.13379v1)、[四阶张量稳定性](https://hexagonmath.org/2612.13382v1)、[乘法张量与有序词](https://hexagonmath.org/2612.13386v1)。五篇均已公开，更新了[当日存档](publications/2026-12-31/README.md)中较早的收件状态。预印本公开不等于同行评审。All five versioned records are live; the December archive describes the earlier submission stage.
 
 ### 已复核 · Checked
