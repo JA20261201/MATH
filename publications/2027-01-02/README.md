@@ -62,6 +62,10 @@
 
 ## Lean 形式化 · Selected formal proofs
 
+**[第十五批：商群上的限制和转移 / Transfer on cohomology quotients](verification/lean-15/README.md)** · [Lean](verification/lean-15/OnClasses.lean) · [有限复算](verification/lean-15/check_on_classes.py) · [清单](verification/lean-15/manifest.json)
+
+[有限覆盖分离](https://hexagonmath.org/2701.00270v1)：在共同顶点集上的齐次等变模型中直接定义两张商群映射，证明复合公式。未形式化整个拓扑拼接。
+
 **[第十四批：从余循环构造商群 / Homogeneous cocycles modulo coboundaries](verification/lean-14/README.md)** · [Lean](verification/lean-14/Classes.lean) · [有限复算](verification/lean-14/check_classes.py) · [清单](verification/lean-14/manifest.json)
 
 [有限覆盖分离](https://hexagonmath.org/2701.00270v1)：在齐次等变上链模型中构造商群和自然投影，正次数湮灭公式不再预设投影性质。具体群模型的识别和拓扑拼接尚未完整形式化。

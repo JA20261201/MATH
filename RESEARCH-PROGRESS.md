@@ -10,6 +10,8 @@
 
 ### 已复核 · Checked
 
+- [商群上的限制和转移 / Transfer on cohomology quotients](publications/2027-01-02/verification/lean-15/README.md)：在同一个齐次上链模型中，证明转移和限制不依赖代表元，并在实际商群上核对两条复合公式。附五组有限复算，包括特征 2 下作用求和不等于乘以指数的例子。对应 [Hexagon 2701.00270v1](https://hexagonmath.org/2701.00270v1) 的部分步骤，非全文形式化，未经人类同行评审。
+
 - [从余循环构造商群 / Homogeneous cohomology quotient](publications/2027-01-02/verification/lean-14/README.md)：补验 [Hexagon 2701.00270v1](https://hexagonmath.org/2701.00270v1) 正次数的代数步骤。由交错微分构造商群，证明投影满射且核恰为余边界，再推出轨道长度湮灭公式。Lean 新增 26 个目标，24 个有限商空间复算中 12 个非零。非全文形式化，未经人类同行评审。
 
 - [齐次上链收缩 / Homogeneous contraction](publications/2027-01-02/verification/lean-13/README.md)：继续补验 [Hexagon 2701.00270v1](https://hexagonmath.org/2701.00270v1)。在给定表示下，构造任意正次数的等变原像，代替同时对齐步骤中预设的湮灭公式。Lean 新增 17 个目标，另附三组有限上链复算。非全文形式化，未经人类同行评审。
