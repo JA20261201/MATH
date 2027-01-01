@@ -10,6 +10,8 @@
 
 ### 已复核 · Checked
 
+- [从限制余核恢复稳定模 / Recovering stable Klein modules](publications/2027-01-02/groups/RestrictionProfiles/README.md)：对特征 2 的 Klein 四元群模，截断环上的限制余核维数在一个足够高的次数就能确定稳定同构类。任意固定正次数 m 的两点联合检验能区分所有非投射块，唯独长度超过 m 的右奇异块只看到总数。这不是只用三个实际子群的结论。附 63 项局部 Lean 证明及两套 Python 复算；分块公式的上同调推导未形式化。
+
 - [固定循环作用下的一阶限制缺陷 / Restriction with a fixed cyclic action](publications/2027-01-02/groups/FixedAction/README.md)：对特征 p 上的两个非平凡循环 p 群，固定第二因子作用，缺陷恰可取 0 到满长 Jordan 块数之间的每个整数；两个二阶因子则以满长块数的一半下取整为上界且全部可达。附条件性 Lean 独立性证明及 1,029 组有限复算。AI 生成并经独立 AI 复核，未经人类同行评审，不主张已确认首创。
 
 - [补群作用与不变类提升 / Lifting fixed classes](publications/2027-01-02/verification/lean-17/README.md)：在两个顶点集上对齐补群作用，给出模逆条件下的显式提升。另用 Lean 逐类验证非互素四维模的不变类不一定能提升。两个模块共新增 40 个核对目标。补验 [Hexagon 2701.00270v1](https://hexagonmath.org/2701.00270v1) 的部分步骤，非全文形式化，未经人类同行评审。

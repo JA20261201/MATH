@@ -66,6 +66,10 @@
 
 固定第二因子的模作用，确定两个循环 p 群直积中不能提升的不变类的独立维数范围，并刻画满维取等情形。
 
+**[用一个上同调次数恢复 Klein 四元群的模 / One-degree recovery of stable Klein modules](groups/RestrictionProfiles/RestrictionProfiles.pdf)** · 6 页 · [TeX](groups/RestrictionProfiles/RestrictionProfiles.tex) · [说明与复验](groups/RestrictionProfiles/README.md) · [Lean 清单](groups/RestrictionProfiles/manifest.json) · [截断环](groups/RestrictionProfiles/check_jets.py) · [实际子群](groups/RestrictionProfiles/check_profile.py)
+
+特征 2、模维数不超过 n 时，在次数 2n 用截断环上的代数限制恢复全部非投射块。任意正次数的两点联合检验还给出恰好不可区分的部分。
+
 ## Lean 形式化 · Selected formal proofs
 
 **[第十七批：补群作用与不变类提升 / Lifting fixed classes](verification/lean-17/README.md)** · [Lean](verification/lean-17/Compare.lean) · [非互素例子](verification/lean-17/Nonlift.lean) · [有限复算](verification/lean-17/check_compare.py) · [清单](verification/lean-17/manifest.json)

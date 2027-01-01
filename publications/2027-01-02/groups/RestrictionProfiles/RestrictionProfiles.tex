@@ -1,0 +1,409 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[hmargin=26mm,vmargin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\HH}{\mathrm H}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\pos}[1]{[#1]_+}
+\title{One cohomological degree detects stable Klein modules\\through restrictions over truncated rings}
+\author{}
+\date{January 2, 2027\\\small AI-generated mathematical manuscript; independently AI-checked, not human peer-reviewed}
+\begin{document}
+\maketitle
+\begin{abstract}
+Over any field of characteristic two, consider a module of dimension at most
+$n$ for the Klein four-group. We recover every nonprojective indecomposable
+multiplicity from cokernel dimensions of restriction in degree $2n$.
+The tests use linear combinations of the two augmentation generators over
+truncated local rings. They retain the original field of scalars on the
+source. The curvature of the resulting sequences distinguishes primary
+lengths from the two kinds of singular indices. With joint tests on two points we identify the exact ambiguity in any fixed positive degree. For ordinary restrictions
+to the three subgroups, we also compute exactly what is lost, separating
+the obstruction on each subgroup from the obstruction to simultaneous
+lifting. The arguments use the classical module classification.
+\end{abstract}
+
+\section{The measurements}
+Write $G=\langle g,h\rangle=C_2\times C_2$ and fix a field $k$ of
+characteristic two. Put $X=g-1,\ Y=h-1$, so
+$A=kG=k[X,Y]/(X^2,Y^2)$. All modules $M$ are finite dimensional over $k$.
+For a closed point $p$ of $\PP^1_k$ and $e\ge1$, use the following triples:
+\[
+ (R,a,b)=
+ \begin{cases}
+ (k[t]/(f(t)^e),1,t)&p\text{ given by a monic irreducible } f
+                       \text{ on }[1:t],\\
+ (k[t]/(t^e),t,1)&p=\infty=[0:1].
+ \end{cases}
+\]
+Set $w=\deg p$ (one at infinity), $d=we$. Map $B=R[z]/z^2$
+to $A_R=R\otimes_k A$ by $z\mapsto D=aX+bY$. This is an augmented
+$R$-algebra inclusion: $D$ together with $Y$ or $X$, respectively,
+is a new pair of square-zero generators. In particular $A_R$ is free over $B$.
+For $m\ge1$, measure
+\begin{equation}\label{eq:measurement}
+ F_m(p,e)=\dim_k\coker\left(
+ \HH^m(G,M)\longrightarrow \Ext^m_B(R,R\otimes_k M)\right),
+ \qquad F_m(p,0)=0 .
+\end{equation}
+Here $\HH^m(G,M)=\Ext^m_A(k,M)$. Extend each class by scalars and then
+restrict. This is a $k$-linear map: we do \emph{not} take the $R$-span
+of the image. We use the full target, not its invariants. These are
+algebra restrictions, not in general restrictions to group subgroups.
+
+\begin{theorem}[One-degree reconstruction]\label{thm:main}
+Fix $n\ge1$ and $\dim_k M\le n$. In the single degree $m=2n$ the following
+measurements determine $M$ up to adding or deleting projective summands:
+\begin{enumerate}
+\item At each closed point of degree $w\le n/2$, take
+$1\le e\le\lfloor n/(2w)\rfloor+1$.
+\item At $p_0=[1:0]$ take also $1\le e\le 3n+2$.
+\end{enumerate}
+Conversely these data are invariant under stable isomorphism.
+With the actual dimension given they determine the isomorphism class.
+Over a finite field the list is finite. Over an infinite field the first
+instruction ranges over infinitely many points when $n\ge2$.
+\end{theorem}
+
+A reduced point alone cannot see the thickness of an elementary divisor.
+Larger truncations separate the lengths. They also measure how much of a
+polynomial section can be prescribed by one global class. These two effects
+have opposite signs in a second difference.
+
+\paragraph{Context.}
+We use the classical list of indecomposables in \cite[Theorem 2.1]{CM}. For the connection between the Kronecker quiver,
+line bundles, torsion sheaves and Klein modules see \cite[Section 5.1]{K},
+especially Proposition 5.1.20.
+For the three cyclic subgroups, compare the restriction types and relative
+cohomology calculations of \cite{E}. Our ordinary restriction cokernels
+are not relative cohomology groups. The operator $xX+yY$ and the line
+bundles attached to syzygies are standard in the global operator approach;
+see \cite[Sections 2--4]{BP}. The tensor resolution is standard as well
+\cite[Theorem 1.1]{DP}. Our focus is the numerical inverse problem
+for \eqref{eq:measurement}, not a new module classification, a new
+global operator or a priority claim. In particular we take homology
+\emph{after} reducing the complex modulo $f^e$; just restricting its
+homology sheaf can miss a kernel.
+
+\section{Evaluation and blocks}
+Tensor the two augmented periodic resolutions for $C_2$ over $k$.
+Each is exact since multiplication by its augmentation generator has
+equal kernel and image in positive degrees. The tensor complex resolves
+$k$ by the field K\"unneth formula. Its basis $E_{i,j}$ in degree $i+j$
+has differential $XE_{i-1,j}+YE_{i,j-1}$, omitting negative indices.
+Identify a cochain with a homogeneous $M$-valued polynomial
+$u(x,y)=\sum_{i+j=m}u_{ij}x^iy^j$. Then
+\[
+ u\text{ is a cocycle}\quad\Longleftrightarrow\quad
+ (xX+yY)u(x,y)=0 .
+\]
+The periodic resolution of $R$ over $B$ has differential $z$.
+After base change, the comparison from this resolution to the restricted
+tensor resolution sends its degree $m$ generator to
+$\sum_{i+j=m}a^ib^j E_{i,j}$. It lifts the identity and the differential
+formula verifies the chain equation, including over rings with nilpotents.
+Thus the map in \eqref{eq:measurement} sends $u$ to $u(a,b)$ in
+$\ker D/\im D$ on $R\otimes M$. Boundaries evaluate to boundaries.
+
+\paragraph{Block notation.}
+Besides the free indecomposable $A$, use the following form of the list
+in \cite{CM}. Write each block as $U\oplus V$, with $X,Y$ acting by the
+indicated pair of maps $U\to V$, both zero on $V$.
+\begin{itemize}
+\item $R_l$ for $l\ge0$: $[I_l\ 0],[0\ I_l]$ from dimension $l+1$
+to $l$; $R_0=k$. Write $L_l$ for their transposes, $l\ge1$.
+\item $S_{q,l}$ for $l\ge1$: for a finite point $q$ defined by $h_q$,
+use $U=V=k[s]/(h_q^l)$ with pair $(s,1)$ acting by multiplication.
+At infinity take $k[s]/s^l$ with pair $(1,s)$. The dimension of the
+block is $2l\deg q$.
+\end{itemize}
+Here the label is the singular point of the pencil $xX+yY$. For instance
+a nilpotent first matrix and identity second matrix give $q=[1:0]$.
+The classification and Krull--Schmidt give unique multiplicities.
+
+\begin{proposition}[Block formula]\label{prop:formula}
+Write $\pos{r}=\max(0,r)$. The measurement is additive on direct sums.
+In the notation above it is
+\[
+\begin{array}{c|c}
+ M&F_m(p,e)\\ \hline
+ A&0\\
+ R_l&\pos{d-\pos{m-l+1}}\\
+ L_l&\pos{d-(m+l+1)}\\
+ S_{q,l}&\mathbf 1_{p=q}\,w\min(e,l).
+\end{array}
+\]
+\end{proposition}
+\begin{proof}
+Additivity is immediate; a free summand restricts to a free $B$-module
+after scalar extension, with zero positive cohomology by the periodic
+complex. For the other blocks the local target splits into the kernel on
+$U_R$ and the cokernel in $V_R$. All $V$-valued homogeneous polynomials
+are cocycles. Evaluating scalar forms of degree $j\ge0$ has rank
+$\min(j+1,d)$: on either chart they give all polynomials of degree at
+most $j$ modulo a monic polynomial of degree $d$.
+
+For $R_l$ the pencil is surjective locally, and its kernel is free
+of rank one on
+\[
+ v_l(a,b)=(b^l,ab^{l-1},\ldots,a^l)^{\mathsf t}
+\]
+(with $v_0=1$). Indeed one of $a,b$ is a unit. Globally the adjacent
+equations $x u_i=y u_{i+1}$ force the $U$ part to be $v_l(x,y)$
+times a scalar form of degree $m-l$: successively $y^l$ divides $u_0$
+since $x,y$ are coprime. Negative degrees give zero.
+For $L_l$ the local map is split injective with quotient identified by
+$v_l(a,b)^{\mathsf t}$, by transposing the split sequence. There is no
+global polynomial kernel on $U$ by full column rank over $k(x,y)$.
+Pairing $v_l(x,y)$ with arbitrary $V$-valued degree $m$ forms gives
+all degree $m+l$ forms by the monomial basis. The rank calculation
+now gives both singular rows.
+
+For $S_{q,l}$ the polynomial kernel on $U$ is zero, since the determinant
+is not identically zero. Off $q$ the matrix remains invertible over the
+local ring. At $p=q$ the local map is multiplication by $s+t$ on
+$R[s]/(h_q(s)^l)$, using $h_q(s)=s$ at infinity. Its cokernel is
+$k[t]/(h_q(t)^{\min(e,l)})$. This quotient is reached by constant
+vectors from $V$ multiplied by the $m$-th power of the chart coordinate
+equal to one. The kernel has the same $k$-dimension as the cokernel,
+but none of it is reached. This argument needs no separability.
+\end{proof}
+
+\section{Reading the multiplicities}
+\begin{lemma}[Inversion]\label{lem:inversion}
+Let $m=2n$ under the bound of Theorem~\ref{thm:main}. For fixed $p$ write
+$F(e)=F_m(p,e)$ and set
+$\delta F(e)=2F(e)-F(e-1)-F(e+1)$ for $e\ge1$.
+For $l\ge1$ with $2wl\le n$ the multiplicity of $S_{p,l}$ is
+$\delta F(l)/w$. At $p_0$, for $2l+1\le n$ the multiplicities of
+$R_l$ and $L_l$ are respectively
+\[
+ -\delta F(m+1-l),\qquad -\delta F(m+1+l)
+ \quad\text{(the second only for $l\ge1$).}
+\]
+\end{lemma}
+\begin{proof}
+For the first formula even the largest tested degree $w(l+1)$
+in the three-term difference is at most $n$. Every singular index $j$
+satisfies $2j+1\le n$, so $m+1-j>n$. Only the regular terms remain.
+The inward second difference of $\min(e,j)$ is one at $j$ and zero
+elsewhere for $e\ge1$. At $p_0$ all regular terms have become constant
+by the lower neighbor of each singular threshold. The outward second
+difference of $\pos{e-c}$ is one at $c$ and zero elsewhere. The
+thresholds $m+1-j$ and $m+1+j$ are pairwise distinct with the zero
+index counted only on the right. This proves the formulas.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+All required neighbors lie in the stated ranges or at zero.
+The inversion gives all nonfree multiplicities. The algebra $A$ is
+local, so the remaining projectives are free; knowing the total dimension
+gives their multiplicity by division of the residual dimension by four.
+The free row of the formula proves stable invariance.
+\end{proof}
+
+\paragraph{Why keep the nilpotents?}
+At a fixed rational point $q$ compare $S_{q,2}\oplus S_{q,4}$
+and $S_{q,3}^{\oplus2}$. Both have dimension twelve. All reduced-point
+measurements agree in every positive degree. At $(p,e)=(q,3)$ their
+defects are five and six. Even knowing all the separate and joint ranks for the three subgroups
+below would not remove this ambiguity.
+
+\section{Exactly what one arbitrary degree forgets}
+We now allow simultaneous tests. For a finite effective divisor
+$Z=\sum_p e_p p$, write $F_m(Z)$ for the cokernel dimension of the map
+from the \emph{same} global source to the direct sum of the targets in
+\eqref{eq:measurement}. Put $d=\sum_p e_p\deg p$. This is not in general
+the sum of the cokernel dimensions. For $Z=0$ put $F_m(0)=0$.
+
+\begin{theorem}[Single-degree ambiguity]\label{thm:joint}
+Fix any $m\ge1$, without a dimension bound. The numbers $F_m(Z)$ for all
+$Z$ recover exactly the following data:
+\begin{enumerate}
+\item all regular multiplicities and all $L_l$ multiplicities;
+\item each $R_l$ multiplicity for $0\le l\le m$, and just the
+\emph{total number} of $R_l$ summands with $l>m$.
+\end{enumerate}
+It suffices to use divisors supported on at most two points, one of
+them rational in the two-point case.
+\end{theorem}
+\begin{proof}
+The singular rows of Proposition~\ref{prop:formula} hold unchanged
+with this total $d$. Indeed the kernel of joint scalar evaluation in
+degree $j\ge0$ consists of forms divisible by the product of the
+homogenized point polynomials to the indicated powers (use $x$ for
+infinity). This follows by dehomogenizing on each chart and using
+coprimality. The rank is therefore $\min(j+1,d)$, independently of
+the support. The regular row still depends only on $e_q$, since
+only the target at $q$ can be nonzero on $S_{q,l}$. The free row
+is unchanged.
+
+Fix a point $p$ of degree $w$ and choose a rational $q\ne p$.
+For each $e\ge1$ compare two divisors of the same degree, adding a
+large multiplicity $b$ at the auxiliary point. If $r_{p,l}$ counts
+$S_{p,l}$, we get
+\begin{equation}\label{eq:pad}
+ F_m(ep+bq)-F_m((we+b)q)=w\sum_l r_{p,l}\min(e,l)
+ \quad (b\gg0).
+\end{equation}
+All singular terms cancel and the regular contributions at $q$ have
+saturated once $b$ is at least every length there. No uniform bound
+is needed: the eventual value is determined by the data. Its inward
+second differences in $e$, using zero at $e=0$, recover the $r_{p,l}$
+after division by $w$.
+
+On $Z=dp_0$ subtract the now known regular contribution, writing the
+remainder as $H(d)$. Each right block of index $l>m$ contributes $d$;
+all other terms vanish at $d=1$. Thus $H(1)$ counts this entire tail.
+At positive indices the outward second differences recover the
+remaining right and left multiplicities as in Lemma~\ref{lem:inversion},
+at $m+1-l$ and $m+1+l$ respectively. Conversely the formulas only use
+the listed data.
+\end{proof}
+
+\begin{corollary}
+The joint measurements in degree $m$ separate stable types of modules
+of dimension at most $n$ exactly for $n\le2m+4$. Among modules of the
+\emph{same specified} dimension $n$ they separate isomorphism classes
+exactly for $n\le2m+6$.
+\end{corollary}
+\begin{proof}
+The first possible tail dimensions are $2m+3,2m+5,2m+7$.
+Below $2m+5$ only the first size fits. At the threshold the first
+two sizes already give indistinguishable blocks of different stable type.
+For a known dimension below $2m+7$ there is at most one tail block,
+and its two possible sizes differ modulo four, while free blocks cost
+four. Thus the residual dimension determines it and the free count.
+At $2m+7$ compare $R_{m+1}\oplus A$ with $R_{m+3}$; add identical
+trivial summands to reach any larger dimension.
+\end{proof}
+
+\paragraph{Why joint tests at low degree?}
+Over $\mathbf F_2$ let $Q=\PP^1(\mathbf F_2)$ and compare
+\[
+ R_{m+1}\oplus R_{m-1}\oplus\bigoplus_{q\in Q} S_{q,2}
+ \quad\text{and}\quad
+ R_m^{\oplus2}\oplus\bigoplus_{q\in Q} S_{q,1}^{\oplus2}.
+\]
+Their singular contributions differ by
+$d-2\pos{d-1}+\pos{d-2}=\mathbf 1_{d=1}$.
+At each rational point the regular difference is
+$-\mathbf 1_{e_q=1}$. Thus all single-support tests agree at this
+$m$, even over higher-degree points, but two distinct rational points
+of multiplicity one give difference $-2$. This does not contradict
+Theorem~\ref{thm:main}, which chooses the degree from a dimension bound.
+
+\section{What the three actual subgroups see}
+Label the three subgroups $P_i$ generated by $g,h,gh$ by
+$i=[1:0],[0:1],[1:1]$, respectively. For $m\ge1$ take
+\[
+ \rho_i:\HH^m(G,M)\longrightarrow \HH^m(P_i,M)^G,\quad
+ D_i(m)=\dim_k\coker\rho_i,\quad
+ E(m)=\sum_i\rk\rho_i-\rk(\rho_i)_i ,
+\]
+where the last rank is that of the single map to the direct sum.
+The image lies in the invariants by naturality and triviality of the
+inner action on group cohomology. The joint cokernel dimension is
+$\sum_i D_i(m)+E(m)$.
+
+\begin{lemma}[Endpoint test]\label{lem:zigzag}
+On the first axis, an invariant local class is represented by
+$u_0\in\ker X$ with $Yu_0\in XM$. It lifts precisely when there are
+$u_1,\ldots,u_m$ with $Xu_{j+1}=Yu_j$ for $0\le j<m$ and $Yu_m=0$.
+For an eligible top vector on $R_l$, a nonzero last coordinate first
+lifts at length $l$ (allowing length zero in the equations). On
+$S_{[1:0],l}$ no nonzero top vector can terminate.
+\end{lemma}
+\begin{proof}
+Use $\ker X/XM$ and expand the polynomial cocycle in increasing powers
+of $y$. Any change $Xv$ in the representative can be realized by
+adding the boundary of $x^{m-1}v$. On $R_l$ the first $l$ coordinates
+vanish initially. Each step shifts the entries left by one, allowing
+a free last entry. A nonzero last coordinate therefore needs at least
+$l$ steps; inserting zeros suffices. On the indicated regular block
+$Y$ is the identity from top to bottom, forcing all top entries to
+vanish backwards from the endpoint.
+\end{proof}
+
+\begin{theorem}[Separate versus simultaneous lifting]\label{thm:three}
+Let $a_l$ count $R_l$, and $c_i$ count $S_{i,l}$ with $l\ge2$.
+Then
+\[
+ D_i(m)=c_i+\sum_{l>m} a_l,\qquad E(m)=2a_m+a_{m-1}.
+\]
+In particular the separate defects recover $c_i$ and $a_l$ for $l\ge2$;
+the joint ranks also recover $a_1$ and $a_0$.
+\end{theorem}
+\begin{proof}
+On the axes use ordinary evaluation. For $gh$ the augmentation generator
+is $Xh+Y$, not just $X+Y$. The comparison sends the periodic generator to
+$\sum_{a+b=m}h^aE_{a,b}$: taking the differential gives the required
+factor $Xh+Y$. Free blocks have zero local target. On all remaining
+blocks $XY=0$, so the target operator on the diagonal is $X+Y$.
+The coefficient $h^a$ does not change the answer: on $R_l$ its
+correction lands in $V$, which is a local boundary, and on the other
+blocks every global cocycle is $V$-valued.
+
+On $R_l$ each local quotient is one-dimensional and fixed since the
+bottom is killed in the quotient. The three images are simultaneous
+evaluations of a form of degree $m-l$. They vanish for $m<l$; otherwise
+each is onto, and the joint rank is $\min(3,m-l+1)$. Indeed constants
+give rank one, linear forms rank two, and in degree $j\ge2$ the forms
+$x^j,y^j,x^{j-1}y$ already give rank three. This gives both contributions.
+On $L_l$ each target is a fixed line from $V$, and the forms of degree
+$m+l\ge2$ give joint surjectivity.
+
+On $S_{q,l}$ only $q=i$ can contribute locally. There the bottom
+quotient is a fixed line reached by restriction, and the top kernel is
+a line generated by $h_q(s)^{l-1}$ in the chart notation used above.
+The complementary generator acts by the identity map from top to
+bottom after subtracting one (use $h$ at finite points and $g$ at
+infinity). Its value on that kernel vanishes modulo $h_q(s)$ exactly
+for $l\ge2$. Hence the invariant target contributes one missing
+dimension precisely then. There is no joint rank loss on a block
+supported at only one point. This proves the formulas. Taking tails
+and differences gives $c_i$ and the $a_l$ for $l\ge2$, followed by
+$a_1=E(2)-2a_2$ and $a_0=E(1)-2a_1$.
+\end{proof}
+
+\paragraph{Verification boundary.}
+The accompanying Lean proofs cover the endpoint recursions and block
+tests of Lemma~\ref{lem:zigzag} and the numerical inversion of
+Lemma~\ref{lem:inversion} from the block formula, as well as selected arithmetic steps in Theorem~\ref{thm:joint}. They do not formalize
+the resolutions, the module classification, the derivation of the block
+formula or the full reconstruction theorem. Independent finite checks
+use normalized group cochains for actual subgroups and linear equations
+over truncated rings for the shifted tests. Neither replaces the proofs.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{BP} D. Benson and J. Pevtsova,
+\href{https://arxiv.org/abs/1007.3827}{A realization theorem for modules
+of constant Jordan type and vector bundles}, arXiv:1007.3827.
+\bibitem{CM} S. Chebolu and J. Min\'a\v c,
+\href{https://arxiv.org/abs/1209.4074}{Representations of the miraculous
+Klein group}, arXiv:1209.4074.
+\bibitem{DP} Y. A. Drozd and A. I. Plakosh,
+\href{https://arxiv.org/abs/1709.05616}{Cohomologies of finite abelian
+groups}, arXiv:1709.05616.
+\bibitem{E} J. Elmer,
+\href{https://arxiv.org/abs/2107.00991}{The relative Heller operator and
+relative cohomology for the Klein 4-group}, arXiv:2107.00991.
+\bibitem{K} H. Krause,
+\href{https://www.math.uni-bielefeld.de/~hkrause/HomTheRep.pdf}{Homological
+Theory of Representations}, Section 5.1.
+\end{thebibliography}
+\end{document}
