@@ -1,0 +1,467 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\R}{\mathbb R}
+\newcommand{\SU}{\operatorname{SU}}
+\newcommand{\U}{\operatorname{U}}
+\newcommand{\Conf}{\operatorname{Conf}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\N}{\operatorname{N}}
+\title{Orbit repair costs and unbounded proper-cover\\rank gaps at a fixed prime}
+\author{}
+\date{January 1, 2027\\\small AI-generated mathematical manuscript; independently AI-checked, not human peer-reviewed}
+\begin{document}
+\maketitle
+\begin{abstract}
+For homogeneous quadratic phase extensions of extraspecial \(p\)-groups we determine the exact additional separating representation dimension below twice the irreducible central-character rank. The cost of a missing clock direction is the cardinality of an actual abelian-quotient character orbit, and a complementary basis of such directions gives an optimal repair in this range, also with trivial determinant. We apply the formula at a single fixed odd prime to two families of connected finite \'etale covers on smooth complex projective complete-intersection models. The maximum of their independent minimum separating bundle ranks over all proper subgroup base changes is \(n\), while their global rank is less than \(2n\) but exceeds \(n\) by an unbounded amount. A field-extension norm-product family has exact gap \(2kp^{2k}\); even its proper quotient-cover list has common root-bundle minimum equal to the global minimum, though a larger representation passes that list without global separation. A second family uses a classical high-rank trace subspace of alternating forms to retain one common rank-\(n\) flat bundle on the proper quotient-cover list, with global gap at least \(p^{m-10}\). Thus fixed-prime unboundedness is additive, not a claim of an unbounded ratio, and equality of minima need not be universal detection in a specified representation.
+\end{abstract}
+\noindent\textbf{2020 Mathematics Subject Classification.} 20C15, 55R40, 55R91, 14E20, 11E20.\\
+\textbf{Keywords.} Separating bundles; proper subgroup covers; quadratic phases; character orbits; finite fields; projective approximations.
+
+\section{Introduction}
+
+For a principal finite \(G\)-torsor \(Z\to Y\) and a finite left \(G\)-set \(\Lambda\), a separator is a fiberwise injective map of \(Z\times_G\Lambda\to Y\) into a vector bundle on \(Y\). We allow arbitrary ordinary continuous bundles, not necessarily associated to the torsor, as well as algebraic bundles. In the algebraic category the separated finite \'etale cover is a closed immersion over the base: after finite \'etale splitting its sheets are disjoint closed graphs. The determinant-one version requires a trivial determinant line.
+
+For a subgroup \(H\le G\), the actual base change is \(Z\times_H\Lambda\to Y_H=Z/H\). Its independent minimum permits any target bundle on \(Y_H\); its root-bundle minimum requires the target to be the pullback of a bundle on \(Y\). For a list of subgroups, a common root-bundle minimum requires one bundle on \(Y\) for the entire list, without requiring the local separating maps to agree. These minima should not be confused with detection in every specified representation, which has a universal quantifier rather than a minimum-rank quantifier.
+
+For high free linearized projective complete-intersection models of finite \(p\)-groups the ordinary separating rank is representation-theoretic, by the compactness and graph test of \cite[Theorem~1]{FiniteGroup}. The companion work \cite{ProjectiveGap} gives connected covers for which all proper subgroup base changes separately have rank at most \(n=p^a\), but the global minimum is at least \(n+p\). It also proves a simultaneous root-bundle comparison and subgroup detector results. Here we ask how additional representation dimensions repair the global obstruction, and whether that repair cost can grow at fixed \(p\) under the phase-model hypotheses.
+
+Unbounded fixed-prime gaps \emph{alone} already follow from classical representation theory. On regular labels of an exponent-\(p\) extraspecial group of order \(p^{2a+1}\), the minimum is the faithful dimension \(n=p^a\); every maximal subgroup is a product of the smaller extraspecial group with \(C_p\) (elementary abelian of rank two for \(a=1\)), with faithful dimension \(n/p+1\). See \cite[Sections~2--3]{GM} and \cite[Theorem~1.3]{BMS}. Trivial determinant costs at most one extra local dimension. These are also ordinary bundle bounds on sufficiently high models by the subgroup comparison. They give a gap tending to infinity at fixed \(p\), and a ratio tending to \(p\). Indeed in general an injection on an index-\(p\) subgroup induces an injection into a root representation of \(p\) times the rank, by taking the coordinates \(i(g\lambda)\) of the induced functions. The same bound holds directly for bundles by taking the direct image along the \(p\)-sheet base change and the tuple of local separating vectors. Trivial determinant is preserved for odd-order monodromy because the coset permutation has positive sign. Thus the global-to-maximum-independent-minimum ratio is at most \(p\) for nontrivial finite \(p\)-group covers with positive local minima.
+
+For a nontrivial core-free stabilizer in the same extraspecial group the maximum independent minimum instead equals the global rank \(n\). Even requiring a nontrivial stabilizer of fixed order does not make unboundedness by itself a distinctive phenomenon: a Heisenberg group over \(\F_{p^2}\) gives such a control with stabilizer order \(p\) and ratio tending to \(p\). Appendix~\ref{app:controls} verifies these two contrasts. The point of the present paper is the exact additional cost in a \emph{single-central-block phase extension}, and how this cost distinguishes the independent, common-root, and specified-representation separation questions, including on the list of proper quotient covers retaining \(C\).
+
+The answer comes from the actual representation structure of the central quotient. Below twice the Schr\"odinger rank, only one nontrivial central-character block is available; all other summands come from a semidirect product of abelian groups. Extra clock directions in those summands have unequal dimensional costs, given by character-orbit cardinalities rather than by the number of clock directions alone. We prove an exact weighted complementary-basis formula in this range. A field-extension construction forces many expensive added directions. Separately a modification of the alternating incidence construction forces even a single missing clock direction to be expensive, while retaining a common local scalar on all proper quotient subgroups.
+
+\begin{theorem}[Fixed-prime gaps]\label{thm:main}
+Fix any odd prime \(p\). There are two families of finite \(p\)-groups \(G=C\rtimes P\), with \(C\) extraspecial of order \(p^{2a+1}\), and \(P\) elementary abelian, with the following properties. For each member put \(n=p^a\) and take any sufficiently high-dimensional free linearized complete-intersection model \(Z\) of that group, giving the connected finite \'etale cover \(Z/P\to Z/G\) of faithful monodromy \(G\).
+\begin{enumerate}
+\item In both families the maximum of the independent separating bundle minima over every proper actual subgroup base change is \(n\), attained on the cover for \(C\). The minimum common rank on the entire proper list, requiring one root bundle, equals the global minimum. These assertions hold for ordinary continuous and algebraic bundles, with or without trivial determinant.
+\item In the norm-product family, with \(k\ge2\) and \(\dim_{\F_p}P=3k\), the global minimum is exactly \(n+2kp^{2k}<2n\). The smaller list retaining \(C\), namely \(C\rtimes K\) for \(K<P\), also has this common root-bundle minimum. Nevertheless an actual rank-\(2n\) representation has separating restrictions to that list, but does not separate globally.
+\item In the trace-alternating family with \(m>10\) and \(\dim_{\F_p}P=m+1\), the global minimum is at least \(n+p^{m-10}\) and less than \(2n\). A single associated determinant-one flat bundle of rank \(n\) separates on the entire smaller list \(C\rtimes K\), \(K<P\).
+\end{enumerate}
+The parameters \(k\) and \(m\) can independently tend to infinity while \(p\) is fixed; in each case first fix the finite group, and then take the qualitative dimension threshold for its projective models.
+\end{theorem}
+
+The norm-product family has independent versus common rank gaps even on the smaller list, while the trace-alternating family passes that list in one fixed flat bundle. Neither gives an unbounded ratio since both global ranks are less than \(2n\). We give the required representation and phase arguments, with the ordinary comparison and its common-bundle hypotheses stated explicitly.
+
+\section{The exact one-central-block repair formula}\label{sec:repair}
+
+Let \(p\) be odd, \(U\) an \(\F_p\)-space of dimension \(a\ge2\), and \(P\le\Sym^2 U^*\) a subspace of homogeneous quadratic forms. Denote its evaluation and polar form by
+\[
+ f:U\to P^*,\qquad f(x)(Q)=Q(x),\qquad
+ B_Q(x,y)=Q(x+y)-Q(x)-Q(y).
+\]
+On the complex space \(\C[U]\) with basis \(e_x\), \(x\in U\), use
+\begin{equation}
+ M_\lambda e_x=\zeta^{\lambda(x)}e_x,\quad
+ T_v e_x=e_{x+v},\quad z=\zeta I,\quad
+ A(Q)e_x=\zeta^{Q(x)}e_x,\qquad \zeta=\exp(2\pi i/p).
+ \label{eq:model}
+\end{equation}
+The clock and translation matrices, together with \(z\), generate the extraspecial group \(C\) of order \(p^{2a+1}\) and exponent \(p\). The identities
+\[
+ A(Q)T_v A(Q)^{-1}=z^{-Q(v)}M_{B_Q(v,-)}T_v,\qquad
+ [A(Q),M_\lambda]=[A(Q),z]=1
+\]
+give an actual semidirect product \(G=C\rtimes P\). Indeed \(Q\mapsto A(Q)\) is injective and meets \(C\) trivially: a diagonal element in \(C\) has an affine-linear phase, whereas a homogeneous quadratic function that is also affine-linear on an odd prime field is zero. Set \(n=p^a\) and \(\Lambda=G/P\); the \(C\)-action is regular and the \(G\)-action is faithful since the kernel lies in the core of \(P\), and a phase inducing trivial conjugation on \(C\) has \(B_Q=0\), hence \(Q=0\). For any desired weight \(c\in P^*\), twist the phase operators by \(\zeta^{-c(Q)}\) and denote the resulting actual standard representation by \(V_c\). Its \(P\)-fixed coordinate support is \(F_c=f^{-1}(c)\).
+
+\subsection{Actual quotient-character orbits}
+
+The central quotient is the split group \(\bar G=G/\langle z\rangle=A_0\rtimes P\), where \(A_0=C/\langle z\rangle=U\oplus U^*\) is additive. A phase acts by
+\[
+ Q(v,\lambda)=(v,\lambda+B_Q(v,-)).
+\]
+Each character of \(A_0\) has coordinates \((\ell,t)\in U^*\oplus U\), with value \(\alpha_{\ell,t}(v,\lambda)=\zeta^{\ell(v)+\lambda(t)}\). The contragredient \(P\)-action changes \(\ell\) by \(-B_Q(t,-)\) and leaves \(t\) unchanged. Define
+\begin{equation}
+                 r(t)=\dim_{\F_p}\{B_Q(t,-):Q\in P\}.
+ \label{eq:polarrank}
+\end{equation}
+Every \(P\)-orbit of a character with coordinate \(t\) has cardinality \(p^{r(t)}\). This is the usual abelian-normal-subgroup orbit calculation in the Wigner--Mackey little-group method; compare Venkataraman \cite[Theorem~4.1]{Venkataraman}. We need only its elementary consequences.
+
+For every such orbit \(O\) there is an actual quotient representation of dimension \(|O|\): give its coordinate lines indexed by \(O\) the corresponding \(A_0\)-characters, and let \(P\) permute the lines by its action on characters. The covariance relation supplies an ordinary representation of \(A_0\rtimes P\). Its orbit-sum is \(P\)-fixed, and \(M_\lambda\) acts on the whole module by the scalar \(\zeta^{\lambda(t)}\).
+
+Conversely in any \(G\)-representation \(W\) with trivial \(z\)-action, diagonalization of \(A_0\) and grouping the weight spaces by their \(P\)-orbits decomposes \(W\) into \(P\)-invariant orbit sums of weight spaces. Every occurring orbit of index \(t\) costs at least \(p^{r(t)}\) dimensions, since each of its weights has positive multiplicity. Its contribution to a subgroup-fixed subspace \(W^K\) for \(K\le P\) may be zero. Whenever this part is nonzero, the condition for a clock to fix it pointwise is exactly \(\lambda(t)=0\), regardless of weight multiplicities.
+
+If \(r(t)>0\), the orbit module constructed above has trivial determinant. The \(P\)-operators are permutations of odd order. On \(A_0\) the determinant is the product of the orbit's characters, which is trivial: the orbit of prime-field character coordinates is an affine coset of a nonzero linear subspace, of cardinality divisible by \(p\), with zero vector sum in odd characteristic.
+
+\subsection{Weighted complementary directions}
+
+For a nonempty \(F_c\) write \(S_c=\spn_{\F_p}F_c\), also its affine span by sign symmetry. Define
+\begin{equation}
+ \begin{aligned}
+ d_c&=\dim_{\F_p}(U/S_c),\\
+ L(c)&=\min\left\{\sum_{j=1}^{d_c}p^{r(t_j)}:
+      t_j+S_c,\ 1\le j\le d_c,\ \text{a basis of }U/S_c\right\},\\
+ L&=\min_{F_c\ne\varnothing} L(c).
+ \end{aligned}
+ \label{eq:cost}
+\end{equation}
+The sum is zero if \(S_c=U\). This finite variational formula assigns to complementary directions their actual representation dimensional cost.
+
+The common polar radical \(R=\{t:r(t)=0\}\) lies in \(S_c\) for every nonempty fiber: \(B_Q(t,-)=0\) implies \(Q(t)=B_Q(t,t)/2=0\), so \(f(x+t)=f(x)\). Thus the fiber contains the differences \(R\). No representative of a basis vector in \eqref{eq:cost} can have \(r(t_j)=0\). Padding by further unused radical directions leaves \(L\) unchanged, because the fiber spans acquire just those extra directions and the polar rank depends only on active projection.
+
+\begin{theorem}[One-central-block formula]\label{thm:cost}
+For every integer rank \(d<2n\), there exists a complex \(G\)-representation of rank \(d\) separating \(\Lambda=G/P\) if and only if \(d\ge n+L\), in either determinant convention. A determinant-one separating representation of dimension \(n+L\) exists without any upper bound on \(L\). In particular the global minimum is exactly \(n+L\) if \(L\le n\). If \(L>n\), this gives the stated exclusion below \(2n\) and the stated upper bound, but need not determine the global minimum.
+\end{theorem}
+\begin{proof}
+Injection of the regular \(C\)-orbit requires faithfulness on \(C\), hence some nontrivial central character of \(z\). The classical extraspecial representation description (Green--Minh \cite[Section~2]{GM}) gives a unique irreducible type of dimension \(n\) for each nontrivial central character. Directly, diagonalization of the clocks shows that the shifts transitively permute their \(p^a\) possible weights on a nontrivial central eigenspace with equal multiplicities. In rank \(d<2n\) there is consequently just one nontrivial central block of dimension \(n\), of character \(\zeta^k,\ k\in\F_p^\times\), while the remaining block \(W\) has trivial central action.
+
+On the central block the clocks and center act by \(k\)-scaled phases and shifts translate the weights. The operators \(A_k(Q)e_x=\zeta^{kQ(x)}e_x\) implement the action of \(P\) on this type. Since they give an ordinary representation of \(P\), every other extension differs by one scalar character \(\gamma\in P^*\), by Schur's lemma. Its \(P\)-fixed span has coordinate support \(F_c\) with \(c=-\gamma/k\). This must be nonempty in a separating representation: otherwise \(z\) fixes all of \(V^P\), making exact stabilizer \(P\) impossible.
+
+For a representation \(V\), a vector of exact stabilizer \(P\) exists iff the pointwise stabilizer of \(V^P\) equals \(P\), since in that case one excludes finitely many proper linear subspaces. This is precisely the condition for injecting \(G/P\). An element \(g=z^hM_\lambda T_vQ\) fixing all of \(V^P\) must have zero shift \(v\), because a nonzero shift moves every coordinate vector of the selected nonempty support. The \(P\)-component \(Q\) already acts identically on \(V^P\). On the central block the remaining condition is \(h+\lambda(x)=0\) on all \(F_c\), hence \(h=0\) and \(\lambda|_{S_c}=0\) by sign symmetry. On \(W^P\) the orbit decomposition requires exactly the further equations \(\lambda(t)=0\) for the indices of occurring character orbit sums with nonzero \(P\)-fixed parts. Consequently separation is equivalent to
+\begin{equation}
+ \begin{gathered}
+ S_c+\spn_{\F_p}\{t:\ \text{an occurring quotient orbit of index }t\\
+                     \text{ has nonzero }P\text{-fixed part}\}=U.
+ \end{gathered}
+ \label{eq:criterion}
+\end{equation}
+Extract a basis of \(U/S_c\) from those indices. Distinct basis indices require distinct occurring orbits, each costing at least \(p^{r(t)}\) dimensions. It follows that \(\dim W\ge L(c)\ge L\). This accounts for all the remaining multiplicities and all scalar choices.
+
+Conversely choose a minimizing \(c\) and basis in \eqref{eq:cost}, use \(V_c\) as the central block and add the actual quotient-orbit module at each chosen \(t_j\). Their orbit-sums supply the extra fixed clock equations, so \eqref{eq:criterion} holds and a generic vector of the fixed subspace gives the global injection. The central block has determinant one (shifts are odd cycles, \(p\mid n\), and linear and quadratic monomial sums vanish when \(a\ge2\)). The added orbit modules have \(r(t_j)>0\), hence trivial determinant as above. Padding by trivial lines handles any larger specified rank. In the case \(L=n\) the attained rank \(2n\) meets the exclusion of all smaller ranks.
+\end{proof}
+
+There is a useful scope boundary: for \(b=\dim_{\F_p}P\), some fiber has at least \(p^{a-b}\) points, hence span of codimension at most \(b\). As every \(r(t)\le b\), one has \(L\le bp^b\). Thus the global minimum is at most \(n+bp^b\) regardless of \(a\). In the phase families with maximum independent minimum \(n\), the additive gap cannot become unbounded at fixed \(p\) while the phase stabilizer order stays bounded.
+
+Two consequences will be used. If all nonempty full fiber spans have codimension at least \(e\) and every direction outside the common radical has polar rank at least \(R_0\), then \(L\ge e p^{R_0}\). Also below \(2n\) the same necessary span criterion for separation on \(C\rtimes K\) holds with \(F_c\) replaced by \(f^{-1}(c+K^\perp)\) and \(W^P\) replaced by \(W^K\). The required vector at \(P\) now lies in \(V^K\) and must have trivial \(C\)-stabilizer; an empty central-block support violates the central condition. For a nonempty support the same opposite-point and clock argument applies. Each contributing orbit in \(W^K\) still costs at least \(p^{r(t)}\). We will only use this necessary condition for the common quotient-cover lower bound.
+
+\section{The phase-to-projective comparison}\label{sec:transfer}
+
+We state precisely the conditions needed for independent separators on every proper subgroup, and for the ordinary comparison. The maximal-subgroup argument is the one of \cite[Sections~5--6]{ProjectiveGap}; we recall it with its hypotheses so that both new phase families can be checked directly.
+
+\begin{proposition}[Proper subgroup assembly]\label{prop:local}
+Let \(P\) be a space of homogeneous quadratic forms on an active space \(U_0\) of dimension \(a_0\) over \(\F_p\), \(p\) odd, with zero common polar radical. Suppose its evaluation \(f_0:U_0\to P^*\) satisfies
+\begin{equation}
+      f_0^{-1}(c)\text{ does not affinely span }U_0
+                    \quad\text{for any }c\in P^*,
+ \label{eq:nonspan}
+\end{equation}
+\begin{equation}
+ \begin{gathered}
+ \text{for every proper }K<P\text{ there is }c_K\in P^*\\
+ \text{such that }f_0^{-1}(c_K+K^\perp)\text{ affinely spans }U_0 .
+ \end{gathered}
+ \label{eq:locspan}
+\end{equation}
+Here \(K^\perp\) is the annihilator over \(\F_p\). Enlarge \(U_0\) by \(R=\F_p^s\) with the forms ignoring \(R\), and take \(a=a_0+s\), \(n=p^a\), with
+\begin{equation}
+             a\ge3,\qquad p^{2a_0}+2s+1\le n/p .
+ \label{eq:padding}
+\end{equation}
+Use \eqref{eq:model} on this \(U\). For every proper \(H<G\), the entire restricted label set \(\Lambda|_H\) injects into a determinant-one rank-\(n\) representation of \(H\). On \(H=C\) this rank is minimal. If all the \(c_K\)'s in \eqref{eq:locspan} can be chosen to be one \(c\), the one \(G\)-representation \(V_c\) supplies separators on the entire list of \(C\rtimes K\), \(K<P\).
+\end{proposition}
+\begin{proof}
+All spanning properties persist as products with \(R\). On \(C\rtimes K\), choose phase twist \(-c_K\), so the \(K\)-fixed coordinate support spans affinely. No nontrivial element of \(C\) can fix this whole coordinate span: a nonzero shift moves coordinate positions, and a nontrivial diagonal clock-central element would force a proper affine hyperplane (a nontrivial scalar alone fixes only zero). Thus a generic vector has exact stabilizer \(K\) in \(C\rtimes K\). This gives the injection and the common-\(c\) claim.
+
+For the other maximal subgroups use a small actual representation of the central-quotient labels. The quotient group and its label set decompose as
+\[
+ G/\langle z\rangle=((U_0\oplus U_0^*)\rtimes P)\times(R\oplus R^*),
+ \qquad
+ \Lambda/\langle z\rangle=(U_0\oplus U_0^*)\times(R\oplus R^*).
+\]
+On the first label factor take the permutation representation of dimension \(p^{2a_0}\); on the second additive group use its \(2s\) basis characters with their values at a label as coordinates. Their direct sum injects the product label set equivariantly. Adjoin the inverse determinant line with all label coordinates zero. The resulting representation \(F\) of \(G\) through the central quotient has determinant one and dimension at most \(n/p\) by \eqref{eq:padding}.
+
+A maximal subgroup \(H\) is the kernel of an additive homomorphism to \(\F_p\), and contains \(z\). The homomorphism kills all active clocks because commutators with \(P\) give the covectors \(B_Q(v,-)\) spanning \(U_0^*\) by the zero common radical. The functional on the inactive \(R\oplus R^*\) can be made zero on its clock part by a symplectic basis change. This lifts to an automorphism of the whole \(G\) fixing \(P\) and \(z\): in the inactive normal form \(z^hM_\lambda T_v\) take central coordinate \(h+\lambda(v)/2\), so the central cocycle becomes half the alternating commutator form. Symplectic changes preserve it, and the inactive subgroup commutes with the active subgroup and \(P\). Thus, unless \(H\) contains \(C\), up to relabeling it has the condition
+\[
+ H=\{z^hM_\lambda T_vQ:\ell(v)+\eta(Q)=0\},
+                      \qquad 0\ne\ell\in U^*,\quad\eta\in P^* .
+\]
+
+If \(\eta\ne0\), then \(HP=G\) and the restricted labels are transitive with stabilizer \(K=\ker\eta<P\) at \(P\). Use \(V_{c_K}\). An element outside \(K\) with \(P\)-coordinate in \(K\) cannot fix its whole \(K\)-fixed span by the clock and shift argument; an element whose \(P\)-coordinate is outside \(K\) necessarily has nonzero shift. Hence a generic vector has exact \(H\)-stabilizer \(K\). This is a rank-\(n\) representation restricted from \(G\), including for the original unnormalized subgroup by pulling back along the whole-group automorphism.
+
+If \(\eta=0\), put \(L_0=\ker\ell\), choose \(u_*\) with \(\ell(u_*)=1\); the \(p\) label orbit representatives are \(T_{ju_*}P\) with stabilizers \(P_j=T_{ju_*}PT_{ju_*}^{-1}\subset H\). The coordinate span \(e_x\), \(x\in L_0\), is an actual \(H\)-representation of rank \(n/p\), with faithful central character and trivial determinant (linear and quadratic sums vanish on \(\dim L_0=a-1\ge2\)). Twisting by the character \(-f(-ju_*)\) of \(P\) makes \(e_0\) fixed by \(P_j\): the conjugate phase on it is \(\zeta^{Q(-ju_*)}\). Homogeneity gives at most \((p+1)/2\) distinct twists since \(f(-ju_*)=j^2 f(u_*)\). Take one such block for each distinct twist, of combined rank \(\le (p-1)n/p\). At each representative choose its indicated \(P_j\)-fixed vector of faithful central character. In \(F\) the quotient-label vector at that representative has exactly \(\langle z\rangle P_j\) as \(H\)-stabilizer; combining the two vectors eliminates all extra central factors, yielding \(P_j\). Distinct norm scales keep all the orbit images disjoint. The total rank is at most \(n\) with trivial determinant; pad if necessary.
+
+Restriction of such a separator from a maximal subgroup gives the full label injection on any proper subgroup it contains. On \(C\) the regular labels force faithfulness and the nontrivial central degree \(n\); the standard faithful representation has a free generic vector. This gives the stated equality at \(C\).
+\end{proof}
+
+\begin{proposition}[The single intrinsic detector]\label{prop:detector}
+Under the same hypotheses, the proper subgroup \(J_{\rm act}=[G,G]P\) detects global separation in every complex \(G\)-representation: if \(\Lambda|_{J_{\rm act}}\) injects into a representation restricted from \(G\), then \(\Lambda\) injects into the original \(G\)-representation. This concerns existence of the two injections, not extension of a particular map.
+\end{proposition}
+\begin{proof}
+The commutator calculation above gives \([G,G]=\langle z,M_\lambda:\lambda\in U_0^*\rangle\), since polar covectors span all the active clocks and all other generator commutators lie there. Thus \(J_{\rm act}\) is proper. A separating vector at \(P\) has exact \(J_{\rm act}\)-stabilizer \(P\), hence has nonzero \(z\)-nontrivial component in \(V^P\).
+
+In any rank each nontrivial central eigenspace is the Schr\"odinger type tensored with a multiplicity space. The actual \(P\)-operators differ from the actual phase operators on the Schr\"odinger block by ordinary multiplicity operators of \(P\); these simultaneously diagonalize. Thus at least one nontrivial central block has nonempty \(P\)-fixed support \(f^{-1}(c)\). An element fixing all \(V^P\) has zero shift because it fixes each coordinate vector of that block. Its central coordinate is zero by sign symmetry, and its clock annihilates the support. The latter contains all the inactive \(R\)-directions, so the clock is active. Therefore the element lies in \(J_{\rm act}\), and the exact local stabilizer of the vector at \(P\) forces it into \(P\). The pointwise stabilizer of \(V^P\) is precisely \(P\), giving global separation.
+\end{proof}
+
+This is the canonical single-detector argument of \cite[Section~7]{ProjectiveGap}. Its sufficiency applies to the present phase models, without needing an exact classification of all detecting subgroups here.
+
+\subsection{Ordinary bundles on the same projective model}\label{sec:geometry}
+
+Let \(Z\) be a smooth connected projective complete intersection in the projectivization of a linear complex \(G\)-representation, with free \(G\)-action. Such models exist in arbitrarily large complex dimension \(D\) by the classical Godeaux--Serre construction, and are simply connected for \(D\ge2\) by Lefschetz; see Atiyah--Hirzebruch \cite[Proposition~6.6]{AH} and Totaro \cite[Section~5]{Totaro}. Put \(Y=Z/G\).
+
+For a fixed rank and finite list of subgroup-label conditions, choose bar skeleta \(B_jG\) with torsors \(E_jG\) and functorial maps \(E_jH\to E_jG\), \(B_jH\to B_jG\). We use the two finite-skeleton tests of \cite[Lemmas~2--3]{FiniteGroup}: for each specified lower skeleton of \(BG\), every ordinary principal bundle for a compact Lie group \(K_0\) on some sufficiently high skeleton restricts there to one induced by a homomorphism \(G\to K_0\); and absence of a graph-fixed point in a bounded-dimensional configuration problem over a finite \(p\)-group \(H\) rules out sections on a uniform finite skeleton of \(BH\). The first uses finite Postnikov component extraction and the \emph{uncompleted} Dwyer--Zabrodsky classification \cite[Proposition~7.2]{BK}. The second uses a finite join of proper subgroup orbits and Jackowski \cite[Theorem~A]{Jackowski}: projection away from the graph-fixed subspace of the ambient orthogonal representation maps a non-fixed configuration problem to a fixed-point-free sphere. No joint compactness of configuration spaces of sections or nilpotence hypothesis on those spaces is needed.
+
+Choose a common lower dimension \(m_0\) for all the subgroup graph tests and then \(N_0\ge m_0\) by the ordinary bundle test for the root group \(G\). The classifying map \(Y\to BG\) admits a homotopy lift of \(B_{N_0}G\hookrightarrow BG\) when \(D\ge N_0\), by the tautological-circle-bundle comparison \cite[Section~4]{FiniteGroup}: that circle bundle of \(Z\) is \((D-1)\)-connected and its quotient by \(G\) maps to \(BG\). Choose one such map \(\ell:B_{N_0}G\to Y\) and one torsor isomorphism \(\ell^*Z\cong E_{N_0}G\). It induces a \(G\)-equivariant map \(E_{N_0}G\to Z\), which restricted to each \(E_{N_0}H\) and quotiented by \(H\) gives the subgroup maps to the actual \(Z/H\). These maps cover the same \(\ell\) and preserve the actual subgroup torsor. Thus a common ordinary bundle on \(Y\), with all its required separating pullbacks, pulls back to one ordinary bundle on \(B_{N_0}G\). On \(B_{m_0}G\) identify it with the bundle induced by one homomorphism \(\rho:G\to K_0\). Restrict that identification to all subgroup skeleta; the graph tests force all the required label injections in the \emph{same} representation \(\rho\) restricted to the relevant subgroups. Conversely a suitable root representation gives its actual associated bundle and separators on all the indicated covers, in every model dimension.
+
+For ordinary complex rank \(r\) take \(K_0=\U(r)\) or \(\SU(r)\), and configurations of the full label set in \(\C^r\), with their graph action in ambient real dimension \(2r|\Lambda|\). The result is the comparison of common minimum ranks with the minimum dimension of one \(G\)-representation passing the whole list, as in \cite[Corollary~5]{ProjectiveGap}. The thresholds for the needed ranks and lists are finite: the regular \(G\)-representation restricts to a representation admitting injections of every finite \(H\)-set, with orbit indicator vectors and distinct scales, and one inverse determinant line suffices to give a common upper bound for the relevant minima. The ordinary lower bound includes algebraic competitors; the representation upper bounds come from actual algebraic associated bundles. Crucially, to compute an \emph{independent} minimum over arbitrary bundles on \(Y_H\), apply the same singleton comparison with root group \(H\) on the same \(Z\) (not just the \(G\)-root condition). Our dimension thresholds below dominate those for both \(G\) and \(C\). All groups and lists are fixed before taking the thresholds; no uniformity in the parameters of a family is claimed.
+
+\section{An exact norm-product family}\label{sec:norm}
+
+Fix the odd prime \(p\), choose \(k\ge1\), put \(q=p^k\), and take \(E=\F_{q^2}\) with conjugation \(\overline{x}=x^q\). Consider the prime-field index space and quadratic evaluation
+\begin{equation}
+ U_0=E\oplus E,\qquad f_0(x,y)=(x\bar x,xy)\in\F_q\oplus E .
+ \label{eq:norm}
+\end{equation}
+Regard the target as \(P^*\), giving \(a_0=4k\) and \(b=\dim_{\F_p}P=3k\). The coordinates are independent because all weights \((r,w)\) with \(r\ne0\) are attained and span the indicated target. The common polar radical is zero by the product component \(xy\), since its cross term with all \((x',y')\) forces both coordinates of a radical vector to be zero.
+
+Every full fiber with \(r\ne0\) spans exactly the graph
+\begin{equation}
+                              y=(w/r)\bar x .
+ \label{eq:graph}
+\end{equation}
+The norm level \(x\bar x=r\) is a multiplicative translate of the norm-one subgroup of order \(q+1\), by cyclicity of the multiplicative group of \(E\). Its \(\F_p\)-span is all \(E\): the span of the norm-one subgroup is closed under multiplication and is a finite subfield containing that subgroup, whereas a proper subfield of \(E\) has at most \(q\) elements and cannot contain a group of order \(q+1\). This establishes the \emph{prime-field} span. The weight zero fiber is the vertical copy of \(E\); for \(r=0,w\ne0\) the fiber is empty. Thus every nonempty full fiber span has codimension \(2k\) in \(U_0\). Two graphs with different slopes intersect trivially and span \(U_0\); the vertical space likewise complements any graph.
+
+Every proper prime-field subgroup \(K<P\) has a line in its annihilator with some nonzero direction \((u,v)\). If \(u\ne0\), choose the coset through zero: it includes the vertical fiber at zero and the graph at \((u,v)\), spanning \(U_0\). If \(u=0,v\ne0\), choose a coset through \((1,0)\): its fibers at \((1,0)\) and \((1,v)\) have distinct graph spans. This proves \eqref{eq:nonspan}--\eqref{eq:locspan} for every proper \(\F_p\)-subgroup, not merely the \(\F_q\)-linear ones. In contrast to fixing one scalar throughout, choosing the coset through zero in the first case is permitted here. This is why the extension-field norm construction works with independent choices even for \(k>1\); compare the norm-product phase in \cite{ProperCover}, where a common scalar is crucial.
+
+\subsection{Exact repair cost}
+
+Identify the dual phase coordinates using the trace pairings:
+\[
+ Q_{\alpha,\beta}(x,y)=
+ \Tr_{\F_q/\F_p}(\alpha\,x\bar x)+\Tr_{E/\F_p}(\beta\,xy),
+ \qquad(\alpha,\beta)\in\F_q\oplus E .
+\]
+The trace pairings are nondegenerate even if the degree is divisible by \(p\): the absolute trace polynomial is nonzero of degree less than the field cardinality, and multiplication by a nonzero element is surjective. The polar covector at \(t=(x_0,y_0)\) on \((x',y')\), expressed in the two \(E\)-trace coordinates of \(U_0^*\), is
+\[
+                      (\alpha\overline{x_0}+\beta y_0,\ \beta x_0).
+\]
+Indeed the relative trace from \(E\) of \(\alpha\overline{x_0}x'\) adds the conjugate term in the crossed norm trace. Thus for the orbit rank \eqref{eq:polarrank},
+\begin{equation}
+ r(x_0,y_0)=
+ \begin{cases}
+ 3k,&x_0\ne0,\\
+ 2k,&x_0=0,\ y_0\ne0,\\
+ 0,&x_0=y_0=0.
+ \end{cases}
+ \label{eq:normrank}
+\end{equation}
+In the first case the parameter map is injective (recover \(\beta\) from the second coordinate, then \(\alpha\) from the first); in the second case multiplication by \(y_0\) is invertible on \(E\).
+
+Pad by \(R\) as in Proposition~\ref{prop:local}; the quotient fiber spans and costs are unchanged. For a graph fiber \eqref{eq:graph}, a complement of its span is the vertical space with a prime-field basis of \(2k\) vectors \(x_0=0,y_0\ne0\), each of cost \(q^2=p^{2k}\). Any complementary basis has \(2k\) vectors, and each has a nonzero active component of cost at least \(q^2\) by \eqref{eq:normrank}. Thus its exact repair cost is \(2kq^2\). For the vertical zero fiber, every complementary direction has \(x_0\ne0\), giving exact cost \(2kq^3\). Consequently
+\begin{equation}
+                            L=2kq^2=2kp^{2k}.
+ \label{eq:exactnorm}
+\end{equation}
+Choose the padding also large enough that \(n>2kq^2\). Theorem~\ref{thm:cost} then gives global minimum exactly \(n+2kp^{2k}<2n\), including with trivial determinant. Proposition~\ref{prop:local} gives independent rank \(n\) on every proper subgroup, with equality at \(C\).
+
+\subsection{Common minima versus universal detection on the quotient list}
+
+Suppose \(k\ge2\). We show that the common root representation minimum on \(\{C\rtimes K:K<P\}\) equals the global minimum, although this list is not a universal test for individual representations.
+
+Suppose a representation of dimension \(d<n+2kq^2<2n\) passes the quotient tests, including \(K=0\). The regular \(C\)-orbit forces one central block of rank \(n\) with nontrivial central character and some desired weight \(c=(r,w)\), plus a \(z\)-trivial block. We choose a proper \(K\) by prescribing its annihilator as a prime-field line so that the central block's \(K\)-fixed support is empty or has span of codimension \(2k\):
+\begin{itemize}
+\item If \(r=0,w\ne0\), take direction \((0,v)\) with \(v,w\) independent over \(\F_p\). The line coset misses all attained weights.
+\item If \(r=0,w=0\), any nonzero \((0,v)\)-direction gives only the vertical nonempty fiber on that line.
+\item If \(r\ne0\), choose \(s/r\in\F_q\setminus\F_p\), possible for \(k\ge2\); take line direction \((s,(w/r)s)\). All points \(c+u(s,(w/r)s)\), \(u\in\F_p\), have nonzero first coordinate and the same graph slope \(w/r\). Their supports span just the same graph \eqref{eq:graph}.
+\end{itemize}
+An empty support prevents separation on \(C\rtimes K\). Otherwise the necessary repair requires at least \(2k\) complementary directions, each of cost at least \(q^2\), by the \(K\)-fixed version of the criterion following Theorem~\ref{thm:cost}. This contradicts the dimension bound. Hence the common minimum equals \(n+2kq^2\), since a global separator passes the list.
+
+Nevertheless consider the determinant-one direct sum \(V_{(1,0)}\oplus V_{(0,w_1)}\) with \(w_1\ne0\), of rank \(2n\). Globally only the first block contributes \(P\)-fixed vectors, supported on the horizontal graph, since the second desired weight has empty full fiber. A nontrivial active clock therefore fixes the whole \(P\)-fixed space and no \(G/P\) injection exists. For any proper \(C\rtimes K\) choose a nonzero direction \((u,v)\in K^\perp\). If \(u=0\) the first block has two different graph slopes on the line through \((1,0)\). If \(u\ne0\), the second block's line through \((0,w_1)\) has, for nonzero prime-field parameters \(\tau\), slopes
+\[
+                              v/u+w_1/(\tau u).
+\]
+Two distinct nonzero \(\tau\)'s give distinct slopes because \(p\) is odd. Thus one of the two blocks has spanning \(K\)-fixed support and separates on \(C\rtimes K\). The direct sum passes the whole quotient list without global separation. Equality of the minima above has not implied universal detection. For \(k=1\) the known common phase \((1,0)\) works instead (as in \cite{ProperCover}); the same-slope prime-field line avoiding zero required \(k\ge2\).
+
+\section{A coherent family from high-rank alternating subspaces}\label{sec:coherent}
+
+The norm family gives the desired fixed-prime difference, but for \(k\ge2\) loses the coherent rank-\(n\) solution of all proper quotient tests. We next construct a family retaining that coherence. The full exterior-space construction in \cite{ProperCover} has evaluation
+\[
+              (t,x,\omega)\longmapsto(q_0(x),-tD(x)+\iota_x\omega),
+\]
+where \(q_0,D\) are binary and \(\omega\) ranges over all alternating forms on the index \(x\)-space. Its fiber over \((1,0)\) spans \(t=0\), with complementary direction \((1,0,0)\) of polar rank 2 since \(D\) is binary. The formula of Theorem~\ref{thm:cost} therefore gives repair cost \(\le p^2\) independently of the growing dimension. We retain the incidence identity while removing these inexpensive directions.
+
+\subsection{Classical trace spaces and their annihilators}
+
+Let \(X=\F_{p^m}\) as a prime-field space, \(m>10\), with \(m\) tending to infinity. Use the alternating forms
+\begin{equation}
+ B_{j,u}(x,y)=\Tr_{X/\F_p}\big(u(xy^{p^j}-x^{p^j}y)\big),
+                 \qquad j=1,2,3,4,\quad u\in X .
+ \label{eq:trace}
+\end{equation}
+Let \(S\subset\bigwedge^2 X^*\) be the sum of the first three parameter spaces, and \(\Omega=B_{4,1}\). The following simultaneous conditions are needed.
+\begin{lemma}\label{lem:trace}
+The space \(S\) has dimension \(3m\), \(\Omega\notin S\), and every nonzero form in \(S+\F_p\Omega\) has rank at least \(m-8\). Moreover \(S^\perp\subset\bigwedge^2X\), for the natural pairing \(\omega(x\wedge y)=\omega(x,y)\), contains no nonzero bivector of alternating rank at most four.
+\end{lemma}
+\begin{proof}
+A sum \(\sum_{j=1}^h B_{j,u_j}\), \(h\le4\), has radical given by the equation
+\[
+        \sum_{j=1}^h\big((u_j x)^{p^{m-j}}-u_j x^{p^j}\big)=0,
+\]
+by trace nondegeneracy. Raising to \(p^h\) and using Frobenius periodicity yields a linearized polynomial with exponents \(p^{h-j},p^{h+j}\), which are distinct since \(2h<m\). For a nonzero parameter tuple this is a nonzero polynomial of degree at most \(p^{2h}<p^m\), with at most \(p^{2h}\) roots. Thus the parameter spaces are independent (giving \(\dim S=3m\), \(\Omega\notin S\)), and every nonzero form in their sum has rank at least \(m-2h\). This is the finite-field trace-space argument of Gow--Quinlan \cite[Theorems~6--7]{GowQuinlan} (with an even sharper parity bound in odd dimension). They credit the finite-field result to Delsarte--Goethals \cite{DG}; the classical high-rank construction is not new here.
+
+For the dual property, a nonzero bivector of rank \(2h\le4\) has form \(\sum_{i=1}^h u_i\wedge v_i\) with the \(2h\) field vectors independent over \(\F_p\), by the alternating normal form. If this annihilates \(S\), trace nondegeneracy forces
+\[
+              \sum_{i=1}^h(u_i v_i^{p^j}-u_i^{p^j}v_i)=0,
+                         \qquad j=1,2,3 .
+\]
+Write \(w_j=(u_1^{p^j},v_1^{p^j},\ldots,u_h^{p^j},v_h^{p^j})\in X^{2h}\) and \(J\) for the nonsingular standard alternating matrix of size \(2h\). The equations are \(w_0^T Jw_j=0\), also true for \(j=0\). The Moore vectors \(w_j\), \(0\le j<2h\), are independent over \(X\): a dependence gives a nonzero linearized polynomial of degree at most \(p^{2h-1}\) vanishing on the \(2h\) independent field vectors and hence on their prime-field span of size \(p^{2h}\), impossible. Thus \(w_0^TJ\) would vanish on a basis, which is impossible. Since \(2h\le4\), the three parameter spaces suffice.
+\end{proof}
+
+\begin{lemma}\label{lem:contract}
+For every nonzero \(x\in X\), contraction \(\iota_x:S\to x^\perp\subset X^*\), defined by \((\iota_x\omega)(y)=\omega(x,y)\), is onto. For any three independent \(x_1,x_2,x_3\) one has
+\[
+                   \ker\iota_{x_1}+\ker\iota_{x_2}+\ker\iota_{x_3}=S .
+\]
+\end{lemma}
+\begin{proof}
+The restriction of \(x\wedge X\subset\bigwedge^2 X\) to \(S^*\) is injective by the dual property, giving the one-point surjectivity. For independent \(x,y\), the images of \(x\wedge X\) and \(y\wedge X\) in \(S^*\) intersect exactly in the image of the line \(\langle x\wedge y\rangle\): any equality of restrictions means the difference of two decomposable bivectors lies in \(S^\perp\) with rank at most four, hence is zero. In the bivector space the intersection is the indicated line by basis comparison. Intersect further with the restricted image of \(w\wedge X\), \(w\) independent of \(x,y\); the same argument gives zero, since in the full bivector space that line has zero intersection with \(w\wedge X\). These restricted images are the annihilators in \(S^*\) of the respective contraction kernels in \(S\). Taking the annihilator of the sum proves the claim.
+\end{proof}
+
+\subsection{A compressed phase with a common scalar}
+
+Choose a prime-field basis of \(X\), let \(q_0(x)=x_1^2-\delta x_2^2\) for a nonsquare \(\delta\in\F_p\), and set \(D(x)=x_1 dx_1-\delta x_2 dx_2\), where \(dx_i\) are coordinate covectors and \(D(x)(x)=q_0(x)\). Define
+\begin{equation}
+ \begin{aligned}
+ U_0&=\F_p\oplus X\oplus S,\qquad a_0=1+4m,\\
+ f_0(t,x,\omega)&=\big(q_0(x),-tD(x)+\iota_x(\omega+t\Omega)\big)
+                         \in\F_p\oplus X^* .
+ \end{aligned}
+ \label{eq:compressed}
+\end{equation}
+The coordinates are homogeneous quadratic. For a fiber weight \((r,\ell)\) one has \(rt+\ell(x)=0\), since the form in the last term is alternating. Thus every nonzero weight fiber lies in a proper hyperplane. The zero fiber does not span either, since anisotropy of the binary form forces \(x_1=x_2=0\).
+
+For \(r\ne0\) the fiber actually spans the indicated hyperplane
+\begin{equation}
+                     J_{r,\ell}=\{(t,x,\omega):rt+\ell(x)=0\}.
+ \label{eq:hyper}
+\end{equation}
+The level \(q_0(x)=r\) spans \(X\): the two-coordinate binary norm level spans the plane, as it has \(p+1\) points and a line through zero has at most two points with given nonzero norm; the other coordinates are free. For any such \(x\), set \(t=-\ell(x)/r\). The covector \(\ell+tD(x)-t\iota_x\Omega\) annihilates \(x\), so Lemma~\ref{lem:contract} provides an actual solution \(\omega\in S\) with contraction equal to it. Thus all weights \((r,\ell)\) with \(r\ne0\) are attained, proving independence of the coordinate forms and \(b=m+1\). Differences within the fiber at each fixed \(x\) give the full corresponding contraction kernel in \(S\). Choose three independent \(x\)'s from the spanning norm level; by Lemma~\ref{lem:contract} their kernels together span \(S\). The projection of the fiber onto \((t,x)\) spans the graph \(rt=-\ell(x)\), so its full span is precisely \eqref{eq:hyper}.
+
+Take \(c=(1,0)\). On every prime-field line through \(c\) in direction \((s,\nu)\) with \(\nu\ne0\), choose a second point \((1+u s,u\nu)\), \(u\ne0\) and \(1+us\ne0\); this is possible since \(p\ge3\). The two fibers have distinct hyperplane spans \eqref{eq:hyper}, jointly spanning \(U_0\). For a line through \(c\) in the purely first-coordinate direction, use zero: the zero fiber contains \((1,0,0)\), outside \(J_{1,0}\). Hence the \emph{same} scalar weight \(c\) verifies spanning of \(f_0^{-1}(c+K^\perp)\) for every proper \(K<P\). All full fibers, however, are nonspanning.
+
+\subsection{Expensive polar directions}\label{sec:expensive}
+
+In \eqref{eq:compressed} the polar rank \eqref{eq:polarrank} at an active vector \((t,x,\omega)\) equals the rank of its transpose, the vector-valued polarization with second argument \((s,y,\eta)\) and target \(\F_p\oplus X^*\).
+
+If \(x\ne0\), variation of \(\eta\in S\) gives the subspace \((0,\iota_x S)=(0,x^\perp)\), of rank \(m-1\). If \(x=0\) and \((t,\omega)\ne(0,0)\), variation of \(y\) gives the map into the second coordinate
+\[
+                        y\longmapsto -tD(y)+\iota_y(\omega+t\Omega).
+\]
+The form \(\omega+t\Omega\) is nonzero since \(\Omega\notin S\), and by Lemma~\ref{lem:trace} its contraction has rank at least \(m-8\). The map \(tD\) has rank at most 2, so the displayed map has rank at least \(m-10\). Thus every nonzero active direction satisfies
+\begin{equation}
+                            r(t,x,\omega)\ge m-10>0 .
+ \label{eq:highrank}
+\end{equation}
+The common active radical is zero; no further quotient is needed.
+
+Add unused \(R\)-directions and choose the reserve \eqref{eq:padding} and \(n>p^{m+1}\). Every nonempty full fiber is nonspanning, and any complementary direction to its span has nonzero active coordinate. The repair formula and \eqref{eq:highrank} give \(L\ge p^{m-10}\). But the fiber at \(c=(1,0)\) spans one hyperplane, so one complementary direction suffices, of cost at most \(p^{m+1}\) since \(\dim P=m+1\). Hence \(L<n\); Theorem~\ref{thm:cost} gives exact global minimum \(n+L\), with
+\begin{equation}
+                           n+p^{m-10}\le n+L<2n .
+\end{equation}
+Determining the exact value of \(L\) for these forms is not needed. By Proposition~\ref{prop:local}, every proper subgroup independently has a determinant-one rank-\(n\) separator, and one actual rank-\(n\) representation with desired weight \((1,0)\) passes all the proper quotient covers. Proposition~\ref{prop:detector} gives the full global minimum on the intrinsic single-subgroup root test. Thus even with coherent quotient-cover separation at a fixed prime, the additive gap to global separation grows without bound.
+
+\subsection{A counting alternative}
+
+The trace spaces are convenient for simultaneously verifying the two rank properties of Lemma~\ref{lem:trace}. A weaker existence statement also follows by elementary counting in the classical alternating form space. Let \(M=m(m-1)/2\), and for sufficiently large \(m\) take a uniform flag \(S\subset S'\subset\bigwedge^2X^*\) of dimensions \(5m,5m+1\). A fixed nonzero bivector annihilates \(S\) with probability \((p^{M-5m}-1)/(p^M-1)\). The number of bivectors of rank at most four is at most \(\genfrac{[}{]}{0pt}{}{m}{4}_p p^6\), by extending their support to a four-space and counting its alternating bivectors. Here Gaussian coefficients satisfy \(\genfrac{[}{]}{0pt}{}{m}{j}_p\le C_p p^{j(m-j)}\), \(C_p=\prod_{i\ge1}(1-p^{-i})^{-1}<\infty\), directly from their product formula. Thus the probability that \(S^\perp\) contains any nonzero rank-at-most-four bivector tends to zero with \(m\) at fixed \(p\).
+
+For \(d_0=\lfloor m/2\rfloor\), the number of alternating forms of rank \(\le d_0\) is at most \(\genfrac{[}{]}{0pt}{}{m}{d_0}_p p^{d_0(d_0-1)/2}\): choose a subspace of dimension \(m-d_0\) in their radical, and then a form on the quotient. A specified nonzero form lies in \(S'\) with probability at most \(p^{5m+1-M}/(1-p^{-M})\). Consequently the other failure probability is bounded by a constant times \(p^{5m+1-\binom{m-d_0}{2}}\), again tending to zero. Choose a flag satisfying both avoidances and any \(\Omega\in S'\setminus S\). Lemma~\ref{lem:contract} and the phase construction \eqref{eq:compressed} apply with this \(S\), giving the weaker unbounded polar lower bound \(\lfloor m/2\rfloor-2\) on nonzero active vectors. This only asserts existence.
+
+The rank counts, high-rank trace subspaces, and their uses in finite-field linear algebra have classical antecedents. Compare the exact alternating rank count in Gruica--Ravagnani--Sheekey--Zullo \cite[Lemma~6.13 and Corollary~6.14]{GRSZ}, in their large-field density setting. The bounds just used are elementary fixed-prime estimates from supporting and radical subspaces. The Delsarte--Goethals antecedent \cite{DG} is cited here via the explicit attribution and trace-space proof in Gow--Quinlan \cite[following Theorem~6]{GowQuinlan}; the proof used here is supplied directly. We do not claim a new abstract high-rank matrix-space construction.
+
+\section{The actual fixed-prime projective families}
+
+For each new family first fix the active phases, the padding and hence the finite group \(G\), then take \(Z\) of sufficiently high complex dimension in the comparison of Section~\ref{sec:geometry}, including the separate root group \(C\). Let
+\[
+                   X=Z/P,\qquad Y=Z/G,\qquad Y_H=Z/H .
+\]
+For dimension at least two, \(Z\) is simply connected. The finite \'etale cover \(X\to Y\) is connected of degree \(|C|\) and faithful \(G\)-monodromy by the label action above. The pullback to \(Y_H\) is exactly \(Z\times_H(G/P)\), including every sheet even when it becomes disconnected. All the independent positive representations give actual associated algebraic bundles and separators with trivial determinant on these covers.
+
+Take the dimension threshold to be at least two and the maximum of those for the root groups \(G\) and \(C\) in Section~\ref{sec:geometry}. The root-\(G\) comparison identifies the global minimum with the representation minimum of Theorem~\ref{thm:cost}, given by \eqref{eq:exactnorm} in the norm-product family and bounded below via \eqref{eq:highrank} in the trace-alternating family. Proposition~\ref{prop:local} gives independent rank-\(n\) separators on all proper \(H\). On \(C\) the regular labels have representation minimum \(n\), so apply the singleton comparison with \emph{root group \(C\)} on the same free \(Z\), allowing arbitrary bundles on \(Y_C\). This gives equality of the maximum of the independent proper-cover minima with \(n\), not merely a bound for bundles pulled back from \(Y\).
+
+Proposition~\ref{prop:detector} supplies a single proper subgroup detecting the global root representation minimum. By the simultaneous root-bundle comparison, requiring a common root bundle on the full list of proper base changes thus has the same minimum as global separation. For the smaller list of proper subgroups retaining \(C\), Section~\ref{sec:norm} proves that in the norm-product family with \(k\ge2\) the common minimum is still global, though a specified rank-\(2n\) representation can pass all its tests without itself admitting a global separator. In the trace-alternating family Section~\ref{sec:coherent} proves instead that one actual associated rank-\(n\) flat bundle supplies all these restricted separators, and their common minimum cannot be smaller as the list includes \(C\). This proves Theorem~\ref{thm:main}; all lower bounds allow arbitrary ordinary continuous bundles (and thus algebraic ones), and all upper bounds are actual algebraic constructions, including in the determinant-one version.
+
+The quantitative mechanism is the dimension of the character orbits furnishing missing clock directions to a single Schr\"odinger block. In one family large-codimension full fibers require many expensive directions; in the other, even one missing direction is expensive while the coherent spanning-coset condition survives. The two constructions also distinguish equality of minima from universal same-representation detection. None compares only a subset of the local labels, or presumes that separately chosen local bundles can be identified. The group stays fixed when the model dimension is taken large, and the additive differences grow with the indicated family parameters at fixed \(p\). We claim no unbounded multiplicative ratio, no new classical classification of trace subspaces or norm levels, and no determination of the full repair problem in rank ranges containing several nontrivial central blocks.
+
+\appendix
+\section{Elementary comparison families with nonregular labels}\label{app:controls}
+
+We record the classical size controls used in the introduction. These are not the phase-repair constructions. For a finite group \(J\) with a finite \(J\)-set \(\Omega\), write \(r_J(\Omega)\) for its minimum separating representation dimension, in either determinant convention when the stated bounds hold for both.
+
+First take the extraspecial exponent-\(p\) group \(C\) above, with center \(Z=\langle z\rangle\), and let \(S\ne1\) be core-free. Then \(S\cap Z=1\), and \(S\) is elementary abelian with isotropic image in \(C/Z\). Extend \(SZ\) to the maximal elementary abelian inverse image \(M\) of a Lagrangian subspace. A faithful rank-\(n\) irreducible restricts to \(M\) as the sum of all characters extending its chosen nontrivial central character \cite[Section~2]{GM}. Those trivial on \(S\) have common kernel precisely \(S\): varying their values on \(M/(SZ)\) first restricts the intersection to \(SZ\), and the central character is faithful on \(Z\). An element outside \(M\) permutes the \(M\)-eigenlines by a single nontrivial character shift, so moves every eigenline and cannot fix the nonempty \(S\)-fixed span pointwise. Hence a generic \(S\)-fixed vector has stabilizer exactly \(S\). This gives \(r_C(C/S)=n\) since faithfulness is necessary and the module has trivial determinant.
+
+Take \(1\ne s\in S\) and \(H=C_C(s)\), the index-\(p\) normal subgroup containing \(S\), with \(s,z\) in its center. Choose \(t\in C\) with \([t,s]=z\). There are \(p\) actual \(H\)-orbits with stabilizers \(S_j=t^jSt^{-j}\), \(j\in\F_p\). Each \(S_j\)-fixed label vector must have a nonzero component of some irreducible with \(z\)-character \(\zeta^k\), \(k\ne0\), because \(z\notin S_j\). If \(s\) acts on that component by \(\zeta^h\), then \(h+jk=0\). A fixed irreducible summand with \(k\ne0\) can serve at most one \(j\), and has dimension \(n/p\) (dimension one when \(a=1\)). Thus \(r_H((C/S)|_H)\ge p(n/p)=n\). Restricting the global separator gives the opposite bound on every proper subgroup. This proves the no-gap statement for nonregular faithful transitive labels of the extraspecial group itself.
+
+The following larger class-two example shows why even fixing the order of a nontrivial stabilizer does not turn fixed-prime gaps alone into a new problem. Fix \(F=\F_{p^2}\), let \(W=F^{2a}\) with a nondegenerate alternating \(F\)-bilinear form \(\omega\), and form the Heisenberg group
+\[
+ J=W\times F,\qquad (v,z)(w,u)=(v+w,z+u+\omega(v,w)/2).
+\]
+Its center and commutator are \(Z=F\). Let \(S=\F_p(s,0)\), where \(0\ne s\in W\), and put \(N=p^{2a}\), \(d=N/p\) for \(a\ge1\). Then \(S\) is core-free of order \(p\). We claim
+\begin{equation}
+ r_J(J/S)=2N,\qquad
+ 2d\le \max_{H<J}r_H((J/S)|_H)\le 2d+4a-1 .
+ \label{eq:classicalcontrol}
+\end{equation}
+For \(t\in F^\times\), the central character \(\chi_t(z)=\zeta^{\Tr_{F/\F_p}(tz)}\) turns the commutator into the nondegenerate \(\F_p\)-form \(B_t=\Tr_{F/\F_p}(t\omega)\). The quotient by \(\ker\chi_t\) is extraspecial of order \(p^{4a+1}\). Its nontrivial-central-character module has rank \(N\). Faithfulness on the rank-two center needs at least two independent central characters, so the lower bound \(2N\) follows (the faithful dimension is also the finite-field case of \cite[Theorem~1.1]{BMS}). For a basis of two such characters choose these two modules. The preceding exact stabilizer argument in the extraspecial quotients shows that their \(S\)-fixed spaces have pointwise stabilizers \(S\ker\chi_t\). The intersection is \(S\), since the kernels are central with trivial intersection and \(S\) projects injectively to \(W\). Thus the sum separates and has trivial determinant.
+
+Any maximal subgroup \(H\) is the preimage of a prime-field hyperplane \(L\) of \(W\), expressible as \(\Tr_{F/\F_p}(\omega(r,-))=0\), \(r\ne0\). The center of \(H\) is still \(Z\): for a nonzero \(v\), the kernel of \(\omega(v,-)\) has prime-field codimension two and cannot contain \(L\). The radical of \(B_t|_L\) is \(\F_p(t^{-1}r)\). Thus \(H/\ker\chi_t\) is a product of an extraspecial group of order \(p^{4a-1}\) and \(C_p\), and the modules with that central character have rank \(d\). Faithfulness implies the lower bound \(2d\) for every maximal \(H\).
+
+If \(S\not\le H\), the restricted labels are regular and a sum of two such blocks for a center-character basis is faithful (faithfulness on the center suffices for a finite \(p\)-group). If \(S\le H\), the \(p\) actual orbit stabilizers \(S_j\) are conjugates of \(S\), all projecting onto the same line \(\F_p s\) in \(L\). At most one projective \(t\)-direction has \(s\in\F_p(t^{-1}r)\). Choose a basis \(t_1,t_2\) of \(F\) over \(\F_p\) avoiding that direction. In each chosen \(H\)-module, a generator of each \(S_j\) is conjugate as a matrix to its nontrivial scalar multiple, by the non-radicality condition; all \(p\)-th roots therefore occur among its eigenvalues. For every \(j\) choose nonzero fixed vectors in both blocks. Add the \(4a-2\) linear characters of \(L\) forming a basis of the annihilator of \(s\), with nonzero coordinates. Any element fixing this tuple first projects into \(\F_p s\), hence is \(s_j^k z'\) for a chosen generator \(s_j\) of \(S_j\) and \(z'\in Z\); the two fixed block vectors then force both \(\chi_{t_i}(z')=1\), so \(z'=0\). Thus the tuple has actual stabilizer \(S_j\). Different norms give disjoint orbit images, and adding at most one inverse determinant line with zero coordinate gives the claimed trivial-determinant upper bound. Every proper subgroup lies in a maximal, so restriction proves the upper bound for the full list.
+
+Both control examples have the same bounds for actual connected finite \'{e}tale covers on the high free projective models of Section~\ref{sec:geometry}: take the maximum of the finitely many model-dimension thresholds with all corresponding subgroups as root groups for the independent comparisons (not only bundles pulled back from the original root). In particular \eqref{eq:classicalcontrol} gives an unbounded additive gap and a ratio tending to \(p\) at a fixed odd prime even for the fixed nontrivial stabilizer order \(p\). Also, since all maximal subgroups of \(J\) contain \(Z\), a root representation passing even one such subgroup test must already be faithful on \(Z\) and have dimension at least \(2N\). Thus the common root-bundle minimum is global here as well, by the simultaneous comparison; this is a minimum-rank statement, not a specified-representation assertion. These elementary controls expose the distinction between general faithful-dimension size effects and the specific one-block repair and coherent quotient-cover phenomena of the main text.
+
+\begin{thebibliography}{13}
+\setlength{\itemsep}{2pt}
+\bibitem{AH}
+M.~F. Atiyah and F. Hirzebruch,
+\href{https://hirzebruch.mpim-bonn.mpg.de/id/eprint/151/1/29_Analytic\%20cycles\%20on\%20complex\%20manifolds.pdf\#page=17}{Analytic cycles on complex manifolds},
+\emph{Topology} \textbf{1} (1962), 25--45, Proposition~6.6.
+\bibitem{BMS}
+M. Bardestani, K. Mallahi-Karai and H. Salmasian,
+\href{https://arxiv.org/pdf/1505.00626v3\#page=1}{Minimal dimension of faithful representations for \(p\)-groups},
+arXiv:1505.00626v3 (2016), Theorems~1.1 and~1.3; published in \emph{J. Group Theory}, \href{https://doi.org/10.1515/jgth-2016-0003}{doi:10.1515/jgth-2016-0003}.
+\bibitem{BK}
+C. Broto and N. Kitchloo,
+\href{https://math.jhu.edu/~nitu/papers/fulltext-2.pdf\#page=24}{Classifying spaces of Kac--Moody groups},
+\emph{Math. Z.} \textbf{240} (2002), 621--649, Proposition~7.2.
+\bibitem{DG}
+P. Delsarte and J.~M. Goethals,
+\href{https://doi.org/10.1016/0097-3165(75)90090-4}{Alternating bilinear forms over GF(\(q\))},
+\emph{J. Combin. Theory Ser. A} \textbf{19} (1975), 26--50.
+\bibitem{GowQuinlan}
+R. Gow and R. Quinlan,
+\href{https://arxiv.org/pdf/0709.0741v1\#page=10}{Galois extensions and subspaces of alternating bilinear forms with special rank properties},
+\emph{Linear Algebra Appl.} \textbf{430} (2009), 2212--2224,
+Theorems~6--7 in arXiv:0709.0741v1.
+\bibitem{GM}
+D.~J. Green and P.~A. Minh,
+\href{https://arxiv.org/pdf/0809.2920v1\#page=3}{Transfer and Chern classes for extraspecial \(p\)-groups},
+Proc. Sympos. Pure Math. \textbf{63} (1998), 245--255, arXiv:0809.2920v1, Section~2.
+\bibitem{GRSZ}
+A. Gruica, A. Ravagnani, J. Sheekey and F. Zullo,
+\href{https://arxiv.org/pdf/2201.07193v1\#page=30}{Rank-metric codes, semifields, and the average critical problem},
+\emph{SIAM J. Discrete Math.} \textbf{37} (2023), 1079--1117; Lemma~6.13 and Corollary~6.14 in arXiv:2201.07193v1.
+\bibitem{Jackowski}
+S. Jackowski,
+\href{https://doi.org/10.1090/S0002-9939-1988-0915745-9}{A fixed-point theorem for \(p\)-group actions},
+\emph{Proc. Amer. Math. Soc.} \textbf{102} (1988), 205--208, Theorem~A.
+\bibitem{Totaro}
+B. Totaro,
+\href{https://www.math.ucla.edu/~totaro/papers/public_html/chowBG.pdf\#page=15}{The Chow ring of a classifying space},
+Proc. Sympos. Pure Math. \textbf{67} (1999), 249--281, Section~5.
+\bibitem{Venkataraman}
+G. Venkataraman,
+\href{https://arxiv.org/pdf/0908.0026v1\#page=8}{On irreducibility of induced modules and an adaptation of the Wigner--Mackey method of little groups},
+\emph{J. Korean Math. Soc.} \textbf{50} (2013), 1213--1222, Theorem~4.1 in arXiv:0908.0026v1.
+\bibitem{FiniteGroup}
+\href{https://github.com/JA20261201/MATH/blob/5d63718db6fe61476590832f80a202fec6ef6e86/publications/2027-01-01/geometry/FiniteGroupSeparators.pdf}{When variable vector bundles cannot save rank: finite \(p\)-groups and separation of covers},
+companion manuscript, fixed public version (Theorem~1, Lemmas~2--3, Section~4).
+\bibitem{ProperCover}
+\href{https://github.com/JA20261201/MATH/blob/dc9abe11003ed8b11daa461ccf51c06afa1fc5a8/publications/2027-01-01/geometry/CoherentProperCoverSeparation.pdf}{Coherent proper-cover separation and the classification of quadratic pencils},
+companion manuscript, fixed public version (Theorems~6 and~9).
+\bibitem{ProjectiveGap}
+\href{https://github.com/JA20261201/MATH/blob/6713cc3e3d656454ca4d49e36613fdf3b3052ed5/publications/2027-01-01/geometry/ProperCoverProjectiveRankGaps.pdf}{Proper-cover rank gaps on smooth projective varieties and common-bundle obstructions},
+companion manuscript, fixed public version (Corollary~5, Sections~5--8).
+\end{thebibliography}
+\end{document}

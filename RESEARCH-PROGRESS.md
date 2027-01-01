@@ -14,6 +14,8 @@
 
 ### 已复核 · Checked
 
+- [固定奇素数下的分离秩差异 / Orbit repair costs and fixed-prime gaps](publications/2027-01-01/geometry/FixedPrimeOrbitRepairGaps.pdf)：对文中两族足够高维的连通覆盖，固定奇素数 p 后，整体分离秩与各真子群分别选丛时所需最大秩的差仍可任意大。这个现象本身已有经典例子。文中求出二次相位扩张在指定低秩区间的精确修复代价，并展示某组子群能测准最小秩，却会漏掉某个给定表示的分离失败。
+
 - [光滑射影覆盖的分离秩差异 / Proper-cover rank gaps and common-bundle detection](publications/2027-01-01/geometry/ProperCoverProjectiveRankGaps.pdf)：对每个奇素数 p，构造连通的有限 étale 覆盖。模型维数充分高时，整体最小分离秩至少为 n+p，所有真子群拉回各自的最小分离秩的最大值恰为 n。若要求分离丛来自同一个整体丛，在构造中只检验一个指定真子群就能得到整体最小秩。连续丛和代数丛均适用；这是加法差距，不是比值无界的结论。
 
 - [真子群覆盖与二次型族分类 / Coherent proper-cover separation and quadratic pencils](publications/2027-01-01/geometry/CoherentProperCoverSeparation.pdf)：在文中的齐次二次型模型内，固定忠实不可约核表示和一个正则轨道。对奇素数 p、秩 b ≥ 2 的初等阿贝尔商群，存在同一提升在所有真子群覆盖上都允许分离、整体却对任意标量均无解的例子，当且仅当 b ≥ 3，或 b = 2 且 p ≥ 5。文中还分类了任意有限维空间上两个独立齐次二次型的共同仿射张成水平集何时存在。
@@ -267,7 +269,7 @@
 
 ### 复核中 · In review
 
-- 固定素数的分离秩差异：正核查在同一个奇素数下，加法差距何时仍能任意增大。低秩公式与两个构造已通过两路 AI 初审，英文稿整理中。
+- 真子群的联合检测：研究哪些子群放在一起，能检出传递作用中每个给定表示的分离失败。尚在推导与核查。
 
 - 数域上的表示比较：正检验带标记的 Hodge 条件能否从各构件的系数下降推进到群的局部内型，并区分局部判据和整体拼接所需的额外条件。
 
