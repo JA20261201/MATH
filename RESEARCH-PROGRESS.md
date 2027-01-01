@@ -10,6 +10,8 @@
 
 ### 已复核 · Checked
 
+- [仿射曲线的行列式判据 / Prescribed block ranks](publications/2027-01-02/geometry/DeterminantWindows/README.md)：任意秩向量丛上的分块生成判据包括奇异参数曲线。嵌入维数至多 2 时理想幂足够，从 3 起五阶截断即可给出反例。允许整体改选同一向量丛后，局部行列式条件可被共同幂吸收。Lean 检查双对角展开、五阶系数推导与离散最优性；整体几何证明未形式化。
+
 - [第四批 Lean 证明 / Four preprints](publications/2027-01-02/verification/lean-04/README.md)：核对 2612.13377、13379、13382、13386 的 Hexagon v1 源稿，补上转移数组的群运算与回路条件、秩二修正、公共补空间计数以及有序词的起点和一般成本推导。六个模块、69 项指定声明。两批共十篇预印本现均有局部 Lean 证明，未宣称全文验证或平台认证变更。
 
 - [共用商线丛的相容模式 / Common quotient lines](publications/2027-01-02/geometry/CommonQuotientNerves/README.md)：固定节点曲线、去点椭圆参数曲线与秩一端点，即使所有例外点集两两不交，也能实现任意含空集的有限向下封闭相容模式。给出凸表示维数比较和最优子族检测界。Lean 核对两项一般整数构造，Python 复算 7,020 个标号复形；几何与凸维数论证未形式化。

@@ -9,6 +9,7 @@
 | [稳定吹起树上反身包含的余长度](geometry/ReflexiveColengthTrees/ReflexiveColengthTrees.pdf) · Normalized colengths on stable blowup trees · [TeX](geometry/ReflexiveColengthTrees/ReflexiveColengthTrees.tex) | 6 | [范围与命令](geometry/ReflexiveColengthTrees/README.md) · [Lean](geometry/ReflexiveColengthTrees/manifest.json) · [有限枚举](geometry/ReflexiveColengthTrees/check_lattices.py) |
 | [节点曲线上的最小秩](geometry/RankCostAtANode/RankCostAtANode.pdf) · The rank cost of branch lengths at a node · [TeX](geometry/RankCostAtANode/RankCostAtANode.tex) | 5 | [范围与命令](geometry/RankCostAtANode/README.md) · [Lean](geometry/RankCostAtANode/manifest.json) · [有限枚举](geometry/RankCostAtANode/replay.py) |
 | [共用商线丛的相容模式](geometry/CommonQuotientNerves/CommonQuotientNerves.pdf) · Common quotient lines at a node · [TeX](geometry/CommonQuotientNerves/CommonQuotientNerves.tex) | 5 | [范围与命令](geometry/CommonQuotientNerves/README.md) · [Lean](geometry/CommonQuotientNerves/manifest.json) · [有限枚举](geometry/CommonQuotientNerves/check_cones.py) |
+| [仿射曲线的行列式判据与五阶障碍](geometry/DeterminantWindows/DeterminantWindows.pdf) · Prescribed block ranks · [TeX](geometry/DeterminantWindows/DeterminantWindows.tex) | 6 | [范围与命令](geometry/DeterminantWindows/README.md) · [Lean](geometry/DeterminantWindows/manifest.json) · [有限复算](geometry/DeterminantWindows/check_widths.py) |
 
 ## Lean 形式化 · Selected formal proofs
 

@@ -1,0 +1,479 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\VecCat}{\mathrm{Vec}}
+\newcommand{\RefCat}{\mathrm{Ref}}
+\newtheorem{setup}[theorem]{Setup}
+\theoremstyle{definition}
+\newtheorem{exampleblock}[theorem]{Example}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\Det}{\mathcal D}
+\title{Prescribed block ranks on affine curves:\\determinant windows and a five-jet obstruction}
+\author{}
+\date{January 2, 2027\\\small AI-generated mathematical manuscript; independently AI-checked, not human peer-reviewed}
+\begin{document}
+\maketitle
+\begin{abstract}
+We classify simultaneous presentations of a vector bundle on
+an integral affine complex curve by jointly generating blocks
+of prescribed fiber ranks. Apart from an obstruction at exact
+capacity, only generically invertible square blocks impose global
+conditions. Their determinant sections must satisfy local tests
+in finite quotients. On locally planar curves the tests reduce
+to ordinary ideal powers. This embedding-dimension bound is
+sharp, even for a single exceptional point: a fifth-order
+obstruction persists on a pinched elliptic curve. In contrast,
+when the common target bundle is allowed to vary, all local
+determinant tests can be absorbed by taking a common power.
+We apply the criterion to normalization defects at a node.
+\end{abstract}
+
+\section{The classification}
+Let \(S\) be an integral affine curve of finite type over \(\C\),
+possibly singular. Fix a rank \(d\ge1\) vector bundle \(W\), and
+write \(L=\det W\). For each label \(i\) in a finite nonempty set
+prescribe lower semicontinuous functions \(r_i,s_i\) on \(S(\C)\)
+with values in \(\{0,\ldots,d\}\), for the Zariski topology.
+Write \(a_i,b_i\) for their generic values: each is constant
+at its maximum off finitely many points. We seek surjections
+\begin{equation}\label{row}
+ [C_i\mid U_i\mid V_i]:
+ \OO_S^c\oplus\OO_S^h\oplus\OO_S^h\longrightarrow W,
+ \qquad \rk U_i=r_i,\quad \rk V_i=s_i
+\end{equation}
+on fibers. Only the bundle and widths, not the maps, are shared.
+The cost \(c+h\), rather than the number of columns, is the
+sheaf rank in the nodal application. Put
+\[
+ H=\max_i\max(a_i,b_i),\qquad
+ t=\max_{i,p}\max(0,d-r_i(p)-s_i(p)).
+\]
+
+For a local ring \((R,\mm)\) let
+\(\Det_k(R)=\{\det M:M\in\operatorname{Mat}_k(\mm)\}\),
+\(k\ge1\). This set is stable under multiplication by units;
+we do not replace it by the ideal it generates. For a profile
+\(r\) with generic value \(d\), its \emph{window} consists of
+line bundles having a nonzero section with zero set exactly
+\(Z=\{p:r(p)<d\}\), whose local equation at each \(p\in Z\)
+belongs to \(\Det_{d-r(p)}(\OO_{S,p})\). Empty support requires
+a trivial line. A separate section is allowed for each window.
+Write \(B(L)\) for membership in every window of the generically
+full profiles among the \(r_i,s_i\), vacuously true if \(H<d\).
+
+\begin{theorem}\label{criterion}
+The presentations \eqref{row} exist if and only if:
+\begin{enumerate}
+\item \(h\ge H,\ c\ge t\).
+\item If \(h=d\), then \(B(L)\) holds.
+\item If \(L\) is nontrivial, each label with \(a_i+b_i+c=d\)
+has \(0<a_i<h\) or \(0<b_i<h\).
+\end{enumerate}
+\end{theorem}
+
+Sections~\ref{local} and \ref{sharp} explain when the local
+windows reduce to vanishing conditions and why vanishing order
+alone can fail. The last section distinguishes prescribing a
+bundle from choosing one bundle for the whole list. Our inputs
+include the classical rank and determinant classification
+\cite{serre} and the binary Kronecker pencil \cite{pencil}.
+The new problem here is to enforce the two separate rank
+profiles and joint generation at the same time; the windows are
+not tests for an arbitrary prescribed matrix up to equivalence.
+
+\subsection*{Two elementary tools}
+On \(S\) every positive-rank bundle is isomorphic to a sum of
+trivial lines and its determinant. Indeed a rank at least two
+bundle admits a nowhere vanishing section. Choose a finite-dimensional
+complex space of sections generating it; at each point vanishing
+has codimension at least two in this space, so the incidence has
+dimension strictly smaller than the space of choices. A general
+section works. Its line subbundle splits by affineness; iterate.
+In particular a rank \(j\ge1\) bundle \(A\) is generated by
+\(j+1\) sections, by applying the classification to
+\(A\oplus(\det A)^{-1}\). This proof does not use normality.
+
+Also, ordered tuples of sections can be assigned arbitrary values
+at a finite set \(F\). This follows by restriction to the reduced
+finite subscheme and affineness. Start with any such lifts and add
+arbitrary linear combinations of finitely many generators of
+\(\mathcal I_F W\), independently in each column. The resulting
+affine parameter space evaluates surjectively on all tuples at
+every point outside \(F\). Thus finitely many fiberwise closed
+failure conditions of codimension at least two there can be
+avoided simultaneously, by the same incidence argument. Here
+the conditions will be minors of matrices in local frames;
+the dimension bound on the incidence also bounds the dimension
+of the closure of its projection.
+
+\begin{lemma}\label{sq}
+A map \(\OO_S^d\to W\) of generically full profile \(r\) exists
+exactly when \(L\) is in its window. At each drop point its
+fiber image may be any prescribed \(r(p)\)-plane.
+\end{lemma}
+\begin{proof}
+Necessity follows by taking the determinant. Over a local ring,
+invertible row and column operations remove \(r(p)\) unit
+pivots, leaving a square block in the maximal ideal.
+Conversely choose the section and, at each drop point, a matrix
+realizing its local equation. Adjoin an identity block of size
+\(r(p)\) and choose a local basis of \(W\) so that this block
+has the required fiber image. Changing frames changes the
+determinant by a unit only. The resulting submodule of \(W_p\)
+is free of rank \(d\) since the determinant is nonzero, with
+finite-length quotient. Impose these finitely many submodules
+by taking the kernel of the map from \(W\) to the sum of the
+local quotients, viewed as sheaves on sufficiently thick points.
+The kernel is a vector bundle, equal to \(W\) elsewhere.
+Its determinant maps into \(L\) with the same image as the
+chosen section, checked on stalks. Hence it has trivial
+determinant, so is free. A basis gives the map.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{criterion}]
+The first condition is necessary by dimensions, the second by
+Lemma~\ref{sq}. Work one label at a time, dropping the index
+and writing \(a,b\) for the generic ranks.
+
+If \(a+b+c=d\), the ranks cannot drop by the pointwise
+inequality. When \(a,b\in\{0,h\}\) the positive blocks and
+the \(c\) columns give a surjection from a trivial bundle of
+rank \(d\), hence an isomorphism. This proves necessity of (3).
+If \(L\) is trivial, use separate coordinate summands of ranks
+\(a,b,c\), padding by zeros. If not, assign determinant \(L\)
+to a positive summand of rank strictly less than \(h\) and
+make the other summands free. This direct sum is isomorphic
+to \(W\), and the chosen summand has enough columns by the
+generation bound above.
+
+Suppose \(a+b+c>d\). At the finite union \(F\) of the drop
+sets choose fiber subspaces of the two prescribed dimensions
+and \(c\) vectors jointly spanning \(W_p\otimes\kappa(p)\).
+This is possible pointwise since the first two subspaces can
+span dimension \(\min(d,r(p)+s(p))\). Realize each generically
+full square block first by Lemma~\ref{sq}; at points where
+such a block does not drop, its image is automatically right.
+
+For each remaining block of generic rank \(a<d\), use just
+\(a\) variable columns and pad to \(h\) by zeros. For generic
+rank \(d\) with \(h>d\), use all \(h\) columns. Interpolate
+values at \(F\) spanning the chosen subspaces, also interpolating
+the \(c\) vectors. Away from \(F\), loss of the required rank
+for a variable block has codimension \(d-a+1\) in the first
+case (\(a>0\)), or \(h-d+1\) in the second. A zero block needs
+no check. These are the usual maximal-minor codimensions,
+obtained by parametrizing the rank-one-drop stratum by its
+image and the surjection onto that image.
+If a generically full square block is present it alone spans
+away from \(F\). Otherwise at least \(a+b+c>d\) variable
+columns are available, so failure of joint generation also
+has codimension at least two. The interpolation argument
+avoids all failures, proving sufficiency.
+\end{proof}
+
+\section{Testing a window}\label{local}
+A local equation \(0\ne f\in\mm\) can be tested in finite length.
+If \(\ell=\operatorname{length}(R/fR)\) in the one-dimensional
+local domain \(R\), then
+\[
+ f\in\Det_k(R)\quad\Longleftrightarrow\quad
+ \bar f\in\Det_k(R/\mm^{\ell+1}).
+\]
+Indeed \(\mm^\ell\subset fR\) by the length filtration and
+Nakayama's lemma. Lifting the matrix therefore gives determinant
+\(f(1+w)\) with \(w\in\mm\), and scaling one row removes the unit.
+This does not bound the search for a global section.
+
+\begin{proposition}\label{binary}
+If \(\mm\) has at most two generators, then
+\(\Det_k(R)=\mm^k\) for every \(k\ge1\).
+The same holds if \(\mm^2=z\mm\) for some \(z\in\mm\).
+\end{proposition}
+\begin{proof}
+One inclusion is immediate. For \(\mm=(x,y)\) write the
+element as \(\sum_{j=0}^{k-1} b_j x^j y^{k-1-j}\)
+with \(b_j\in\mm\). Take \(k-1\) rows with consecutive entries
+\(x,-y\) in positions \(i,i+1\), zero elsewhere, then the
+last row \((b_0,\ldots,b_{k-1})\).
+Its cofactors along the last row are precisely
+\(x^j y^{k-1-j}\): deleting column \(j+1\) leaves two
+triangular blocks, and the signs cancel. This is the
+maximal-minor calculation for a singular Kronecker pencil;
+compare \cite[proof of Lemma 3.2]{pencil}. In the second
+case \(\mm^k=z^{k-1}\mm\), so use a diagonal matrix.
+\end{proof}
+
+On a smooth curve the window condition is exactly
+\[
+ L\simeq\OO_S\Big(\sum_{p\in Z}n_p p\Big),
+ \qquad n_p\ge d-r(p).
+\]
+At a planar singularity one should use powers of the maximal
+ideal, not just a valuation on one branch.
+
+\section{Sharpness in embedding dimension three}\label{sharp}
+We give a failure of the ideal-power test for the existence
+of a section, not just a failure for one candidate equation.
+The polynomial below is the classical \(E_8\) surface equation.
+For context, the absence of nonfree indecomposable rank-one
+maximal Cohen--Macaulay modules in that case is recalled
+in \cite[p.~6]{pion}. We use neither a classification nor
+a symmetry assumption: we need the obstruction already in
+a finite jet and then on an integral affine \emph{curve}.
+
+\begin{lemma}\label{jet}
+In \(T=\C[X,Y,Z]/(X,Y,Z)^6\), the element
+\(F=X^2+Y^3+Z^5\) is not a two by two determinant with
+entries in the maximal ideal.
+\end{lemma}
+\begin{proof}
+Lift such a matrix to polynomials with zero constant terms.
+The coefficient matrix of \(X\) in its linear part has determinant
+one. Normalize it to the identity by constant left multiplication.
+The linear part is now \(XI+YP+ZQ\). Comparing degree two
+gives \(\operatorname{tr}P=\det P=\operatorname{tr}Q=\det Q=0\).
+At least one of \(P,Q\) is nonzero, since otherwise setting
+\(X=0\) would give order at least four. That matrix has a nonzero
+off-diagonal entry. Thus one row of the polynomial matrix has
+two independent linear parts: only its diagonal entry involves
+\(X\) to first order.
+
+The two entries of the row cut out a smooth arc through zero.
+Explicitly, complete their linear parts to a basis and use the
+two entries and the third linear form as formal coordinates.
+Setting the first two to zero and the third to \(t\) gives
+series \(X(t),Y(t),Z(t)\) with nonzero tangent and
+\(F(X(t),Y(t),Z(t))=0\bmod t^6\). Writing subscripts for
+coefficients, degrees two and three give \(X_1=Y_1=0\),
+degree four gives \(X_2=0\), and degree five gives \(Z_1=0\),
+a contradiction.
+\end{proof}
+
+\begin{theorem}\label{pinch}
+For each \(e\ge3\) there is an integral affine curve with a
+unique singular point \(p\) of embedding dimension \(e\), and
+a line bundle with a section vanishing exactly at \(p\) with
+local equation in \(\mm_p^2\), but not in the window for the
+profile equal to two off \(p\) and zero there.
+\end{theorem}
+\begin{proof}
+Take a complex elliptic curve with origin \(o\) and a non-torsion
+point \(p\), and a local uniformizer \(u\) at \(p\).
+Write \(A\) for the ring of the curve minus \(o\) and \(\mathfrak p\)
+for the ideal of \(p\). Choose an integer \(N>5\cdot6^{e-2}\).
+Use the numerical semigroup generated by
+\[
+ N,\quad N+1,\quad N+6,\ \ldots,\ N+6^{e-2}.
+\]
+It contains every integer at least \(M=N(N-1)\), already by
+the first two generators: write such an integer as \(qN+r\),
+\(0\le r<N\), so \(q\ge r\).
+In \(A/\mathfrak p^M=\C[u]/(u^M)\) take the subalgebra spanned
+by the powers of \(u\) with exponent in this semigroup. Let
+\(A'\) be its preimage, \(S=\operatorname{Spec} A'\).
+
+Indeed \(A/A'\) is finite-dimensional over \(\C\), so \(A\) is
+finite over \(A'\), and \(A'\) is of finite type by Artin--Tate.
+The common ideal \(\mathfrak p^M\) gives an isomorphism off its
+support, with one point on each side over the support, still
+denoted by \(p\). Thus the original affine curve is the
+normalization. Completion at the pinched point gives precisely
+the series ring supported on the semigroup: the jet condition
+is unchanged, with arbitrary series from order \(M\) on.
+For instance, the powers of the common ideal are cofinal with
+the maximal-ideal powers locally since its quotient is Artinian.
+
+The \(e\) displayed monomials are the minimal generators of the
+completed maximal ideal. In degrees at most five in these
+generators all monomials have distinct \(u\)-orders: the
+total degree is recovered by division by \(N\), and the
+multiplicities of the generators other than the first are
+the base-six digits of the remainder. All orders are below
+\(6N\). Consequently the local ring modulo its sixth maximal-ideal
+power is the polynomial ring in \(e\) variables truncated at
+degree five. The actual powers of \(u\) used here belong to
+the local ring: they meet the jet condition, and one may clear
+a denominator nonvanishing at \(p\) by a multiple congruent
+to one modulo \(\mathfrak p^M\).
+
+Use the first three monomials as \(X,Y,Z\) and put
+\(f=X^2+Y^3+Z^5\) in that local ring. Membership in \(\Det_2\)
+would persist modulo the sixth power and on setting the remaining
+variables to zero, contradicting Lemma~\ref{jet}.
+Take the effective Cartier divisor supported at \(p\) defined
+there by \(f\) and put \(L=\OO_S(D)\), where \(D\) denotes this
+divisor. Every section of \(L\) with precisely this zero set
+is a scalar multiple of the canonical one. Indeed the ratio
+on the complete normalization has divisor supported at \(p,o\),
+hence \(n(p-o)\); non-torsion forces \(n=0\), so the ratio
+is constant. No such section passes the determinant test.
+\end{proof}
+
+For example, set \(W=L\oplus\OO_S,\ h=c=d=2\), take this
+profile for \(U\) and the zero profile for \(V\). All tests
+other than the genuine window pass, including the ideal-power
+substitute. In contrast, on the same base with a freely chosen
+bundle, taking the square of the canonical section would make
+the local determinant requirement automatic for its new line.
+
+\section{Minimum cost and a freely chosen bundle}
+\begin{corollary}\label{corner}
+For prescribed \(W\), minimize \(c+h\) by testing just
+\[
+ (c,h)\in\{t,t+1\}\times\{H,H+1\}.
+\]
+The excess over \(t+H\) is two exactly when \(L\) is nontrivial,
+\(H=d\), \(B(L)\) fails, and some label has \(a_i=b_i=0\).
+\end{corollary}
+\begin{proof}
+Truncate a feasible pair at the upper edges of the rectangle.
+At \(c=t+1\) there is no saturation. At \(h=H+1\) every
+positive block has slack, and even if \(h=d\) there is then
+no generically full block. Thus truncation preserves feasibility
+and the upper right corner works. The corner \((t+1,H)\)
+fails precisely if \(H=d\) and \(B(L)\) fails.
+The corner \((t,H+1)\) fails precisely if \(L\) is nontrivial
+and a label has \(a_i=b_i=0\), forcing \(t=d\).
+Feasibility increases with either width by zero padding.
+\end{proof}
+
+Both additional units can be necessary, even compared with
+optimizing over the bundle. On a smooth affine curve admitting
+a nontrivial \(L\), take \(d=1\), \(W=L\), and two constant
+labels \((1,0),(0,0)\). The optimum is four; for the trivial
+bundle it is two. One cannot compare bundles by changing
+condition (3) alone and keeping \(B(L)\) fixed.
+
+For a finite point set \(Z\) let
+\[
+ \mathcal P(Z)=
+ \{[\OO_S(D)]/n\in\Pic(S)\otimes\QQ:
+   n\ge1,\ D\text{ effective Cartier with support exactly } Z\}.
+\]
+Use \(\mathcal P(\varnothing)=\{0\}\). This is closed under
+positive rational linear combinations; zero is not inserted
+by convention for nonempty \(Z\). For smooth \(S\) this gives
+the strict rational combinations of the individual point classes.
+For singular \(S\) it retains the Cartier data.
+
+\begin{theorem}\label{variable}
+When one may choose a common bundle of rank \(d\), the minimum
+is \(t+H\) or \(t+H+1\). At \((t,H)\) use the following test:
+\begin{enumerate}
+\item If \(H=d\), include \(\mathcal P(Z)\) for each generically
+full block with drop set \(Z\).
+\item Include \(\{0\}\) if some label satisfies
+\(a_i+b_i+t=d\) and \(a_i,b_i\in\{0,H\}\).
+\end{enumerate}
+The lower cost occurs precisely when the resulting sets have
+a common point, with no conditions meaning success.
+\end{theorem}
+\begin{proof}
+Necessity follows by taking the class of the working determinant.
+Conversely clear the denominators in a common point and kill
+the finitely many torsion differences by another common positive
+multiple. We now have effective Cartier divisors on the specified
+supports with actually isomorphic associated lines, trivial
+if required. With no divisors use the trivial line.
+Raise all sections to the same \(d\)-th power. At a drop of
+size \(k\le d\) the new local equation \(f^d\) lies in \(\Det_k\)
+via diagonal entries \(f,\ldots,f,f^{d-k+1}\), since \(f\)
+vanishes there. Use the resulting common line as determinant,
+adding \(d-1\) trivial summands. Theorem~\ref{criterion} applies.
+If the test fails, \(h=H+1,\ c=t\) works with the trivial bundle.
+\end{proof}
+
+\section{Application at a node}
+Fix an integral projective complex curve \(X\) smooth except
+for an ordinary node \(x\), with normalization \(\nu:N'\to X\).
+Put \(B=\nu_*\OO_{N'}\). For each label consider
+\[
+ 0\to P_i\to Q_i\to k_x\boxtimes E\to0
+ \qquad\text{on }X\times S
+\]
+with coherent \(S\)-flat terms and reflexive fibers at both ends.
+Here \(k_x\) is the residue skyscraper and \(E\) is a common
+rank \(d\) bundle. Fix all sources or all targets to be pulled
+back from \(\OO_X^c\oplus B^h\).
+On each fiber pull the inclusion to the normalization, divide
+by torsion and record the two branch cokernel lengths in a
+fixed order. The criterion above applies with
+\[
+\begin{array}{c|c|c}
+ &W&\text{lengths}\\ \hline
+ \text{fixed target}& E &(d-s_i,d-r_i)\\
+ \text{fixed source}& E^\vee &(r_i,s_i).
+\end{array}
+\]
+
+Indeed this is the residue calculation of \cite{node,line}
+in local frames of \(E\). For clarity, on the target side
+the residue map from the fixed sheaf has one shared block and
+two branch blocks, exactly \eqref{row}. The first projected
+kernel loses dimension \(d-\rk V_i\) since the other residue
+can absorb \(\im V_i\); similarly on the second branch.
+For fixed source \(F\), multiplication by \(\mathcal I_x\)
+embeds the extension fiberwise in \(\mathcal Hom_X(\mathcal I_x,F)\)
+after pullback. Indeed the map is an isomorphism away from
+\(x\), and a fiber kernel would be torsion. Modulo \(F\) this
+gives an injection of \(E\) as a subbundle of the trivial
+bundle with blocks \(c,h,h\). The first block only separates
+residues of the free summands; the other two record independent
+simple poles on the two branches. Dualizing this bundle
+injection gives \eqref{row}. Conversely use the kernel of the
+residue quotient, or the preimage of the pole and residue
+subbundle. Exactness and flatness persist on fibers by the
+local splittings on the base, and torsion-free fibers are
+reflexive on the nodal curve. No smoothness of \(S\) was used.
+
+In particular the arbitrary compatibility patterns of \cite{line}
+persist for every \(d\), at \(h=d,c=0\) with freely chosen
+\(E\). Take profiles equal to \(d\) away from each of the
+two disjoint exceptional sets of a label and \(d-1\) on the
+corresponding set. The sum is always at least \(d\) and the
+generic sum is \(2d\). Thus only the same strict cones as in
+rank one survive in Theorem~\ref{variable}.
+
+\paragraph{Verification scope.}
+The Lean files concern the width optimization given the tests,
+a general Laplace determinant computation and the coefficient
+steps of the five-jet obstruction. Finite computations check
+class and width models and small ring instances. These are
+not formal proofs of the geometric criterion or of the passage
+from the pinching to the jet ring.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{pencil} F.~Gesmundo and H.~Keneshlou,
+\href{https://doi.org/10.1007/s13348-025-00467-x}{Collineation varieties of tensors}, Collect. Math., Lemma 3.2.
+\bibitem{pion} J.~Piontkowski,
+\href{https://www.math.uni-duesseldorf.de/~piontkow/det.pdf}{Linear symmetric determinantal hypersurfaces}, p.~6.
+\bibitem{serre} J.-P.~Serre,
+\href{https://www.numdam.org/item/SD_1957-1958__11_2_A9_0/}{Modules projectifs et espaces fibr\'es \`a fibre vectorielle},
+S\'eminaire Albert Ch\^atelet et Paul Dubreil 11 (1957--1958), expos\'e 23.
+\bibitem{node}
+\href{https://github.com/JA20261201/MATH/blob/fb98f7f685e5447a3f9daa329db235f3228b86b6/publications/2027-01-02/geometry/RankCostAtANode/RankCostAtANode.pdf}{The rank cost of branch lengths at a node}, companion manuscript (2027).
+\bibitem{line}
+\href{https://github.com/JA20261201/MATH/blob/f1091ed65fc1d7d383dcc7c46d60854623f0d972/publications/2027-01-02/geometry/CommonQuotientNerves/CommonQuotientNerves.pdf}{Common quotient lines at a node}, companion manuscript (2027).
+\end{thebibliography}
+\end{document}
