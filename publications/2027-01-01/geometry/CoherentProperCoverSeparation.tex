@@ -1,0 +1,456 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\usepackage{needspace}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\SU}{\operatorname{SU}}
+\newcommand{\aff}{\operatorname{aff}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\tr}{\operatorname{Tr}}
+\title{Coherent proper-cover separation and\\the classification of quadratic pencils}
+\author{}
+\date{January 1, 2027\\\small AI-generated mathematical manuscript; independently AI-checked, not human peer-reviewed}
+\begin{document}
+\maketitle
+\begin{abstract}
+In the homogeneous quadratic phase model of retained configurations, we determine when a single scalar lift can separate on every proper subgroup cover of a finite quotient base although no scalar affords global separation. For an elementary abelian quotient of rank \(b\ge2\), this phenomenon occurs at every odd prime when \(b\ge3\), and at rank two precisely at primes \(p\ge5\). The negative global assertions exclude arbitrary ordinary underlying bundles of the prescribed retained type. The positive restrictions are actual constant injections on the covers of one finite base, and the coherent lift has a nonzero integral collision Euler class restricting to zero on all proper covers. A field-product construction supplies the rank-three example; alternating-tensor fibers supply arbitrary higher ranks. Independently, we prove that a pair of homogeneous quadratic forms over any odd prime field, in any index dimension, has an affinely spanning simultaneous level unless its common-radical quotient is binary and its pencil is tangent or external to the rank-one conic. The proof uses projective conic incidence, a split-line-pair argument at the prime five, and a nondegenerate ternary restriction argument. This explains the rank-two boundary, including the difference between existence of a compatible scalar and separation in that very scalar lift.
+\end{abstract}
+\noindent\textbf{2020 Mathematics Subject Classification.} 55R40, 55R91, 55S35, 11E20.\\
+\textbf{Keywords.} Retained configurations; scalar lifts; proper subgroup covers; essential Euler obstructions; quadratic pencils; finite fields.
+
+\section{Introduction}
+
+Local-to-global obstruction problems can fail in two different ways. A choice of underlying lift may vary among the restrictions, or one coherent choice may survive all those restrictions but remain obstructed globally. In the homogeneous quadratic phase model of \cite{ScalarFrame}, both effects were visible on cyclic covers of a finite quotient skeleton. In particular binary tangent and external pencils at primes \(p\ge5\) have a coherent scalar on every cyclic cover but cannot separate globally for any scalar.
+
+We ask whether the latter phenomenon persists when all proper subgroups are tested, including increasingly large subgroups of elementary abelian quotients. It is not enough to exhibit an abstract essential cohomology class or a nonseparating prescribed bundle: a restriction must solve the whole separating problem in the restricted bundle, and the global problem must remain impossible after allowing every scalar choice.
+
+The answer is an exact rank boundary within this model. For every fixed odd prime and every elementary abelian rank at least three, we construct such a problem. Rank three uses fibers spanning graphs of different field-linear or conjugate-linear slopes; higher ranks use a quadratic incidence identity and an alternating-form variable to force each nonzero weight fiber into one hyperplane while ensuring that pairs of such fibers span the entire index space. A coherent scalar then separates on every proper cover. At rank two, a complete classification of simultaneous spanning levels of two quadratic forms, in \emph{arbitrary} index dimension, shows that this coherent failure exists at \(p\ge5\) but is impossible at \(p=3\).
+
+The classical ingredients include Schr\"odinger representations, quadratic phases, projective conics, finite-field sphere counts, and essential-cohomology products. We do not claim a new abstract essential ideal, a new phase construction, or a new classification of single quadratic forms. The configuration result concerns the exact choice of a single scalar, the actual cover problems and the impossibility of all global scalar repairs. The linear-algebra result concerns the span of a \emph{simultaneous level}, not the number of common zeros. For the latter problem there is extensive classical literature; compare in particular \cite[Section~2, equation~(1) and Theorems~2--3]{FY}, which uses the same basic evaluation-incidence count in studying pencil zeros.
+
+\section{The actual configuration model}\label{sec:model}
+
+Let \(p\) be an odd prime, \(U=\F_p^a\), \(a\ge2\), \(V=\C[U]\) and \(n=p^a\). We use the faithful Schr\"odinger matrix representation \(\rho:C\hookrightarrow\SU(n)\) of the extraspecial exponent-\(p\) group, generated by
+\[
+ M_\ell e_x=\zeta^{\ell(x)}e_x,\qquad
+ T_v e_x=e_{x+v},\qquad z=\zeta I,\qquad
+ \ell\in U^*,\ v,x\in U,\quad\zeta=\exp(2\pi i/p).
+\]
+These are determinant-one and their commutators obey \([M_\ell,T_v]=z^{\ell(v)}\). The joint one-dimensional clock eigenspaces and transitive translations give irreducibility. The normal forms \(z^hM_\ell T_v\) are distinct, so the group has order \(p^{2a+1}\), with center generated by \(z\). For every noncentral element the trace of each nonidentity power is zero (a nonzero shift has no diagonal and a nontrivial clock has zero character sum). Fourier inversion gives every \(p\)-th root as an eigenvalue with multiplicity \(n/p\); compare the classical character calculation in \cite[Section~2]{GreenMinh}.
+
+Let \(P\le\Sym^2 U^*\) be a linear space of homogeneous quadratic forms. Its additive group acts by the actual diagonal phase representation
+\[
+                 A(Q)e_x=\zeta^{Q(x)}e_x .
+\]
+All phases have determinant one since the sum of each square or mixed coordinate monomial over \(U\) is zero in \(\F_p\) for \(a\ge2\). Write \(B_Q(v,x)=Q(v+x)-Q(v)-Q(x)\). The phases commute with the clocks and the polarization identity gives
+\[
+                 A(Q)T_v A(Q)^{-1}=z^{-Q(v)}M_{B_Q(v,-)}T_v.
+\]
+The right-hand clock evaluates at \(x+v\), so its exponent is exactly \(Q(x+v)-Q(x)\). Thus these are actual normalizers of \(C\), not a projective action. Such quadratic phases are classical; see the trace-phase construction in \cite[Section~2, Theorem~2]{KR}.
+
+Form \(G=C\rtimes P\), with action by those automorphisms. The label set is one regular retained orbit \(\Lambda=C\), with \(C\) acting by left translations and \(P\) by automorphisms; the stabilizer of \(1_C\) is \(P\). The representation extending \(\rho\) by \(A\) is literal. As in \cite{IntegralCollision}, the transporter is the normalizer of the diagonal graph of \(\rho\) in \(G\times\SU(n)\) modulo that graph. Its kernel over \(P\) is the centralizer of \(\rho\), which is \(\mu_n\) by Schur's lemma. Its splitting by the actual extending representation gives
+\[
+                         E=\mu_n\times P .
+\]
+The strict configuration space, on identifying an assignment by its vector at \(1_C\), is \(V\setminus\bigcup_{1\ne c\in C}V^c\). Its minimum complex deletion codimension is \(d=n-n/p\). The central fixed origin is redundant. In particular each affine hyperplane \(B\subset U\) gives a minimum-codimension clock deletion
+\begin{equation}\label{eq:clock}
+               L_B=\operatorname{span}_{\C}\{e_x:x\in B\};
+\end{equation}
+if \(B=\{\ell(x)=h\}\), with \(\ell\ne0\), this is the fixed subspace of \(z^{-h}M_\ell\). These deletions are invariant under all diagonal phases and all scalars.
+
+Fix the one finite quotient base \(Y=EP^{(2d)}/P\) in a free bar CW model with finitely many cells in each degree. For \(K\le P\), let \(Y_K=EP^{(2d)}/K\to Y\) be the actual finite cover, the \(2d\)-skeleton of \(BK=EP/K\) in that model. Since \(2d\ge4\), \(\pi_1(Y_K)=K\). Restriction in degree \(2d\) from \(BK\) to \(Y_K\) is injective with either integral or mod-\(p\) coefficients, by the relative cellular cochain complex. The scalar lift classes over the fixed quotient map are exactly
+\[
+           H^1(Y_K;\mu_n)=\operatorname{Hom}(K,\mu_n)=K^* .
+\]
+The last identification uses the exponent \(p\). A scalar \(\beta\in K^*\) gives the actual determinant-one representation of \(C\rtimes K\) extending \(\rho\) by \(\zeta^{\beta(Q)}A(Q)\), since \(p\mid n\). No additional genuine classes exist over this fixed base map.
+
+The configuration notions are those of \cite[Sections~1--2]{IntegralCollision}: a genuine separator is a genuine equivariant determinant-one bundle and injective equivariant label assignment on the cover belonging to the quotient map. The ordinary problem uses the associated ordinary Borel pullback with its label assignments and prescribes the component of the completed restriction on \(BC\) represented by \(B\rho\). The ordinary problem allows arbitrary underlying ordinary bundles of this type. We carefully distinguish this from the ordinary separator in the evaluated bundle of a \emph{specified} genuine lift.
+
+\subsection{The affine-support calculation}
+
+Write \(W=P\) for the abstract acting vector space and \(f:U\to P^*\) for the homogeneous quadratic evaluation \(f(x)(Q)=Q(x)\). Conversely a quadratic map into \(W^*\) gives such a phase family whenever its image spans \(W^*\), since the dual family \(w\mapsto f(-)(w)\) is then injective. For a chosen global scalar \(\beta\in P^*\) use the desired weight \(c=-\beta\). Its fixed coordinate support on \(Y_K\) is
+\begin{equation}\label{eq:support}
+                     S_{K,c}=f^{-1}(c+K^\perp).
+\end{equation}
+Every such set is sign-symmetric, hence a nonempty one has its origin in its affine span, which then equals its linear span.
+
+\begin{lemma}[Affine support]\label{lem:support}
+A prescribed scalar lift on \(Y_K\) has separation in its evaluated ordinary bundle exactly when it has genuine separation, exactly when its fixed support spans \(U\). The positive case is realized by a constant equivariant injection. If any ordinary or genuine separator of the prescribed retained type exists on \(Y_K\), some one actual scalar has spanning support.
+\end{lemma}
+
+This is the affine-support calculation of \cite[Lemma~1]{ScalarFrame}. We recall the key proof and the ordinary comparison, since the distinction of underlying bundles matters throughout. If the fixed support spans \(U\), the corresponding complex coordinate span is not contained in any deleted clock subspace. A nonzero-shift fixed subspace fixes no coordinate vector and likewise cannot contain it. A finite union of proper complex subspaces cannot cover that fixed span, so it contains a vector with a free retained orbit. At the distinguished label this vector is fixed by \(K\); its \(C\)-translates supply a literal constant label injection in the twisted representation.
+
+If the support does not span, choose an affine hyperplane \(B\) containing it (arbitrary for an empty support). The quotient of \eqref{eq:clock} for this lift has only nontrivial characters on \(K\); its integral Euler class is the actual collision coordinate
+\begin{equation}\label{eq:euler}
+        e_{B,c}|_{BK}
+          = \prod_{x\notin B} c_1\big(\zeta^{(f(x)-c)|_K}\big)
+                              \in H^{2d}(BK;\Z).
+\end{equation}
+Here the expression inside \(c_1\) is the character of \(K\). The mod-\(p\) reductions of the first Chern classes are the nonzero linear forms in the polynomial degree-two part of the cohomology of \(BK\); see \cite[Section~1, equation~(1)]{AksuGreen}. Their product is nonzero since this subring is polynomial. It remains nonzero integrally on \(Y_K\).
+
+For the ordinary implication we use exactly \cite[Theorem~3 and Section~4.2]{IntegralCollision}. Any ordinary separator supplies a completed configuration lift over a single actual underlying lift to \(BE\), with the minimum-codimension Euler coordinates vanishing on actual stabilizer covers. For a prescribed evaluated genuine lift the underlying-bundle comparison preserves that chosen lift, so those same Euler coordinates must vanish for it. Integrally this necessity follows by the completed comparison with \(\Z_p\)-coefficients: the original Euler classes from finite \(p\)-groups are \(p\)-primary torsion and their pullbacks to a finite cover inject into cohomology with \(\Z_p\) on such torsion. For \eqref{eq:clock} the stabilizer is the entire diagonal transporter of the subgroup problem, so no extra cover or index multiplier occurs. Thus the nonzero integral class \eqref{eq:euler} excludes both specified-bundle separators. Any arbitrary ordinary bundle with a separator would similarly give one actual scalar killing these coordinates, hence some spanning support. We do not deduce an integral isomorphism of the original ordinary bundle with the evaluated bundle of that scalar. The case \(K=1\) is automatically positive. This proves the stated lemma.
+
+\subsection{Coherent restrictions and essential collision classes}
+
+In the remainder, coherent proper-cover compatibility means that one scalar on \(Y\) has separation in its restricted specified bundles on \emph{every} proper subgroup cover. It does not mean that different scalar choices may be made on different covers. By \eqref{eq:support} and Lemma~\ref{lem:support}, this is equivalent to
+\begin{equation}\label{eq:lines}
+             f^{-1}(c+\F_p h)\text{ spans }U
+                         \quad\text{for every }0\ne h\in P^*.
+\end{equation}
+Indeed every maximal proper subgroup has a line as its annihilator, and every proper subgroup's annihilator contains a nonzero line. Global separation, allowing arbitrary underlying bundles, instead means that at least one individual fiber \(f^{-1}(c')\) spans \(U\).
+
+\begin{lemma}[An integral obstruction for a coherent scalar]\label{lem:essential}
+Suppose that \eqref{eq:lines} holds for \(c\), but \(f^{-1}(c)\) fails to span. Choose a clock hyperplane \(B\) containing it. Then \(e_{B,c}\) from \eqref{eq:euler} on \(BP\) is an essential integral class, nonzero after reduction and on the finite \(Y\), and zero integrally on every actual proper subgroup cover. If no individual fiber spans then no scalar repairs global separation, even allowing arbitrary ordinary bundles.
+\end{lemma}
+
+\begin{proof}
+All factors in the product on \(BP\) are nonzero characters, so the reduction of their product is a nonzero polynomial. For every nonzero \(h\in P^*\), the spanning set \(f^{-1}(c+\F_p h)\) contains some \(x\notin B\). Thus \(f(x)-c\) is a nonzero element of \(\F_p h\). Every projective character direction occurs among the factors. Given any proper \(K\), a direction in \(K^\perp\) therefore supplies a factor restricting to the trivial character, so its integral product vanishes on \(BK\) and on \(Y_K\). The skeleton injectivity preserves nonzero of the original class both integrally and modulo \(p\). The last assertion is the arbitrary-bundle part of Lemma~\ref{lem:support}.
+\end{proof}
+
+The abstract essential-cohomology product here is classical: the reduction is divisible by the Dickson determinant, the product of all projective linear forms in the degree-two character variables, as in \cite[Section~2, Lemma~2.1]{AksuGreen}. The scalar coherence, actual quotient Euler realization, and exclusion of a \emph{different} global scalar are the additional geometry.
+
+\section{Classification of simultaneous levels for two forms}\label{sec:classification}
+
+We first prove the following purely linear-algebra result, valid independently of the configuration setting.
+
+\begin{theorem}[The two-form spanning-level classification]\label{thm:pencil}
+Let \(P=\langle Q_1,Q_2\rangle\) be a two-dimensional space of homogeneous quadratic forms on any \(\F_p\)-space \(U\), for any odd prime \(p\). Write \(R=\rad(Q_1)\cap\rad(Q_2)\) and \(U_{\rm eff}=U/R\). There is no affinely spanning simultaneous level on \(U\) if and only if \(\dim U_{\rm eff}=2\) and the descended pencil is tangent or external to the binary rank-one conic. In particular every pencil with \(\dim U_{\rm eff}\ge3\) has a spanning simultaneous level.
+\end{theorem}
+
+The term pencil always means a two-dimensional linear subspace of forms; its projective line is a line in the space of projective quadratic forms. We prove first a ternary assertion over all odd prime fields, then use it to deal with arbitrary rank.
+
+\subsection{Ternary forms and projective level colors}\label{sec:ternary}
+
+\begin{lemma}\label{lem:ternary}
+For any two homogeneous quadratic forms on a three-dimensional \(\F_p\)-space, one nondegenerate, there exists an affinely spanning simultaneous level, at every odd prime. The forms need not be independent on this three-space.
+\end{lemma}
+
+\begin{proof}
+For a nondegenerate \(Q_1\), its projective zero locus is a smooth conic with \(p+1\) points, any three noncollinear. Recall the elementary proof of these classical facts (see also \cite[pp.~1--3]{Elkies}). Diagonalization and the binary square-set argument give a nonzero isotropic vector (to solve \(a x^2+b y^2=-c\), the two respective sets of possible terms each have \((p+1)/2\) elements and meet). Splitting off a hyperbolic pair yields a form \(xy-\lambda z^2\) with \(\lambda\ne0\). Its points with \(x=1\) and the one point with \(x=0\) give \(p+1\). No two-dimensional subspace can be totally isotropic for this nondegenerate ternary form, so restriction to a projective line is a nonzero quadratic having at most two projective zeros.
+
+On that conic the value of the complementary form has three well-defined projective colors: zero, nonzero square, or nonsquare. Changing a representative multiplies its value by a square. Three noncollinear points of one color thus give three independent vectors on a common simultaneous level: in a nonzero color rescale each representative to a common value in that square class. This observation applies to any pencil direction used as the first form. If \(Q_2\) is proportional to \(Q_1\), the conic itself already gives such a triple at zero, so when using the pencil directions we may assume independence.
+
+\emph{Primes \(p\ge7\).} Either the conic has at least three common-zero points, giving the desired independent triple, or at least \(p-1\ge6\) remaining points are divided between the two nonzero colors. Some nonzero color has at least three, proving the assertion.
+
+\emph{The prime \(p=5\).} Suppose there is no spanning simultaneous level. The nondegenerate conic has six points, at most two of each of the three colors. Hence the base locus (the projective common zeros of the pencil) has exactly two points. Each non-base point of the projective plane belongs to the zero locus of exactly one of the six projective pencil directions, the kernel of its nonzero evaluation functional on the two-form space. We use the elementary pencil-incidence count, familiar in common-zero calculations; see \cite[Section~2, equation~(1)]{FY}. 
+
+A rank-three member has a six-point zero locus, and a rank-one member also has six (a line). Rank-two split gives eleven points (two distinct lines); rank-two anisotropic has only one (its projectivized radical) and is impossible because every member contains the two base points. Thus each member contains either four or nine non-base points. There are \(31-2=29\) such points in the plane, so if \(s\) members are split rank two,
+\[
+                              29=6\cdot4+5s.
+\]
+Consequently exactly one member is a split line pair \(L_1\cup L_2\); let \(O=L_1\cap L_2\).
+
+Choose a complementary form \(Q\) to this split member. There are precisely nine non-base points on the pair, all colored by the nonzero square classes of \(Q\). Under the nonspanning assumption each color is contained in some projective line, since three noncollinear points of one color can be rescaled to equal joint values. A line different from \(L_1,L_2\) meets their union in at most two points; any projective line contains at most six. If either color had such a containing line, at most \(2+6=8\) non-base points would be covered, impossible. The two containing lines must therefore be \(L_1,L_2\) themselves, and distinct since nine points cannot lie on one line. In particular on each \(L_i\setminus\{O\}\) all non-base points have that line's one color, and these colors are opposite.
+
+Restrict \(Q\) to \(L_i\), a binary quadratic form. It is not identically zero (there are only two base points). If nondegenerate split, its four nonzero-colored projective points divide two and two between square classes, by the form \(xy\). If anisotropic, all six projective points divide three and three: the norm has six vectors over each nonzero value, each square class contains two values and each projective point has four representatives. Multiplication of the form by a nonsquare interchanges the classes without changing these counts. In either rank-two case, deleting the single point \(O\) cannot remove a whole color. Thus both restrictions have rank one, each with exactly one projective zero and just one nonzero color.
+
+If \(O\) is a base point, it is then the unique zero on both lines, so the split member contains only one base point, contradiction. If \(O\) is not a base point, its nonzero \(Q\)-value determines the same square class for both rank-one restrictions, contradicting the opposite colors required away from \(O\). This completes the prime-five case.
+
+\emph{The prime \(p=3\).} The four-point smooth conic needs an additional argument, for which we give the full mixed-coefficient incidence proof. Up to an overall nonzero scalar and coordinate changes, take
+\[
+   Q_1=x^2+y^2+z^2,\qquad
+   Q_2=A x^2+B y^2+C z^2+Dxy+Exz+Fyz .
+\]
+Indeed diagonalization gives coefficients \(\pm1\), and one may flip pairs of signs using \((x+y)^2+(x-y)^2=-(x^2+y^2)\) after choosing the overall sign. The four projective zero vectors of \(Q_1\) are \((1,\pm1,\pm1)\), any three independent. Its one level consists of the three axes projectively, and its two level of the three pairs \((1,\pm1,0),(1,0,\pm1),(0,1,\pm1)\). Both signs of each vector have the same values. Up to coordinate permutations, distinguish the number of nonzero mixed coefficients in \(Q_2\).
+\begin{itemize}
+\item If there is none, all four conic vectors have the common second value \(A+B+C\).
+\item If just \(D\ne0\), the \(xz\) pair has value \(A+C\) and the \(yz\) pair \(B+C\). If these values are equal their union spans. Otherwise one of the two distinct \(xy\) values \(A+B\pm D\) coincides with one of them (there are only three possible values). The matching \(xy\) vector and the corresponding pair span the three-space.
+\item If exactly \(D,E\ne0\), the \(yz\) pair has value \(B+C\). If it occurs among either \(A+B\pm D\) or \(A+C\pm E\), the matching vector and this pair span. Otherwise the unique omitted values force \(B+C=A+B=A+C\), so \(A=B=C\). The three axes then lie on one simultaneous level.
+\item If all three mixed coefficients are nonzero, negate \(Q_2\) if needed so \(DEF=1\), and change coordinate signs to make \(D=E=F=1\). On the four conic vectors the mixed values \(y+z+yz\) are \(0,-1,-1,-1\). The three coinciding points span.
+\end{itemize}
+These four structural cases show the desired incidence without enumeration of pencils. Sign symmetry makes the spanning levels affinely spanning in every case.
+\end{proof}
+
+\subsection{Lifting the incidence to arbitrary dimensions}
+
+\begin{lemma}\label{lem:higher}
+If some direction of a two-dimensional pencil has rank at least three, some simultaneous level spans all of \(U\).
+\end{lemma}
+\begin{proof}
+Choose this direction as \(Q_1\). If no simultaneous level spans \(U\), choose a proper linear hyperplane \(H_c\) containing each joint fiber, indexed by the \(p^2\) possible weights \(c\). This is possible by sign symmetry (and use arbitrary hyperplanes for empty fibers).
+
+Take an ordered triple of independent uniform random variables in \(U\), not conditioned to be linearly independent. The probability that all its vectors lie in at least one \(H_c\) is at most \(p^2p^{-3}=1/p\). We show that its \(Q_1\)-Gram matrix is invertible with probability strictly greater than \(1/p\). There will then be a triple spanning a three-space \(T\) on which \(Q_1\) is nondegenerate, but with \(T\not\subset H_c\) for every \(c\). Each restricted joint fiber on \(T\) would be contained in the proper subspace \(T\cap H_c\), contrary to Lemma~\ref{lem:ternary}. For the probability calculation project to the nondegenerate quotient of \(Q_1\), of rank \(r\ge3\). The three random variables remain independent uniform there and give the same Gram matrix. Use the bilinear form with diagonal \(Q_1(v)\), i.e.\ half the polar form.
+
+For \(p\ge5\) a nonzero quadratic form has zero probability at most \(2/p\): in a basis with a nonzero square coefficient, fixing the other coordinates leaves a univariate polynomial with at most two roots. Require the first vector to be nonisotropic. Its orthogonal complement is nondegenerate and the projection of the independent second vector to it is uniform. Require that projection nonisotropic. On success the two vectors span a nondegenerate plane. Project the independent third vector to its nondegenerate perpendicular (still of positive dimension) and again require a nonisotropic projection. The conditional probability at each step is at least \(1-2/p\). Thus the probability of an invertible Gram matrix is at least
+\[
+                         (1-2/p)^3>1/p ,
+\]
+since at \(p=5\) the two sides are \(27/125\) and \(1/5\), and the left bound increases while \(1/p\) decreases. Orthogonalization of the three accepted vectors verifies Gram invertibility.
+
+For \(p=3\) we give a separate count. The classical sphere formulas over \(\F_3\) for a nondegenerate form of dimension \(j\) give \(3^{j-1}\pm3^{(j-1)/2}\) vectors of a specified nonzero value for odd \(j\), and \(3^{j-1}\pm3^{j/2-1}\) for even \(j\); the four-dimensional zero count is \(27\pm6\). See \cite[Section~8, Examples~5--7, pp.~15--16]{Casselman}. Thus the probability of any specified nonzero value is at least \(8/27\) in dimension \(j\ge4\), and \(2/9\) for \(j=3\).
+
+When \(r=3\), any ordered basis gives a nondegenerate Gram matrix, with probability \(11232/3^9>1/3\), because \(|GL_3(\F_3)|=26\cdot24\cdot18=11232\). When \(r=4\), there are at least \((81-33)/2=24\) nonisotropic lines, each with a distinct nondegenerate three-dimensional perpendicular. Their ordered bases give probability at least \(24\cdot11232/3^{12}>1/3\).
+
+For \(r\ge5\), the invertible symmetric three-by-three matrices have two congruence classes represented by \(I,-I\), by the ternary diagonal normalization above. Each class has size \(11232/48=234\): the orthogonal group of \(I\) has order \(6\cdot4\cdot2=48\), by choosing successively an orthogonal norm-one basis in dimensions three, two and one (the first choices are the six signed axes). The orthogonal group of \(-I\) is the same. The probability of a particular Gram matrix in a class equals that of its diagonal representative, since invertible recombination of the ordered triple is a bijection of all tuples.
+
+For either representative \(\pm I\), select the perpendicular vectors in succession with the indicated nonzero norms. The numbers of choices are bounded below by \(3^r(8/27)\), \(3^{r-1}(8/27)\), and \(3^{r-2}(2/9)\). At each step the perpendicular is nondegenerate, and the bound used is uniform for its dimension. Dividing their product by \(3^{3r}\) and summing over the \(468\) invertible matrices gives the probability bound
+\[
+             \frac{468}{27}\left(\frac8{27}\right)^2\frac29
+                    =\frac{59904}{177147}>\frac13 .
+\]
+This is the required strict inequality also at \(p=3\). Consequently a suitable three-space \(T\) exists in all cases, and the contradiction to Lemma~\ref{lem:ternary} proves the claim.
+\end{proof}
+
+\subsection{The remaining low-rank pencils}
+
+We now complete Theorem~\ref{thm:pencil}. Suppose all fibers are nonspanning, so Lemma~\ref{lem:higher} implies that every nonzero pencil direction has rank at most two. Let
+\[
+           S_i=(\rad Q_i)^\perp\le U^*,\quad
+           S=S_1+S_2=R^\perp .
+\]
+These are the supporting covector spaces of the forms and their sum is the dual of the common-radical quotient. A fiber spans on \(U\) if and only if its descended fiber spans on \(U/R\), as is immediate by taking a linear splitting.
+
+If a pencil direction has rank one, choose it as \(Q_1\). If \(Q_2\) has rank two and \(S_1\not\subset S_2\), the supporting coordinates of the two forms are independent, so their sum has rank three, impossible. If both ranks are one, independence also gives \(\dim S=2\). Thus in this case \(\dim S=2\).
+
+Otherwise the forms both have rank two. Disjoint supporting planes would give a rank-four sum, while coincident planes give \(\dim S=2\). The remaining case is a shared line and combined dimension three. In suitable independent linear coordinates on that quotient write
+\[
+           Q_1=A x^2+Bxy+C y^2,\qquad
+           Q_2=D x^2+Exz+F z^2 .
+\]
+The binary determinants \(\Delta_1=AC-B^2/4\) and \(\Delta_2=DF-E^2/4\) are nonzero. Expanding the symmetric coefficient matrix determinant gives
+\[
+                 \det(Q_1+tQ_2)=tF\Delta_1+t^2C\Delta_2 .
+\]
+Since both \(t=1,-1\) give rank at most two, \(F=C=0\). Thus \(B,E\ne0\) by nondegeneracy and in the independent coordinates \(x,y'=Ax+By,z'=Dx+Ez\) the pair is \(xy',xz'\). Its common zero fiber contains the plane \(x=0\) and the line \(y'=z'=0\), which together span the three-dimensional effective quotient. This contradicts the nonspanning assumption.
+
+It follows that a globally negative pencil must have \(\dim U_{\rm eff}=2\). On a binary quotient the rank-one directions of a pencil are the intersections of its projective line with the rank-one conic. We recall why global spanning is exactly the secant case \cite[Theorem~4 and Corollary~5]{ScalarFrame}. Write \({\cal K}=P^\perp\le\Sym^2 U_{\rm eff}\), now a line. A sign-symmetric homogeneous joint level spans the binary space precisely when it contains a basis, say \(u,v\). Then the actual square difference \(uu^{\mathsf T}-vv^{\mathsf T}\) belongs to \({\cal K}\). Conversely, the containment gives a common value on \(u,v,-u,-v\), a spanning fiber. A difference of two independent normalized squares is a split nondegenerate tensor. Every line generated by a split binary tensor contains one such difference, by diagonalization up to scalar. The binary annihilator line is split precisely when the pencil meets the rank-one conic in two distinct rational points, since a rank-one form \(\ell^2\) lies in the pencil exactly when its annihilator tensor evaluates to zero on \(\ell\otimes\ell\). Thus the binary secant is positive and the tangent and external pencils negative. Passing back through the common radical proves Theorem~\ref{thm:pencil}.
+
+\section{The exact rank-two scalar boundary}\label{sec:ranktwo}
+
+Every individual cyclic direction of a homogeneous quadratic phase family has a spanning level. We use the following known level tests from \cite[Lemma~2]{ScalarFrame}, recalling their elementary basis:
+\begin{center}
+\begin{tabular}{ll}
+Nondegenerate part of the form \(Q\) & Spanning levels \(s\)\\ \hline
+rank one, \(Q=h\ell^2\) & \(s/h\) a nonzero square\\
+rank two, split, \(p=3\) & \(s=0\)\\
+rank two, split, \(p\ge5\) & all \(s\)\\
+rank two, anisotropic & \(s\ne0\)\\
+rank at least three & all \(s\)
+\end{tabular}
+\end{center}
+Radical coordinates are free. For rank one, a nonzero square level is two distinct parallel hyperplanes. For split rank two, the zero level of \(xy\) spans both axes; a nonzero level has \(p-1\) points and cannot be contained in an affine line at \(p\ge5\), since the product of its coordinate functions would have to be identically nonzero on a line. For \(p=3\) it has only two points. An anisotropic norm level of a nonzero value has \(p+1\) points, too many for one affine line. For rank at least three, diagonalize and set any chosen coordinate equal to one, solve any level using two remaining diagonal coordinates (the binary square sets intersect), and change that chosen coordinate to minus one. The difference is twice the chosen basis vector, hence all basis directions are in the affine span.
+
+For a two-dimensional phase family in any index dimension, Theorem~\ref{thm:pencil} already implies global separation when the effective dimension is at least three, and when the binary quotient is secant. In the other two binary normal forms take
+\[
+\begin{split}
+     \text{tangent:}\quad &Q_1=x^2,\quad Q_2=xy,\\
+     \text{external:}\quad &Q_1=\delta x^2+y^2,\quad Q_2=xy,
+                      \qquad \delta\text{ nonsquare}.
+\end{split}
+\]
+Their annihilator lines have rank one and anisotropic rank two, respectively, so no global fiber spans. At \(p=3\) the tangent case requires desired weight \(1\) on \(Q_1=x^2\), but zero on the split \(Q_2\) and \(Q_1+Q_2\), by the above level tests. No one character meets these requirements. In the external case at three, take \(\delta=-1\); \(Q_1\) and \(Q_2\) are split, while \(Q_1\pm Q_2\) are anisotropic. The desired weight must vanish on the basis and be nonzero on the other two directions, again impossible. Radical pullback does not change these tests.
+
+At \(p\ge5\) both negative binary pencils have the common desired weight \(c\) given by
+\[
+                         c(Q_1)=1,\qquad c(Q_2)=0.
+\]
+In the tangent case the rank-one line passes its square test and all other lines are split, with all values allowed. In the external case every direction has rank two, and the only line where \(c\) is zero is the split \(Q_2\)-line; thus every anisotropic direction has a nonzero level. In both cases every cyclic level spans for this one scalar \(\beta=-c\). Because \(\dim P=2\), the cyclic subgroups are all nontrivial proper subgroups. Thus these are already coherent proper-cover failures, with no global repair by any other scalar. For instance in the tangent case the full support is \((\pm1,0)\), so choose the clock hyperplane \(y=0\) (and its inverse image if a common radical is present). Lemma~\ref{lem:essential} supplies the actual nonzero essential integral Euler class. The external support \((0,\pm1)\) gives the analogous choice \(x=0\). These are exactly the binary examples of \cite[Theorems~6--7]{ScalarFrame}, now classified against all higher index dimensions by Theorem~\ref{thm:pencil}.
+
+At rank two the resulting existence regimes are as follows.
+\begin{center}
+\begin{tabular}{lccc}
+ & Global at & \multicolumn{2}{c}{Common cyclic (all proper covers)}\\
+ Effective pencil & all odd \(p\) & \(p=3\)& \(p\ge5\)\\ \hline
+ effective dimension \(\ge3\)& yes & yes & yes\\
+ binary, secant & yes & yes & yes\\
+ binary, tangent or external & no & no & yes
+\end{tabular}
+\end{center}
+Separate cyclic solvability always holds. In particular common cyclic compatibility and global solvability are equivalent as \emph{existence} assertions at \(p=3\), irrespective of index dimension.
+
+For clarity, even in a globally positive pencil at that prime, a particular common scalar need not be a global separator. On \(U=\F_3^3\) take \(Q_1=x^2+y^2+z^2\), \(Q_2=y^2-xy-xz\). The symmetric coefficient matrices of \(Q_2,Q_2+Q_1,Q_2-Q_1\) have determinants \(2,2,1\) respectively, so every direction has rank three. The desired weight \((0,0)\) passes every cyclic test, yet its simultaneous zero level is just \(\{0,\pm(1,-1,-1)\}\), not spanning. The desired weight \((2,1)\) instead contains the independent vectors \((1,0,-1),(0,1,1),(0,1,-1)\) and hence gives global separation. Thus the rank-two nonexistence boundary does not assert injectivity of the prescribed-scalar test.
+
+\section{A rank-three field-product construction}\label{sec:rankthree}
+
+There is a simple coherent proper-cover failure of rank three at every odd prime. Let \(X=\F_{p^2}\), take the four-dimensional index space \(U=X\oplus X\) over \(\F_p\), and set \(W^*=\F_p\oplus X\). With \(\bar x=x^p\) and \(N(x)=x\bar x\) define the homogeneous quadratic map
+\begin{equation}\label{eq:fieldmap}
+                         f(x,y)=(N(x),xy).
+\end{equation}
+This gives a rank-three phase family \(P=W\): the image contains every \((r,z)\) with \(r\ne0\), since the norm is onto and one may choose \(y=z/x\). These values span \(W^*\), proving injectivity of the dual phase family. Thus all the literal normalizations of Section~\ref{sec:model} hold.
+
+For \(r\ne0\) its weight fiber is
+\[
+                     f^{-1}(r,z)=\{(x,(z/r)\bar x):N(x)=r\}.
+\]
+Each nonzero norm level has \(p+1\) points and spans \(X\) over \(\F_p\), so the fiber spans exactly the two-dimensional graph
+\[
+                    H_{z/r}=\{(x,(z/r)\bar x):x\in X\}.
+\]
+Distinct slopes give graphs intersecting only in zero: equality would imply \((z/r-z'/r')\bar x=0\). Their sum is \(U\). For \(r=0\) the norm forces \(x=0\), so the fiber is empty if \(z\ne0\), and is the vertical subspace if \(z=0\). Thus every global fiber is nonspanning.
+
+Choose the desired weight \(c=(1,0)\). Given any nonzero direction \((s,z)\in W^*\), if \(z\ne0\) choose \(\lambda\in\F_p^\times\) with \(1+\lambda s\ne0\), possible for every odd prime. The fibers over \(c\) and \(c+\lambda(s,z)\) span distinct graphs, hence together span all of \(U\). If \(z=0\) the line through \(c\) contains zero, and the two relevant fibers span the horizontal and vertical subspaces. By sign symmetry each affine-line inverse image thus spans. Condition~\eqref{eq:lines} follows.
+
+\begin{theorem}\label{thm:rankthree}
+For every odd prime there is a rank-three elementary abelian quotient in the actual homogeneous phase setting with one scalar whose restrictions give constant equivariant separators on all proper subgroup covers, but with no ordinary or genuine global separator of the prescribed type, allowing arbitrary underlying bundles. In the coherent scalar lift there is an essential integral collision Euler class nonzero on the finite base.
+\end{theorem}
+\begin{proof}
+Use \eqref{eq:fieldmap} and the actual finite \(Y\) of Section~\ref{sec:model}; the phase family has rank three by the image-span argument. Equation~\eqref{eq:lines} and the affine-support lemma give all proper-cover constants for the one chosen scalar. No global weight fiber spans, so Lemma~\ref{lem:support} excludes every global scalar and any ordinary or genuine bundle of the prescribed type. For the essential actual obstruction choose any clock hyperplane containing the horizontal subspace, for instance \(B=\{\ell(y)=0\}\) for some nonzero linear functional on \(X\); the full fiber at \(c\) is contained there. Lemma~\ref{lem:essential} gives the nonzero integral class and its zero restrictions to all actual proper covers.
+\end{proof}
+
+\subsection{Why a larger norm-value field does not give the coherent higher-rank family}
+
+One might try in \eqref{eq:fieldmap} to use \(X=\F_{p^{2k}}\), \(k>1\), with norm to \(\F_{p^k}\), giving a \(3k\)-dimensional output over \(\F_p\). This does not preserve common proper-cover compatibility. For any desired \(c=(r,z)\) with \(r\ne0\), choose \(s/r\notin\F_p\) in the larger norm-value field and the direction \(h=(s,(z/r)s)\). Every point on the affine \(\F_p\)-line \(c+\F_p h\) has nonzero first coordinate and the very same graph slope \(z/r\). The inverse image lies in a single proper graph. If the first coordinate of \(c\) is zero, any nonzero direction with first coordinate zero has all nonempty fibers lying in the vertical subspace. Thus \eqref{eq:lines} fails for every scalar of this enlarged model. The relevant annihilators are the actual \(\F_p\)-lines, not lines over the norm-value field. For arbitrary higher ranks we need a different construction.
+
+\section{An alternating-tensor construction in arbitrary rank}\label{sec:alternating}
+
+Fix \(b\ge4\), every odd prime \(p\), and take a space \(X\) over \(\F_p\) of dimension \(m=b-1\ge3\), with coordinates \(x_1,\ldots,x_m\). Choose a nonsquare \(\delta\) and define
+\[
+             q(x)=x_1^2-\delta x_2^2,\qquad
+             D(x)(y)=x_1y_1-\delta x_2y_2 .
+\]
+The map \(D:X\to X^*\) is symmetric with \(D(x)(x)=q(x)\), and \(q\) has an anisotropic binary summand. Set
+\[
+       W=\F_p\oplus X,\qquad U=W\oplus\bigwedge\nolimits^2 X^* .
+\]
+We use alternating bilinear forms \(\omega\in\bigwedge^2X^*\), with contraction \((\iota_x\omega)(y)=\omega(x,y)\). Define the homogeneous quadratic map
+\begin{equation}\label{eq:altmap}
+        f(t,x,\omega)=\big(q(x),-tD(x)+\iota_x\omega\big)
+                                \in W^*=\F_p\oplus X^* .
+\end{equation}
+This time every nonzero weight fiber is forced into a hyperplane by the elementary linear syzygy
+\begin{equation}\label{eq:syzygy}
+        f(t,x,\omega)(t,x)=tq(x)-tD(x)(x)+\omega(x,x)=0.
+\end{equation}
+For \(c=(r,\ell)\ne0\), write
+\[
+                    H_c=\{(t,x,\omega):rt+\ell(x)=0\}.
+\]
+Since the projection \(U\to W\) is onto, \(H_c\) is a proper linear hyperplane. The zero fiber is also nonspanning: \(q(x)=0\) forces \(x_1=x_2=0\). But it contains every \((t,0,\omega)\), a useful supply of directions outside some of these hyperplanes. No individual weight fiber can span \(U\). To prove coherent proper-cover solvability we need more than this containment: we need actual hyperplane spans for a suitable collection of weights.
+
+\begin{lemma}[Hyperplane-spanning fibers]\label{lem:hyper}
+If \(c=(r,\ell)\in W^*\) has \(r\ne0\), then \(f^{-1}(c)\) spans exactly \(H_c\). Consequently the image of \(f\) spans \(W^*\), and dual evaluation gives an injective homogeneous quadratic phase family of dimension \(b\).
+\end{lemma}
+
+\begin{proof}
+The \(q(x)=r\) level spans \(X\): a nonzero norm level on the anisotropic two-dimensional summand has \(p+1\) points, and the radical coordinates are arbitrary. It is sign-symmetric.
+
+For any such \(x\ne0\), set \(t=-\ell(x)/r\) and \(\eta=\ell+tD(x)\). Then \(\eta(x)=0\). Choose \(\alpha\in X^*\) with \(\alpha(x)=1\) and put \(\omega=\alpha\wedge\eta\). The contraction \(\iota_x\omega=\eta\) proves directly that \(f(t,x,\omega)=c\). Varying \(x\) thus makes the projection of the fiber span onto \(W\) equal the desired hyperplane \(rt+\ell(x)=0\) there.
+
+For every such \(x\), two choices of alternating form in the fiber can differ by any form in the entire space
+\[
+                       Z_x=\{\omega_0:\iota_x\omega_0=0\}.
+\]
+Consequently the span of the actual fiber contains the \(\omega\)-directions in \(\sum_{q(x)=r}Z_x\). Choose three linearly independent vectors on the \(q(x)=r\) level and extend them to a basis of \(X\). In the associated dual exterior basis, every two-fold exterior product omits at least one of the first three indices; thus it belongs to \(Z_x\) for that basis vector. The three corresponding \(Z_x\) already span all of \(\bigwedge^2X^*\). Together with the computed projection this shows the fiber span equals \(H_c\), by \eqref{eq:syzygy}.
+
+The construction gives every desired weight with nonzero first coordinate, hence the image spans \(W^*\). Therefore no nonzero linear coefficient functional on this image can be identically zero, proving the claimed injective phase family.
+\end{proof}
+
+The linear syzygy and its exterior-algebra proof are elementary. Their role is to force each full weight into a proper hyperplane, while providing enough vectors over that weight to make the obstruction disappear along an affine line of desired weights.
+
+\begin{lemma}[Spanning on every line through a weight]\label{lem:line}
+Fix any \(c=(r,\ell)\) with \(r\ne0\). For every \(0\ne h=(s,k)\in W^*\), the inverse image \(f^{-1}(c+\F_p h)\) affinely spans \(U\).
+\end{lemma}
+\begin{proof}
+If \(h\notin\F_pc\), choose a nonzero \(\lambda\in\F_p\) for which \(r+\lambda s\ne0\); at most one nonzero \(\lambda\) is excluded. The two weights \(c,c+\lambda h\) have nonzero first coordinate and are projectively distinct. By Lemma~\ref{lem:hyper} their fibers span their two distinct hyperplanes in \(U\), whose sum is \(U\). If \(h\in\F_pc\), the line includes \(c\) and zero. The first fiber spans \(H_c\), whereas the zero fiber contains \((1,0,0)\notin H_c\). Thus the union in either case spans \(U\). It is sign-symmetric, so affine spanning follows.
+\end{proof}
+
+\begin{theorem}\label{thm:arbitrary}
+For every odd prime and every \(b\ge4\), the actual homogeneous phase construction \eqref{eq:altmap} has the following properties on one finite quotient base \(Y\) with \(P\cong(\Z/p)^b\):
+\begin{enumerate}
+\item for one actual scalar lift, its restricted specified bundle has constant equivariant injections on every proper subgroup cover;
+\item there is no global ordinary or genuine separator of the prescribed retained type, allowing arbitrary underlying bundles and all scalar lifts;
+\item in the coherent lift in (1) an actual integral minimum-codimension collision Euler coordinate is nonzero modulo \(p\) on \(Y\), but its restrictions to every proper cover vanish integrally.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+The index dimension is \(a=b+\binom{b-1}{2}\), so the setting of Section~\ref{sec:model} applies with the actual phase family of Lemma~\ref{lem:hyper}. Fix \(c=(1,0)\), so the scalar is \(\beta=-c\). Lemma~\ref{lem:line} gives \eqref{eq:lines}, and hence actual constant configurations for all proper covers by Lemma~\ref{lem:support}. No simultaneous full fiber spans by \eqref{eq:syzygy} and the anisotropic zero-fiber property, so the global negative holds by the arbitrary-bundle part of Lemma~\ref{lem:support}.
+
+The chosen full fiber is contained in \(B=\{(t,x,\omega):t=0\}\), an actual clock hyperplane. Its quotient Euler class on \(BP\) is
+\begin{equation}\label{eq:altEuler}
+     e_{B,c}=\prod_{\substack{u=(t,x,\omega)\in U\\t\ne0}}
+                          c_1\big(\zeta^{f(u)-c}\big).
+\end{equation}
+Every factor is nonzero. By the line-spanning lemma each projective character direction \(h\) has a point outside \(B\) with \(f(u)-c\in\F_p h\), necessarily nonzero. The essential integral Euler criterion of Lemma~\ref{lem:essential} proves (3), including its actual finite-skeleton and cover assertions. This proof uses the existing integral ordinary necessity with the whole scalar torsor, not an assumption of integral promotion of ordinary bundles.
+\end{proof}
+
+\section{A fixed-lift norm obstruction that is repairable}\label{sec:norm}
+
+There is a different norm model illustrating why the failure of \emph{all} global scalars is substantive. Fix any \(b\ge1\) and let \(q_0=p^b\), \(U=\F_{q_0^2}\) over \(\F_p\), \(P^*=\F_{q_0}\), and
+\[
+                         f(u)=u^{q_0+1}.
+\]
+Via the finite-field trace pairing the phases are \(Q_w(u)=\tr_{\F_{q_0}/\F_p}(w f(u))\). The norm is a homogeneous quadratic map over \(\F_p\), is onto, and gives an injective family by dual evaluation. Every nonzero norm fiber spans \(U\) over \(\F_p\). Indeed it is a coset of the unit-norm multiplicative group, which has a generator of order \(q_0+1\); no proper subfield of \(\F_{p^{2b}}\) contains it, since the degree of a proper subfield is a proper divisor of \(2b\), hence at most \(b\). Its multiplicative group would have order at most \(q_0-1\). Thus the generator generates the whole field, so its powers span it over \(\F_p\); multiplying by any representative of a norm fiber preserves spanning.
+
+For scalar zero the full support is only the origin. Each proper subgroup's annihilator contains a nonzero value, however, so the support on the actual cover includes a spanning norm fiber. Lemma~\ref{lem:essential} gives a nonzero essential integral obstruction for this fixed lift, zero on all proper covers. But \emph{any nonzero desired global weight} is a spanning fiber, and therefore another scalar genuinely repairs the global problem. This is not a counterexample to global existence allowing arbitrary underlying bundles. It differs from the graph and alternating-tensor constructions, which rule out every scalar. We include it to separate the fixed-lift obstruction from the stronger existence obstruction.
+
+\section{The rank boundary and scope}
+
+Combining Sections~\ref{sec:ranktwo}, \ref{sec:rankthree}, and \ref{sec:alternating} gives the precise boundary promised in the introduction.
+
+\begin{corollary}[Coherent proper-cover failure]\label{cor:rank}
+Within the homogeneous quadratic phase model with the prescribed faithful irreducible extraspecial retained type and one regular orbit, let \(b=\dim P\ge2\). There exists an actual finite-base problem in which a single scalar affords separation on all proper subgroup covers in their restricted specified bundles, but no global scalar and no ordinary or genuine bundle of the prescribed type affords separation, if and only if
+\[
+                         b\ge3
+                   \quad\text{or}\quad (b=2\ \text{and}\ p\ge5).
+\]
+In all the positive cases one can choose the common scalar's actual collision Euler coordinate to be a nonzero essential integral class, remaining nonzero modulo \(p\) on the finite base and vanishing integrally on every proper cover.
+\end{corollary}
+
+The proof also identifies the precise two-form geometry for any index dimension. The only globally negative pencils are binary tangent and external pencils after quotienting by the common radical. At three the very same pencil classification implies that common cyclic compatibility of \emph{some} scalar forces global solvability, not that the same scalar works globally. For every higher quotient rank the graph or alternating-tensor examples defeat all scalar repairs despite a coherent family of actual proper-cover solutions. These are statements on actual covers of one finite quotient skeleton for each family, not an inference from unrelated subgroup bases or unchanged homotopy classes after completion.
+
+The classical conic and zero-count theory, phase normalization, and essential-cohomology polynomials have been attributed. The new claims here are their simultaneous spanning-level classification and the rank-unbounded configuration constructions with the scalar quantifiers stated above. We do not claim a minimal representation rank among arbitrary retained types or extend the classification to nonhomogeneous monodromy, reducible types, nonfree labels, or unrelated configuration targets. No priority claim for an abstract essential ideal is made.
+
+\begin{thebibliography}{99}
+\bibitem{IntegralCollision}
+\emph{Integral collision obstructions and scalar choices in retained configurations}.
+AI-generated companion manuscript, January 1, 2027.
+\href{https://github.com/JA20261201/MATH/blob/ee36fefd4da6e852cd26081e62fdaeb2df7efa33/publications/2027-01-01/geometry/IntegralCollisionSeparation.pdf}{Fixed archived version}, Theorem~3 and Sections~2, 4.2.
+
+\bibitem{ScalarFrame}
+\emph{Cyclic scalar compatibility and Veronese frames in retained configurations}.
+AI-generated companion manuscript, January 1, 2027.
+\href{https://github.com/JA20261201/MATH/blob/5d63718db6fe61476590832f80a202fec6ef6e86/publications/2027-01-01/geometry/CyclicScalarFrameSeparation.pdf}{Fixed archived version},
+Lemmas~1--2, Theorem~4, Corollary~5 and Theorems~6--7.
+
+\bibitem{AksuGreen}
+F.~Altunbulak Aksu and D.~J.~Green,
+Essential cohomology for elementary abelian \(p\)-groups,
+\emph{J. Pure Appl. Algebra} \textbf{213} (2009), 2238--2243.
+\href{https://doi.org/10.1016/j.jpaa.2009.04.016}{DOI};
+\href{https://arxiv.org/pdf/0809.4425v1}{arXiv:0809.4425v1},
+Sections~1--2, in particular equation~(1) and Lemma~2.1.
+
+\bibitem{Casselman}
+B.~Casselman,
+\emph{Quadratic forms over finite fields},
+\href{https://personal.math.ubc.ca/~cass/siegel/FiniteFields.pdf}{author's text},
+Section~4, Proposition~4.1, pp.~9--10;
+Section~5, Lemmas~5.1--5.2, p.~10;
+Section~8, Examples~3--7, pp.~14--16.
+
+\bibitem{Elkies}
+N.~D.~Elkies,
+\emph{The rationality of conics over finite fields},
+\href{https://people.math.harvard.edu/~elkies/M256.13/conicfq.pdf}{author's Math 256 notes},
+pp.~1--3.
+
+\bibitem{FY}
+R.~W.~Fitzgerald and J.~L.~Yucas,
+Pencils of quadratic forms over finite fields,
+\emph{Discrete Math.} \textbf{283} (2004), 71--79.
+\href{https://doi.org/10.1016/j.disc.2004.01.006}{doi:10.1016/j.disc.2004.01.006},
+Section~2, equation~(1), Theorems~2--3.
+
+\bibitem{GreenMinh}
+D.~J.~Green and P.~A.~Minh,
+Transfer and Chern classes for extraspecial \(p\)-groups,
+\emph{Proc. Sympos. Pure Math.} \textbf{63} (1998), 245--255.
+\href{https://arxiv.org/pdf/0809.2920v1#page=3}{arXiv:0809.2920v1}, Section~2.
+
+\bibitem{KR}
+A.~Klappenecker and M.~R\"otteler,
+\emph{Constructions of mutually unbiased bases},
+\href{https://arxiv.org/pdf/quant-ph/0309120v1#page=3}{arXiv:quant-ph/0309120v1},
+Section~2, Theorem~2, p.~3.
+\end{thebibliography}
+\end{document}

@@ -14,6 +14,8 @@
 
 ### 已复核 · Checked
 
+- [真子群覆盖与二次型族分类 / Coherent proper-cover separation and quadratic pencils](publications/2027-01-01/geometry/CoherentProperCoverSeparation.pdf)：在文中的齐次二次型模型内，固定忠实不可约核表示和一个正则轨道。对奇素数 p、秩 b ≥ 2 的初等阿贝尔商群，存在同一提升在所有真子群覆盖上都允许分离、整体却对任意标量均无解的例子，当且仅当 b ≥ 3，或 b = 2 且 p ≥ 5。文中还分类了任意有限维空间上两个独立齐次二次型的共同仿射张成水平集何时存在。
+
 - [循环检验与整体分离 / Cyclic scalar compatibility and Veronese frames](publications/2027-01-01/geometry/CyclicScalarFrameSeparation.pdf)：在文中固定表示类型的有限基底上，各循环覆盖可分别分离，却未必能共用一个标量。另有例子即便使用同一标量，各循环覆盖都能分离，但任何标量都无法实现整体分离。给出了二元齐次二次型铅笔的分类。
 
 - [多方向的整系数分离障碍与标量选择 / Integral collision obstructions and scalar choices](publications/2027-01-01/geometry/IntegralCollisionSeparation.pdf)：这是下列整系数障碍稿的加强版，并非两项独立发现。对文中指定的忠实不可约核表示和自由标签，首障碍维数范围内的分离可用稳定子覆盖上的整系数欧拉类判定。在奇素数情形的 extraspecial 群上，对文中的各向同性内作用族，每个方向的条件都不可省略；另一个外作用例子中，原平坦丛无法分离，而对它作标量扭曲后得到的丛允许常值分离。
@@ -263,7 +265,7 @@
 
 ### 复核中 · In review
 
-- 真子群覆盖：在任意奇素数、秩至少四的初等阿贝尔商群上，已有所有真子群共用同一提升仍无法整体分离的构造。固定核表示和有限基底的证明已通过两路 AI 初审，正在核查低秩边界。
+- 光滑射影覆盖：在足够高维的模型中，研究不预先指定核表示时的最小分离秩。各真子群拉回分别选丛与共用一个整体丛的差别已通过两路 AI 初审，正在整理合稿。
 
 - 数域上的表示比较：正检验带标记的 Hodge 条件能否从各构件的系数下降推进到群的局部内型，并区分局部判据和整体拼接所需的额外条件。
 

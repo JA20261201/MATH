@@ -42,6 +42,7 @@ These are working manuscripts, not journal publications. Read the hypotheses in 
 | [中心扩张下的有限同调判据](geometry/FiniteHomologySeparation.pdf) | Finite homology criterion · [TeX](geometry/FiniteHomologySeparation.tex) | 10 | 奇素数、非平凡中心循环核自由作用及指定秩三商。可用整数矩阵或预定层的第二陈类判断。 |
 | [三变量同余与四轨道检验](geometry/ThreeVariableOrbitCriteria.pdf) | Three-variable orbit criteria · [TeX](geometry/ThreeVariableOrbitCriteria.tex) | 10 | 在前篇的中心循环核假设下，只需检验至多四个原始标签轨道，且三个不够。 |
 | [任意商秩下的交换子块判据](geometry/CommutatorBlockSeparation.pdf) | Commutator blocks · [TeX](geometry/CommutatorBlockSeparation.tex) | 12 | 允许每个素数。离散模型下适用于任意轨道数，有限高模型下对单轨道得到充要条件。 |
+| [真子群覆盖与二次型族分类](geometry/CoherentProperCoverSeparation.pdf) | Coherent proper-cover separation and quadratic pencils · [TeX](geometry/CoherentProperCoverSeparation.tex) | 14 | 固定核表示的齐次二次型模型中，给出同一提升通过所有真子群检验但整体仍无解的精确秩边界。 |
 | [循环检验与整体分离](geometry/CyclicScalarFrameSeparation.pdf) | Cyclic scalar compatibility and Veronese frames · [TeX](geometry/CyclicScalarFrameSeparation.tex) | 12 | 区分逐个循环覆盖可分离、共用标量通过全部循环检验和整体分离；给出二元二次型族的分类。 |
 | [多方向的整系数分离障碍与标量选择](geometry/IntegralCollisionSeparation.pdf) | Integral collision obstructions and scalar choices · [TeX](geometry/IntegralCollisionSeparation.tex) | 14 | 下篇 10 页稿的加强版。首障碍维数范围内，逐方向条件不可删；外作用例中标量扭曲可以恢复分离。 |
 | [表示延拓后的整系数分离障碍](geometry/CollisionEulerSeparation.pdf) | Collision Euler obstructions · [TeX](geometry/CollisionEulerSeparation.tex) | 10 | 奇素数 Heisenberg 群例子中，表示已有平坦延拓，连续分离仍有独立的整系数障碍。 |
