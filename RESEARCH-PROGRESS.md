@@ -12,6 +12,8 @@
 
 ### 已复核 · Checked
 
+- [四次自乘的极点与权重单值检验 / Weight-monodromy pole edge](publications/2027-01-01/monodromy/weight-monodromy-pole-edge.pdf)：固定系数素数，先经一次有限扩张消去有限 Weil 惯性。四次自乘的中间上同调经 Tate 扭转后，其完整有限位 Euler 积在 Re(s)>1 全纯，当且仅当文中的权重单值条件成立。若有极点，最右极点的实部恰是最大中心权偏差的两倍。此等价检验不依赖朗兰兹互反假设，也不证明猜想本身。参见 [Scholze 引理 9.5](https://www.numdam.org/item/10.1007/s10240-012-0042-x.pdf) 等先例。
+
 - [单轨道恢复秩二分离 / Transitive rank-two descent](publications/2027-01-01/geometry/TransitiveRankTwoDescent.pdf)：对文中三生成元同阶循环群直积作商的有限扩张族，当核自由作用、标签只有一个轨道时，行列式平凡的秩二分离在离散扩张和任意高有限模型之间等价。与[两个轨道的反例](publications/2027-01-01/geometry/DiscreteFiniteRankTwoGap.pdf)对照，不能直接删除单轨道条件。
 
 - [自乘积上的四项非负分解 / Complete finite pole defects](publications/2027-01-01/monodromy/complete-tate-pole-defects.pdf)：在文中好位互反假设下，完整有限位极点阶与基域上数值圈秩的差由四项组成，分别衡量整体非半单性、缺失的圈类、同调与数值等价的差异，以及坏处轨道余维。让四项全部消失需要额外上界，不能只用删去坏处的 Tate 表述。局部公式有 [Dat 等命题 6.10](https://arxiv.org/pdf/2406.09283#page=26) 等直接先例。
@@ -116,8 +118,6 @@
 - [四次环复验证书](publications/2026-12-31/quartic-parity-certificates/README.md)：补齐两篇张量稿的五个 Python 文件和三项入口的复验记录。前一批稿件见 [2026-12-31](publications/2026-12-31/README.md)。
 
 ### 复核中 · In review
-
-- 权重单值猜想的极点检验：证明稿经两路 AI 数学核查。在适当的有限基变换后，四次自乘的中间上同调完整有限位 Euler 积在 Re(s)>1 全纯，当且仅当文中的权重单值条件成立。若有极点，最右极点的实部是所定义最大中心权偏差的两倍。这个等价式不证明猜想；重要先例见 [Scholze 引理 9.5](https://www.numdam.org/item/10.1007/s10240-012-0042-x.pdf)。英文稿待验。
 
 - 多轨道分离：正在检验不同稳定子对中心方向的要求何时相容，不把两轨道反例推广为所有非连通覆盖的结论。
 
