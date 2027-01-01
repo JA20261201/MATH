@@ -58,6 +58,10 @@
 
 ## Lean 形式化 · Selected formal proofs
 
+**[第十二批：从余循环构造转移 / Transfer on cocycles](verification/lean-12/README.md)** · [Lean](verification/lean-12/Transfer.lean) · [一阶复算](verification/lean-12/check_transfer.py) · [清单](verification/lean-12/manifest.json)
+
+[有限覆盖分离](https://hexagonmath.org/2701.00270v1)：在明确的余循环表示假设下推导限制与转移的两条复合公式，接回联合零检测和同时对齐。具体 EG 上链模型及拓扑拼接未完整形式化。
+
 **[第十一批：不可替代分量的容量上界 / Ordered transfer and capacity](verification/lean-11/README.md)**
 
 [主证明](verification/lean-11/Transfer.lean) · [清单](verification/lean-11/manifest.json) · [复验](verification/lean-11/verify.py) · [预期输出](verification/lean-11/expected.txt)。从标量与根基项的坐标展开推导容量定理，包含联合核分离、满射和整列保序转移。抽象代数与坐标间的对应仍为书面论证。

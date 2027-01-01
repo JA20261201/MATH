@@ -10,6 +10,8 @@
 
 ### 已复核 · Checked
 
+- [从余循环构造转移 / Transfer on cocycles](publications/2027-01-02/verification/lean-12/README.md)：补验 [Hexagon 2701.00270v1](https://hexagonmath.org/2701.00270v1) 的同时对齐引理。在余循环表示假设下，先对代表元求和，再证明结果不依赖于选择，推导原先作为输入的两条转移公式。Lean 新增 19 个核对目标；另附三组实际有限群的一阶上同调复算。并非整篇形式化。
+
 - [自适应补点 / Adaptive padding](publications/2027-01-02/tensors/AdaptivePadding/README.md)：在节点充足的指定拉格朗日求值模型中，用残余张量的次数控制补点开销，证明 n=bq+c、q≥6、1≤c<b 且 c≤⌊q/2⌋ 等范围内的精确最优长度。未覆盖全部余数。22 项 Lean 声明与有限域复算核对了部分步骤。AI 生成并经独立 AI 复核，未经人类同行评议。
 
 - [用集合交集排除局部取等 / Obstructing local equality](publications/2027-01-02/tensors/ObstructingEquality/README.md)：在节点充足的指定求值模型中，用非均匀 Fisher 不等式为不同输入位置挑选互不重叠的样本子集，同时迫使多个局部估计不能取等。由此确定 n=bq+1（b,q≥2）时的最优样本数，连同前稿覆盖 b≤3 的所有情形。19 项 Lean 声明及有限域复算只覆盖部分步骤。AI 生成并经独立 AI 复核，未经人类同行评议。
