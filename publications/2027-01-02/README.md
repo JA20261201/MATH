@@ -10,6 +10,10 @@
 
 ## Lean 形式化 · Selected formal proofs
 
+**[第三批：图判据的重数归并 / Graph multiplicities](verification/lean-03/README.md)**
+
+[Lean](verification/lean-03/GraphTotals.lean) · [清单](verification/lean-03/manifest.json) · [复验](verification/lean-03/verify.py) · [预期结果](verification/lean-03/expected.txt)。同一成分按无序端点合并后再取奇偶，不能把独立成分合并。
+
 **[第二批：减少三个外部前提 / Removing hypotheses](verification/lean-02/README.md)**
 
 - [素数供给](verification/lean-02/PrimeSupply.lean)：对任意给定的起始位置和数量，证明存在更晚的二倍区间，其中素数多于所给数量。不再假设这一数论步骤。
