@@ -1,0 +1,1225 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\VecCat}{\mathrm{Vec}}
+\newcommand{\RefCat}{\mathrm{Ref}}
+\newtheorem{setup}[theorem]{Setup}
+\title{Variation of rank preservation in families:\\closed, open and constructible loci}
+\author{}
+\date{January 1, 2027\\\small AI-generated mathematical manuscript; independently AI-checked, not human peer-reviewed}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a family of generically invertible coherent sheaf maps on a
+fixed integral complex projective variety, we study the parameter
+values where the associated reflection into local reflexive sheaves
+preserves rank for all inputs. In flat families the locus is closed
+for fixed sources, open for fixed targets, and constructible when
+both vary. Over an affine base of finite type these conclusions
+characterize the possible diagrams of loci for all sublists, subject
+to the inclusion relations forced by the sublists. The realizations
+use rank-one reflexive sheaves on integral projective surfaces and
+a single common quotient, the structure sheaf of a disjoint union
+of nodal rational chains. The surface in a realization is independent
+of the parameter.
+\end{abstract}
+
+\section{Introduction and the geometric criterion}
+
+Let \(X\) be an integral complex projective variety. A \emph{test}
+is a generically invertible morphism \(f:P\to Q\) of coherent
+sheaves on \(X\). A coherent reflexive sheaf \(E\) satisfies the
+test if
+\[
+                 \Hom_X(Q,E)\longrightarrow\Hom_X(P,E)
+\]
+is bijective by precomposition. All Hom spaces here are ordinary
+global Hom spaces, and reflexivity uses the ordinary sheaf double
+dual. For a sublist \(J\) of a finite indexed list, the coherent
+reflexive sheaves satisfying every test in \(J\) are called local
+for \(J\). Every coherent \(W\) has a universal map \(W\to R_J(W)\)
+to such sheaves. This unit is generically surjective
+\cite[Lemma~2.1]{c259:rank}. We say that \(J\) preserves rank if
+\(\rk R_J(W)=\rk W\) for every coherent \(W\).
+
+Let \(S\) be a complex scheme of finite type. Consider finitely many
+morphisms of coherent sheaves on \(X\times S\), flat over \(S\)
+on both sides, inducing tests on the fibers. Write \(Z_J\subseteq S(\C)\)
+for the locus where \(J\) preserves rank, with topology and
+constructibility understood on complex points. Then
+\[
+       Z_\varnothing=S(\C),\qquad
+       Z_J\subseteq Z_{J'}\quad(J'\subseteq J).
+\]
+Indeed the empty-list unit is double dualization, and a unit for a
+larger list factors through the unit for a smaller one. A side of
+the family is \emph{fixed} if each sheaf on that side is pulled back
+from \(X\); different labels need not use the same sheaf.
+
+\begin{theorem}[Variation and simultaneous realization]
+\label{c259:main}
+The following bounds hold for all \(X,S\) as above:
+\begin{enumerate}
+\item If the sources are fixed, all \(Z_J\) are closed.
+\item If the targets are fixed, all \(Z_J\) are open.
+\item In general, all \(Z_J\) are constructible.
+\end{enumerate}
+Conversely, for any affine \(S\) of finite type over \(\C\), each
+of these three kinds of diagrams satisfying the displayed inclusion
+relations is realized in the corresponding case. One may use an
+integral rational projective surface that is seminormal and
+Gorenstein, tests between sheaves with rank-one reflexive fibers,
+and cokernels all isomorphic over the base to the pullback of
+\(j_*\OO_L\) for one closed immersion \(j:L\hookrightarrow X\).
+Here \(L\) is a disjoint union of nodal rational chains, allowing
+chains of length one. In (1) the fixed source can be common to
+all tests; in (2) the fixed target can be common to all tests.
+In (3) one may use a single varying source for all tests.
+\end{theorem}
+
+The converse allows \(X\) to depend on the diagram. We do not
+assert that every diagram occurs on an arbitrary prescribed surface.
+For instance, if both sides are fixed, all the loci are clopen.
+The point of the three realizations is that the differences already
+occur with a constant quotient, not through variation of its support.
+The fixed-chain analysis of \cite{c259:chain} treats a particular
+source and quotient; the present upper bounds do not assume such
+a model, and the converse for closed sets is not limited to principal
+conditions.
+
+The proofs of the upper bounds occupy Sections~2--3; the converse constructions occupy Sections~4--6.
+
+We recall the geometric input. Let \(\nu:N\to X\) be the normalization.
+On \(N\) pull back the two sides of each test, dividing both by torsion.
+A prime divisor is defective if the resulting map fails to be invertible
+at its generic point. For the given sublist write \(D\) for the reduced
+union of defective primes. Take a projective resolution
+\(\pi:Y\to N\) which is an isomorphism over the regular locus of \(N\).
+An exceptional family on \(Y\) means a collection of prime divisors
+whose nonnegative numerical cone meets the modified nef cone only
+at zero, in the sense of \cite[Definition~3.10]{c259:Boucksom}.
+It does not presuppose a contraction.
+
+\begin{theorem}[Rank criterion]\label{c259:criterion}
+The following conditions are equivalent:
+\begin{enumerate}
+\item The sublist preserves rank.
+\item For a fixed ample line bundle \(A\) on \(N\),
+      all \(H^0(N\setminus\operatorname{Supp}D,A^m)\),
+      \(m\geq0\), are finite dimensional.
+\item The divisorial components of \(\pi^{-1}(\operatorname{Supp}D)\)
+      form an exceptional family on \(Y\).
+\end{enumerate}
+For smooth \(N\) of dimension two this is negative definiteness
+of the intersection matrix of the components of \(D\), with the
+empty matrix allowed.
+\end{theorem}
+\begin{proof}
+Apply \cite[Theorem~4.4 and Lemma~4.2]{c259:rank}. The choice of
+ample line bundle in (2) is immaterial: any fixed power of one
+embeds in a sufficiently high power of the other by multiplication
+by a nonzero section. The surface description is
+\cite[Theorem~4.5]{c259:Boucksom}.
+\end{proof}
+
+\section{Constructibility and closedness in families}
+\label{c259a:families}
+
+Fix an integral projective complex variety $X$, its normalization
+$\nu:N\to X$, and a projective resolution $\pi:Y\to N$ which is an
+isomorphism over the regular locus of $N$. Put $\rho=\nu\pi$.
+The base $S$ is an arbitrary scheme of finite type over $\C$.
+Consider a finite collection, indexed by $[n]$, of maps of coherent
+sheaves on $X\times S$,
+\[
+ f_i:\mathcal P_i\longrightarrow\mathcal Q_i,
+\]
+where both families are flat over $S$ and each map on a closed
+fiber is generically an isomorphism. We do not require the
+cokernel supports to be fixed. The construction below allows
+torsion in the source and target: the divisorial defect is always
+computed after pulling back to $N$ and dividing out torsion as in
+Theorem~\ref{c259:criterion}. Write $D_{i,s}$ for its reduced
+support on $N$ and $D_{J,s}=\bigcup_{i\in J}D_{i,s}$ for
+$J\subset[n]$.
+
+All assertions about constructible or closed loci below concern
+their subsets of complex closed points $S(\C)$. The empty
+collection of tests is always rank preserving. If $\dim X=0$,
+all the tests are isomorphisms and the conclusions are immediate;
+we may suppose $\dim X>0$.
+
+\begin{theorem}[Constructible rank-preservation loci]
+\label{c259a:constructible}
+With the hypotheses above, there is a finite stratification of
+$S_{\mathrm{red}}$ by smooth irreducible locally closed
+subschemes such that on the complex points of each stratum the
+rank-preservation complex is constant. In particular for every
+$J\subset[n]$ the locus
+\[
+ Z_J=\{s\in S(\C):J\text{ preserves rank at }s\}
+\]
+is constructible. More precisely, on a stratum on which $J$
+preserves rank, the actual reduced divisor $D_{J,s}$ on the fixed
+normalization is independent of $s$.
+\end{theorem}
+
+\begin{lemma}[Determinants on strata]
+\label{c259a:determinants}
+There is a finite stratification as above with the following
+properties. For each stratum $U$ and each $i$, on $Y\times U$
+there is a line bundle $L_i$ with a section $\sigma_i$ such that:
+\begin{enumerate}
+\item $\sigma_i$ restricts nontrivially to every fiber;
+its zero divisor on $Y_s$, denoted $G_{i,s}$, is the actual
+determinant divisor of the map induced by $f_{i,s}$ after
+pullback to $Y_s$ and quotient by torsion;
+\item the classes of $G_{i,s}$ in $H^2(Y,\mathbb R)$ agree for
+all complex points $s\in U(\C)$;
+\item the non-exceptional components of its support, projected
+to $N$, are exactly the components of $D_{i,s}$.
+\end{enumerate}
+The construction in (1) and the support assertion in (3) also
+hold after extension to any residue field of a point of $U$.
+\end{lemma}
+\begin{proof}
+Replace $S$ by its reduction. For generic flatness, Chevalley's theorem and the reflexive extension facts used below see \cite{c259a:stacks}. We describe the construction on
+a dense smooth irreducible open of an irreducible component of
+$S$, disjoint from all other components. Noetherian induction
+then gives a finite stratification performing the construction
+simultaneously for all the maps.
+
+Let $\eta$ be its generic point. The pullback of each map to
+$Y_\eta$ is generically an isomorphism. Indeed, on a dense open
+of the total product, both pulled-back sheaves are free of their
+generic ranks and the map has its generic matrix rank. The image
+of this open contains a dense open of the base, by Chevalley's
+theorem. Intersecting a closed fiber there and using its
+integrality identifies those ranks with the ranks on that
+fiber, where the map is generically an isomorphism.
+
+We explain how to make the actual torsion-free pullbacks into
+families, without assuming that quotient by torsion commutes
+with base change on the original base. For one sheaf, say
+$\mathcal Q_i$, on the generic fiber the torsion-free quotient
+of its pullback to $Y_\eta$ embeds in a finite direct sum of
+positive twists of a fixed very ample bundle on $Y_\eta$
+(for example by globally generating a positive twist of its
+dual). Spread the composite from the original pullback to that
+sum over a dense open of the base, which is possible by finite
+presentation. Its image $\overline{\mathcal Q}_i$ and its
+cokernel in the locally free target are coherent sheaves.
+Shrink the base by generic flatness so that both are flat.
+Taking a fiber now identifies the image with a torsion-free
+quotient of the pulled-back sheaf: it injects into the locally
+free target on the fiber by flatness of the cokernel.
+
+We can also ensure that the image has the full generic rank of
+that pulled-back sheaf on every fiber. On a dense open of the
+total product the map used to define the image has the same
+maximal matrix rank as on the generic fiber, and the original
+pullback is locally free there. Shrink the base so that this
+open meets every fiber (again its image is constructible and
+contains the generic point). Each $Y_s$ is integral, so the
+kernel on each fiber has rank zero and is torsion. Since the
+image is torsion free, this kernel is exactly the torsion
+subsheaf. Consequently $\overline{\mathcal Q}_{i,s}$ is
+canonically the quotient of $\rho_s^*\mathcal Q_{i,s}$ by
+torsion. Do the same for $\mathcal P_i$ and shrink so that the
+induced maps are generically isomorphic on every fiber; this
+last shrinking is possible by the same generic matrix rank
+argument. These constructions apply also to rank zero, using
+the zero torsion-free quotient.
+
+On the total product the kernels of the maps to the locally
+free targets are torsion, and their images are torsion free.
+Thus $f_i$ induces a map
+$\overline{\mathcal P}_i\to\overline{\mathcal Q}_i$ on the
+product, whose fiber maps are the actual maps between the
+torsion-free pullbacks. This uses the canonical quotient
+descriptions just proved, not a base-change assertion about
+arbitrary torsion subsheaves.
+
+The total space $Y\times U$ for the chosen smooth irreducible
+stratum is regular and integral. If the common rank is $r_i$,
+the determinants
+\[
+ \det\overline{\mathcal P}_i
+ =\bigl(\textstyle\bigwedge^{r_i}\overline{\mathcal P}_i\bigr)^{**},
+ \qquad
+ \det\overline{\mathcal Q}_i
+ =\bigl(\textstyle\bigwedge^{r_i}\overline{\mathcal Q}_i\bigr)^{**}
+\]
+are invertible sheaves there, since rank-one reflexive sheaves
+on a regular scheme are invertible. Take $L_i$ to be their
+ratio and $\sigma_i$ the map on these determinants. In rank
+zero use the trivial line and its unit section.
+
+We check the restriction at a codimension-one point of a
+fiber, to avoid any assertion that reflexive hulls generally
+commute with specialization. Both torsion-free sheaves on the
+fiber are free there, since the fiber local ring is a discrete
+valuation ring. Their flatness over the base implies that both
+total sheaves are free near this point: lift a basis of the
+free fiber module, apply Nakayama to obtain a surjection from
+a free module, and use base flatness and Nakayama again to see
+that its kernel is zero. Hence $L_i$ and $\sigma_i$ restrict
+there to the ordinary determinant line and determinant of
+the actual map. This holds also at the generic point of the
+fiber, where the map is invertible. Thus $\sigma_i$ is not
+identically zero on any fiber, and the Cartier zero divisor
+of its restriction is exactly the desired determinant divisor.
+
+For complex closed points of the stratum, the first Chern class
+of $L_i|_{Y\times\{s\}}$ is constant: these line bundles are
+members of one connected algebraic family (equivalently,
+the inclusions of the fibers over points joined by a path in
+the connected smooth complex base induce the same first
+Chern class). This is the asserted class of $G_{i,s}$. Finally,
+$\pi$ is an isomorphism over the regular locus of $N$ and
+$N$ is normal. Its codimension-one points are regular.
+The determinant support outside the exceptional divisors is
+therefore exactly the strict transform of $D_{i,s}$. This
+proves all the assertions. The algebraic steps work on every
+fiber of the stratum, as claimed; the comparison of real
+cohomology classes is made only over complex closed points.
+\end{proof}
+
+\begin{lemma}[Exceptional supports and uniqueness]
+\label{c259a:rigid}
+Suppose $J$ preserves rank at a complex point $s$. The
+effective divisor
+\[
+ G_{J,s}=\sum_{i\in J}G_{i,s}
+\]
+of Lemma~\ref{c259a:determinants} is exceptional on $Y$ in the
+sense of Boucksom, allowing the zero divisor. It is the unique
+effective divisor in its real cohomology class.
+\end{lemma}
+\begin{proof}
+The support of this determinant divisor is contained in the
+union of the strict transform of $D=D_{J,s}$ and the prime
+exceptional divisors of $\pi$. The latter may include primes
+not lying over $D$, so we justify explicitly that their
+presence is harmless here, in any dimension.
+
+Take an ample line bundle $A_N$ on $N$ and a very ample line
+bundle $H_Y$ on $Y$. By Theorem~\ref{c259:criterion},
+$H^0(N\setminus D,A_N^m)$ is finite dimensional for every
+$m\geq0$. Let $E$ be the union of the strict transform of
+$D$ and all prime exceptional divisors of $\pi$.
+The inverse image of $N_{\mathrm{reg}}\setminus D$ is a dense
+open in $Y\setminus E$, isomorphic to
+$N_{\mathrm{reg}}\setminus D$.
+For each $b\geq0$ choose a nonzero section of
+$\pi^*A_N^a\otimes H_Y^{-b}$ for sufficiently large $a$.
+Such a section exists by positively twisting
+$\pi_*(H_Y^{-b})$, which is coherent and generically nonzero.
+Multiplication by this section and restriction to that dense
+open give an injection
+\[
+ H^0(Y\setminus E,H_Y^b)
+ \ \hookrightarrow\
+ H^0(N_{\mathrm{reg}}\setminus D,A_N^a).
+\]
+Since $N$ is normal, its nonregular locus has codimension at
+least two, and the right-hand space equals
+$H^0(N\setminus D,A_N^a)$ by extension of sections of the
+invertible sheaf across codimension two. The same injection
+argument applies to the complement of any prime subfamily
+of $E$, in particular to $Y\setminus\operatorname{Supp}(G_{J,s})$.
+The geometric complement criterion of
+Theorem~\ref{c259:criterion}, now on the smooth variety $Y$,
+proves exceptionality of the indicated support.
+
+Boucksom's Proposition~3.13 \cite{c259:Boucksom} states
+that the class of an exceptional effective divisor contains
+only its own positive current. In particular any other
+effective divisor in the same class is equal to it.
+For the zero divisor the analogous assertion follows by
+intersection with a power of an ample class. This proves
+the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{c259a:constructible}]
+Use the simultaneous stratification of
+Lemma~\ref{c259a:determinants}. Fix a stratum $U$ and a subset $J$.
+If there is a rank-preserving complex point $s\in U$, the
+effective divisor $G_{J,s}$ is exceptional and uniquely
+determined among effective divisors by its class, by
+Lemma~\ref{c259a:rigid}. All the $G_{J,s'}$ for complex points
+$s'\in U$ are effective and in that same class. Hence they
+are equal as actual divisors on $Y$. Their non-exceptional
+components give the same reduced union $D_{J,s'}=D_{J,s}$
+on $N$, by Lemma~\ref{c259a:determinants}. The
+rank-preservation criterion on $N$ now shows that every
+complex point of $U$ is rank preserving for $J$. If there is
+no such point, of course none is rank preserving. Thus the
+same stratification works for every subset of the finite
+test list.
+\end{proof}
+
+\subsection{Fixed sources and specialization}
+
+We next prove closedness when the source of each map is fixed:
+\[
+ \mathcal P_i=P_i\boxtimes\OO_S
+\]
+for coherent sheaves $P_i$ on $X$. This is a stronger conclusion
+than the constructibility just proved. We first give a separate
+lemma which does not assume that the prescribed bound on
+divisorial defects is exceptional.
+
+\begin{lemma}[A fixed bound on support]
+\label{c259a:fixedsupport}
+Assume the sources $P_i$ are fixed and let $D$ be any fixed
+reduced effective Weil divisor on $N$ (possibly empty). Then
+for every $J\subset[n]$ the locus
+\[
+ Z_J(D)=\{s\in S(\C):D_{J,s}\subset\operatorname{Supp}(D)\}
+\]
+is Zariski closed.
+\end{lemma}
+\begin{proof}
+It is first constructible. On each stratum of
+Lemma~\ref{c259a:determinants}, the sum of the zero divisors
+of the sections $\sigma_i$, $i\in J$, defines a closed set
+on $Y\times U$. Its fiber support is exactly the support
+of $G_{J,s}$. Let $E$ be the union of the strict transform of
+the fixed $D$ and all prime exceptional divisors of $\pi$.
+The complement of the image on $U$ of the part of this zero
+set outside $E\times U$ is constructible by Chevalley's
+theorem. It is precisely the desired support-containment
+locus on that stratum. By the fiber assertions of
+Lemma~\ref{c259a:determinants}, this description is valid
+also at points with nonclosed residue fields, in the sense
+of containment of the base-changed normalization defects in
+the base-changed fixed divisor.
+
+We prove specialization of this constructible condition
+along a trait whose closed point maps to a complex point of
+$S$. Let $R$ be its discrete valuation ring, with parameter
+$t$, fraction field $K$, and closed point $s_0$.
+Write $X_R=X\times\operatorname{Spec}R$, and similarly for
+the other schemes and sheaves. Assume that the generic
+point satisfies the constructible support condition just
+described. It suffices to deal with one map, so suppress
+its index. On the fixed normalization set
+\[
+ P_N=(\nu^*P)/\mathrm{torsion},\qquad
+ W_b=(P_N^{**}\otimes\OO_N(bD))^{**},\qquad
+ F_b=\nu_*W_b\quad(b\geq0).
+\]
+Here $\OO_N(bD)$ is the usual divisorial sheaf for a Weil
+divisor on the normal variety. There is a fixed generically
+isomorphic map $u_b:P\to F_b$ for every $b$, induced by the
+natural map to the reflexive hull and the inclusion of
+divisorial lattices. If the generic rank is zero the
+support condition is automatic, so suppose it is positive.
+
+On the generic fiber, identify the generic vector spaces
+of the source and target by the inverse of $f_K$. The
+torsion-free pullback of $\mathcal Q_K$ to $N_K$ then agrees
+with $(P_N)_K$ as a lattice at every codimension-one point
+off $D_K$. At the finitely many prime divisors in $D_K$ the
+target lattice contains the source lattice and lies in a
+suitable integral pole twist of the latter. Thus for some
+integer $b\geq0$ it lies in $(W_b)_K$ at every
+codimension-one point. This gives a map on the whole of
+$N_K$ into the reflexive sheaf $(W_b)_K$, by the
+codimension-one extension property on a normal variety;
+reflexive hulls here commute with this \emph{flat field
+extension} from $\C$, unlike the arbitrary
+specializations avoided above. By adjunction with the
+finite normalization we obtain
+\[
+ g_K:\mathcal Q_K\longrightarrow (F_b)_K,\qquad
+ g_K f_K=(u_b)_K .
+ \tag{1}\label{c259a:genericextension}
+\]
+The equality follows from agreement generically and torsion
+freeness of the target. The integer $b$ is needed only for
+this one generic fiber.
+
+We claim that $g_K$ extends over $X_R$. Indeed the module of
+homomorphisms
+\[
+ \Hom_{X_R}(\mathcal Q_R,(F_b)_R)
+\]
+is a finite $R$-module by coherence and properness over the
+Noetherian base, and localizes to the Hom group on $X_K$
+by finite presentation and localization. Choose a least
+integer $m\geq0$ such that $t^m g_K$ extends to a map
+$h:\mathcal Q_R\to(F_b)_R$. Then $h f_R=t^m(u_b)_R$,
+since they agree on the generic fiber of the trait and
+$(F_b)_R$ is flat over $R$. If $m>0$, reduction at $s_0$
+gives $h_{s_0} f_{s_0}=0$. The map $f_{s_0}$ is
+generically invertible and $F_b$ is torsion free on $X$,
+so $h_{s_0}=0$. Therefore the image of $h$ lies in
+$t(F_b)_R$, and multiplication by $t$ identifies
+$(F_b)_R$ with this subsheaf. Dividing by $t$ produces
+an extension of $t^{m-1}g_K$, a contradiction to the
+minimality of $m$. Thus $m=0$, proving the claim.
+
+On the special fiber the resulting map still satisfies
+$g_{s_0}f_{s_0}=u_b$. It is generically an isomorphism.
+After pulling back to $N$ and dividing out torsion, this
+identity identifies the three lattices in their common
+generic vector space:
+\[
+ P_N\ \subset\
+ (\nu^*\mathcal Q_{s_0})/\mathrm{torsion}
+ \ \subset\
+ W_b.
+ \tag{2}\label{c259a:lattices}
+\]
+In the last identification we use that for a torsion-free
+sheaf $W$ on $N$, the adjunction
+$\nu^*\nu_*W\to W$ is onto and generically an
+isomorphism, so its torsion-free quotient is $W$.
+At every codimension-one point off $D$, the first and
+last lattices in \eqref{c259a:lattices} are equal, since
+there $\OO_N(bD)=\OO_N$ and $P_N$ is free over the discrete
+valuation ring. Hence the special-fiber defect is contained
+in $D$. This argument applies separately to every map in
+$J$.
+
+Finally a constructible subset of a finite type complex
+scheme whose complex points are stable under these trait
+specializations is closed on complex points. For
+completeness, a closed point in its closure can be joined
+to one of its locally closed pieces by an integral curve
+whose generic point belongs to that piece. To construct
+such a curve, work in the irreducible closure of a
+piece, where the piece contains a dense open. In an
+affine neighbourhood of the point choose a finite
+Noether normalization to affine space and a general
+line through the image of the point not contained in
+the image of the closed complement of the dense open.
+A curve component of its inverse image through the point
+exists by the dimension estimate for cutting by hyperplanes;
+it meets the dense open since the normalization map is
+finite. Normalizing that integral curve and taking a
+local ring over the original point gives the required
+trait; dimension zero needs no argument. Applying the
+trait proof proves closedness, as claimed.
+\end{proof}
+
+\begin{theorem}[Closed face loci for fixed sources]
+\label{c259a:closed}
+Assume $\mathcal P_i=P_i\boxtimes\OO_S$ for all $i$. Then
+each rank-preservation locus $Z_J$ of
+Theorem~\ref{c259a:constructible} is Zariski closed on
+$S(\C)$. This holds for all finite subcollections of the
+tests, simultaneously, without fixing the cokernel
+support, and in every dimension.
+\end{theorem}
+\begin{proof}
+Fix $J$. On each of the finitely many strata on which $J$
+preserves rank, Theorem~\ref{c259a:constructible} gives
+one fixed reduced defect divisor $D$ on $N$. Let
+$D^{(1)},\ldots,D^{(q)}$ be the resulting finite list,
+discarding repetitions. If a point has all its defects
+inside one of these divisors, then it preserves rank,
+because that fixed divisor already satisfies the geometric
+criterion of Theorem~\ref{c259:criterion} and the
+criterion is hereditary under removing components. Every
+rank-preserving point is in one of the listed loci, by the
+stratification. Thus
+\[
+ Z_J=\bigcup_{b=1}^q Z_J(D^{(b)}).
+\]
+Every member of this finite union is closed by
+Lemma~\ref{c259a:fixedsupport}. If the list is empty the
+union is empty, and the empty test selection is covered
+by the empty divisor.
+\end{proof}
+
+\begin{corollary}\label{c259a:specialization}
+For a fixed finite label set, arbitrary flat source and target
+families give constructible exact-complex loci. For fixed
+sources these loci are locally closed, and specialization
+of complex points along a family can only add faces to
+the rank-preservation complex. In particular on an
+irreducible base a unique complex is attained on a dense
+open of complex points, and in the fixed-source case it
+is contained in the complex at every complex point of
+that base.
+\end{corollary}
+\begin{proof}
+The exact-complex locus is the intersection of the loci
+$Z_J$ for the desired faces, with the union of $Z_J$ for
+the undesired faces removed. Constructibility and local
+closedness follow respectively from
+Theorems~\ref{c259a:constructible} and
+\ref{c259a:closed}; the latter also gives the
+specialization assertion. On an irreducible base each
+constructible condition in the finite list is constant
+on a dense open. In the fixed-source case a closed face
+locus containing a dense open contains the whole base.
+\end{proof}
+
+The fixed-source assertion is thus a specialization result
+for the actual normalized divisorial defect, not merely for
+its Hilbert polynomial or for the set-theoretic support of
+the original cokernel on $X$. In the trait argument there
+is no need for a uniform choice of the pole bound $b$ across the
+family: uniqueness by generic cancellation and division by
+the parameter eliminate such a boundedness requirement.
+The argument for constructibility does not require the
+sources to be fixed. The closedness proof does require a
+fixed reference lattice and its fixed enlargement, and
+does not assert the same closedness for moving sources.
+
+
+\section{Fixed targets and openness of rank preservation}
+\label{c261:sec}
+
+The behavior is opposite when the targets, rather than the sources, are held fixed. Throughout this section \(X\) is a fixed integral projective complex variety and \(S\) is a finite-type complex base. For finitely many indices \(i\), let \(P_i\) be an \(S\)-flat coherent sheaf on \(X\times S\), let \(Q_i\) be a fixed coherent sheaf on \(X\), and let
+\[
+                 f_i:P_i\longrightarrow Q_i\boxtimes\OO_S
+\]
+be maps whose fibers at every closed point of \(S\) are generically isomorphic. In particular one may require torsion-free fibers, although the conclusion below does not use this extra assumption.
+
+\begin{theorem}\label{c261:open}
+For any fixed sublist of the tests just specified, the locus of closed points \(s\in S\) where the fiberwise reflexive reflector preserves the rank of every coherent input is Zariski open. This holds in all dimensions.
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{c259a:constructible} the locus is constructible. It suffices to prove the following specialization statement: for a morphism from a smooth integral complex algebraic curve \(C\) to \(S\), if a marked closed point \(s\in C\) is rank-preserving, then a nonempty open subset of \(C\) consists of rank-preserving points. Indeed, if the complement of a constructible set were not closed, an irreducible component of its closure would contain a point of the constructible set and a dense open subset of its complement. An integral curve through that point with generic point in the dense open, followed by normalization and restriction around a point above the chosen point, contradicts this specialization statement. We can discard tests not in the chosen sublist and replace the base by such a smooth integral curve.
+
+Fix a projective resolution \(Y\to N\to X\), where \(N\) is the normalization and \(Y\to N\) is an isomorphism over the regular locus. Write \(E\) for the reduced sum of its exceptional prime divisors. For each closed \(t\in C\), let \(D_t\) be the sum, with their determinant multiplicities, of the defect divisors of the tests pulled back to \(Y\) and divided by torsion. In particular a prime in \(D_t\) corresponding to a prime downstairs on \(N\) is defective precisely when the corresponding prime on \(N\) is defective. Any additional primes in \(D_t\) are exceptional. By Theorem~\ref{c259:criterion}, the fiberwise reflector preserves rank if and only if \(D_t+E\) has exceptional support. In this formulation it makes no difference to include all the exceptional primes: after removing them and the strict transforms of the defects, the resulting open subset agrees with the open subset on the regular locus of \(N\), up to subsets of codimension at least two. Normality on both sides preserves the spaces of line-bundle sections across those subsets. We use two properties of the exceptional-support condition: it is unchanged under a change of positive multiplicities on the support, and, for an effective divisor, it depends only on its numerical class (equivalently its divisorial Zariski positive part is numerically zero); see \cite[Definition~3.10 and Proposition~3.11]{c259:Boucksom}. A subdivisor of a divisor with exceptional support also has exceptional support.
+
+We compare \(D_t\) with the specializations of a single Cartier divisor on \(Y\times C\). All the following constructions are made separately for each test. Pull back its varying source to \(Y\times C\) and divide by its \emph{total} torsion to obtain a torsion-free sheaf \(M\). Pull back the fixed target to \(Y\), divide by torsion, and take the reflexive hull, obtaining a fixed reflexive sheaf \(F\). The original map induces
+\[
+                   M\longrightarrow F\boxtimes\OO_C
+                 \quad\text{and hence}\quad
+                   M^{**}\longrightarrow F\boxtimes\OO_C ,
+\]
+the latter by double duality. The target in these arrows is reflexive, since pullback along the flat projection preserves reflexivity \cite[Lemma~31.13.6]{c261:Stacks}.
+
+At the generic point of every fiber \(Y_t\), the discarded total torsion is zero, and the indicated map is an isomorphism. To justify this, work on the dense open of \(Y\) where its map to \(X\) is an isomorphism and the fixed target is a bundle. The fiber map is an isomorphism at its generic point. Since both families are flat over the base, Nakayama's lemma applied to the cokernel gives surjectivity at that point of the total space; base change of the resulting surjection is exact on the left by flatness of the target, so a second application to the kernel gives an isomorphism. It follows in particular that at every \(t\), the torsion-free quotient of \(M_t\) is precisely the torsion-free quotient of the original pullback of the source fiber: the discarded total torsion has image in that fiber of generic rank zero and does not change its torsion-free quotient.
+
+The regular integral scheme \(Y\times C\) has invertible determinant sheaves for its torsion-free coherent sheaves, defined by the double duals of their top exterior powers. The generically invertible map \(M^{**}\to F\boxtimes\OO_C\) therefore defines a determinant section of the corresponding determinant-difference line bundle. It is regular by the codimension-one criterion for a line bundle on a normal scheme and is nonzero. Its zero divisor \(B\) is effective Cartier, with no entire fiber as a component by the preceding isomorphism at the generic points of the fibers. Consequently its restriction \(B_t\) is an effective Cartier divisor on every fiber. The classes of the \(B_t\) on the fixed \(Y\) are all numerically equivalent: the degree of the restricted determinant-difference line bundle on every fixed integral curve in \(Y\) is constant in the connected base.
+
+The direction of the crucial inequality is worth recording. At the generic point of a prime divisor of \(Y_t\), the total local ring on \(Y\times C\) is regular of dimension two. Hence \(M^{**}\) is free there \cite[Lemma~31.13.15]{c261:Stacks}. The sheaf \(F\) is likewise locally free at the corresponding codimension-one point of \(Y\). After restriction to \(t\), the map
+\[
+                 M_t\longrightarrow (M^{**})_t
+\]
+is generically an isomorphism, so its kernel is torsion. Thus the torsion-free quotient of \(M_t\) embeds in the free module \((M^{**})_t\) over the discrete valuation ring in question. Composing this embedding with the restricted extension \(M^{**}\to F\boxtimes\OO_C\) gives the actual fiber test modulo torsion (and modulo the double-dual enlargement of the fixed target, which is an isomorphism at this codimension-one point). By additivity of determinant valuations in a composite of equal-rank free lattices, the defect order of this fiber test is \emph{at least} the coefficient of \(B_t\). On the other hand, on a nonempty open of \(C\) these defect orders equal those coefficients at every prime of the fiber: the support of \(M^{**}/M\) and the nonfree locus of \(M^{**}\) have codimension at least two in \(Y\times C\); after deleting a proper closed subset of the base their intersections with every remaining fiber have codimension at least two or are empty, by the dimension-of-fibers theorem. Hence the inclusion is an isomorphism and all the sheaves in question are free at the codimension-one points relevant there.
+
+Sum the determinant divisors \(B\) for the finitely many tests, keeping the same notation \(B_t\) for the restriction of their sum. We have proved
+\[
+                          B_t\leq D_t
+                    \quad\text{for every closed }t\in C,
+ \qquad
+                          B_t=D_t
+                    \quad\text{for }t\text{ in a nonempty open of }C,
+\]
+and the class of \(B_t\) is independent of \(t\). If the marked fiber \(s\) preserves rank, \(D_s+E\) has exceptional support. Its subdivisor \(B_s+E\) therefore has exceptional support. By numerical invariance the same is true of \(B_t+E\) for every \(t\), and on the indicated general open this is exactly \(D_t+E\). This proves the specialization statement and hence openness.
+\end{proof}
+
+\begin{remark}
+The inequality in the proof comes from the possible finite-index enlargement of the specialized source lattice into its double dual on the total space. It does not require the defect primes to stay fixed or to avoid the singular locus downstairs.
+\end{remark}
+
+The following example shows that openness cannot be strengthened to closedness, even for one generically invertible test between rank-one reflexive sheaves with a fixed target.
+
+\begin{proposition}\label{c261:example}
+There is an integral projective seminormal Gorenstein complex surface \(X\), a fixed rank-one reflexive target \(Q\), and a flat family of injections with rank-one reflexive sources, parametrized by \(\mathbb P^1\), whose rank-preservation locus is \(\mathbb P^1\) minus two distinct points.
+\end{proposition}
+\begin{proof}
+Let \(Y=\mathbb P^1\times\mathbb P^1\) and let \(C_1,C_2\) be distinct fibers of a projection. Pinch their disjoint union to a single \(\mathbb P^1=L\), by identifying each fiber isomorphically with \(L\). Ferrand's construction \cite[Sections~2.2, 5.4 and~6.1--6.3]{c259:Ferrand} gives a finite birational map \(\nu:Y\to X\) with closed immersion \(j:L\hookrightarrow X\). An ample line bundle on the product restricts to lines of equal degree on the two fibers and these restrictions descend to \(L\); hence a compatible ample line bundle descends to \(X\), which is projective by ampleness descent along a finite surjection \cite[Lemma~30.17.2]{c261:Stacks}. The scheme \(X\) is integral, and its normalization is \(Y\). At closed points of \(L\) the completed local rings are ordinary double crossings, so \(X\) is Gorenstein. It is seminormal by the fiber-product description of the pinching: an element of the normalization whose square and cube lie in the pinched ring has agreeing squares and cubes on the two fibers, hence agreeing values there and belongs to the pinched ring.
+
+Put \(Q=\nu_*\OO_Y\); it is reflexive, by the normalization--conductor identity. Restriction to the two fibers gives the surjection
+\[
+                         Q\longrightarrow j_*\OO_L^{\oplus2}.
+\]
+Let \(S=\mathbb P^1\). Over \(L\times S\), take the tautological line subbundle of the trivial rank-two bundle. Let \(P\subset Q\boxtimes\OO_S\) be its inverse image under the corresponding surjection. There is an exact sequence
+\[
+ 0\longrightarrow P\longrightarrow Q\boxtimes\OO_S
+       \longrightarrow j_*\OO_L\boxtimes\OO_S(1)\longrightarrow0 .
+\]
+In particular \(P\) is flat over \(S\) and the sequence remains exact on the fibers. Each source fiber is torsion-free and rank one. It is also reflexive: its depth at every closed point of \(L\) is two by the depth lemma (the normalization is smooth, and the displayed quotient is a line on a smooth curve); at the generic double point of \(L\) it is a fractional lattice isomorphic to the local ring or to its normalization, both reflexive. Off \(L\) it is locally free. The local depth criterion for reflexivity then applies \cite[Lemma~31.13.10]{c261:Stacks}.
+
+For a parameter \([a:b]\) with \(ab\ne0\), the selected source line in the two-dimensional residue space projects nontrivially to both branches. Its normalized lattice is the entire target lattice on each branch. There are no defective primes, so the fiber test preserves rank. At either coordinate-axis parameter, the normalized source is unchanged on one branch and has index one in the target on the other. That branch is a fiber \(C_i\) of self-intersection zero, so the singleton defect is not exceptional and rank is not preserved. The criterion proves the claimed open locus.
+\end{proof}
+
+
+\section{A surface for the converse statements}
+
+\begin{setup}[Paired complete fibers]\label{c259:model}
+For each of finitely many blocks, take two distinct fibers of
+the first projection of \(\mathbf P^1\times\mathbf P^1\), with all
+these fibers different. Turn the two fibers of a block into isomorphic
+reduced chains \(A,B\) of any prescribed common length. This is done
+by successive blowups at smooth points of end components away from
+their nodes; no multiplicity is introduced. Let \(Y\) be the smooth
+surface so obtained. Identify the two chains in each block
+componentwise with the same rational chain, different blocks giving
+disjoint chains. Write \(L\) for their disjoint union and \(D\) for
+the union of the chosen fibers on \(Y\). Pinch \(Y\) along the finite
+map \(D\to L\), with normalization \(\nu:Y\to X\) and closed immersion
+\(j:L\hookrightarrow X\).
+\end{setup}
+
+Here are the facts used about this construction.
+The pushout exists by \cite[Theorem~5.4]{c259:Ferrand}.
+It is the disjoint-support version of \cite[Setup~1.2]{c259:chain}.
+We include the verifications relevant to changing the line bundles.
+The scheme is integral and proper, with finite birational normalization
+as indicated. Its structure sheaf is the inverse image of the diagonal
+in \(j_*(\OO_L\oplus\OO_L)\) under restriction from
+\(\nu_*\OO_Y\). It is seminormal, since an element with square and
+cube in the local ring lies in the normalization and has equal
+restrictions on the two reduced copies. At a closed point of \(L\)
+the completed ring consists of two copies of \(\C[[x,y]]\) agreeing
+modulo \(f\), with \(f=x\) at a smooth point of the chain and \(f=xy\)
+at a node. This is \(\C[[x,y,z]]/(z(z-f))\) via \(z\mapsto(0,f)\).
+Thus \(X\) is Gorenstein.
+
+One can prescribe arbitrary integral component degrees for a line
+bundle on \(Y\), provided their sum is the same on every complete
+fiber under consideration. Start with a line bundle of that fiber
+degree on the product. Read each blowup sequence backwards, merging
+the degree on the new component into its neighbor. In forward order
+subtracting a multiple of the exceptional divisor transfers that
+amount of degree from the old component to the new one. Different
+fibers can be treated independently. On a chain the resulting
+multidegree determines the line bundle, since node gluing constants
+can be absorbed successively.
+
+In particular we may choose positive degrees matching across each
+pair, with common total on every fiber. Such a bundle is relatively
+ample, and becomes ample by a sufficiently positive twist from the
+base. It descends to \(X\) by matching its restrictions with a line
+bundle on \(L\) \cite[Section~2.2]{c259:Ferrand}. By finite descent
+of ampleness, \(X\) is projective. Only this auxiliary polarization
+has to descend: the line bundles used to define the tests may have
+different multidegrees on \(A\) and \(B\).
+
+Direct images of line bundles from \(Y\) are rank-one maximal
+Cohen--Macaulay sheaves on \(X\), since a system of parameters
+remains one at the finitely many points above it.
+We use that maximal Cohen--Macaulay sheaves on this Gorenstein
+surface are reflexive, by duality; see also
+\cite[Lemma~1.2]{c259:surfaces}.
+For a complete fiber with consecutive components \(C_a\) one has
+\[
+                \left(\sum_a x_a C_a\right)^2
+                    =-\sum_a (x_a-x_{a+1})^2 ,
+\]
+since the total fiber has zero intersection with each component.
+A proper subset is negative definite and the full fiber is not.
+Consequently, for tests with defects supported on \(D\), the rank
+criterion asks that the selected defects omit at least one
+component of \emph{each} complete fiber.
+
+Throughout the constructions, a bundle on a fixed scheme is also
+used for its pullback to the product with the parameter base.
+Flatness refers to flatness over the base, and reflexivity of the
+test sheaves is required on the fibers, not on an arbitrary total
+space.
+
+
+\section{Realization of constructible rank loci}
+\label{c262:section}
+
+We now show that constructible loci, rather than just closed loci, already arise in rank one. In the construction the source is common to all labels over the entire base, although it can vary with the base point. For closed face loci the source can be chosen constant.
+
+\begin{theorem}\label{c262:realize}
+Let \(S=\operatorname{Spec}R\) be an affine complex scheme of finite type and \(I\) a finite label set. For every nonempty \(J\subseteq I\) prescribe a constructible subset \(Z_J\subseteq S(\C)\), with
+\[
+ Z_J\subseteq Z_{J'}\qquad
+ (\varnothing\ne J'\subseteq J).
+\]
+There is a surface as in Setup~\ref{c259:model} and a family of injections \(\mathcal P\to\mathcal Q_i\) on \(X\times S\) with common source, flat source and targets over \(S\), rank-one reflexive geometric fibers, and cokernels all isomorphic on \(X\times S\) to \(j_*\OO_L\boxtimes\OO_S\). For \(s\in S(\C)\), the rank-preserving nonempty sublists of the fiber family are precisely the \(J\) with \(s\in Z_J\). If all the \(Z_J\) are closed, the common source can be taken to be pulled back from \(X\).
+\end{theorem}
+
+\begin{proof}
+Write the complement of each \(Z_J\) as a finite union of basic constructible sets
+\[
+ C(J;\boldsymbol f,g)=
+ \{s:f_1(s)=\cdots=f_m(s)=0,\ g(s)\ne0\},\qquad
+ f_h,g\in R.
+\]
+This is possible by Noetherianity and affineness, using finitely many equations for closed sets and finitely many principal opens for their open complements. Take one disjoint block of the model for each such basic set. We will make this block obstruct a nonempty sublist \(K\) exactly when
+\[
+                  J\subseteq K,\qquad s\in C(J;\boldsymbol f,g).
+ \tag{*}
+\]
+If there are no basic sets, introduce a dummy block with an identically zero \(g\) and any nonempty \(J\). For an empty label set first use one dummy label and then discard its test.
+
+Here is the construction in one block. Denote its two complete fibers by \(A,B\), its folded chain by \(L_b\), and their sum by \(D\) within this block. Divide the components of \(L_b\) into a negative part \(L_-\) and a positive part \(L_+\), each taken with its reduced closed subscheme structure. Use one negative component for each equation \(f_h=0\), all internal and separated by positive components. More precisely, start with a positive component, and then alternate negative and positive components \(m\) times. The positive components immediately adjacent to the negative components are constant first-axis slots. Append a list of slots on the positive part separated by intervening positive bridge components: one slot for each \(j\in J\), one slot for \(g\), and any extra constant first-axis slots necessary to obtain uniform lengths, with the first slot of the appended list separated from the preceding constant first-axis slot by a bridge. Thus there is always a constant first-axis slot. Write \(D_+\) for the preimage of \(L_+\) in the two selected fibers. The positive and negative parts meet only transversely at the two nodes of each negative component.
+
+Choose an invertible sheaf \(M\) on the normalization with matching restrictions to the two copies of each folded chain. Give \(M\) degree \(-2\) on every negative component of either fiber; choose its restrictions on the positive components so that
+\[
+                  V_+ = M(D_+)|_{L_+}
+\]
+on either copy has degree zero on slots and degree two on bridges. Here the expression denotes restriction to the chosen copy followed by the isomorphism with \(L_+\). The restrictions on the two copies may be identified. In particular, on every negative component \(C_-\) we may identify the two restrictions of \(M\) with \(\OO_{C_-}(-p-q)\), where \(p,q\) are its two nodes. All choices of these identifications and node frames are made over \(\C\).
+
+The degree prescriptions are simultaneous on all blocks, as follows. Pad every basic condition to the same number of equations by using extra zero functions; use the same number of variable slots (for example \(|I|\)), filling unused ones with constant first-axis slots. The chain layouts, the negative degrees, and the required degrees of \(V_+\) then agree at each position in every block. The correction from \(V_+\) to the degree of \(M\) at a positive component is the intersection with \(-D_+\), determined by the layout and independent of the block. Hence the prescribed multidegrees of \(M\) have the same total on every complete fiber and are matching on the two copies. Setup~\ref{c259:model} supplies a single invertible sheaf \(M\) realizing them. Padding introduces no additional condition in (*).
+
+In what follows all sheaves on the normalization and on \(X\) are pulled back to the product with \(S\). We describe the constructions simultaneously on the disjoint union of the blocks, using the same notation \(L_-,L_+,D_+\) for the respective unions. Put \(F=\nu_*M\) and \(T=\nu_*M(D_+)\), where the notation includes this base change; the positive Cartier divisor \(D_+\) is on the smooth normalization. Define the common source by
+\[
+ 0\longrightarrow\mathcal P\longrightarrow F
+ \longrightarrow j_*\left(\bigoplus_{h}
+                    \OO_{C_{-,h}}(-p_h-q_h)\right)\boxtimes\OO_S
+ \longrightarrow0 .
+ \tag{5.1}\label{c262:source}
+\]
+The last map restricts \(M\) to each of the two negative components above \(C_{-,h}\), and uses the row \((1,f_h)\) in the chosen identifications. The first entry is a unit, so this is a surjection. All negative components in this sum are disjoint. If there are no negative components the source is \(F\).
+
+The divisor restriction sequence for \(D_+\), pushed forward by the finite normalization, gives
+\[
+             T/F=j_*(V_+\oplus V_+)\boxtimes\OO_S,
+ \tag{5.2}\label{c262:positive}
+\]
+where the notation on the right includes extension from \(L_+\) by its closed immersion into \(L\). For each label \(i\), choose a nowhere-zero pair of sections of \(V_+\) on \(L_+\times S\) as follows. Use the actual pair \((1,0)\) at every constant first-axis slot (fix frames on all degree-zero components). At the slot for \(j\in J\) use \((1,0)\) if \(i=j\) and \((0,1)\) otherwise, and use \((g,1)\) at the slot for the inequality. In particular the values at attachments to negative components are always the actual first-axis vector. No nontrivial bridge is needed in the initial alternating region, since adjacent positive components there are separated by negative components.
+
+For completeness the bridge interpolation works over the entire ring \(R\). Between two constant axis vectors use \((x^2,y^2)\) or its swap for opposite axes, and \((x^2+y^2,xy)\) or its swap for equal axes. Here \([x:y]\) are coordinates with the two attaching points at the coordinate points. Between the first axis and \((g,1)\) use \((x^2+g y^2,y^2)\). To avoid interpolating directly between the second axis and \((g,1)\), place an extra constant first-axis slot on each side of the \(g\)-slot, and use only the first-axis bridge just specified (with coordinates reversed for a bridge in the opposite direction). The extra constant slots and their bridges are included uniformly in the layout. Every required pair has no common zero on any geometric fiber and has both entries generically nonzero on every bridge, including when \(g=0\). The prescribed endpoint values in the fixed frames are exact, so the pairs glue to sections on each connected positive subchain over \(S\). These choices give a line subbundle \(\OO_{L_+\times S}\hookrightarrow (V_+\oplus V_+)\boxtimes\OO_S\), whose quotient is invertible on \(L_+\times S\). Let \(\mathcal Q_i\) be its inverse image in \(T\). Then \(F\subseteq\mathcal Q_i\), and \(\mathcal P\subseteq\mathcal Q_i\).
+
+We verify the crucial fixed-quotient assertion over the scheme \(S\), not only over its closed points. Write \(E_i=\mathcal Q_i/\mathcal P\). It has an exact sequence with submodule \(F/\mathcal P\) from \eqref{c262:source} and quotient \(\mathcal Q_i/F=\OO_{L_+\times S}\) pushed forward to \(X\times S\). The conductor kills \(E_i\), since multiplication of \(T\) by the conductor lands in \(\nu_*M(-D_-)\subseteq\mathcal P\), where \(D_-\) is the inverse image of the negative part. Thus regard \(E_i\) as a sheaf on \(L\times S\).
+
+Away from the positive-negative interfaces the line bundle assertion follows directly from the two quotient descriptions. At such an interface choose parameters \(x,y\) on each copy of the smooth normalization so that the negative component is \(x=0\) and the positive component is \(y=0\), using the same parameters on the folded conductor. We use these coordinates locally, or after faithfully flat completion at the interface. The folded curve ring is locally of the form \(R[[x,y]]/(xy)\) after completion in the curve coordinates. Let \(e\) be the local generator of \(F/\mathcal P\) on the negative component, using its line bundle \(\OO(-p-q)\) as a free local module. Let \(w\) be a lift in \(E_i\) of the generator of the chosen positive line, represented upstairs by \(p'/y\) for a pair \(p'\) of sections of \(M\). Multiplying by \(y\) gives
+\[
+                            y w=u e .
+ \tag{5.3}\label{c262:interface}
+\]
+The value of \(u\) modulo the interface ideal is a unit: the positive pair has first coordinate a unit and second coordinate zero at the node, and the negative row is \((1,f_h)\). This follows in the chosen frames over all of \(S\), and does not require passing to reduced fibers. The coefficient \(u\) is consequently a unit locally at the interface. Hence \(w\) generates \(E_i\) there. If \(a w=0\) then its image on the positive part implies \(a=yb\); equation \eqref{c262:interface} implies \(b\) annihilates \(e\), so \(b\in(x)\). Therefore \(a=0\). This verifies the isomorphism with the free rank-one module, also for nonreduced \(R\), since these ideal and annihilator identities hold in the nodal ring over any coefficient ring. Faithfully flat local verification suffices for invertibility.
+
+Moreover, the restriction of \(E_i\) to the positive part is identified with \(\OO_{L_+\times S}\) via the stated quotient. The restriction to a negative component is canonically obtained from the embedded \(\OO_{C_-}(-p-q)\boxtimes\OO_S\) by allowing the two simple zeros at the attachments to be canceled: equation \eqref{c262:interface} identifies that embedded line with the ideal of the two nodes times the restricted line. It follows that the negative restriction is \(\OO_{C_-}\boxtimes\OO_S\). Thus the restrictions of \(E_i\) to every component product are trivial over the entire base. The gluing scalars at nodes are units in \(R\). Since each block has tree dual graph, rescale the component trivializations recursively along its edges, starting from a root component, to make every gluing scalar equal to one. The resulting global trivialization on each chain proves \(E_i\simeq\OO_{L\times S}\) for every label, with no need for a trivialization chosen uniformly among different labels.
+
+All these constructions are flat over \(S\). Indeed \(F\) and \(T\) are pullbacks of fixed coherent sheaves on \(X\), hence flat over \(S\). The negative quotient in \eqref{c262:source}, the positive subline and its invertible quotient in \eqref{c262:positive} are locally free on the indicated curve products and remain flat over \(S\) after pushforward by the closed immersions. The two kernel constructions preserve flatness and commute with base change by the flatness of both ambient sheaf and quotient. The sequence \(0\to\mathcal P\to\mathcal Q_i\to E_i\to0\) also commutes with base change by the flatness just proved for \(E_i\). On each geometric fiber the negative quotient, when nonzero, is a line bundle on a disjoint union of smooth curves, and the positive quotient of \(T\) by \(\mathcal Q_i\) is a line bundle on a reduced nodal subchain or disjoint union of such chains. Both have depth one at their closed support points. The ambient \(F,T\) are maximal Cohen--Macaulay by Setup~\ref{c259:model}; the depth lemma gives depth two for the kernels at closed points. Elsewhere these kernels are torsion-free of rank one, and in local dimension one torsion-freeness gives maximal depth. Gorenstein duality implies reflexivity of their geometric fibers.
+
+It remains to compute defects on a fixed fiber over \(s\). Along a negative component the target is \(F\), while the source is cut out modulo the conductor by the row \((1,f_h(s))\). On the first branch its normalized lattice is smaller than that of \(F\) if and only if \(f_h(s)=0\); on the second branch it is always equal to that of \(F\). Indeed the kernel in the two residue coordinates is spanned by \((-f_h(s),1)\), and nonzero projection onto a branch generates the full lattice over its discrete valuation ring. Along a positive component the source is \(F\); the target lattice is enlarged by one pole on a branch if and only if the corresponding coordinate of the chosen positive pair is generically nonzero there. In particular a constant first-axis slot ensures that the second complete fiber is never covered by the defects of any sublist. Every bridge has both branches marked for every label, and the variable slot for \(j\) has its first branch marked by exactly the label \(j\). The inequality slot has its first branch marked for all labels if \(g(s)\ne0\), and for none otherwise. Therefore for a nonempty sublist \(K\) the first chain of this block is covered in full exactly under (*).
+
+The criterion of Theorem~\ref{c259:criterion} is that no complete selected chain be covered, independently in every disjoint block. Consequently \(K\) fails to be a face precisely at those points lying in a basic nonface set for some nonempty \(J\subseteq K\). By the prescribed downward compatibility this union is exactly \(S(\C)\setminus Z_K\), which proves the assertion. Finally if all \(Z_J\) are closed their complements are open, and the basic sets can be chosen using only principal opens, with no equations \(f_h\). Then there is no negative component in any block, and \(\mathcal P=F\) is pulled back from \(X\).
+\end{proof}
+
+\section{Arbitrary open face loci with a fixed target}
+\label{c263:section}
+
+We use the double-chain model of Setup~\ref{c259:model}.
+In each block two disjoint complete reduced chain fibers
+\(A_J,B_J\) of a smooth rational ruled surface with point
+blowups are identified component by component with the same
+reduced nodal chain \(L_J\) in a projective integral image
+\(X\).  Distinct blocks use distinct fibers and disjoint image
+chains.  We write \(Y\) for the smooth normalization, \(\nu:Y\to X\)
+for the normalization map, and \(j_J:L_J\hookrightarrow X\)
+for the closed inclusions.
+In particular the only branches over a generic point of a
+component of \(L_J\) are the corresponding components of
+\(A_J\) and \(B_J\); both maps on these reduced components
+are isomorphisms.
+We will use \emph{both} complete fibers, not a complete fiber
+on one side and a proper subfiber on the other.  The last
+component of each chain will serve a different purpose.
+
+\begin{theorem}[Fixed-target realization]
+\label{c263:theorem}
+Let \(S\) be an affine scheme of finite type over \(\C\),
+and \(I\) a finite index set. Suppose that for every complex
+point \(s\in S(\C)\) a downward-closed collection
+\(\mathcal K_s\subseteq 2^I\) containing \(\varnothing\)
+is given, and that for each \(J\subseteq I\) the locus
+\[
+                  U_J=\{s:J\in\mathcal K_s\}
+\]
+is Zariski open in \(S(\C)\).
+Then there exist a fixed integral projective surface \(X\),
+a fixed rank-one reflexive sheaf \(F\) on \(X\), and relative
+inclusions
+\[
+         f_i:\mathcal P_i\longrightarrow
+                        \operatorname{pr}_X^*F
+         \qquad (i\in I)
+\]
+of coherent sheaves on \(X\times S\), with the following
+properties.
+\begin{enumerate}
+\item The sheaves \(\mathcal P_i\) are flat over \(S\).
+Each source fiber is rank-one reflexive.
+Every fiber \(f_i(s)\) is injective and generically
+invertible.  Moreover all cokernels, including the relative
+cokernels, are the same fixed module pulled back from \(X\).
+\item For every \(s\in S(\C)\) and \(T\subseteq I\), the
+reflection for the tests \(\{f_i(s):i\in T\}\) preserves
+rank on every object if and only if \(T\in\mathcal K_s\).
+\end{enumerate}
+Thus there is no restriction on the prescribed open face
+loci other than the indicated downward-closed condition.
+The target in this theorem is fixed both across the base
+and across the indices.
+\end{theorem}
+
+\begin{proof}
+For the empty label set take one dummy label with full complex and discard its test.
+Assume \(I\ne\varnothing\).  For each nonempty \(J\subseteq I\)
+choose finitely many functions
+\(\gamma_{J,1},\ldots,\gamma_{J,a_J}\in H^0(S,\OO_S)\)
+whose common vanishing locus on the complex points is
+\(S(\C)\setminus U_J\).  This is possible by affineness and
+Noetherianity, including when \(S\) is nonreduced.
+The empty list of functions is allowed for a locus equal
+to all of \(S(\C)\); a locus equal to the empty set can be
+defined by the function \(1\).
+
+Put
+\[
+            b_J=|J|+a_J,\qquad
+            q=1+\max_{\varnothing\ne J\subseteq I}b_J .
+\]
+Use the model of Setup~\ref{c259:model} with one block for
+each nonempty \(J\subseteq I\), all chains having \(q\)
+components.  In particular \(q\geq2\).
+The first \(|J|\) component positions of a block are in
+bijection with the elements of \(J\), the next \(a_J\)
+positions correspond to the functions just chosen, and
+all remaining positions are padding. The last position,
+number \(q\), is always padding.
+The surface, the image chains, and their identifications
+are fixed throughout the family over \(S\).
+
+\smallskip
+\noindent\emph{The fixed line bundle upstairs.}
+Choose an invertible sheaf \(M\) on \(Y\) with the following
+degrees on the components:
+\[
+ \begin{array}{c|c}
+ \text{components}&\deg M\\ \hline
+ \text{all components of }A_J&0\\
+ \text{components }1,\ldots,q-1\text{ of }B_J&-2\\
+ \text{component }q\text{ of }B_J&2(q-1).
+ \end{array}
+\]
+These prescriptions are compatible with the full fiber
+degrees: the sum on each complete reduced fiber is zero.
+We recall why they are attained by one line bundle.
+The chains in the model are formed by successive blowups
+at smooth points of fiber components. At a blowup
+\(a:Y'\to Y_0\) with exceptional curve \(E\), twisting
+\(a^*M_0\) by \(\OO_{Y'}(-tE)\) gives the new exceptional
+component degree \(t\) and subtracts \(t\) from the degree
+of the strict transform of the old component. This identity
+holds for every integer \(t\), without a positivity
+requirement for \(M\).
+Start from the desired final degrees and merge the degrees
+in reverse order of the blowups. Their sum on each original
+fiber is zero. Starting from the trivial bundle on the
+original ruled product, the forward choices of \(t\)
+therefore realize all prescriptions. Choices over distinct
+fibers do not interfere.
+
+There is likewise no polarization incompatibility in this
+model. One can prescribe positive matching degrees on
+corresponding components of the two chains, for instance
+equal degree one on every component before a common
+rescaling. Both complete fibers have the same total
+degree \(q\). The same blowup calculation realizes
+these degrees, beginning with fiber degree \(q\) on the
+product. Positive degrees on all fiber components give
+relative ampleness; twisting by a sufficiently positive
+pullback from the base and then taking a suitable power
+gives the projective pinching of
+Setup~\ref{c259:model}.  Thus the prescriptions on \(M\)
+do not require bending the matching polarization or
+removing a component which would change its degree.
+
+A line bundle on a reduced chain of projective lines is
+determined by its multidegree: gluing constants at the
+nodes can be absorbed recursively, starting at an end
+of the chain. In particular
+\(M|_{A_J}\simeq\OO_{A_J}\). Fix one such isomorphism
+in every block.
+Via the two identifications of the reduced chains with
+\(L_J\), write \(M_{B_J}\) for the invertible sheaf
+\(M|_{B_J}\) viewed on \(L_J\).
+Set
+\[
+           F=\nu_*M,\qquad
+           G=\bigoplus_{\varnothing\ne J\subseteq I}
+                                    (j_J)_*\OO_{L_J}.
+\]
+The target \(F\) is rank-one reflexive as in the normalization
+construction of Setup~\ref{c259:model}. The module \(G\)
+is fixed.
+
+\smallskip
+\noindent\emph{The row maps in the family.}
+For each component position \(u<q\) of \(B_J\) choose a
+nonzero section \(p_{J,u}\) of the restriction of
+\(M_{B_J}^{-1}\), which has degree two.
+Choose it to vanish at every node on that component.
+There are at most two such nodes, so the section exists.
+The choices are fixed and do not depend on \(s\).
+
+For \(i\in I\), define the scalar \(c_{i,J,u}\) at each
+position \(u<q\) as follows:
+\begin{equation}
+\begin{array}{ll}
+ \text{position corresponding to } j\in J:
+          &c_{i,J,u}=0\text{ if }i=j,\quad
+                 c_{i,J,u}=1\text{ if }i\ne j;\\
+ \text{position corresponding to }\gamma_{J,h}:
+          &c_{i,J,u}=\gamma_{J,h};\\
+ \text{padding position}:&c_{i,J,u}=0.
+\end{array}
+\label{c263:coefficients}
+\end{equation}
+On \(L_J\times S\) these rules give a morphism
+\[
+      h_{i,J}:\operatorname{pr}_{L_J}^*M_{B_J}
+                                    \longrightarrow\OO_{L_J\times S}
+\]
+whose restriction to component \(u<q\) is the section
+\(c_{i,J,u}p_{J,u}\), and whose restriction to component
+\(q\) is zero. The restrictions glue because at every
+node both values are zero. This can be checked using the
+normalization exact sequence of the reduced nodal chain,
+and remains true over \(S\) by tensoring over \(\C\).
+On the last component the zero map is also the only
+possible map to the trivial line bundle, since \(M\)
+has strictly positive degree there.
+
+Restriction from \(Y\) to the two chains in a block,
+followed by their identifications with \(L_J\), gives
+a surjection of sheaves on \(X\)
+\[
+             F\longrightarrow
+                   (j_J)_*(\OO_{L_J}\oplus M_{B_J}).
+\]
+Indeed the corresponding restriction on \(Y\) is
+surjective, and finite pushforward is exact. The
+restrictions for all blocks simultaneously are
+surjective since the chains on \(Y\) are disjoint.
+After pulling these sheaves to \(X\times S\), for each
+\(i\) compose the restriction to each block with the
+row map
+\[
+                 (a,b)\longmapsto a+h_{i,J}b .
+\]
+This defines a surjection
+\(\theta_i:\operatorname{pr}_X^*F
+                   \to\operatorname{pr}_X^*G\) on \(X\times S\).
+Surjectivity follows from the coefficient \(1\) on the
+first summand of every block, also at its nodes.
+Define
+\[
+  0\longrightarrow\mathcal P_i
+     \xrightarrow{f_i}\operatorname{pr}_X^*F
+     \xrightarrow{\theta_i}\operatorname{pr}_X^*G
+     \longrightarrow0 .
+     \tag{6.1}\label{c263:kernel}
+\]
+All these sheaves are coherent.
+The middle and the right-hand sheaves are flat over \(S\),
+being pulled back from \(X\) over the field \(\C\);
+consequently the kernels are flat over \(S\) and the
+sequence remains exact on every fiber.
+The quotient is supported on the image chains, so every
+fiber map is a generic isomorphism.
+On a geometric fiber, the target is maximal Cohen--Macaulay
+and the quotient is the pushforward of the structure sheaf
+of disjoint nodal chains. It has depth one at the closed
+points of its support. The depth lemma at these points,
+together with torsion-freeness in codimension one, proves that
+the rank-one kernel is maximal Cohen--Macaulay. It is therefore
+reflexive by Gorenstein duality.
+This proves all claims in part 1, including that the actual
+relative quotient, not just its numerical invariants or
+support, is the fixed pullback of \(G\).
+
+\smallskip
+\noindent\emph{Computing the defects on the normalization.}
+Fix \(s\in S(\C)\) and consider the generic point \(\xi\)
+of one of the reduced components of \(L_J\).
+There are exactly two corresponding prime divisors of \(Y\),
+one in \(A_J\) and one in \(B_J\).
+In the local finite normalization algebra over
+\(\OO_{X,\xi}\), their localizations are discrete valuation
+rings, with the same residue field \(k(\xi)\) under the
+folding identifications.
+The target \(F_\xi\) is an invertible module for that
+semilocal normalization algebra.
+Trivialize it over that algebra. By the Chinese remainder
+theorem, its residue values at the two branches can be
+prescribed independently.  With compatible identifications
+of the residues the quotient map at \(\xi\) in
+\eqref{c263:kernel} is exactly the row
+\[
+              (a,b)\longmapsto a+h b ,
+              \qquad h\in k(\xi),
+\]
+where \(h\) is the generic value of \(h_{i,J}\) on
+that component at \(s\).
+
+The torsion-free pullback of the kernel \(\mathcal P_i(s)\) to
+\(Y\) is identified with its image in \(M\).
+In fact the adjoint pullback map to \(M\) is generically an
+isomorphism, so its kernel is torsion and the target
+is torsion-free. At the two branch localizations, its
+image is the span of the corresponding branch values of
+the kernel of the row.
+On the \(B_J\) branch, one may choose residue \(b=1\) and
+\(a=-h\); thus the branch image contains a unit, and
+there is never a defect there.
+On the \(A_J\) branch, if \(h\ne0\), the residues
+\(a=1,\ b=-1/h\) are permitted, so again the branch image
+contains a unit. If \(h=0\), however, every kernel element
+has first residue zero, and the branch image is contained
+in the maximal ideal of the discrete valuation ring.
+It contains the image of the conductor times the target,
+which localizes to that maximal ideal, so equality holds. In particular
+the normalized map is then not invertible.
+We have proved the reduced-defect rule
+\begin{equation}
+ \begin{aligned}
+  \text{defect on a component of }A_J
+     &\ \Longleftrightarrow\ h_{i,J}
+                         \text{ vanishes identically there at }s,\\
+  \text{defect on a component of }B_J
+     &\ \text{never occurs.}
+ \end{aligned}
+ \label{c263:defectrule}
+\end{equation}
+There are no defects at any other prime divisors upstairs,
+since the quotient is supported on the indicated image
+chains and the model has no other branches over their
+generic points.
+
+\smallskip
+\noindent\emph{The face condition.}
+Fix a subcollection \(T\subseteq I\) of the tests.
+By \eqref{c263:defectrule}, in block \(J\) the reduced
+union of their defect supports consists only of selected
+components of \(A_J\).
+The component corresponding to \(j\in J\) is in the union
+exactly when \(j\in T\).
+Each component corresponding to a function \(\gamma_{J,h}\)
+is in the union exactly when \(T\ne\varnothing\) and
+\(\gamma_{J,h}(s)=0\).
+All padding components, in particular the last component,
+are in the union exactly when \(T\ne\varnothing\).
+Therefore
+\[
+ \begin{split}
+  A_J\subseteq\text{defect union}
+     \quad\Longleftrightarrow\quad&
+       J\subseteq T\ \text{ and }\
+       \gamma_{J,h}(s)=0\ \text{for all }h\\
+     \quad\Longleftrightarrow\quad&
+       J\subseteq T\ \text{ and }\ J\notin\mathcal K_s .
+ \end{split}
+\]
+The nonemptiness condition on \(T\) is automatic on the
+right, since \(J\ne\varnothing\).
+A complete reduced chain fiber has a negative semidefinite
+intersection matrix with kernel the constant vector;
+any proper subset of its components has negative-definite
+intersection matrix. Distinct selected fibers are disjoint.
+This is the fiber intersection calculation in
+Setup~\ref{c259:model}. The complete \(B_J\) fibers
+do not affect the calculation: not one of their components
+occurs as a defect. This explains why using a complete
+second fiber is harmless.
+
+Theorem~\ref{c259:criterion} now says that all ranks are
+preserved for the subcollection \(T\) exactly when none of
+the complete fibers \(A_J\) lies in its defect union.
+By the last equivalence this means that every nonempty
+\(J\subseteq T\) belongs to \(\mathcal K_s\).
+Downward closure and \(\varnothing\in\mathcal K_s\)
+make that condition equivalent to \(T\in\mathcal K_s\).
+This proves part 2.
+\end{proof}
+
+\begin{remark}
+The last padding component carries the compensating
+positive degree of \(M\) on the second complete fiber.
+It is not an independent variable in the face data.
+The zero row on this component activates the corresponding
+defect on the first fiber for every nonempty subcollection,
+but never on the second fiber. Thus the compensating
+degree corrects the fiber-degree constraint without
+creating an unwanted obstruction. The varying kernels are reflexive on the fibers; they need not be locally free.
+\end{remark}
+
+
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{c259:main}]
+The constructibility and fixed-source assertions follow from Theorems~\ref{c259a:constructible} and~\ref{c259a:closed}; the fixed-target assertion is Theorem~\ref{c261:open}. Theorem~\ref{c262:realize} gives both the unrestricted and the fixed-source converses, and the preceding construction gives the fixed-target converse.
+\end{proof}
+
+
+\begin{thebibliography}{99}
+\small\raggedright\setlength{\itemsep}{3pt}
+
+\bibitem{c259:rank}
+\href{https://github.com/JA20261201/MATH/blob/c430128764f4e2f3eefb7abd39f6c67c5fc7ebd9/publications/2027-01-01/geometry/ReflectionAndDivisorSupport.pdf}{\emph{Reflection on singular varieties:
+bundle targets and preservation of rank}}, companion manuscript (2027).
+\bibitem{c259:surfaces}
+\href{https://github.com/JA20261201/MATH/blob/87bb8aae479a76fdbf64d6c613e50cb3e851615d/publications/2027-01-01/geometry/TwoUniversalSurfaceClasses.pdf}{\emph{Rank-preserving subfamilies on singular surfaces:
+two universal classes and their intersection}}, companion manuscript (2027).
+\bibitem{c259:chain}
+\href{https://github.com/JA20261201/MATH/blob/83bbe9173057083043d91720cebdf652fc7f7e8d/publications/2027-01-01/geometry/FixedChainRankLoci.pdf}{\emph{Rank loci on a fixed pinched surface:
+two chains, one source and one quotient}}, companion manuscript (2027).
+\bibitem{c259:Boucksom}
+S.~Boucksom,
+\href{https://doi.org/10.1016/j.ansens.2003.04.002}{Divisorial Zariski decompositions on compact complex manifolds},
+\emph{Ann. Sci. \'Ecole Norm. Sup.} (4) \textbf{37} (2004), 45--76.
+\bibitem{c259:Ferrand}
+D.~Ferrand, \href{https://doi.org/10.24033/bsmf.2455}
+{Conducteur, descente et pincement},
+\emph{Bull. Soc. Math. France} \textbf{131} (2003), 553--585.
+
+
+\bibitem{c259a:stacks}
+The Stacks Project Authors,
+\emph{The Stacks Project}.
+Algebra, Section~10.118 (generic flatness);
+Morphisms, Theorem~29.23.3 (Chevalley);
+More on Algebra, Lemmas~15.24.7 and~15.24.19
+(flat pullback and codimension-one description of reflexive
+modules over normal domains);
+Divisors, Lemmas~31.13.12 and~31.13.14
+(extension across codimension two and extension of maps to
+reflexive hulls), and Section~31.30 (rank-one reflexive sheaves).
+\url{https://stacks.math.columbia.edu/tag/051Q};
+\url{https://stacks.math.columbia.edu/tag/054K};
+\url{https://stacks.math.columbia.edu/tag/0AUY};
+\url{https://stacks.math.columbia.edu/tag/0AVT};
+\url{https://stacks.math.columbia.edu/tag/0EBK}.
+
+\bibitem{c261:Stacks}
+The Stacks Project Authors, \emph{The Stacks Project},
+Lemma~30.17.2, \url{https://stacks.math.columbia.edu/tag/0B5V};
+Section~31.13, especially Lemmas~31.13.6, 31.13.10 and 31.13.15,
+\url{https://stacks.math.columbia.edu/tag/0AVT}.
+
+
+
+
+
+\end{thebibliography}
+\end{document}

@@ -14,6 +14,8 @@
 
 ### 已复核 · Checked
 
+- [保秩轨迹的三分法 / Variation of rank preservation in families](publications/2027-01-01/geometry/VariationOfRankPreservation.pdf)：固定整射影复簇，考察两端对基底平坦且逐纤维泛同构的凝聚层映射。反身反射对所有输入保秩的参数集合，在源固定时闭、在目标固定时开，一般为可构造集。反过来，在有限型仿射复基底上，满足子族包含关系且空集恒通过的这三类轨迹均可同时实现，且可用秩一反身层和固定余核。
+
 - [固定双链曲面上的保秩轨迹 / Rank loci on a fixed pinched surface](publications/2027-01-01/geometry/FixedChainRankLoci.pdf)：在对称双链模型中，两条完整纤维必须各自留有缺口。由此分类满足固定源与指定余核的秩一反身层单射，得到这一模型内的最短链长公式。对于固定标签数，选定足够长的一条链，就能在同一曲面上用平坦族同时实现满足包含关系的主闭集保秩条件。
 
 - [两类奇异曲面上的保秩规则 / Rank-preserving subfamilies on singular surfaces](publications/2027-01-01/geometry/TwoUniversalSurfaceClasses.pdf)：整射影复超曲面与半正规 Cohen–Macaulay 曲面分别都能实现全部有限向下封闭保秩规则（包含空集）。同时要求半正规与 Gorenstein 时，共同余核若来自一条光滑整曲线上的向量丛，则至多有两个极大面；多条不相交支撑对应完全二部图的边覆盖。若支撑允许为连通的有理节点树，则即使固定秩一反身源和树上的线丛余核，也能恢复全部规则。
@@ -285,7 +287,7 @@
 
 ### 复核中 · In review
 
-- 反射与分支：下一步检查放宽双链模型的对称条件时，族中的保秩轨迹如何改变。
+- 反射与分支：下一步检验离开仿射基底后，固定余核对保秩轨迹施加哪些限制。
 
 - 数域上的表示比较：正检验带标记的 Hodge 条件能否从各构件的系数下降推进到群的局部内型，并区分局部判据和整体拼接所需的额外条件。
 
