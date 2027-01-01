@@ -12,6 +12,12 @@
 
 ## Lean 形式化 · Selected formal proofs
 
+**[第四批：四篇预印本的局部证明 / Four preprints](verification/lean-04/README.md)**
+
+[有限指标转移](verification/lean-04/CoarseTransfer.lean) · [秩二障碍](verification/lean-04/RankTwo.lean) · [混合秩稳定性](verification/lean-04/MixedStability.lean) · 有序词：[起点](verification/lean-04/WordSeed.lean)、[扩充](verification/lean-04/AlphabetStep.lean)、[拉伸](verification/lean-04/OrderedWords.lean)
+
+[版本和范围](verification/lean-04/manifest.json) · [复验](verification/lean-04/verify.py) · [预期结果](verification/lean-04/expected.txt)。六个模块分别验证关键推理，不构成四篇主定理的完整形式化。
+
 **[第三批：图判据的重数归并 / Graph multiplicities](verification/lean-03/README.md)**
 
 [Lean](verification/lean-03/GraphTotals.lean) · [清单](verification/lean-03/manifest.json) · [复验](verification/lean-03/verify.py) · [预期结果](verification/lean-03/expected.txt)。同一成分按无序端点合并后再取奇偶，不能把独立成分合并。

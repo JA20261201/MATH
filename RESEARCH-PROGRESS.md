@@ -10,6 +10,8 @@
 
 ### 已复核 · Checked
 
+- [第四批 Lean 证明 / Four preprints](publications/2027-01-02/verification/lean-04/README.md)：核对 2612.13377、13379、13382、13386 的 Hexagon v1 源稿，补上转移数组的群运算与回路条件、秩二修正、公共补空间计数以及有序词的起点和一般成本推导。六个模块、69 项指定声明。两批共十篇预印本现均有局部 Lean 证明，未宣称全文验证或平台认证变更。
+
 - [共用商线丛的相容模式 / Common quotient lines](publications/2027-01-02/geometry/CommonQuotientNerves/README.md)：固定节点曲线、去点椭圆参数曲线与秩一端点，即使所有例外点集两两不交，也能实现任意含空集的有限向下封闭相容模式。给出凸表示维数比较和最优子族检测界。Lean 核对两项一般整数构造，Python 复算 7,020 个标号复形；几何与凸维数论证未形式化。
 
 - [节点曲线上实现分支长度的秩成本 / Rank cost at a node](publications/2027-01-02/geometry/RankCostAtANode/README.md)：固定曲线、商维数与缺口后，同维参数空间的最坏最小秩可以不同。在具有非挠闭点零周类的光滑整仿射底上，乘以仿射直线后最坏成本不变。Lean 验证标量最优性、移位独立性及周期补位，另用 Python 核对 32,735 个满秩二元矩阵的两端公式；几何和交叉理论部分未形式化。
