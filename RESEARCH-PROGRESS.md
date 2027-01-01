@@ -10,6 +10,8 @@
 
 ### 已复核 · Checked
 
+- [混合标量的分离判据与反例 / Separating mixed scalar rows](publications/2027-01-02/tensors/ScalarJetSeparation/README.md)：在规定的命中数与分离假设下，给出截断自由词的实现判据。任意域、a,b≥3 时，仅有全部命中位置的一阶分离，仍能让同一主分量承担 b+1 个标签。反例使用辅助分量，不是普通子秩非可加性的反例。23 项 Lean 声明和两个有限复算程序仅覆盖部分证明。
+
 - [给定标量表的 Hall 判据 / A Hall criterion for prescribed scalar patterns](publications/2027-01-02/tensors/ScalarPatterns/README.md)：有序 (b+1)a 输入乘法，在单标签标量、每个标签限于 a 个指定位置的模型中，任意重叠都允许。对截断自由词，存在对角限制当且仅当标签能匹配给完整读取它们的分量，每个分量至多 b 个。一般分裂局部情形在文中根基条件下有必要性。7 项 Lean 声明及有限域程序覆盖部分步骤。
 
 - [独立代表与同时消去 / Independent representatives and simultaneous cancellation](publications/2027-01-02/verification/lean-10/README.md)：Lean 验证了统一缺口稿中从秩不等式到同时选取输入的组合步骤，包含 Rado 独立代表定理的充分性方向及强制分量结论。45 项指定声明中含原稿 8 项；依赖明确的秩、局部实现和不可全消去假设，不是全文形式化。

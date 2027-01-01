@@ -1,0 +1,421 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\VecCat}{\mathrm{Vec}}
+\newcommand{\RefCat}{\mathrm{Ref}}
+\newtheorem{setup}[theorem]{Setup}
+\theoremstyle{definition}
+\newtheorem{exampleblock}[theorem]{Example}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\A}{\mathbb A}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathrm Q}
+\newcommand{\Qb}{\underline{\mathrm Q}_{\rm geom}}
+\newcommand{\codim}{\operatorname{codim}}
+\title{Separating mixed scalar rows in ordered multiplication:\\a capacity criterion and its failure without deletion}
+\author{}
+\date{January 2, 2027\\\small AI-generated mathematical manuscript; independently AI-checked, not human peer-reviewed}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study diagonal restrictions of ordered multiplication with
+prescribed scalar rows that may mix labels. A linear test on tensor
+products of rows, annihilating all one-position changes in rival
+components, forces a label to have a unique pure component.
+If the test still works after omitting one hit, no component can
+serve more labels than the tangent dimension bound. This gives
+an exact feasibility criterion for a class of mixed tables.
+The deletion requirement is substantive: over every field, for
+every $a,b\ge3$, we construct a realization in which $b+1$ labels
+pass the full tests at the same component of tangent dimension $b$.
+The other components correct the mixed inputs without spoiling the
+tests. This is a counterexample to a local capacity rule, not to
+ordinary subrank additivity.
+\end{abstract}
+
+\section{The mixed table problem}
+Fix positive integers $a,b,m$, put $q=b+1$, $r=ab$, $k=qa$, and let
+\[
+ A=\prod_{c=1}^m A_c,\quad A_c=\F 1_c\oplus J_c,\quad
+ J_c^{r+1}=0,\qquad B_c=J_c/J_c^2,\quad \dim B_c\le b.
+\]
+Here $\F$ is any field; the factors are finite-dimensional associative
+unital algebras with two-sided ideals $J_c$. Write $T$ for ordered
+$k$-input multiplication with an additional output mode.
+Ordinary subrank $\Q_\F(T)$ is the largest width $n$ with linear
+maps $X_j:\F^n\to A$ and $L_h:A\to\F$ satisfying
+\begin{equation}\label{eq:restriction}
+ L_h(X_1(x_1)\cdots X_k(x_k))=\prod_{j=1}^k x_j(h)
+ \qquad (h\in[n],\ x_j\in\F^n).
+\end{equation}
+
+Write $V=\F^n$, and let $\epsilon_h$ denote the coordinate covectors.
+We prescribe the scalar rows $s_{ic}\in V^*$ of $X_i$ in $A_c$,
+without restricting their supports. Put
+\[
+ S_i=\Span\{s_{ic}:1\le c\le m\},\quad U_i=\bigcap_c\ker s_{ic},\qquad
+ I_h=\{i:\epsilon_h\in S_i\}.
+\]
+A hit is a member of $I_h$. Off $I_h$ one can choose $x_i\in U_i$
+with $\epsilon_h(x_i)=1$, by separation. Using these inputs and
+$e_h$ at hits in \eqref{eq:restriction} gives $|I_h|\ge a$:
+$r+1$ radical positions kill every component, even when interspersed
+with arbitrary factors. A label is \emph{tight} if $|I_h|=a$.
+
+In \cite{pattern} scalar rows read one coordinate each, if nonzero,
+and each label is confined to $a$ slots. There a capacitated Hall
+condition is exact and multiple owners are possible. Here even
+a non-hit may have a nonzero coefficient of that label in some
+row. We use linear separation instead of a support graph. Neither
+model includes the other in general. We use the scalar incidence
+method of \cite{ju} and ordered movement as in \cite{own}. No general
+additivity or priority claim is intended.
+
+\section{One-position tests}
+Fix a tight $h$ and a component $c$. For $P\subseteq I_h$ write
+$p_h(P)=\bigotimes_{i\in P}\epsilon_h$ in increasing order. For
+$d\ne c$ let $\mathcal T_d(P)$ here denote the linear space spanned by
+$\bigotimes_{i\in P}s_{id}$ and its variants with one entry
+replaced by any covector. We use this definition even
+at zero rows.
+
+\begin{definition}\label{def:jet}
+We say $P$ separates $h$ at $c$ if
+\[
+ p_h(P)\notin\sum_{d\ne c}\mathcal T_d(P).
+\]
+Equivalently there is a linear functional $F$ on the tensor product
+with $F(p_h(P))=1$ vanishing on all these spaces. Call this a
+first-jet test. Full separation uses $P=I_h$; deletion separation
+uses $P=I_h\setminus\{j\}$ for some $j\in I_h$. For the latter
+we take $a\ge2$.
+\end{definition}
+Deletion separation implies full separation: multiply the test by
+evaluation at $e_h$ in the omitted slot. In fact a test on any
+smaller set extends the same way. The criterion is linear algebra:
+basis replacements suffice and one compares ranks before and after
+adjoining the target. No polynomial bound on the size of this
+tensor space is implicit.
+
+\begin{theorem}\label{thm:criterion}
+Suppose $a\ge3$, all labels are tight and for each $h$ choose a
+component $c(h)$ passing deletion separation. Then the following
+are equivalent:
+\begin{enumerate}
+\item the prescribed table occurs in a restriction for some factors
+satisfying the algebra bounds;
+\item for every $h$ and $i\in I_h$, $s_{i,c(h)}$ is a nonzero multiple
+of $\epsilon_h$, and $|c^{-1}(d)|\le b$ for each component $d$;
+\item the table occurs for the free associative factors on $b$
+letters truncated beyond length $r$.
+\end{enumerate}
+In particular $n\le mb$. The same equivalence holds for $a=2$
+with full separation in place of deletion separation.
+\end{theorem}
+
+The local conclusion is useful even if other labels are not tight.
+Call a component pure for $h$ when its rows at all hits are
+nonzero multiples of $\epsilon_h$.
+
+\begin{lemma}\label{lem:purity}
+In a realization, full separation of a tight $h$ at $c$ forces $c$
+to be pure for $h$, and no other component is pure for it.
+\end{lemma}
+\begin{proof}
+Choose normalized joint radical inputs at non-hits as above.
+There are $r$ of them, so only scalar parts at hits matter.
+Taking readout $h$ gives a tensor identity
+\begin{equation}\label{eq:hit}
+ p_h(I_h)=\sum_d \beta_d\bigotimes_{i\in I_h}s_{id}
+\end{equation}
+with field coefficients. At an arbitrary hit $i$ apply the linear
+operator $u\mapsto u(y)\epsilon_h$ on that factor before applying
+the full test. Every rival term still vanishes. We get
+$\epsilon_h(y)=\alpha s_{ic}(y)$ for every $y$, with $\alpha$
+independent of $y$; taking $y=e_h$ gives $\alpha\ne0$.
+A second pure component would put the target in the rival span.
+\end{proof}
+
+\section{From separation to capacity}
+Applying $F$ to a multilinear expression in the protected slots
+$P$ means taking a finite linear combination of input tuples there,
+not necessarily one tuple. All other inputs are kept fixed in that
+combination. We use the following observation. If at least $r-1$
+positions outside $P$ are jointly radical, then applying the test
+kills every rival component. Indeed, expand each protected input
+into scalar times unit plus radical. Terms using two or more
+protected radicals vanish by degree. The others, after any
+readout, have their protected tensor in $\mathcal T_d(P)$: with just one
+radical the dependence on its input is a single linear functional.
+
+\begin{proposition}\label{prop:capacity}
+In any realization suppose $q$ tight labels have full separation at
+the same component $c$. Their hit sets partition $[k]$. None of
+them can have deletion separation at $c$. Moreover $a=2$ is
+impossible for such a group.
+\end{proposition}
+\begin{proof}
+Purity makes the hit sets disjoint and $qa=k$. For every slot $j$
+let $h$ be its label in the group. The map
+\[
+ R_{jc}:\ker s_{jc}\longrightarrow B_c,\qquad
+ y\mapsto X_j(y)_c\bmod J_c^2
+\]
+is onto. In fact for any other group label $g$, take normalized
+joint radical inputs at its non-hits except $j$, leave $y$ at $j$
+and apply the full test for $g$ at its hits. Readout $g$ equals
+$\epsilon_g(y)$. All rivals vanish by the observation with $r-1$
+fixed radicals. In $c$, for $y\in\ker s_{jc}$, only its class
+in $B_c$ matters. The $b$ coordinates of the other labels are
+independent on $\ker s_{jc}=\ker\epsilon_h$, proving surjectivity.
+
+Now suppose $h$ has a test omitting $j\in I_h$. Use normalized
+joint radical inputs off $I_h$, $e_h$ at $j$ and the test on
+$P=I_h\setminus\{j\}$. Readout $h$ equals one and only $c$
+contributes. Choose a nearest $t\notin I_h$. At $j$ insert a
+vector in $\ker s_{jc}$ realizing the old class from $t$ in $B_c$.
+At $t$ choose a vector giving the old nonzero scalar of $j$
+in $c$; this is possible because $t$ is a hit for another group
+label. Keep the test fixed. All rivals still vanish since $r-1$
+joint radical positions remain outside $P$. In $c$ the same
+ordered list of $r$ radical classes is multiplied, with the
+same scalar product: intervening slots contribute only scalars,
+since any extra radical degree kills the product. This holds
+term by term in the test. But the new $j$ input has zero
+$h$-coordinate, a contradiction.
+
+For $a=2$, a full test on two slots supplies at each of them
+a vector with $h$-coordinate one and scalar zero at all rivals:
+contract the other argument of the test with $\epsilon_h$.
+Call these vectors gates. Each gives a nonzero scalar at $c$ by
+purity. Use both gates at the hits, and make the same move from
+$j$ to $t$, using at $t$ a rescaled gate of its own group label.
+In every rival there are now at least $r-1$ unchanged radical
+positions plus the other original gate and the new gate at $t$.
+This again forces vanishing and gives the contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:criterion}]
+The preceding results give necessity: more than $b$ assigned
+labels would include $q$ of them. For sufficiency give each
+assigned label its own letter within its component. Preserve all
+scalar rows. Supply the letter of $h$ multiplied by $\epsilon_h(x)$
+as a radical term in $c(h)$ precisely at slots outside $I_h$;
+sum these terms for assigned labels. Read the coefficient of that
+letter's pure $r$th power, divided by the product of its hit weights.
+The only way to obtain this word is to use that letter at
+all $r$ non-hits and the prescribed pure scalar at all hits.
+This proves the diagonal identity even with mixed scalar rows.
+The free factors satisfy the required bounds.
+\end{proof}
+
+Two gates at distinct hits suffice for the test hypothesis when
+they isolate the same component: use their product and leave
+any spare hit out when $a\ge3$. If the two gates isolate different
+components, no realization is possible by the normalized radical
+test. In particular, if the $m$ scalar rows are independent at
+each of two hits of every tight label, each such hit supplies a
+gate by choosing a nonzero coefficient in the expansion of
+$\epsilon_h$ and prescribing the row values.
+
+\section{The boundary: full tests without deletion}
+\begin{theorem}\label{thm:boundary}
+For every field and $a,b\ge3$ there is a finite product of the free
+factors with a restriction of width $q=b+1$ in which every label
+is tight and has full separation at the \emph{same} component.
+In fact each full test is a product of evaluations. None of the
+labels has deletion separation there.
+\end{theorem}
+\begin{proof}
+Index the labels by $0,\ldots,b$ and partition the $k$ slots into
+consecutive blocks $I_l$ of size $a$ in this order. Use the letters
+of a $b$-dimensional space $B$ with basis $z_0,\ldots,z_{b-1}$.
+Put $v_l=z_{l\bmod 2}$ and $u_l=\sum_{h\ne l} e_h$.
+
+\paragraph{The main component.}
+In block $l$ take scalar $\epsilon_l$ and degree-one part
+$R_l:V\to B$, killing $e_l$ and mapping the other coordinate
+space isomorphically onto $B$. Choose the inverse coordinate
+forms $\ell_{l,h}$ ($h\ne l$) so that
+\[
+ \ell_{l,h}R_l=\epsilon_h,\qquad
+ \ell_{l,h}(v_l)=1,\qquad
+ \ell_{l,h}(v_h)=0\quad\text{if } |h-l|=1.
+\]
+Indeed with $p=l\bmod 2$, use $z_p^*$ and
+$z_p^*+z_i^*$ for all $i\ne p$. These form a basis; $b-1\ge2$
+vanish on the opposite parity letter, enough for the neighbors.
+In particular $R_lu_l=v_l$.
+
+For any $a$-element slot set $J$, let $W(J)$ be the word obtained
+by deleting $J$ from the sequence of block letters $v_l$.
+Write $W_g=W(I_g)$. The Hamming distance between $W_g$ and $W_h$
+is $a|g-h|$: the aligned length-$a$ blocks between the deletions
+have opposite parity. Thus their radius-one neighborhoods are disjoint.
+
+Define the main readout $L$ to vanish below degree $r$.
+On $W_g$ put $L(W_g)=e_g$. Replacing just one letter from block
+$l\ne g$ in $W_g$ by a letter $z$ gives readout
+$\ell_{l,g}(z)e_g$. This is consistent for an unchanged letter.
+Put zero on all remaining basis words of length $r$ and extend
+linearly. Denote the resulting multilinear output by $Y$.
+
+If $J$ deletes $a-1$ positions of block $g$ and one of block
+$l\ne g$, then
+\begin{equation}\label{eq:near}
+ L(W(J))=0 .
+\end{equation}
+Indeed compared with $W_g$, when $l>g$ exactly the first symbol
+of each retained block $g+1,\ldots,l$ changes: a $v_g$ is inserted
+before them and one $v_l$ is removed. For $l<g$ exactly the last
+symbol changes in each block $l,\ldots,g-1$. This gives distance
+$|l-g|$ from $W_g$ and distance at least $a-1\ge2$ from every
+other center, since at most one symbol changes per aligned block.
+For adjacent $l,g$ the unique change is in block $l$ to $v_g$,
+so the inverse-coordinate condition gives zero.
+
+\paragraph{Decomposing the error.}
+Let $\Delta$ be the desired vector of diagonal products. At each
+slot of block $l$ decompose the covector space as
+\[
+ V^*=\F\epsilon_l\oplus\F\phi_l\oplus D_l,\qquad
+ D_l=\{f:f(e_l)=f(u_l)=0\},
+\]
+where $\phi_l(e_l)=0,\ \phi_l(u_l)=1$. Use any basis of $D_l$.
+In the tensor expansion of $\Delta-Y$, each potentially nonzero
+basis term has exactly $a$ positions $J$ carrying the factor
+$\epsilon_l$ of their own block. For $Y$ this follows from the
+top-degree readout and $R_l e_l=0$; for the $g$th diagonal term
+these positions are exactly $I_g$.
+
+For $J=I_g$ every surviving error term has at least two $D$ factors.
+To see this, put $e_g$ at $J$ and $u_l$ in every remaining slot of
+block $l$. Both readouts give $e_g$. Replacing any one such $u_l$
+by an arbitrary vector $x$ in the non-$l$ coordinate space gives
+$\epsilon_g(x)e_g$ for both, by the one-letter prescription.
+These evaluations isolate the part with no $D$ factors and then
+all parts with a single $D$ factor: the fixed $u_l$ annihilate $D_l$
+and normalize $\phi_l$, and the chosen inputs isolate $J$.
+
+For $J$ as in \eqref{eq:near}, every surviving term has at least
+one $D$ factor. Evaluating at the block basis vector $e_l$ in
+each selected position of its respective block and at $u_l$
+elsewhere isolates the coefficient without $D$ factors.
+The diagonal vanishes because two distinct labels occur among
+the selected positions; the main component vanishes by
+\eqref{eq:near}.
+
+\paragraph{Correcting the error.}
+For each nonzero basis term of $\Delta-Y$ choose $a$ scalar
+positions as follows:
+\begin{itemize}
+\item If $J=I_g$, take $a-2$ positions of $J$ and two $D$ factors.
+\item In the near case take $a-2$ selected positions from block
+$g$, the selected position from block $l$ and one $D$ factor.
+\item Otherwise take all of $J$.
+\end{itemize}
+This uses at most $a-2$ own-block coordinate factors as scalars
+in any block, including when $a=3$. A $D$ factor never counts
+as an own-block coordinate. Realize the term in its own additional
+free factor: use its scalar covectors at the chosen positions,
+and its remaining covectors multiplied by one fixed letter at
+the other $r$ positions. Read the pure power of that letter with
+the vector coefficient of the term. Summing these finitely many
+corrections with $Y$ gives exactly $\Delta$.
+
+At a slot in block $l$ the full scalar span contains $\epsilon_l$
+and lies in $\F\epsilon_l+D_l$, excluding every other axis since
+$\epsilon_h(u_l)=1$ for $h\ne l$. This verifies the claimed hit
+sets. On $I_h$ use product evaluation at $e_h$. In every correction
+component at least two rows there vanish on $e_h$, even before a
+possible replacement of one row. Hence this is a full test for
+the main component. Proposition~\ref{prop:capacity} rules out
+deletion separation there for every label.
+\end{proof}
+
+The number of correction components need not be small. The result
+concerns which labels can be forced to one component by scalar
+tests; it does not show a width above $mb$.
+
+\section{Two distinctions over the binary field}
+Write $1,2,3$ for $\epsilon_0,\epsilon_1,\epsilon_0+\epsilon_1$,
+respectively, on a two-label input. A string lists one component's
+rows on the first $a$ slots. In both examples $b=1$ and all scalar
+rows on the last $a$ slots are zero.
+
+\paragraph{One gate is not enough.}
+For $a=2$ take $31,21,22$. Label zero has a gate in slot one
+only, and no component is pure for it. Nevertheless, in the last
+two slots use the letter times coordinate zero in the first two
+components and times coordinate one in the third. In the first
+two slots use just the prescribed scalars. Adding the degree-two
+coefficients of the first two components gives the diagonal for
+label zero, since $(3+2)\otimes 1=1\otimes1$ in this notation;
+the third gives label one.
+
+\paragraph{A linear test need not be a product.}
+For $a=5$ use
+\[
+ 11111,\quad 33211,\quad 12331,\quad 22121,\quad 22222.
+\]
+The first and last components alone can realize the two labels
+using their respective letters in the last five slots, and the
+three intermediate factors may have zero radical maps. For label
+zero on the first four slots, write $(x_i,y_i)$ for the entries
+of an arbitrary covector. A separating test is
+\[
+ x_2x_3(x_1x_4+y_1x_4+x_1y_4).
+\]
+At each middle component one of $x_2,x_3$ and the parenthesized
+factor vanish, on disjoint positions. At the last both $x_2,x_3$
+vanish. The value on the target is one.
+For label one, use the product of the second coordinates on
+slots $1,3,4,5$: each rival has two zero evaluations.
+
+No normalized product test for label zero works on any four slots.
+It would need two zero evaluations per rival, and the fifth slot
+cannot help against any middle component. It is enough to exclude
+products on the first four slots, since any missing slot there
+could be filled without losing zeros against those competitors.
+Each normalized input kills exactly one of $2,3$ and never $1$.
+Against $3321$ and $1233$ together, slots two and three give
+only two zeros in total, forcing slots one and four both to kill
+$3$. But then $2212$ has at most one zero. In particular testing
+only products misses genuine linear separation.
+
+\paragraph{Verification scope.}
+The accompanying Lean files check selected finite-sum, degree and
+word-coordinate arguments. Finite programs replay examples.
+The general tensor proof and the correction construction are not
+formalized end to end.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{ju} A. Ju,
+\href{https://hexagonmath.org/2612.13386v1}{Symmetry, ordered words and arithmetic at scalar saturation of multiplication tensors},
+Hexagon 2612.13386v1 (2026).
+\bibitem{own} \href{https://github.com/JA20261201/MATH/tree/0e951480d6379cd551da498ea52e513d55dad671/publications/2027-01-02/tensors/ScalarOwners}{Compulsory scalar slots and two-copy additivity for ordered multiplication}, research manuscript (2027).
+\bibitem{pattern} \href{https://github.com/JA20261201/MATH/tree/f86906095948e36a1b2862254b88686d121bc41e/publications/2027-01-02/tensors/ScalarPatterns}{A Hall criterion for prescribed scalar patterns in ordered multiplication}, research manuscript (2027).
+\end{thebibliography}
+\end{document}

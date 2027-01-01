@@ -16,6 +16,10 @@
 
 ## 有序乘法张量 · Ordered multiplication tensors
 
+**[混合标量的分离判据与反例 / Separating mixed scalar rows in ordered multiplication](tensors/ScalarJetSeparation/ScalarJetSeparation.pdf)** · 6 页 · [TeX](tensors/ScalarJetSeparation/ScalarJetSeparation.tex) · [范围与命令](tensors/ScalarJetSeparation/README.md) · [Lean](tensors/ScalarJetSeparation/manifest.json) · [分离检验](tensors/ScalarJetSeparation/check_jets.py) · [反例复算](tensors/ScalarJetSeparation/check_boundary.py)
+
+给出一类混合标量表的实现判据。对所有 a,b≥3，在任意域上构造反例，说明仅凭全部命中位置的一阶分离无法推出局部容量界。
+
 **[给定标量表的 Hall 判据 / A Hall criterion for prescribed scalar patterns](tensors/ScalarPatterns/ScalarPatterns.pdf)** · 4 页 · [TeX](tensors/ScalarPatterns/ScalarPatterns.tex) · [范围与命令](tensors/ScalarPatterns/README.md) · [Lean](tensors/ScalarPatterns/manifest.json) · [有限验算](tensors/ScalarPatterns/check_patterns.py)
 
 每个非零标量只读一个标签，每个标签只允许在指定的 a 个位置出现。允许任意部分重叠。截断自由词上的实现等价于容量 b 的所有者匹配，不覆盖任意标量混合。
