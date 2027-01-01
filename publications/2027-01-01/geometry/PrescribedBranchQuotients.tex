@@ -1,0 +1,555 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\VecCat}{\mathrm{Vec}}
+\newcommand{\RefCat}{\mathrm{Ref}}
+\newtheorem{setup}[theorem]{Setup}
+\title{Prescribed quotients and branch lengths\\in reflexive families}
+\author{}
+\date{January 1, 2027\\\small AI-generated mathematical manuscript; independently AI-checked, not human peer-reviewed}
+\begin{document}
+\maketitle
+\begin{abstract}
+Along a seminormal divisor on a complex projective variety,
+we characterize the normalized length profiles of inclusions
+with reflexive fibers, one fixed end and a prescribed number
+of copies of the reduced divisor as quotient. The criterion
+uses the residue degrees, a nonnegative integral capacity at
+each branch and opposite semicontinuities for the two ends.
+There is no disjointness or flatness condition on the branch
+covers. A constant linear readout lets us globalize a moving
+residue construction without losing reflexivity where the
+branches meet. Forgetting lengths gives a common connectedness
+test, with open and closed interchanged, even over reducible
+affine parameter schemes.
+\end{abstract}
+
+\section{The prescribed quotient problem}
+
+Let \(X\) be an integral projective variety over \(\C\), with
+normalization \(\nu:N\to X\). Fix a nonregular codimension-one
+point \(x\) at which \(R=\OO_{X,x}\) is seminormal. Write
+\(Z=\overline{\{x\}}\) with its reduced structure, and regard
+sheaves on \(Z\) as sheaves on \(X\) by direct image.
+Let \(k=\kappa(x)\). The points \(y_i\) over \(x\) have
+residue fields \(l_i\), with
+\[
+       f_i=[l_i:k],\qquad 1\le i\le n,\qquad r=\sum_i f_i.
+\]
+The \(n\) divisorial branches need not be the \(r\) geometric
+branches. The latter are indexed by the embeddings of the
+\(l_i\) over \(k\) into a splitting field. Here \(r\ge2\).
+
+Let \(S=\operatorname{Spec} A\) be a nonempty affine scheme
+of finite type over \(\C\), not necessarily reduced or
+irreducible. For a nonnegative integer \(d\), consider
+short exact sequences on \(X\times S\)
+\begin{equation}\label{seq}
+  0\longrightarrow P\longrightarrow Q\longrightarrow
+        \OO_Z^d\boxtimes\OO_S\longrightarrow0
+\end{equation}
+of coherent sheaves flat over \(S\), with \(P_s,Q_s\) reflexive
+at every complex point \(s\). Duals are ordinary structure-sheaf
+duals. Fixing an end means requiring the source \(P\), or
+respectively the target \(Q\), to be pulled back from \(X\);
+that sheaf is not prescribed in advance.
+
+On a fiber pull both sheaves to \(N\), divide by torsion,
+and let \(\lambda_i(s)\) be the length of the cokernel over
+the DVR at \(y_i\). There are no defects at primes outside
+this list. A profile is a finite-valued constructible function
+\(\lambda:S(\C)\to\mathbb Z_{\ge0}^{n}\).
+Write
+\[
+ \sigma=\sum_i f_i\lambda_i,\qquad
+         k_i=\lambda_i+\frac{d-\sigma}{r-1}.
+\]
+In particular each \(k_i\) is a function, not a residue field.
+
+\begin{theorem}\label{main}
+A profile is realizable by \eqref{seq} if and only if
+\begin{enumerate}
+\item every \(k_i\) is nonnegative and integral everywhere;
+\item every \(k_i\) is upper semicontinuous for a fixed
+source, or every \(k_i\) is lower semicontinuous for a fixed
+target, respectively.
+\end{enumerate}
+Upper means that the weak superlevels are closed in the
+Zariski topology, and lower means they are open.
+Even if the quotient is allowed to be any fixed torsion
+sheaf of length \(d\) at \(x\), these conditions remain
+necessary for the profile at \(x\).
+\end{theorem}
+
+For a profile satisfying the semicontinuity condition and
+with \(\sigma\) constant modulo \(r-1\), the least possible
+quotient length is therefore
+\begin{equation}\label{least}
+ d_{\min}=\max_{s\in S(\C)}
+ \left(\sigma(s)-(r-1)\min_i\lambda_i(s)\right).
+\end{equation}
+Indeed this lower bound is nonnegative and already in the
+required congruence class. Every \(d_{\min}+b(r-1)\),
+\(b\in\mathbb Z_{\ge0}\), works, and no other value does.
+For example, degrees \(1,2\) and constant profile \((0,1)\)
+give minimum two, not one. If both lengths are one, the
+minimum is one. The two copies of a degree-two branch in
+the split calculation must always be counted together.
+
+This refines the split calculation of \cite[Sections~4, 6--7]{branch},
+which allowed the quotient to be chosen and assumed in its
+profile theorem that the branch closures were disjoint and
+mapped isomorphically to \(Z\). The local ring description
+is classical \cite[Theorem~3.3]{eh}; compare also the
+structural results on reflexive modules over Arf rings
+in \cite{dao}. The question here is about families of
+\emph{maps} with a specified quotient on the entire product.
+In particular a construction only over the generic point
+of \(Z\) is not sufficient.
+
+\section{The local calculation}
+
+Set \(\mathcal B=\nu_*\OO_N\), \(B=\mathcal B_x\) and
+\(D=\prod_i l_i\). The conductor \((R:B)\) is the Jacobson
+radical of \(B\): indeed any element of the radical has all
+sufficiently high powers in the nonzero conductor, since
+\(B/(R:B)\) is Artinian and all maximal ideals lie over
+the maximal ideal of \(R\). Descending on exponents by the
+square-cube criterion for seminormality places that element
+in \(R\). The radical is a \(B\)-ideal, and the reverse
+inclusion follows from properness of the conductor in \(R\).
+It equals the maximal ideal of \(R\). Thus \(R\subset B\)
+is given by requiring the residue tuple in \(D\) to lie
+in the diagonal copy of \(k\). In particular \(r=1\)
+would imply regularity.
+
+Complete and choose a coefficient field \(k\) containing the
+given constants \(\C\). This is possible in equal characteristic
+zero, by lifting a transcendence basis and then the finite
+separable extension by Hensel's lemma. The completed finite
+normalization is the product of the completed branch DVRs;
+each admits a compatible coefficient field \(l_i\) by
+separability. Extension by a finite Galois splitting field
+\(K/k\) gives the split ring
+\[
+ R'=\{(b_j)\in B'=\textstyle\prod_{j\in\Omega}K[[z_j]]:
+                  b_j(0)\ \text{is independent of }j\},
+ \qquad |\Omega|=r .
+\]
+Both steps are faithfully flat. The completed residue description
+also follows by completing the quotient \(B/R=D/k\).
+Reflexivity can be tested after these steps since duals of
+finite modules commute with flat base change. Projection onto
+a split branch computes the corresponding normalized lattice:
+the image in total fractions is the torsion-free pullback,
+and completion and residue-field extension of each DVR
+preserve lengths, one copy per embedding. Accordingly we
+repeat each entry \(\lambda_i,k_i\) on its \(f_i\) geometric
+branches, using \(j\) as geometric index. In this notation
+\begin{equation}\label{cap}
+                    \lambda_i=d-\sum_{j\ne i} k_j
+                    \qquad(i\in\Omega).
+\end{equation}
+
+A reflexive lattice \(M\) over \(R'\) is the direct sum of
+\(c_M\) free copies of \(R'\) and a \(B'\)-lattice. Indeed
+split off free summands until no functional surjects onto
+\(R'\). All remaining functionals have image in the maximal
+ideal, which is a \(B'\)-ideal, so pairing with them places
+the \(B'\)-span of the remaining summand in its double dual.
+This proves the assertion. Conversely branch lattices are
+reflexive: the dual of \(B'\) is the conductor, whose dual
+is \(B'\) by taking valuations in each factor. Individual
+factors are summands.
+
+Truncate between fixed deep and large \(B'\)-lattices, with
+the deep one contained in \(M\). Let \(t_M\) be the dimension
+over \(K\) of the truncated space, \(\ell_j(M)\) the dimension
+of its projection to branch \(j\), and \(p_j(M)\) the dimension
+of its intersection with that single branch. The decomposition
+implies
+\[
+  \sum_j\ell_j(M)-t_M=(r-1)c_M,\qquad
+                   p_j(M)=\ell_j(M)-c_M.
+\]
+Indeed a free copy links its constant terms across all branches
+and a \(B'\)-lattice has no links. Both differences are unchanged
+by deeper truncation or by a module isomorphism, which extends
+to total fractions compatibly with branch idempotents.
+In particular projections are full lattices in their spans,
+since \(R'\) surjects onto each branch DVR.
+For \(P_s\subset Q_s\) the differences of \(t,\ell_j\)
+are \(d,\lambda_j\). Therefore
+\begin{equation}\label{pure}
+    k_j=p_j(Q_s)-p_j(P_s)\ge0 .
+\end{equation}
+
+Here the finite window can be chosen uniformly. A nonzerodivisor
+\(h\) killing the fixed finite-length local quotient places
+the source between \(hQ\) and \(Q\) for a fixed target.
+For a fixed source, multiplication by \(h\) on the target
+places \(hQ_s\) between \(hP\) and \(P\) on each fiber.
+Use the pair \(hP,hQ_s\) in that case. A deep enough
+\(B'\)-lattice is obtained by multiplying the lower lattice
+by the conductor. The resulting spaces are spanned by finitely
+many columns over \(K\otimes_\C A\): take the image of the
+family in the fixed finite window, using the multiplication
+map in the second case. At complex points its specialized
+columns span the fiber image by right exactness; injectivity
+of multiplication there follows from torsion freeness.
+The dimensions \(t_M\) are constant by the fixed length.
+Projection ranks are lower semicontinuous, by expanding minors
+over \(\C\) in a basis of the span of their finitely many
+coefficients in \(K\). Thus \(p_j\), obtained by subtracting
+the rank off the \(j\)-th branch from \(t_M\), is upper
+semicontinuous. This proves constructibility and necessity.
+
+\section{Residue constructions and their globalization}
+
+We give some details common to both converses.
+The case \(d=0\) forces \(\lambda=0\) by \eqref{cap} and is
+realized by an identity, so take \(d>0\).
+For each \(j\in\Omega\) let \(m_j=\max_s k_j(s)\).
+For each of its \(m_j\) slots choose a column in \(K^d\),
+equivariantly for the Galois permutation of branches, such
+that any at most \(d\) columns are independent. To do this
+choose for each original branch and slot a primitive element
+of \(l_i/k\), translating by constants in \(k\) so the finite
+sets of conjugates are mutually disjoint. Use
+\((1,\alpha,\ldots,\alpha^{d-1})^{\mathsf t}\) for each
+conjugate. Independence is Vandermonde's determinant.
+For any \(i\), the first \(k_j(s)\) slots on all branches
+\(j\ne i\) are therefore jointly independent, by \eqref{cap}.
+
+An equivariant array of maps to equal-dimensional coordinate
+spaces, one per geometric branch, descends to a map into
+\(D^w\) for the common dimension \(w\): after extension to
+\(K\) this is just the permutation of embeddings with the
+semilinear action on coefficients. We use the same descent
+over \(A\) by tensoring over \(\C\). A permuted output basis
+within a branch can first be replaced by a basis over the
+stabilizer's fixed field, then transported to the conjugate
+branches. All uses of an injectivity condition on \(S_K\)
+below are valid at every geometric point: failure of the
+finite incidence and capacity conditions on threshold sets
+would give a nonempty constructible locus defined over
+\(\C\), hence a complex point.
+
+We use two global facts.
+\begin{enumerate}
+\item A finite list of maps at \(x\) from a fixed coherent
+sheaf to a fixed coherent sheaf can be extended after twisting
+the target positively by a common very ample power, with a
+common nonzero scalar at \(x\) in the residue-field calculations.
+Indeed represent all germs on a common principal projective
+open and multiply by a sufficiently high power of its defining
+section. Equivalently twist the source negatively. This also
+handles polynomial families over \(A\) by taking their finitely
+many coefficients. In particular maps out of \(D^w\) can
+be used as germs on \(\mathcal B^w\) by the residue surjection
+\(B\to D\). No surjection onto the direct sum of the global
+branch restrictions is assumed.
+\item A kernel in a reflexive sheaf, with quotient torsion
+free on \(Z\), is reflexive if it is so in codimension one.
+Its double dual embeds in the ambient sheaf, and the difference
+would be a subsheaf of that quotient supported on a proper
+closed subset of \(Z\). Here \(\mathcal B\) is itself reflexive:
+locally its dual is the conductor ideal \(I\); a multiplier
+sending \(I\) into the original ring sends it into \(I\)
+because the image is a normalization ideal contained in that
+ring. The multiplier is integral by the determinant trick
+on the finite faithful ideal, hence belongs to the normalization.
+\end{enumerate}
+To check reflexivity at \(x\), it will suffice after splitting
+that the space of residues is the sum of a common diagonal
+space and independent pure spaces by branch, in separate
+bases. Its full inverse image is then free plus branch lattices
+as in Section~2; unused coordinates give positive-order
+branch lattices.
+
+\subsection{Fixed target}
+
+Each \(k_j\) is lower semicontinuous. Work first over the
+splitting field, using the index \(j\) for an embedding.
+Construct maps
+\[
+                  q_j:K^h\longrightarrow K^d
+\]
+depending regularly on \(S_K\), whose image on each fiber
+is spanned by the first \(k_j(s)\) chosen columns.
+For slot \(a\) use separate input coordinates multiplying
+its column by functions cutting out the closed set
+\(k_j<a\). Use the same functions on conjugate branches
+and pad by zeros to a common \(h\). A sum of these maps
+descends to \(D^h\to k^d\) with coefficients in \(A\).
+
+Extend this sum as a map from \(\mathcal B^h(-b)\) to
+\(\OO_Z^d\) over the parameter scheme by the common twist
+above. Add a fixed summand \(\OO_X^d\) mapping by restriction.
+The combined map is surjective and has the prescribed product
+target. Take \(Q\) to be this fixed domain and \(P\) the
+kernel. The sequence is flat over \(S\) and remains exact
+on base change. At \(x\) the common scalar can be absorbed
+in a change of basis. In split residues the equation is
+\[
+          u=-\sum_j q_j(w_j),\qquad
+          w_j\in K^h,\quad u\in K^d ,
+\]
+with the same \(u\) at every branch.
+At branch \(i\) one sees \((w_i,u)\). For each \(w_i\)
+the available variation of \(u\) has dimension
+\(\sum_{j\ne i} k_j\), by independence. Thus the projection
+loses precisely \(\lambda_i\) dimensions. This equals the
+normalized length since all positive-order terms are present.
+
+The kernels of the \(q_j\) supply independent pure directions.
+After choosing complements to those kernels, the sum of the
+complements projects injectively onto its image at \emph{every}
+branch: vanishing at \(i\) forces \(w_i=0\), and the remaining
+images are independent. At branch \(i\) this diagonal image
+also meets the pure part trivially, by the same argument.
+Thus \(P_s\) is reflexive at \(x\), and the global kernel
+argument proves reflexivity everywhere.
+
+\subsection{Fixed source: a left inverse independent of the parameter}
+
+Now the \(k_j\) are upper semicontinuous. We first give the
+split linear algebra. Write \(C_0=K^d\),
+\(U=\bigoplus_j D_j\) with \(D_j=K^{m_j}\), and \(V=U\oplus C_0\).
+Let \(\pi:V\to C_0\) be projection. Embed \(D_j\) into \(V\)
+by the graph \(D'_j\) of the matrix of its \(m_j\) columns.
+Then \(V=(\bigoplus_jD'_j)\oplus C_0\). Let \(K_j(s)\)
+be the first \(k_j(s)\) graph coordinates in \(D'_j\).
+In particular
+\[
+          U\cap\bigoplus_{j\ne i}K_j(s)=0
+\]
+by the column independence in \eqref{cap}.
+
+For each \(i\) form a matrix \(B_i\) over \(S_K\) with
+domain \(V\) and fiber kernel \(\bigoplus_{j\ne i}K_j(s)\).
+In graph coordinates retain \(D'_i\) and \(C_0\) by identity
+blocks. For each slot \(a\) on each other branch \(j\), map
+that input to a separate block by a list of functions defining
+\(k_j\ge a\). Choose these lists identically on each orbit.
+Since \(B_i|_U\) is fiberwise injective, it has locally free
+cokernel and, by affineness, a left inverse \(L_i\).
+Choose these equivariantly: average over the stabilizer of
+\(i\) with its semilinear action and transport. Replace
+\(B_i\) by
+\[
+              (L_iB_i,\ B_i-(B_i|_U)L_iB_i).
+\]
+This matrix has the same kernel and restricts constantly to
+\(u\mapsto(u,0)\) on \(U\).
+
+One more block is crucial. Append the \emph{fixed} map
+\[
+            \phi_i=\operatorname{pr}_{D'_i}
+                    +r^{-1}\operatorname{pr}_{C_0}: V\to V
+\]
+in the graph decomposition, with the summands viewed in \(V\).
+It kills the indicated kernel, and \(\sum_i\phi_i=1_V\).
+Call the enlarged maps \(A_i\), with output padded, after
+descent of the chosen coordinates, to dimension \(w\) on
+each branch. The joint image of \(U\) is constant diagonal
+up to separate bases. The joint image of \(V\) is diagonal
+plus pure: take the pure spaces \(K_j(s)\) and a common
+complement to their sum. At \(i\) that complement and
+\(K_i(s)\) inject together. In particular the difference
+of projection dimensions at \(i\) is
+\[
+            \dim V-\sum_{j\ne i} k_j-\dim U=\lambda_i.
+\]
+
+The combined map \(A_\bullet\) descends to a map from the
+\(k\)-form of \(V\) to \(D^w\) over \(S_k\); use the same
+letters for the descended spaces. Put
+\[
+       H=D^w/A_\bullet(U),\qquad
+       \alpha_s:C_0=V/U\longrightarrow H .
+\]
+Here \(H\) is fixed. Summing the appended blocks and applying
+\(\pi\) is a fixed equivariant operation on the outputs.
+It kills \(A_\bullet(U)\) and induces a left inverse to
+\(\alpha_s\) independent of \(s\). Thus in a fixed
+\(k\)-space decomposition \(H=k^d\oplus k^e\), with first
+projection this left inverse, \(\alpha_s=(1,\beta_s)\).
+The entries of \(\beta\) belong to \(k\otimes_\C A\).
+
+\subsection{Globalizing the fixed source}
+
+Extend the coefficients of \(\beta\) together, twisting
+only the second output, to obtain a graph \(G\) over \(S\)
+in the pullback of
+\[
+           H_Z=\OO_Z^d\oplus\OO_Z(b)^e .
+\]
+It is isomorphic to the pullback of \(\OO_Z^d\) and its
+cokernel is the pullback of \(\OO_Z(b)^e\). At \(x\)
+choose the trivialization of the twist so the graph is
+\((1,\beta)\), absorbing the common nonzero scalar.
+In those same coordinates extend the fixed quotient map
+\(B^w\to D^w\to H\) at \(x\) to
+\[
+              q_B:\mathcal B^w(-c)\to H_Z .
+\]
+It agrees at \(x\) up to an overall nonzero residue scalar.
+Let \(E_0=\OO_X^d\oplus\OO_X(b)^e\) and form the fixed surjection
+\[
+      q=(q_B,\text{restriction}):
+        E=\mathcal B^w(-c)\oplus E_0\longrightarrow H_Z .
+\]
+Suppressing pullbacks, use
+\(P=\ker q\) and \(Q=q^{-1}(G)\). Their quotient is \(G\)
+as required. The ambient quotients \(E/P,E/Q\) are product
+sheaves flat over \(S\), so these sequences and \eqref{seq}
+commute with base change and have flat terms.
+
+At \(x\) the free summand map lifts through the surjection
+\(q_{B,x}\). A triangular change of variables eliminates it,
+leaving an identity summand for the inclusion. The other
+summands are exactly the inverse images of \(A_\bullet(U)\)
+and \(A_\bullet(V)\) in branch residues: the overall scalar
+does not alter these subspaces. The preceding computation
+therefore proves both the asserted lengths and reflexivity
+at \(x\). The ambient quotients are torsion free on \(Z\)
+on every fiber, proving reflexivity globally. This proves
+Theorem~\ref{main}.
+
+The fixed readout is the reason the quotient is the specified
+product even at higher-codimension points. Clearing denominators
+on an arbitrary moving injection into a fixed space, without
+preserving a split graph, need not give a saturated image.
+
+\section{A connectedness criterion for support alone}
+
+For a prescribed set \(I(s)\subseteq[n]\) of active branches
+put \(|I|_f=\sum_{i\in I}f_i\) and
+\(Z_a=\{s:a\notin I(s)\}\). We now allow \(d\) to be chosen.
+
+\begin{theorem}\label{support}
+The possible supports \(I(s)=\{i:\lambda_i(s)>0\}\)
+in \eqref{seq} are exactly those satisfying both conditions:
+\begin{enumerate}
+\item Each presence set is open for fixed source, closed
+for fixed target.
+\item On every connected component of each \(Z_a\), all
+values \(I(s)\) of weight at most \(r-2\), if any, coincide.
+\end{enumerate}
+Connectedness uses the induced Zariski topology.
+\end{theorem}
+\begin{proof}
+Repeat each coordinate \(f_i\) times. Formula \eqref{cap}
+gives the claimed openness or closedness. On an irreducible
+component of a geometric label's absence set, the sum of
+all \(k_j\) except that label is \(d\). The terms are
+semicontinuous in the same direction and so are constant
+there, by comparison with general values. Differences
+between lengths on the remaining labels are constant by
+\eqref{cap}. They stay constant on each connected component
+by intersections. When at least one further geometric
+label is missing, the minimum remaining length is zero, so
+those differences determine the whole remaining vector.
+This proves necessity, including the case of conjugate labels.
+
+Conversely define a vector \(v\) on the repeated labels.
+At full support set \(v=2r\,\mathbf1\). At weight at most
+\(r-2\) use the indicator of the active labels. When only
+one geometric label \(a\) is missing take
+\[
+                v=\mathbf1-e_a+\mathbf1_J ,
+\]
+where \(J\) is the unique smaller support on the corresponding
+absence component, or empty if there is none. These choices
+are invariant on conjugate labels: a lone missing label has
+orbit size one. They are constructible since the component
+partitions of the locally closed absence sets are finite.
+
+Compare a piece of the partition by supports and absence
+components to a point of its closure. For fixed source support
+can only shrink; for fixed target it can only grow. A label
+absent at both stages has the same absence component, since
+components are relatively closed. Thus between two low
+supports the vector is unchanged: take a missing label
+of the larger support. Between weight \(r-1\) and a lower
+weight the larger vector exceeds the smaller by
+\(\mathbf1-e_a\). For equal supports the vector is unchanged.
+In a comparison involving full and smaller support, entries
+of the difference lie between \(2r-2\) and \(2r\).
+In all cases the larger minus smaller vector \(h\) satisfies
+\[
+             (r-1)\max_i h_i\le\sum_i h_i .
+\]
+Take \(\lambda=(r-1)v\) and a sufficiently large multiple
+\(d\) of \(r-1\). Then the \(k_i\) are integral and nonnegative.
+The inequality gives exactly their required semicontinuity:
+on passage to closure they can only increase for fixed source
+and decrease for fixed target. Since the partition is finite
+this checks the relevant level sets. Apply Theorem~\ref{main}.
+\end{proof}
+
+For example if no branch has degree one, a fixed target over
+an irreducible base can only keep its general support or jump
+to full support. Indeed every proper support has weight at
+most \(r-2\), and any nonempty absence open is irreducible.
+The reducible case really needs compatibility. On the two
+axes \(uv=0\) with three split branches, prescribe only
+branch two on one punctured axis, only branch three on the
+other, and both at the origin. The three presence sets are
+closed, but branch one is absent everywhere and its absence
+set is connected. The two singleton values make this impossible
+for a fixed target. This phenomenon is not detected by checking
+each axis separately.
+
+\begin{corollary}\label{common}
+For any finite list of admissible supports at \(x\) with the
+same choice of fixed side, one can use the same \(d\), the
+same quotient in \eqref{seq} and the same actual fixed end
+for every label. For length profiles satisfying the respective
+semicontinuity conditions and individual congruences, this is
+possible precisely when the congruence classes of \(\sigma\)
+agree across the list.
+\end{corollary}
+\begin{proof}
+Use the common multiple in the support proof, or choose
+a common \(d\) using \eqref{least} in the length case.
+Add identity maps on the other fixed ends in each construction.
+Necessity follows from Theorem~\ref{main}.
+\end{proof}
+
+One may also take direct sums over different seminormal
+nonregular codimension-one points, keeping each local
+quotient as a separate summand. This assertion is about the
+specified divisorial data, not arbitrary regular-prime defects
+with a common quotient: at a regular prime its length already
+fixes the defect length.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{branch}
+\href{https://github.com/JA20261201/MATH/blob/fba3bf0375e991f9e025c2a13fda0e403f4c9ade/publications/2027-01-01/geometry/BranchControlV2.pdf}{\emph{Independent branch control and a fixed-end obstruction for simultaneous rank loci}}, companion manuscript, v2 (2027).
+\bibitem{dao}
+H.~Dao, \href{https://arxiv.org/abs/2105.12240}{Reflexive modules, self-dual modules and Arf rings}, arXiv:2105.12240.
+\bibitem{eh}
+N.~Epstein and M.~Hochster, \href{https://arxiv.org/abs/1106.3462v2}{Continuous closure, axes closure, and natural closure}, arXiv:1106.3462v2.
+\end{thebibliography}
+\end{document}

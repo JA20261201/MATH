@@ -14,6 +14,8 @@
 
 ### 已复核 · Checked
 
+- [指定商与反身族的分支长度 / Prescribed quotients and branch lengths](publications/2027-01-01/geometry/PrescribedBranchQuotients.pdf) · [验算 / Replay](publications/2027-01-01/verification/PrescribedBranchQuotients/README.md)：半正规余维一点上，用剩余域次数加权即可处理非分裂分支。给出固定源或固定目标、商为约化除子结构层的指定份数时，哪些分支长度可在同一个反身族中实现；允许分支闭包相交及仿射基底可约、非约化。程序验证有限整数和矩阵实例，不是一般证明。
+
 - [逐分支控制 v2 复算包 / Branch control v2 replay](publications/2027-01-01/verification/BranchControlV2/README.md)：提供可离线运行的 Python 程序、预期输出、验证范围和版本清单。只核对列出的有限情形，不代表完整的 Lean 证明。
 
 - [逐分支控制与固定端障碍修订版 / Independent branch control, v2](publications/2027-01-01/geometry/BranchControlV2.pdf)：新增第 6、7 节。对分裂普通多重点，若各分支闭包互不相交且分别同构映到其共同的像，在整仿射复参数基底、实际常商、反身纤维条件下，给出固定源和固定目标各自的长度与支撑充要条件。固定源时，同一分支持续缺失的连通区域内，若再缺至少一支，所余支撑只能有一种。
@@ -298,7 +300,7 @@
 
 ### 复核中 · In review
 
-- 反射与分支：接下来检验分支闭包相交或存在剩余域扩张时的限制。
+- 反射与分支：后续检验半正规假设失效时，哪些长度限制仍然成立。
 
 - 数域上的表示比较：正检验带标记的 Hodge 条件能否从各构件的系数下降推进到群的局部内型，并区分局部判据和整体拼接所需的额外条件。
 
