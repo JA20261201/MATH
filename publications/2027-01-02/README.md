@@ -124,6 +124,10 @@
 
 指定第一作用在第二范数像上的类型。第一群阶至少为三时，三类计数截到目标串表权重的四倍不改变答案。另给出第一群阶为二的判据以及有限域上的统一扩域结论。
 
+**[配对限制余核何时达到维数下界？ / When do paired restriction defects attain their dimension bound?](groups/FreeSaturation/FreeSaturation.pdf)** · 7 页 · [TeX](groups/FreeSaturation/FreeSaturation.tex) · [复验说明](groups/FreeSaturation/README.md) · [Lean 清单](groups/FreeSaturation/manifest.json) · [系数模](groups/FreeSaturation/coeff.py) · [两层判据](groups/FreeSaturation/jets.py)
+
+要求第二作用完全自由。正向或反向同类配对达到秩下界的重数由同一个整数区间决定，每种可行重数都有绝对不可分解的实现。第二群阶为第一群阶两倍时，正向达界还可由重标度矩阵的前两层识别。
+
 ## Lean 形式化 · Selected formal proofs
 
 **[第二十批：不变类的提升缺陷 / The range of restriction defects](verification/lean-20/README.md)** · [Lean](verification/lean-20/FixedRange.lean) · [有限复算](verification/lean-20/check.py) · [清单](verification/lean-20/manifest.json)
