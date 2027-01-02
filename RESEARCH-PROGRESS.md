@@ -10,6 +10,8 @@
 
 ### 已复核 · Checked
 
+- [不变类的提升缺陷 / The range of restriction defects](publications/2027-01-02/verification/lean-20/README.md)：续验 [Hexagon 2701.01340v1](https://hexagonmath.org/2701.01340v1)。Lean 从交叉同态推出限制余核的商空间公式，在给定坐标下证明固定作用及双作用可变的完整取值范围。共 471 项检查目标（含原有 26 项），另附直接枚举交叉方程的有限复算。不含选基、通常维数的对应和后续刚性命题，未经人类同行评审。
+
 - [同伦不动点的正规化子判据 / Normalizer descent for homotopy fixed points](publications/2027-01-02/groups/NormalizerDescent/README.md)：在 CW 型单连通空间上，将有限层匹配推进到完整路径分支，分别给出从局部恢复整体与仅保证存在的子群族判据。附二维反例构造、134 项局部 Lean 目标和 2,459 个有限群子群列表的复算；不含全文拓扑形式化。
 
 - [从环路到相容截面列 / From loop images to a compatible tower](publications/2027-01-02/verification/lean-19/README.md)：续验 [Hexagon 预印本](https://hexagonmath.org/2701.00270v1) 的同时对齐引理。给定群胚、环路群坐标和障碍理论的相容条件，Lean 推出环路像与陪集，构造匹配全部局部目标的相容截面列。新增 55 项检查目标，独立复算 5,184 对有限模型目标。未形式化拓扑实现及同伦极限。

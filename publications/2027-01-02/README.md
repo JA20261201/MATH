@@ -101,6 +101,10 @@
 
 ## Lean 形式化 · Selected formal proofs
 
+**[第二十批：不变类的提升缺陷 / The range of restriction defects](verification/lean-20/README.md)** · [Lean](verification/lean-20/FixedRange.lean) · [有限复算](verification/lean-20/check.py) · [清单](verification/lean-20/manifest.json)
+
+[固定循环作用](https://hexagonmath.org/2701.01340v1)：从交叉同态构造实际限制余核。给定对应线性坐标后，证明固定 T 和两个作用都可变时的全部可达维数，包括两个对合的例外。未形式化坐标存在性、与通常维数的对应或全文。
+
 **[第十九批：从环路到相容截面列 / From loop images to a compatible tower](verification/lean-19/README.md)** · [Lean](verification/lean-19/Alignment.lean) · [有限复算](verification/lean-19/groupoid.py) · [清单](verification/lean-19/manifest.json)
 
 [有限覆盖分离](https://hexagonmath.org/2701.00270v1)：用两个群胚和路径运算，推导局部目标的可达陪集。在给定几何相容条件下证明存在严格相容的逐层截面列；不含拓扑模型的构造和同伦极限。
