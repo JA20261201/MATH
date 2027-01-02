@@ -97,6 +97,10 @@
 
 ## Lean 形式化 · Selected formal proofs
 
+**[第十九批：从环路到相容截面列 / From loop images to a compatible tower](verification/lean-19/README.md)** · [Lean](verification/lean-19/Alignment.lean) · [有限复算](verification/lean-19/groupoid.py) · [清单](verification/lean-19/manifest.json)
+
+[有限覆盖分离](https://hexagonmath.org/2701.00270v1)：用两个群胚和路径运算，推导局部目标的可达陪集。在给定几何相容条件下证明存在严格相容的逐层截面列；不含拓扑模型的构造和同伦极限。
+
 **[第十八批：联合限制与同时对齐 / Simultaneous restriction and alignment](verification/lean-18/README.md)** · [Lean](verification/lean-18/Simultaneous.lean) · [有限复算](verification/lean-18/check.py) · [清单](verification/lean-18/manifest.json)
 
 [有限覆盖分离](https://hexagonmath.org/2701.00270v1)：由乘积坐标与互素因子数据证明正次数联合限制与加权转移互逆，并构造不变陪集的同时提升。不含拓扑逐层拼接。

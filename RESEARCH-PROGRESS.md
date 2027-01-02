@@ -10,6 +10,8 @@
 
 ### 已复核 · Checked
 
+- [从环路到相容截面列 / From loop images to a compatible tower](publications/2027-01-02/verification/lean-19/README.md)：续验 [Hexagon 预印本](https://hexagonmath.org/2701.00270v1) 的同时对齐引理。给定群胚、环路群坐标和障碍理论的相容条件，Lean 推出环路像与陪集，构造匹配全部局部目标的相容截面列。新增 55 项检查目标，独立复算 5,184 对有限模型目标。未形式化拓扑实现及同伦极限。
+
 - [局部 Gorenstein 环的连通和分解 / Connected factors and cancellation](publications/2027-01-02/geometry/ConnectedFactors/README.md)：固定系数域时，用三线性型分块确定高次因子数，特征 2 下同一个环可有无穷多种不同构的高次补因子。一般局部环中，给出因子数不同和等数不同构的反例；奇素数混合特征下，即使各因子的 socle 次数任意高也会失去唯一性。附 160 项局部 Lean 目标和两套有限复算，不是全文形式化。
 
 - [自然变换能延伸多远 / Delayed lifting of natural operations](publications/2027-01-02/groups/LiftingDuality/README.md)：在非线性限制的自然变换问题中，给出障碍空间的对偶和逐层延伸界，并把持续区间与 Iarrobino 的对称分解对应起来。附 81 项条件性 Lean 检查目标及有限复算；区间基构造和乘法秩分类仍为书面证明。
