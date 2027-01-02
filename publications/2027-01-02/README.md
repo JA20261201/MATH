@@ -116,6 +116,10 @@
 
 两群阶均大于二时，把保留杯积的混合配对最小成本化为两个有界空间上的优化。只用一个正向配对和一个反向配对，联合实现就能比分别最优实现少任意多个满长块。
 
+**[二阶第二因子下的可加性 / Additive costs for graded restriction defects](groups/BinaryCost/BinaryCost.pdf)** · 9 页 · [TeX](groups/BinaryCost/BinaryCost.tex) · [复验说明](groups/BinaryCost/README.md) · [Lean 清单](groups/BinaryCost/manifest.json) · [周期复形](groups/BinaryCost/check.py) · [指定作用](groups/BinaryCost/slice.py)
+
+特征二、第一因子阶至少为四、第二因子为二阶时，保留杯积的最小自由块数对有限直和可加。给出显式公式、指定作用的分层判据和第一因子阶大于四时的全部最优 Jordan 型。
+
 ## Lean 形式化 · Selected formal proofs
 
 **[第二十批：不变类的提升缺陷 / The range of restriction defects](verification/lean-20/README.md)** · [Lean](verification/lean-20/FixedRange.lean) · [有限复算](verification/lean-20/check.py) · [清单](verification/lean-20/manifest.json)

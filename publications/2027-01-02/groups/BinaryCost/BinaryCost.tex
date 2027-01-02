@@ -1,0 +1,673 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[hmargin=26mm,vmargin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\HH}{\mathrm H}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\pos}[1]{[#1]_+}
+\title{Additive costs for graded restriction defects\\
+with a second factor of order two}
+\author{}
+\date{January 2, 2027\\\small AI-generated mathematical manuscript; independently AI-checked, not human peer-reviewed}
+\begin{document}
+\maketitle
+\begin{abstract}
+Prescribe the positive graded cokernel of restriction from
+$C_r\times C_2$ to $C_r$ with invariant target, including its cup
+action, over a field of characteristic two. For $r$ a power of two
+greater than two we determine the least free multiplicity on the
+second factor. This cost is additive on finite graded direct sums.
+The conclusion fails with unbounded savings when the second factor
+has larger order. We realize alternating linear relations with a
+specified first action on the image of the second augmentation
+operator. We characterize prescribed Jordan types with the least possible
+number of blocks of length $r-1$, and all optimal types for $r>4$.
+\end{abstract}
+
+\section{When does a joint realization save blocks?}
+Let $k$ be any field of characteristic two and let $r\ge4$
+be a power of two. Use finite dimensional $k[C_r\times C_2]$-modules
+$M$. The generators act by $1+N$ and $1+T$, so
+$N^r=T^2=0$ and $NT=TN$. Set
+\[
+ X=N^{r-1},\quad L=N^{r-2},\quad U=TM,\quad f=\dim U .
+\]
+Thus $f$ counts the free blocks on the second factor. For $i>0$
+consider the cokernel
+\[
+ \mathcal D^i(M)=\coker\bigl(H^i(C_r\times C_2,M)
+       \xrightarrow{\res} H^i(C_r,M)^{C_2}\bigr).
+\]
+The target consists of invariant cohomology classes. Right cup
+products, with inflation on the source, give the graded action of
+$H^*(C_r,k)=k[u]\otimes\Lambda_k(\alpha)$ with $|u|=2$ and
+$|\alpha|=1$. Fix this graded output up to isomorphism and minimize
+$f$, not $\dim M$. Denote the minimum by $f_{\min}$.
+
+Write $O_t,E_t$ for the spaces in degrees $2t+1,2t+2$ respectively,
+$t\ge0$. The action of $u$ advances one stage within each parity;
+that of $\alpha$ is $O_t\xrightarrow{a_t}E_t\xrightarrow{b_t}O_{t+1}$.
+We use the classification in \cite[Sections 1--3]{DM}:
+the possible outputs are finite direct sums of the following
+blocks, with unique multiplicities. A string of length
+$l\in\{1,2,\ldots,\infty\}$ has one copy of $k$ at each stage
+$0\le t<l$ on one parity, with identity transitions between them.
+Call it persistent if $l=\infty$. Write $\ell$ for odd length and
+$h$ for even length, with $\infty+1=\infty$.
+\begin{itemize}
+\item An isolated odd or even string.
+\item A forward pair, $h\le\ell$, with $a_t=1$ for $t<h$.
+\item A backward pair, $2\le\ell\le h+1$, with $b_t=1$ for $t+1<\ell$.
+\end{itemize}
+Unspecified maps are zero. The source of a pair is odd in the
+forward case and even in the backward case.
+
+For the cost of just the dimensions, give each string the weight
+\[
+\begin{array}{c|cc}
+ &\text{finite}&\text{persistent}\\ \hline
+ \text{odd}&2\ell&1\\
+ \text{even}&2h+1&2 .
+\end{array}
+\]
+Let $b_{\rm num}$ be the sum over all strings, including both
+members of each pair. This is the minimum with no constraints on
+the degree-one action by \cite[Theorem 6.1]{JC}. To retain that
+action, sum the following contributions over the pairs to get $m$:
+\[
+\begin{array}{c|cc}
+ &\text{finite source}&\text{persistent source}\\ \hline
+ \text{forward}&h+1&1\\
+ \text{backward}&\ell&1 .
+\end{array}
+\]
+Let $F$ count all forward pairs. Let $d$ count the forward pairs
+with $h=\ell<\infty$ and the backward pairs with $\ell=h+1<\infty$
+together. Let $j$ count backward pairs with both strings persistent.
+
+\begin{theorem}\label{thm:main}
+The minimum free multiplicity is
+\[
+ \boxed{ f_{\min}= b_{\rm num}+(r-4)m+F+d+j . }
+\]
+Every larger integer occurs. In particular the minimum is additive
+on graded direct sums and independent of the field of characteristic two.
+\end{theorem}
+
+For instance at $r=4$ a finite backward pair with $\ell\le h$
+costs nothing extra over its dimensions, but $\ell=h+1$ costs one
+extra block. At any $r$ a pair of persistent strings linked in
+either direction costs $r$, instead of three for the isolated
+strings.
+
+\paragraph{Why order two matters.}
+The alternating equations come from the classical product resolution
+(compare \cite[Theorem 1.1]{DP}). Our starting paths are those
+of the dimension problem in \cite[Section 6]{JC}. The new point is
+to follow their images under multiplication, including the last
+state before zero and a successor of a persistent head. This gives
+rank losses even for realizations not assembled from single blocks.
+In contrast, when both orders exceed two, the companion calculation
+\cite[Proposition 5.2]{MC} gives a saving of $H-\ell$ for a backward
+pair of even length $H$ and odd length $\ell$ together with a forward
+pair of odd length $H+D$ and even length $\ell+D$, for
+$H\ge\ell\ge2$ and $D\ge1$. Thus even at fixed $r$ the distinction
+between second factors of orders two and four is unbounded in
+the saving. Neither statement concerns additivity of minimum total
+dimension.
+
+\section{Alternating relations and their realization}
+
+A diagram consists of finite dimensional spaces $A,B$,
+linear relations $D\subseteq B\times A$, $G\subseteq A\times B$
+and linear maps $\pi:A\to B$, $q:B\to A$ such that
+\begin{equation}\label{eq:transport}
+ \pi q=q\pi=0,\qquad (q\times\pi)D\subseteq G,\qquad
+ (\pi\times q)G\subseteq D.
+\end{equation}
+For a relation $D$ write $D(x)=\{y:(x,y)\in D\}$,
+$\operatorname{dom}D=\{x:D(x)\ne\varnothing\}$ and
+$\ker D=\{x:0\in D(x)\}$; similarly for $G$.
+Paths use $D$ from $B$ and $G$ from $A$, alternating at every
+step. Let $Z_i^B,Z_i^A$ be the subspaces of states in the
+respective spaces reaching zero in $i$ steps. They start at zero
+for $i=0$ and increase by padding with zero edges.
+
+Take starts and outputs
+\begin{equation}\label{eq:starts}
+\begin{aligned}
+ B_o&=G(0)\cap\operatorname{dom}D,&
+ O_t&=B_o/(B_o\cap Z_{2t+1}^B),\\
+ A_e&=D(0)\cap\operatorname{dom}G,&
+ E_t&=A_e/(A_e\cap Z_{2t+2}^A).
+\end{aligned}
+\end{equation}
+Use the natural projections for $u$, and $q$ for $a_t:O_t\to E_t$,
+$\pi$ for $b_t:E_t\to O_{t+1}$. Indeed, \eqref{eq:transport}
+transports starts and paths to the opposite parity; one extra
+zero edge accounts for the increase in the path length tested.
+These maps commute with the projections and successive degree-one
+maps compose to zero.
+
+\begin{theorem}\label{thm:model}
+The diagram price is
+\[
+ c(A,B,\pi,q)=\dim A+\dim B-\rk\pi+(r-3)\rk q .
+\]
+Every coefficient module yields a diagram with its graded defect
+as output and price at most $f$. Conversely every diagram output
+is realizable at its price and at every larger integer $f$.
+At its price one can arrange $\dim M\le(3r+1)f$.
+\end{theorem}
+
+\begin{proof}
+\emph{Starts before compression.}
+We use the alternating paths of \cite[Section 6]{JC}, now keeping
+the products. On two copies of $U$ take
+\[
+ \widetilde D=\{(Nv,Tv):Nv\in U\},\qquad
+ \widetilde G=\{(Xv,Tv):Xv\in U\},\qquad v\in M.
+\]
+The odd and even starts are $T(\ker X)\cap NM$ and
+$T(\ker N)\cap XM$, respectively. They are the values $Tx_0$
+for representatives $x_0$ of invariant classes: the first-factor
+cohomology on the two parities is $\ker X/NM$ and $\ker N/XM$.
+
+For clarity, tensor the two periodic resolutions over $k$.
+In degree $i>0$ restriction takes the component $x_0$ on the
+first axis. After the cocycle condition on that axis, the
+remaining equations on the successive components are
+\[
+ T x_{j-1}=P_j x_j\quad (1\le j\le i),\qquad T x_i=0 ,
+\]
+where $P_j=N$ if $i-j$ is even and $P_j=X$ otherwise.
+Here both vertical differentials are $T$ and signs disappear
+in characteristic two. This says exactly that $Tx_0$ reaches
+zero in $i$ steps. Changing $x_0$ by a boundary $Nz$ or $Xz$
+changes the start by a vector reaching zero in one step, using
+$Tz$ since $T^2=0$. Thus the quotients in \eqref{eq:starts}
+with the uncompressed relations compute the defect.
+On representatives $u$ acts by identity, and the forward and
+backward arrows by $L$ and identity, respectively
+\cite[Section 2]{DM}. The same holds on the starts $Tx_0$
+by commutation. It matters here that the chosen state is
+$Tx_0$, not the value after the first edge.
+
+\emph{Compression.}
+Set $n=N|_U$ and use
+\begin{equation}\label{eq:tops}
+ A=\ker n/XU,\qquad B=\ker(n^{r-1})/nU,\qquad
+ \pi[a]=[a],\qquad q[b]=[Lb].
+\end{equation}
+These are well defined and both composites vanish, using
+$Ln=X|_U$ and $r-2\ge1$. For $\widetilde D$, the first
+coordinate lies in $\ker(n^{r-1})$ and the second in $\ker n$
+since $NTv=TNv=0$; for $\widetilde G$ the roles reverse.
+Moreover
+\[
+ nU\times XU\subseteq\widetilde D,\qquad
+ XU\times nU\subseteq\widetilde G .
+\]
+Indeed $v\in U$ supplies the horizontal kernels; for the vertical
+ones take $v=Xz$ or $Nz$ with $Tz$ arbitrary in $U$.
+Consequently each relation is the full preimage of its projection
+$D$ or $G$ within the indicated coordinate spaces. In particular
+starts lift freely and so do paths, with zero lifted to zero
+at the end. The quotients \eqref{eq:starts} are unchanged since
+kernel elements in the start spaces already reach zero in one step.
+A $\widetilde D$ witness $v$ gives the $\widetilde G$ edge
+$(LNv,Tv)$, while a $\widetilde G$ witness $v$ gives the
+$\widetilde D$ edge $(Xv,LTv)$ via $Lv$. This proves
+\eqref{eq:transport} and identifies the compressed cup maps.
+
+A Jordan block of $n$ of length $r$ contributes nothing to $A,B$.
+Every shorter block contributes one dimension to each; length one
+alone contributes to $\rk\pi$, and length $r-1$ alone to $\rk q$.
+Thus if $c_i$ counts length-$i$ blocks,
+\[
+ f-c(A,B,\pi,q)=r c_r+\sum_{i=2}^{r-2}(i-2)c_i\ge0 .
+\]
+
+\emph{Realization for a fixed $n$.}
+In fact, fix any $U,n$ with $n^r=0$, and suppose the spaces and
+maps of the diagram are identified with \eqref{eq:tops}, with
+$X,L$ on $U$ interpreted as powers of $n$. Pull $D,G$ back to
+the indicated coordinate spaces and call the results
+$\widetilde D,\widetilde G$. We construct $M$ giving exactly these
+relations, with $TM=U$ and $N|_U=n$.
+
+Set $T=0$ on $U$. Adjoin the following independent cells, with
+$N$ advancing along each listed string. The prescribed endpoints
+in $U$ are actual vectors, not new cells.
+\begin{itemize}
+\item For each basis element $b$ of $U$ take
+$v,Nv,\ldots,N^{r-1}v$, with $N^rv=0$ and $TN^iv=n^ib$.
+\item For each basis edge $(a,b)$ of $\widetilde D$ take one
+cell $x$ with $Nx=a$, $Tx=b$.
+\item For each basis edge $(a,b)$ of $\widetilde G$ take
+$y,Ny,\ldots,N^{r-2}y$, with $Xy=a$ and $TN^iy=n^ib$.
+\end{itemize}
+The coordinate spaces give $N^r=0$ and $NT=TN$, including
+at the last cells: for $x$ use $n^{r-1}a=nb=0$, and for $y$
+use $na=n^{r-1}b=0$. Also $T^2=0$, $TM=U$, and the dimension is
+$(r+1)\dim U+\dim\widetilde D+(r-1)\dim\widetilde G
+\le(3r+1)\dim U$.
+
+To see that no extra edges occur, the nonterminal cells of
+the $v,y$ strings have distinct independent $N$-images outside
+$U$, so cannot enter a witness with $N$-image in $U$.
+For the first relation, $U$ and the terminal $v$ cells give
+only the horizontal and vertical kernels. The $x$ cells give
+its basis and the terminal $y$ cells give $(a,Lb)$, allowed by
+\eqref{eq:transport} and full pullback. For the second relation
+only the $v$ heads are excluded by requiring $X$-image in $U$:
+their $X$-images are distinct independent cells outside $U$.
+The $y$ heads supply its basis, the $x$ cells give the allowed
+$(La,b)$, and $U$ and all positive string levels give only
+kernel terms. This proves the fixed-$n$ assertion.
+
+\emph{Completing arbitrary diagrams.}
+As in \cite[Section 3]{MC}, split
+\[
+ A=\im q\oplus A_0\oplus A_\pi,\qquad
+ B=\im\pi\oplus B_0\oplus B_q ,
+\]
+with the first two summands on each side forming $\ker\pi$
+and $\ker q$ respectively. Add a copy $A'$ of $B_0$ to $A$
+and a copy $B'$ of $A_0$ to $B$. Extend $q$ by zero on $B'$;
+extend $\pi$ by pairing $A'$ isomorphically with $B_0$ and
+sending $A_0$ isomorphically to $B'$ instead of zero.
+Now the image of each map equals the kernel of the other.
+The increase in $\rk\pi$ equals the increase in the dimension
+sum, so the price is unchanged.
+
+For the alternating relations add $B'\times0$ to $D$ and
+$0\times B'$ to $G$, with no new $A'$ coordinates.
+The two transport inclusions persist: the new edges transport
+to zero, and the changes in $\pi$ lie in exactly the added
+coordinates. The odd starts gain $B'$ and the even starts
+are unchanged. Projecting paths discards the added coordinates;
+conversely every old path still works, and the added odd starts
+reach zero immediately. Thus all output spaces and arrows agree
+under projection.
+
+For this exact diagram take one length-one block of $n$ for each
+basis pair of $\pi$ from a complement of its kernel to its image,
+and one length-$(r-1)$ block for each such pair of $q$. For the
+latter identify the class of the first cell with the source in
+$B$ and the last cell with the target in $A$; the length-one
+blocks identify the paired coordinates directly. Exactness leaves
+no other coordinates. This realizes \eqref{eq:tops} with
+$\dim U=\rk\pi+(r-1)\rk q$, precisely the price. Apply the
+fixed-$n$ construction. Finally, extra two-dimensional $T$-blocks
+with $N=0$ give zero starts and increase $f$ one at a time.
+\end{proof}
+
+\section{The rank loss forced by transported paths}
+
+\begin{proposition}\label{prop:lower}
+For any alternating diagram of Theorem~\ref{thm:model} with the
+specified output, put $z=\rk q$. Then $z\ge m$ and
+\[
+ c(A,B,\pi,q)
+ \ \ge\ b_{\rm num}+(r-4)z+F+d+j .
+\]
+\end{proposition}
+
+\begin{proof}
+Choose the block bases of $O_0,E_0$ from \cite[Section 3]{DM}
+and lift their heads to $B_o,A_e$, respectively. A finite odd
+head of length $\ell$ has a path to zero of $2\ell+1$ steps,
+and a finite even head of length $h$ has one of $2h+2$ steps:
+these are precisely the quotient conditions at their death stages.
+That is, the lifts lie respectively in $Z_{2\ell+1}^B$ and
+$Z_{2h+2}^A$. Fix such paths. For every persistent head choose one successor,
+which exists by the definition of the starts. Every head also
+has an incoming edge from zero.
+
+\paragraph{Original paths.}
+As in \cite[Section 6]{JC}, number the head as entry one.
+Retain the following numbers of entries, including the head:
+\[
+\begin{array}{c|cc}
+ &\text{finite}&\text{persistent}\\ \hline
+ \text{odd}&2\ell&1\\
+ \text{even}&2h+1&2
+\end{array}
+\]
+Let $A_*,B_*$ be the spans of the retained entries in $A,B$,
+respectively, and put $C=\ker D\subseteq B$.
+Every retained $A$-entry has an outgoing $G$-edge.
+
+The retained $A$-entries are independent, and the retained
+$B$-entries are independent modulo $C$. To see this, suppose
+a nontrivial combination in $A$ is zero or one in $B$ belongs
+to $C$. Let $i$ be the largest position with a nonzero
+coefficient. Align each contributing path at its chosen
+entry, padding on the left by zeros, and take the same linear
+combination over the preceding $i-1$ steps. This works because
+the edges alternate, the ending space is fixed and every head
+has an incoming edge from zero. It gives a path starting at the
+combination of heads with the position-$i$ coefficients alone.
+It reaches zero in $i-1$ steps for $A$, or in $i$ steps for $B$
+by appending an edge from $C$ to zero. Thus the step count is
+odd for odd heads and even for even heads. For each finite odd
+head involved it is at most $2\ell-1$, and for each finite even
+head at most $2h$. These heads are independent at the corresponding
+stage, since all survive there. For zero steps use independence
+at stage zero. This proves
+\[
+ \dim A_*+\dim B_*=b_{\rm num},\qquad
+ A_*\subseteq\operatorname{dom}G,\qquad B_*\cap C=0 .
+\]
+
+\paragraph{Transported paths.}
+Apply $q$ on $B$ and $\pi$ on $A$ along each paired source path.
+By the edge conditions this gives a path starting on the opposite
+side, still with an incoming edge from zero. A forward source
+gives the matched head in $E_0$, and a backward source gives the
+matched head in $O_1$, not necessarily the chosen lift in $O_0$.
+Take the following prefixes of these transported paths:
+\[
+\begin{array}{c|cc}
+ &\text{finite source}&\text{persistent source}\\ \hline
+ \text{forward}&2h+1&1\\
+ \text{backward}&2\ell&2
+\end{array}
+\]
+These prefixes exist because $h\le\ell$ for forward pairs and
+$\ell\le h+1$ for backward pairs. We use the original paths
+\emph{before} truncation, which matters at equality.
+
+The $A$-entries of these prefixes are independent. Indeed, apply
+the same largest-position argument to a putative dependence.
+If $i=2t+1$, the leading heads come from forward pairs and reach
+zero in $2t$ steps in combination. For $t=0$ use their independent
+images in $E_0$; for $t\ge1$ their images in $E_{t-1}$ are
+independent since $t\le h$. If $i=2t$, the leading heads come
+from backward pairs and reach zero in $2t-1$ steps in combination.
+For $t\ge2$ they are independent in $O_{t-1}$ since $t\le\ell$.
+For $t=1$, vanishing in $O_0$ would imply vanishing in $O_1$,
+also impossible. This proves independence, without any assumption
+on the last edge of a prefix.
+
+There are exactly $m$ such $A$-entries, all in $qB$. The $F$
+forward heads also lie in $D(0)$. For the $d$ finite endpoint
+equalities, the last transported entry comes from a $B$-entry
+one step before zero on the source path, hence from $C$. Thus
+\[
+ z\ge m,\qquad \dim(qB\cap D(0))\ge F,\qquad \dim qC\ge d .
+\]
+
+\paragraph{The persistent correction.}
+For each of the $j$ backward pairs with both strings persistent,
+adjoin to the original retained $A$-entries the second
+transported entry. These extra vectors are killed by $\pi$
+and are independent modulo $A_*$. Indeed, for a dependence
+in this enlarged list the same alignment excludes largest
+position $i>2$ by the original argument. At $i=2$ we obtain
+a combination of odd heads vanishing in $O_0$. Project to $O_1$:
+the extra heads there are distinct persistent generators, whereas
+all original heads contributing at position two come from
+finite odd strings. Thus the extra coefficients vanish, after
+which the original independence applies, including for odd strings
+of length one. Position one alone is already covered. Denote the
+enlarged span by $A_+$; then
+\[
+ \dim A_+=\dim A_*+j,\qquad \pi A_+=\pi A_* .
+\]
+
+\paragraph{Comparison of ranks.}
+The relation $D$ defines a linear map
+\[
+ \psi:\operatorname{dom}D\longrightarrow A/D(0),\qquad
+ x\longmapsto y+D(0)\quad ((x,y)\in D)
+\]
+with kernel $C$: two choices of $y$ differ by an element of
+$D(0)$, and one can subtract any such element from a successor.
+For $a\in A_*$ choose $(a,b)\in G$. Then $(\pi a,qb)\in D$,
+so $\psi(\pi A_*)$ has dimension at most $z-F$. Also
+$\pi A_*\cap C\subseteq C\cap\ker q$ has dimension at most
+$\dim C-d$. It follows that
+\[
+\begin{aligned}
+ \rk\pi &\le\dim A-\dim A_* -j+\dim C-d+z-F,\\
+ \dim B &\ge\dim B_*+\dim C .
+\end{aligned}
+\]
+Substitution gives the claimed bound.
+\end{proof}
+
+In particular, since $r\ge4$ the bound holds with $m$ in place
+of $z$. If a diagram attains that bound, all preceding dimension
+inequalities in the comparison must be equalities. In particular,
+$B=B_*\oplus C$, $\dim qC=d$ and $\dim(qB\cap D(0))=F$.
+For $r>4$ equality also forces $\rk q=m$.
+
+\section{Attaining the price}
+
+Write $d_O$ for the number of persistent odd strings, $t$ for
+the number of \emph{isolated} persistent odd strings and $F_\infty$
+for the number of forward pairs with persistent source. Thus
+$d_O=t+F_\infty+j$. In the notation of the original paths in
+Proposition~\ref{prop:lower}, put
+\[
+ a=\dim A_*+d_O,\qquad b=\dim B_*+d,\qquad
+ p_0=m-F+F_\infty .
+\]
+These numbers depend only on the list: in the retention table
+odd paths start in $B$, even paths in $A$, and entries alternate.
+
+\begin{proposition}\label{prop:attain}
+There are diagrams of dimensions $a,b$ and $\rk q=m$ for every
+$\rk\pi$ from $p_0$ to $p_0+t$, giving the prescribed output.
+The largest of these ranks of $\pi$ attains the required
+minimum price.
+\end{proposition}
+\begin{proof}
+Take alternating chains of independent states, their heads
+in $B$ for odd and $A$ for even strings. The two relations are
+spanned by individual edges, according to their source space.
+Include an incoming edge from zero to the head, the successive
+edges along the chain and, for a finite string only, the last
+edge to zero. Use $2\ell$ states for finite odd strings and
+$2h+1$ for finite even strings, and two states for any persistent
+string. In a pair with finite source, increase the number of source
+states to the number of target states if the latter is larger.
+This adds one state, in $B$, precisely for the $d$ endpoint
+equalities. Comparing with the retention table, we have also
+added one $A$-state for each persistent odd string. The dimensions
+are therefore $a,b$.
+
+The starts are exactly the head spans in the respective spaces.
+On a finite chain with $n$ states its head first reaches zero after
+$n$ steps. Indeed, each successor shifts every nonterminal coordinate
+one position to the right and can add only a head. A nonzero
+head coefficient must survive for the first $n-1$ shifts; taking
+no new head contributions gives the path to zero.
+Sampling at the odd or even step counts in \eqref{eq:starts}
+therefore gives exactly the indicated lengths, even in the
+two cases of an additional state. On a persistent chain the
+first successor has a nonzero second coordinate and cannot
+continue, since no edge starts at the second state. This proves
+persistence. Direct sums do not mix these quotient calculations.
+
+Define $q$ on $B$ and $\pi$ on $A$ by a single rule. Send the
+source states of each pair in order to the corresponding target
+states, putting excess states and all target states to zero.
+For an isolated persistent odd chain one may send the second
+state to the first by $\pi$. Otherwise use zero on isolated
+chains. The two composites vanish. Each incoming edge maps to
+an edge, and each successive edge does also: truncation of a
+finite chain uses the final target edge to zero, while a
+persistent source needs no edge after state two. A finite
+source always ends at or beyond the end of its finite target.
+The optional isolated map takes the successive edge to the
+incoming edge. This proves \eqref{eq:transport}. On starts the
+maps give exactly the requested $\alpha$.
+
+In a forward pair with finite source there are $h+1$ nonzero
+$q$ images and $h$ nonzero $\pi$ images. In a backward pair with
+finite source there are $\ell$ of each. With persistent source
+there is one of each, even if the target is finite.
+All images counted for each map are distinct basis elements.
+Thus $\rk q=m$ and the mandatory $\pi$ rank is $p_0$.
+The isolated options give the remaining freedom. Taking all of
+them yields price
+\[
+ a+b-p_0-t+(r-3)m
+ =b_{\rm num}+(r-4)m+F+d+j .
+\]
+\end{proof}
+Together with Theorem~\ref{thm:model} and
+Proposition~\ref{prop:lower} this proves Theorem~\ref{thm:main}.
+
+\section{Which first actions occur on the image?}
+
+Prescribe now the Jordan type of $n=N|_{TM}$, with $c_i$ blocks
+of size $i$, $1\le i\le r$. Set
+\[
+ w=\sum_{i<r}c_i,\qquad P=c_1,\qquad z=c_{r-1}.
+\]
+Thus the spaces in \eqref{eq:tops} both have dimension $w$, with
+$\rk\pi=P$, $\rk q=z$. The minimum possible $z$ is $m$:
+Proposition~\ref{prop:lower} gives necessity, and completion of
+Proposition~\ref{prop:attain} preserves this rank.
+
+\begin{theorem}\label{thm:slice}
+When $z=m$, the specified type on $TM$ occurs for the given graded
+defect if and only if
+\[
+ w\ge\max(a,b),\qquad P\ge p_0,\qquad
+ 2w-P\ge a+b-p_0-t .
+\]
+In particular, within this stratum the intermediate lengths
+$2,\ldots,r-2$ matter only through their total number, and
+$c_r$ is unrestricted.
+\end{theorem}
+\begin{proof}
+For necessity adjoin the second states of \emph{all} original
+persistent odd paths to the retained $A$-entries in
+Proposition~\ref{prop:lower}. The same alignment proves independence:
+at largest position two all leading odd heads are distinct and
+independent in $O_0$. This gives $\dim A\ge a$, while
+$\dim B\ge b$ follows from $B_*\cap C=0$ and $\dim qC\ge d$.
+
+For the rank of $\pi$ take the transported prefixes of
+Proposition~\ref{prop:lower}, retaining also the second entry for
+forward pairs with persistent source. Their $B$-entries are
+independent modulo $C$. Indeed, align a putative dependence
+at its largest position $i$ and append the final step from $C$
+to zero. For forward pairs $i$ is even with $2\le i\le 2h$,
+and the leading combination contradicts independence in
+$E_{i/2-1}$. For backward pairs $i$ is odd with
+$1\le i\le2\ell-1$, and we use $O_{(i-1)/2}$, projecting to
+$O_1$ if $i=1$. These $B$-entries are in $\im\pi$ and number
+$p_0$ by the same count as in the construction.
+Finally the price bound of Proposition~\ref{prop:lower} with
+$z=m$ gives the last inequality. This uses diagram price, not
+the possibly larger $\dim TM$.
+
+For sufficiency take the chains of Proposition~\ref{prop:attain}
+with $\pi$ rank $p=\min(P,p_0+t)$. Pad $A,B$ to dimension $w$.
+On old coordinates decompose both maps into disjoint basis
+pairs as in the completion proof. Outside all pairs there are
+$a-p-m$ old vertices on the $A$ side and $b-p-m$ on the $B$
+side. Use $P-p$ further $\pi$ pairs between unused vertices,
+each involving at least one new vertex. To see there is room,
+write $k'=P-p$. We have
+\[
+ k'\le w-p-m,\qquad k'\le(w-a)+(w-b).
+\]
+Here the first inequality follows from the prescribed counts
+and the second from the last condition if $P>p$, otherwise
+from $k'=0$. List the $w-p-m$ unused vertices on each side,
+new ones first on the left and last on the right. Take the
+first $k'$ on the left and the last $k'$ on the right, pairing
+in order. Since the two new portions together cover at least
+$k'$ positions in these lists, no pair is old on both sides.
+
+As in Theorem~\ref{thm:model}, give the new $B$ coordinates
+incoming and outgoing edges to and from zero, with the new $A$
+coordinates incident to no edges. The argument there did not
+need every new coordinate to be paired to preserve the output.
+There are now $P$ pairs for $\pi$, $m$ for $q$ and
+$w-P-m$ unpaired coordinates on each side. Identify each
+unpaired couple with the last vector and top class of one of
+the prescribed intermediate blocks, which have both maps zero.
+Length-$r$ blocks are invisible in \eqref{eq:tops}. This
+identifies the diagram with the two spaces and maps for the
+prescribed $n$; its fixed-action realization finishes the proof.
+\end{proof}
+
+\begin{corollary}\label{cor:spectrum}
+At minimum cost, the possible numbers of length-two blocks on
+$TM$ are exactly the integers
+\[
+ 0\le c_2\le f_{\min}-(r-2)m-\max(a,b).
+\]
+All occur with $c_{r-1}=m$, $c_1=f_{\min}-(r-1)m-2c_2$
+and no other lengths. For $r>4$ this exhausts the optimal
+Jordan types.
+\end{corollary}
+\begin{proof}
+Equality in the price comparison forces all lengths to belong
+to $\{1,2,r-1\}$ and for $r>4$ forces $z=m$.
+Thus $f_{\min}=w+c_2+(r-2)z$ and $w\ge\max(a,b)$, proving the
+bound even when $r=4$. Conversely put $z=m$ and take the displayed
+counts. They give $w\ge\max(a,b)$ and
+$2w-P=a+b-p_0-t$. Moreover
+\[
+ P=a+b-p_0-t-2m-2c_2
+ \ \ge\ p_0+t+|a-b|,
+\]
+by the upper bound on $c_2$. Theorem~\ref{thm:slice} applies.
+\end{proof}
+
+For $r=4$ the restriction on $z$ can fail. Take two isolated
+odd strings of lengths two and one, with the finite chains
+\[
+ B_1\to A_2\to B_3\to A_4,\qquad b_1\to a_2
+\]
+and the usual end edges. Send $A_2$ to $b_1$ by $\pi$ and
+$B_3$ to $a_2$ by $q$, setting all other values zero.
+The three successive edges of the long chain go to the three
+edges of the short chain including its end edges. No head
+map changes. Here $\dim A=\dim B=3$, $P=z=1$ in the fixed-action
+model, and the one unpaired coordinate on each side can use a
+length-two block. Thus $(c_1,c_2,c_3)=(1,1,1)$ attains six,
+although $m=0$. We do not classify the whole $z>m$ region.
+
+\paragraph{Verification boundary.}
+The Lean files address the alternating quotient construction,
+path elimination, rank loss and integer packing, and elementary
+chains under explicit hypotheses. They do not formalize all the
+cohomological comparisons, the general coefficient construction
+or the complete dimension arguments. The binary calculations
+give finite tests, not the proof of additivity.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{DP} Y. A. Drozd and A. I. Plakosh,
+\href{https://arxiv.org/abs/1709.05616v2}{Cohomologies of finite abelian
+groups}, arXiv:1709.05616v2.
+\bibitem{DM} \href{https://github.com/JA20261201/MATH/tree/bd87c9743e357d322fa64f70211e491e652de60f/publications/2027-01-02/groups/DefectModules}{Which graded modules occur as restriction defects? An endpoint condition for two cyclic groups}, companion research manuscript, January 2, 2027.
+\bibitem{JC} \href{https://github.com/JA20261201/MATH/tree/237c74494f7149d9f8a23baccb80974cc005c5fe/publications/2027-01-02/groups/JointCost}{Sharing blocks across cohomological degrees:
+a joint restriction theorem for two cyclic groups}, companion research
+manuscript, January 2, 2027.
+\bibitem{MC} \href{https://github.com/JA20261201/MATH/tree/a1717bf162f3360fa4599a4d488d8fe9f5ee4b22/publications/2027-01-02/groups/MixedCost}{The cost of multiplication in restriction defects: compression and unbounded savings}, companion research manuscript, January 2, 2027.
+\end{thebibliography}
+\end{document}
