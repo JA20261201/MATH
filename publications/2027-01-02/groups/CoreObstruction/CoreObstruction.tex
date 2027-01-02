@@ -1,0 +1,575 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[hmargin=26mm,vmargin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\HH}{\mathrm H}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\pos}[1]{[#1]_+}
+\title{A rational obstruction for sparse coefficients\\ in paired restriction defects}
+\author{}
+\date{January 2, 2027\\\small AI-generated research manuscript; independently AI-checked, not human peer-reviewed}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a product of cyclic groups of orders $r$ and $qr$ in
+defining characteristic, we study the extra free rank needed
+for persistent forward pairs in the restriction cokernel.
+Suppose the first generator minus one has at most one nonzero
+entry per column in some basis over the second group.
+For fixed $q\ge3$ and almost every positive density below
+saturation, the minimum excess in this class is
+$(\log r)^{2+o(1)}$. The same holds for certain rectangular
+block graphs. The lower bound follows by reading a forbidden
+interval of rational approximations from Smith exponents of
+powers. We give a criterion on free subquotients, including
+a version in exterior degree. For general coefficients we
+obtain necessary conditions on the power at the ambient rank,
+not a matching lower bound on excess.
+\end{abstract}
+
+\section{From construction to obstruction}
+
+Let $r\ge3$, $q\ge2$ be powers of the same prime $p$, $s=qr$,
+$P=C_r$, $Q=C_s$, and $k$ any field of characteristic $p$.
+For finite-dimensional $k[P\times Q]$-modules $M$ set
+\[
+ \mathcal D^j(M)=\coker\bigl(H^j(P\times Q,M)
+              \xrightarrow{\res} H^j(P,M)^Q\bigr),\qquad j\ge1 .
+\]
+These are invariant \emph{classes} in the target.
+Throughout $M$ is free of rank $f$ over $R=kQ=k[t]/(t^s)$.
+The generators act by $1+N,1+t$ with $N$ an $R$-linear matrix
+satisfying $N^r=0$.
+
+Right cup multiplication by the degree-two periodicity class of
+$H^*(P,k)$ identifies repeated positive parities. The degree-one
+generator gives two arrows $O\to E\to O$ on the odd and even
+spaces. We require precisely $g$ persistent forward pairs, that is,
+the first arrow is an isomorphism of $g$-dimensional spaces and
+the second is zero. Write $T=r-1$ and call $H=f-g$ the excess.
+All minima below are for $g$ such pairs, with no other
+positive defects. For many lower bounds it suffices to assume
+\begin{equation}\label{eq:weak}
+ \min(\dim_k O,\dim_k E)\ge g.
+\end{equation}
+
+Call a coefficient \emph{functional} if, in some $R$-basis, each
+column of $N$ has at most one nonzero entry. Zero columns,
+nonunits and repeated target rows are permitted.
+Call $\alpha$ of finite type if there are constants $c>0$,
+$\mu\ge2$ with
+\[
+ |\alpha-P'/L|\ge cL^{-\mu}
+ \qquad(P'\in\mathbb Z,\ L\in\mathbb Z_{>0}).
+\]
+This includes almost every real number: in a bounded interval
+the exceptional sets for approximation within $L^{-3}$ have
+summable lengths $O(L^{-2})$. Exclude rationals and absorb
+finitely many exceptions into $c$.
+
+\begin{theorem}\label{thm:main}
+Fix $q\ge3$, $0<\alpha<1/(q-1)$ and
+$g=\lfloor\alpha r\rfloor$. If $\alpha$ is of finite type,
+then the minimum excess among functional coefficients satisfies
+\[
+ \frac{(\log r)^2}{\log\log r}\ \ll_{q,\alpha}\
+ \min H\ \ll_{q,\alpha}\ (\log r)^2(\log\log r)^3
+\]
+for all sufficiently large $r$. If $\alpha$ is merely irrational,
+this minimum still tends to infinity. The same conclusions
+hold in the larger block class of Section~\ref{sec:graphs}.
+\end{theorem}
+
+The upper bound is from \cite[Theorems 2.1 and 4.2]{AB}.
+There the matching logarithmic exponent was proved necessary
+only for sums of the specific shifted blocks. Here the matrix
+need not be presented as a sum of those blocks. We recover
+a bounded denominator budget without knowing how the realization
+was constructed.
+
+\paragraph{Two inputs.}
+Let $D$ lift $N$ over $\mathcal O=k[[t]]$,
+$K=t^{-s}D^r$, $K_0=K\bmod t$, $n=N\bmod t$, $X=N^T$,
+and let $W_Y$ denote the reduction of the actual kernel of
+$Y$ over $R$. We use \cite[Theorem 2.1]{FS}:
+\[
+ O\simeq(\ker n\cap K_0^{-1}(\im n^T))/W_N,\qquad
+ E\simeq(\ker n^T\cap K_0^{-1}(\im n))/W_X.
+\]
+Write $\gamma(Z)$ for the least number of generators of a finite
+$R$-module $Z$. By Smith form,
+$\gamma(\im X)=f-\dim W_X$ is the number of exponents of $D^T$
+below $s$. If $f<r$ then $n^T=0$ by nilpotence and size,
+so \eqref{eq:weak} yields
+\begin{equation}\label{eq:two}
+ \gamma(\im X)\ge g,\qquad \rk K_0\le H .
+\end{equation}
+
+For invariant factors of products see \cite{Ful}, and for
+the nonarchimedean singular-value viewpoint see \cite{Ked}.
+We use elementary subspace intersection, Cauchy--Binet and
+classical Farey neighbours. The denominator estimate at the
+end uses Landau's bound, as in \cite[Section 5]{AB}.
+Our issue is the link from a near-maximal number of surviving
+columns to a rational constraint on the ranks of arbitrary
+pieces. We make no claim of priority.
+
+\section{Two powers and a short rational interval}
+
+Work over $F=k((t))$. Smith exponents are taken in increasing
+order, with infinite entries for zero diagonal factors. Integral
+changes of bases with integral inverses preserve the minimum
+coordinate valuation $\nu$.
+
+\begin{lemma}\label{lem:powers}
+Suppose $S$ has size $m$ and $t^q S$ is integral. Let $h$ count
+the Smith exponents of $S^T$ greater than $q-1$, and let $e$
+count those of $S^m$ less than $1$. Write
+$jT=um+v$ with $j\ge1$ and $0\le v<m$.
+If $jh+ue<m$, then
+\[
+ u-qv\le(q-1)j.
+\]
+In particular with $h'=h+\lceil T/m\rceil e$ and
+$\tau=T-(q-1)m>0$, we have $h'>0$ and
+\[
+  jh'<m\quad\Longrightarrow\quad (qm+1)v\ge j\tau.
+\]
+\end{lemma}
+\begin{proof}
+Use Smith input coordinates of $S^T$ to choose a codimension
+$h$ subspace on which $\nu(S^T x)\le\nu(x)+q-1$ and nonzero
+inputs have nonzero images. Similarly there is a codimension
+$e$ subspace on which $\nu(S^m x)\ge\nu(x)+1$.
+Require the first condition on the successive inputs
+$S^{iT}x$ for $0\le i<j$, and the second on $S^{im}x$
+for $0\le i<u$. Pulling back a linear subspace cannot increase
+its codimension, so a nonzero $x$ exists under the stated budget.
+The first chain gives a nonzero final output and an upper
+valuation bound. The second chain, followed by $v$ steps each
+losing at most $q$, gives the lower bound on the same output.
+This proves the first claim. Since $u\le j\lceil T/m\rceil$,
+the second follows by substitution, and $h'=0$ is impossible
+by taking $j=m$.
+\end{proof}
+
+\begin{lemma}[Farey extraction]\label{lem:farey}
+Suppose $T>m\ge1$, $K_*\ge1$ is an integer and $C,\sigma>0$
+satisfy
+\[
+ C(jT\bmod m)\ge j\sigma\qquad(1\le j\le K_*).
+\]
+There are positive integers $A,B$ such that
+\[
+ |Am-BT|\le\frac{2m}{K_*+1},\qquad
+ B\sigma\le\frac{2Cm}{K_*+1}.
+\]
+In particular in Lemma~\ref{lem:powers} with $0<h'<m$ one gets
+\begin{equation}\label{eq:short}
+ |Am-BT|\le2h',\qquad A\tau\le 2h'(q+2)T.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The hypothesis excludes equality of $T/m$ to a fraction of
+denominator at most $K_*$. Bracket it by
+$a/b<T/m<c/d$ with $bc-ad=1$, $b,d\le K_*$ and
+$b+d>K_*$. Start with adjacent integers and, while possible,
+replace one endpoint by the mediant, keeping the bracket.
+This preserves the determinant and increases the denominator
+sum, proving termination.
+
+Put $x=bT-am$, $y=cm-dT$. Both are positive and
+$dx+by=m$, so $x<m$ and $Cx\ge b\sigma$.
+Thus $bd\sigma\le Cm$. Choose $A/B$ to be the endpoint with
+smaller denominator, breaking ties arbitrarily. Both
+$|Am-BT|$ and $B\sigma/C$ are at most $m/\max(b,d)$.
+For \eqref{eq:short} choose $K_*=\lfloor(m-1)/h'\rfloor$,
+$C=qm+1$, $\sigma=\tau$; then $(K_*+1)h'\ge m$.
+Use $Am\le BT+2h'$ and $\tau\le T$.
+\end{proof}
+
+\section{What a large free subquotient implies}
+
+Throughout this section assume $f<r$ and \eqref{eq:weak}.
+A \emph{core} is an $N$-stable subquotient $U/V$ of $M$
+of the following form. We require $V,U/V,M/U$ free over $R$
+and $U/V$ a direct sum of $N$-stable free pieces of positive
+ranks $m_i$. Put $w=f-\sum_i m_i$. The outer extensions need
+not split compatibly with $N$. On a piece of rank $m$ let $D_i$
+lift the operator there, $S=t^{-q}D_i$, and define
+\[
+ h=\#\{\text{Smith exponents of }S^T>q-1\},\qquad
+ e=\#\{\text{Smith exponents of }S^m<1\}.
+\]
+For $m<r$ these counts are intrinsic: they use cutoffs $s$ and $qm+1$
+on the integral powers, both at most $s$.
+We call a piece contractive if $e=0$, equivalently its $m$th
+power before normalization vanishes modulo $t^{qm+1}$.
+
+\begin{theorem}\label{thm:core}
+Assume \eqref{eq:weak} and $\tau_0=T-(q-1)f>0$.
+For any core put
+\[
+ H_*=H+\sum_i\lceil T/m_i\rceil e_i .
+\]
+There is a sum $Z=\sum_i B_i/A_i$ of positive rational numbers
+(possibly empty, with some pieces omitted) such that
+\[
+ |g-TZ|\le 3H_*+w,\qquad
+ \tau_0\sum_i A_i\le 2(q+2)T H_* .
+\]
+In particular, for contractive pieces one can take $H_*=H$.
+\end{theorem}
+\begin{proof}
+First $\sum_i h_i\le H$. Indeed $\gamma$ is subadditive
+in short exact sequences. A submodule of a free $R$-module
+of rank $b$ needs at most $b$ generators by Smith form.
+Projecting $\im X$ from $U$ to $U/V$ therefore costs at most
+$\rk_R V$ generators in the kernel, and the passage from $U$
+to $M$ adds at most $\rk_R(M/U)$ by lifting a basis.
+On the subquotient the image requires exactly $\sum_i(m_i-h_i)$
+generators. Thus \eqref{eq:two} gives $g\le w+\sum_i(m_i-h_i)$.
+
+Put $h'_i=h_i+\lceil T/m_i\rceil e_i$. If $h'_i\ge m_i$,
+omit this piece at error $m_i\le h'_i$. Otherwise
+Lemmas~\ref{lem:powers} and \ref{lem:farey} yield
+$|m_i-TB_i/A_i|\le2h'_i$ and
+$A_i\tau_0\le2h'_i(q+2)T$.
+Sum and use $|\sum_i m_i-g|=|H-w|\le H+w$.
+\end{proof}
+
+\paragraph{A consequence without any matrix hypothesis.}
+Take the whole coefficient as one piece, at fixed
+$0<\alpha<1/(q-1)$ of finite type, $g=\lfloor\alpha r\rfloor$
+and $H=o(r)$. Write $e$ for the number of Smith exponents
+of $D^f$ strictly below $qf+1$. Then
+\begin{equation}\label{eq:many}
+ H+e\gg_{q,\alpha,\mu}\bigl(r/(H+1)\bigr)^{1/\mu}.
+\end{equation}
+Indeed $h'\le H+\lceil T/f\rceil e=O_\alpha(H+e)$.
+If $h'\ge f$ there is nothing to prove. Otherwise
+\eqref{eq:short} gives $A=O_{q,\alpha}(h')$ and
+$|Af-BT|\le2h'$. Thus
+\[
+ cT\le A^\mu T|\alpha-B/A|
+ \le A^\mu(H+1)+2A^{\mu-1}h'
+ \ll_{q,\alpha,\mu}(H+1)(h')^\mu.
+\]
+Here $|f-\alpha T|\le H+1$.
+In particular, a polylogarithmic excess forces polynomially
+many noncontracting directions. This is not itself a lower
+bound of polynomial order on $H$.
+
+\subsection*{A criterion in exterior degree}
+\begin{lemma}[Contraction in exterior degree]\label{lem:bulk}
+Let $S$ be an $m\times m$ matrix over $k((t))$ with
+$t^qS$ integral. Let $T\ge1$ and $h$ be the number of Smith
+exponents of $S^T$ greater than $q-1$, including infinite ones.
+Suppose that $0<\delta<1$, $0<\eta\le1$, and for some integer
+$1\le d\le (1-\delta)m$ every $d$-rowed minor of $S^m$
+has valuation at least $da$, where
+\[
+ a=(q-1)m/T+\eta .
+\]
+Then $h>0$. For every integer $j\ge1$ with $jh\le\delta m$,
+write $jT=um+v$, $0\le v<m$. Then
+\[
+ (qm+a)v\ \ge\ j\eta T .
+\]
+\end{lemma}
+\begin{proof}
+Write $\nu(x)$ for the minimum coordinate valuation of a vector,
+using $+\infty$ at zero. A Smith decomposition gives a subspace
+$V$ of codimension $h$ on which
+$\nu(S^T x)\le\nu(x)+q-1$: take the good input coordinates in
+Smith bases, which preserve $\nu$. The intersection of the inverse
+images of $V$ under $S^{iT}$, $0\le i<j$, has codimension at most
+$jh$, even for singular maps. On it
+$\nu(S^{jT}x)\le\nu(x)+j(q-1)$. Therefore at least $d$ Smith
+exponents of $S^{jT}$ are at most $j(q-1)$; otherwise this
+intersection would meet the span of the strictly worse Smith
+input directions nontrivially.
+
+Denote the minimum valuation of the $d$-rowed minors by $w_d$.
+Cauchy--Binet gives $w_d(AB)\ge w_d(A)+w_d(B)$; applying this
+also to invertible integral changes of bases with integral inverses
+shows that $w_d$ is the sum of the $d$ smallest Smith exponents.
+Thus
+\[
+ dj(q-1)\ \ge\ w_d(S^{jT})\ \ge\ uda-dqv,
+\]
+by factoring into $u$ copies of $S^m$ and $v$ copies of $S$.
+Substituting $um=jT-v$ proves the inequality. If $h=0$,
+take $j=m$ to obtain a contradiction with $v=0$.
+\end{proof}
+
+\paragraph{A sufficient test allowing poles.}
+Write $\tau=T-(q-1)m>0$ and let $P_m$ be the sum of
+$\max(0,1-\lambda)$ over the Smith exponents $\lambda$ of
+$S^m$, with zero contribution at infinity. If
+$P_m\le(1-\rho)m\tau/T$ for $0<\rho\le1$ and $m\ge4/\rho$,
+take $d=\lceil(1-\rho/2)m\rceil$. Then $d\le(1-\rho/4)m$
+and
+\[
+ w_d(S^m)/d\ \ge\ 1-P_m/d
+ \ \ge\ (q-1)m/T+\rho\tau/(2T).
+\]
+Thus Lemma~\ref{lem:bulk} applies with $\delta=\rho/4$ and
+$\eta=\rho\tau/(2T)$. The test only charges total shortfall,
+so a positive proportion of noncontracting directions is permitted
+when $\tau/T$ stays bounded below. In the coefficient setting
+$m<r$, the test is independent of the chosen integral lift:
+the Smith exponents of $(t^q S)^m$ truncated at $s=qr$
+are determined over $R$, and $qm+1\le s$.
+
+\begin{corollary}\label{cor:bulk}
+Suppose $\tau_0\ge\epsilon T$ for fixed $\epsilon>0$.
+If the pieces all satisfy
+$P_{m_i}\le(1-\rho)m_i(T-(q-1)m_i)/T$
+with fixed $0<\rho\le1$, then there is a sum as in
+Theorem~\ref{thm:core} with
+\[
+ |g-TZ|\le w+O_{q,\epsilon,\rho}(H),\qquad
+ \sum_i A_i=O_{q,\epsilon,\rho}(H).
+\]
+\end{corollary}
+\begin{proof}
+Each piece has $h>0$, even for small $m$.
+In fact $w_m(S^m)\ge m-P_m>(q-1)m^2/T$.
+If $h=0$, then $S$ is nonsingular and taking determinants gives
+$T\nu(\det S)\le(q-1)m$, a contradiction.
+Omit pieces with $m<4/\rho$ or $h>\rho m/4$ at cost
+$O_\rho(h)$ each. On the others apply Lemma~\ref{lem:bulk}
+with the parameters just given. Use Lemma~\ref{lem:farey}
+with $K_*=\lfloor\rho m/(4h)\rfloor$, $C=qm+a$,
+$\sigma=\eta T\ge\rho\epsilon T/2$. Then
+$|Am-BT|=O_\rho(h)$ and $B\sigma=O_q(mh/\rho)$.
+It follows that $A=O_{q,\rho,\epsilon}(h)$.
+Now sum as before.
+\end{proof}
+
+\paragraph{Metric consequence.}
+In either the contractive case or Corollary~\ref{cor:bulk},
+suppose $g=\lfloor\alpha r\rfloor$, $0<\alpha<1/(q-1)$,
+and $w\le r^{1-\xi}$ for fixed $0<\xi\le1$. If $\alpha$ is of
+finite type, then
+\begin{equation}\label{eq:lower}
+ H\gg_{q,\alpha,\xi,\rho}(\log r)^2/\log\log r .
+\end{equation}
+Here and below the contractive case does not require a choice
+of $\rho$. It suffices to treat $H\le(\log r)^3$, so that
+$\tau_0/T$ stays bounded away from zero. The reduced denominator
+$L$ of $Z$ divides the least common multiple of the $A_i$.
+By the Landau bound (see \cite{Landau} or the argument in
+\cite[Theorem 5.1]{AB}),
+$\log L=O(\sqrt{H\log(2+H)})$ with constants allowed to depend
+on the fixed parameters. But $|\alpha-Z|\le(1+w+O(H))/T$,
+so finite type forces $\log L\gg\log r$.
+For every irrational $\alpha$, even with just $w=o(r)$,
+bounded $H$ on a subsequence is impossible: the denominators
+would be bounded and $Z$ would converge to $\alpha$.
+
+\section{Functional and block matrices}\label{sec:graphs}
+
+\begin{proposition}\label{prop:functional}
+If $f<r$ and \eqref{eq:weak} holds, a functional coefficient
+has a core of contractive pieces with $w\le2H$.
+\end{proposition}
+\begin{proof}
+Draw an edge from a column to the row of its nonzero entry,
+if any. Lift preserving this support. Every path of length
+$T\ge f$ ends on a directed cycle, since it must repeat a vertex.
+Thus $\im X$ lies in the cycle coordinates, whose total rank
+is at least $g$ by \eqref{eq:two}.
+
+Give each edge weight equal to its valuation. On a cycle of
+length $m$, each $r$-window has weight at least $s$ since
+$N^r=0$. Summing over starting points gives total one-turn
+weight at least $qm$. A strict inequality gives a contractive
+piece, since one turn acts by a scalar of that valuation.
+In the equality case every $r$-window has weight exactly $s$.
+Thus $K_0$ on that cycle is an invertible weighted permutation.
+Discarding all equality cycles costs at most $\rk K_0\le H$
+further coordinates.
+\end{proof}
+
+\paragraph{Rectangular block graphs.}
+Under the same ambient assumptions the same core exists for a graph of free blocks with at most one
+outgoing block per vertex: each edge carries an arbitrary rectangular
+matrix. For each directed cycle of length $\ell$, assume that
+the return matrix on \emph{each} phase is divisible by $t^{q\ell}$.
+There are no conditions on the transient edges beyond the ambient
+hypotheses. In particular, equal phase ranks and invertible edge
+maps are not assumed.
+
+Choose a lift $D$ respecting all block zeros, put $S=t^{-q}D$,
+and work first over $F=k((t))$. The stable image $W=\operatorname{im}D^T$
+is stable since $T\ge f$. All paths of length $T$ that survive end
+on cycles; each source block contributes to only one phase, so
+$W$ is a direct sum by cycle and phase. The map $D$ acts bijectively
+on $W$, taking each phase isomorphically to the next. The saturated
+lattice $L=W\cap k[[t]]^f$ is a direct summand, split by phase and
+preserved by $D$. Its rank is at least $g$, since reduction of
+$D^T$ has at least $g$ nonzero Smith factors modulo $t^s$.
+
+On a given cycle $B=S^\ell$ is integral and preserves each phase
+lattice of $L$. Split each such lattice into the invertible and
+topologically nilpotent summands for $B$. Indeed modulo every
+$t^n$ the stable image and stable kernel give a direct sum by
+finite length; reduction maps each summand into its counterpart
+and hence onto it. Passing to inverse limits gives the asserted
+splitting, functorial for intertwiners. Thus $D$ respects both
+summands and, after extending scalars, acts bijectively between
+successive phases of each type. Also $S^r$ is integral on the
+ambient lattice, preserves $L$, and respects the two types,
+possibly shifting phases. On the invertible type $(S^r)^\ell=B^r$
+is invertible. Consequently the sum of the ranks of all invertible
+types is at most $\operatorname{rank}K_0\le H$, using that all
+summands are split as lattices. On the remaining type each phase
+has the same rank $d$, and $B$ modulo $t$ is nilpotent on that
+phase. Thus $S^{\ell d}=B^d$ is divisible by $t$ on this piece of
+rank $\ell d$. Reducing these pieces modulo $t^s$ gives the required
+core with $w\le2H$.
+
+The block class contains the functional one: on a scalar cycle
+the required return divisibility was just proved. A single block
+with an arbitrary internal matrix does \emph{not} automatically
+qualify: for a loop, divisibility of the whole return by $t^q$
+is required.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+With $H\le(\log r)^3$ we have $f<r$ for large $r$ and
+$w\le2H\le r^{1/2}$. Apply \eqref{eq:lower} and its irrational
+variant. For the upper bound use \cite[Theorem 4.2]{AB}
+and its splitting argument: fixed positive density gives
+$O_{q,\alpha}((\log r)^2(\log\log r)^3)$ and for large $r$
+only shifted blocks are needed. Every column of their matrices
+has a single target, and direct sums preserve functionality.
+\end{proof}
+
+\section{An unrestricted lattice constraint}
+
+The preceding lower bound on excess is conditional on structure.
+Here is a different cost which cannot be avoided even without
+that structure. Use any lift $D$ as in Section~1 and assume
+\eqref{eq:weak} with $g\ge1$ and $T>(q-1)f$.
+Split off the part where $K_0$ is invertible. More precisely,
+a primary projection polynomial in $K_0$ lifts to a polynomial
+$Z$ in $K$. The powers $Z^{p^i}$ converge to an idempotent
+commuting with $D$, since $Z^p-Z$ and $Z^2-Z$ vanish modulo
+$t$ and the precision grows by taking $p$th powers.
+The invertible part contributes no even classes:
+$K_0^{-1}(\im n)=\im n\subseteq W_X$ on it.
+This is the splitting used in \cite[Theorem 2.1]{SC}.
+
+On the remaining part use the same letters for restrictions,
+write $m$ for its rank and $h=m-g$, $\tau=T-(q-1)m$.
+Here $g\le m\le f$ and at least $g$ exponents of
+$S^T$ are at most $q-1$, where $S=t^{-q}D$.
+With $\Lambda=\mathcal O^m$, put
+\[
+ \Lambda_*=\sum_{i=0}^{r-1} S^i\Lambda,\qquad
+ I=\operatorname{length}_{\mathcal O}(\Lambda_*/\Lambda).
+\]
+The lattice is $S$-stable since $S^r=K$ preserves $\Lambda$.
+As $K_0$ is nilpotent, $K^m\Lambda\subseteq t\Lambda$;
+commuting with $S$ shows $S^{rm}\Lambda_*\subseteq t\Lambda_*$.
+Thus $S^m\Lambda_*\subseteq t\Lambda_*$ by nilpotence on the
+$m$-dimensional reduction. Write
+$\Lambda=\bigoplus_i t^{a_i}\mathcal O e_i$ in a basis of
+$\Lambda_*$, $0\le a_1\le\cdots\le a_m$, so $I=\sum_i a_i$.
+
+\begin{theorem}\label{thm:spread}
+In this notation $h>0$ and
+\[
+ a_{i+jh}-a_i\ \ge\ \lfloor j\tau/m\rfloor
+ \qquad(j\ge1,\ 1\le i\le m-jh).
+\]
+If $g/r\to\alpha\in(0,1/(q-1))$ and $H=o(r)$ at fixed $q$,
+then $I\gg_{q,\alpha}r^2/H$. In particular if
+$H=r^{o(1)}$ then $I=r^{2+o(1)}$.
+\end{theorem}
+\begin{proof}
+As in Lemma~\ref{lem:powers}, on a subspace of codimension at most
+$jh$ the nonzero vectors have valuation gain under $S^{jT}$ at
+most $j(q-1)$, measured in $\Lambda$.
+Require the input to be supported on indices $i,\ldots,m$
+and the output to vanish above $i+jh$. These cost another
+$i-1$ and $m-i-jh$ linear conditions, leaving at least one
+nonzero vector. But in the basis of $\Lambda$ each entry in row
+$u\le i+jh$ and column $v\ge i$ has valuation at least
+\[
+ \lfloor jT/m\rfloor+a_v-a_u
+ \ \ge\ \lfloor jT/m\rfloor+a_i-a_{i+jh}
+\]
+by the lattice inclusion. Comparing proves the inequality.
+Taking $j=m$ if $h=0$ gives a contradiction.
+
+For the asserted regime $m\sim\alpha r$, $\tau/m$ is bounded
+below by a positive constant and $h\le H=o(m)$. Taking
+$j=\lfloor m/(2h)\rfloor$ shows that at least half the weights
+are $\gg_{q,\alpha} m/h$.
+For the upper bound $\Lambda_*\subseteq t^{-q(r-1)}\Lambda$
+directly from its definition.
+\end{proof}
+
+Thus every interval of length $Y\ge0$ contains at most
+$h\lceil(Y+1)m/\tau\rceil$ weights, counted with multiplicity:
+otherwise apply the theorem with $j=\lceil(Y+1)m/\tau\rceil$
+at the first such weight. The comparison is between every pair
+of sufficiently separated indices, not just the two extremes.
+
+\paragraph{Order of the index bound.}
+Fix $q\ge3$ and $a=q+1$. Take $W\ge2a$ with $W=o(r)$,
+$W\equiv T\pmod a$, put $m_0=(T-W)/a$ and use
+\cite[Theorem 2.1]{AB} with shift $b=1$, cycle length $m_0$
+and parallel length $L=W$. Indeed $m_0>W+1$ and
+$(a-2)m_0>(2q+5)W$ eventually. This gives
+$g=m_0$, $H=2W-1$ and $K_0=0$ for its displayed lift.
+Here $g/r\to1/a$; we are not fixing $g=\lfloor r/a\rfloor$.
+
+For completeness put $D_*=(a-2)m_0/W+1$. On the signed index
+range $-W\le i<m_0$ the construction uses potentials
+$-D_*i/m_0\le U_i<-D_*i/m_0+1$. Each normalized edge on
+these coordinates has exponent $1/m_0+U_{\rm end}-U_{\rm start}$.
+The potential range is at most $2D_*+1$; the only other edges
+are initial unit inputs of normalized weight $-q$.
+Thus every path has normalized exponent at least
+$-2D_*-1-q$. This gives $a_m=O_q(r/W)$ and
+$I=O_q(r^2/H)$, matching the lower order along these families.
+For example $W$ can be chosen within $a$ of any prescribed
+growing sublinear scale.
+
+\paragraph{Scope of verification.}
+The accompanying Lean files treat selected power, interval,
+aggregation, cycle and lattice arguments under explicit inputs.
+The finite checks test matrix and arithmetic instances. Neither
+is an end-to-end formalization of the cohomology, passage to
+general subquotients, or metric conclusions.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{FS} \href{https://github.com/JA20261201/MATH/tree/bec8d15f80cef9ccf0bbb4a5555f4e524b1e2d0a/publications/2027-01-02/groups/FreeSaturation}{When do paired restriction defects attain their dimension bound?}, companion research manuscript, January 2, 2027.
+\bibitem{SC} \href{https://github.com/JA20261201/MATH/tree/71319472216c18b8c3887eceadedde62bd603641/publications/2027-01-02/groups/SharedCycles}{How many restriction pairs can share the price of one?}, companion research manuscript, January 2, 2027.
+\bibitem{AB} \href{https://github.com/JA20261201/MATH/tree/43fa3ff99de68506c97940af668eaf3b277212bf/publications/2027-01-02/groups/ArithmeticBlocks}{From shifted cycles to polylogarithmic excess for restriction pairs}, companion research manuscript, January 2, 2027.
+\bibitem{Ful} W. Fulton,
+\href{https://arxiv.org/abs/math/9908012}{Eigenvalues, invariant factors, highest weights, and Schubert calculus}, arXiv:math/9908012.
+\bibitem{Ked} K. S. Kedlaya,
+\href{https://kskedlaya.org/18.787/numerical.pdf}{A little $p$-adic numerical analysis}, MIT 18.787, Fall 2007.
+\bibitem{Landau} M. Del\'eglise and J.-L. Nicolas,
+\href{https://arxiv.org/abs/1907.07664}{The Landau function and the Riemann Hypothesis}, arXiv:1907.07664.
+\end{thebibliography}
+\end{document}

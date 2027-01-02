@@ -10,6 +10,8 @@
 
 ### 已复核 · Checked
 
+- [从构造到稀疏系数模 / From construction to sparse coefficients](publications/2027-01-02/groups/CoreObstruction/README.md)：用幂的 Smith 指数和相邻 Farey 分数证明自由子商的分母约束，扩大匹配上下界的适用范围。另给无稀疏条件的稳定格扩张下界及匹配族。附 77 项局部 Lean 目标和三组复算，非全文形式化。
+
 - [移位循环与多对数额外秩 / Shifted cycles and polylogarithmic excess](publications/2027-01-02/groups/ArithmeticBlocks/README.md)：固定 q ≥ 3，以取整势函数和两层正系数分解在每个固定正密度得到整条序列的多对数上界。区分一般模与移位块模型的下界。附 128 项局部 Lean 目标、3,360 组路径及三类整数分块复算，不是全文形式化。
 
 - [额外秩的尺度变化 / A change of scale in excess rank](publications/2027-01-02/groups/ExcessBarrier/README.md)：q = 2 时，以两层极点估计和大子式换格证明不限制构造的平方根障碍。固定 q ≥ 3 时，替换路径与数位分块去掉原有统一上界的 log log 因子。附 98 项局部 Lean 目标、矩阵与路径复算及数位验算，非全文形式化。

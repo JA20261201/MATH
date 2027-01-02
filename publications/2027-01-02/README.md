@@ -148,6 +148,10 @@ q = 2 时，固定有理密度 0 < α < 1 的最低额外秩与 √r 同阶。�
 
 固定 q ≥ 3，任意固定正密度的额外秩在整条序列上有多对数上界。重数不超过 (r−1)^(2/3) 时给出不限构造的同阶双边界。几乎处处的对数指数 2 下界只适用于文中移位块直和。
 
+**[稀疏系数模的有理逼近障碍 / A rational obstruction for sparse coefficients in paired restriction defects](groups/CoreObstruction/CoreObstruction.pdf)** · 7 页 · [TeX](groups/CoreObstruction/CoreObstruction.tex) · [复验说明](groups/CoreObstruction/README.md) · [Lean 清单](groups/CoreObstruction/manifest.json) · [函数图](groups/CoreObstruction/cores.py) · [幂与分数](groups/CoreObstruction/obstruction.py) · [格权重](groups/CoreObstruction/spread.py)
+
+固定 q ≥ 3，从指定构造推广到任意每列至多一个非零元的作用矩阵及带返回条件的矩形块图，得到门槛下几乎处处的对数指数 2。另对一般系数模证明稳定格权重的分离不等式，不声称一般额外秩也有同一对数下界。
+
 ## Lean 形式化 · Selected formal proofs
 
 **[第二十批：不变类的提升缺陷 / The range of restriction defects](verification/lean-20/README.md)** · [Lean](verification/lean-20/FixedRange.lean) · [有限复算](verification/lean-20/check.py) · [清单](verification/lean-20/manifest.json)
