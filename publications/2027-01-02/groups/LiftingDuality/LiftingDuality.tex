@@ -1,0 +1,461 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[hmargin=26mm,vmargin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\HH}{\mathrm H}
+\newcommand{\TT}{\widehat{\mathrm H}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\C}{\mathcal C}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\soc}{\operatorname{soc}}
+\newcommand{\Nat}{\operatorname{Nat}}
+\newcommand{\Ann}{\operatorname{ann}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\topc}{\operatorname{top}}
+\title{Delayed lifting of natural operations:\\duality, quadratic reduction and sharp bounds}
+\author{}
+\date{January 2, 2027\\\small AI-generated mathematical manuscript; independently AI-checked, not human peer-reviewed}
+\begin{document}
+\maketitle
+\begin{abstract}
+A natural operation on a bounded category of test modules may
+extend through many larger categories without extending to all
+modules. For nonlinear restrictions of elementary abelian $2$-groups,
+we identify a duality on these obstructions and compute their
+persistence under removal of a quadratic summand. If the residual
+element has order $s$ in $c$ variables, the sharp uniform number of
+additional levels needed to test global extendibility is
+$\max(s-1,c-3)$. We determine the possible delays at each level.
+When $c\ge s+2$, a single normal form realizing every pointwise
+upper bound also realizes the first multiplication rank above the
+minimum. We characterize both low-rank cases up to change of variables.
+\end{abstract}
+
+\section{The extension problem}
+Let $k$ be any field of characteristic two. In the exterior algebra
+\[
+ U=k[Y_1,\ldots,Y_n]/(Y_i^2),\qquad
+ F^i=\mm^i,\quad \mm=(Y_1,\ldots,Y_n),
+\]
+take $F^i=U$ for $i\le0$ and $F^i=0$ for $i>n$.
+Write $\ord u$ for its least nonzero degree, with $\ord 0=\infty$.
+For $g\in F^2$ put $d(u)=gu$, $K=\ker d$, $L=dU$. Then $d^2=0$.
+Consider the inverse system, for integers $t\ge0$,
+\begin{equation}\label{eq:tower}
+ N_t(g)=d^{-1}F^{t+2}/(L+F^{t+1}),\qquad N_\infty(g)=K/L .
+\end{equation}
+All restriction maps use the same representative. In particular
+$N_t$ is the image of the homology map
+$H(U/F^{t+2},d)\to H(U/F^{t+1},d)$, not generally the full target.
+Write
+\[
+ B_t=N_t/\im(N_\infty\to N_t)
+     =d^{-1}F^{t+2}/(K+F^{t+1}).
+\]
+Set both towers equal to zero at negative indices.
+The delay $D_t$ is the least $b\ge0$ such that $B_{t+b}\to B_t$
+is zero. Equivalently, every class at level $t$ extending to level
+$t+b$ already has a global extension. This is a statement about
+the original class, not every choice of an intermediate lift.
+Write $D=\max_t D_t$.
+
+\paragraph{Why this tower.}
+Let $A=U[T]/T^2$ and for $h\in\mm^2$ let $\LL_h(M)$ be the homology
+of multiplication by $T+h$ on a finite-dimensional $A$-module.
+Test on the full subcategory $\C_t$ for which $\Ext_A^*(k,M)$
+has local projective dimension at most $t$ at the coordinate
+point $(1,0,\ldots,0)$ in the polynomial cohomology ring, with
+$T$ first. By \cite[Theorem 1.1]{Nat}, $N_t(h+j)$ computes the
+$k$-linear natural transformations from $\LL_h$ to $\LL_j$ there.
+Global means defined on all finite-dimensional modules. Composition
+is multiplication. We use this identification only for interpretation;
+all statements about \eqref{eq:tower} are proved below.
+
+\begin{theorem}\label{thm:summary}
+The obstructions $B_t$ and $B_{n-2-t}$ are perfectly paired by the
+socle coefficient of $ugv$, with opposite restrictions adjoint.
+Write $2r$ for the rank of the alternating matrix of the quadratic
+part of $g$ and $c=n-2r$. After splitting off $r$ hyperbolic pairs,
+let $f$ be the residual element in $c$ variables of order at least three.
+\begin{enumerate}
+\item Apart from intervals supported at a single level, the tower
+is obtained from $2^r$ copies of the residual tower by shifting
+levels up by $r$. The residual tower has no finite single-level
+intervals.
+\item If $f=0$, then $D=1$ for $r>0$ and $D=0$ otherwise.
+If $f\ne0$ has order $s$, then
+\[
+ s-1\ \le\ D\ \le\ \max(s-1,c-3).
+\]
+Both bounds are attained for each admissible $r,c,s$. In particular
+$\max(1,c-1)$ additional steps always suffice.
+\end{enumerate}
+\end{theorem}
+
+\paragraph{Context.}
+Filtered pair decompositions and reversal of endpoints under duality
+are standard; compare Chach\'olski--Giunti--Jin--Landi
+\cite[Theorem 2.6]{CGJL} and Usher--Zhang \cite[Proposition 6.7]{UZ}.
+We give the short finite-dimensional arguments to track the index
+shift in the image system and the form on the obstruction quotient.
+Quadratic splitting is closely related to the formal splitting
+lemma of Greuel--Pfister \cite[Lemma 3.4]{GP}; the homology for the
+pure symplectic quadratic is given by Narasimha Sastry--Sin
+\cite[Proposition 5.1]{SS}. We do not claim these ingredients as new.
+In particular, the finite pair spaces below are exactly pieces of
+Iarrobino's symmetric decomposition, not new symmetric factors.
+The questions here concern the restriction maps between levels,
+which delays can occur, and how they interact with residual rank.
+
+\section{Obstruction duality}\label{sec:dual}
+Write $\langle u,v\rangle=\topc(uv)$, extracting the coefficient
+of $Y_1\cdots Y_n$. Complementary monomials give a perfect pairing,
+$d$ is self-adjoint and $(F^i)^\perp=F^{n+1-i}$.
+
+\begin{proposition}\label{prop:dual}
+For $0\le t\le n-2$ the pairing
+\[
+ B_t\times B_{n-2-t}\longrightarrow k,\qquad
+ ([u],[v])\longmapsto\langle u,dv\rangle
+\]
+is perfect and $U$-balanced. The dual of restriction from $b$ to
+$a$, $0\le a\le b\le n-2$, is restriction from $n-2-a$ to $n-2-b$.
+\end{proposition}
+\begin{proof}
+The left numerator pairs trivially with $K+F^{n-1-t}$,
+by self-adjointness and the filtration. For any subspace $W$ we have
+$(d^{-1}W)^\perp=d(W^\perp)$ by taking perpendiculars.
+Thus $u$ annihilates the right numerator exactly when
+$du\in(d^{-1}F^{n-t})^\perp=dF^{t+1}$, or $u\in K+F^{t+1}$.
+Reverse the roles for the other radical. Balance and the adjoint
+identity follow by multiplying representatives.
+\end{proof}
+
+This pairing also respects composition by global operations.
+If $a$ represents a global operation between labels $j,l$, then
+$(j+l)a=0$, hence $(h+l)a=(h+j)a$. This gives adjointness for
+postcomposition and precomposition in the reversed pair, and
+global representatives take global classes to global classes.
+The global images are not in general a two-sided ideal of the
+truncated category: they contain the identities.
+
+\paragraph{Interval coordinates.}
+A basis adapted to the filtration can be taken in pairs $u,du$ of
+orders $i,j$ with $j\ge i+2$, and single cycles representing a
+filtered homology basis. Indeed take a basis of $L$ simultaneously
+adapted to the two flags $L\cap F^j$ and $d(F^i)$.
+Such a basis follows by choosing bases in each successive quotient
+of one flag adapted to the induced second flag and lifting in the
+corresponding intersections. Lift through $d$ with the prescribed
+source orders. Extend the basis of $L$ to a filtered basis of $K$;
+together with the lifts this is adapted to $U$, since the lifts
+give a filtered basis modulo $K$.
+
+Each pair contributes an interval $[i,j-2]$ to $N$ and to $B$:
+the source survives precisely for $i\le t$ and $j\ge t+2$;
+its image is always a boundary. A single cycle of order $l$
+contributes $[l,\infty)$ to $N$ only. By an interval we mean one
+copy of $k$ on the indicated integer levels, identity between them,
+and zero elsewhere. Multiplicities are intrinsic: the rank from
+$b$ to $a$ counts intervals containing $[a,b]$, and taking successive
+differences recovers each multiplicity. In particular
+\begin{equation}\label{eq:delay}
+ D_t=\max\big(\{j-1-t:i\le t\le j-2\}\cup\{0\}\big),
+\end{equation}
+where the maximum uses all pairs. The number of finite intervals,
+with multiplicities, is $\rk d$.
+
+\begin{proposition}\label{prop:parity}
+Pair multiplicities are unchanged by $(i,j)\mapsto(n-j,n-i)$.
+At a fixed pair $i+j=n$ the multiplicity is even if $i>0$.
+The exceptional pair $(0,n)$ occurs once exactly for a nonzero
+socle element $g$. Single-cycle births are symmetric about $n/2$.
+\end{proposition}
+\begin{proof}
+Put $A_{ij}=F^i\cap d^{-1}F^j$. In an adapted basis the space
+$E_{ij}=A_{ij}/(A_{i+1,j}+A_{i,j+1})$ counts pairs with those
+orders. The form $\langle u,dv\rangle$ descends by degree to a
+pairing with $E_{n-j,n-i}$. If $u$ annihilates the opposite space,
+$du\in F^{j+1}+dF^{i+1}$ by the perpendicular formula above.
+Writing $du=b+da$ accordingly gives $a\in A_{i+1,j}$ and
+$u-a\in A_{i,j+1}$. This proves perfection. For $i>0$ the
+self-pairing is alternating because $u^2=0$.
+A unit times $g$ has order $\ord g$ when $g\ne0$, proving the
+exception. Finally $K^\perp=L$ and the perpendicular in $K/L$ of
+the image of $K\cap F^l$ is the image of $K\cap F^{n+1-l}$.
+Passing to successive quotients gives the last assertion.
+\end{proof}
+
+\paragraph{Identification with the symmetric decomposition.}
+For $g\ne0$ put $e=\ord g$, $R_g=U/K$, with maximal ideal $\mathfrak n$.
+The functional $\lambda([u])=\topc(gu)$ gives a perfect multiplication
+pairing on $R_g$ by the definition of $K$. This is a local Artinian
+Gorenstein algebra of socle degree $p=n-e$: all higher products
+vanish and a monomial complementary to a leading term of $g$
+gives a nonzero product in degree $p$. For $0\le j\le n+1$,
+\[
+ d^{-1}F^j/K=(0:_{R_g}\mathfrak n^{n+1-j}),
+\]
+since the annihilator of $F^{n+1-j}$ in $U$ is $F^j$.
+For a possible pair $i\to j$ put $a=j-i-e\ge0$.
+Passing $A_{ij}$ and its two denominator spaces to $R_g$ gives
+\[
+ E_{ij}\simeq
+ \frac{\mathfrak n^i\cap(0:\mathfrak n^{p+1-a-i})}
+ {\mathfrak n^{i+1}\cap(0:\mathfrak n^{p+1-a-i})
+   +\mathfrak n^i\cap(0:\mathfrak n^{p-a-i})}.
+\]
+Indeed the kernel $K\cap F^i$ is already in $A_{i,j+1}$.
+This is $Q_{R_g}(a)_i$ in the notation of Iarrobino--Macias Marques
+\cite[(1.14), Theorem 1.4]{IM}, with the same perfect pairing.
+Thus a degree-$i$ contribution of the $a$th piece records an
+obstruction interval $[i,i+e+a-2]$. For socle degree zero or one
+one can simply use the displayed quotient with $a=0$.
+
+\section{Removing the quadratic variables}\label{sec:split}
+After a filtered algebra automorphism one has
+\[
+ g=q+f,\qquad q=\sum_{i=1}^r a_i b_i,\qquad
+ f\in (z_1,\ldots,z_c)^3,\quad c=n-2r.
+\]
+Indeed the alternating normal form gives the degree-two assertion.
+In degree $l\ge3$ kill each monomial containing $a_i$ by adding
+its quotient by $a_i$, including its coefficient, to $b_i$;
+interchange the roles if necessary. The added term has degree
+$l-1$ so the change has identity linear part and alters no other
+terms through degree $l$. It is valid in the square-zero algebra
+since all elements of $\mm$ square to zero. The process terminates.
+This also follows by reducing the formal splitting in \cite{GP}
+modulo squares. We need no uniqueness assertion about lifting an
+element of this quotient to a formal series.
+
+Write $Q$ for the algebra on the $2r$ paired variables and $Z$
+for that on the remaining $c$. Choose a graded decomposition
+\[
+ Q=E\oplus P\oplus qP,\qquad q:P\longrightarrow qP
+ \text{ bijective},\quad qE=0.
+\]
+Here $E$ has dimension $2^r$ in degree $r$, spanned by products
+choosing one variable from each pair. Indeed the one-pair complex
+splits into $1\mapsto a_i b_i$ and the two single cycles $a_i,b_i$;
+tensoring gives the assertion, since a contractible factor contracts
+the product. This is the pure quadratic computation of \cite{SS}.
+Write $V_t$ for the homogeneous degree-$t$ part of a graded space $V$.
+
+\begin{proposition}\label{prop:split}
+There is a vector-space tower isomorphism
+\[
+ N_t(g)\ \simeq\ (P\otimes Z)_t\ \oplus\
+          \big(E\otimes N_{t-r}(f)\big).
+\]
+Every strict restriction is zero on the first summand, and on
+the second uses the residual restriction. The same formula holds
+for $B_t$. This is not a claim about preserving multiplication of
+different natural operations under separate splittings.
+\end{proposition}
+\begin{proof}
+On $(P\otimes Z)\oplus(qP\otimes Z)$ identify the second copy with
+the first shifted up by two degrees. The differential is
+$(x,y)\mapsto(fx,x+fy)$. The involution $(x,y)\mapsto(x+fy,y)$
+preserves the filtration since $f$ has order at least three, and
+conjugates this differential to $(x,y)\mapsto(0,x)$.
+Thus only pairs $i\to i+2$ occur here. On $E\otimes Z$ the
+differential is just multiplication by $f$ with the indicated shift.
+Apply the interval calculation. This elementary cancellation is also
+consistent with the filtered tensor-product rule, cf.\
+\cite[Proposition 5.3 and Theorem 5.5]{KP}.
+\end{proof}
+
+Since $\ord f\ge3$ when nonzero, all residual finite intervals
+contain at least two levels. If $b$ counts all single-level finite
+intervals in the original tower, then
+\[
+ 2^n-2b=2^{n-r}.
+\]
+Indeed $b=2^c\dim P$. Thus for known $n$ the tower determines $r$,
+and deleting those intervals, subtracting $r$ from all other
+endpoints (keeping infinity) and dividing multiplicities by $2^r$
+recovers the entire residual interval list. In particular it detects
+$f=0$ by absence of residual finite intervals, and otherwise recovers
+$s=\ord f$ from the pair starting at zero. This conclusion does not
+depend on a choice of quadratic reduction.
+
+\section{Sharp delays}\label{sec:delay}
+We now work on $Z$ alone with $f\ne0$ of order $s\ge3$.
+Use $D_a(f)$ for the delay at level $a$.
+
+\begin{theorem}\label{thm:sharp}
+For fixed $c,s$ the precise pointwise ranges are
+\[
+\begin{array}{ll}
+ D_0(f)=s-1,&\\
+ s-1\le D_a(f)\le c-2-a,& 1\le a<c-s,\\
+ D_a(f)=\max(0,c-1-a),& a\ge c-s .
+\end{array}
+\]
+The overlapping formulas when $c=s$ agree. Every integer in each
+range occurs. One monomial attains all lower bounds at once;
+when $c\ge s+2$ a sum of two monomials attains all upper bounds
+at once.
+\end{theorem}
+\begin{proof}
+All pairs satisfy $j-i\ge s$. There is exactly one with $i=0$,
+namely $(0,s)$, since a unit times $f$ has order $s$.
+By duality exactly one ends at $j=c$, namely $(c-s,c)$.
+Moreover for each $0\le i\le c-s$ the count of pairs
+$(i,i+s)$ is the rank of multiplication by the leading form $f_s$
+from degree $i$ to degree $i+s$: compute the induced graded map in
+the adapted basis. It is at least $\binom{c-s}{i}$. Choose a term
+of $f_s$ with support $S$ and project the images of monomials
+disjoint from $S$ onto outputs containing $S$. This gives a nonzero
+scalar times the corresponding coordinate inclusion.
+Now \eqref{eq:delay} gives the claimed bounds: in the interior
+range the unique pair ending at $c$ has not yet started, whereas
+the pair starting at $a$ and ending at $a+s$ already contributes
+$s-1$. For a pure monomial every pair has difference $s$, so
+all lower bounds follow.
+
+For $c\ge s+2$ take
+\[
+ f=z_1\cdots z_s+z_3\cdots z_c .
+\]
+There is a pair $(1,c-1)$. In fact $z_1 f=z_1z_3\cdots z_c$
+has order $c-1$ and its leading term cannot come from an element
+of order at least two: the first summand introduces $z_2$ or
+vanishes, and the second gives order at least $c$. This says
+exactly that $z_1$ is nonzero in $E_{1,c-1}$.
+That pair attains the upper bound at all interior levels.
+
+Finally fix an interior level $a$ and $s-1\le h\le c-2-a$.
+Use the last example on $h+3$ variables, leaving the rest unused.
+Its pair $(1,h+2)$ gives a pair $(a,a+h+1)$ after tensoring with
+a monomial of degree $a-1$ in the unused variables, available since
+$c-(h+3)\ge a-1$. All pairs in the larger algebra are translates
+of those in the smaller one: use the monomial basis of the unused
+factor. None has interval length above $h$ by the already proved
+bounds in $h+3$ variables. Thus $D_a(f)=h$.
+\end{proof}
+
+The maximum over levels for the residual tower therefore lies between
+$s-1$ and $\max(s-1,c-3)$, with equality at the respective examples.
+The quadratic contribution has delay at most one and is present
+when $r>0$. This proves Theorem~\ref{thm:summary}, including $f=0$.
+In particular fixing the residual order as well as the corank can
+reduce the required test length.
+
+\section{The first two residual ranks}\label{sec:ranks}
+The number of residual finite intervals has a simple rigidity
+property. We use filtered changes of algebra generators, with no
+need to extend the ground field.
+
+\begin{theorem}
+For $f$ as in Theorem~\ref{thm:sharp}, put $m=c-s$.
+The multiplication rank on $Z$ is at least $2^m$. At equality
+$f$ is equivalent to a product of $s$ variables. Otherwise
+the rank is at least $2^m+2$. This second value occurs precisely
+for $m\ge2$ and the orbit of
+\[
+ z_1\cdots z_s+z_3\cdots z_c .
+\]
+In particular the second rank already allows the largest possible
+delay at every level simultaneously.
+\end{theorem}
+\begin{proof}
+Choose a leading monomial $A=a_1\cdots a_s$ with nonzero coefficient,
+and denote by $R$ the square-zero variable algebra on the other
+$m$ variables. Expand over $R$ in the $a_i$. The coefficient of $A$
+is a unit $u$ of $R$. Divide by it temporarily. For each $i$ replace
+$a_i$ by $a_i$ plus the coefficient of $A/a_i$. These coefficients
+lie in the radical of $R$ by the order assumption. This simultaneous
+triangular change cancels all terms of $a$-degree $s-1$, and gives
+\[
+ u^{-1}f=A+b,\qquad \deg_a b\le s-2
+\]
+in the changed presentation. Multiplication rank is unchanged.
+Projection to the coefficient of $A$ identifies $(A+b)R$ with $R$.
+All products $a_i b=a_i(A+b)$, and their $R$-multiples, lie in
+the kernel of that projection.
+
+If $b\ne0$, the span over $k$ of the $a_i b$ has dimension at least
+two. Otherwise at least $s-1$ independent linear forms in the $a_i$
+kill $b$. Make these forms variables. Being killed by each forces
+every monomial to contain them all, contrary to the degree bound.
+This proves the gap. If the excess is exactly two, the annihilating
+linear forms have dimension $s-2$. A linear change, of determinant
+one by rescaling one of the remaining variables, gives
+$b=a_3\cdots a_s v$ with $0\ne v\in R$. The two spaces
+$a_1 bR,a_2 bR$ are disjoint copies of $vR$. Thus $\dim vR=1$,
+so $v$ is a scalar times the socle monomial of $R$: its radical
+acts nilpotently on a line and hence by zero. Order $s$ forces
+$m\ge2$.
+
+For the converse in this form, products by a single $a_i$ give
+only the two extra lines. Multiplication by $a_1a_2$ gives $Av$,
+already in $(A+b)R$ since $v^2=0$; all other products with two or
+more distinct $a_i$ vanish. For $b=0$ the rank is just $\dim R$.
+Finally the temporarily removed unit is absorbed by replacing
+$a_1$ by $u a_1$; on the socle term $u$ acts by its constant.
+Rescaling one remaining $R$ variable absorbs the nonzero scalar
+when the extra term is present. These are filtered automorphisms.
+\end{proof}
+
+\paragraph{Verification boundary.}
+The Lean certificates cover filtered duality under ambient pairing
+hypotheses, the shear and lifting bound under a given split model,
+and delay bounds from specified interval data. They do not construct
+the full interval basis or prove the rank classification.
+A separate finite check compares binary multiplication matrices,
+pairings, restriction ranks and selected extremal examples.
+None of these checks establishes the preceding paper's natural
+transformation classification.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{CGJL}
+W. Chach\'olski, B. Giunti, A. Jin and C. Landi,
+\href{https://arxiv.org/abs/2012.01033}{Decomposing filtered chain complexes:
+geometry behind barcoding algorithms}, arXiv:2012.01033.
+\bibitem{KP}
+H. Gakhar and J. A. Perea,
+\href{https://arxiv.org/abs/1910.05656}{K\"unneth formulae in persistent
+homology}, arXiv:1910.05656.
+\bibitem{GP}
+G.-M. Greuel and G. Pfister,
+\href{https://arxiv.org/abs/2507.17078}{The splitting lemma in any
+characteristic}, arXiv:2507.17078.
+\bibitem{IM}
+A. Iarrobino and P. Macias Marques,
+\href{https://arxiv.org/abs/1812.03586}{Symmetric decomposition of
+the associated graded algebra of an Artinian Gorenstein algebra},
+arXiv:1812.03586.
+\bibitem{SS}
+N. S. Narasimha Sastry and P. Sin,
+\href{https://people.clas.ufl.edu/sin/files/steiner.pdf}{On the doubly transitive
+permutation representations of $\mathrm{Sp}(2n,\mathbf F_2)$}, Section 5.
+\bibitem{Nat}
+\href{https://github.com/JA20261201/MATH/tree/6a268489c86c37a01f571f8cc2f9f92745c7c433/publications/2027-01-02/groups/NaturalOperations}{Natural operations between nonlinear restrictions on a homologically bounded test category},
+companion manuscript, Theorem 1.1.
+\bibitem{UZ}
+M. Usher and J. Zhang,
+\href{https://arxiv.org/abs/1502.07928}{Persistent homology and
+Floer--Novikov theory}, arXiv:1502.07928.
+\end{thebibliography}
+\end{document}

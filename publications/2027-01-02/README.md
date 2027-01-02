@@ -90,6 +90,10 @@
 
 在局部投射维数有界的模类上，用三个对象及指定箭头刻画全部自然变换。给出变换的复合规则，以及将它扩展到更大模类时会遇到的障碍。
 
+**[自然变换的延伸障碍与对偶 / Delayed lifting of natural operations](groups/LiftingDuality/LiftingDuality.pdf)** · 6 页 · [TeX](groups/LiftingDuality/LiftingDuality.tex) · [复验说明](groups/LiftingDuality/README.md) · [Lean 清单](groups/LiftingDuality/manifest.json) · [有限复算](groups/LiftingDuality/check.py)
+
+在特征 2 下，用二次项的余秩和剩余项的最低次数确定检验全局可延伸性需要的最坏层数，并刻画剩余乘法秩最小和次小的情形。
+
 ## Lean 形式化 · Selected formal proofs
 
 **[第十八批：联合限制与同时对齐 / Simultaneous restriction and alignment](verification/lean-18/README.md)** · [Lean](verification/lean-18/Simultaneous.lean) · [有限复算](verification/lean-18/check.py) · [清单](verification/lean-18/manifest.json)

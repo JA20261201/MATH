@@ -10,6 +10,8 @@
 
 ### 已复核 · Checked
 
+- [自然变换能延伸多远 / Delayed lifting of natural operations](publications/2027-01-02/groups/LiftingDuality/README.md)：在非线性限制的自然变换问题中，给出障碍空间的对偶和逐层延伸界，并把持续区间与 Iarrobino 的对称分解对应起来。附 81 项条件性 Lean 检查目标及有限复算；区间基构造和乘法秩分类仍为书面证明。
+
 - [三个对象检测自然变换 / Natural operations on bounded test categories](publications/2027-01-02/groups/NaturalOperations/README.md)：在特征 2 下，对初等阿贝尔 2 群，固定线性方向和局部投射维数界，计算两种非线性限制同调函子间的全部自然变换与复合。有限图上的相容变换唯一扩展到指定子范畴，但不一定延伸到更高的界。附 76 项条件性 Lean 检查目标与 1,024 组有限复算，非全文形式化。
 
 - [有限覆盖的联合限制与同时对齐 / Simultaneous restriction and alignment](publications/2027-01-02/verification/lean-18/README.md)：补验 [Hexagon 预印本](https://hexagonmath.org/2701.00270v1) 中的代数步骤。在给定乘积坐标与互素因子数据的正次数齐次模型中，Lean 算出转移权重，证明联合限制与加权转移互逆，并对齐各因子的不变陪集。新增 52 项检查目标，另复算两组一阶例子；未形式化整个拓扑拼接。
