@@ -10,6 +10,8 @@
 
 ### 已复核 · Checked
 
+- [指定 Jordan 型的有界核心 / A bounded core for restriction defects](publications/2027-01-02/groups/BoundedCore/README.md)：把指定第二范数像上第一作用的问题从最优类型扩展到任意类型。证明线性截断、两类零级修补和统一有限域转移。附 67 项局部 Lean 目标与三套有限复算，算术转移未形式化。
+
 - [二阶第二因子下的可加性 / Additive costs for graded restriction defects](publications/2027-01-02/groups/BinaryCost/README.md)：对特征二的 Cᵣ × C₂（r 为 2 的幂且至少为 4），证明分次限制缺陷的最小自由块数对有限直和可加；第二因子换成四阶时则能无界节省。另给出最小 z 分层的指定作用判据。附 110 项局部 Lean 目标、86 个模的杯积复算及小维数穷举，不是全文形式化。
 
 - [限制缺陷的乘积成本与无界节省 / The cost of multiplication in restriction defects](publications/2027-01-02/groups/MixedCost/README.md)：推进《哪些分次模能成为限制缺陷？》留下的混合配对问题。两群阶均大于二时给出最小满长块数的有界优化式、最终斜率和不可加族。附 88 项局部 Lean 目标、44 个模的杯积复算和有限域矩阵枚举。不是全文形式化，未判断一般情形是否真的出现斜率变化。

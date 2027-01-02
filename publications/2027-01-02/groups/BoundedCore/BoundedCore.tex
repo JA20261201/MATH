@@ -1,0 +1,695 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[hmargin=26mm,vmargin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\HH}{\mathrm H}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\pos}[1]{[#1]_+}
+\title{A bounded core for restriction defects\\
+with prescribed Jordan type}
+\author{}
+\date{January 2, 2027\\\small AI-generated mathematical manuscript; independently AI-checked, not human peer-reviewed}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a product of two cyclic $p$-groups, prescribe both the positive
+graded restriction cokernel and the first action on the image of
+the second norm. When the first order exceeds two, only three
+block counts matter. We prove a uniform linear cutoff for these
+counts by finding a small invariant subdiagram preserving all
+graded pieces and products. The result gives a bounded test even
+when the prescribed type is arbitrarily large. Over finite fields
+one finite family of Frobenius tests controls the entire spectrum
+outside finitely many characteristics. We also give the separate
+criterion when the first group has order two.
+\end{abstract}
+
+\section{The inverse problem}
+Let $r,s\ge2$ be powers of the same prime $p$, with $k$ any
+field of characteristic $p$. Write $1+N,1+T$ for generator
+actions on a finite dimensional $k[C_r\times C_s]$-module $M$.
+Then $NT=TN$, $N^r=T^s=0$. Put
+\[
+ X=N^{r-1},\quad L=N^{r-2},\quad Y=T^{s-1},\quad U=YM,\quad n=N|_U .
+\]
+The second norm $Y$ selects one dimension per full block of $T$.
+We prescribe the Jordan type of $n$, not just $\dim U$, and ask
+whether it can occur for a given graded output
+\[
+ \mathcal D^j(M)=\coker\bigl(H^j(C_r\times C_s,M)
+       \xrightarrow{\res} H^j(C_r,M)^{C_s}\bigr),\qquad j\ge1 .
+\]
+The target consists of invariant classes. Keep the right cup action
+of $H^*(C_r,k)$, using inflation on the source. This is not a
+prescription of either entire generator action on $M$.
+
+For $r\ge3$ the ring is $k[u]\otimes\Lambda_k(\alpha)$, with
+degrees two and one respectively. Denote degrees $2t+1,2t+2$
+by $O_t,E_t$ for $t\ge0$. The action of $u$ advances either parity
+one stage and $\alpha$ acts by
+$O_t\xrightarrow{a_t}E_t\xrightarrow{b_t}O_{t+1}$.
+We use the output classification of \cite[Sections 1--3]{DM}.
+A string of length $l\in\{1,2,\ldots,\infty\}$ has one copy of
+$k$ on a single parity at stages $0\le t<l$ with identity transitions.
+The possible outputs are finite direct sums of the following blocks,
+with unique multiplicities:
+\begin{itemize}
+\item isolated odd or even strings;
+\item forward pairs with odd length $\ell$, even length $h\le\ell$,
+and $a_t=1$ for $t<h$;
+\item backward pairs with $2\le\ell\le h+1$ and $b_t=1$ for $t+1<\ell$.
+\end{itemize}
+Unspecified maps are zero and $\infty+1=\infty$. Fix such a list
+$\mathcal L$. Its weight $\lambda$ is the sum over its strings:
+$2\ell+1$ per finite odd string, $2h+2$ per finite even string,
+and two per persistent (infinite) string.
+
+Of the Jordan blocks of $n$ count
+\[
+ P=\#\{\text{length }1\},\quad Z=\#\{\text{length }r-1\},\quad
+ H=\#\{\text{lengths }2,\ldots,r-2\},\qquad w=P+Z+H .
+\]
+For $r=3$ take $H=0$. The \emph{spectrum} is the set of triples
+giving $\mathcal L$.
+
+\begin{theorem}\label{thm:main}
+For $r\ge3$ realizability depends only on $(P,Z,H)$, the list,
+the field, and whether $s=2$. All distributions of the $H$ blocks
+among the allowed lengths are equivalent, and the number of
+length-$r$ blocks is irrelevant. The spectrum is upward closed
+among legal triples. Every coordinatewise minimal triple satisfies
+\[
+                         P+Z+H\le 4\lambda .
+\]
+In particular replacing each count $x$ by $\min(x,4\lambda)$
+preserves the answer. Over finite fields this gives a finite test
+with diagram sizes bounded by the list alone.
+\end{theorem}
+
+For fixed field and regime, changing the orders does not change
+the test on common legal triples. We do not assert that individual
+coefficient modules can be truncated in this way.
+
+\paragraph{Comparison.}
+For $s\ge3$ the bounded minimization in \cite{MC} may replace
+intermediate blocks in an optimizer. At $s=2$ the minimum and
+a test at the least possible $Z$ are known from \cite{Bin}.
+Here we allow \emph{all} $Z$, even those too large for a cost
+minimizer. A mere finiteness statement for minimal elements of
+an upward closed set would not yield a uniform cutoff. Instead
+we preserve the output inside a bounded invariant diagram, then
+test its embedding into the prescribed type. The key issue is that
+restricting a relation can turn a zero class into a nonzero one.
+
+\section{Two diagram models with the first action prescribed}
+
+Assume $r\ge3$. The underlying data for either model are two
+finite dimensional spaces and maps
+\[
+ A\xrightarrow{\pi} B\xrightarrow{q} A,\qquad
+ q\pi=\pi q=0 .
+\]
+Allow unequal dimensions for now. A linear relation $D$ from one
+space to another is a subspace of their product. Write
+$D(x)=\{y:(x,y)\in D\}$, $\operatorname{dom}D=\{x:D(x)\ne\varnothing\}$,
+$D^{-1}(J)=\{x:D(x)\cap J\ne\varnothing\}$ and
+$\ker D=D^{-1}(0)$. In both models $u$ is induced by identity
+on starts; the arrows of degree one depend on the model.
+
+\paragraph{Alternating diagrams ($s=2$; \cite[Section 2]{Bin}).}
+Take $D\subseteq B\times A$, $G\subseteq A\times B$ with
+\[
+ (q\times\pi)D\subseteq G,\qquad (\pi\times q)G\subseteq D .
+\]
+Let $Z_i^B,Z_i^A$ consist of states reaching zero in $i$ steps,
+using $D$ from $B$ and $G$ from $A$. Thus both initial subspaces
+are zero and zero edges allow padding. Set
+\[
+\begin{aligned}
+ B_o&=G(0)\cap\operatorname{dom}D,& O_t&=B_o/(B_o\cap Z_{2t+1}^B),\\
+ A_e&=D(0)\cap\operatorname{dom}G,& E_t&=A_e/(A_e\cap Z_{2t+2}^A).
+\end{aligned}
+\]
+Use $q$ for $a_t$ and $\pi$ for $b_t$: transport changes parity
+and the target test allows one additional step.
+
+\paragraph{Marked diagrams ($s\ge3$; \cite[Section 1]{MC}).}
+Now $R\subseteq A\times A$, $S\subseteq B\times B$ with
+\[
+ (\pi\times\pi)R\subseteq S,\qquad(q\times q)S\subseteq R .
+\]
+Take subspaces
+\[
+ W\subseteq R(0),\quad W'\subseteq S(0),\quad C\subseteq\ker S,
+ \qquad \pi W\subseteq W',\quad qW'\subseteq W .
+\]
+Define
+\[
+\begin{aligned}
+ V_0&=0,& V_{t+1}&=R^{-1}(V_t),&
+ O_t&=R(0)/(W+(R(0)\cap V_t)),\\
+ H_0&=C,& H_{t+1}&=S^{-1}(H_t),&
+ E_t&=S(0)/(W'+(S(0)\cap H_t)).
+\end{aligned}
+\]
+Here $H_t$ is a filtration, distinct from the integer $H$.
+Use $\pi$ for $a_t$ and $q$ for $b_t$: transport gives
+$\pi V_t\subseteq H_t$ and $qH_t\subseteq V_{t+1}$ since
+$qC\subseteq\ker R$. In both models the successive degree-one
+maps therefore act on the indicated quotients and compose to zero.
+
+\begin{theorem}\label{thm:fixed}
+For a prescribed $(U,n)$ with $n^r=0$, the possible graded
+defects are exactly the outputs of the corresponding diagrams on
+\[
+ A=\ker n/XU,\qquad B=\ker(n^{r-1})/nU,\qquad
+ \pi[a]=[a],\quad q[b]=[Lb].
+\]
+Equivalently one may use any underlying pair of maps with zero
+composites, $\dim A=\dim B=w$, $\rk\pi=P$ and $\rk q=Z$.
+\end{theorem}
+
+\begin{proof}
+The maps are well defined by $Ln=n^{r-1}$ on $U$, and both
+composites vanish since $r-2\ge1$. A length-$r$ block contributes
+nothing; each shorter block supplies one dimension on each side,
+with $\pi$ nonzero precisely at length one and $q$ nonzero precisely
+at length $r-1$. The dimensions and ranks classify such pairs:
+split $\im q\subseteq\ker\pi\subseteq A$ and
+$\im\pi\subseteq\ker q\subseteq B$, taking bases on complements
+of kernels and their images as the bases of the respective images.
+
+For $s=2$ this is the compression and the fixed-$n$ construction
+in the proof of \cite[Theorem 2.1]{Bin}, before minimizing cost.
+The two relations before projection are $(Nv,Tv)$ with $Nv\in U$
+and $(Xv,Tv)$ with $Xv\in U$, respectively, for $v\in M$.
+They contain $nU\times XU$ and $XU\times nU$, respectively;
+thus paths lift with prescribed zero endpoint. Conversely that
+construction realizes the full inverse images of $D,G$ for this
+very $n$.
+
+Suppose $s\ge3$. We strengthen the compression in
+\cite[Section 3]{MC} by retaining the prescribed type rather
+than replacing $U$ by its subspace $K=\ker(n^{r-1})$.
+By \cite[Section 2]{DM} and \cite[Sections 1--2]{MC},
+the uncompressed relations on $\ker n$ and $K$, respectively, are
+\[
+\begin{aligned}
+ \widetilde R&=\{(Xx,Yv):Xx\in U,\ Tx=Nv\},\\
+ \widetilde S&=\{(Nx,Yv):Nx\in U,\ Tx=Xv\},\qquad x,v\in M .
+\end{aligned}
+\]
+Their marks are $\widetilde W=Y(\ker N)$,
+$\widetilde W'=Y(\ker X)$, $\widetilde C=U\cap N(\ker T)$.
+The marked quotient formulas upstairs compute the defect with
+inclusion and $L$ for the two arrows. Crucially,
+\[
+ XU\subseteq\widetilde W\cap\ker\widetilde R,\qquad
+ nU\subseteq\widetilde W'\cap\widetilde C .
+\]
+Indeed $XU=YXM$, $nU=YNM$, and $TU=0$ supplies the terminal
+witnesses (take $x\in U,v=0$). In particular the second inclusion
+uses all of $nU$, not just $nK$.
+
+Project both relations and all marks to the stated spaces.
+The inclusions upstairs $\widetilde R\subseteq\widetilde S$,
+$(L\times L)\widetilde S\subseteq\widetilde R$ and their mark
+counterparts give precisely the required transport.
+Each relation contains its projection kernel in both coordinates
+separately, so it is the full inverse image of its projection.
+Hence starts lift freely, as do paths to $C$ since
+$\widetilde C$ is the full inverse image of $C$.
+Odd paths of positive length ending at zero lift with final
+state exactly zero. At length zero the odd terminal subspace
+itself need not be a full inverse image, but the missing kernel
+is already in $\widetilde W$. Thus at every stage the numerator
+and denominator upstairs are full inverse images of those
+downstairs. Projection identifies the outputs, including the
+arrows since inclusion and $L$ induce $\pi$ and $q$.
+
+Conversely first omit length-$r$ blocks, which do not change the
+pair. Then $K=U$, $A=\ker n$. For $d:U\to B=U/nU$ keep $R,W$
+and pull back $S,W',C$ by $d\times d,d,d$, respectively.
+Since $d|_A=\pi$ and $qd=L$ on $U$, the pulled-back relation
+contains $R$ and maps into $R$ under $L\times L$; the pulled-back
+$W'$ contains $W$ and maps into $W$ under $L$. Both pulled-back
+marks contain $nU$, and their start and terminal conditions
+hold by inverse image. Thus \cite[Theorem 2.1]{MC} realizes
+these data with exactly this $(U,n)$, and the preceding projection
+recovers the diagram output. For each omitted block add a copy
+of the regular module of the product group. Its $Y$-image is a
+single length-$r$ block and its positive defect vanishes by
+freeness on the first factor.
+\end{proof}
+
+\section{A bounded invariant core}
+
+On $A\oplus B$ put $F(a,b)=(qb,\pi a)$, so $F^2=0$.
+On an $F$-stable $A_0\oplus B_0$ the \emph{induced diagram}
+restricts the maps and intersects each relation with the product
+of the corresponding subspaces and each mark with its subspace.
+Transport and all mark conditions are inherited. Inclusion induces
+a map of graded outputs: starts and witnessing paths remain valid
+in the ambient diagram, and the maps inducing the actions agree.
+
+\begin{theorem}\label{thm:core}
+Every diagram of either kind contains an induced diagram on an
+$F$-stable $A_0\oplus B_0$ for which inclusion induces an isomorphism
+of graded outputs and
+\[
+ \dim A_0+\dim B_0\le 4\lambda .
+\]
+Here $\lambda$ counts each finite odd string with weight $2\ell+1$,
+each finite even string with weight $2h+2$, and each persistent
+string with weight two, counting both members of every pair.
+\end{theorem}
+
+\begin{proof}
+Choose a basis on each parity at stage zero given by the heads
+of the strings in a block decomposition. We will keep representatives
+of all these heads and paths witnessing the death of every finite
+string at its stated length. This alone guarantees surjectivity
+provided the representatives are still starts. For injectivity
+we must also control the stage-zero denominators: restriction can
+remove witnesses even for starts that were zero classes.
+
+In each case the initial choice uses at most $\lambda$ states,
+each in one of the two spaces. For their span $J$ put
+$A_1\oplus B_1=J+FJ$. This is stable and each of $A_1,B_1$
+has dimension at most $\lambda$, since each chosen state and
+its image contribute at most one vector on each side.
+
+\paragraph{Alternating relations ($s=2$).}
+Choose head representatives in $B_o,A_e$. For a finite string
+keep the states before the final zero on a path to zero of
+$2\ell+1$ steps from an odd head or $2h+2$ steps from an even
+head. Such paths exist by the quotient formulas. For a persistent
+head keep it and one successor. These are the initial states:
+the incoming edge from zero is automatic by intersection, and
+every head retains an outgoing edge.
+
+For a basis $(x_j)$ of $A_1\cap Z_2^A$ choose
+$(x_j,y_j)\in G$ with $y_j\in\ker D$. Put
+\[
+ B_0=B_1+\langle y_j\rangle,\qquad
+ A_0=A_1+\langle qy_j\rangle .
+\]
+This is stable since $\pi q=0$, and adds at most $2\lambda$
+dimensions. Transport of $(y_j,0)$ gives $qy_j\in\ker G$.
+Consequently every element of $A_0\cap Z_2^A$ still reaches
+zero in two steps inside the induced diagram: subtract a suitable
+linear combination of the $qy_j$ to reduce to
+$A_1\cap Z_2^A$, where linear combinations of the chosen paths
+suffice. The subtracted part already reaches zero in one step.
+On $B_0$ the one-step condition is preserved simply by intersection.
+Thus both stage-zero maps are injective, even on starts other
+than the chosen representatives.
+
+\paragraph{Marked relations ($s\ge3$).}
+Choose representatives in $R(0),S(0)$. For a finite odd head
+subtract an element of $W$ so the representative belongs to
+$V_\ell$; for a finite even head subtract an element of $W'$
+so it belongs to $H_h$. This is possible by vanishing at the
+indicated stages. Keep the full paths of $\ell$ steps to zero
+or $h$ steps to $C$, respectively, including the endpoints.
+Persistent heads need only their representatives. This is within
+the initial budget, and all representatives remain starts.
+
+For a basis $(x_j)$ of $B_1\cap(W'+C)$ write $x_j=w_j+c_j$
+with $w_j\in W'$, $c_j\in C$. Take
+\[
+ B_0=B_1+\langle w_j\rangle,\qquad
+ A_0=A_1+\langle qw_j\rangle .
+\]
+Again stability holds and at most $2\lambda$ dimensions are added.
+Now
+\[
+ B_0\cap(W'+C)=(B_0\cap W')+(B_0\cap C):
+\]
+subtract a combination of the added $w_j$ and use the chosen
+decompositions on $B_1$, noting $c_j\in B_0$. Intersecting with
+$S(0)$ gives exactly the induced even stage-zero denominator,
+since $W'\subseteq S(0)$. The odd denominator $W$ restricts
+directly. Hence stage-zero injectivity holds here too.
+
+\paragraph{All stages.}
+On each parity identify stage zero by the resulting isomorphism.
+The ambient kernel of $u^t$ from that stage is spanned by the
+heads of lengths at most $t$. All these heads also die in the
+induced diagram by the retained paths. The converse kernel
+inclusion follows by functoriality. Since the transitions are
+surjective, this proves isomorphism at every stage, with the
+degree-one action already intertwined by inclusion.
+\end{proof}
+
+\paragraph{Why repair is necessary.}
+Here are two examples over $\mathbf F_2$ where simply keeping
+the chosen paths and their images fails. All relations below
+are spanned by the displayed edges.
+
+In the marked model take $A=kx$, $B=ky\oplus kz$, $\pi x=y$,
+$q=0$, $R=\langle(0,x)\rangle$, $S=\langle(0,y),(0,z),(y+z,0)\rangle$,
+$W=0$, $W'=kz$, $C=k(y+z)$. The output has only a persistent
+odd string: the two even marks together kill both even heads.
+The initial span of $x$ and $y$ misses both marks on restriction,
+so $y$ becomes a spurious even class.
+
+In the alternating model take $B=\langle x,b,c\rangle$,
+$A=\langle y,a\rangle$, $qx=y$, $\pi a=b$, all other basis
+images zero. Use
+\[
+ D=\langle(x,a),(0,y),(c,0)\rangle,\qquad
+ G=\langle(0,x),(y,b),(y,c)\rangle .
+\]
+The transport inclusions hold on these generators. The odd start
+space is $kx$: the other direction in $G(0)$ is $b+c$, outside
+$\operatorname{dom}D$. The path from $x$ must proceed to
+$a$ modulo $ky$, and $a$ has no $G$-successor. Thus $x$ is
+persistent. The only even start direction $y$ dies via $c$ in
+two steps. Choosing $a$ as successor of $x$ keeps $x,a,y,b$ but
+not $c$, leaving $y$ no two-step path to zero.
+These examples concern the initial choice, not optimality of the
+bound $4\lambda$.
+
+\section{Embedding and clipping}
+A core signature $(a,b,i,z)$ records $\dim A_0,\dim B_0$ and
+the ranks of the two maps $\pi,q$ on those spaces, in order.
+Call it available if some diagram of the selected kind has
+these dimensions and ranks, output $\mathcal L$, and
+$a+b\le4\lambda$. Availability does not refer to the ambient
+type. Write $x_+=\max(x,0)$.
+
+\begin{proposition}\label{prop:cone}
+The spectrum is the union, over available signatures, of the
+following regions restricted to legal triples:
+\begin{equation}\label{eq:cone}
+ P\ge i,\qquad Z\ge z,\qquad Z+H\ge a-i,\qquad P+H\ge b-z .
+\end{equation}
+With $c=a-i-z$ and $d=b-i-z$, the minimal triples of this
+single region are
+\[
+ \bigl(i+(d-h)_+,\ z+(c-h)_+,\ h\bigr),
+ \qquad 0\le h\le\max(c,d)
+\]
+for integral $h$, retaining just $h=0$ if $r=3$.
+\end{proposition}
+\begin{proof}
+Given a realization, use Theorems~\ref{thm:fixed} and
+\ref{thm:core}. The two ranks and the two kernel dimensions
+of its induced core cannot exceed those in the ambient spaces.
+These are precisely \eqref{eq:cone}, since
+$w-P=Z+H$ and $w-Z=P+H$.
+
+Conversely, start with a diagram for one such signature.
+Split its two maps into disjoint basis pairs as in
+Theorem~\ref{thm:fixed}. There are $c$ unused old coordinates
+on the $A$ side and $d$ on the $B$ side.
+Pad to dimension $w$ on each side; the inequalities give
+$w-a\ge P-i$ and $w-b\ge Z-z$. Reserve $P-i$ new source
+coordinates in $A$ and $Z-z$ new source coordinates in $B$.
+For the former there are
+\[
+ d+(w-b)-(Z-z)=w-i-Z\ge P-i
+\]
+possible targets in $B$ outside the old pairs and reserved sources.
+Similarly $c+(w-a)-(P-i)=w-z-P\ge Z-z$ targets are available
+in $A$ for the latter. Match to distinct targets on each side.
+The extended maps have zero composites and restrict to the
+old maps, although the old spaces need not be direct summands
+as a pair of maps. Use just the old relations and marks in
+the larger spaces, with no new incident edges. Thus transport
+still holds, every start and path stays in the original spaces
+and every original witness remains valid. Apply
+Theorem~\ref{thm:fixed}.
+
+For fixed $H=h$, minimizing the other two coordinates separately
+gives the displayed pair. Until $\max(c,d)$ at least one of
+these minima decreases strictly at each step; afterwards neither
+changes. This proves the description of minimal triples.
+Each has total at most $i+z+c+d=a+b-i-z$ since
+$(d-h)_++(c-h)_++h\le c+d$ in the stated range.
+\end{proof}
+
+A minimal triple of the union must be minimal in any contributing
+region containing it. The total bound follows. A triple in the
+union dominates a minimal triple and still does so after clipping;
+the converse follows by upward closure. This proves the structural
+assertions of Theorem~\ref{thm:main}.
+
+\paragraph{Order of the bound.}
+For $r\ge4$ and $s\ge3$, take an isolated finite odd string of
+length $\ell$. On the axis $P=Z=0$ the least $H$ is $\ell$:
+$V_t$ must grow strictly through step $\ell$, as equality at any
+step forces stabilization and the string dies at that step
+$\ell$. Conversely take $A,B$ both of dimension $\ell$, both
+maps zero, all marks and $S$ zero, and $R$ spanned by the
+arrows $0\to x_1\to\cdots\to x_\ell\to0$ on a basis of $A$.
+The inverse filtration contains exactly the last
+$\min(t,\ell)$ basis directions at step $t$. Thus a sublinear
+cutoff in $\lambda=2\ell+1$ cannot suffice in general.
+
+\paragraph{Finite test.}
+Enumerate signatures and diagrams within the bound over a finite
+field. For a marked diagram the increasing subspace filtrations
+stabilize by step $a+b$; in the alternating case use the increasing
+sequence of pairs $(Z_i^A,Z_i^B)$, also stationary by that step.
+Indeed equality at consecutive steps propagates by the recursion.
+The target string list is stable by stage $\lambda$. Test
+isomorphism of the two outputs through stage $4\lambda+1$
+by checking invertible changes of basis at each degree compatible
+with every arrow in that range. Thereafter the periodicity
+maps are invertible, so the changes of basis extend uniquely,
+and the remaining arrows agree by commutation with $u$.
+Apply \eqref{eq:cone} to the successful signatures.
+This finishes Theorem~\ref{thm:main}; the test need not be fast.
+
+\section{A first factor of order two}
+
+When $r=2$, multiplication by $\alpha$ is surjective in all
+positive degrees by \cite[Theorem 1.1]{DM}, and $u=\alpha^2$.
+Thus the nonincreasing dimensions $c_j$ in degrees $j\ge1$
+determine the graded defect: choose a basis in degree one adapted
+to the kernels of the successive composites. Write $d$ for the
+eventual dimension and $\delta_j=c_{j-1}-c_j$ for $j\ge2$.
+
+\begin{theorem}\label{thm:two}
+For $r=2$ the prescribed type of $n$ realizes the given
+nonincreasing sequence of nonnegative integers if and only if
+its number of length-one blocks satisfies
+\[
+ \dim(\ker n/nU)\ \ge\
+ \begin{cases}
+ d+\displaystyle\sum_{j\ge2}\lfloor j/2\rfloor\delta_j,&s>2,\\[3pt]
+ 2d+\displaystyle\sum_{j\ge2}j\delta_j,&s=2 .
+ \end{cases}
+\]
+There is no restriction on the number of length-two blocks.
+\end{theorem}
+
+\begin{proof}
+The right side is the minimum of $\dim U$ in
+\cite[Theorem 6.1]{BC}. We show why length-two blocks cannot
+help pay this cost. Write $V=\ker n$ and $J=nU$.
+
+For $s>2$ use the odd relation of \cite[Sections 2--3]{BC}
+on $V$, with edges $(Nx,Yv)$ where $Nx\in U$, $Tx=Nv$,
+and mark $W=Y(\ker N)$. Now $J=YNM\subseteq W$ since $N^2=0$.
+The independent strings bound there gives, more precisely,
+\[
+ \dim(V/W)\ge d+\sum_{i\ge1}i(c_{2i-1}-c_{2i+1}).
+\]
+Indeed in the odd start space modulo $W$ take a basis adapted
+to the increasing kernels of projection to later odd stages.
+Each basis element first killed at stage $i$ has a representative
+reaching zero in $i$ steps; take the $i$ entries before zero,
+and one entry for each persistent element. The heads of strings
+of length at least $i$ are independent modulo $W+V_{i-1}$,
+where $V_{i-1}$ denotes states reaching zero in $i-1$ steps.
+Thus the strings lemma of \cite[Section 3]{BC} gives independence
+of all retained entries modulo $W$. Since
+$c_{2i-1}-c_{2i+1}=\delta_{2i}+\delta_{2i+1}$ and
+$\dim(V/J)\ge\dim(V/W)$, this proves the first bound.
+
+For $s=2$, use the relation $R'$ of \cite[Section 6]{BC}
+with edges $(Nv,Tv)$ for $Nv\in U=TM$. Both coordinates belong
+to $V$ since $N^2=0$ and $NTv=TNv=0$. It contains $J\times J$:
+take $v\in U$ for the first axis and $v\in NM$ for the second.
+Thus on $V/J$ its image $\bar R$ lifts freely in both coordinates.
+Writing $B'=\bar R(0)\cap\operatorname{dom}\bar R$ and $Z_j$
+for states reaching zero in $j$ steps under $\bar R$, we have
+\[
+ c_j=\dim\bigl(B'/(B'\cap Z_j)\bigr)\qquad (j\ge1).
+\]
+Indeed this is the formula upstairs projected to $V/J$:
+starts lift, paths lift ending at zero, and $J$ already reaches
+zero in one step. Choose a basis of $B'$ adapted to $B'\cap Z_j$,
+discarding the part in $Z_1$. For each first entry into $Z_j$
+at $j\ge2$ retain the $j$ states preceding zero on a witnessing
+path. For each persistent head retain it and a successor, which
+exists by the domain condition. Heads retained for length at
+least $i$ are independent modulo $Z_{i-1}$ by construction.
+The same strings lemma with zero mark now gives
+$2d+\sum_{j\ge2}j\delta_j$ independent vectors in $V/J$.
+
+Finally the attaining constructions in \cite[Sections 4 and 6]{BC}
+all have $NT=0$, hence $n=0$ on $U$. Extra length-one blocks
+are supplied by copies of the regular second-factor module
+with trivial first action: its first-factor cohomology invariants
+lift by inflation from the invariant coefficient line.
+Extra length-two blocks come from regular product modules, again
+with zero defect. Direct sum therefore realizes every allowed type.
+\end{proof}
+
+\section{One arithmetic test for an entire spectrum}
+
+Keep $r\ge3$ and fix $\mathcal L$ with its integer labels,
+not a particular representation. The issue is whether the
+\emph{same} bounded set of signatures can be used as the field
+changes. We obtain a uniform transfer statement, not an example
+of actual field dependence.
+
+\begin{proposition}\label{prop:schemes}
+For each diagram kind and list there is a finite family of
+finite-type schemes over $\mathbf Z$, indexed by the bounded
+signatures, such that availability over $k$ is equivalent to
+the corresponding scheme having a $k$-point.
+\end{proposition}
+\begin{proof}
+Use bases for the two spaces and matrix variables for the maps.
+For relation and mark subspaces take full-column-rank matrices,
+ranging over their finitely many possible dimensions. The diagram
+conditions are inclusions and rank and product tests. Compute
+the filtration spaces, quotient bases and arrow matrices up to
+the cutoff in the finite test by linear elimination. There are
+finitely many branches according to which pivots vanish, and
+on each branch every entry is given by integer polynomial
+expressions and division by nonvanishing pivots. These calculations
+work over the field itself, including finite fields. Finally add
+variables for the invertible changes of basis in the finite test,
+imposing nonzero determinants and intertwining equations against
+the listed blocks. Clearing denominators on the respective
+branches and taking the disjoint union gives the schemes. In
+particular we ask for actual points, not just for membership in
+the geometric image of a projection.
+\end{proof}
+
+\begin{theorem}\label{thm:transfer}
+For the marked model there is a single finite Galois extension
+$K/\mathbf Q$ and, for each signature $\sigma$, a finite
+$\operatorname{Gal}(K/\mathbf Q)$-set $I_\sigma$ such that for
+all sufficiently large primes $p$ and \emph{every} $e\ge1$,
+\[
+ \sigma\text{ is available over }\mathbf F_{p^e}
+ \quad\Longleftrightarrow\quad
+ \operatorname{Frob}_p^e\text{ fixes a member of }I_\sigma .
+\]
+Thus the entire spectrum uses one Frobenius conjugacy class and
+the same regions \eqref{eq:cone}, uniformly in the group orders.
+Over algebraically closed fields it is constant outside finitely
+many characteristics, on common legal triples.
+
+For each fixed prime including the exceptional ones, availability
+over $\mathbf F_{p^e}$ for sufficiently large $e$ is, for each
+signature, a finite union of tests $d\mid e$. This also applies
+to the alternating model at $p=2$. There is an integer $D\ge1$
+depending only on the list such that for every prime, every
+$e\ge1$ and either applicable model the spectrum over
+$\mathbf F_{p^{De}}$ agrees with the spectrum over
+$\overline{\mathbf F}_p$.
+\end{theorem}
+\begin{proof}
+We give the standard arithmetic argument to specify the uniformity.
+For prime fields compare the Ax--van den Dries theorem in
+\cite[Theorem 7.17 and Corollary 7.14]{Serre}. We use the
+uniform Lang--Weil theorem \cite[Theorem 7.7.1(iii)]{Poonen}.
+
+For a scheme in Proposition~\ref{prop:schemes}, partition the
+reduced generic fibre into finitely many smooth integral locally
+closed strata over $\mathbf Q$, by taking disjoint smooth opens
+of the components and iterating on the remainder. On each stratum
+the algebraic closure $E$ of $\mathbf Q$ in its function field
+is a number field. The stratum maps to $\operatorname{Spec}E$:
+the constants in $E$ are integral over each affine coordinate
+ring and the stratum is normal. Over $E$ it is geometrically
+integral, since its function field is a regular extension of $E$.
+Equivalently, the geometric components of this stratum correspond
+to the embeddings of $E$.
+
+Spread the strata and the maps to the corresponding rings of
+integers out after inverting finitely many primes. Explicitly,
+the locally closed pieces and the maps have finite presentations;
+one clears denominators and shrinks so that agreements on overlaps
+hold. They still partition the underlying geometric fibres after
+shrinking: project overlaps and uncovered loci by Chevalley's
+theorem and discard their constructible images missing the generic
+point. Over the rings of integers we can also ensure nonempty
+geometrically irreducible fibres by shrinking
+\cite[Tags 054K and 0553]{Stacks}. Remove ramified primes.
+A point over $\mathbf F_{p^e}$ must give a map from the relevant
+ring of integers to that field. Conversely every such map gives
+a geometrically irreducible fibre with an $\mathbf F_{p^e}$-point
+by uniform Lang--Weil once $p$ is sufficiently large. This bound
+works for all $e$ because $p^e\ge p$.
+
+Take the compositum of the normal closures for all the strata
+of all signatures, using $\mathbf Q$ for an empty family. For
+each signature take the disjoint union of the embedding sets
+of its fields $E$ into this compositum. The residue degrees
+are precisely the Frobenius cycle lengths, proving the first
+test, with the empty set allowed. Over algebraically closed
+fields nonemptiness for large $p$ is just nonemptiness of the
+generic geometric fibre. Applying Proposition~\ref{prop:cone}
+gives the spectral assertions.
+
+At a fixed prime stratify the reduced special fibre over the
+perfect field $\mathbf F_p$ in the same way. The constant fields
+are now finite extensions $\mathbf F_{p^d}$. A stratum can have
+a point only for $d\mid e$, and then does for all sufficiently
+large $e$ by the same point estimate. Finally take $D$ divisible
+by the exponent of the finite Galois group above. For the finitely
+many remaining primes and signatures, including the alternating
+case, enlarge $D$ by taking a common multiple with the degree of
+one closed point on each nonempty fibre. This suffices even at
+small $e$, proving the last assertion.
+\end{proof}
+
+The transfer is not a claim that the Galois sets must be nontrivial
+or a practical estimate of the extension degree. The arithmetic
+ingredients are classical; it is the bounded core that makes a
+finite family suffice for all prescribed types at once.
+
+\paragraph{Scope of verification.}
+The accompanying Lean files check stage-zero repairs, inclusion
+on later quotients and the embedding and clipping calculations
+under explicit hypotheses. They do not formalize all choices
+of bases and witnesses, the passage from group cohomology to
+the diagrams, or the arithmetic transfer. Separate finite controls
+exercise both repairs, embeddings, and compressed outputs of
+coefficient modules. They do not certify the general theorems.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{BC} \href{https://github.com/JA20261201/MATH/tree/6ebd9c541ea55ca1764e64d4a61edbf41b5f6cae/publications/2027-01-02/groups/BlockCost}{How long can a restriction defect survive? Sharp block costs for two cyclic groups}, companion research manuscript, January 2, 2027.
+\bibitem{DM} \href{https://github.com/JA20261201/MATH/tree/bd87c9743e357d322fa64f70211e491e652de60f/publications/2027-01-02/groups/DefectModules}{Which graded modules occur as restriction defects? An endpoint condition for two cyclic groups}, companion research manuscript, January 2, 2027.
+\bibitem{MC} \href{https://github.com/JA20261201/MATH/tree/a1717bf162f3360fa4599a4d488d8fe9f5ee4b22/publications/2027-01-02/groups/MixedCost}{The cost of multiplication in restriction defects: compression and unbounded savings}, companion research manuscript, January 2, 2027.
+\bibitem{Bin} \href{https://github.com/JA20261201/MATH/tree/26e3c0affd17d380be4533c41e3a35c4c2398a52/publications/2027-01-02/groups/BinaryCost}{Additive costs for graded restriction defects with a second factor of order two}, companion research manuscript, January 2, 2027.
+\bibitem{Serre} J.-P. Serre, \href{https://www.college-de-france.fr/media/jean-pierre-serre/UPL9140953003901187132_14___Lectures_on_N_X.pdf}{Lectures on $N_X(p)$}, April 28, 2014.
+\bibitem{Poonen} B. Poonen, \href{https://math.mit.edu/~poonen/papers/Qpoints.pdf}{Rational Points on Varieties}, Section 7.7.
+\bibitem{Stacks} The Stacks Project Authors,
+\href{https://stacks.math.columbia.edu/tag/054K}{Chevalley's theorem}
+and \href{https://stacks.math.columbia.edu/tag/0553}{Irreducible components of fibres}, Lemma 37.27.5.
+\end{thebibliography}
+\end{document}

@@ -120,6 +120,10 @@
 
 特征二、第一因子阶至少为四、第二因子为二阶时，保留杯积的最小自由块数对有限直和可加。给出显式公式、指定作用的分层判据和第一因子阶大于四时的全部最优 Jordan 型。
 
+**[指定 Jordan 型的有界核心 / A bounded core for restriction defects](groups/BoundedCore/BoundedCore.pdf)** · 9 页 · [TeX](groups/BoundedCore/BoundedCore.tex) · [复验说明](groups/BoundedCore/README.md) · [Lean 清单](groups/BoundedCore/manifest.json) · [核心修补](groups/BoundedCore/core.py) · [嵌入](groups/BoundedCore/embed.py) · [固定作用](groups/BoundedCore/fixed.py)
+
+指定第一作用在第二范数像上的类型。第一群阶至少为三时，三类计数截到目标串表权重的四倍不改变答案。另给出第一群阶为二的判据以及有限域上的统一扩域结论。
+
 ## Lean 形式化 · Selected formal proofs
 
 **[第二十批：不变类的提升缺陷 / The range of restriction defects](verification/lean-20/README.md)** · [Lean](verification/lean-20/FixedRange.lean) · [有限复算](verification/lean-20/check.py) · [清单](verification/lean-20/manifest.json)
