@@ -144,6 +144,10 @@
 
 q = 2 时，固定有理密度 0 < α < 1 的最低额外秩与 √r 同阶。固定 q ≥ 3 时，最坏额外秩仍与 √r 同阶，但几乎每个饱和门槛以下的固定正密度均有归一化额外秩趋零的子序列。
 
+**[从移位循环到多对数额外秩 / From shifted cycles to polylogarithmic excess for restriction pairs](groups/ArithmeticBlocks/ArithmeticBlocks.pdf)** · 7 页 · [TeX](groups/ArithmeticBlocks/ArithmeticBlocks.tex) · [复验说明](groups/ArithmeticBlocks/README.md) · [Lean 清单](groups/ArithmeticBlocks/manifest.json) · [路径](groups/ArithmeticBlocks/paths.py) · [分块](groups/ArithmeticBlocks/packing.py) · [两层分解](groups/ArithmeticBlocks/nested.py)
+
+固定 q ≥ 3，任意固定正密度的额外秩在整条序列上有多对数上界。重数不超过 (r−1)^(2/3) 时给出不限构造的同阶双边界。几乎处处的对数指数 2 下界只适用于文中移位块直和。
+
 ## Lean 形式化 · Selected formal proofs
 
 **[第二十批：不变类的提升缺陷 / The range of restriction defects](verification/lean-20/README.md)** · [Lean](verification/lean-20/FixedRange.lean) · [有限复算](verification/lean-20/check.py) · [清单](verification/lean-20/manifest.json)

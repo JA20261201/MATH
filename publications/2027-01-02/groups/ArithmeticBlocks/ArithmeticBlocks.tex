@@ -1,0 +1,518 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[hmargin=26mm,vmargin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\HH}{\mathrm H}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\pos}[1]{[#1]_+}
+\title{From shifted cycles to polylogarithmic excess\\ for restriction pairs}
+\author{}
+\date{January 2, 2027\\\small AI-generated research manuscript; independently AI-checked, not human peer-reviewed}
+\begin{document}
+\maketitle
+\begin{abstract}
+For coefficients free over the second of two cyclic $p$-groups
+of orders $r$ and $qr$, we ask how much free rank beyond $g$
+is needed for $g$ forward pairs in the restriction cokernel.
+At every fixed ratio $q\ge3$ and fixed positive density, we
+give a construction with excess at most $(\log r)^{2+o(1)}$
+along the full sequence. For almost every density below
+saturation the exponent two is optimal within the shifted-block
+model, not necessarily among all coefficients. We also obtain
+matching unrestricted orders through multiplicity $(r-1)^{2/3}$.
+A rational shift realized by rounded weights gives a whole
+interval of output sizes. Two successive positive decompositions
+of a rational number let us use those intervals without a
+large residual batch.
+\end{abstract}
+
+\section{The cost beyond dimension}
+
+Let $r\ge3$, $q\ge2$ be powers of the same prime $p$, $s=qr$,
+$P=C_r$, $Q=C_s$, and $k$ any field of characteristic $p$.
+For finite-dimensional $k[P\times Q]$-modules $M$ set
+\[
+ \mathcal D^j(M)=\coker\bigl(H^j(P\times Q,M)
+              \xrightarrow{\res} H^j(P,M)^Q\bigr),\qquad j\ge1 .
+\]
+These are invariant \emph{classes} in the target.
+Throughout $M$ is free of rank $f$ over $R=kQ=k[t]/(t^s)$.
+The generators act by $1+N,1+t$ with $N$ an $R$-linear matrix
+satisfying $N^r=0$.
+
+Right cup multiplication by the degree-two periodicity class of
+$H^*(P,k)$ identifies repeated positive parities. The degree-one
+generator gives two arrows $O\to E\to O$ on the odd and even
+spaces. We require precisely $g$ persistent forward pairs, that is,
+the first arrow is an isomorphism of $g$-dimensional spaces and
+the second is zero. Denote the least $f$ by $c_g=c_g(r,q)$,
+suppressing $k$. Put $c_0=0$ for the empty sum. Direct sums
+give subadditivity in $g$.
+Write $H=f-g$ for the excess of a realization and
+$\Delta_q(r,g)=c_g(r,q)-g$ for the minimum excess.
+By \cite[Theorems 3.1 and 3.2]{FS}, the first positive $g$
+with zero excess is $\lceil(r-1)/(q-1)\rceil$.
+
+Set $T=r-1$ and, for large $r$, write
+$F(r)=(\log r)^2(\log\log r)^3$.
+
+\begin{theorem}\label{thm:main}
+Fix $q\ge3$. Uniformly in $k$ and positive integers $g$, as
+$r$ tends to infinity through powers of $p$,
+\[
+ \Delta_q(r,g)=O_q\!\left(\min\{\sqrt r,(r/g)F(r)\}\right).
+\]
+For $1\le g\le T^{2/3}$ we have the sharper two-sided result
+\[
+ \Delta_q(r,g)=\Theta_q\!\left(\min\{\sqrt r,r/g\}\right).
+\]
+\end{theorem}
+
+For example the excess at $g=\lfloor\alpha r\rfloor$ is
+$O_{q,\alpha}(F(r))$ for \emph{every} fixed
+$0<\alpha<1/(q-1)$, without any exceptional set of densities
+or passage to a subsequence. In contrast, for $q=2$ and
+$0<\alpha<1$ it is at least of order $\sqrt r$ by
+\cite[Theorem 3.1]{EB}. In our range $q\ge3$, the earlier result
+\cite[Theorem 1.1]{EB} gave a uniform $O_q(\sqrt r)$ bound,
+and a zero limit inferior after division by $\sqrt r$ at almost
+every subthreshold density. Those estimates did not require a
+supply of blocks at nonreciprocal slopes. We will also give a
+separate lower bound just for the new construction model.
+
+\paragraph{Inputs and precedents.}
+We recall the calculation in \cite[Theorem 2.1]{FS}. For a lift
+$D$ of $N$ over $A=k[[t]]$, set $K_0=(t^{-s}D^r)\bmod t$,
+$n=N\bmod t$, $X=N^{r-1}$. For an $R$-matrix $B$ write $W_B$
+for reduction modulo $t$ of its actual kernel. Then
+\[
+ O\simeq(\ker n\cap K_0^{-1}(\im n^{r-1}))/W_N,\qquad
+ E\simeq(\ker n^{r-1}\cap K_0^{-1}(\im n))/W_X ,
+\]
+and the arrows are induced by $1,n^{r-2}$ respectively.
+
+In particular, $\dim W_B$ is the number of Smith exponents
+$\ge s$ in any integral lift of $B$, counting zero diagonal
+entries with exponent $+\infty$, as seen in Smith coordinates.
+From \cite[Theorems 1.1 and 2.1]{SC} we use
+\[
+ c_g=O_q(\sqrt r+g),\qquad
+ r\le q f(f-\dim E+1)\quad(\dim E>0).
+\]
+By \cite[Theorem 3.2]{FS}, $\Delta_q(r,g)=0$ for all
+$g\ge\lceil T/(q-1)\rceil$ when $q\ge3$.
+The use of rounded potentials is related to the mechanical words
+in \cite{FS}; the parallel paths build on \cite{EB}.
+Positive sums of fractions with denominator constraints have a
+substantial literature; for distinct unit fractions and a different
+density problem compare Martin \cite{Martin}. Here denominators may
+repeat. We pay for their sum, must control the signs, and have to
+hit an exact integer after realizing each slope by a module.
+We use the classical Chinese remainder theorem and elementary
+binary expansion, not a new congruence theorem. We make no
+priority claim.
+
+\section{Realizing a rational slope}
+
+The construction separates a long power from the next power by
+choosing integer edge weights via a rounded potential. The cycle
+moves by $b$ positions at a time. A short interval of negative
+indices provides parallel paths: they replace the lost columns
+of the long power. This extends the replacement mechanism of
+\cite[Theorem 5.1]{EB} beyond reciprocal slopes.
+
+\begin{theorem}\label{thm:shift}
+Let $q\ge3$ and $T=r-1$. Suppose positive integers $a,b,m,W,L$
+satisfy
+\[
+ Tb=am+W,\qquad \gcd(m,b)=1,\qquad a\ge q,\qquad
+ 1\le a-2b\le W,\qquad m>W+b,
+\]
+\[
+ (a-2b)m>(2q+5)Wb,\qquad \min(W,b)\le L\le W .
+\]
+There is a realization of exactly $g=m-W+L$ forward pairs with
+excess $H=2W-\min(W,b)$.
+\end{theorem}
+
+\begin{proof}
+\emph{The rounded potential.}
+Set $d=(a-2b)/W$, $D=(dm+1)/b$; thus $0<d\le1$ and $D>2q+5$.
+Choose an integer $c$ with $bc\equiv1\pmod m$.
+For each integer $-L\le h<m$, let $U_h$ be the unique rational
+number satisfying
+\[
+ -Dh/m\le U_h<-Dh/m+1,\qquad U_h\equiv-ch/m\pmod{1}.
+\]
+Set $\sigma(h)=h+b$ if $h+b<m$, and $\sigma(h)=h+b-m$
+otherwise. In the second case call the step a wrap. Define
+\[
+ w_h=q+1/m+U_{\sigma(h)}-U_h.
+\]
+The congruence makes $w_h$ integral. Replacing each potential
+by its lower endpoint changes the difference by strictly less
+than one in absolute value. Thus $w_h$ differs by less than
+one from $q-d$ on an ordinary step and from $q-d+D$ on a wrap.
+Ordinary weights are $q-1$ or $q$; wrap weights exceed $q$.
+All are below $s=qr$: the positive weights around the cycle
+$0\le h<m$ sum to $qm+1<s$ by telescoping and $T>2m$,
+and negative indices only have ordinary steps.
+
+\emph{The coefficient and its powers.}
+Use a basis $x_h$ for $-L\le h<m$ together with $y_j$ for
+$m-W\le j<m-b$ (possibly an empty interval).
+Over $k[[t]]$ take the matrix $F$ defined by
+\[
+ Fx_h=t^{w_h}x_{\sigma(h)},\qquad Fy_j=x_{j+b}.
+\]
+Let $N$ be its reduction modulo $t^s$. Put
+$I=\{m-W,\ldots,m-1\}$. After $T$ steps from $x_h$ the
+target has index
+\[
+ h'=h+W-m\mathbf 1_{h\in I}.
+\]
+Indeed the path has entered the cycle by then, its final
+index is congruent to $h+Tb$ modulo $m$, and $h+W\ge0$.
+Subtracting $qT$ from the exponent of $F^T x_h$ leaves
+\[
+ B_h=T/m+U_{h'}-U_h .
+\]
+This integer differs by less than one from
+\[
+ (T-DW)/m+D\mathbf 1_{h\in I}
+ =2+D\mathbf 1_{h\in I},
+\]
+where $Tb=am+W$ and $dW=a-2b$ give the equality.
+Thus $B_h=2$ off $I$, whereas $B_h>1+D$ on $I$.
+From $y_j$ the adjusted exponent is $B_j-w_j>1+D-q$
+because the first step replaces an ordinary weight by zero.
+One further step from every target adds at least $-1$ to the
+adjusted exponent. Consequently $F^r$ vanishes modulo $t^{s+1}$,
+so $N^r=0$ and $K_0=0$.
+
+\emph{Matching both kernels.}
+Since $s=qT+q$ and $q\ge3$, the surviving columns of $X=N^T$
+are precisely the $x_h$ off $I$. They have distinct target
+indices $h+W$. Each coefficient on such a column in an actual
+kernel vector is therefore divisible by $t$. It follows that
+$W_X$ is spanned by the $x_j$ on $I$ and all $y_j$.
+Also $n=N\bmod t$ has square zero and kernel spanned by all
+$x_h$, since the unit columns have distinct targets.
+
+We claim that $W_N$ is spanned by the $x_j$ on $I$.
+For $j\in I$ with $j<m-b$ the vector $x_j-t^{w_j}y_j$ is
+in the kernel. For $j\in I$ with $j\ge m-b$, we have
+$j-m\ge-L$ since $L\ge\min(W,b)$. Here the kernel vector is
+\[
+ x_j-t^{w_j-w_{j-m}}x_{j-m}.
+\]
+The exponent is positive by the wrap comparison. These are all
+the row collisions: two distinct $x$-indices can have the same
+target only if they differ by $m$, and the upper index then
+belongs to $I$ since $L\le W$. Targets of the $y_j$ are at
+least $b$, whereas a doubled $x$-target is below $b$.
+In each collision the column of smaller weight has coefficient
+divisible by $t$ in any kernel vector, by factoring out its
+weight, and the same divisibility holds for a lone column
+since every weight is below $s$. This proves the claim.
+
+The lifting formulas in Section~1 now give both parities with
+basis represented by the $x_h$ off $I$, with identity forward
+arrow and zero backward arrow. There are $m-W+L$ such indices.
+The rank is $m+L+W-\min(W,b)$, giving the stated excess.
+\end{proof}
+
+\begin{corollary}\label{cor:binary}
+Let $q\ge3$. Suppose $b$ is a power of two (including one),
+$a\ge\max(q,4b)$ and $T\ge100(q+1)a^2$.
+Let $m$ be the largest odd integer at most $Tb/a-2$.
+Every integer $g$ in $[m-a,m]$ has a realization with excess
+strictly less than $8a$.
+\end{corollary}
+\begin{proof}
+We have $\gcd(m,b)=1$ and $2a\le W=Tb-am<4a$.
+Since $m>Tb/a-4\ge100(q+1)ab-4$, we have $m>W+b$ and
+\[
+ \frac{(a-2b)m}{Wb}>\frac{m}{8b}>2q+5.
+\]
+Now $L=W-(m-g)$ lies between $W-a\ge b$ and $W$.
+Apply Theorem~\ref{thm:shift}.
+\end{proof}
+
+\section{The intermediate range}
+
+\begin{proposition}\label{prop:meso}
+For fixed $q\ge3$ and sufficiently large $r$, a single block of
+Theorem~\ref{thm:shift} with $b=1$ gives
+$\Delta_q(r,g)<34T/g$ whenever $100\sqrt T\le g\le T^{2/3}$.
+\end{proposition}
+\begin{proof}
+Take
+\[
+ a=\lfloor T/g\rfloor-1,\qquad
+ m=\lfloor T/a\rfloor-16,\qquad W=T-am .
+\]
+Then $16a\le W<17a$, $T/(2g)\le a<T/g$ and $a\to\infty$
+uniformly. Since $g\le T-ag<2g$,
+\[
+ g^2/T-17 <m-g<2g/a\le 4g^2/T\le 8a.
+\]
+The last step uses $g^3\le T^2$. Thus $L=W-(m-g)$ is legal.
+Also $m\ge g\ge 10000a$, so $m>W+1$ and
+$(a-2)m/W>2q+5$ for large $r$. This proves the assertion
+since $2W-1<34T/g$.
+\end{proof}
+
+For $g<100\sqrt T$ the bound $c_g=O_q(\sqrt r+g)$ suffices,
+since $\min(\sqrt r,r/g)$ is then comparable to $\sqrt r$.
+For the reverse inequality put $H=\Delta_q(r,g)$.
+If $H\ge\sqrt r$, we are done. Otherwise the row estimate gives
+\[
+ H+1\ge\frac{r}{q(g+\sqrt r)}
+ \ge \frac1{2q}\min\{\sqrt r,r/g\}.
+\]
+The minimum tends to infinity uniformly for $g\le T^{2/3}$.
+This proves the second assertion of Theorem~\ref{thm:main}.
+
+\section{Positive arithmetic with a rounding reserve}
+
+Set $n_*=2\lceil\log_2 r\rceil+2$. We use $u=n_*$ as the
+arithmetic size parameter below, to distinguish it from the
+reduction $n$ of $N$. A list of slopes $b_i/a_i$ satisfying
+Corollary~\ref{cor:binary} gives top outputs $m_i$ with
+\[
+ 2\le Tb_i/a_i-m_i<4
+\]
+and permits any integer cut from $0$ to $a_i$ at each position.
+Thus for $J$ terms and a positive integer $M$ it suffices that
+\begin{equation}\label{eq:reserve}
+ g+M\le T\sum_i b_i/a_i<g+M+1,\qquad
+ 4J\le M\le\sum_i a_i.
+\end{equation}
+Indeed $0\le\sum_i m_i-g\le M$ by integrality, and this difference
+can be distributed among the available intervals by taking as
+much as possible from each in turn. The excess of the direct sum
+is then less than $8\sum_i a_i$.
+
+\subsection*{One decomposition}
+We first give an explicit version with only a single level of
+denominators. It explains why positivity need not create a large
+uncontrolled remainder and requires no prime distribution theorem.
+
+\begin{theorem}\label{thm:packing}
+Suppose $u\ge q\ge3$, $512u^2\le g\le T/8$,
+$B=\lceil32uT/g\rceil$ and $T\ge100(q+1)(Bu)^2$. Then
+\[
+ \Delta_q(r,g)\le8B\big(67u+u^2(1+\lfloor\log_2 u\rfloor)\big).
+\]
+\end{theorem}
+\begin{proof}
+Take $M=512u^2$ and $P_*=\operatorname{lcm}(1,\ldots,u)$.
+We use $P_*\ge 2^{u-1}\ge r$; see \cite{Farhi}.
+Factor $P_*$ into the highest powers $d$ of its distinct prime
+divisors. Put $N_*=\lceil(g+M)BP_*/T\rceil$.
+For each $d$ choose $0\le x_d<d$ with
+$x_d P_*/d\equiv N_*\pmod d$. Then
+\[
+ N_*=A_*P_*+\sum_d x_d P_*/d,\qquad 31u\le A_*\le67u .
+\]
+In fact the difference is divisible by every $d$, and
+$32u\le N_*/P_*\le67u$ by the ceilings and $M\le g$;
+the subtracted sum divided by $P_*$ is at most $u$.
+
+Use $A_*$ terms $1/B$, and for each $d$ split $x_d/(Bd)$ into
+terms with the same denominator and numerators the powers of two
+in its binary expansion. Their total including the plain terms
+is $N_*/(BP_*)$; every denominator meets the corollary's bounds.
+The ceiling gives the first condition of \eqref{eq:reserve}.
+There are at most $67u+u(1+\lfloor\log_2 u\rfloor)\le68u^2$
+terms, and the plain terms alone provide cut capacity
+$A_*B\ge31u\cdot32u>M$. The sum of the denominators gives
+the asserted bound.
+\end{proof}
+
+\subsection*{Two decompositions}
+In the one-level argument we reserved enough mass to pay for
+\emph{one whole unit} before division by $B$ at each prime power.
+Instead we can make the reserve per large prime small by using
+a common auxiliary denominator, then split it into small factors.
+
+\begin{theorem}\label{thm:nested}
+For fixed $q\ge3$ and all sufficiently large $r$, put
+\[
+ h=\min\{j:\operatorname{lcm}(1,\ldots,j)\ge2u\},\quad
+ C=\operatorname{lcm}(1,\ldots,h),\quad M=16uh^2.
+\]
+Suppose $M\le g\le T/16$, $B=\lceil32hT/g\rceil$ and
+$T\ge100(q+1)(2Buh)^2$. Then there is a direct sum of the
+shifted blocks with output $g$ and excess
+$O((T/g)u^2(\log u)^3)$.
+\end{theorem}
+\begin{proof}
+We have $2u\le C\le2uh$ by minimality and $h=O(\log u)$
+by \cite{Farhi}. Let $\mathcal P$ consist of the primes $d$
+in $(u,2u]$ and write $P_*=\prod_{d\in\mathcal P}d$.
+By the prime number theorem, $|\mathcal P|\sim u/\log u$
+and $\log P_*\sim u$; in particular $P_*>r$ eventually.
+Write $\mathcal C$ for the highest powers of the distinct
+prime divisors in $C$, all at most $h$.
+
+Put $N_*=\lceil(g+M)BCP_*/T\rceil$. We have
+$32h\le N_*/(CP_*)\le67h$ since $M\le g$.
+For each $d\in\mathcal P$ choose $0\le y_d<d$ so that
+\[
+ (hC+y_d)P_*/d\equiv N_*\pmod d.
+\]
+Consequently
+\[
+ N_*=R_*P_*+\sum_{d\in\mathcal P}(hC+y_d)P_*/d,
+ \qquad 0\le R_*\le67hC .
+\]
+Indeed $R_*$ is integral by pairwise coprimality and the sum
+divided by $CP_*$ is at most $(h+1)|\mathcal P|/u\le h+1$.
+For each $d$, choose $0\le x_{dc}<c$ satisfying
+$x_{dc}C/c\equiv hC+y_d\pmod c$ for each $c\in\mathcal C$.
+Now
+\[
+ hC+y_d=z_d C+\sum_{c\in\mathcal C}x_{dc}C/c,\qquad
+ 1\le z_d\le h.
+\]
+This follows by the same divisibility argument, using
+$0\le y_d<C$ and $\sum_c x_{dc}/c<h$.
+In particular \emph{every} large prime has a positive plain
+term, guaranteeing capacity to correct the final rounding.
+
+Divide through by $BCP_*$ and split each numerator in
+\[
+ \frac{R_*}{BC}+\sum_{d\in\mathcal P}
+ \left(\frac{z_d}{Bd}+\sum_{c\in\mathcal C}
+                  \frac{x_{dc}}{Bdc}\right)
+\]
+into its binary powers, omitting zeros. Every denominator $a$
+lies between $B$ and $2Buh$, and is at least four times the
+associated numerator $b$: here $B\ge512h$, $R_*\le67hC$
+and $x_{dc},z_d\le h$. Thus Corollary~\ref{cor:binary}
+applies. By the ceiling and $P_*>r$, the weighted sum lies in
+the required unit interval in \eqref{eq:reserve}.
+
+The number of terms is
+\[
+ J=O\big(\log(2hC)+|\mathcal P|(1+h)\log(2h)\big)
+ =O(uh),
+\]
+using $h=O(\log u)$. Hence $4J\le M$ eventually, since
+$h\to\infty$. The capacity is at least
+$Bu|\mathcal P|\ge M$ eventually, since $B\ge512h$ and
+$|\mathcal P|/h\to\infty$. By \eqref{eq:reserve} the excess
+is $O(JBuh)=O((T/g)u^2(\log u)^3)$, as desired.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{thm:main}]
+It remains to establish the uniform upper bound. The uniform
+$O_q(\sqrt r)$ bound is available from \cite[Theorem 1.1]{EB}.
+If $g\le T/16$ and $g\ge T^{2/3}$ then $g\ge M$ and
+$B=O(hT^{1/3})$ in Theorem~\ref{thm:nested}, so the size
+condition holds for all sufficiently large $r$. For smaller
+$g$ use Section~3. If $T/16<g\le T$, split $g$ into 32 integers
+differing by at most one. Each lies between $T^{2/3}$ and
+$T/16$ for large $r$ and is comparable to $g$. Sum the bounds.
+For larger $g$ use saturation.
+\end{proof}
+
+\section{Why the logarithmic exponent is two in this model}
+
+Let $\Delta^{\rm sh}_q(r,g)$ denote the least total excess of
+direct sums of the full blocks of Theorem~\ref{thm:shift}
+realizing $g$, with value $+\infty$ if none exists. A block
+is charged in full even if it is decomposable. This is not
+a classification of all coefficients.
+
+\begin{theorem}\label{thm:model}
+Fix $q\ge3$ and $0<\alpha<1/(q-1)$. For $g=\lfloor\alpha r\rfloor$,
+\[
+ \Delta^{\rm sh}_q(r,g)=(\log r)^{2+o(1)}
+\]
+for Lebesgue almost every such $\alpha$, and also for every
+$\alpha$ satisfying $|\alpha-A/B|\ge cB^{-\mu}$ for some
+$c,\mu>0$ and all integers $A,B$ with $B\ge1$.
+\end{theorem}
+\begin{proof}
+The upper estimate uses only shifted blocks by
+Theorem~\ref{thm:nested} and the splitting into 32 parts if needed.
+For a construction with total excess $H$ take the sum
+$S=\sum_i b_i/a_i$ of its slopes. For each block,
+\[
+ 0<T b_i/a_i-g_i=W_i/a_i+W_i-L_i\le 2W_i\le 2H_i .
+\]
+Therefore $|S-\alpha|\le(2H+1)/T$.
+We may suppose $H\le(\log r)^3$, since we seek a lower bound.
+As $\alpha<1/2$, all slopes are bounded away from $1/2$
+for large $r$, being positive and at most $S$. Hence
+$a_i=O_\alpha(a_i-2b_i)=O_\alpha(W_i)$, giving
+$\sum_i a_i=O_\alpha(H)$.
+
+The reduced denominator $B$ of $S$ divides the least common
+multiple of the $a_i$. By the classical Landau bound for
+permutations with these cycle lengths (see \cite{Landau}),
+\[
+ \log B=O_\alpha\!\left(\sqrt{H\log(2H)}\right).
+\]
+For clarity, this order bound follows by retaining the largest
+power of each prime in the least common multiple. Their sum
+is at most $\sum_i a_i$, since the sum of the distinct maximal
+prime-power factors of an integer never exceeds it. If
+$Y=\sqrt{H\log(2H)}$, the logarithms for powers at most $Y$
+sum to $O(Y)$ by the prime number theorem (or its Chebyshev
+upper bound); at most $O_\alpha(H/Y)$ powers remain, each
+with logarithm $O_\alpha(\log(2H))$.
+
+Under the approximation hypothesis,
+$cB^{-\mu}\le(2H+1)/T$, so $\log B\gg_{\alpha,c,\mu}\log r$.
+Thus $H\gg_{\alpha,c,\mu}(\log r)^2/\log\log r$.
+Almost every $\alpha$ satisfies the hypothesis with $\mu=3$:
+for denominator $B$ the intervals of radius $B^{-3}$ about
+rationals meeting $(0,1)$ have total length $O(B^{-2})$.
+Their tails have vanishing measure. Excluding rationals,
+finitely many exceptional denominators are absorbed by reducing
+$c$. This proves the theorem.
+\end{proof}
+
+This lower bound controls the denominator budget of a particular
+decomposition. It does not rule out bounded excess for unrestricted
+coefficients at such densities. The exact unrestricted order at
+fixed subthreshold density remains open here.
+
+\paragraph{Scope of verification.}
+The Lean certificates cover the rounded path model, kernel
+tests and parts of both packing arguments under explicit inputs.
+They do not formalize all passages to modules and cohomology,
+the prime distribution and growth bounds, or the metric argument.
+The accompanying finite computations are tests, not proofs
+of the general claims.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{FS} \href{https://github.com/JA20261201/MATH/tree/bec8d15f80cef9ccf0bbb4a5555f4e524b1e2d0a/publications/2027-01-02/groups/FreeSaturation}{When do paired restriction defects attain their dimension bound?}, companion research manuscript, January 2, 2027.
+\bibitem{SC} \href{https://github.com/JA20261201/MATH/tree/71319472216c18b8c3887eceadedde62bd603641/publications/2027-01-02/groups/SharedCycles}{How many restriction pairs can share the price of one?}, companion research manuscript, January 2, 2027.
+\bibitem{EB} \href{https://github.com/JA20261201/MATH/tree/496ba10689fa4985241241d4b41e848d6a0b8307/publications/2027-01-02/groups/ExcessBarrier}{A change of scale in the excess rank of paired restriction defects}, companion research manuscript, January 2, 2027.
+\bibitem{Martin} G. Martin,
+\href{https://arxiv.org/abs/math/9804045}{Dense Egyptian Fractions}, arXiv:math/9804045.
+\bibitem{Farhi} B. Farhi,
+\href{https://arxiv.org/abs/0906.2295}{An identity involving the least common multiple of binomial coefficients and its application}, arXiv:0906.2295.
+\bibitem{Landau} M. Del\'eglise and J.-L. Nicolas,
+\href{https://arxiv.org/abs/1907.07664}{The Landau function and the Riemann Hypothesis}, arXiv:1907.07664.
+\end{thebibliography}
+\end{document}

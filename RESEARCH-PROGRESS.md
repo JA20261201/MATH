@@ -10,6 +10,8 @@
 
 ### 已复核 · Checked
 
+- [移位循环与多对数额外秩 / Shifted cycles and polylogarithmic excess](publications/2027-01-02/groups/ArithmeticBlocks/README.md)：固定 q ≥ 3，以取整势函数和两层正系数分解在每个固定正密度得到整条序列的多对数上界。区分一般模与移位块模型的下界。附 128 项局部 Lean 目标、3,360 组路径及三类整数分块复算，不是全文形式化。
+
 - [额外秩的尺度变化 / A change of scale in excess rank](publications/2027-01-02/groups/ExcessBarrier/README.md)：q = 2 时，以两层极点估计和大子式换格证明不限制构造的平方根障碍。固定 q ≥ 3 时，替换路径与数位分块去掉原有统一上界的 log log 因子。附 98 项局部 Lean 目标、矩阵与路径复算及数位验算，非全文形式化。
 
 - [平均单位成本的阈值 / The unit-average threshold](publications/2027-01-02/groups/DenseCycles/README.md)：用两处边界修正和稠密循环证明平均秩趋于一的充要条件。区分一般模上界与特定分批模型的密度障碍。附 74 项局部 Lean 目标、10 个系数模及 5,629 组分批算术输入的复算。
