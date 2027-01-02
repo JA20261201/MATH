@@ -10,6 +10,8 @@
 
 ### 已复核 · Checked
 
+- [有限覆盖的联合限制与同时对齐 / Simultaneous restriction and alignment](publications/2027-01-02/verification/lean-18/README.md)：补验 [Hexagon 预印本](https://hexagonmath.org/2701.00270v1) 中的代数步骤。在给定乘积坐标与互素因子数据的正次数齐次模型中，Lean 算出转移权重，证明联合限制与加权转移互逆，并对齐各因子的不变陪集。新增 52 项检查目标，另复算两组一阶例子；未形式化整个拓扑拼接。
+
 - [对象、映射与周期连接映射能识别什么 / Jets of restrictions](publications/2027-01-02/groups/RestrictionJets/README.md)：对特征 2 的初等阿贝尔 2 群，在局部投射维数受限的模类上，指向平凡模的映射秩就足以判定同调函子是否自然同构，反向映射则只与对象的维数检验等强。另给出不同源、目标界与对偶条件下的判据。附 62 项局部 Lean 声明与有限复算；局部投射维数和一般分类尚未完整形式化。
 
 - [非线性限制何时等同于线性限制 / Descent and filtered obstructions](publications/2027-01-02/groups/MaximalLocus/README.md)：特征 2 下初等阿贝尔 2 群的通用同调层可从线性方向拉回，但特化后再取同调未必相同。给出域值限制像张满目标的充要条件、任意交换系数上的最大秩比较，以及可任意晚出现差异的滤过模型。附 33 项局部 Lean 声明和有限复算，未形式化谱序列或全文。

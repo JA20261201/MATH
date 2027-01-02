@@ -88,6 +88,10 @@
 
 ## Lean 形式化 · Selected formal proofs
 
+**[第十八批：联合限制与同时对齐 / Simultaneous restriction and alignment](verification/lean-18/README.md)** · [Lean](verification/lean-18/Simultaneous.lean) · [有限复算](verification/lean-18/check.py) · [清单](verification/lean-18/manifest.json)
+
+[有限覆盖分离](https://hexagonmath.org/2701.00270v1)：由乘积坐标与互素因子数据证明正次数联合限制与加权转移互逆，并构造不变陪集的同时提升。不含拓扑逐层拼接。
+
 **[第十七批：补群作用与不变类提升 / Lifting fixed classes](verification/lean-17/README.md)** · [Lean](verification/lean-17/Compare.lean) · [非互素例子](verification/lean-17/Nonlift.lean) · [有限复算](verification/lean-17/check_compare.py) · [清单](verification/lean-17/manifest.json)
 
 [有限覆盖分离](https://hexagonmath.org/2701.00270v1)：在给定模逆的正次数齐次模型上构造不变类提升；另验证特征 2 下存在不能提升的不变类。
