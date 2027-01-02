@@ -1,0 +1,415 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[hmargin=26mm,vmargin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\HH}{\mathrm H}
+\newcommand{\TT}{\widehat{\mathrm H}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\C}{\mathcal C}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\soc}{\operatorname{soc}}
+\newcommand{\Nat}{\operatorname{Nat}}
+\newcommand{\Ann}{\operatorname{ann}}
+\newcommand{\gr}{\operatorname{gr}}
+\title{Natural operations between nonlinear restrictions\\
+on a homologically bounded test category}
+\author{}
+\date{January 2, 2027\\\small AI-generated mathematical manuscript; independently AI-checked, not human peer-reviewed}
+\begin{document}
+\maketitle
+\begin{abstract}
+Fix a direction for an elementary abelian $2$-group. Restrict the
+test modules by bounding the local projective dimension of their
+cohomology at that direction. We compute all natural transformations
+between the resulting homology functors for nonlinear lifts of the
+direction. Their spaces are quotients of colon ideals and composition
+is multiplication. Evaluation on one truncated point module detects
+every operation, although that module need not represent the functor.
+The formula gives a one-step lifting obstruction. Even with a fixed
+quadratic leading monomial, an operation can survive arbitrarily many
+enlargements of the test category before failing to lift.
+\end{abstract}
+
+\section{The classification}
+Let $k$ be any field of characteristic two, and put
+\[
+ U=k[Y_1,\ldots,Y_n]/(Y_1^2,\ldots,Y_n^2),\quad
+ \mm=(Y_1,\ldots,Y_n),\quad A=U[T]/T^2 .
+\]
+Thus $A$ is the group algebra of an elementary abelian $2$-group
+in fixed augmentation coordinates. Take $n\ge1$ and finite-dimensional
+$A$-modules. For $h\in\mm^2$ write
+\[
+ D_h=T+h,\qquad \LL_h(M)=\ker(D_h|M)/D_h M.
+\]
+On morphisms take the induced map. These are the positive periodic
+cohomology spaces after restriction to $k[D_h]$, a copy of the dual
+numbers. Every element of the augmentation ideal with linear part $T$ has a unique expression
+$u(T+h)$ with $u\in U^\times$ and $h\in\mm^2$, by taking its
+coefficient of $T$ for $u$. The unit does not change this functor.
+
+Let $S=k[x_0,\ldots,x_n]=\Ext_A^*(k,k)$ in dual coordinates and
+$a=(1,0,\ldots,0)$. Write $\C_t$, for integers $t\ge0$, for the full subcategory
+of modules $M$ satisfying
+\[
+ \Tor^S_p(\Ext_A^*(k,M),k_a)=0\qquad (p>t).
+\]
+Here $k_a$ is the residue field at $a$ and we forget the grading for
+Tor. This bounds local projective dimension by $t$, with zero allowed.
+We take ordinary natural transformations to finite-dimensional
+$k$-vector spaces: the components are linear and commute with
+\emph{all} module maps in $\C_t$. No choice of compatibility with
+connecting maps, products or a tensor structure is imposed.
+
+For $g\in\mm^2$ put
+\[
+ B_t(g)=\frac{(\mm^{t+2}:_U g)}{\mm^{t+1}+gU}.
+\]
+The denominator is contained in the numerator since $g^2=0$.
+Write $W_{h,t}=A/(D_h,\mm^{t+1})$, with underlying algebra
+$W=U/\mm^{t+1}$, on which $T$ acts by $h$.
+
+\begin{theorem}\label{thm:main}
+For $h,j\in\mm^2$, evaluation at $1\in \LL_h(W_{h,t})=W$ gives
+\[
+ \Nat(\LL_h|_{\C_t},\LL_j|_{\C_t})\ \simeq\ B_t(h+j)
+ \ \subseteq\ \LL_j(W_{h,t}).
+\]
+In these coordinates the identity is $1$ and composition is
+multiplication of representatives in $U$. Restricting to a smaller
+test category is reduction of the same representative.
+\end{theorem}
+
+In particular the endomorphism algebra is $U/\mm^{t+1}$.
+Two functors are isomorphic exactly when $h+j\in\mm^{t+2}$:
+a multiplier with an inverse must have nonzero constant term,
+and in the stated case $1$ works both ways. This recovers the
+isomorphism criterion of \cite{J} while also computing the
+noninvertible operations. If $t\ge n$ the result is simply
+$\Ann_U(h+j)/(h+j)U$. Indeed $\C_n$ contains every module
+by the affine chart below, and $\LL_h$ on the whole category
+is represented stably by $A/(D_h)$. Maps from this quotient are
+cycles and those factoring through free modules are boundaries,
+since $\Ann_A(D_h)=(D_h)$ in coordinates starting with $D_h$.
+Thus the unrestricted formula already follows by Yoneda.
+
+\paragraph{Context.}
+For point modules and stable adjunction see
+Benson--Iyengar--Krause--Pevtsova \cite[Definition 3.3, Example 3.5
+and proof of Proposition 3.9]{BIKP}. Stark \cite[Proposition 6.3]{St}
+uses the polynomial differential module for the linear homology
+sheaf. We distinguish homology after specialization from a fiber of
+this sheaf. We make no assertion about tensor residue functors;
+compare the primitive coproduct convention of Balmer--Cameron
+\cite[Convention 3.10]{BC}. For the higher-contraction Koszul factor
+$\sum y_i e_i+h(e)$ below, compare Banks--VandeBogert
+\cite[Section 4]{BV}; the factor itself is not our claim.
+We use the filtered method of \cite{J},
+with a proof on the affine chart included here. The issue at intermediate
+$t$ is that the full point module may not be a test object. The
+ordinary cycle condition on its truncation also misses one degree.
+For instance, take $n=1$, $t=0$, $h=0$. Then $W=k$, but the
+augmentation ideal $I=(T,Y_1)$ is also in $\C_0$ by the free kernel
+argument in Section~\ref{sec:detection}. Every map $k\to I$ lands
+in $kTY_1\subset TI$, while $[T]\ne0$ in $\LL_0(I)$. Thus the
+images from $W$ alone cannot span this value, ruling out
+representation by $W$ even stably.
+
+\section{An affine complex}
+Use $R=k[y_1,\ldots,y_n]$. The homology of
+$(S\otimes M,x_0T+\sum x_iY_i)$ is $\Ext_A^*(k,M)$:
+tensor the one-variable periodic resolutions over $k$ and dualize
+into $M$. The polynomial action comes from lowering individual
+resolution indices, with result zero when an index would be negative.
+This also proves finiteness over $S$. Set
+\[
+ H_R(M)=H(R\otimes M,T+\sum y_iY_i).
+\]
+Inverting $x_0$ and writing $y_i=x_i/x_0$ identifies the localized
+homology with $H_R(M)[x_0^{\pm1}]$, since the differential differs
+by a unit. Extending a free resolution from $R$ and evaluating at
+$x_0=1,y=0$ identifies the Tor groups above with $\Tor^R_p(H_R(M),k)$,
+where $k=R/(y)$. They vanish for $p>n$ by the Koszul resolution.
+Replacing $T$ by $X=T+h$ as generator does not change $\C_t$:
+an augmented change of generators induces the dual change on
+$\Ext^1_A(k,k)$ by the cotangent space description, here the
+identity. This fixes $S$, and the coefficient action is natural
+by Yoneda composition.
+
+Let $\epsilon_i$ be exterior variables and $e_i$ the contractions
+deleting $\epsilon_i$. All contractions commute in our characteristic.
+On $P_M=R\otimes M\otimes\Lambda(\epsilon_1,\ldots,\epsilon_n)$ put
+\[
+ Q_h=T+\sum_i y_i(Y_i+e_i)+h(e).
+\]
+Tensor products without a subscript are over $k$. These operators
+square to zero. Filter by exterior degree at most $p$, denoted $F_p$.
+
+\begin{lemma}\label{lem:model}
+The map $\alpha(m)=\prod_i(1+Y_i\epsilon_i)m$ identifies
+$\LL_h(M)$ naturally with $H(P_M,Q_h)$, carrying each $Y_i$
+to $e_i$ on homology. For $M\in\C_t$ every class has a cycle in
+$F_t$, and a boundary in $F_t$ has a primitive in $F_{t+1}$.
+\end{lemma}
+\begin{proof}
+Conjugating by multiplication by $G=\prod_i(1+Y_i\epsilon_i)$,
+an involution, sends $e_i$ to $e_i+Y_i$. The conjugated differential
+is $\sum y_i e_i+T+h(Y+e)$. Constants in exterior and polynomial
+degree zero form $(M,D_h)$. Filter now by the sum of these degrees.
+The associated graded at positive total degree is the corresponding
+homogeneous Koszul strand with $D_h$ added on coefficients. The
+strand is exact and split over $k$; its contraction tensored with the
+identity still contracts since the cross terms cancel. Induction on
+the filtration and union of its stages show that inclusion of
+constants is a quasi-isomorphism. This gives $\alpha$; directly,
+$e_i\alpha=\alpha Y_i$.
+
+Return to $Q_h$ with exterior filtration. Repeat the differential
+in every cochain degree. The degree-preserving and drop-one parts
+give, successively, $H_R(M)$ with exterior factors and the Koszul
+complex on $y$. Its homology in column $p$ is $\Tor^R_p(H_R(M),k)$.
+Specifically, if $p>t$, $z\in F_p$ and $Q_h z\in F_{p-2}$, the
+leading part of $z$ is a cycle for this Koszul complex after taking
+the first homology. Its class is a boundary. Lifting the Koszul
+primitive in exterior degree $p+1$ and correcting the residual by a
+primitive in degree $p$ gives $b\in F_{p+1}$ with
+$z+Q_h b\in F_{p-1}$. Apply this reduction to cycles until $p=t$,
+or to a primitive of a boundary in $F_t$ until $p=t+1$.
+\end{proof}
+
+\begin{proposition}\label{prop:operation}
+Each $w\in(\mm^{t+2}:g)$, $g=h+j$, defines a natural operation by
+applying $w(e)$ to compressed cycles. The operation depends only
+on the class in $B_t(g)$, and such operations compose by multiplication.
+\end{proposition}
+\begin{proof}
+The identity $Q_jw(e)+w(e)Q_h=(gw)(e)$ has zero right side on
+$F_{t+1}$. Hence $w(e)$ preserves the required cycles and relations
+by Lemma~\ref{lem:model}. Coefficient maps preserve the filtration
+and commute with contractions, giving naturality. Terms of order
+$t+1$ vanish on $F_t$; on a $Q_h$-cycle $z$,
+$(gu)(e)z=Q_j u(e)z$. Thus the denominator acts by zero.
+The output still lies in $F_t$, so the next multiplier applies
+directly. For a second difference $g'$ and multiplier $w'$,
+$(g+g')ww'\in\mm^{t+2}$, as required.
+\end{proof}
+
+In coordinates $X=D_h$, the module $W_{h,t}$ has $X=0$ and the
+$Y$'s act regularly up to degree $t$. Its affine complex in these
+coordinates is the cochain Koszul complex on $y$ cut off after
+degree $\min(t,n)$, viewed periodically. It has homology only at
+the last degree, with a free resolution of length at most $t$.
+Thus $W_{h,t}\in\C_t$. Moreover $\alpha(1)\in F_t$ there, so the
+operation just constructed evaluates to $[w]$ by
+$e_i\alpha=\alpha Y_i$. Evaluation is therefore onto the indicated
+subspace, and the constructed operation cannot vanish unless the
+class in $B_t(g)$ vanishes.
+
+\section{Detection on three objects}\label{sec:detection}
+Fix $h$ and change coordinates to $X=T+h$. In this section
+$D_h=X$, $D_j=X+g$ for $g=h+j$. Write $W=W_{h,t}$ as an
+$A$-module and $I=(X,\mm^{t+1})\subset A$.
+The class $\C_t$ is closed under kernels of surjections from finite
+free modules to objects in it: the affine differential
+$X+\sum y_iY_i$ on a free module is exact by changing the first
+generator over $R$. The periodic connecting isomorphism thus identifies
+the affine homologies of the kernel and quotient. In particular
+$I\in\C_t$.
+
+Consider the finite diagram on $W,I,k$ with arrows
+\begin{itemize}
+\item multiplication by $T,Y_1,\ldots,Y_n$ on $W$ and $I$;
+\item the augmentation $W\to k$ and the map $\pi:I\to W$,
+$\pi(Xb+c)=b\bmod\mm^{t+1}$ for $b\in U$, $c\in\mm^{t+1}\subset U$;
+\item for each subset $B$ of size $t+1$, the map $f_B:I\to k$
+taking the coefficient of $Y_B=\prod_{i\in B}Y_i$ in $c$.
+\end{itemize}
+These are $A$-maps: $\pi$ commutes with $U$ and kills $XI$,
+and each $f_B$ kills $(X,\mm)I$. The objects are labelled even if
+two happen to be isomorphic.
+
+\begin{lemma}\label{lem:probe}
+On the displayed diagram the transformations from $\LL_h$ to
+$\LL_j$ are determined by their value on $1\in W$, and this value
+belongs to $B_t(g)$.
+\end{lemma}
+\begin{proof}
+The multiplication arrows determine the component on $W$ from
+this value, say $[w]\in\ker(g|W)/gW$. The augmentation determines
+the component on $k$. For either differential $D=X$ or $X+g$ the
+connecting map for $0\to I\to A\to W\to0$ is an isomorphism,
+since multiplication by $D$ on $A$ is exact. It sends a cycle
+represented by $b\in U$ to $[Db]$. The map induced by $\pi$ is
+its inverse, so also the component on $I$ is forced.
+In particular $[X]$ must map to $[(X+g)w]$, using any lift of $w$
+to $U$. Applying $f_B$ now gives $[Y_B](gw)=0$ since $f_B(X)=0$,
+where brackets denote coefficient extraction. Together with $gw=0$
+in $W$, this says $gw\in\mm^{t+2}$.
+\end{proof}
+
+We next show that there is no operation invisible on this diagram.
+For $N\ge0$ let $F^{(N)}$ be free over $A$, a direct sum of copies
+of $A\otimes W$ indexed by multi-indices $\nu\in\mathbb N^n$
+with $|\nu|\le N$. Denote inclusion in a summand by $b_\nu$.
+Let $\widehat Y_i$ act on the second tensor factor, and write
+$Y_i$ for action on the first. Use differential
+\begin{equation}\label{eq:resolution}
+ d_N b_\nu(v)= b_\nu(Xv)+
+   \sum_{\nu_i>0} b_{\nu-\mathbf e_i}((Y_i+\widehat Y_i)v),
+ \qquad N\ge1 ,
+\end{equation}
+omitting the first term when $|\nu|=N$.
+Augment $F^{(0)}$ by multiplication to $W$.
+This is a free resolution of $W$: in each summand conjugate by the
+involution substituting $Y_i+\widehat Y_i$ for $Y_i$, fixing $X$
+and the second factor. As vector-space complexes this converts
+the tensor of the $n+1$ one-variable resolutions, with extra vector
+factor $W$, to \eqref{eq:resolution}. The index of the $X$-resolution
+is $N-|\nu|$; the augmentation at zero converts to multiplication.
+This proves exactness without requiring the conjugation to be
+$A$-linear.
+
+Write $P_N=F^{(N)}/\im d_{N+1}$, with $P_0=W$ via augmentation.
+All $P_N$ lie in $\C_t$ by the free kernel argument. Define
+$\pi_N:P_N\to W$ by selecting the $\nu=0$ coordinate and
+multiplying. This kills $\im d_{N+1}$ because both $X$ and
+$Y_i+\widehat Y_i$ go to zero under multiplication.
+
+\begin{lemma}\label{lem:span}
+The maps $\LL_h(\pi_N)$ and $\LL_j(\pi_N)$ are isomorphisms.
+For every $M\in\C_t$ and $z\in\LL_h(M)$ there exist $N$ and
+$f:P_N\to M$ such that
+\[
+ z=\LL_h(f)\LL_h(\pi_N)^{-1}(1).
+\]
+\end{lemma}
+\begin{proof}
+For $D=X+g$, choose commuting operators $B_i$ polynomial in
+$Y,\widehat Y$ with
+\[
+ g(Y)+g(\widehat Y)=\sum_i(Y_i+\widehat Y_i)B_i
+\]
+by changing one variable at a time. For $w\in W$ killed by $g$,
+put $u_N(w)=\sum_{|\nu|\le N} b_\nu(B^\nu(1\otimes w))$.
+Equation~\eqref{eq:resolution} gives $d_{N+1}u_{N+1}(w)=D u_N(w)$:
+in each coordinate one factors out $B^\nu$ and uses
+$g(\widehat Y)(1\otimes w)=0$. Thus $u_N(w)$ gives a cycle
+in $P_N$ mapping to $w$. This proves surjectivity on homology.
+The dimensions agree by the periodic connecting isomorphisms
+for $0\to P_i\to F^{(i-1)}\to P_{i-1}\to0$.
+For $D=X$ use $g=0$ and $B_i=0$ throughout.
+
+For the second assertion use Lemma~\ref{lem:model} in the
+$X$ coordinates, now with label zero. Represent $z$ by a cycle
+in exterior degrees at most $t$. Identify the exterior basis
+$\epsilon_B$ in those degrees with coefficient functionals on the
+squarefree basis of $W$. The cycle is a polynomial
+$Z(y)=\sum y^\nu Z_\nu$ with $Z_\nu:W\to M$ linear, satisfying
+\[
+ X Z(y)+\sum_i y_i\big(Y_i Z(y)+Z(y)\widehat Y_i\big)=0 ,
+\]
+since contraction is precomposition by multiplication.
+The class of $Z_0(1)$ is $z$: evaluation at $y=0$ followed by
+taking exterior degree zero is a chain map left inverse to $\alpha$
+for label zero. Choose $N$ bounding the polynomial degree.
+Send $b_\nu(1\otimes w)$ to $Z_\nu(w)$ and extend $A$-linearly.
+The displayed cycle equation, coefficient by coefficient up to
+degree $N+1$, is exactly the vanishing on $\im d_{N+1}$.
+The map therefore factors as $f:P_N\to M$. For $D=X$ the lift
+of $1$ used above is $b_0(1\otimes1)$, proving the formula.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For a transformation $\eta$, naturality implies
+\[
+ \eta_M(z)=\LL_j(f)\LL_j(\pi_N)^{-1}\eta_W(1)
+\]
+by the preceding lemma. This gives injectivity; Lemma~\ref{lem:probe}
+gives necessity and Proposition~\ref{prop:operation} gives existence
+and composition. On shrinking the bound, the quotient map of truncated
+point modules sends $1$ to $1$; naturality proves the reduction rule.
+\end{proof}
+
+\begin{corollary}
+Restriction to the displayed finite diagram gives a bijection on
+transformation spaces from $\LL_h$ to $\LL_j$.
+\end{corollary}
+\begin{proof}
+The diagram forces the stated value condition and determines all
+three components. Every allowable value is realized globally.
+\end{proof}
+
+\section{Lifting beyond the truncation}
+For an operation $[w]\in B_t(g)$ the precise obstruction to lifting
+to $\C_{t+1}$ is
+\[
+ gw\bmod \mm^{t+3}\ \in\ \mm^{t+2}/\mm^{t+3}.
+\]
+Indeed changing the representative by $\mm^{t+1}+gU$ does not
+change this element, and if it vanishes the same polynomial gives
+a lift. If $g$ is homogeneous of degree $r\ge2$, lifting to
+$\C_{t+r-1}$ already guarantees extension to all modules: for such
+a lift the product vanishes through degree $t+r$, so each homogeneous
+piece of its representative of degree at most $t$ is killed by $g$.
+Keep just those pieces.
+
+In contrast, fix $s\ge3$ and use $n=s+2$ with
+\[
+ h=0,\qquad j=g=Y_1Y_2+Y_3\cdots Y_{s+2}.
+\]
+The class represented by $Y_1$ at bound one lifts to $\C_{s-1}$
+but not to $\C_s$. Its product with $g$ has degree $s+1$.
+Every candidate lift has linear term $Y_1$ and zero constant term.
+In its product with $g$, the coefficient of $Y_1Y_3\cdots Y_{s+2}$
+is necessarily one: the quadratic term always introduces $Y_2$ or
+vanishes. Thus fixing the leading monomial alone gives no uniform
+lifting horizon as the group rank grows.
+
+\paragraph{Verification boundary.}
+The accompanying Lean files verify filtered descent and composition
+under low-degree chain conditions, and an abstract detection argument
+under span and coefficient hypotheses. They do not construct the
+resolution or prove the full classification in Lean. A separate binary
+calculation solves finite diagram equations for three $Y$ variables.
+It does not establish that operations on diagrams extend in general.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{BC}
+P. Balmer and J. C. Cameron,
+\href{https://arxiv.org/abs/2007.04485}{Computing homological residue fields
+in algebra and topology}, arXiv:2007.04485.
+\bibitem{BV}
+M. Banks and K. VandeBogert,
+\href{https://arxiv.org/abs/2203.15017}{Differential modules with complete
+intersection homology}, arXiv:2203.15017.
+\bibitem{BIKP}
+D. Benson, S. B. Iyengar, H. Krause and J. Pevtsova,
+\href{https://msp.org/akt/2017/2-3/akt-v2-n3-p02-p.pdf}{Colocalising
+subcategories of modules over finite group schemes},
+Ann. K-Theory \textbf{2} (2017).
+\bibitem{J}
+\href{https://github.com/JA20261201/MATH/tree/6038cbe5b53f53eb022ecb4b0a4f4eea95fb8349/publications/2027-01-02/groups/RestrictionJets}{Jets of restrictions detected by objects, maps and periodic connecting morphisms},
+companion manuscript, Section 2.
+\bibitem{St} J. Stark,
+\href{https://arxiv.org/abs/1309.1504}{Detecting projectivity in sheaves
+associated to representations of infinitesimal groups}, arXiv:1309.1504.
+\end{thebibliography}
+\end{document}

@@ -86,6 +86,10 @@
 
 在给定局部投射维数上界的模类中，所有对象的同调维数都相同，也可能被指向平凡模的一张映射区分。给出两种检验各自的充要条件，以及保留严格周期连接映射时的判据。
 
+**[非线性限制之间的全部自然变换 / Natural operations between nonlinear restrictions](groups/NaturalOperations/NaturalOperations.pdf)** · 6 页 · [TeX](groups/NaturalOperations/NaturalOperations.tex) · [复验说明](groups/NaturalOperations/README.md) · [Lean 清单](groups/NaturalOperations/manifest.json) · [有限复算](groups/NaturalOperations/check.py)
+
+在局部投射维数有界的模类上，用三个对象及指定箭头刻画全部自然变换。给出变换的复合规则，以及将它扩展到更大模类时会遇到的障碍。
+
 ## Lean 形式化 · Selected formal proofs
 
 **[第十八批：联合限制与同时对齐 / Simultaneous restriction and alignment](verification/lean-18/README.md)** · [Lean](verification/lean-18/Simultaneous.lean) · [有限复算](verification/lean-18/check.py) · [清单](verification/lean-18/manifest.json)
