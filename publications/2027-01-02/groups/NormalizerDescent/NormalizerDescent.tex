@@ -1,0 +1,767 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[hmargin=26mm,vmargin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\HH}{\mathrm H}
+\newcommand{\TT}{\widehat{\mathrm H}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\C}{\mathcal C}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\soc}{\operatorname{soc}}
+\newcommand{\Nat}{\operatorname{Nat}}
+\newcommand{\Ann}{\operatorname{ann}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\st}{\sigma}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\ch}{\operatorname{char}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\cor}{\operatorname{cor}}
+\newcommand{\Sq}{\operatorname{Sq}}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\norm}{\mathcal N}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\xto}{\longrightarrow}
+\title{Normalizer descent for homotopy fixed points\\
+and two-dimensional tests for finite groups}
+\author{}
+\date{January 2, 2027\\\small AI-generated research manuscript; independently AI-checked, not human peer-reviewed}
+\begin{document}
+\maketitle
+\begin{abstract}
+For which lists of subgroups of a finite group can one recover
+components of homotopy fixed points from the separate normalizer-invariant
+components, for every simply connected space with group action?
+We obtain a criterion: the subgroup orders must be pairwise coprime
+with product the group order, and distinct conjugates of each subgroup
+must intersect trivially. Surjectivity on finite simply connected
+two-dimensional complexes already suffices. For nonemptiness alone we give a separate criterion: for each $p$ dividing the group order, one listed subgroup
+must contain a Sylow $p$-subgroup and have distinct conjugates
+intersecting in groups of order prime to $p$. For the bijection
+there is also a single finite coefficient module test in degree two. To pass through an infinite tower
+we align endpoint-fixed path classes which extend through the tower,
+rather than infer homotopy from agreement at each truncation.
+No finite generation of homotopy groups is required.
+\end{abstract}
+
+\section{The criterion}
+Let $G$ be a nontrivial finite group. Fix a nonempty finite
+\emph{labelled} list $\cH=(H_i)_{i\in I}$ of nontrivial subgroups;
+initially even repetitions are allowed. Write $N_i=N_G(H_i)$,
+$Q_i=N_i/H_i$. For a left $G$-space $T$ use a single free contractible
+$G$-complex $EG$ to compute
+$T^{hH}=\Map_H(EG,T)$. The normalizer acts by
+$(gf)(x)=g f(g^{-1}x)$, with $H$ acting trivially. Consider
+\begin{equation}\label{eq:descent}
+ \rho_T:\pi_0(T^{hG})\longrightarrow
+ \prod_{i\in I}\big(\pi_0(T^{hH_i})\big)^{Q_i}.
+\end{equation}
+These are path components; taking invariants \emph{after} components
+is essential. We work with derived mapping spaces, or equivalently
+fibrant simplicial models. Simply connected includes nonempty and
+path connected. We allow all actions, not just trivial ones.
+
+\begin{theorem}\label{thm:main}
+The following are equivalent.
+\begin{enumerate}
+\item The orders $|H_i|$ are pairwise coprime, their product is
+$|G|$, and for each $i$,
+\[
+ H_i\cap gH_ig^{-1}=1\qquad(g\notin N_i).
+\]
+\item The map \eqref{eq:descent} is bijective for every simply
+connected $G$-space of CW type.
+\item It is surjective for every finite simply connected
+two-dimensional $G$-simplicial complex.
+\item It is bijective for $T=K(M_G,2)$ for the one finite $G$-module
+$M_G$ of Section~\ref{sec:module}, independent of the list.
+\end{enumerate}
+\end{theorem}
+Normal subgroups satisfy the intersection condition, which we call
+TI. The first two arithmetic conditions make each $H_i$ a Hall
+subgroup, i.e.\ of order coprime to its index. There is no requirement
+that the different subgroups commute. The tests used for (3) will be joins
+of three finite nonempty discrete sets with the factors preserved.
+
+\begin{theorem}\label{thm:sylow}
+The following are equivalent:
+\begin{enumerate}
+\item For each prime $p$ dividing $|G|$, some label $H=H_i$
+satisfies
+\begin{equation}\label{eq:full}
+ p\nmid [G:H]\quad\text{and}\quad
+ p\nmid |H\cap gHg^{-1}|\quad(g\notin N_G(H)).
+\end{equation}
+\item For every simply connected $G$-space of CW type, if the right
+side of \eqref{eq:descent} is nonempty then so is the left.
+\item The implication in (2) holds on finite simply connected
+two-dimensional $G$-simplicial complexes.
+\end{enumerate}
+\end{theorem}
+
+For a Sylow list (one Sylow subgroup for each prime), the two
+criteria coincide: all Sylow subgroups must be TI.
+Thus for example $S_3$ satisfies the Sylow test, whereas $S_4$ fails
+it. The latter has three Sylow $2$-subgroups containing the normal
+Klein four-group. For a general list we do not replace surjectivity
+by nonemptiness: including $G$ itself makes that test automatic.
+The dimension bound in these universal tests cannot be reduced to
+one. A finite simply connected graph is a tree. Its center is a
+fixed vertex or a fixed edge midpoint, and geodesic contraction to
+that point is equivariant, so every such test gives singleton
+component sets.
+
+\paragraph{Background and scope.}
+For trivial actions this is a question about $[BG,T]$. Wojtkowiak
+\cite[Theorem 2 and its proof]{W86} uses Postnikov lifting and
+averaging for maps out of classifying spaces. See also
+\cite[Definition 1, Proposition 3, Theorem 2 and Lemma 4]{W88}
+for normalizer conditions, targets including classifying spaces of
+connected compact Lie groups, and the finite nilpotent case with
+simply connected target. TI is not proposed as necessary for those
+untwisted results. Dror Farjoun and Zabrodsky
+\cite[Theorem E and Section 3]{FZ} use invariant components and joins
+in constructing homotopy fixed points; see also
+\cite[Lemma 3.1 and Proposition 3.2]{BGh} for cyclic group actions.
+For obstructions from completed fixed sets see in particular
+Knudsen and Weinberger \cite[Proposition 4.3 and Lemma 4.4]{KW}.
+Our negative test forces conflicting restrictions at an intersection,
+even when each Sylow test separately has an invariant component.
+
+The simultaneous component alignment lemma of \cite{Ju} gives
+existence and matching at every finite Postnikov stage for finite
+nilpotent groups. The companion manuscript \cite[TI twisted
+component assembly]{Fusion} already gives this finite-stage matching
+for TI Sylows without nilpotence. Neither asserts a bijection of
+full components or the converse criterion. Here the group
+cohomology calculation is classical. In particular, for $p\mid |G|$ and a subgroup
+$H$ of index prime to $p$, the intersection condition in
+\eqref{eq:full} says that $N_G(H)$ is $G$ or is strongly
+$p$-embedded: the $p$-subgroups of $N_G(H)$ lie in $H$, and
+$gN_G(H)g^{-1}$ is the normalizer of the conjugate of $H$.
+Here strong embedding means that intersections with conjugates by
+elements outside the subgroup have order prime to $p$.
+Compare Alperin \cite[Theorem 1 and proof]{Alp} for the stable
+element argument and the permutation-module converse. We use
+positive degrees only. The point here is to keep a
+compatible system of comparison paths in the twisted problem and to
+characterize the lists on which this works universally. We do not
+assert priority for the component methods or their ingredients.
+
+\section{Two finite-dimensional tests}\label{sec:tests}
+Call a pair $(i,K)$ with $K$ a conjugate of $H_i$ a slot.
+The group condition in Theorem~\ref{thm:main} is equivalent to:
+\begin{enumerate}
+\item[(a)] every Sylow subgroup is contained in a slot;
+\item[(b)] each subgroup of prime order lies in at most one slot.
+\end{enumerate}
+Indeed coprimality and the product give full Sylow coverage, and TI
+and coprimality exclude overlap. Conversely, for each prime, a slot
+contains a full Sylow subgroup. If some other label had order
+divisible by that prime, conjugate a subgroup of prime order in it
+into that Sylow subgroup, contradicting (b). This gives the
+arithmetic conditions, and (b) forces TI by Cauchy's theorem.
+
+We use the following consequence of the generalized Sullivan
+conjecture. For a finite $p$-group $P$ and finite-dimensional
+$P$-CW complex $X$, the canonical composite
+\[
+ (X^P)^\vee \longrightarrow (X^{hP})^\vee
+              \longrightarrow (X^\vee)^{hP}
+\]
+is an equivalence in $p$-profinite spaces
+\cite[Lecture 30, Theorem 4]{Lurie}. In particular a homotopy fixed
+point maps to a point of the last term. This is impossible if $X^P$
+is empty, and if $X^P$ is finite discrete the component of that
+point determines an element of $X^P$. Indeed finite discrete spaces
+are unchanged here, and one can take components of the mapping space
+from the point. The comparisons commute with restriction to
+subgroups of $P$: they come from the constant cones and the maps
+from completions of limits to limits of completions. We need
+no comparison equivalence for \emph{uncompleted} homotopy fixed points.
+
+If (a) fails at $P$, put
+\[
+ B=G/1\ \amalg\ \coprod_i G/H_i,\qquad X=B*B*B .
+\]
+This is simply connected since the join of two nonempty discrete
+spaces is connected and joining once more gives a simply connected
+space. Fixed subcomplexes are computed by keeping the fixed vertices
+of each color, since each simplex has at most one vertex of each
+color. Thus $X^P$ is empty but each $X^{H_i}$ is connected and
+nonempty. The constant maps supply invariant components, whereas a
+global homotopy fixed point would restrict to one for $P$.
+
+If (b) fails at $L$ of order $p$, use instead
+\[
+ B=\coprod_i G/N_i,\qquad X=B*(G/1)*(G/1).
+\]
+The vertices of $B$ are the slots. Prescribe at each $H_i$ the
+constant map to $1N_i$ in its summand, fixed by $N_i$. At every
+conjugate the restriction of a solution must then belong to the
+component of the constant map to the translated vertex. Restrict
+to $L$ through the two offending slots. The two vertices are
+distinct in the discrete $X^L=B^L$, so the two classes remain
+different under the completed comparison for $L$. This contradicts
+the existence of the prescribed preimage. This proves (3) implies
+(1) in Theorem~\ref{thm:main}.
+
+\subsection*{An obstruction without prescribing the components}
+Fix $p\mid |G|$. Call a label full if $p\nmid[G:H_i]$. Put
+\[
+ A=\coprod_{i\ {\rm full}}G/N_i,\qquad
+ B=G/1\ \amalg\ \coprod_{i\ {\rm not\ full}}G/H_i.
+\]
+Regard $A$ as discrete and form the finite complex
+\begin{equation}\label{eq:join}
+ X=\operatorname{sk}_2\big((A\amalg(B*B))*(G/1)*(G/1)\big).
+\end{equation}
+It is simply connected: the triple join is so, and taking the
+two-skeleton preserves the fundamental group. Each full label has
+a normalizer-fixed vertex. At a nonfull label the two copies of
+$B$ have fixed vertices, so their fixed join is connected,
+nonempty and normalizer-stable. In both cases we have invariant
+components via constant maps.
+
+Suppose a global homotopy fixed point exists. For a Sylow
+$p$-subgroup $P$ the fixed set is $A^P$, since $B^P$ is empty.
+The completed comparison therefore chooses a vertex $v(P)\in A^P$.
+The assignment is $G$-equivariant by conjugation naturality and
+global equivariance. It is constant on pairs $P,P'$ sharing a
+nontrivial intersection: restrict through any common subgroup $L$
+of order $p$. In $X^L$, the vertices of $A^L$ are still isolated
+since the last two colors have no $L$-fixed vertices. Distinct such
+points stay distinct after completion, as is seen by mapping to a
+finite discrete set. Thus the two choices agree.
+
+Write $v(P)=xN_i$ and $H=xH_i x^{-1}$. We have
+$P\le N_G(H)$ and then $P\le H$, since $H$ is full and
+$[N_G(H):H]$ is prime to $p$. If $H$ and $gHg^{-1}$ share a
+subgroup of order $p$, it lies in Sylow subgroups of these two
+groups, necessarily of the form $hPh^{-1}$ and
+$gh'P(gh')^{-1}$ with $h,h'\in H$. These are Sylow subgroups of
+$G$ and their assigned vertices are $xN_i$ and $gxN_i$.
+Equality forces $g\in N_G(H)$. Thus label $i$ satisfies
+\eqref{eq:full}. This proves (3) implies (1) in
+Theorem~\ref{thm:sylow}.
+
+For a Sylow list one can use the smaller join
+$(G/N_G(P))*B*B$ directly: the $P$-fixed vertex is unique since
+$P$ is the unique Sylow $p$-subgroup of its normalizer. At a
+different prime the two copies of $B$ still provide a connected
+invariant fixed subcomplex. For $S_4$ at $p=2$ the three colors
+have sizes $3,32,32$; a common involution in the normal Klein
+four-group fixes three isolated vertices.
+
+\section{The additive calculation and one finite module}\label{sec:module}
+We use ordinary group cohomology, with restriction, corestriction,
+Shapiro's lemma and the double coset formula as in \cite[Chapter III]{Brown}.
+For an abelian $G$-module $A$ write
+\[
+ R_m(A):H^m(G;A)\longrightarrow\prod_i H^m(H_i;A)^{Q_i}.
+\]
+The action here uses both the normalizer action on coefficients and
+conjugation. Inner elements act trivially on cohomology.
+
+\begin{lemma}\label{lem:positive}
+Under Theorem~\ref{thm:main}(1), $R_m(A)$ is an isomorphism for every $m>0$ and every $A$.
+\end{lemma}
+\begin{proof}
+Corestriction after restriction is multiplication by $[G:H_i]$.
+The gcd of these indices is one, giving injectivity. In the reverse
+order, restrictions of a transfer from a different label vanish:
+all the intersections in the double coset formula are trivial.
+For the same label only normalizing cosets contribute by TI, so the
+composite is the sum over $Q_i$. On invariant elements it multiplies
+by $|Q_i|$, a unit modulo $|H_i|$. The latter order kills all the
+local groups since $m>0$. Thus one can realize each invariant value
+without affecting the other labels.
+\end{proof}
+
+Here is a converse using a single module. Set $d=|G|$,
+$R=\mathbb Z/d$, $I_0=\ker(R[G]\to R)$ for the augmentation, and
+choose a finite free $R[G]$-module mapping onto $I_0$, with kernel $M$.
+For one representative $L$ from each conjugacy class of prime-order
+subgroups put
+\[
+ M_G=M\oplus\bigoplus_{[L]}\mathbb F_{|L|}[G/L].
+\]
+For the functorial Eilenberg--Mac Lane action, components of
+$K(M_G,2)^{hH}$ are $H^2(H;M_G)$ by the ordinary local coefficient
+model. Thus Theorem~\ref{thm:main}(4) asserts precisely that $R_2(M_G)$ is an isomorphism.
+In particular it must be an isomorphism on each summand.
+
+The two defining short exact sequences give, naturally for subgroups
+and normalizers,
+\[
+ H^2(H;M)\simeq H^1(H;I_0)
+ \simeq\operatorname{coker}\big(R[G]^H\to R\big)
+ =R/|H|R .
+\]
+Indeed the free terms are acyclic in positive degrees on restriction,
+and each orbit sum has augmentation $|H|$. Normalizers act trivially
+on this quotient and restrictions are reductions. The joint map
+$\mathbb Z/d\to\prod_i\mathbb Z/|H_i|$ is bijective only if the
+product of orders is $d$ and the orders are pairwise coprime
+(compare cardinalities and the lcm).
+
+\begin{lemma}\label{lem:slots}
+If $|L|=p$ is prime then the target of $R_2(\mathbb F_p[G/L])$
+has dimension over $\mathbb F_p$ equal to the number of slots
+containing $L$. Its source has dimension one.
+\end{lemma}
+\begin{proof}
+The source is $H^2(L;\mathbb F_p)$ by Shapiro, one-dimensional
+by the cyclic resolution. For $H=H_i$ decompose $G/L$ into
+$H$-orbits. Only $x$ with $xLx^{-1}\le H$ contribute, as otherwise
+the stabilizer is trivial. Each contributing orbit gives a
+one-dimensional summand. On this subset $HxL=Hx$, so $N_i/H$ acts
+freely on the indices by left multiplication. There is one invariant
+dimension per free orbit, even if the identifications of the lines
+involve scalars: a value at one index propagates uniquely.
+The $N_i$-orbits of contributing $x$ correspond bijectively to
+conjugates of $H$ in $G$ containing $L$, by $x\mapsto x^{-1}Hx$;
+equality of two images means exactly that $yx^{-1}\in N_i$.
+Sum over the labels.
+\end{proof}
+Consequently Theorem~\ref{thm:main}(4) forces (b), and now (1) of that theorem. Neither the module test
+nor the cohomology calculation requires trivial action on coefficients.
+
+\section{Paths at a single stage}
+Suppose Theorem~\ref{thm:main}(1) holds. Use the fibration $E=EG\times_G T\to BG$
+and the relative Postnikov tower with $E_1=BG$. We recall the
+standard model to specify precisely which path sets enter the
+argument; see \cite[Ch.~VI, Section 5]{GJ} for the $k$-invariant
+construction and \cite[pp.~38--39]{HS} for the obstruction
+viewpoint on homotopy fixed points. Use fibrant models throughout.
+For $n\ge2$, set $A=\pi_n T$ with its $G$-action. Simple
+connectivity of the fibre identifies the fundamental group of
+$E_{n-1}$ with $G$, so the coefficient system is pulled back from
+$BG$. A stage is the pullback of the fibrewise path fibration
+starting at zero along
+\[
+ \kappa:E_{n-1}\to K_{BG}(A,n+1)
+       =EG\times_G K(A,n+1).
+\]
+Here one may take a simplicial abelian group model in the fibres.
+Replacing stages by these mapping-path models over $BG$ lets us work
+with strictly commuting restrictions for all $H$. The original
+fibration is equivalent over $BG$ to the homotopy limit: on each
+fibre the homotopy groups stabilize to the prescribed groups, with
+no derived-limit term since each such tower is eventually constant
+up to isomorphism.
+
+Write $BH=EG/H$ and
+\[
+ Y_{H,n}=\Map_{/BG}(BH,E_n),\qquad
+ Z_H=\Map_{/BG}(BH,K_{BG}(A,n+1)).
+\]
+The first tower starts at a point, consists of fibrations and
+computes $T^{hH}$ at its limit, naturally for restriction and deck
+actions. Indeed mapping out of the cofibrant object $BH\to BG$
+preserves the derived limit; lifts to $E$ are equivariant maps.
+The deck action uses precomposition with the inverse deck
+transformation. In equivariant coordinates this gives exactly the
+action in Section 1. In particular restrictions of global objects
+and paths are strictly fixed.
+The simplicial abelian group $Z_H$ has
+$\pi_j Z_H=H^{n+1-j}(H;A)$ for $0\le j\le n+1$, naturally:
+one computes equivariant cochains on $EG$, a free resolution,
+with the shift for the Eilenberg--Mac Lane degree.
+
+An upper point is a pair $(u,\lambda)$ where $u$ is a lower point
+and $\lambda$ is a path from zero to $\kappa u$ in $Z_H$.
+The obstruction to any such lift is $[\kappa u]$ in degree $n+1$.
+Given a lift, vertical components are a torsor for $H^n(H;A)$
+by prepending loops at zero. These components refer to the fibre
+over the \emph{chosen lower point},
+not to components of the whole upper space.
+
+\begin{lemma}\label{lem:path}
+For upper points $x=(u,\lambda), y=(v,\mu)$ and an endpoint-fixed
+lower path class $a:u\to v$, set, in traversal order,
+\[
+ \Delta_{x,y}(a)=[\lambda\cdot\kappa(a)\cdot\mu^{-1}]
+       \in H^n(H;A).
+\]
+The class $a$ lifts between the specified points exactly when
+$\Delta_{x,y}(a)=0$. Discrepancies add under concatenation with
+matching intermediate lifts; translating $x$ by $z$ adds $z$.
+The kernel
+\[
+ K_{H,n}(x)=\ker\big(\pi_1(Y_{H,n},x)\to\pi_1(Y_{H,n-1},u)\big)
+\]
+is a quotient of $H^{n-1}(H;A)$, hence abelian and killed by $|H|$.
+When nonempty, the set of upper path classes above $a$ is a torsor
+for this kernel by prepending loops. All statements are natural for
+restriction and deck transformations, with the base points transported.
+\end{lemma}
+\begin{proof}
+A path in the pullback is precisely a lower path with a square of
+paths in $Z_H$ filling the prescribed boundary. Such a square exists
+exactly when the displayed loop is null. Cancellation proves both
+formulas. The homotopy exact sequence for the stage identifies the
+kernel as the image of the fundamental group of the vertical fibre,
+which is $\pi_2 Z_H=H^{n-1}(H;A)$ by translation from the given
+path. The difference of any two upper path classes over $a$ is
+exactly a loop in this kernel. The path model exhibits naturality.
+\end{proof}
+The positive exponent $n-1$ is important. The argument below
+does not use a finiteness bound on the number of paths.
+
+\section{Compatible choices of path classes}
+Throughout this section fix $H=H_i$, $Q=Q_i$ and $h=|H|$.
+Thus $|Q|$ is coprime to $h$. All path concatenations in groups or
+torsors below are taken on classes relative to the endpoints.
+Call a system of classes compatible if projection gives the preceding
+class at every step. It is important that the maps of the \emph{full}
+sets of classes need not be onto.
+
+\begin{lemma}\label{lem:average}
+For any abelian $Q$-module $B$ killed by $h$, an affine
+$Q$-action on a nonempty $B$-torsor has a fixed point. Every extension of $Q$ by
+such an abelian kernel splits, using the conjugation action.
+\end{lemma}
+\begin{proof}
+Choose $r|Q|\equiv1\bmod h$ and write $\operatorname{av}_x f(x)$
+for $r\sum_{x\in Q}f(x)$. Here an affine action on a $B$-torsor
+has the given linear part. Choosing a point writes it as
+$b\mapsto qb+d(q)$, where $d(qx)=d(q)+q d(x)$.
+Then $\operatorname{av}_x d(x)$ is fixed. For the extension choose
+lifts $s(q)$, writing $s(q)s(t)=c(q,t)s(qt)$ with the kernel
+written additively on the left. Associativity gives
+\[
+ c(q,t)+c(qt,x)=q c(t,x)+c(q,tx).
+\]
+Averaging in $x$ gives $c(q,t)=b(q)+q b(t)-b(qt)$ for
+$b(q)=\operatorname{av}_x c(q,x)$. Replacing $s(q)$ by
+$(-b(q))s(q)$ gives a homomorphic section.
+\end{proof}
+
+\begin{lemma}\label{lem:threads}
+Let $f$ be a local homotopy fixed point whose component is
+$Q$-invariant, with stage images $f_n$.
+\begin{enumerate}
+\item There are compatible path classes $b_n(q):f_n\to qf_n$ with
+$b_n(qt)=b_n(q)\cdot q b_n(t)$.
+\item For two strictly $Q$-fixed sequences of points in the local
+tower admitting a compatible sequence of paths between them, one
+can choose compatible path classes between them fixed by $Q$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For the first assertion let $\mathcal E_n$ be the group of pairs
+$(q,b:f_n\to qf_n)$, with multiplication
+$(q,b)(t,c)=(qt,b\cdot qc)$. It projects onto $Q$, since an actual
+path from $f$ to $qf$ gives a whole compatible sequence.
+Use the subgroups
+\[
+ D_n=\im\left(\varprojlim_j\mathcal E_j\to\mathcal E_n\right).
+\]
+Now $D_1=Q$ and $D_n\to D_{n-1}$ is onto by construction.
+The kernel is a subgroup of $K_{H,n}(f_n)$, hence abelian and
+killed by $h$. Given a splitting at $n-1$, pull back this surjection
+along the splitting and use Lemma~\ref{lem:average}. This constructs
+a splitting at $n$ compatible with the previous one. The second
+coordinates are the claimed classes.
+
+For the second assertion let the endpoints be $s_n,t_n$. Keep only
+classes in the image of the inverse limit of the path-class sets.
+These images are nonempty, stable, and project onto one another.
+At stage one there is just one class. Above a fixed class at stage
+$n-1$ the fibre in these images is a torsor under
+\[
+ K_{H,n}(s_n)\ \cap\
+ \im\left(\varprojlim_j\pi_1(Y_{H,j},s_j)\to\pi_1(Y_{H,n},s_n)\right).
+\]
+Indeed two extendable classes above the same lower class differ by
+a loop trivial one level down, and dividing their extending sequences
+gives an extending loop sequence. Conversely such loops act on the
+fibre. The group is stable and the action on the torsor is affine
+because both endpoints are fixed. Lemma~\ref{lem:average} gives a
+fixed class at the next level. Proceed recursively.
+\end{proof}
+
+We will use the following distinction. Compatible endpoint-fixed
+classes can be represented by strictly compatible paths: after
+choosing the preceding path, take any representative of the next
+class and lift a homotopy of its projection to the desired path
+relative to the endpoints. This uses the fibration on path spaces
+with specified endpoints, obtained from the stage fibration and the
+cofibration $\partial\Delta^1\subset\Delta^1$. It does \emph{not}
+make fixed classes into pointwise fixed representatives.
+
+\section{Full descent}
+\begin{proof}[Proof of (1) implies (2) in Theorem~\ref{thm:main}]
+We first prove surjectivity. For each $H_i$ choose $f$ representing
+the prescribed component and use Lemma~\ref{lem:threads}(1).
+We suppress $i$ in local formulas. Inductively construct a global
+point $s_n$ over $s_{n-1}$ and local comparison classes
+\[
+ \alpha_n:s_n|_H\to f_n,\qquad
+ q\alpha_n=\alpha_n\cdot b_n(q)
+\]
+projecting to the previous ones. Start at the point in stage one.
+
+The obstruction to lifting $s_{n-1}$ restricts to zero for each
+$H$: the lower comparison identifies the local obstruction with
+that of $f_{n-1}$, which lifts. Lemma~\ref{lem:positive} in degree
+$n+1$ gives a global lift $s_n^0$. At each label put
+\[
+ d_i=\Delta_{s_n^0|_H,f_n}(\alpha_{n-1}).
+\]
+By naturality, $qd_i$ uses the path $q\alpha_{n-1}$ with last
+endpoint $qf_n$. That lower path is
+$\alpha_{n-1}\cdot b_{n-1}(q)$, and the second part has
+discrepancy zero because $b_n(q)$ lifts it. Thus $qd_i=d_i$.
+Use Lemma~\ref{lem:positive} in degree $n$ to choose a single
+global class restricting to $(-d_i)_i$. Translate $s_n^0$ by it to
+obtain $s_n$. By Lemma~\ref{lem:path} each comparison path class
+now lifts with the required endpoints.
+
+It remains to preserve the comparison law. On the nonempty torsor
+of lifts of $\alpha_{n-1}$ define
+\[
+ q*a=(qa)\cdot b_n(q)^{-1}.
+\]
+This stays above $\alpha_{n-1}$, and the cocycle law for $b_n$
+makes it an action. Prepending a loop at the strictly fixed initial
+point shows that it is affine over $K_{H,n}(s_n|_H)$ with its
+ordinary deck action. Choose a fixed element by
+Lemma~\ref{lem:average}. This gives $\alpha_n$ and completes the
+induction. The global sequence is a point in the limit. Rectify the
+local path classes as above to see that it maps to the prescribed
+\emph{full} components. The natural comparison from the original
+section space to the limit is a weak equivalence, so the same is
+true before passing to the tower.
+
+For injectivity suppose two global points $s,t$ agree in every
+local component. Actual local homotopies give compatible sequences.
+By Lemma~\ref{lem:threads}(2) choose compatible $Q_i$-fixed local
+path classes $\gamma_{i,n}:s_n|_{H_i}\to t_n|_{H_i}$.
+Construct a compatible sequence of global path classes $a_n:s_n\to t_n$
+restricting to those exact classes. Given $a_{n-1}$, its discrepancy
+in $H^n(G;A)$ vanishes on restriction since each local path lifts.
+Hence it vanishes by Lemma~\ref{lem:positive}. Take any global lift
+$a_n^0$ between the specified endpoints.
+
+At each label the difference
+$\gamma_{i,n}\cdot(a_n^0|_H)^{-1}$ is a $Q$-fixed element of
+$K_{H,n}(s_n|_H)$. The surjection onto this kernel from
+$H^{n-1}(H;A)$ is $Q$-equivariant since the base point is strictly
+fixed. Average any preimage using the integer $r$ of
+Lemma~\ref{lem:average} to get a fixed preimage with the same image.
+Use Lemma~\ref{lem:positive} in degree $n-1$ to realize the tuple
+by a global class. Its vertical loop at $s_n$, prepended to $a_n^0$,
+gives $a_n$ with the exact prescribed restrictions, projecting to
+$a_{n-1}$ as a class. Rectify the resulting sequence of global
+classes and pass to the limit. This gives the required global
+homotopy on components.
+\end{proof}
+
+This finishes Theorem~\ref{thm:main}, since (2) implies (3) and (4). The argument
+uses the actual local homotopies in the injectivity step and the
+actual component invariance in the surjectivity step. It does not
+identify the components of an inverse limit with the inverse limit
+of its component sets.
+
+\section{Existence with redundant or overlapping tests}
+The difference between the theorems is that a local component may
+be used at just one prime. No integral compatibility between those
+particular choices is necessary to deduce existence.
+
+\begin{lemma}\label{lem:single}
+If $H$ satisfies \eqref{eq:full} at $p$ and $U$ is a simply
+connected $p$-local space with $G$-action, then
+\[
+ \pi_0 U^{hG}\longrightarrow
+       (\pi_0 U^{hH})^{N_G(H)/H}
+\]
+is bijective.
+\end{lemma}
+\begin{proof}
+For a $p$-local coefficient module, positive cohomology of a finite
+group is killed by the $p$-part of its order, as multiplication by
+any other prime is invertible already on cochains. In particular
+all intersections outside the normalizer contribute zero to the
+double coset formula. Restriction is injective by the prime-to-$p$
+index and surjective onto invariants by the normalizer sum, as in
+Lemma~\ref{lem:positive}. Use the path proof of Section 6 with the
+one label $H$, replacing the annihilator $h$ by its $p$-part in
+Lemmas~\ref{lem:average} and~\ref{lem:threads}. This is coprime
+to $|N_G(H)/H|$, as required.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:sylow}]
+Let $d=|G|$, $V=T[1/d]$ and $U_p=T_{(p)}$, using functorial
+unpointed homology localizations with coefficients $\mathbb Z[1/d]$
+and $\mathbb Z_{(p)}$, respectively. See
+\cite[Section 3.3, Lemma 3.4 and Proposition 4.3(i)]{Bous}
+for functoriality and the effect on the homotopy groups of
+nilpotent spaces. With $p$ ranging over the primes dividing $d$,
+the square
+\[
+\begin{matrix}
+ T&\longrightarrow&\prod_p U_p\\
+ \downarrow&&\downarrow\\
+ V&\longrightarrow&\prod_p V_{(p)}
+\end{matrix}
+\]
+is natural in $G$-spaces: use the $p$-localization of the left map
+on the right, so the units give the commutation. Its lower right
+factors are rational. It is a homotopy pullback on underlying spaces.
+Indeed the sequence
+\[
+ 0\to\mathbb Z\to\mathbb Z[1/d]\oplus\prod_p\mathbb Z_{(p)}
+    \xrightarrow{(a,(b_p))\mapsto(a-b_p)_p}
+    \prod_p\mathbb Q\to0
+\]
+is exact: add the $p$-principal parts of the requested rational
+numbers to obtain $a$, and intersect the subrings for the kernel.
+It stays exact on tensoring with any abelian group by flatness of
+the last term and finiteness of the product. Apply this to each
+homotopy group in degrees at least two and use the homotopy
+pullback sequence, including surjectivity in degree two to kill
+the fundamental group. Connectedness follows from simple
+connectivity of the lower right corner.
+
+Homotopy fixed points preserve this homotopy pullback since they
+are a derived limit. For a simply connected space on whose higher
+homotopy groups $d$ acts invertibly, the homotopy fixed point space
+is nonempty and path connected: all positive obstruction and
+difference groups in the stage argument vanish. Explicitly one
+can choose successive lifts at every stage, and between any two
+resulting sequences lift paths by Lemma~\ref{lem:path} and rectify
+the compatible classes. This applies to $V$ and to all $V_{(p)}$.
+
+Assume the right side of \eqref{eq:descent} nonempty.
+For each $p$ use any label satisfying \eqref{eq:full}. Localizing
+the corresponding local point gives an invariant local component
+for $U_p$, so $U_p^{hG}$ is nonempty by Lemma~\ref{lem:single}.
+Choose these points and one in $V^{hG}$. Their images in the
+lower right after homotopy fixed points are joined by a path.
+The homotopy pullback therefore supplies a global point for $T$.
+We have not interchanged localization with homotopy fixed points.
+The remaining implication (2) to (3) is immediate.
+\end{proof}
+
+\section{Why a compatible path matters}
+Here is an example in the range of Theorem~\ref{thm:main} in
+which agreement in every finite stage does not detect components.
+Let $G=S_3$ act trivially. We have
+$H^*(BG;\mathbb F_2)=\mathbb F_2[x]$, $|x|=1$, by inflation
+from $G/C_3=C_2$ (the kernel has odd order).
+Set $W=\bigoplus_{j\ge2}\mathbb F_2$, $d_j=2^j$, and take the
+homotopy fibre $T$ over zero of
+\[
+ K(W,2)\xrightarrow{\ \Phi\ }\prod_{j\ge2}K(\mathbb F_2,d_j+1),
+ \qquad \Phi_j=\Sq^{2^{j-1}}\cdots\Sq^2\Sq^1\operatorname{pr}_j .
+\]
+The operations act on the degree-two universal class after
+projection. We use the standard stability and top-square identities
+\cite[Section 4.L]{Hatcher}; compare the use of fibres of products
+of operations in \cite[pp.~147--148]{IK}. Take a CW model when
+needed. This fibre is simply connected. For $n\ge2$ retaining just
+the factors with $d_j\le n$ gives an $n$-type and the map from $T$
+induces isomorphisms through degree $n$, by the exact homotopy
+sequences.
+
+On applying $\Map(BG,-)$, the map on fundamental groups at zero is
+\[
+ W=H^1(BG;W)\longrightarrow
+ \prod_{j\ge2} H^{d_j}(BG;\mathbb F_2)=\prod_{j\ge2}\mathbb F_2.
+\]
+This is the inclusion of the direct sum: looping the operations
+uses suspension stability, and on a nonzero coordinate $x$ each
+successive square is the top square, ending in $x^{d_j}$.
+Thus the components above the zero component in
+$\Map(BG,K(W,2))$ are in bijection with
+$(\prod_{j\ge2}\mathbb F_2)/(\bigoplus_{j\ge2}\mathbb F_2)$
+by the homotopy fibre sequence. At each finite stage that quotient
+becomes trivial since the projection onto finitely many coordinates
+is onto. The full local class at $C_2$ still detects the difference,
+by the same computation and restriction. This explains why the
+infinite-stage path argument is not replaceable by merely comparing
+the sets of components at each truncation.
+In particular $T$ here is already $2$-local: its only nonzero
+homotopy groups are $W$ in degree two and $\mathbb F_2$ in the
+degrees $d_j$. And $S_3$ satisfies the untwisted normalizer
+condition at $2$, since restriction to $C_2$ is an isomorphism
+with $\mathbb Z_{(2)}$ coefficients by the same odd-kernel
+argument. Thus the comparisons with inverse limits of mapping
+sets used in \cite[proof of Theorem 2, pp.~96--97]{W86} cannot
+simply be taken as isomorphisms for arbitrary such targets.
+This is a caution about the inverse-limit step, not a
+counterexample to the restriction conclusion.
+
+Finally, simple connectivity cannot in general be weakened to
+connectedness. For $C_2\times C_3$ acting trivially on $BS_3$,
+choose the local homomorphisms represented by a transposition and
+a three-cycle. Their conjugacy classes are locally invariant but
+cannot be realized by commuting images.
+
+\paragraph{Verification scope.}
+The accompanying Lean certificates verify the finite averaging and
+extension algebra, compatible choices in abstract towers with the
+specified kernel and path data, and subgroup incidence lemmas.
+The finite checks compare residue maps and orbit counts and inspect
+the $S_4$ join. These checks do not formalize the topological inputs,
+the identification with group cohomology, or the full theorems.
+
+\begin{thebibliography}{99}
+\bibitem{Alp} J. L. Alperin,
+\href{https://www.math.uchicago.edu/~alperin/Preprints/Mislin.pdf}{\emph{On a theorem of Mislin}}, Section 2.
+\bibitem{BGh} S. Basu and S. Ghosh,
+\emph{Equivariant maps related to the topological Tverberg conjecture},
+Homology Homotopy Appl. 19 (2017), 155--170.
+\href{https://arxiv.org/abs/1510.01470}{Preprint}.
+\bibitem{Bous} A. K. Bousfield,
+\emph{The localization of spaces with respect to homology},
+\href{https://doi.org/10.1016/0040-9383(75)90023-3}{Topology 14 (1975), 133--150}.
+\bibitem{Brown} K. S. Brown, \emph{Cohomology of Groups}, GTM 87,
+Springer, 1982.
+\bibitem{FZ} E. Dror Farjoun and A. Zabrodsky,
+\emph{Fixed points and homotopy fixed points},
+\href{https://doi.org/10.1007/BF02566768}{Comment. Math. Helv. 63 (1988), 286--295}.
+\bibitem{Fusion} \emph{Fusion obstructions and continuous separation
+of finite coverings}, \href{https://github.com/JA20261201/MATH/blob/405068e2f75629156771bb1bc98f5283e0ac953e/publications/2027-01-01/geometry/FusionCompatibleSeparators.tex}{MATH research manuscript, January 1, 2027}.
+\bibitem{GJ} P. G. Goerss and J. F. Jardine,
+\emph{Simplicial Homotopy Theory}, Progress in Mathematics 174,
+Birkh\"auser, 1999.
+\bibitem{HS} Y. Harpaz and T. M. Schlank, \emph{Homotopy obstructions
+to rational points}, \href{https://arxiv.org/abs/1110.0164v1}{arXiv:1110.0164v1}.
+\bibitem{Hatcher} A. Hatcher, \emph{Algebraic Topology}, Cambridge, 2002.
+\bibitem{IK} K. Iriye and D. Kishimoto, \emph{Postnikov towers with
+fibers generalized Eilenberg--Mac Lane spaces},
+\href{https://doi.org/10.4310/HHA.2014.v16.n1.a8}{Homology Homotopy Appl. 16 (2014), 139--157}.
+\bibitem{Ju} A. Ju, \emph{Separating finite covers: algebraic rigidity
+and Sylow assembly of continuous configurations},
+\href{https://hexagonmath.org/2701.00270v1}{Hexagon 2701.00270v1}.
+\bibitem{KW} B. Knudsen and S. Weinberger,
+\emph{On the analog category of finite groups},
+\href{https://arxiv.org/abs/2411.14958v2}{arXiv:2411.14958v2}.
+\bibitem{Lurie} J. Lurie, \emph{The Sullivan conjecture},
+\href{https://ocw.mit.edu/courses/18-917-topics-in-algebraic-topology-the-sullivan-conjecture-fall-2007/26a33455223cfb611001acc4e1f507bb_lecture30.pdf}{MIT 18.917, Lecture 30 (2007)}.
+\bibitem{W86} Z. Wojtkowiak, \emph{Maps from $B\pi$ into $X$},
+\href{https://ddd.uab.cat/pub/pubsecmat/pubsecmat_a1986v30n2-3/pubsecmat_a1986v30n2-3p89.pdf}{Publ. Mat. UAB 30 (1986), no.~2--3}.
+\bibitem{W88} Z. Wojtkowiak, \emph{A remark on maps between classifying
+spaces of compact Lie groups},
+\href{https://doi.org/10.4153/CMB-1988-066-1}{Canad. Math. Bull. 31 (1988), 452--458}.
+\end{thebibliography}
+\end{document}

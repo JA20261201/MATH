@@ -95,6 +95,10 @@
 
 在特征 2 下，用二次项的余秩和剩余项的最低次数确定检验全局可延伸性需要的最坏层数，并刻画剩余乘法秩最小和次小的情形。
 
+**[同伦不动点的正规化子判据 / Normalizer descent for homotopy fixed points](groups/NormalizerDescent/NormalizerDescent.pdf)** · 10 页 · [TeX](groups/NormalizerDescent/NormalizerDescent.tex) · [复验说明](groups/NormalizerDescent/README.md) · [Lean 清单](groups/NormalizerDescent/manifest.json) · [有限复算](groups/NormalizerDescent/check.py)
+
+在 CW 型单连通空间上，对有限群的有限非空列表（各项是非平凡子群），分别刻画何时能从局部分支唯一恢复全局分支，何时只能保证存在。两个判据都可用有限单连通二维复形检验，证明不要求同伦群有限生成。
+
 ## Lean 形式化 · Selected formal proofs
 
 **[第十九批：从环路到相容截面列 / From loop images to a compatible tower](verification/lean-19/README.md)** · [Lean](verification/lean-19/Alignment.lean) · [有限复算](verification/lean-19/groupoid.py) · [清单](verification/lean-19/manifest.json)
