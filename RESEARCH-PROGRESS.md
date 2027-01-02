@@ -10,6 +10,8 @@
 
 ### 已复核 · Checked
 
+- [平均单位成本的阈值 / The unit-average threshold](publications/2027-01-02/groups/DenseCycles/README.md)：用两处边界修正和稠密循环证明平均秩趋于一的充要条件。区分一般模上界与特定分批模型的密度障碍。附 74 项局部 Lean 目标、10 个系数模及 5,629 组分批算术输入的复算。
+
 - [共享循环与配对重数阈值 / Shared cycles and the multiplicity threshold](publications/2027-01-02/groups/SharedCycles/README.md)：用稳定格的初等因子和重叠窗口，证明合做与单份渐近同价的充要条件及全范围同阶界。附 49 项局部 Lean 目标和两套有限复算，未形式化实数逼近与绝对不可分解性证明。
 
 - [单个限制配对的代价 / The price of a single restriction pair](publications/2027-01-02/groups/FreePrices/README.md)：证明单个配对的平方根渐近律和同类配对合做的无界节省；约化为零时建立格判据、双旗最小化和一族精确成本。附 95 项局部 Lean 目标及两套有限复算，未形式化完整上同调与矩阵推导。

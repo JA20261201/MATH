@@ -136,6 +136,10 @@
 
 固定阶数比 q，令 u=√(r/q)。合做 g 份的最低秩与单份之比趋于 1，当且仅当 g=o(u)。在此范围内，所有最优系数模最终都绝对不可分解。另给出任意偶次余核的多重度下界。
 
+**[每份配对的平均代价何时趋于一？ / When does the average price of a restriction pair approach one?](groups/DenseCycles/DenseCycles.pdf)** · 6 页 · [TeX](groups/DenseCycles/DenseCycles.tex) · [复验说明](groups/DenseCycles/README.md) · [Lean 清单](groups/DenseCycles/manifest.json) · [系数模](groups/DenseCycles/check.py) · [分批验算](groups/DenseCycles/batch.py)
+
+固定 q，令 u=√(r/q)。平均秩趋于一当且仅当重数与 u 的比值趋于无穷。一般额外秩有 O_q(u log log r) 上界；几乎处处同阶的下界只适用于文中指定的直和模型。
+
 ## Lean 形式化 · Selected formal proofs
 
 **[第二十批：不变类的提升缺陷 / The range of restriction defects](verification/lean-20/README.md)** · [Lean](verification/lean-20/FixedRange.lean) · [有限复算](verification/lean-20/check.py) · [清单](verification/lean-20/manifest.json)

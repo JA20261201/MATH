@@ -1,0 +1,469 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[hmargin=26mm,vmargin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\HH}{\mathrm H}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\pos}[1]{[#1]_+}
+\title{When does the average price of a restriction pair\\ approach one?}
+\author{}
+\date{January 2, 2027\\\small AI-generated research manuscript; independently AI-checked, not human peer-reviewed}
+\begin{document}
+\maketitle
+\begin{abstract}
+Consider restriction from a product of cyclic $p$-groups of orders
+$r$ and $qr$ to the first, with invariant target and coefficients
+free over the second. At fixed $q>1$, the minimum free rank per
+persistent forward pair tends to one exactly when the multiplicity
+dominates $\sqrt{r/q}$. Uniformly in multiplicity, the excess over
+unit price is $O_q(\sqrt{r/q}\log\log r)$. We use cycles with a dense
+interval of positive weights and two endpoint corrections. In a
+direct-sum model built from these cycles, the logarithmic iteration
+cost is necessary at almost every fixed density below saturation.
+We do not assert such a lower bound for arbitrary coefficients.
+\end{abstract}
+
+\section{A second threshold}
+
+Let $r\ge3$, $q\ge2$ be powers of the same prime $p$, $s=qr$,
+$P=C_r$, $Q=C_s$, and $k$ any field of characteristic $p$.
+For finite-dimensional $k[P\times Q]$-modules $M$ set
+\[
+ \mathcal D^j(M)=\coker\bigl(H^j(P\times Q,M)
+              \xrightarrow{\res} H^j(P,M)^Q\bigr),\qquad j\ge1 .
+\]
+These are invariant \emph{classes} in the target.
+Throughout $M$ is free of rank $f$ over $R=kQ=k[t]/(t^s)$.
+The generators act by $1+N,1+t$ with $N$ an $R$-linear matrix
+satisfying $N^r=0$.
+
+Right cup multiplication by the degree-two periodicity class of
+$H^*(P,k)$ identifies repeated positive parities. The degree-one
+generator gives two arrows $O\to E\to O$ on the odd and even
+spaces. We require precisely $g$ persistent forward pairs, that is,
+the first arrow is an isomorphism of $g$-dimensional spaces and
+the second is zero. Denote the least $f$ by $c_g=c_g(r,q)$,
+suppressing $k$. Put $c_0=0$ for the empty sum. Direct sums
+give subadditivity in $g$. Set
+\[
+ u=\sqrt{r/q},\qquad U=\lceil u\rceil .
+\]
+
+\begin{theorem}\label{thm:main}
+For fixed $q$ and $r\to\infty$, uniformly in $g\ge1$ and $k$,
+\[
+ 0\le c_g-g=O_q(u\log\log r).
+\]
+Along every sequence of positive multiplicities,
+\[
+ \frac{c_g}{g}\longrightarrow1\qquad\Longleftrightarrow\qquad
+                 \frac{g}{u}\longrightarrow\infty .
+\]
+\end{theorem}
+
+\paragraph{Inputs and comparison.}
+By \cite[Theorems 1.1 and 2.1]{SC},
+\[
+ c_g=O_q(u+g),\qquad u^2\le c_g(c_g-g+1).
+\]
+That paper showed that $c_g/c_1\to1$ exactly for $g=o(u)$.
+Here the comparison is with $g$, not with the single-copy price.
+By \cite[Theorems 3.1 and 3.2]{FS}, $c_{r-1}=r-1$, and no
+positive $g<(r-1)/(q-1)$ attains $c_g=g$. For instance
+$g=\lfloor r^{2/3}\rfloor$ has asymptotically unit average cost
+but does not attain equality for large $r$.
+
+We recall the calculation in \cite[Theorem 2.1]{FS}. For a lift
+$D$ of $N$ over $A=k[[t]]$, set $K_0=(t^{-s}D^r)\bmod t$,
+$n=N\bmod t$, $X=N^{r-1}$. For an $R$-matrix $B$ write $W_B$
+for reduction modulo $t$ of its actual kernel. Then
+\[
+ O\simeq(\ker n\cap K_0^{-1}(\im n^{r-1}))/W_N,\qquad
+ E\simeq(\ker n^{r-1}\cap K_0^{-1}(\im n))/W_X ,
+\]
+and the arrows are induced by $1,n^{r-2}$ respectively.
+
+The sparse windows in \cite{SC} carry a separate input for
+each pair. Here the interior cycle vectors themselves carry the
+pairs; the additional inputs handle only the boundary.
+The subsequent rounding resembles classical greedy approximation
+by unit fractions. Compare \cite{Nat,Kov} on Egyptian
+underapproximations. We allow repeated denominators, perturb
+each reciprocal by a rank-dependent error, and make no assertion
+that greedy approximants are best. For wider context on iterated
+sumsets see \cite{FHY}. We give the short covering estimate we
+need with its dependence on the number of summands. No priority
+claim is made.
+
+\section{A cycle with a dense interval}
+
+The idea is to make almost every column in a long interval survive
+the $(r-1)$st power, but none survive the $r$th. Two endpoint
+corrections align the odd and even spaces. A short row of extra
+generators removes the unwanted odd classes at the entrance.
+
+\begin{theorem}\label{thm:dense}
+Let $\ell\ge2$ and $m,a$ be positive integers. Set
+\[
+ W=\ell m-r,\qquad L=m-a,\qquad \lambda=\ell+qW,\qquad
+ J=qL-\lfloor a/W\rfloor(\ell-1)-1 .
+\]
+Assume $W\ge2$, $L\ge2W+4$, $a>2W+2$ and $1\le J<\lambda$.
+There is a $Q$-free realization of exactly $g'=a-W-1$ persistent
+forward pairs and no other positive defects, of rank $f=m+W+1$.
+In particular
+\[
+ c_{g'}(r,q)\le g'+L+2W+2 .
+\]
+\end{theorem}
+
+\begin{proof}
+\emph{Weights and attachments.}
+Index a cycle by $0,\ldots,m-1$ modulo $m$. On the dense interval
+$0\le i<a$, start with weight $q$, add $\ell-1$ at each index
+congruent to $W-1$ modulo $W$, and add one at each of $0,a-1$.
+These additions are cumulative. Give $j=a+W+1$ weight $J$ and
+all remaining edges weight zero. Write $w_i$ for the resulting
+weights. Their sum is
+\[
+ d=qa+\lfloor a/W\rfloor(\ell-1)+2+J=qm+1,
+ \qquad \ell d=s+\lambda .
+\]
+Over $A=k[[t]]$ take basis vectors $e_i$ on the cycle and $z_i$
+for $i\in I=\{0,\ldots,W-1\}\cup\{j\}$. Define
+\[
+ De_i=t^{w_i}e_{i+1},\qquad Dz_i=e_{i+1}\quad(i\in I
+ \text{ for the second formula}).
+\]
+Reduce $D$ over $R=k[t]/(t^s)$ to obtain $N$; put $n=N\bmod t$
+and $X=N^{r-1}$. We use the same basis symbols after reduction.
+
+\emph{Window sums.}
+Write $S_h(i)=\sum_{b=1}^h w_{i-b}$.
+There are at least $W+1$ zero edges on either side of $j$, so a
+window of length at most $W+2$ meeting $j$ has sum $J$.
+Inside the dense interval a window of length $W$ has exactly
+one periodic increment, hence sum $\lambda-1$ before endpoint
+corrections. Only the first and last such windows receive one
+extra unit. A shorter dense segment has sum at most
+$q(W-1)+(\ell-1)+1<\lambda$. Thus
+\[
+ S_W(i)\le\lambda,\quad
+ S_W(i)=\lambda\ \Longleftrightarrow\ i\in\{W,a\}.
+\]
+A window of length $W+1$ wholly inside the dense interval has
+sum at least $\lambda-1+q>\lambda$; otherwise its dense part
+has length at most $W$. Consequently
+\[
+ S_{W+1}(i)>\lambda\ \Longleftrightarrow\ W+1\le i\le a .
+\]
+
+\emph{Powers.}
+Subtracting the omitted edges from $\ell$ complete turns gives
+\[
+ D^r e_i=t^{s+\lambda-S_W(i)}e_{i-W},\qquad
+ D^{r-1}e_i=t^{s+\lambda-S_{W+1}(i)}e_{i-W-1}.
+\]
+For $i\in I$, $D^{r-1}z_i=D^{r-2}e_{i+1}$ has exponent
+$s+\lambda-S_{W+2}(i+1)$. The omitted window ends at $i$,
+so it sees only the isolated weight or a dense prefix of length
+at most $W$. Hence $Xz_i=0$ and $N^r=0$ on the entire module.
+For $K_0=(t^{-s}D^r)\bmod t$ the only nonzero cycle images are
+\[
+ K_0e_W=e_0,\qquad K_0e_a=e_{a-W}.
+\]
+The nonzero columns of $X$ are precisely $e_{W+1},\ldots,e_a$,
+with distinct target rows. All their exponents are positive
+since $r-1=\ell m-W-1\ge m$, so $n^{r-1}=0$.
+
+\emph{Actual kernels.}
+Write $\langle\cdot\rangle$ for $k$-span. The unit columns of
+$N$ have distinct targets, giving
+\[
+ \ker n=\langle e_0,\ldots,e_{a-1},e_j\rangle,\qquad
+ W_N=\langle e_i:i\in I\rangle .
+\]
+Indeed $e_i-t^{w_i}z_i$ is killed by $N$ for $i\in I$.
+Every unattached cycle column has its own row and $w_i\le d<s$
+since $r\ge m+1$. Its coefficient in an actual kernel vector
+must therefore be divisible by $t$. Likewise each surviving
+column of $X$ forces a coefficient divisible by $t$, while the
+others vanish over $R$. Thus $W_X$ is spanned by all basis
+vectors except $e_{W+1},\ldots,e_a$.
+
+\emph{Matching the endpoints.}
+By \cite[Theorem 2.1]{FS}, the odd numerator is
+$\ker n\cap\ker K_0$, removing exactly $e_W$ from the displayed
+basis of $\ker n$. The even numerator is $K_0^{-1}(\im n)$.
+It contains $W_X$: for a lift $v$ of an actual $X$-kernel vector
+write $D^{r-1}v=t^s y$, so $K_0\bar v=n\bar y$.
+Of the remaining columns only $e_a$ is excluded, since
+$e_{a-W}$ has incoming edge of positive weight at $a-W-1$
+with no attachment. After quotienting by $W_N$ and $W_X$,
+respectively, both spaces have basis represented by
+\[
+ e_{W+1},\ldots,e_{a-1}.
+\]
+The identity induces the forward isomorphism, and $n^{r-2}$
+kills these representatives. This gives precisely the asserted
+pairs.
+\end{proof}
+
+\section{Approximating a reciprocal by a batch}
+
+We call the actual coefficient in Theorem~\ref{thm:dense}
+a dense block; this need not mean an indecomposable module.
+Its output size is $b=a-W-1$ and its excess rank is
+$h=f-b=L+2W+2$. For example, take $r=1024$, $q=2$,
+$\ell=9$, $m=115$, $a=77$. Then $W=11$, $L=38$,
+$\lambda=31$, $J=19$. The block carries $65$ pairs at rank $127$.
+We make no optimality claim for this example.
+
+\begin{lemma}\label{lem:penalty}
+Every dense block satisfies
+\[
+ 0<r/\ell-b\le h,\qquad h\ge u/2 .
+\]
+\end{lemma}
+\begin{proof}
+The difference is $L+(1-1/\ell)W+1$.
+Since $J>0$, $qL>\lfloor a/W\rfloor(\ell-1)$.
+Using $a>2W$ and $\ell\ge2$ gives
+$4qLW>a\ell$ and $2qL>\ell$.
+Hence $r<\ell(a+L)<4qL(W+L)\le4qh^2$.
+\end{proof}
+
+\begin{lemma}\label{lem:fit}
+Suppose $U\ge1000$ and $2\le\ell\le U/500$.
+There is a dense block of this index with $h\le8U$.
+\end{lemma}
+\begin{proof}
+Take $m=\lceil(r+U/3)/\ell\rceil$, so
+$U/3\le W=\ell m-r<U/3+\ell<0.34U$.
+We have $q(U-1)^2<r\le qU^2$ and $m>r/\ell>100U$.
+Let $J(L)=qL-\lfloor(m-L)/W\rfloor(\ell-1)-1$.
+At $L=U$ the subtracted product satisfies
+\[
+ \left\lfloor\frac{m-U}{W}\right\rfloor(\ell-1)
+ \ge \frac{r}{2W}-4\ell
+ > qU,
+\]
+using $r>q(U-1)^2$, $W<0.34U$ and $\ell\le U/500$.
+At $L=5U$ the product is at most $m\ell/W=r/W+1\le3qU+1$.
+Thus the first integer $L\in[U,5U]$ with $J(L)>0$ exists,
+is larger than $U$, and satisfies $J(L)\le q+\ell-1<\lambda$
+by the step size. Now $L\ge2W+4$, $a=m-L>2W+2$,
+and $h\le5U+2W+2<8U$.
+\end{proof}
+
+\begin{lemma}\label{lem:greedy}
+For any $1\le x<r$ we can realize $x$ pairs by a sum of at most
+$\log_2\log_2 r+O(1)$ dense blocks and a final realization
+of at most $1000qU$ pairs. The dense blocks have excess at
+most $8U$ each. If $x^2\le8Ur$, one dense block suffices
+apart from the final realization.
+\end{lemma}
+\begin{proof}
+Stop when $x\le1000qU$. Otherwise $U>1000$ since
+$r\le qU^2$, and $\ell=\lceil r/x\rceil$ lies between $2$
+and $U/500$. Apply Lemma~\ref{lem:fit} and replace $x$ by $y=x-b$.
+By Lemma~\ref{lem:penalty} the new count is positive and smaller,
+with
+\[
+ y\le x-r/\ell+8U\le x^2/r+8U,\qquad y\le r/2+8U .
+\]
+Indeed $\ell x-r<x$, $1/\ell\le x/r$; for the second bound
+use $x\le r$ when $\ell=2$, and $x<r/2$ when $\ell>2$.
+
+If $x^2\le8Ur$ the new count is at most $16U$, so we stop.
+Otherwise $y/r\le2(x/r)^2$. To enter the contracting range, use
+$8U/r<0.004$ at every nonterminal step. The first three steps
+give successive normalized remainders below $0.51$, $0.27$ and
+$1/4$ unless we have already stopped. Starting with $x_0/r\le1/4$,
+after $j$ further steps satisfying $x_i^2\ge8Ur$ we have
+\[
+ 0< 2x_j/r\le 2^{-2^j}
+\]
+by squaring the bound on $2x_i/r$. Since $x_j$ is an integer,
+this gives the asserted step count.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Remove multiples of $r-1$ at unit price. Apply
+Lemma~\ref{lem:greedy} to the remainder if positive, using
+$c_x=O_q(u+x)$ for the final realization, whose cost is $O_q(u)$.
+This proves the uniform estimate. If $g/u\to\infty$, then for
+$g\le\sqrt{8Ur}$ the one-step estimate gives
+$c_g-g=O_q(u)=o(g)$ for large $r$. Above that threshold the
+uniform estimate gives $o(g)$ since
+$u\log\log r=o(\sqrt{Ur})$. Conversely, if $c_g/g\to1$ then
+$g\to\infty$ since $c_g\ge u$, and
+\[
+ (u/g)^2\le(c_g/g)(c_g/g-1+1/g)\longrightarrow0 .
+\]
+\end{proof}
+
+\section{How far can this method go?}
+
+The previous upper bound is for the unrestricted minimum among
+$Q$-free coefficients. In contrast, this section concerns
+\emph{only} a specified direct-sum model. Allow any number of:
+\begin{itemize}
+\item dense blocks of Theorem~\ref{thm:dense}, with any admissible
+parameters, charged their displayed rank;
+\item small realizations, each giving at most $1000qU$ pairs
+and no other positive defect, at its actual rank;
+\item realizations attaining unit price, again with no other defect.
+\end{itemize}
+All summands are $Q$-free, and zero outputs may be discarded.
+Let $H_r(g)$ be the minimum total excess $f-g$ in this model.
+The preceding proof gives $H_r(g)=O_q(u\log\log r)$ as well.
+The rank of a dense block includes the full indicated coefficient;
+we do not prune its summands after paying for only its useful part.
+
+\begin{theorem}\label{thm:model}
+Fix $q$ and $0<\alpha<1/(q-1)$, and let $g=\lfloor\alpha r\rfloor$.
+\begin{enumerate}
+\item If $\alpha$ is rational then $H_r(g)=\Theta_{q,\alpha}(u)$.
+If it is irrational then $H_r(g)/u\to\infty$.
+\item For Lebesgue almost every such $\alpha$,
+$H_r(g)=\Theta_q(u\log\log r)$.
+In fact any sequence of constructions in this model having
+excess $O_q(u\log\log r)$ must then use at least
+$(1-o(1))\log_2\log_2 r$ dense blocks.
+\item The same order of excess holds at the explicit density
+$\alpha=\sqrt2/(2q)$.
+\end{enumerate}
+No such lower bounds are asserted here for $c_g-g$.
+\end{theorem}
+
+\begin{proof}
+\emph{From rank to approximation.}
+For all large $r$ there is no positive unit-price batch of size
+at most $g$, by the threshold in Section~1.
+For each small realization of size $b>0$ and rank $f=b+h$,
+we have $b\le C_q h$ for all sufficiently large $r$.
+Indeed if $f\ge2b$ this is immediate; otherwise
+$h+1\ge u^2/f$ by \cite[Theorem 2.1]{SC}, and
+$f<2000qU=O_q(u)$, so $h$ is at least a positive multiple
+of $u$.
+
+For total excess $H$ and $k_*$ dense blocks with indices
+$\ell_1,\ldots,\ell_{k_*}$, Lemma~\ref{lem:penalty} now gives
+\begin{equation}\label{eq:approx}
+ k_*\le2H/u,\qquad
+ \left|\alpha-\sum_{i=1}^{k_*}1/\ell_i\right|
+ \le (1+C'_q H)/r .
+\end{equation}
+The first inequality charges for every dense block, while the
+second includes all small realizations and the rounding of $g$.
+If no dense block occurs then $H\ge g/C_q$.
+
+\emph{Bounded numbers of blocks.}
+For each integer $k\ge0$ let $S_k$ be all sums of at most $k$
+reciprocals of integers $\ge2$, repetitions allowed.
+This is a compact set of rational numbers: include zero in the
+compact set of individual reciprocals and take the image of its
+$k$-fold product under addition, with $S_0=\{0\}$.
+Thus a bounded $H/u$ on any subsequence forces $\alpha$ rational.
+Conversely, if $\alpha=A_0/B_0$ with positive integers
+$A_0<B_0$, take $A_0$ copies from Lemma~\ref{lem:fit} at
+$\ell=B_0$. For large $r$ these leave a nonnegative integer
+remainder at most $8A_0U$. It is realized for $O_{q,\alpha}(u)$
+by splitting into a bounded number of small batches and using
+\cite[Theorem 1.1]{SC}. The lower bound follows from the first
+inequality of \eqref{eq:approx} or the no-dense-block case.
+
+\emph{Typical densities.}
+Write $V_k(\varepsilon)$ for the length of the closed
+$\varepsilon$-neighbourhood of $S_k$. For $0<\varepsilon\le1$,
+\begin{equation}\label{eq:cover}
+ V_k(\varepsilon)\le 16(k+1)\varepsilon^{1/2^k}.
+\end{equation}
+For $k=0$ this is clear. For $k\ge1$ and an integer $B\ge1$,
+sums having a denominator $\le B$ lie in at most $B$ translates
+of $S_{k-1}$; all others lie in $[0,k/B]$. Hence
+\[
+ V_k\le B V_{k-1}+k/B+2\varepsilon .
+\]
+If $V_{k-1}\le k$, take $B=\lceil\sqrt{k/V_{k-1}}\rceil$,
+giving $V_k\le 3\sqrt{kV_{k-1}}+2\varepsilon$, enough by induction.
+Otherwise the inductive bound implies
+$\varepsilon^{1/2^k}>1/4$, so the trivial bound
+$V_k\le k/2+2\varepsilon$ suffices.
+
+Fix $0<\eta<1$ and take
+$k=\lfloor(1-\eta)\log_2\log_2 r\rfloor$.
+Any approximation in \eqref{eq:approx} with
+$H=O_q(u\log\log r)$ eventually has error at most
+$\varepsilon=r^{-1/3}$. By \eqref{eq:cover} the resulting lengths
+are summable along $r=p^j$, since $q$ fixes $p$ and they are
+$O((1+\log j)\exp(-c_\eta j^\eta))$ for some $c_\eta>0$.
+Thus almost every $\alpha$ belongs to only finitely many of
+these neighbourhoods, by bounding the measure of each tail by
+its sum. Take a countable sequence $\eta\downarrow0$ and use
+\eqref{eq:approx}. This proves the second part.
+
+\emph{An explicit density.}
+For $\alpha=\sqrt2/(2q)$ there is a constant $c>0$ depending on
+$q$ such that $|\alpha-A_0/B_0|\ge c/B_0^2$ for all nonnegative
+rationals written with $B_0\ge1$. For approximants within one this
+follows by taking the difference of squares and using
+$|2q^2A_0^2-B_0^2|\ge1$; the rest are immediate.
+Use a minimum construction and order its $k_*$ denominators
+nondecreasingly. As before the error is at most $\varepsilon=r^{-1/3}$.
+Write $P_i=\ell_1\cdots\ell_i$, $P_0=1$.
+Then $P_{k_*}\ge\sqrt{c/\varepsilon}$. Until the first $i$
+with $P_i\ge\sqrt{c/(2\varepsilon)}$, comparison of a partial
+sum and the full sum yields
+\[
+ \frac{k_*}{\ell_{i+1}}\ge\frac{c}{P_i^2}-\varepsilon
+ \ge\frac{c}{2P_i^2}.
+\]
+Thus through the first crossing,
+$\log P_i\le(3^i-1)\log(2k_*/c)/2$ (decrease $c$ to at most one).
+Since $k_*=O_q(\log\log r)$, reaching that threshold requires
+$k_*=\Omega_q(\log\log r)$. The first inequality of
+\eqref{eq:approx} gives the claimed lower bound.
+\end{proof}
+
+\paragraph{Interpretation.}
+For almost every fixed density in the stated interval, changing
+only the choice of reciprocal batches cannot remove the
+$\log\log r$ factor. The unrestricted problem leaves open whether
+a different construction can achieve $c_g\le g+O_q(u)$ uniformly.
+For either model, approaching unit price does not mean attaining it.
+
+\paragraph{Scope of verification.}
+The accompanying Lean files cover the dense windows and monomial
+paths, coefficient and endpoint tests, integer descent and
+per-block and aggregate inequalities. They do not formalize the
+entire passage to cohomology, all parameter choices, the measure
+argument or the complete asymptotic theorems. The separate finite
+checks are illustrative, not proofs of general statements.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{FS} \href{https://github.com/JA20261201/MATH/tree/bec8d15f80cef9ccf0bbb4a5555f4e524b1e2d0a/publications/2027-01-02/groups/FreeSaturation}{When do paired restriction defects attain their dimension bound?}, companion research manuscript, January 2, 2027.
+\bibitem{SC} \href{https://github.com/JA20261201/MATH/tree/71319472216c18b8c3887eceadedde62bd603641/publications/2027-01-02/groups/SharedCycles}{How many restriction pairs can share the price of one?}, companion research manuscript, January 2, 2027.
+\bibitem{Nat} M. B. Nathanson,
+\href{https://arxiv.org/abs/2202.00191}{Underapproximation by Egyptian fractions}, arXiv:2202.00191.
+\bibitem{Kov} V. Kova\v{c},
+\href{https://arxiv.org/abs/2406.07218}{On eventually greedy best underapproximations by Egyptian fractions}, arXiv:2406.07218.
+\bibitem{FHY} J. M. Fraser, D. C. Howroyd and H. Yu,
+\href{https://arxiv.org/abs/1802.03324}{Dimension growth for iterated sumsets}, arXiv:1802.03324.
+\end{thebibliography}
+\end{document}
