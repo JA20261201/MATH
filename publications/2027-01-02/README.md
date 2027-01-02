@@ -132,6 +132,10 @@
 
 要求第二作用自由，群阶为 r 和 qr。固定 q 时，单个正向配对的最低秩渐近于 √(r/q)，但足够多份合做时每份只需一个单位。再要求第一作用约化为零，q=2 时单个就要 r/2。另给出有限长度模扩张的生成元最小化公式。
 
+**[多少个配对能共享单个配对的主要成本？ / How many restriction pairs can share the price of one?](groups/SharedCycles/SharedCycles.pdf)** · 6 页 · [TeX](groups/SharedCycles/SharedCycles.tex) · [复验说明](groups/SharedCycles/README.md) · [Lean 清单](groups/SharedCycles/manifest.json) · [系数模](groups/SharedCycles/coeff.py) · [整数拟合](groups/SharedCycles/fit.py)
+
+固定阶数比 q，令 u=√(r/q)。合做 g 份的最低秩与单份之比趋于 1，当且仅当 g=o(u)。在此范围内，所有最优系数模最终都绝对不可分解。另给出任意偶次余核的多重度下界。
+
 ## Lean 形式化 · Selected formal proofs
 
 **[第二十批：不变类的提升缺陷 / The range of restriction defects](verification/lean-20/README.md)** · [Lean](verification/lean-20/FixedRange.lean) · [有限复算](verification/lean-20/check.py) · [清单](verification/lean-20/manifest.json)

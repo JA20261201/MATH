@@ -10,6 +10,8 @@
 
 ### 已复核 · Checked
 
+- [共享循环与配对重数阈值 / Shared cycles and the multiplicity threshold](publications/2027-01-02/groups/SharedCycles/README.md)：用稳定格的初等因子和重叠窗口，证明合做与单份渐近同价的充要条件及全范围同阶界。附 49 项局部 Lean 目标和两套有限复算，未形式化实数逼近与绝对不可分解性证明。
+
 - [单个限制配对的代价 / The price of a single restriction pair](publications/2027-01-02/groups/FreePrices/README.md)：证明单个配对的平方根渐近律和同类配对合做的无界节省；约化为零时建立格判据、双旗最小化和一族精确成本。附 95 项局部 Lean 目标及两套有限复算，未形式化完整上同调与矩阵推导。
 
 - [配对限制余核何时达到维数下界？ / When do paired restriction defects attain their dimension bound?](publications/2027-01-02/groups/FreeSaturation/README.md)：禁止短块后，给出提升障碍公式、单向配对的达界半群、绝对不可分解实现和两倍阶的双层判据。附 79 项局部 Lean 目标及两套有限复算；绝对不可分解性等仍为书面证明。

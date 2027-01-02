@@ -1,0 +1,473 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[hmargin=26mm,vmargin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\HH}{\mathrm H}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\pos}[1]{[#1]_+}
+\title{How many restriction pairs can share\\ the price of one?}
+\author{}
+\date{January 2, 2027\\\small AI-generated research manuscript; independently AI-checked, not human peer-reviewed}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study the positive cokernel of restriction from a product of
+cyclic $p$-groups of orders $r$ and $qr$ to the first factor,
+with invariant target and coefficients free over the second.
+A single persistent forward pair has minimum free rank asymptotic
+to $u=\sqrt{r/q}$ at fixed $q>1$. We show that exactly $g$ such
+pairs have the same leading price if and only if $g=o(u)$.
+At all multiplicities the price has order $\max(u,g)$.
+The lower bound counts the elementary divisors of a stable lattice.
+For the upper bound, overlapping windows on one weighted cycle
+support many independent pairs. In the shared-price range every
+minimum realization is absolutely indecomposable.
+\end{abstract}
+
+\section{Multiplicity as a variable}
+
+Let $r\ge3$ and $q\ge2$ be powers of a common prime $p$,
+$s=qr$, $P=C_r$, $Q=C_s$, and $k$ any field of characteristic
+$p$. Consider finite-dimensional $k[P\times Q]$-modules $M$
+and the graded vector space
+\[
+ \mathcal D^j(M)=\coker\bigl(H^j(P\times Q,M)
+       \xrightarrow{\res} H^j(P,M)^Q\bigr),\qquad j\ge1 .
+\]
+The target consists of invariant classes, not necessarily classes
+with invariant representatives. We require $M$ to be free of
+rank $f$ over $R=kQ=k[t]/(t^s)$. The generators act by $1+N$ and
+$1+t$; equivalently $N$ is an $R$-linear matrix with $N^r=0$.
+Write $n=N\bmod t$ and $X=N^{r-1}$. There is no constraint that
+$n$ vanish.
+
+Right multiplication by the periodicity class of $H^*(P,k)$
+identifies repeated positive parities. The degree-one generator
+gives arrows $a:O\to E$, $b:E\to O$ on odd and even spaces.
+We use the following input from \cite[Theorem 2.1]{FS}.
+For a lift $D$ of $N$ over $A=k[[t]]$, write
+$K_0=(t^{-s}D^r)\bmod t$ and let $W_B$ be the reduction modulo $t$
+of the actual kernel of $B$ over $R$. Then
+\[
+ O\simeq(\ker n\cap K_0^{-1}(\im n^{r-1}))/W_N,\qquad
+ E\simeq(\ker n^{r-1}\cap K_0^{-1}(\im n))/W_X ,
+\]
+with arrows induced by $1$ and $n^{r-2}$ respectively.
+
+For positive $g$ define $c_g(r,q)$ to be the minimum $f$ giving
+\emph{exactly} $g$ persistent forward pairs: $a$ is an isomorphism
+of $g$-dimensional spaces and $b=0$. We suppress $k$; all estimates
+are uniform in this field. Put $u=\sqrt{r/q}$.
+
+\begin{theorem}\label{thm:main}
+For each fixed $q$ and all multiplicities,
+\[
+ c_g(r,q)=\Theta_q(\max\{u,g\}),\qquad
+ u\le c_g(r,q)\le u+O_q(u^{2/3}+g).
+\]
+Along any sequence $r\to\infty$ with $q$ fixed,
+\[
+ \frac{c_g(r,q)}{c_1(r,q)}\longrightarrow 1
+ \quad\Longleftrightarrow\quad g=o(u).
+\]
+In this regime every minimum realization is absolutely
+indecomposable for all sufficiently large $r$.
+\end{theorem}
+
+\paragraph{Why a joint construction is needed.}
+For example, $r=4096$, $q=2$ and $g=8$ admit rank $75$
+by Theorem~\ref{thm:window} with $m=57$, $\ell=72$.
+Indeed $W=10$, $\lambda=88$ and $d=115$.
+Eight separate realizations cost at least $8\cdot46=368$ by
+the single-pair bound. The number $75$ is an upper bound, not an
+optimality claim.
+
+\paragraph{Relation to other questions.}
+For restriction obstructions in degree two see \cite{HL}.
+The cost in \cite{MC} permits extra short blocks for the second
+action, which are forbidden here. Even in the free setting,
+the equality problem $c_g=g$ in \cite{FS} and the single-pair
+asymptotic in \cite{FP} leave a range between them.
+We use the same stable lattice as \cite{FP} but count surviving
+rows rather than asking whether a power vanishes. We also replace
+a single incoming path by specially spaced inputs and a common
+high-weight region. The integer selection step concerns nearby
+products, a theme of the almost-square literature \cite{Chan};
+we include a proof of the particular one-sided and spacing
+conditions needed here. We make no claim of priority.
+
+\section{A multiplicity obstruction from a stable lattice}
+
+\begin{theorem}\label{thm:lower}
+For any $Q$-free coefficient of rank $f$ with $\dim_k E=g>0$,
+\[
+ r\le q f(f-g+1).
+\]
+In particular
+\[
+ c_g(r,q)\ \ge\ \frac{g-1+\sqrt{(g-1)^2+4u^2}}{2}.
+\]
+\end{theorem}
+
+\begin{proof}
+We retain the stable lattice used for the single-defect obstruction
+in \cite[Theorem 2.1]{FP}, but keep track of its elementary divisors.
+Lift $N$ to $D$ over $A=k[[t]]$, put $K=t^{-s}D^r$ and
+$K_0=K\bmod t$. Split off the part where $K_0$ is invertible:
+the projection onto this part modulo $t$ is a polynomial in $K_0$
+by primary decomposition. Lifting the polynomial gives a matrix $Z$
+commuting with $D$. The powers $Z^{p^j}$ converge to an idempotent,
+since $Z^p-Z$ and $Z^2-Z$ are divisible by $t$ and taking $p^j$-th
+powers multiplies the precision by $p^j$. This splits the lattice into
+free $D$-stable summands. On the invertible part,
+$K_0^{-1}(\im n)=\im n$ by commutation; this contributes nothing
+to $E$ by \cite[Theorem 2.1]{FS}, since $\im n\subseteq W_{N^{r-1}}$.
+
+On the remaining summand of rank $l>0$, keep the same matrix notation.
+Set $\Lambda=A^l$, $S=t^{-q}D$, and
+\[
+ \Lambda_* = \sum_{i=0}^{r-1} S^i\Lambda.
+\]
+This lattice is $S$-stable since $S^r=K$ preserves $\Lambda$.
+As $K^l\Lambda\subseteq t\Lambda$, commutation gives
+$S^{rl}\Lambda_*\subseteq t\Lambda_*$. Thus $S$ is nilpotent
+modulo $t$ on $\Lambda_*$, so $S^l\Lambda_*\subseteq t\Lambda_*$.
+
+Choose a basis $e_i$ of $\Lambda_*$ with
+$\Lambda=\bigoplus_{i=1}^l A t^{a_i}e_i$,
+$0\le a_1\le\cdots\le a_l$. The reduction of $\Lambda$ in
+$\Lambda_*/t\Lambda_*$ generates that space under $S$, so $a_1=0$.
+Writing $S=(s_{ij})$ in the $e_i$ basis, the entries of $D$ in
+the $t^{a_i}e_i$ basis are
+\[
+ t^{q+a_j-a_i}s_{ij}\in A .
+\]
+Consequently $S\bmod t$ on $\Lambda_*$ can increase weight by at
+most $q$. A gap $a_{i+1}-a_i>q$ would give a proper invariant
+initial span containing the image of $\Lambda$, which is impossible.
+Thus every gap is at most $q$.
+
+Put $b=\lfloor(r-1)/l\rfloor$ and $h=b-q+1=\lceil r/l\rceil-q$.
+Since $S^{r-1}\Lambda_*\subseteq t^b\Lambda_*$, entry $(i,j)$
+of $D^{r-1}$ on $\Lambda$ has valuation at least
+\[
+ q(r-1)+b+a_j-a_i=s-1+h+a_j-a_i.
+\]
+In particular $X=N^{r-1}$ has zero rows wherever $a_i<h$.
+By \cite[Theorem 2.1]{FS}, $E$ embeds in
+$(\Lambda/t\Lambda)/W_X$, which is isomorphic to
+$\im X/t\im X$ by the first isomorphism theorem.
+If $X$ has only $d$ nonzero rows, its image is a submodule of
+$R^d$, generated by at most $d$ elements by Smith form.
+Hence $g\le l$ and at least $g$ weights are $\ge h$. This gives
+\[
+ \lceil r/l\rceil-q=h\le a_{l-g+1}\le q(l-g).
+\]
+Now $l\le f$ yields the assertion.
+\end{proof}
+
+\begin{proposition}\label{prop:forward-lattice}
+If the forward arrow has rank $g>0$ and
+$H=\lceil r/f\rceil-q>0$, then
+\[
+ H+\min\{g,\lceil(H+1)/q\rceil\}\le q(f-g).
+\]
+Thus for forward pairs equality in $r\le qf(f-g+1)$ is
+impossible when $f>g$. If $H\ge q(g-1)$ and $H>0$, then
+$r\le f\bigl(q(f-g+1)-g\bigr)$.
+\end{proposition}
+
+\begin{proof}
+Use the preceding proof with $g$ now a lower bound for $\dim_k E$,
+so $h\ge H>0$. Call a gap short if $a_{i+1}-a_i<q$.
+Let $j$ be the number of weights $\le a_l-h$; then $j<l$.
+The valuation estimate shows that $X$ kills all basis vectors
+of index $>j$. By \cite[Theorem 2.1]{FS}, the forward map is
+induced by the identity on representatives in $\ker n$, with
+target taken modulo $W_X$. Thus the projection of $\ker n$
+onto its first $j$ coordinates has dimension at least $g$.
+
+For each gap of size $q$ at index $i\le j$, some unit entry of
+$S$ must cross the cut from the first $i$ columns to the last
+$l-i$ rows, by the same generation argument as above. Its column
+has weight $a_i$ and its row weight $a_{i+1}$.
+It therefore gives a nonzero entry of $n$ in this row, in which
+every column of weight $>a_i$ vanishes by the displayed formula
+for $D$. These rows impose independent equations on the first
+$j$ coordinates: their last nonzero weight groups are distinct.
+Hence at least $g$ of the first $j$ gaps are short.
+
+Let $e$ count short gaps among the first $l-g$ gaps.
+Then $h\le a_{l-g+1}\le q(l-g)-e$.
+If $e<g$, the index $i$ of the $g$-th short gap satisfies
+$l-e\le i\le j$, so
+\[
+ h\le a_l-a_i\le q(l-i)-1\le qe-1.
+\]
+In either case $e\ge\min\{g,\lceil(h+1)/q\rceil\}$.
+Replacing $h$ by $H$ and $l$ by $f$ proves the result.
+\end{proof}
+
+\section{Sharing a cycle among several pairs}
+
+\begin{theorem}\label{thm:window}
+Let $\ell,m,g$ be positive integers and put
+\[
+ W=\ell m-r+2,\qquad d=qm+1,\qquad
+ \lambda=\ell d-s=\ell+q(W-2).
+\]
+Suppose that
+\[
+ W\ge g+2,\qquad m\ge4W+2g,\qquad
+ \lambda\ge2g+2,\qquad 0\le d-\lambda-2g\le\lambda .
+\]
+Then there is a realization of exactly $g$ persistent forward pairs
+and nothing else, of rank $m+2g+1$ if $d=\lambda+2g$ and
+$m+2g+2$ otherwise. In particular $c_g(r,q)\le m+2g+2$.
+\end{theorem}
+
+\begin{proof}
+\emph{The weights.}
+Number the edges of an oriented $m$-cycle by their sources, modulo $m$.
+Give weight $2$ to the two packs
+\[
+ [0,g-1],\qquad [W-1,W+g-2],
+\]
+and call the edges in the second pack active. Give edge $g$ weight
+$H=\lambda-2g$ and edge $2W+g$ weight $J=d-\lambda-2g$.
+All remaining weights are zero. These positions are disjoint since
+$g<W-1$ and $2W+g<m$. The weights $w_i$ sum to $4g+H+J=d$.
+
+A window is a consecutive string of edges, including both endpoints.
+For length $W$ the weight is $\lambda+2$ if the last edge is active
+and at most $\lambda$ otherwise. Indeed, the residual position $2W+g$
+is separated from the cluster $[0,W+g-2]$ by index distances
+$W+2$ and $m-2W-g\ge 2W+g$ on its two sides, so a window meeting it
+weighs only $J\le\lambda$. A window meeting the cluster can be lifted
+to $[j,j+W-1]$ meeting that cluster and no other translate.
+For $j<0$ it misses the second pack; for $j\ge g$ it misses the first.
+Either way its weight is at most $H+2g=\lambda$.
+For $0\le j<g$ it includes edge $g$, along with $g-j$ edges of the
+first pack and $j+1$ of the second. Thus it weighs $\lambda+2$,
+and its first and last edges both weigh $2$.
+Every window of length $W-1$ therefore weighs at most $\lambda$:
+extend it on the right, then remove the last edge.
+
+\emph{The lift.}
+Write $I=\{i:w_i>0\}$ and let $B\subset I$ denote the active indices.
+On the free $A=k[[t]]$-module with basis $e_i$ for all cycle indices
+and $y_i$ for $i\in I$, set
+\[
+ De_i=t^{w_i}e_{i+1},\qquad Dy_i=t^{h_i}e_{i+1},
+ \qquad h_i=\begin{cases}1&i\in B,\\0&i\in I\setminus B.\end{cases}
+\]
+The rank is $m+|I|$ as claimed, since $H\ge2$.
+A full $\ell$ turns costs $\ell d=s+\lambda$ in the exponent of $t$.
+Starting at $e_i$, the $r-1=\ell m-(W-1)$ steps omit a final
+window of length $W-1$, so $D^{r-1}e_i$ is divisible by $t^s$.
+Starting at $y_i$, the initial step to $e_{i+1}$ leaves exactly
+$r-2=\ell m-W$ cycle steps. The omitted final window now ends
+at $i$ and starts at $i+1-W$. Consequently
+\[
+ D^{r-1}y_i=t^{h_i+s+\lambda-\sum_{j=i+1-W}^{i}w_j}e_{i+1-W}.
+\]
+For $i\notin B$ this is divisible by $t^s$; for $i\in B$ the exponent
+is $s-1$ and the next edge weighs $2$, so $D^r y_i$ is divisible
+by $t^{s+1}$. In particular $N=D\bmod t^s$ satisfies $N^r=0$ on
+$M=R^{m+|I|}$, and $K_0=(t^{-s}D^r)\bmod t$ kills all active $y_i$.
+
+\emph{Actual kernels and defects.}
+On $V=M/tM$ use the same symbols for reduced basis vectors.
+Set $n=N\bmod t$, $X=N^{r-1}$, and let $W_N,W_X$ be the images in
+$V$ of the respective kernels on $M$. The only nonzero columns of
+$X$ come from the active $y_i$, with distinct targets and coefficient
+$t^{s-1}$. Thus $n^{r-1}=0$, and $W_X$ is spanned by all basis
+vectors except the active $y_i$, since their coefficients in any
+kernel vector must lie in $tR$. The nonzero columns of $n$ also
+have distinct targets: each zero-weight edge contributes $e_i$ as
+source and each inactive positive edge contributes $y_i$.
+Hence, writing $Y=\langle y_i:i\in B\rangle_k$, we have
+\[
+ \ker n=\langle e_i:i\in I\rangle_k\oplus Y,\qquad
+ W_N=\langle e_i:i\in I\rangle_k .
+\]
+Indeed $W_N\subseteq\ker n\cap W_X$, and each indicated $e_i$ lifts
+to $e_i-t^{w_i-h_i}y_i\in\ker N$ since $w_i>h_i$.
+
+By \cite[Theorem 2.1]{FS} the positive defects repeat with
+\[
+ O=(\ker n\cap K_0^{-1}(\im n^{r-1}))/W_N,\qquad
+ E=(\ker n^{r-1}\cap K_0^{-1}(\im n))/W_X .
+\]
+Both numerators contain $Y$, which already maps isomorphically
+onto $\ker n/W_N$ and $V/W_X$, respectively. In these coordinates
+the forward arrow is the identity and the backward arrow, induced
+by $n^{r-2}$, vanishes since $r\ge3$ and $nY=0$. This gives exactly
+the asserted $g$ pairs.
+\end{proof}
+
+\section{Fitting the window by a rational tangent}
+
+We need both a small excess $\ell m-r$ and enough room between
+$\ell$ and $qm$. Rounding $m$ at the square root and then rounding
+$\ell$ independently does not secure these two conditions.
+
+\begin{lemma}\label{lem:fit}
+Take positive integers $q\ge2$, $r\ge3$, $g\ge1$ and $B\ge100$,
+not requiring prime powers for this lemma. Suppose
+\[
+ u=\sqrt{r/q}\ \ge\ 10^6 q^3 B^3,\qquad u\ge100qBg .
+\]
+There is an integer $m$ with $u\le m\le u+2u/B$ such that
+$\ell=\lceil r/m\rceil$ satisfies all numerical hypotheses
+of Theorem~\ref{thm:window}.
+\end{lemma}
+\begin{proof}
+Write $\beta=q-1/B$ and $M_*=\sqrt{r/\beta}$. For $x\ge M_*$
+there is an exact expansion
+\[
+ \frac r x+qx=2\beta M_*+\frac{x}{B}+F(x),\qquad
+ F(x)=\beta\,\frac{(x-M_*)^2}{x}.
+\]
+The linear term lets us select a residue, after which the
+increasing remainder tunes the approximation from one side.
+Among the $B$ integers in $[M_*,M_*+B)$ choose $m_0$ so that
+$2\beta M_*+m_0/B$ is below an integer by some
+$\Delta\in[1/B,2/B]$. This is possible by equal spacing modulo one.
+The same gap to an integer works for the linear part at all
+$m_0+iB$.
+
+Take the first such point $m$ with $i\ge0$ where
+$F(m)\ge\Delta-1/(4qB)$. It exists since $F$ is unbounded,
+and is not the starting point since $F(m_0)\le qB^2/u$.
+For the preceding point $y=m-B$ we have $F(y)<2/B$, hence
+\[
+ \frac{y-M_*}{y}\le\sqrt{\frac{2}{B\beta u}}
+ \le\frac{2}{\sqrt{Bqu}} .
+\]
+As $F'(x)=\beta(1-M_*^2/x^2)$, this gives
+\[
+ 0\le F(m)-F(y)
+ \le 2qB\left(\frac{2}{\sqrt{Bqu}}+\frac Bu\right)
+ <\frac{1}{8qB}.
+\]
+Thus $r/m+qm$ is below an integer by
+$\Delta-F(m)\in[1/(8qB),1/(4qB)]$. With $z=\ell m-r$ this says
+\[
+ \frac{m}{8qB}\le z\le\frac{m}{4qB}.
+\]
+Also $(m-M_*)/m\le 2/\sqrt{Bqu}+B/u\le1/(2qB)$.
+Using $M_*\le u(1+1/(qB))$ gives $m\le u+2u/B$.
+From $qm-r/m=m/B+\beta(m-M_*)(1+M_*/m)$ we get
+\[
+ m/B-1\le qm-\ell\le 2m/B+1.
+\]
+
+For clarity, even the weaker upper bound $z\le m/(2qB)$
+suffices now. Since $m\ge100qBg$, the width $W=z+2$ satisfies
+$W\ge g+2$ and $4W+2g\le m$. Also
+$\lambda=\ell+qz\ge qm-2m/B-1\ge m\ge 2g+2$.
+The residual weight satisfies
+\[
+ 0<m/(2B)-2g\le qm+1-\ell-qz-2g
+ \le 2m/B+2\le\lambda.
+\]
+This verifies all the requirements.
+\end{proof}
+
+\section{The threshold and absolute indecomposability}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For $u$ sufficiently large in terms of $q$ and
+$1\le g\le u/(10000q)$, take
+\[
+ B=\left\lfloor
+      \min\left\{\frac{u^{1/3}}{100q},\,\frac{u}{100qg}\right\}
+   \right\rfloor .
+\]
+Then $B\ge100$. Lemma~\ref{lem:fit} and
+Theorem~\ref{thm:window} give
+\[
+ c_g(r,q)\le u+2u/B+2g+2
+          \le u+O_q(u^{2/3}+g).
+\]
+For larger $g$ split the desired copies into batches of at most
+$\lfloor u/(10000q)\rfloor$, filling each batch except possibly
+the last. There are $O_q(g/u)$ batches, each costing $O_q(u)$.
+Direct sums preserve freeness and add graded defects.
+Bounded $u$ at fixed $q$ can be absorbed using $g$ separate
+realizations of cost at most $2\lceil u\rceil$ each
+\cite[Theorem 3.1]{FP}.
+
+By Theorem~\ref{thm:lower}, $c_g\ge\max(u,g)$ and even
+$c_g\ge u+(g-1)/2$. Thus $c_g/u\to1$ exactly when $g=o(u)$.
+Since $c_1/u\to1$, the ratio assertion follows.
+
+Finally, over any field, a minimum realization with $f<2u$
+must be indecomposable. Indeed every nonzero summand is free of
+positive rank over the local ring $R$. Its defect is a direct
+summand of the prescribed pairs, hence again a sum of pairs,
+possibly zero, since $a$ restricts to an isomorphism on each
+summand and $b=0$. A zero defect summand could be discarded,
+and two positive ones would cost at least $2u$.
+
+We need not assume that the minimum price is invariant under
+field extension. Let $I$ be the kernel of the action of
+$\operatorname{End}_{k[P\times Q]}(M)$ on $E$. It is a nilpotent
+ideal. Indeed each of its elements is a nonunit since $E\ne0$,
+and thus nilpotent by the stable kernel and image splitting of
+an endomorphism of an indecomposable finite-dimensional module.
+If the powers stabilize at a nonzero ideal $J=IJ$, take a
+minimal finite list generating $J$ as a left ideal. Express the
+first generator in terms of the list with coefficients in $I$.
+Moving its own term to the left gives a unit coefficient, an
+impossibility by minimality. So some power is zero.
+
+Endomorphisms here are solutions of linear commutation equations.
+Both their algebra and the action on $E$ commute with scalar
+extension, since the finite-degree cochains, restriction,
+invariants and cokernels all do. Consequently the kernel after
+extension is the extended nilpotent ideal. A projection onto a
+nonzero summand with zero even defect would be a nonzero idempotent
+in that kernel. Two summands with positive even defects are still
+excluded by $f<2u$. This proves absolute indecomposability whenever
+a minimum realization has $f<2u$, in particular eventually if
+$g=o(u)$.
+\end{proof}
+
+\paragraph{Limits.}
+We do not determine the exact limiting profile at positive
+$g/u$, nor the general minimum for finite parameters.
+The exponents in the error estimate and the numerical constants
+in the fitting lemma are not asserted to be optimal.
+The Lean material verifies discrete parts of the lattice bound,
+window and path calculations, and the final integer fit.
+It does not formalize the entire lattice or cohomology argument,
+real approximation, or absolute indecomposability.
+The accompanying finite checks are not proofs of the asymptotic
+statements.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{FS} \href{https://github.com/JA20261201/MATH/tree/bec8d15f80cef9ccf0bbb4a5555f4e524b1e2d0a/publications/2027-01-02/groups/FreeSaturation}{When do paired restriction defects attain their dimension bound?}, companion research manuscript, January 2, 2027.
+\bibitem{FP} \href{https://github.com/JA20261201/MATH/tree/681b3c69f9bb82424526e5137642c779f01d9f3a/publications/2027-01-02/groups/FreePrices}{The price of a single restriction pair: square-root growth and a lattice formula}, companion research manuscript, January 2, 2027.
+\bibitem{MC} \href{https://github.com/JA20261201/MATH/tree/a1717bf162f3360fa4599a4d488d8fe9f5ee4b22/publications/2027-01-02/groups/MixedCost}{The cost of multiplication in restriction defects: compression and unbounded savings}, companion research manuscript, January 2, 2027.
+\bibitem{HL} M. Hartl and S. Leroy,
+\href{https://arxiv.org/abs/0707.0291}{On the second cohomology of semidirect products}, arXiv:0707.0291.
+\bibitem{Chan} T. H. Chan, \href{https://arxiv.org/abs/math/0502199}{Finding Almost Squares}, arXiv:math/0502199.
+\end{thebibliography}
+\end{document}
