@@ -63,15 +63,15 @@
 
 ## 群上同调 · Group cohomology
 
-**[固定循环作用下的一阶限制缺陷 / Restriction in degree one with a fixed cyclic action](groups/FixedAction/FixedAction.pdf)** · 4 页 · [TeX](groups/FixedAction/FixedAction.tex) · [说明与命令](groups/FixedAction/README.md) · [Lean](groups/FixedAction/Chains.lean) · [有限复算](groups/FixedAction/check_defect.py)
+**[固定循环作用下的一阶限制缺陷 / Restriction in degree one with a fixed cyclic action](groups/FixedAction/FixedAction.pdf)** · 4 页 · [TeX](groups/FixedAction/FixedAction.tex) · [说明与命令](groups/FixedAction/README.md) · [Lean](groups/FixedAction/Chains.lean) · [有限复算](groups/FixedAction/check_defect.py) · [Hexagon 2701.01340v1](https://hexagonmath.org/2701.01340v1)
 
 固定第二因子的模作用，确定两个循环 p 群直积中不能提升的不变类的独立维数范围，并刻画满维取等情形。
 
-**[用一个上同调次数恢复 Klein 四元群的模 / One-degree recovery of stable Klein modules](groups/RestrictionProfiles/RestrictionProfiles.pdf)** · 6 页 · [TeX](groups/RestrictionProfiles/RestrictionProfiles.tex) · [说明与复验](groups/RestrictionProfiles/README.md) · [Lean 清单](groups/RestrictionProfiles/manifest.json) · [截断环](groups/RestrictionProfiles/check_jets.py) · [实际子群](groups/RestrictionProfiles/check_profile.py)
+**[用一个上同调次数恢复 Klein 四元群的模 / One-degree recovery of stable Klein modules](groups/RestrictionProfiles/RestrictionProfiles.pdf)** · 6 页 · [TeX](groups/RestrictionProfiles/RestrictionProfiles.tex) · [说明与复验](groups/RestrictionProfiles/README.md) · [Lean 清单](groups/RestrictionProfiles/manifest.json) · [截断环](groups/RestrictionProfiles/check_jets.py) · [实际子群](groups/RestrictionProfiles/check_profile.py) · [Hexagon 2701.01335v1](https://hexagonmath.org/2701.01335v1)
 
 特征 2、模维数不超过 n 时，在次数 2n 用截断环上的代数限制恢复全部非投射块。任意正次数的两点联合检验还给出恰好不可区分的部分。
 
-**[有限限制检验的盲点与共享系数 / Monodromy on a triangle and shared scalars](groups/TriangleMonodromy/TriangleMonodromy.pdf)** · 6 页 · [TeX](groups/TriangleMonodromy/TriangleMonodromy.tex) · [复验说明](groups/TriangleMonodromy/README.md) · [Lean 清单](groups/TriangleMonodromy/manifest.json) · [共享系数复算](groups/TriangleMonodromy/check_repair.py)
+**[有限限制检验的盲点与共享系数 / Monodromy on a triangle and shared scalars](groups/TriangleMonodromy/TriangleMonodromy.pdf)** · 6 页 · [TeX](groups/TriangleMonodromy/TriangleMonodromy.tex) · [复验说明](groups/TriangleMonodromy/README.md) · [Lean 清单](groups/TriangleMonodromy/manifest.json) · [共享系数复算](groups/TriangleMonodromy/check_repair.py) · [Hexagon 2701.01336v1](https://hexagonmath.org/2701.01336v1)
 
 在特征 2 的初等阿贝尔 2 群中，秩从二升到三后，所有正次数的原域限制余核维数也不足以辨认稳定类型。在构造的三角形模族里，让三组测量共用截断环上的系数，可恢复矩阵相似类。
 
