@@ -1,0 +1,787 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[hmargin=26mm,vmargin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\HH}{\mathrm H}
+\newcommand{\TT}{\widehat{\mathrm H}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\C}{\mathcal C}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\soc}{\operatorname{soc}}
+\newcommand{\Nat}{\operatorname{Nat}}
+\newcommand{\Ann}{\operatorname{ann}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\st}{\sigma}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\ch}{\operatorname{char}}
+\title{The integer prime in connected sums:\\
+sharp bounds for high Gorenstein factors}
+\author{}
+\date{January 2, 2027\\\small AI-generated mathematical manuscript; independently AI-checked, not human peer-reviewed}
+\begin{document}
+\maketitle
+\begin{abstract}
+A connected sum of Artin Gorenstein local rings can remember
+the squares of its factors without remembering the factors.
+For prime residue field we bound the number of different lists of
+indecomposable factors when one decomposition has all socle degrees
+at least three. The bound is sharp for every prime, every positive
+number of factors in which the integer prime survives in the
+tangent space, and all prescribed tangent dimensions of the remaining
+factors. We obtain it by classifying orthogonal splittings under
+automorphisms given by shears fixing the integer prime. We also give
+a criterion for lifting a specified isomorphism before gluing the
+socles. When the prime has zero tangent class, the separate lifts
+of the prime can obstruct even the identity map.
+\end{abstract}
+
+\section{What the sum remembers}
+Use commutative Artin local rings with residue field $k=\mathbb F_p$.
+A connected sum of Gorenstein inputs is their fibre product over
+$k$ modulo the differences of chosen socle generators
+\cite{AAM,ACLY}. The resulting ring $Q$ is local Gorenstein:
+its radical is the sum of the input radicals, multiplying across
+distinct inputs by zero, and its socle is the one common line.
+The length is the sum of the lengths minus twice the number of
+gluings. All listed factors have Loewy length (highest nonzero
+radical power) at least two. We call a factor \emph{high} if this
+length is at least three. For indecomposability we use
+\cite[Definition 3.2]{ACLY}: in every binary presentation with
+nonfield inputs the output must be isomorphic to one input.
+This tests even inputs of length two, whose Loewy length is one.
+
+Suppose $Q$ has a decomposition into indecomposable high factors.
+In a factor with radical $I_i$ consider the integer $p$ in $I_i/I_i^2$.
+Call the factor active if this class is nonzero. Write $a$ for the
+number of active factors and $e_0$ for the sum of the tangent
+dimensions of the others. The following conclusions concern
+decompositions into indecomposables, counted up to reordering.
+\begin{itemize}
+\item The number and tangent dimensions of the factors are fixed,
+as is their active set under an intrinsic matching. No quadratic
+factor can appear. If $a=0$, the unital list is unique.
+\item If $a>0$, there are at most $p^{e_0}$ lists for $p=2$ and
+$p^{e_0+a-1}$ for odd $p$. This even bounds lists marked using a
+fixed generator of the output socle. Both bounds are attained for
+unmarked lists with the active factors of tangent dimension two.
+For instance two active factors and one inactive factor of tangent
+dimension three can yield $81$ different lists over $\mathbb F_3$.
+\item Lifting a specified isomorphism to the fibre products is
+different from finding one that lifts. Theorem~\ref{thm:lift}
+separates the two tests, allowing quadratic inputs as well.
+\end{itemize}
+
+\paragraph{Relation to existing work.}
+We address Questions 5.2 and 5.9 of \cite{ACLY} in this category;
+numbering refers to arXiv v2. Their Theorems 5.7 and 5.8 give
+positive results under lifting or grading hypotheses. Matching
+by projections and equality of embedded squares have explicit
+field precedents in Bordemann \cite[Theorems 2.1 and 4.3]{B}.
+The module argument below adapts this mechanism; we do not claim
+it as a new decomposition principle. For decompositions of finite
+$\mathbb Z$-algebras through multiplication and the annihilator
+quotient see \cite{KMW}; the zero-intersection hypothesis of their
+Proposition 6.8 differs from our high case, where the annihilator
+of the radical modulo socle lies in its square.
+The companion manuscript \cite{CF} treats a fixed coefficient field
+and gives mixed-characteristic counterexamples, including a
+redistribution construction. Here the issue is to control
+\emph{all} changes of the integer prime under orthogonal graphs,
+and to realize the resulting bound. Our results do not classify
+all decompositions in the presence of quadratic inputs or over
+arbitrary residue fields. We make no priority claim.
+
+\section{From radical summands to orthogonal graphs}
+
+Let $Q$ be a commutative Artin Gorenstein local ring with residue
+field $k=\mathbb F_p$, maximal ideal $\mathfrak m$ and socle $S$.
+Fix $S\simeq k$ by choosing a generator. Throughout this section
+$\mathfrak m^2\ne0$, so $S\subseteq\mathfrak m^2$ since every
+nonzero ideal contains $S$. Put
+\[
+ M=\mathfrak m/S,\qquad D=\mathfrak m M=M^2,\qquad
+ A=\operatorname{soc}_Q M,\qquad T=M/D.
+\]
+We do not regard $M$ as a $k$-space. Multiplication on lifts defines
+a $Q$-bilinear pairing $M\times M\to Q$. Orthogonality means zero
+for this pairing, not merely zero in $M$. An orthogonal splitting is
+an internal direct sum of nonzero pairwise orthogonal $Q$-submodules.
+
+\begin{lemma}\label{lem:unitalize}
+Given an orthogonal splitting $M=\bigoplus_i M_i$, let $I_i$ be the
+inverse image of $M_i$ in $\mathfrak m$. Choose $g_i\in I_i$ lifting
+the $M_i$-component of $p+S$, with $\sum_i g_i=p$. Then $Q$ is the
+connected sum of the rings
+\[
+ R(I_i,g_i)=(\mathbb Z\oplus I_i)/\mathbb Z(p,-g_i),
+\]
+where the numerator is the unitalization of the nonunital ring $I_i$.
+Each input has socle $S$ and Loewy length at least two.
+Conversely, connected sums with all inputs of Loewy length at least
+two arise this way. If one of the rings $R(I_i,g_i)$ is indecomposable
+in the sense of \cite[Definition 3.2]{ACLY}, then all its replacements
+$R(I_i,g_i+s)$, $s\in S$, are isomorphic to it as unital rings.
+\end{lemma}
+\begin{proof}
+The lifts can be adjusted in $S$ to have the required sum.
+Since $I_i I_j=0$ for $i\ne j$, one has $g_i z=pz$ for $z\in I_i$;
+thus the displayed cyclic subgroup is an ideal. The quotient contains
+$I_i$ injectively as a nilpotent ideal of index $p$ and hence as its
+maximal ideal. The elements of $I_i$ killing $I_i$ kill all of
+$\mathfrak m$, so this annihilator in $I_i$ is $S$. Since $M_i\ne0$,
+$I_i^2\ne0$. This proves the assertions on the inputs.
+
+Before gluing, the fibre product is generated additively by its common
+unit and $\bigoplus_i I_i$, with the sole additional relation that
+$p$ times the unit equals $(g_i)_i$: reduce modulo the radical to
+check this. Sending the unit to $1$ and the tuple of radical elements
+to its sum is a surjective homomorphism to $Q$; its kernel is precisely
+the tuples from $\bigoplus_i S$ summing to zero. This is the desired
+socle identification. Conversely the radical of each input embeds,
+and modulo the common socle these radicals give the asserted splitting.
+Taking $g_i$ to be the image of $p$ from that input recovers its ring:
+the residue field is prime and reduction modulo the radical again
+gives exactly the displayed relation.
+
+Finally if $s\ne0$, glue $R(I_i,g_i+s)$ to $\mathbb Z/p^2$,
+identifying the latter's $p$ with $-s$. The radical becomes $I_i$
+and the integer $p$ becomes $g_i$, giving $R(I_i,g_i)$. Since the
+length-two input cannot be this output, indecomposability forces the
+other input to be isomorphic to it. No preservation of a chosen socle
+generator by that isomorphism is asserted.
+\end{proof}
+
+Multiplication identifies $A=T^*$ via $A\times T\to S$: a lift from
+$A$ kills $\mathfrak m^2$, and the left kernel is zero by definition
+of $S$. For the dimension count,
+$A=(0:_Q\mathfrak m^2)/S$ and
+$\ell(0:_Q\mathfrak m^2)=\ell(Q/\mathfrak m^2)$.
+Indeed, in this finite ring choose an additive character nontrivial
+on $S$ by extending a character of $S$ to $Q$ (adjoining one generator
+at a time and taking roots in the circle group). Applied to products,
+it gives a perfect pairing of finite additive groups, since no nonzero
+ideal lies in its kernel. Orthogonality to an ideal for this character
+is precisely annihilation of that ideal, proving the length assertion
+by counting characters, as each composition factor has size $p$.
+
+\begin{lemma}\label{lem:indecomp}
+If $Q$ is indecomposable as a connected sum and high
+($\mathfrak m^3\ne0$), then $A\subseteq D$ and $M$ is
+indecomposable as a $Q$-module.
+\end{lemma}
+\begin{proof}
+On $A$ the restricted symmetric pairing has radical $A\cap D$ by
+the perfect pairing above. If $A\not\subseteq D$, choose a vector
+space complement $H$ to $A\cap D$ in $A$. It is nonsingular and
+$M=H\oplus H^\perp$: pair each element of $M$ against $H$ and
+subtract its unique matching element of $H$. Here $D\subseteq H^\perp$
+is nonzero since $\mathfrak m^3\ne0$. Lemma~\ref{lem:unitalize}
+would split $Q$ nontrivially (both inputs have length at least three,
+and the length of their sum is the sum of lengths minus two).
+
+Now suppose $M=X\oplus Y$ as modules with both summands nonzero.
+Their products lie in $S$ because they vanish modulo $S$, and
+the cross-pairing descends to $X/\mathfrak m X$ and $Y/\mathfrak m Y$.
+Since $A\subseteq D$, we have
+$\operatorname{soc}_Q Y\subseteq\mathfrak m Y$, and similarly for
+$X$. Thus the perfect pairing of $A$ and $T$ is block diagonal,
+identifying $\operatorname{soc}_Q Y$ with $(Y/\mathfrak m Y)^*$.
+The negative cross-pairing therefore defines a $Q$-linear map
+$X\to\operatorname{soc}_Q Y$. Its graph and $Y$ are orthogonal
+complements, again a contradiction.
+\end{proof}
+
+\begin{theorem}\label{thm:graphs}
+Suppose $Q$ is a connected sum of indecomposable high factors with
+associated splitting $M=\bigoplus_{i=1}^r M_i$. Write
+$D_i=\mathfrak m M_i$, $A_i=\operatorname{soc}_Q M_i$ and
+$T_i=M_i/D_i$. Then $A_i\subseteq D_i$ and $A_i=T_i^*$ via products.
+Every other decomposition into indecomposables of Loewy length at
+least two is all high. Its summands in $M$ match uniquely after
+permutation by equality of the embedded $D_i$. They have the form
+\[
+ N_i=\left\{u+\sum_{j\ne i}F_{ji}\bar u : u\in M_i\right\},
+ \qquad F_{ji}:T_i\longrightarrow A_j,\qquad
+ F_{ij}=-F_{ji}^{\mathsf t},
+\]
+where $\bar u$ denotes the class in $T_i$. Conversely every such
+family of linear maps gives an orthogonal splitting with these
+embedded $D_i$. This converse concerns the splitting, not
+indecomposability with respect to length-two inputs.
+\end{theorem}
+\begin{proof}
+On each $M_i$ the operators from $Q$ are exactly those from its
+factor: integers and multiplication by the corresponding radical,
+since other radicals kill it. Thus Lemma~\ref{lem:indecomp} applies
+to each factor, giving the assertions on $A_i$ and module
+indecomposability. In particular $A\subseteq D$, which excludes any
+nonzero simple direct summand, hence also any quadratic factor
+(its summand would be killed by $\mathfrak m$). The same reasoning
+now gives indecomposable modules in the second splitting.
+
+Let $P_i$ and $E_j$ be the two families of projection endomorphisms.
+Any two $Q$-endomorphisms $f,g$ of $M$ commute on $D$: in the
+nonunital ring $M$ one has
+$f(xy)=xf(y)=f(x)y$, whence $fg(xy)=f(x)g(y)=gf(xy)$.
+Thus $P_i E_j P_i$ on $D_i$ is an idempotent with image
+$D_i\cap E_jD$. On $M_i$ this endomorphism is invertible or
+nilpotent: for a sufficiently high power its kernel and image
+stabilize and split the finite length module. Its restriction to
+$D_i$ is consequently the identity or zero. Since $D_i\ne0$ and
+the restricted idempotents sum to one and are pairwise orthogonal,
+exactly one is the identity. Interchanging the two families proves
+a bijection with $D_i=E_iD$ after relabelling.
+
+For $v\in N_i=E_iM$, the component $P_jv$ with $j\ne i$ is killed
+by $\mathfrak m$ since $\mathfrak m v\subseteq D_i$. Thus it lies
+in $A_j\subseteq D_j$. The projection $P_i:N_i\to M_i$ is injective
+since $N_i\cap D=D_i$; it is surjective because the $N_j$ sum to
+$M$ and the other projections into $M_i$ land in $D_i\subseteq N_i$.
+The off-diagonal components vanish on $D_i$, giving the stated
+graphs. Products of two lifts from $A$ vanish since $A\subseteq D$.
+Consequently the mixed products for two different graphs are exactly
+the sum of the two transposed pairings, proving the skew condition.
+Conversely the total off-diagonal map $F:M\to A$ kills $D$,
+so $1+F$ is a module automorphism with inverse $1-F$. The same
+product calculation proves orthogonality, and $1+F$ fixes $D$
+pointwise.
+\end{proof}
+
+\section{How many unital lists can lie over the same sum?}
+\label{sec:flux}
+Fix the reference splitting and the matching of Theorem~\ref{thm:graphs}. Identify $S$ with
+$k=\mathbb F_p$ by one choice of generator, so $A_i=T_i^*$.
+Use the convention that the graph label $F:T\to A$ has
+$F_{ii}=0$, $F_{ij}:T_j\to A_i$ and
+$F_{ji}=-F_{ij}^{\mathsf t}$. Thus the new summand of $M$ is
+$M_i^F=\{x+F(\bar x):x\in M_i\}$, with bars denoting tangent
+classes. In this section a graph refers to this splitting of
+$M$ with its orthogonality in $Q$, not to a collection of
+unital subrings of $Q$.
+
+Write $\theta_i\in M_i$ for the components of $p\cdot1_Q$ modulo
+$S$, $\tau_i\in T_i$ for their tangent classes, and
+$\tau=(\tau_i)$. Say $i$ is active when $\tau_i\ne0$, let $a$
+be the number of active indices and put
+$e_0=\sum_{i\text{ inactive}}\dim_k T_i$.
+In the graph coordinates pulled back to the old summands, the new
+components of $p$ are $\theta_i+\delta_i(F)$, where
+\[
+ \delta_i(F)=-\sum_{j\ne i} F_{ij}\tau_j,\qquad
+ \sum_i \delta_i(F)(\tau_i)=0 .
+\]
+Indeed $F$ regarded as an endomorphism of $M$ kills $D$ and lands
+in $A\subseteq D$, so the inverse graph map is $1-F$; the scalar
+identity follows by pairwise cancellation.
+
+\begin{theorem}\label{thm:flux}
+The number of multisets of unital ring isomorphism types among
+decompositions of $Q$ into indecomposable high factors is at most
+\[
+ \begin{cases}
+ 1 & a=0,\\
+ p^{e_0} & a>0,\ p=2,\\
+ p^{e_0+a-1} & a>0,\ p\ne2 .
+ \end{cases}
+\]
+More precisely, the indicated number counts the orbits of all
+graph labels under the shears constructed below. A complete orbit
+invariant is the tuple of $\delta_i(F)$ at inactive indices together,
+for odd $p$ only, with the scalars $\delta_i(F)(\tau_i)$ at active
+indices. It need not distinguish abstract factor lists.
+\end{theorem}
+
+\begin{proof}
+Allow a map $K:T\to A=T^*$ with $K^{\mathsf t}=-K$ and
+$K\tau=0$. In characteristic two we impose symmetry, not alternation.
+Every such $K$ induces a unital automorphism as follows.
+For $b\in\operatorname{im}K$, $b(\tau)=0$ by skew symmetry.
+The inverse image of $\operatorname{im}K$ in $\mathfrak m$ lies
+in $\mathfrak m^2$ and is killed by $p$: for a lift $z$ of $b$,
+the product $(p\cdot1_Q)z$ is exactly $b(\tau)$ in $S$.
+Thus this inverse image is an additive $k$-space and one may
+choose a linear lifting $E$ of $\operatorname{im}K$ into it.
+On $\mathfrak m$ use
+\[
+             x\longmapsto x+E(K\bar x).
+\]
+The correction vanishes on $\mathfrak m^2$, so subtraction gives
+the inverse. Products of two corrections vanish since lifts of $A$
+annihilate $\mathfrak m^2$. The two cross terms sum in $S$ to
+$(K\bar x)(\bar y)+(K\bar y)(\bar x)=0$. This is therefore a
+nonunital ring automorphism fixing $p\cdot1_Q$. It extends by
+fixing integers, since $Q=\mathbb Z\cdot1_Q+\mathfrak m$ and the
+overlap is generated additively by $p\cdot1_Q$.
+
+On graphs the induced operation is translation by the off-diagonal
+part of $K$: its diagonal part only reparametrizes each $M_i$ by
+adding an element of $A_i\subseteq D_i$. These translations form a
+group. To go from $F$ to $F'$ we must therefore fill in diagonal
+blocks $K_{ii}$ for the prescribed off-diagonal part $F'-F$, with
+\[
+       K_{ii}\tau_i=\delta_i(F')-\delta_i(F).
+\]
+At an inactive index this requires equality of the two covectors.
+At an active index start a basis with $\tau_i$. The prescribed
+first column extends to a skew matrix exactly when its first
+entry vanishes for odd $p$; for $p=2$ there is no constraint.
+This proves the orbit criterion.
+
+If $a=0$ the tuple is constant. Otherwise fix one active index $h$.
+For each inactive $i$ one can prescribe $-F_{ih}\tau_h$ freely,
+using the negative transpose for the opposite block; this does not
+affect the active scalars. For odd $p$, each other active $i$ can
+independently receive any scalar $-(F_{ih}\tau_h)(\tau_i)$,
+with its negative going to $h$. Thus the sole condition on the
+active scalars is zero sum, giving the stated count.
+
+Finally consider two actual decompositions whose graphs share an orbit.
+The automorphism carries the inverse images of matching summands
+in $\mathfrak m$ onto each other, hence identifies their nonunital
+maximal ideals. It carries the separate integer $p$ of one factor
+to that of the other modulo $S$, by the uniqueness of components
+of the common $p$ in $M$. In the notation of Lemma~\ref{lem:unitalize} the image
+of $g_i$ is therefore the new $g_i'$ up to a socle shift.
+The last assertion of that lemma gives an unmarked unital
+isomorphism. We have not assumed that every graph gives
+indecomposable unital factors or that isomorphisms of unmarked
+factors preserve specified socle generators.
+\end{proof}
+
+Moreover the same bound holds for lists of factors marked by the
+preimage of the fixed socle generator of $Q$ in each factor.
+To see this, write $I$ for a target radical and $g$ for its
+distinguished integer $p$. Its nonunital ring automorphisms
+preserve $S$, the annihilator of $I$ in $I$. Those stabilizing the
+coset $g+S$ act transitively on it: for each $s\in S$, an isomorphism
+$R(I,g)\to R(I,g+s)$ from Lemma~\ref{lem:unitalize} restricts to
+such an automorphism sending $g$ to $g+s$. Identifying $g+S$ with
+$\mathbb F_p$, the image group consists of affine transformations,
+since the action on differences is additive on $S$. Transitivity
+makes its order divisible by $p$. The multiplier group has order
+dividing $p-1$, so the kernel of the multiplier map contains all
+$p$ translations. Each translation thus lifts to an automorphism
+fixing $S$ pointwise. Composing the transported radical map with
+the appropriate lift corrects its socle shift exactly while retaining
+the marking, so the resulting map extends to a marked unital
+isomorphism.
+
+\section{Attainment with arbitrarily many active and inactive factors}
+\label{sec:sharp}
+\begin{theorem}\label{thm:sharp}
+For every prime $p$, $a\ge1$ and $b\ge0$, a single ring with
+residue field $\mathbb F_p$ has at least
+\[
+ p^{b+\epsilon(a-1)},\qquad
+ \epsilon=\begin{cases}1&p\ne2,\\0&p=2,\end{cases}
+\]
+distinct multisets of isomorphism classes of indecomposable high
+factors, with $a$ active factors of tangent dimension two and $b$
+inactive factors of tangent dimension one. All socle degrees may be
+taken arbitrarily large. Even deleting the socle of each inactive
+factor does not erase its parameter.
+\end{theorem}
+
+\paragraph{Active factors.}
+We recall the redistribution family from the companion paper on
+connected factors, \cite[Section 7]{CF}, and refine the distinction between its
+parameters. For $d\ge3$ take
+\[
+ F(d,h)=\mathbb Z[y]/(y^d,p^2-hpy^{d-1}),\qquad \delta=py^{d-1}.
+\]
+Here and below parameters in $\mathbb F_p$ are represented by
+integer digits. The additive relations on the powers $1,\ldots,y^{d-1}$
+are generated by $p^2=h\delta$ and $p^2y^j=0$ for $1\le j<d$,
+by multiplying the defining relation in the truncated polynomial
+ring. Their triangular matrix gives unique coefficients modulo
+reduction to digits $0,\ldots,p^2-1$. Thus the ring is local of
+length $2d$, radical $(p,y)$ and socle degree $d$; the annihilator
+of $y$ consists of the last coefficient subgroup, and the socle
+is generated by $\delta$. Its tangent basis is $p,y$ and the next
+layer has basis $py,y^2$, with $p^2$ zero in that layer. Two
+independent tangent vectors cannot have product zero there:
+$bv=av+bu=0$ forces $(a,b),(u,v)$ dependent. This excludes
+a splitting with both socle degrees at least two, since the two
+tangent spaces would then sum directly and cross products vanish.
+In a splitting with a length-two input, the other input has its
+radical identified with the whole output radical by length and
+injectivity. Its integer $p$ differs from the displayed $p$ by a
+socle element, so the preimage of $y$ still satisfies both defining
+relations. It generates with the integers, since the residue field
+is prime and these elements generate the radical modulo its square.
+The resulting surjection is an isomorphism by length.
+
+If $d\equiv1\bmod(p-1)$, the parameter $h$ is an invariant of the
+\emph{unmarked} ring. Indeed a possible image $y'$ under an
+isomorphism between two members of this family has tangent part
+$\alpha p+\beta y$ with $\beta\ne0$, since $p$ is fixed.
+Thus $p(y')^{d-1}=\beta^{d-1}\delta=\delta$:
+higher terms vanish by degree and $p^2$ kills the radical.
+Comparing $p^2$ recovers $h$.
+
+For odd $p$ we may transfer an arbitrary amount between two active
+parameters while fixing the marked sum. Here is a binary proof.
+For $F(d,h)\#F(e,k)$ write $y,z$ for the variables,
+$u$ for the first component of $p$, and
+$\delta=py^{d-1}=pz^{e-1}$. A presentation over $\mathbb Z$ is
+\[
+ y^d=z^e=yz=0,\quad p^2=(h+k)\delta,\quad
+ u^2=pu=h\delta,\quad uy=py,\quad uz=0,
+\]
+including the displayed identification of $\delta$. These identities
+hold, and $p-u$ recovers the other component. Conversely $p\delta=0$
+by multiplying the equation for $p^2$ by $y^{d-1}$. The positive
+powers of $y,z$ have additive orders dividing $p^2$, with their
+last $p$-multiples identified. Modulo those powers we need at most
+$p^2$ choices for the constant and $p$ for the coefficient of $u$.
+This gives at most $p^{2d+2e-2}$ elements, exactly the size by
+length. Replacing $u$ by $u+t(y^{d-1}+z^{e-1})$ presents the
+parameters $h+2t,k-2t$, preserves $\delta$ and is reversible.
+Thus for $a$ active factors we can vary the parameters through
+all lists of sum zero when $p$ is odd. For $p=2$ we take all zero.
+
+\paragraph{Inactive factors.}
+For $q=p^s$ with $s\ge2$, set
+\[
+ n=\begin{cases}2q+2q/p&p\ne2,\\7q/2&p=2,\end{cases}
+ \qquad C_c=\mathbb Z[x]/(x^{n+1},\,p-x^q-cx^{n-1}).
+\]
+On $1,x,\ldots,x^n$ the relations obtained by multiplying the second
+relation by these powers form a triangular matrix with diagonal
+$p$. This gives unique base-$p$ digits on these powers. The ring
+is local of length $n+1$ with principal radical $(x)$ and socle
+$(x^n)$, and $p$ has order $q$ in the radical filtration. Write
+$\nu$ for this order, with $\nu(0)=\infty$.
+
+We check both rigidity modulo the socle and flexibility at the
+socle. For $1\le i\le q$ the $p$-adic valuation of
+$\binom qi$ is $s-v_p(i)$, by
+$i\binom qi=q\binom{q-1}{i-1}$ and
+$(1+Z)^{q-1}=\sum_{j=0}^{q-1}(-Z)^j$ modulo $p$.
+If $\nu(w)=1$ and $\nu(z)\ge m+1$, the $i$th term of
+$(w+z)^q-w^q$ has order at least
+\begin{equation}\label{eq:ordsharp}
+ q+mi+q(s-v_p(i)).
+\end{equation}
+Take $m=2$ for odd $p$ and $m=3$ for $p=2$. The minimum is
+$n$ uniquely at $i=q/p$: $i=q$ gives a larger value, and
+for $s-v_p(i)\ge2$ the bound is at least $3q+mp^{v_p(i)}$.
+For $p=2$ and valuation loss two this is at least $3q+3q/4$,
+and larger losses give at least $4q$.
+Consequently replacing $x$ by $x+t x^{m+1}$ changes
+$x^q+c x^{n-1}$ by $\lambda t^{q/p} x^n$ for a fixed
+$\lambda\in\mathbb F_p^\times$, since $p$ has leading term $x^q$
+and the $(n-1)$st power does not change. This realizes every
+socle shift of $p$. Indeed $t^{q/p}=t$ in the residue field.
+A splitting with two inputs of socle degree at least two is
+impossible by tangent dimension. With a length-two input, identify
+the radical of the other input with $(x)$ as above. Its integer
+$p$ differs by a socle shift, so one of these corrected generators
+gives a surjection from $C_c$ to that input, an isomorphism by
+length. This proves indecomposability in the stated sense.
+
+Suppose now that $C_{c'}/(x^n)$ maps isomorphically to
+$C_c/(x^n)$ and lift the image of the variable to $w$ in $C_c$.
+Comparing the term of order $q$ in the equation for $p$ forces
+$w=x+u x^2\bmod (x^3)$, since the $q$th power on $\mathbb F_p$
+is the identity. If $u\ne0$, \eqref{eq:ordsharp} with $m=1$
+shows that $w^q-x^q$ first changes at $2q$ (only $i=q$),
+strictly before $n-1$. Hence $u=0$. For odd $p$ the preceding
+bound with $m=2$ gives $w^q=x^q\bmod(x^n)$. For $p=2$ we may
+discard terms of order at least four by the bound with $m=3$.
+For $w=x+x^3$, the only terms below $n$ in the difference
+are $i=q/2,q$, both of order $3q$: the next possible loss two
+gives at least $3q+2q/4=n$. These terms cancel modulo $(x^n)$,
+since $\binom q{q/2}$ is twice an odd integer,
+$2x^{2q}=x^{3q}$ and $2x^{3q}=0$.
+Thus in every case the term of order $n-1$ recovers $c'=c$.
+
+\paragraph{Absorbing the inactive parameters.}
+In $C_c\#F(d,h)$ identify $\delta=x^n=py^{d-1}$. A presentation
+over $\mathbb Z$, including this identification, is
+\[
+ x^{n+1}=y^d=xy=0,\qquad px=x^{q+1}+c\delta,\qquad
+ p^2=x^{2q}+h\delta .
+\]
+Indeed the separate $p$ of $C_c$ is $x^q+c x^{n-1}$, so the
+generators suffice and the relations hold. Conversely the constant
+coefficient needs at most $p^2$ choices modulo positive powers.
+The $n$ positive powers of $x$ each need at most $p$ digits by
+successive reduction using $px$. The $d-1$ powers of $y$ need
+at most $p^2$ choices each since $p^2y=0$, and the last needs
+only $p$ modulo the powers of $x$. This gives the correct bound
+$p^{n+2d-1}$. Inside the presentation for $c=0$, replace $x$ by
+$x+c y^{d-1}$. Powers of degree at least two do not change, but
+$px$ gains $c\delta$. This gives a marked isomorphism for every $c$.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:sharp}]
+Choose pairwise distinct active degrees $d\equiv1\bmod(p-1)$
+and pairwise distinct inactive exponents $s$. Glue the indicated
+socle generators. Each binary marked replacement is valid within
+the whole sum by associativity of the marked construction.
+Use any one active factor repeatedly to absorb every inactive
+parameter, and then transfer the active parameters as above.
+The factors of the two kinds are distinguished by tangent dimension
+and within each kind the degrees distinguish positions. The proven
+parameter invariants give the stated number of different multisets.
+\end{proof}
+
+\section{Arbitrary inactive tangent dimensions}
+\label{sec:wide}
+
+\begin{theorem}\label{thm:wide}
+For every prime $p$, every $a\ge1$ and every finite list of positive
+integers $e_1,\ldots,e_b$, the bound of Theorem~\ref{thm:flux}
+is attained even for unmarked lists. The active factors can all be
+taken of tangent dimension two and the inactive factors of the
+prescribed dimensions $e_i$. All socle degrees can be taken larger
+than any prescribed constant. For each inactive index there are
+$p^{e_i}$ choices distinguishable even after quotienting by its socle.
+\end{theorem}
+
+It suffices to supply the missing inactive building blocks for
+a single $e\ge2$. The point is to retain $e$ independent coefficients
+one step below the socle, while allowing the prime to move at the
+socle itself. Without the second property a length-two input could
+destroy indecomposability.
+
+\paragraph{The rings.}
+Let $q=p^s$ and choose distinct multiples $d_i$ of $p$, all at least
+four. Put $N=\sum_{i=1}^e d_i$. Our choices below satisfy
+$2q<N<(s+1)q$, $d_1\ge q$, and $d_i\ge q$ for all $i$ when $p$ is
+odd. In the truncated polynomial ring over $\mathbb Z$ with
+$x_i^{d_i+1}=0$ set
+\[
+ X=\prod_i x_i^{d_i},\qquad Y_i=X/x_i,\qquad
+ f=\sum_i x_i^q,\qquad g_c=\sum_i c_i Y_i ,
+\]
+where $X/x_i$ denotes a monomial, not a division in the ring.
+Take the further quotient $R_c$ by $p-f-g_c$, for $c\in k^e$.
+The ideal generated by this relation is additively generated by
+its products with all box monomials $x^\alpha$, $0\le\alpha_i\le d_i$.
+In order of increasing total degree their matrix is triangular
+with diagonal $p$. Hence the monomials give unique base-$p$ digits,
+and carrying a digit strictly increases degree. The radical is
+generated by the variables, and its $j$th power consists exactly of
+digit expansions supported in degrees at least $j$. The associated
+graded ring is therefore the truncated polynomial ring on the same
+box over $k$. Its socle is spanned by $X$, so by taking initial
+terms the same holds for $R_c$. Two nonzero tangent vectors have
+nonzero product in degree two. As for the active factors this
+rules out splittings with both inputs of Loewy length at least two.
+
+\paragraph{Recognition even after deleting the socle.}
+In an isomorphism from $R_{c'}/(X)$ to $R_c/(X)$ let $w_i$ be lifts
+of the variable images. In the associated graded ring a tangent
+part of $w_i$ with a nonzero $x_j$ coefficient for $d_j>d_i$
+would have nonzero pure $x_j^{d_i+1}$ coefficient in its
+$(d_i+1)$st power. This gives triangularity in order of the $d_i$,
+hence nonzero diagonal. Any other nonzero off-diagonal coefficient
+would now give a nonzero $x_i^{d_i}x_j$ coefficient, since
+$p\nmid d_i+1$. Both tests occur below degree $N$. Thus the tangent
+map is diagonal. Comparing the degree-$q$ part of $p$ forces all
+diagonal entries to be one for odd $p$; this is automatic over
+$\mathbb F_2$.
+
+For a polynomial $w$ without constant term over $\mathbb Z$, the
+coefficient of $x^\alpha$ in $w^q$ is divisible by $q$ whenever
+some $\alpha_j$ is prime to $p$: apply $x_j\partial/\partial x_j$
+before truncation. Those terms vanish here because
+$p^s\mathfrak m_{R_c}^q=0$, by the bound on $N$. Every remaining
+monomial has all exponents divisible by $p$, a condition preserved
+by digit reduction: in positive degrees at least two a carry uses
+only $f$, since $g_c$ kills the radical square. This applies also
+to sums of such powers. Consequently comparing the digits on the
+$Y_i$ in $p=\sum_i w_i^q+g_{c'}(w)$ modulo $X$ gives $c=c'$:
+the linear parts give $Y_i(w)=Y_i$ modulo $X$, and no $q$th power
+sum contributes there.
+
+\paragraph{Flexibility at the last degree.}
+We arrange that a substitution $x_1\mapsto x_1(1+tH)$, fixing the
+other variables, changes $f+g_c$ by an arbitrary multiple of $X$.
+Here $t$ ranges through integer digits and $H$ has degree at least
+two, so the box relations persist, $g_c$ is unchanged, and the
+tangent map is the identity. It suffices to compute
+\[
+           \sum_{i=1}^q \binom qi t^i x_1^q H^i .
+\]
+
+For odd $p$, take $\ell_2=1$, $\ell_j=p^{j-2}$ for $3\le j\le e$
+and $\ell_1=p^m$ with $m\ge e-1$. Set
+\[
+ s=1+\sum_j\ell_j,\qquad
+ h=\left\lfloor\frac{q}{p(p-1)}\right\rfloor+1,\qquad
+ d_1=(\ell_1+1)q,\quad d_2=q+ph,\quad
+ d_j=\ell_j q\ (j\ge3).
+\]
+Then $ph<q$, $N=sq+ph$, and all the required inequalities hold.
+Take $H=x_2^h$. Terms with $p\nmid i$ vanish as before, while
+$i\ge p^2$ gives $ih>d_2$. For $i=jp$, $1\le j<p$, the binomial
+coefficient has valuation $s-1$, so the degree is at least $sq+jph$.
+Only $i=p$ remains. In degree $N$ it gives $t^p X$ times a unit:
+replace $p^{s-1}$ by $f^{s-1}$ and take the multinomial coefficient
+for $(\ell_1,\ldots,\ell_e)$. This is nonzero modulo $p$ since
+the $\ell_j$ are distinct powers of $p$; expanding the product of
+the corresponding Frobenius powers gives that coefficient as one.
+
+For $p=2$ choose distinct even $d_j\ge4$ for $j>1$ and take $s$
+large enough that their sum $B$ is less than $q$, with $d_1=sq$.
+Let $H=\prod_{j>1}x_j^{d_j/2}$. Terms $i\ge3$ overflow the box;
+$i=1$ is killed by $2^s$. For $i=2$ the valuation is $s-1$ and
+$f=x_1^q$, giving $t^2 X$ in degree $N$.
+
+In either case every shift is obtained. In a decomposition with a
+length-two input the other radical is identified with the given one,
+and its integer $p$ differs by such a shift. The substituted variables
+therefore define an isomorphism from $R_c$ to the other input by
+generation modulo the radical square and equality of lengths.
+Thus these rings are indecomposable under Definition~3.2 of
+\cite{ACLY}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:wide}]
+In $R_c\# F(d,h)$ identify $X=py^{d-1}$. Besides this equation and
+the box relations a presentation is
+\[
+  y^d=0,\qquad x_i y=0,\qquad p x_i=f x_i+c_i X,\qquad
+  p^2=f^2+hX .
+\]
+Indeed the separate integer of $R_c$ is $f+g_c$ and $g_c$ kills the
+radical square. For the converse size bound, put $L=\prod_i(d_i+1)$.
+Reduce constants modulo $p^2$ up to positive powers, and the $L-1$
+nonconstant box monomials to base-$p$ digits using the relations
+for $px_i$. The $d-1$ powers of $y$ each need at most $p^2$ choices,
+the last only $p$ modulo $X$. This gives $p^{L+2d-2}$, exactly the
+size of the sum. In the presentation for $c=0$, replacing every
+$x_i$ by $x_i+c_i y^{d-1}$ preserves all products of degree at
+least two and adds $c_i X$ to $p x_i$. This is reversible and fixes
+the socle generator. We may now repeat the marked binary replacements
+of Theorem~\ref{thm:sharp}. Choose all degrees pairwise distinct,
+possible by increasing $m$ or $s$ and then choosing the active degrees.
+This yields $p^{\sum_i e_i+\epsilon(a-1)}$ distinct unmarked lists,
+as required.
+\end{proof}
+
+\section{When does an isomorphism lift?}
+\label{sec:lift}
+
+For this section let $Q$ and $Q'$ be presented as connected sums
+over $k=\mathbb F_p$ with all input Loewy lengths at least two.
+Write $I_i$ both for a factor radical and for its embedded copy
+in the sum, and $g_i$ for the image of the integer $p$ from that
+factor. Use primes for the second presentation. Let $J=\bigoplus I_i$
+be the radical of the fibre product, $B=\bigoplus S_i$ its socle,
+and $B_0$ the kernel of gluing, the tuples in $B$ whose coordinates
+sum to zero in the chosen markings. Thus
+$B_0\subset B\subseteq J^2$. Put $g=(g_i)_i$ and write $\tau$
+for its image in $J/J^2$. This agrees with the previous tangent
+notation since gluing kills only elements of $J^2$.
+
+\begin{theorem}\label{thm:lift}
+A specified isomorphism $\psi:Q\to Q'$ lifts to an isomorphism of
+the presenting fibre products if and only if:
+\begin{enumerate}
+\item after reindexing, $\psi(I_i)=I_i'$ for every $i$;
+\item either $\tau\ne0$ or $\psi(g_i)=g_i'$ for every $i$.
+\end{enumerate}
+If lifts exist, they form a torsor for the additive group
+$\operatorname{Hom}_k((J/J^2)/k\tau,B'_0)$.
+If all inputs are indecomposable, \emph{some} isomorphism lifts
+if and only if the lists match by unital factor isomorphisms
+carrying the marked socle generators to the target generators
+times one common nonzero scalar.
+\end{theorem}
+\begin{proof}
+For $x\in J$ the subspace $xJ\cap B$ is the sum of the separate
+socle lines at indices where $x_i\notin S_i$: every nonzero ideal
+of the corresponding factor contains its socle. Its minimal nonzero
+values therefore recover the individual lines, since every radical
+strictly contains its socle. The condition $xJ\cap B\subseteq S_i$
+recovers $I_i+B$ inside $J$. After gluing this is just $I_i$.
+Consequently any lift must match the indicated ideals; the permutation
+is unique since they are distinct.
+
+Assuming this matching, let $H:J\to J'$ be the direct sum of the
+restrictions of $\psi$ to the $I_i$. This is a nonunital isomorphism
+inducing $\psi$ on the glued radicals. The separate socle maps all
+have the multiplier of $\psi$ on the glued socle. Any desired
+radical lift differs from $H$ by an additive map into $B'_0$,
+which must vanish on $J^2$ because the correction terms annihilate
+the radical. Conversely, for any $k$-linear $L:J/J^2\to B'_0$,
+the map $x\mapsto H(x)+L(\bar x)$ is multiplicative. It is
+bijective since it agrees with $H$ on the square and modulo the
+square. It extends by fixing integers precisely when
+\[
+                         L(\tau)=g'-H(g).
+\]
+Indeed the only additive overlap with the integers is generated
+by $p$ times the unit, and the extended map then induces $\psi$.
+The right side lies in $B'_0$. When $\tau\ne0$ multiply this vector
+by a functional taking value one on $\tau$; otherwise the vector
+must vanish. Subtracting any solution gives the asserted torsor.
+
+For indecomposable factors the maps $\psi|_{I_i}$ take $g_i$ to
+$g_i'$ modulo $S_i'$ by uniqueness of components modulo the glued
+socle. The affine translation argument after Theorem~\ref{thm:flux}
+corrects each shift while preserving the multiplier. Conversely,
+factor isomorphisms with a common multiplier induce an isomorphism
+on fibre products taking $B_0$ onto $B'_0$, so it descends.
+\end{proof}
+
+The second test cannot be dropped. Take two copies of an inactive
+$C_0$ of Section~\ref{sec:sharp} with the same socle marking. Keep
+the embedded radicals and change $(g_1,g_2)$ to
+$(g_1+z,g_2-z)$ with $0\ne z\in S$. Lemma~\ref{lem:unitalize}
+gives the very same sum, and the factors are isomorphic even with
+their markings. The specified identity of the sum does not lift
+because $\tau=0$, although a modified isomorphism does. In contrast,
+two different unmarked lists in Theorem~\ref{thm:wide} cannot
+admit even a modified lift.
+
+\paragraph{Verification boundary.}
+The accompanying Lean certificates cover parts of the projection
+matching, the shear construction and the radical lift test under
+explicit hypotheses. They do not construct the entire local-ring
+model from the hypotheses above. The sharpness families, in
+particular the multivariable digit and substitution arguments,
+are written proofs. The finite Python calculations are independent
+controls, not a proof of the bounds. See the accompanying guide
+for the exact interfaces and limitations.
+
+\begin{thebibliography}{9}
+\bibitem{AAM} H. Ananthnarayan, L. L. Avramov and W. F. Moore,
+\emph{Connected sums of Gorenstein local rings},
+\href{https://arxiv.org/abs/1005.1304v2}{arXiv:1005.1304v2}.
+\bibitem{ACLY} H. Ananthnarayan, E. Celikbas, J. Laxmi and Z. Yang,
+\emph{Decomposing Gorenstein rings as connected sums},
+\href{https://doi.org/10.1016/j.jalgebra.2019.01.036}{J. Algebra
+527 (2019), 241--263};
+\href{https://arxiv.org/abs/1406.7600v2}{arXiv:1406.7600v2}.
+\bibitem{B} M. Bordemann, \emph{Nondegenerate invariant bilinear
+forms on nonassociative algebras},
+\href{https://www.iam.fmph.uniba.sk/amuc/_vol-66/_no_2/_bordema/bordeman.pdf}{Acta Math. Univ. Comenianae 66 (1997), 151--201}.
+\bibitem{CF} \emph{Connected factors of local Gorenstein algebras:
+a cubic invariant and failure of cancellation},
+\href{https://github.com/JA20261201/MATH/tree/8b9c28ae6cf4db8df7748a9056ba27a76751971d/publications/2027-01-02/geometry/ConnectedFactors}{companion research manuscript},
+January 2, 2027, Sections 6--7.
+\bibitem{KMW} M. Kreuzer, A. Miasnikov and F. Walsh,
+\emph{Decomposing finite $\mathbb Z$-algebras},
+\href{https://arxiv.org/abs/2308.01735v1}{arXiv:2308.01735v1}.
+\end{thebibliography}
+\end{document}
