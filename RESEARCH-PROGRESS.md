@@ -10,6 +10,8 @@
 
 ### 已复核 · Checked
 
+- [限制缺陷的乘积成本与无界节省 / The cost of multiplication in restriction defects](publications/2027-01-02/groups/MixedCost/README.md)：推进《哪些分次模能成为限制缺陷？》留下的混合配对问题。两群阶均大于二时给出最小满长块数的有界优化式、最终斜率和不可加族。附 88 项局部 Lean 目标、44 个模的杯积复算和有限域矩阵枚举。不是全文形式化，未判断一般情形是否真的出现斜率变化。
+
 - [限制缺陷的分次模实现问题 / Graded restriction defects](publications/2027-01-02/groups/DefectModules/README.md)：对两个非平凡循环 p 群，给出保留杯积作用的正分次限制余核的实现判据。第一因子阶大于二时，除周期满射外只需检验前三次的端点条件。证明有限反向配对的最小满长块数，附 171 项局部 Lean 目标和三套有限复算。一般混合配对的最小成本未解。
 
 - [奇偶次数的联合限制与满长块共享 / Sharing blocks across cohomological degrees](publications/2027-01-02/groups/JointCost/README.md)：对两个非平凡循环 p 群的直积，刻画同一模在所有正次数的限制缺陷及最小满长块数。两阶均大于二时给出嵌套关系的通用实现与跨域的全幺模最优秩见证；第二因子为二阶且第一因子阶更大时证明两类成本相加。沿用前稿第一因子二阶的结果。附 182 项局部 Lean 检查和四套有限复算，不是全文形式化。

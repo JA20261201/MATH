@@ -1,0 +1,779 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[hmargin=26mm,vmargin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\HH}{\mathrm H}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\pos}[1]{[#1]_+}
+\title{The cost of multiplication in restriction defects:\\
+compression and unbounded savings}
+\author{}
+\date{January 2, 2027\\\small AI-generated mathematical manuscript; independently AI-checked, not human peer-reviewed}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a product of two cyclic $p$-groups of orders greater than two,
+prescribe the entire positive graded cokernel of restriction to the
+first factor, including the cup action. We determine the least
+free multiplicity on the second factor by an optimization on
+two bounded spaces independent of both orders. The minimum is
+independent of the second order and eventually affine in the first,
+with slope given by backward pairs of strings. Joint realization
+of just two indecomposables can save arbitrarily many free blocks
+over separate optimal realizations. For vanishing backward action
+we reduce the problem to rank with prescribed head entries and
+give a cut formula when all degree-one arrows vanish.
+\end{abstract}
+
+\section{The cost problem}
+
+Let $P=C_r$, $Q=C_s$, where $r,s\ge3$ are powers of the same
+prime $p$, and fix a field $k$ of characteristic $p$. All coefficient
+modules $M$ over $k[P\times Q]$ are finite dimensional. Write
+$1+N,1+T$ for the generator actions, so $NT=TN$, $N^r=T^s=0$.
+Set
+\[
+ X=N^{r-1},\quad Y=T^{s-1},\quad L=N^{r-2},\quad U=YM,
+ \qquad f=\dim U .
+\]
+Thus $f$ counts the length-$s$ blocks of $T$. We do not prescribe
+shorter blocks or minimize total dimension. We fix instead
+\[
+ \mathcal D^j(M)=\coker\bigl(H^j(P\times Q,M)
+   \xrightarrow{\res}H^j(P,M)^Q\bigr)\qquad (j\ge1)
+\]
+up to graded module isomorphism over
+$H^*(P,k)=k[u]\otimes\Lambda(\alpha)$, $|u|=2$, $|\alpha|=1$,
+using the right cup action (inflation on the source).
+The target consists of invariant classes, not necessarily classes
+with invariant representatives. Write $O_t,E_t$ for the pieces
+of degrees $2t+1,2t+2$, with $t\ge0$. The maps are the periodicity
+$u$ advancing either parity one stage, and
+$O_t\xrightarrow{a_t}E_t\xrightarrow{b_t}O_{t+1}$ induced by $\alpha$.
+
+We use two results of the companion paper \cite[Sections 1--3]{DM}.
+For positive graded modules with finite dimensional pieces, occurrence
+is equivalent to surjectivity of $u$ at every stage and
+$b_0(E_0)\subseteq u(\ker a_0)$. These modules are precisely finite
+direct sums of the following blocks, with unique multiplicities:
+\begin{itemize}
+\item an isolated string on either parity, of length $j\in
+ \{1,2,\ldots,\infty\}$, with $k$ in stages $0\le t<j$,
+ identity transitions between them, and zero otherwise;
+\item a forward pair of an odd string of length $\ell$ and an even
+ string of length $h\le\ell$, with $a_t=1$ for $t<h$;
+\item a backward pair with $2\le\ell\le h+1$, with $b_t=1$
+ for $t+1<\ell$.
+\end{itemize}
+All unspecified degree-one arrows are zero; $\infty+1=\infty$.
+Our input is such a block list. The question is the minimum
+$f_{\min}$ among all its realizations.
+
+\paragraph{Comparison.}
+The dimension-only problem in \cite{JC} permits the degree-one
+arrows to vary; \cite[Section 6]{DM} determines the cost for
+finite backward pairs with possible isolated finite even strings.
+Neither calculation accounts for arbitrary interaction of
+forward and backward pairs. Our two-state-space construction
+retains multiplication while removing the group orders from
+the constraints. The new savings in Proposition~\ref{prop:save}
+come from maps invisible on heads, not a further decomposition
+of the given graded module. Singular chains in linear relations
+and generic ranks for Kronecker representations have a separate
+history; see \cite{BSTW,Han}. We use the finite window rank result
+of \cite[Section 5]{JC}, not a new generic-rank theorem.
+
+\subsection*{Diagrams and the minimum}
+A relation on $A$ is a subspace $R\subseteq A\times A$.
+Write $R(0)=\{y:(0,y)\in R\}$, $\ker R=\{x:(x,0)\in R\}$,
+and $R^{-1}(D)=\{x:\exists y\in D,\ (x,y)\in R\}$.
+Use finite dimensional spaces $A,B$, relations $R,S$ on them,
+respectively, and maps $\pi:A\to B$, $q:B\to A$. Impose
+\[
+ \pi q=q\pi=0,\qquad (\pi\times\pi)R\subseteq S,\qquad
+ (q\times q)S\subseteq R .
+\]
+Choose marks
+\[
+ W\subseteq R(0),\quad W'\subseteq S(0),\quad C\subseteq\ker S,
+ \qquad \pi W\subseteq W',\quad qW'\subseteq W.
+\]
+The output of this diagram is defined by
+\[
+\begin{aligned}
+ V_0&=0,& V_{t+1}&=R^{-1}(V_t),&
+ O_t&=R(0)/(W+(R(0)\cap V_t)),\\
+ H_0&=C,& H_{t+1}&=S^{-1}(H_t),&
+ E_t&=S(0)/(W'+(S(0)\cap H_t)).
+\end{aligned}
+\]
+The increasing filtrations give quotient maps $u$.
+Use $\pi$ for $a_t$ and $q$ for $b_t$: indeed
+$\pi V_t\subseteq H_t$ and $qH_t\subseteq V_{t+1}$ by induction,
+the latter starting with $qC\subseteq\ker R$.
+These maps commute with the projections, their successive
+composites vanish and $q$ gives lifts into $\ker a_0$.
+
+\begin{theorem}\label{thm:cost}
+Over diagrams with the prescribed output,
+\[
+ \boxed{ f_{\min}=\min\bigl(\dim A+\dim B-\rk\pi+(r-3)\rk q\bigr). }
+\]
+Every integer $f\ge f_{\min}$ occurs. The spaces in the minimum
+can be bounded in terms of the input list alone
+(Theorem~\ref{thm:slope}).
+\end{theorem}
+
+\paragraph{From the periodic resolution.}
+Here is the second input from \cite[Section 2]{DM}, fixing
+the comparison conventions. Before compression, take relations
+on the common space $U$ with $x,v\in M$:
+\[
+\begin{aligned}
+ R&=\{(Xx,Yv): Xx\in U,\ Tx=Nv\},\\
+ S&=\{(Nx,Yv): Nx\in U,\ Tx=Xv\},\\
+ W&=Y(\ker N),\qquad W'=Y(\ker X),\qquad C=U\cap N(\ker T).
+\end{aligned}
+\]
+The same filtration and quotient formulas compute the defect,
+with $a_t$ induced by inclusion and $b_t$ by $L$. In brief, the
+two periodic differentials on the first axis alternate $N,X$,
+those on the second $T,Y$. For a fixed class the first step
+chooses $v$ as above with $Xx=0$ or $Nx=0$ respectively. Its
+$Yv$ is determined modulo the corresponding mark. Extending
+to a total cocycle requires a path of $t$ edges from such a
+value to $0$ or $C$, respectively. The comparison maps for
+$\alpha$ use $L$ on the odd representative and identity on
+the even one, giving identity and $L$ on the respective
+$Yv$ coordinates. These common-space rules do not require
+$L$ to vanish on all of $U$.
+
+\section{Realizing relations with a nonzero nilpotent action}
+
+The construction in \cite[Theorem 3.1]{JC} allows the first
+operator to vanish on $YM$. That would kill the backward arrow
+here. Instead we retain just the part of $YM$ needed by the
+relations, including its nilpotent action.
+
+\begin{theorem}\label{thm:grid}
+For $r,s\ge3$, put $K=U\cap\ker X$, $n=N|_K$, $V=\ker n$
+and write $L=n^{r-2}$ on $K$. Then $n^{r-1}=0$, $\dim K\le f$,
+and the relations and marks satisfy
+\[
+\begin{gathered}
+ R\subseteq V\times V,\qquad S\subseteq K\times K,\qquad
+ R\subseteq S,\qquad (L\times L)S\subseteq R,\\
+ W\subseteq R(0),\qquad W'\subseteq S(0),\qquad
+ C\subseteq\ker S,\qquad
+ W\subseteq W',\qquad LW'\subseteq W,\qquad nK\subseteq C\cap W'.
+\end{gathered}
+\]
+Conversely, for any finite dimensional $K$ with $n^{r-1}=0$
+and linear data satisfying these inclusions, there is a realization
+with $U=K$, $N|_K=n$, all relations and marks exactly as given, and
+\[
+             \dim M\le \bigl(5r+(s-2)(r-1)\bigr)\dim K .
+\]
+\end{theorem}
+\begin{proof}
+The space $K$ is $N$-stable. In $R$ the first coordinate is
+killed by $N$ and the second satisfies $NYv=YTx=0$; in $S$
+the corresponding operator is $X$. Replacing $x$ by $Lx$
+in an $R$-witness gives the same edge in $S$; replacing $v$
+by $Lv$ in an $S$-witness gives the $L$-image edge in $R$,
+as in \cite[Section 2]{DM}. The marks satisfy the displayed
+conditions by definition, $NL=X$, $TK=0$ and
+$NK\subseteq YNM\subseteq Y(\ker X)$. In particular, restricting
+the state space to $K$ loses no paths or endpoints.
+
+For the converse put $N=n$, $T=0$ on $K$. Choose a basis
+$\mathcal B$ adapted simultaneously to $W\subseteq W'$ and
+$V$: extend a basis of $W$ first to one of $W'\cap V$,
+then separately to bases of $W'$ and $V$, and complete their
+union in $K$. New cells below are independent basis vectors;
+endpoints in $K$ are actual vectors, which may repeat or vanish.
+
+For $b\in\mathcal B$ form a grid with head $h_b$. Its row
+of $T$-degree zero is a pure $N$-string of length $m_b$;
+each row of $T$-degree $1,\ldots,s-2$ has length $d_b$, where
+\[
+ m_b=\begin{cases}
+ 1& b\in W,\\
+ r-1& b\in W'\setminus W,\\
+ r& b\notin W',
+ \end{cases}
+ \qquad d_b=\begin{cases}
+ 1& b\in V,\\
+ r-1& b\notin V .
+ \end{cases}
+\]
+Use cells $N^iT^jh_b$ starting at $i=0$ in each row.
+The operators advance their respective indices, with excess
+cells zero, except that the next row after $j=s-2$ is shared:
+$TN^iT^{s-2}h_b=n^ib\in K$.
+These rules commute since $m_b\ge d_b$ and $n^{d_b}b=0$.
+Extend $b\mapsto h_b$ linearly; then $NTh_b=0$ for $b\in V$
+and $XTh_b=0$ for all $b\in K$.
+
+Index a basis of $R$ by $I$ and extend it to a basis
+$(a_i,b_i)_{i\in J}$ of $S$. For each $i\in J$ take a separate
+pure $N$-string $v_i,\ldots,N^{r-1}v_i$ of length $r$ with
+$TN^jv_i=N^jTh_{b_i}$. Put $D_i=\{0,\ldots,r-2\}$ for $i\in I$
+and $D_i=\{r-2\}$ for $i\in J\setminus I$. Add cells
+$u_{i,j}$ for $j\in D_i$ with
+\[
+ Nu_{i,j}=\begin{cases}
+ u_{i,j+1}& j<r-2,\\
+ a_i& j=r-2,
+ \end{cases}
+ \qquad Tu_{i,j}=N^{j+1}v_i .
+\]
+For a basis $\mathcal C$ of $C$ adjoin $z_c$ with $Nz_c=c$ and
+$Tz_c=0$.
+
+On $u_{i,j}$ both compositions give $N^{j+2}v_i$ and
+$T^2u_{i,j}=0$ by the two vanishing rules for $Th_b$.
+The $N$-chains from $u_{i,0}$ for $i\in I$ end at $a_i\in V$;
+for the other edges and the $z_c$ use $n^{r-1}K=0$.
+Thus $NT=TN$ and $N^r=T^s=0$. Since $s\ge3$, $Y$ kills the
+$u_{i,j}$ and is zero except possibly on pure rows, where
+\[
+              YN^jh_b=n^jb,\qquad YN^jv_i=n^jb_i .
+\]
+In particular $YM=K$.
+
+Write $\xi[d]$ for the coefficient of $\xi$ at a cell $d$.
+In a pure row each positive cell has a unique $N$-predecessor,
+and no other cell maps into that row under $N$. Hence a vector
+in $\ker N$ can use only terminal cells there. The $Y$-images of
+these terminals are zero for the length-$r$ rows, $Lb\in W$
+for the length-$(r-1)$ rows, and $b\in W$ for the short heads.
+The latter span $W$. Likewise $\ker X$ excludes the heads of
+all length-$r$ rows; positive levels map under $Y$ into
+$nK\subseteq W'$, and the remaining heads give exactly $W'$.
+These checks recover both marks.
+
+Crucially, $T\xi$ has no pure $h_b$ coordinates and
+\[
+ (T\xi)[N^{j+1}v_i]=
+ \begin{cases}\xi[u_{i,j}]&j\in D_i,\\0&j\notin D_i\end{cases}
+ \qquad(0\le j\le r-2).
+\]
+In particular $\ker T$ excludes all $u_{i,j}$, so the
+$K$-component of its $N$-image lies in $nK+C=C$.
+The $z_c$ witness equality for the intersection with $K$.
+
+Suppose $Xx\in K$ and $Tx=Nv$. Only terminal pure $h_b$ cells
+can occur in $v$, contributing to $Yv$ in $W$.
+For the $v_i$ rows, comparison at $N^{j+1}v_i$ gives
+$v[N^jv_i]=x[u_{i,j}]$ for $j\in D_i$ and zero for missing
+indices, with the terminal $N^{r-1}v_i$ irrelevant to $Y$.
+The $K$-component of $Xx$ comes from the $u_{i,j}$ and $z_c$
+with respective images $n^ja_i$ and $Lc$. Thus
+\[
+ (Xx,Yv)=
+ \sum_{i\in J}\sum_{j\in D_i}x[u_{i,j}](n^ja_i,n^jb_i)
+       +\sum_{c\in\mathcal C}x[z_c](Lc,0)+(0,w),\quad w\in W.
+\]
+For $i\in I$ all positive powers in this sum vanish;
+for $i\notin I$ the edge belongs to $(L\times L)S$, as does
+$(Lc,0)$. Hence the pair lies in $R$. Every basis edge of $R$
+is attained by $(x,v)=(u_{i,0},v_i)$.
+
+Finally let $Nx\in K$ and $Tx=Xv$. The $Xh_b$ coordinates
+exclude heads with $b\notin W'$ in $v$, and the $Xv_i$
+coordinates give $v[v_i]=x[u_{i,r-2}]$. All positive pure
+levels contribute to $Yv$ in $nK$. Taking the $K$-component
+of $Nx$ gives
+\[
+ (Nx,Yv)=\sum_{i\in J}x[u_{i,r-2}](a_i,b_i)+(c,w'),
+ \qquad c\in nK+C=C,\quad w'\in W'.
+\]
+This belongs to $S$ and $(u_{i,r-2},v_i)$ realizes every basis
+edge. Counting the cells gives
+\[
+ \dim K+\sum_{b\in\mathcal B}(m_b+(s-2)d_b)
+       +(r+1)\dim S+(r-2)\dim R+\dim C
+\]
+for $\dim M$, implying the claimed bound since both relations
+have dimension at most $2\dim K$.
+\end{proof}
+
+
+\section{Compression and exact completion}
+\label{sec:compression}
+
+We prove Theorem~\ref{thm:cost}. The two spaces need not initially
+have the same dimension. The key is to complete the arrows to an
+exact two-periodic complex without changing either the output or
+the proposed cost.
+
+\paragraph{Pullback on the even side.}
+Given a surjection $d:\widetilde B\to B$, put
+\[
+ \widetilde S=(d\times d)^{-1}S,\qquad
+ \widetilde W'=d^{-1}W',\qquad \widetilde C=d^{-1}C .
+\]
+Then $\widetilde S(0)=d^{-1}S(0)$ and
+$\widetilde H_t=d^{-1}H_t$ for every $t$. Indeed, at each inverse
+step any successor in $B$ can be lifted, and every lifted edge
+projects to an edge. Thus $d$ induces an isomorphism of the even
+quotients at every stage: the new numerator and denominator are
+the full preimages of the old ones. These isomorphisms commute
+with $u$. In the other direction, given data upstairs with
+$\ker d\subseteq\widetilde C\cap\widetilde W'$, the data are
+precisely the pullback of their images, since $\widetilde S$
+contains both $(\ker d)\times 0$ and $0\times(\ker d)$.
+
+\paragraph{From coefficients to a diagram.}
+Take the marked space $K$ of Theorem~\ref{thm:grid} and put
+\[
+ A=\ker n,\qquad B=K/nK,\qquad d:K\twoheadrightarrow B,\qquad
+ \pi=d|_A,\qquad q(d x)=n^{r-2}x .
+\]
+The last formula is well defined with values in $A$ since
+$n^{r-1}=0$. Both composites vanish since $r-2\ge1$.
+Keep $R,W$ on $A$, and take the images of the even data under
+$d$. The marked-space inclusions give the diagram conditions:
+inclusion followed by $d$ takes the odd relation and mark into
+the even ones, while $n^{r-2}$ takes the latter upstairs into
+the odd ones. The odd filtration is unchanged, since all odd
+edges lie in $A\times A$ and the terminal subspace is zero.
+On the even side apply the pullback observation with
+$\ker d=nK$. The quotient identifications intertwine both
+degree-one arrows by the formulas for $\pi,q$, including the
+shift of one stage for $q$.
+
+Write $c_j$ for the number of length-$j$ Jordan blocks of $n$ on
+$K$. Each contributes one dimension on each side, but only
+length one contributes to $\rk\pi$, and only length $r-1$
+contributes to $\rk q$. Hence the exact slack is
+\begin{equation}\label{eq:slack}
+\begin{split}
+ f-\bigl(\dim A+\dim B-\rk\pi+(r-3)\rk q\bigr)
+   &=(f-\dim K)+\sum_{j=2}^{r-2}(j-2)c_j\\
+   &\ge0 .
+\end{split}
+\end{equation}
+The sum is empty for $r=3$. This proves the lower bound.
+
+\paragraph{Completion without charge.}
+Conversely, start with any diagram. Split
+\[
+ A=\im q\oplus A_0\oplus A_\pi,\qquad
+ B=\im\pi\oplus B_0\oplus B_q
+\]
+so that the first two summands on each side form $\ker\pi$
+and $\ker q$, respectively. Put
+$\widehat A=A\oplus B_0$, $\widehat B=B\oplus A_0$,
+let $i:A\hookrightarrow\widehat A$ be inclusion and let
+$e:\widehat B\twoheadrightarrow B$ be projection. Define
+\[
+ \widehat\pi(a,b_0)=(\pi a+b_0,\operatorname{pr}_{A_0}a),
+ \qquad
+ \widehat q(b,a_0)=(q b,0).
+\]
+Then $\ker\widehat\pi=i(\im q)=\im\widehat q$ and
+$\im\widehat\pi=(\im\pi\oplus B_0)\oplus A_0=\ker\widehat q$.
+The rank of $\pi$ increases by $\dim A_0+\dim B_0$, exactly
+the increase of the sum of the two dimensions; the rank of $q$
+does not change.
+
+Take the \emph{image} of $R,W$ under $i$ and the \emph{pullback}
+of $S,W',C$ under $e$. The identities
+$e\widehat\pi i=\pi$ and $\widehat q=i q e$ give all arrow
+inclusions. In particular an old odd vector can now acquire
+an extra forward component, but it lies in $\ker e$ and is
+invisible in the even quotients. The odd inverse stages are
+$i(V_t)$ by induction, because every odd edge is an image edge.
+Together with the pullback observation these same identities
+identify the outputs, with both arrows and periodicity preserved.
+
+\paragraph{Reconstruction.}
+Drop the hats for this exact diagram. Choose a basis in a
+complement to $\ker\pi$ and pair it with its image basis in
+$\im\pi$; similarly pair a basis complementary to $\ker q$
+with its image basis in $\im q$. By exactness these pairs
+exhaust bases on both sides. For each $\pi$-pair use one
+length-one block of $n$ on $K$, identifying its vector in
+$\ker n$ with the source and its class in $K/nK$ with the
+target. For each $q$-pair use a block of length $r-1$, identifying
+its top class in $K/nK$ with the source and its last vector in
+$\ker n$ with the target. This induces exactly $\pi,q$ by the
+preceding compression formulas. In particular
+\[
+ \dim K=\rk\pi+(r-1)\rk q
+       =\dim A+\dim B-\rk\pi+(r-3)\rk q .
+\]
+Keep the odd data and pull back the even data to $K$ along $d$.
+The forward inclusions give $R\subseteq\widetilde S$ and
+$W\subseteq\widetilde W'$; the reverse inclusions for
+$n^{r-2}$ follow from $q d=n^{r-2}$. Also
+$nK\subseteq\widetilde C\cap\widetilde W'$.
+Thus Theorem~\ref{thm:grid} realizes these data at $f=\dim K$.
+Compression recovers the exact diagram, proving attainment of
+the original diagram's cost. Larger $f$ are obtained by adding
+single free $kQ$-blocks with $N=0$: they have zero defect since
+their two marks $W,W'$ equal $YM$. This proves the theorem.
+
+\begin{corollary}\label{cor:rigidity}
+Every cost-minimizing realization has $XY=0$, and $N$ on $YM$
+has block lengths only in $\{1,2,r-1\}$. Some minimizing
+realization uses only lengths $1$ and $r-1$ there.
+\end{corollary}
+\begin{proof}
+Strict slack in \eqref{eq:slack} would permit a cheaper realization
+by reconstruction. Thus $K=YM$ and no length strictly between
+$2$ and $r-1$ occurs. Reconstruction gives the final assertion.
+\end{proof}
+
+\section{The least reverse rank and the eventual slope}
+
+Fix a realizable graded module over the chosen field $k$. For a backward
+pair write $h$ for the even length and $\ell$ for the odd length. Put
+\[
+ m=\sum_{\text{backward pairs}} w(h,\ell),\qquad
+ w(h,\ell)=
+ \begin{cases}
+ \ell & h<\infty,\\
+ 1 & h=\infty.
+ \end{cases}
+\]
+In particular, replacing a long finite even source by a persistent one
+can \emph{decrease} the cost of a backward arrow.
+
+\begin{theorem}\label{thm:slope}
+Among diagrams for the prescribed module, the least $\rk q$ is $m$.
+There is an explicit bound $c_0$ depending only on the block list
+such that Theorem~\ref{thm:cost} needs only diagrams with
+$\dim A,\dim B\le c_0$. On admissible orders the minimum is
+independent of $s$ and is the restriction of a nondecreasing,
+concave, piecewise affine function of $r\ge3$ with finitely many
+pieces. For $r-3>c_0$ it equals $c_*+(r-3)m$, where $c_*$ is the
+least $\dim A+\dim B-\rk\pi$ at reverse rank $m$.
+\end{theorem}
+
+\begin{proof}
+\emph{Forced paths.}
+Use the head basis from the block decomposition of \cite[Section 3]{DM}.
+For every backward pair $i$ lift its even head to $y_{i,1}\in S(0)$.
+If $h_i$ is finite we can take $y_{i,1}\in H_{h_i}$: its class dies
+at stage $h_i$, so subtract a term in $W'$ from the lift. Choose
+a path of $h_i$ edges in $S$ from this lift to $C$, retaining the first
+$w_i=w(h_i,\ell_i)$ entries, including the endpoint when $\ell_i=h_i+1$.
+For infinite $h_i$ retain just the lift.
+
+The entries $z_{i,j}=qy_{i,j}$, $1\le j\le w_i$, form paths in $R$
+starting with an incoming edge $0\to z_{i,1}$. The classes of the
+$z_{i,1}$ in $O_1$ are the paired odd generators there, by the
+formula for $b_0$. For each $j\ge1$ the heads with $w_i\ge j$
+have independent images in $O_{j-1}$: for $j=1$ project to $O_1$,
+and for $j\ge2$ use survival of these distinct generators since
+$\ell_i\ge j$. Thus all retained $z_{i,j}$ are independent.
+Indeed, in a nontrivial dependence take the largest position $j$
+with a nonzero coefficient. Align the paths at the terms of the
+dependence, padding on the left by zeros. Taking the same linear
+combination over the preceding $j-1$ steps gives a path to zero
+from the combination of heads with the position-$j$ coefficients.
+That puts this combination in $V_{j-1}$, a contradiction.
+This is the path argument of \cite[Section 6]{DM}, now requiring
+neither a terminal condition on a retained path nor any restriction
+on the other summands. It proves $\rk q\ge m$.
+
+\emph{Attainment.}
+Use the elementary relations of \cite[Section 4]{JC}. A finite
+length $d$ uses $d$ independent states with relation spanned by
+the arrows $0\to x_1\to\cdots\to x_d\to0$. A persistent string
+uses only $0\to x_1$ on one state. With zero marks these give
+the indicated strings: after $t$ inverse steps from zero one gets
+the last $\min(t,d)$ states in the finite case and zero otherwise.
+Take the odd relation on $A$ and the even one on $B$. All maps and
+marks not specified below are zero.
+\begin{itemize}
+\item Use these strings separately for isolated summands.
+For a forward pair send the common prefix of states by $\pi$
+to the corresponding even states and all remaining odd states to zero.
+For a persistent odd source this means just head to head.
+\item For a backward pair with $h=\infty$, send the single even
+state by $q$ to the odd head, regardless of the odd length.
+\item For a backward pair with $h<\infty$, use odd length $\ell$
+and even chain size $d=\max(h,\ell)$. Map the first $\ell$ even states
+by $q$ to the corresponding odd states, and any others to zero.
+If $d=h+1$, take $C$ to be the last even line. It is in $\ker S$,
+and starting at this line the inverse filtration contains precisely
+the last $\min(t+1,d)$ states at stage $t$, giving even length $h$.
+\end{itemize}
+Each prefix map respects edges: truncation at a finite target uses its
+last edge to zero, and a persistent source requires only the incoming
+edge. The head maps therefore give the required arrows, with the
+backward image read one stage later. Direct sum gives rank $m$.
+Define $c_0$ by evaluating $\dim A+\dim B-\rk\pi$ on this construction.
+
+\emph{Bounded search.}
+Write $c=\dim A+\dim B-\rk\pi$. Any diagram with $c>c_0$ is
+dominated by the construction for all $r\ge3$, and
+$c\ge\max(\dim A,\dim B)$. The remaining integer pairs $(c,\rk q)$
+form a finite set independent of the orders. Taking the lower envelope
+of their lines gives the assertions, since a slope at least $m+1$
+cannot minimize when $r-3>c_0$.
+\end{proof}
+
+Over a finite field this is an exact finite algorithm, not a complexity
+bound. Enumerate the bounded spaces in coordinates, their subspaces
+and maps, and impose the diagram conditions. The increasing inverse
+filtrations stabilize by step $c_0$, since equality at any step
+persists. Compare the finite head flags and arrow ranks of
+\cite[Section 3]{DM} with the prescribed list, including the full
+head spaces as the levels at infinity. Equivalently, test graded
+isomorphism by enumeration through one step beyond stabilization of
+both inputs: the later $u$ maps are invertible and the arrows commute
+with them. No decision procedure over an arbitrary field is asserted.
+
+\section{A dimension bound and a sharp mixed family}
+
+Count the states of a finite string by its length and of a persistent
+string by one. Write $o,e$ for the sums of the odd and even state
+counts, respectively. Let $d$ be the number of backward pairs with
+$h<\infty$ and $\ell=h+1$. Let $t$ be the sum, over forward pairs, of the
+smaller of the two state counts in each pair. In particular,
+a persistent odd source paired to a finite even target
+of length $h>1$ contributes one, not $h$. The construction of Theorem~\ref{thm:slope}
+has
+\[
+ c_0=o+e+d-t.
+\]
+Indeed it adds just one extra even state for each of the $d$ pairs;
+its forward map has rank $t$. With $m$ as in that theorem put
+$M_0=\max(o,e+d)$ and $\delta=\min(o,e+d)-t-m$.
+
+\begin{corollary}\label{cor:bounds}
+Every realizable module satisfies
+\[
+ M_0+(r-2)m\ \le\ f_{\min}\ \le\
+ M_0+(r-2)m+\delta .
+\]
+In particular $\delta\ge0$; if $\delta=0$ these bounds agree
+at every admissible order. Moreover if $r-2>\delta$, every
+minimizing diagram has reverse rank $m$, so $f_{\min}$
+is given by the line $c_*+(r-3)m$ from Theorem~\ref{thm:slope}.
+\end{corollary}
+
+\begin{proof}
+We first show $\dim A\ge o$. Choose representatives of a basis
+of all odd heads, compatible with the length flag. A finite head
+of length $\ell$ can be represented in $R(0)\cap V_\ell$
+by subtracting a term in $W$. Retain the first $\ell$ entries
+of a path of $\ell$ edges to zero, and retain one representative
+for each persistent head. The largest-position argument of
+Theorem~\ref{thm:slope} makes these entries independent, since
+at position $j$ their heads with length at least $j$ are independent
+modulo $W+(R(0)\cap V_{j-1})$. This counts $o$ vectors.
+
+Similarly choose a basis of all even heads respecting the
+length flag, lifting a finite head of length $h$ into
+$S(0)\cap H_h$ and following $h$ edges to $C$.
+Retain the first $h$ entries and one representative for each
+persistent head. These $e$ entries are independent \emph{modulo}
+$W'+C$. In fact a combination lying in $W'+C$ has some
+largest nonzero position $j$. If $j=1$, it lies in $S(0)$,
+so is zero in $E_0$ since $W'\subset S(0)$ and $H_0=C$.
+If $j>1$, take the same combination of aligned paths over
+the preceding $j-1$ steps as above, using zero before the head.
+The last edge can be changed by a term $(0,w')\in S$,
+$w'\in W'$, to end in $C$ rather than $W'+C$.
+Thus a nontrivial combination of the heads of length at least
+$j$ belongs to $H_{j-1}$, contradicting independence in
+$E_{j-1}$. For each backward pair counted by $d$ the chosen
+path also has a terminal vector $y_{i,h_i+1}$ in $C$.
+Choose the head basis to be the block basis. The images under
+$q$ of these terminal vectors are among the independent retained
+vectors in the proof of Theorem~\ref{thm:slope}, with the same
+choice of finite paths. Hence the $d$ terminal vectors are
+independent, and adding them to the $e$ already independent
+modulo $W'+C$ gives $\dim B\ge e+d$.
+
+Finally $\pi q=q\pi=0$ gives
+$\rk\pi+\rk q\le\min(\dim A,\dim B)$. If $z=\rk q$,
+the cost of any diagram is therefore at least
+\[
+ \dim A+\dim B-\rk\pi+(r-3)z
+ \ \ge\ \max(\dim A,\dim B)+(r-2)z
+ \ \ge\ M_0+(r-2)z .
+\]
+By Theorem~\ref{thm:slope}, $z\ge m$ and there is a diagram
+of cost $c_0+(r-3)m=M_0+(r-2)m+\delta$.
+This proves the two bounds and also shows that a diagram with
+$z\ge m+1$ cannot minimize once $r-2>\delta$.
+\end{proof}
+
+For instance, take any mixture of isolated odd strings, forward
+pairs, and backward pairs subject to the condition that each
+backward pair with finite even source has $\ell=h$ or $\ell=h+1$
+and that each forward pair has finite odd source or even state count one.
+There are no isolated even strings in this family; persistent
+backward sources are unrestricted. For each forward pair the
+even state count is no greater than the odd count, and contributes
+exactly its size to $t$. For a finite backward pair the even
+count plus its contribution to $d$ equals $\ell$, its contribution
+to $m$ and its odd count. For an infinite backward source the
+even count is one, again equal to its contribution to $m$
+and no greater than its odd count. Isolated odd strings only add
+to $o$. Consequently $e+d=m+t\le o$ and $\delta=0$:
+the exact cost for the entire mixed family is $o+(r-2)m$.
+In contrast, a single persistent odd source paired forward to
+an even string of finite length $h>1$ has $o=t=1$, $e=h$, $m=d=0$;
+the bounds give $f_{\min}=h$.
+
+\subsection*{An unbounded saving from two blocks}
+
+\begin{proposition}\label{prop:save}
+For integers $H\ge\ell\ge2$ and $D\ge1$, take a backward pair
+of even length $H$ and odd length $\ell$, and a forward pair
+of odd length $H+D$ and even length $\ell+D$. Their direct sum has
+\[
+ f_{\min}=H+D+(r-1)\ell .
+\]
+This saves $H-\ell$ compared with the sum of the two minima.
+\end{proposition}
+\begin{proof}
+For the backward pair alone Corollary~\ref{cor:bounds} gives
+$H+(r-2)\ell$; for the forward pair alone it gives $H+D$.
+Together $o=e=H+\ell+D$, $m=\ell$ and $d=0$, so the displayed
+answer is a lower bound.
+
+Use elementary chains $z_1,\ldots,z_\ell$ and
+$x_1,\ldots,x_{H+D}$ on $A$, and $y_1,\ldots,y_H$ and
+$v_1,\ldots,v_{\ell+D}$ on $B$, with zero marks. With
+out-of-range basis elements interpreted as zero set
+\[
+ \pi z_i=0,\qquad \pi x_j=v_j-y_{j-D},\qquad
+ qy_i=z_i,\qquad qv_j=z_{j-D}
+\]
+on the indicated bases. Each summand sends a chain to a target
+chain after an initial delay, ending at or before the last
+source position. It therefore preserves the relation, including
+both end edges. On the heads only $x_1\mapsto v_1$ and
+$y_1\mapsto z_1$ survive. The two terms of $q\pi x_j$ cancel
+and $\pi q=0$. The $H+D$ images of the $x_j$ are independent:
+use the first $D$ coordinates of the $v$ chain and then the
+$H$ coordinates of the $y$ chain. Thus $\rk\pi=H+D$ and
+$\rk q=\ell$, attaining the bound by Theorem~\ref{thm:cost}.
+\end{proof}
+The delay is essential to this construction: it changes neither
+head map but lets the two tails cancel under the reverse map.
+Here $\delta=H-\ell$ can be arbitrarily large even though the
+lower bound is attained.
+
+\section{A rank problem when the backward action vanishes}
+
+Suppose $b_0=0$, hence all $b_t=0$. Use the elementary relations
+of Theorem~\ref{thm:slope} on spaces $O,E$ of dimensions $o,e$
+from the two string lists, with zero marks. Write $P_0$ for the
+matrix of $a_0$ between their heads in the block bases. In
+particular $P_0$ records the prescribed forward matches.
+
+\begin{theorem}\label{thm:windows}
+Let $\rho$ be the greatest rank of a map $F:O\to E$ preserving
+the elementary relations and equal to $P_0$ on heads. Then
+$f_{\min}=o+e-\rho$. If in addition $a_0=0$, let $o_j,e_j$
+be the numbers of odd and even strings of finite length $j$.
+Then over every field in the stated setting
+\[
+ \rho=\min_{t\ge1}
+ \left(\sum_{h<t}h e_h+\sum_{j\ge t+1}(j-1)o_j\right).
+\]
+Persistent strings contribute to $o,e$ but not to this cut.
+\end{theorem}
+\begin{proof}
+A maximizing map gives a diagram with $\pi=F$, $q=0$ and
+zero marks. The heads and their lifetimes determine all
+arrows by surjectivity of $u$. Conversely start with any diagram.
+Use the injection $i:O\hookrightarrow A$ and the quotient
+$d_B:B\twoheadrightarrow E$ from the two separate path constructions
+of \cite[proof of Theorem 4.1]{JC}. We specify the choices because
+the head matrix is not free here.
+
+Choose both head bases from the same block decomposition.
+On the odd side lift finite heads into $V_j$ for their respective
+lengths $j$ and follow their paths to zero, retaining the first
+$j$ entries. Persistent heads use just one lift. This gives the
+injection by the proof of Corollary~\ref{cor:bounds}, taking
+elementary odd edges to $R$. On the even side, for each finite
+head of length $h$ extend its dual coordinate on $S(0)$, pulled
+back from $E_0$, to a functional $\lambda_1$ on $B$ killing
+$H_{h-1}$. It kills the required intersection by the length flag.
+For $2\le j\le h$ impose $\lambda_j(y)=\lambda_{j-1}(x)$ on
+$(x,y)\in S$ and extend killing $H_{h-j}$. This is possible
+because $\lambda_{j-1}$ kills $H_{h-j+1}$, which contains
+$\ker S$ and all predecessors of $H_{h-j}$. For persistent
+heads extend their dual coordinates killing $\bigcup_t H_t$.
+These functionals define $d_B$, inducing the prescribed head
+coordinates on $S(0)$, where all non-head coordinates vanish.
+It is onto: along a chosen path from a finite head of length $h$
+to $C$, the entry at position $j\le h$ maps to its position-$j$
+basis vector plus terms in earlier positions, by iterating the
+recursion. Persistent heads already map to their basis vectors.
+
+Now $F=d_B\pi i$ is a relation map. The finite targets obey
+the edge recurrence, persistent targets vanish on finite sources
+because these reach zero along $S$ after applying $\pi i$, and
+a persistent source needs only the incoming edge at its head.
+Its head matrix is exactly $P_0$. Since
+\[
+ \rk\pi\le(\dim A-o)+\rk F+(\dim B-e),
+\]
+Theorem~\ref{thm:cost} gives the required lower bound.
+
+For completeness, a block from finite length $j$ to finite length
+$h$ has row $a$, column $b$ entry $\lambda_{b-a+1}$, with parameters
+zero outside $1,\ldots,j-h+1$. This follows from the shift of all
+non-head coordinates on an edge and the two end edges.
+Finite-to-persistent blocks vanish; persistent columns are arbitrary
+head vectors before imposing $P_0$. When $P_0=0$, every first
+column vanishes. Deleting it in each finite source leaves precisely
+the unconstrained window problem with lengths $j-1$ and $h$
+(discard length zero); all other blocks are zero. The full finite
+rank cut of \cite[Theorem 5.1]{JC} now gives the formula.
+\end{proof}
+
+\paragraph{Scope and verification.}
+The bounded optimization need not be efficient. We do not determine
+whether a slope change occurs for some input, or whether the general
+minimum can depend on the field at fixed characteristic. Neither
+order-two regime is covered. The accompanying Lean checks treat
+projection and marker identities, transport of stages and arrows,
+path independence, numerical consequences and the two-chain
+construction under explicit hypotheses. They do not verify the full
+cohomology comparison, all basis choices or the entire optimization
+theorem. Finite controls test signed tensor complexes, cup maps,
+relations and constrained ranks; they do not replace the proofs.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{BSTW} T. Berger, H. de Snoo, C. Trunk and H. Winkler,
+\href{https://arxiv.org/abs/2209.14234}{A Jordan-like decomposition
+for linear relations in finite-dimensional spaces},
+arXiv:2209.14234.
+\bibitem{Han} Y. Han,
+\href{https://arxiv.org/abs/math/0403088v2}{Subrepresentations of
+Kronecker representations}, Linear Algebra Appl. 402 (2005), 150--164.
+Numbering refers to the preprint.
+\bibitem{DM} \href{https://github.com/JA20261201/MATH/tree/bd87c9743e357d322fa64f70211e491e652de60f/publications/2027-01-02/groups/DefectModules}{Which graded modules occur as restriction defects? An endpoint condition for two cyclic groups}, companion research manuscript, January 2, 2027.
+\bibitem{JC} \href{https://github.com/JA20261201/MATH/tree/237c74494f7149d9f8a23baccb80974cc005c5fe/publications/2027-01-02/groups/JointCost}{Sharing blocks across cohomological degrees:
+a joint restriction theorem for two cyclic groups}, companion research
+manuscript, January 2, 2027.
+\end{thebibliography}
+\end{document}

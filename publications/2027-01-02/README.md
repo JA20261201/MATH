@@ -112,6 +112,10 @@
 
 不仅指定每个正次数的维数，还保留杯积映射。给出实现的充要条件、第一因子阶大于二时的四类基本块和重数恢复方法，并证明只看维数可能把所需满长块数低估任意大的倍数。
 
+**[限制缺陷的乘积成本与无界节省 / The cost of multiplication in restriction defects](groups/MixedCost/MixedCost.pdf)** · 10 页 · [TeX](groups/MixedCost/MixedCost.tex) · [复验说明](groups/MixedCost/README.md) · [Lean 清单](groups/MixedCost/manifest.json) · [杯积复算](groups/MixedCost/check.py) · [矩阵秩](groups/MixedCost/windows.py)
+
+两群阶均大于二时，把保留杯积的混合配对最小成本化为两个有界空间上的优化。只用一个正向配对和一个反向配对，联合实现就能比分别最优实现少任意多个满长块。
+
 ## Lean 形式化 · Selected formal proofs
 
 **[第二十批：不变类的提升缺陷 / The range of restriction defects](verification/lean-20/README.md)** · [Lean](verification/lean-20/FixedRange.lean) · [有限复算](verification/lean-20/check.py) · [清单](verification/lean-20/manifest.json)
