@@ -13,6 +13,7 @@
 | [保留除子关系的捏合](geometry/PinchingWithPrescribedSupports/PinchingWithPrescribedSupports.pdf) · Pinching with prescribed supports · [TeX](geometry/PinchingWithPrescribedSupports/PinchingWithPrescribedSupports.tex) | 5 | [范围与命令](geometry/PinchingWithPrescribedSupports/README.md) · [Lean](geometry/PinchingWithPrescribedSupports/manifest.json) · [有限复算](geometry/PinchingWithPrescribedSupports/orbits.py) |
 | [有理节点曲线与单位秩](geometry/RationalNodesAndUnitRank/RationalNodesAndUnitRank.pdf) · Rational nodes and unit rank · [TeX](geometry/RationalNodesAndUnitRank/RationalNodesAndUnitRank.tex) | 5 | [范围与命令](geometry/RationalNodesAndUnitRank/README.md) · [Lean](geometry/RationalNodesAndUnitRank/manifest.json) · [精确复算](geometry/RationalNodesAndUnitRank/check_nodes.py) |
 | [相容模式的表示代价](geometry/CostOfCompatibility/CostOfCompatibility.pdf) · The cost of compatibility · [TeX](geometry/CostOfCompatibility/CostOfCompatibility.tex) | 5 | [范围与命令](geometry/CostOfCompatibility/README.md) · [Lean](geometry/CostOfCompatibility/manifest.json) · [符号判据复算](geometry/CostOfCompatibility/check_signs.py) |
+| [连通和分解与消去律失效](geometry/ConnectedFactors/ConnectedFactors.pdf) · Connected factors of local Gorenstein algebras · [TeX](geometry/ConnectedFactors/ConnectedFactors.tex) | 10 | [范围与命令](geometry/ConnectedFactors/README.md) · [Lean](geometry/ConnectedFactors/manifest.json) · [有限实例](geometry/ConnectedFactors/check.py) · [奇素数族](geometry/ConnectedFactors/check_high.py) |
 
 ## 有序乘法张量 · Ordered multiplication tensors
 

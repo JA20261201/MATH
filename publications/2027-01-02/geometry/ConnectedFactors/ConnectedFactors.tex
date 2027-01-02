@@ -1,0 +1,734 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[hmargin=26mm,vmargin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\HH}{\mathrm H}
+\newcommand{\TT}{\widehat{\mathrm H}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\C}{\mathcal C}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\soc}{\operatorname{soc}}
+\newcommand{\Nat}{\operatorname{Nat}}
+\newcommand{\Ann}{\operatorname{ann}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\st}{\sigma}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\ch}{\operatorname{char}}
+\title{Connected factors of local Gorenstein algebras:\\
+a cubic invariant and failure of cancellation}
+\author{}
+\date{January 2, 2027\\\small AI-generated mathematical manuscript; independently AI-checked, not human peer-reviewed}
+\begin{document}
+\maketitle
+\begin{abstract}
+Over every infinite field of characteristic two a single length-$19$
+algebra has infinitely many nonisomorphic indecomposable complements
+to varying embeddings of the same quadratic factor $k[w]/(w^3)$, even with the socle
+identifications specified. We describe how the complement changes.
+The number of indecomposable factors of socle degree at least three
+is the number of indecomposable blocks of a nondegenerate trilinear form. A second,
+bilinear invariant gives the exact range of total factor counts. It
+splits off in every characteristic. Outside characteristic two, or
+when this invariant is alternating, the multiset of unmarked factors
+is unique. We also characterize which specified isomorphisms lift
+before identifying socles. A separate mixed-characteristic example
+has three indecomposables in one decomposition and two in another,
+giving negative answers to the general count and lifting questions
+of Ananthnarayan, Celikbas, Laxmi and Yang. A second example shows
+failure of uniqueness even at equal counts. In odd residue
+characteristic the failure persists for arbitrarily high socle
+degrees by redistributing the integer prime across factors.
+\end{abstract}
+
+\section{The question and the category}
+Let $A$ be a finite-dimensional commutative local Gorenstein
+$k$-algebra with residue field $k$, maximal ideal $\mm$ and socle
+$S=k\st=\mm^j$, where $j=\max\{i:\mm^i\ne0\}\ge2$. Until Section~\ref{sec:mixed}, work
+over the indicated coefficient field, with $k$-isomorphisms. In a
+connected sum one takes the fibre product over $k$ and identifies
+chosen socle generators. Equivalently the maximal ideals of the
+factors share $S$, are in direct sum modulo $S$, and multiply pairwise
+to zero. A factor must have socle degree at least two;
+\emph{indecomposable} uses this convention. Call a factor
+\emph{quadratic} if its socle degree is two and \emph{high} otherwise.
+Unmarked means we forget the generator when comparing factors.
+
+This is a fixed-coefficient-field version of Questions 5.2 and 5.9
+of Ananthnarayan, Celikbas, Laxmi and Yang \cite{ACLY}. Their
+Theorem 5.8 treats graded uniqueness in degree at least three;
+Theorem 5.7 addresses, in particular, a lifting hypothesis.
+This convention matters outside the fixed-field setting. For
+instance, allowing degree-one inputs and mixed characteristics,
+the connected sum of $\mathbb Z/4$ and
+$(\mathbb Z/4)[x]/(2x,x^2-2)$ identifying the two copies of $2$
+is $\mathbb F_2[x]/(x^3)$: the common unit doubles to zero, $x^2$
+is still nonzero, and the length is three. Neither input is that output.
+
+Choose $\lambda:A\to k$ linear with $\lambda(\st)=1$. Set
+\[
+ V=\mm/S,\qquad b(x,y)=\lambda(xy),\qquad C(x,y,z)=\lambda(xyz)
+\]
+using arbitrary lifts in $\mm$. Put
+\[
+ W=\rad C,\quad D=W^\perp,\quad R=W\cap D,\quad
+ (H,\beta)=(W/R,\bar b),\qquad (U,c)=(V/W,\bar C).
+\]
+Orthogonality is for $b$. The trilinear radical is the kernel in one
+slot against all pairs. A block decomposition is a direct sum on which
+mixed evaluations vanish. We use tensors, not diagonal polynomial
+functions. The form $c$ uses the chosen $\lambda$; it is the
+block count that we assert is intrinsic.
+
+\begin{theorem}\label{thm:main}
+Write $a$ for the number of indecomposable blocks of $c$ (zero on the
+zero space), and $n=\dim H$.
+\begin{enumerate}
+\item Every indecomposable decomposition has exactly $a$ high factors.
+Its quadratic factors correspond to an orthogonal splitting of $\beta$
+into indecomposables. Every such splitting occurs.
+\item If $\ch k\ne2$, there are $a+n$ factors, unique up to unmarked
+isomorphism and permutation. If $\ch k=2$ and $\beta$ is alternating,
+the analogous number is $a+n/2$, again with uniqueness.
+In particular decompositions into indecomposable high factors
+are unique up to isomorphism and permutation over every field.
+\item If $\ch k=2$ and $\beta$ is nonalternating, put
+$X=\{h\in H:\beta(h,h)=0\}$ and $2d=\rk(\beta|_{X\times X})$.
+The possible total counts are precisely
+$a+n-d,\ldots,a+n$. Even with $a=n=1$, the set of possible high
+factor isomorphism types can be infinite.
+\end{enumerate}
+\end{theorem}
+
+\paragraph{Relation to earlier work.}
+The reduction to a nonunital algebra with perfect invariant pairing,
+its reconstruction and the direct sum description are already in
+Hoyois, Jelisiejew, Nardin and Yakerson
+\cite[Construction 2.19, Propositions 2.20 and 2.22]{HJNY}
+in greater generality, including characteristic two.
+Bordemann \cite[Theorem 2.1]{B} already gives matching and
+isomorphisms for the nonzero-product indecomposable ideals in the
+orthogonal decomposition of a metrised algebra. Applied to $V$ with
+its invariant $b$, this anticipates the invariance of the high count
+and matches factors \emph{modulo the socle}. It is the passage back
+through the socle, not that matching, which can fail here.
+Fels and Kaup \cite[Proposition 5.13 and Sections 6--7]{FK} give
+quadratic-cubic reconstruction and a reduced versus quadratic
+splitting in characteristic zero, using nil-polynomials and smash
+products. For the quadratic form viewpoint see \cite[Example 3.7]{AAM}
+and the reference there to Sah. In characteristic two we need the
+whole bilinear form. We give direct proofs to track socles, explain
+the trilinear computation of the blocks, and isolate the variation
+responsible for the infinite family. We make no priority claim.
+
+\section{Splitting the last symmetric layer}
+The pairing $\lambda(xy)$ on $A$ is perfect: every nonzero ideal
+meets $S$ nontrivially, by taking a last nonzero power of $\mm$
+acting on it. For the same reason the orthogonal of any ideal is its
+annihilator. Thus $b$ is perfect on $V$, and
+\[
+ W=(0:\mm^2)/S,\qquad D=\mm^2/S,\qquad
+ H\simeq (0:\mm^2)/\big((0:\mm^2)\cap\mm^2\big).
+\]
+Here $0:\mm^2$ lies in $\mm$ since $\mm^2\ne0$.
+The product $\mu$ induced on $V$ satisfies
+$b(\mu(x,y),z)=C(x,y,z)$. In particular $W$ annihilates $V$ under
+$\mu$. Using the unique $\lambda$-zero lifts of $V$ in $\mm$, actual
+multiplication in $\mm=V\oplus k\st$ becomes
+\begin{equation}\label{eq:reconstruction}
+ (x+s\st)(y+t\st)=\mu(x,y)+b(x,y)\st.
+\end{equation}
+Consequently connected sums correspond precisely to decompositions of
+$V$ into nonzero simultaneous blocks for $b,C$: mixed products vanish,
+$\mu$ stays in each block by perfection, and the socle of each
+resulting factor is exactly $S$, again by perfection. Conversely each
+factor contains $S$, hence contains the chosen lifts of its image.
+A block has degree two exactly when $C$ is zero there.
+
+\begin{proposition}\label{prop:peel}
+For any vector space complement $H_0$ of $R$ in $W$, the splitting
+$V=H_0\perp K$, $K=H_0^\perp$, separates the entire quadratic part.
+The remaining pair on $K$ has trilinear radical $R$, totally isotropic
+for $b$. Conversely the sum of all quadratic blocks in any complete
+indecomposable splitting is such an $H_0$.
+\end{proposition}
+\begin{proof}
+The form on $H_0$ is $\beta$, nonsingular, and $C$ vanishes whenever a
+slot belongs to $H_0$. Its radical on $K$ is $K\cap W=R$.
+A totally isotropic radical cannot contain a nonsingular nonzero block.
+Conversely if a remaining high indecomposable had nonzero nonsingular
+quotient of its radical, the same argument would split off a quadratic
+block. Apply this to the orthogonal sum of the factors.
+Zero spaces here and below are omitted.
+\end{proof}
+
+For $j\ge3$ the space $H$ is precisely $Q_A(j-2)_1$ by
+\cite[(1.14)]{IMM}: the extra term $0:\mm=S$ in the denominator
+already lies in $\mm^2$. Thus if the last symmetric piece is $(0,n,0)$
+with $n>0$, there is a connected summand in $n$ variables, including
+in characteristic two. To see the coordinate assertion of
+\cite[Definition 2.11, Theorem 2.13 and after Example 2.14]{IMM},
+take $\lambda$ from the given divided-power dual generator, scaling
+$\st$ to normalize. Choose minimal generators lifting a basis of
+$H_0$ and a basis of $K/D$, with $\lambda$-zero representatives.
+They give a formal change of variables in a minimal power series
+presentation, since the tangent matrix is invertible. In these
+coordinates the divided-power coefficient at a multi-index is
+$\lambda$ on the corresponding monomial, by contraction. Mixed
+coefficients vanish; terms involving the first group stop at degree
+two since it annihilates $\mm^2$. Its quadratic part uses all $n$
+variables by nonsingularity. A constant goes to the other part.
+No diagonalization is needed; a hyperbolic plane gives a mixed
+monomial \emph{inside} the quadratic group.
+
+This addresses the characteristic-two existence issue, not a
+sum-of-squares normal form. Compare the diagonalization in
+\cite[Proposition 5.1]{J} and the annihilator splitting under the
+associated-graded fibre product assumptions in
+\cite[Setup 3.3, Proposition 4.4, Theorem 4.6]{Gr}.
+
+\section{The high factors}
+Keep $K$ fixed. Then $K/R=U$, $R^\perp$ inside $K$ is $D$, and
+$E=D/R\subset U$. Write $\pi:\mm\to U$ for the quotient, also using
+$\pi$ on $V$. The form $c$ has zero radical. Its finest splitting
+is unique as a set of subspaces \cite[Theorem 1.2]{HLYZ}. Indeed
+the projections migrate between any two slots of $c$. Two such maps
+$P,Q$ commute, since
+\[
+ c(PQx,y,z)=c(Qx,Py,z)=c(x,Py,Qz)=c(Px,y,Qz)=c(QPx,y,z).
+\]
+Nondegeneracy gives $PQ=QP$, so two
+splittings have a common refinement by products of projections.
+
+\begin{proposition}\label{prop:cubic}
+Every block splitting $U=\bigoplus U_i$ of $c$ lifts to simultaneous
+blocks of $K$. Conversely a simultaneous splitting of $K$ descends to
+a splitting of $c$ without losing nonzero blocks.
+\end{proposition}
+\begin{proof}
+Write $M$ for multiplication on $U$ induced by $\mu$, possible
+because $W$ annihilates $V$. Across distinct blocks the product even
+in $V$ is zero: test against $b$ and use $C$. Moreover, if $P$ is
+a block projection and $\pi a=P\pi x$, then
+\[
+ P\pi(xt)=\pi(at)\qquad (x,t\in\mm).
+\]
+Indeed test the left side against $\pi y,\pi z$ in $c$, move $P$ to
+$\pi y$, lift it there to $y'$, and rewrite
+$\lambda(xty'z)=c(\pi x,P\pi y,\pi(tz))=\lambda(atyz)$.
+Thus $E=\bigoplus E_i$ where $E_i$ is spanned by $M(U_i,U_i)$ in $U_i$.
+
+The perfect form on $D/R$ induced by $b$ makes these $E_i$ orthogonal
+to one another. More precisely, a suitable lift in $D$ of $E_i$ pairs to zero
+with any lift in $K$ of $U_j$ for $j\ne i$: use products representing
+$E_i$ and the mixed vanishing of $C$. Here one must choose the lift
+of $E_i$ suitably, since adding $R$ could change this last pairing.
+Explicitly choose a basis of $E_i$ from such products and use their
+lifts given by $\mu$ on $K$; the claim with arbitrary lifts holds
+when the other vector lies in $D$.
+
+Choose $U_i=E_i\oplus L_i$. The pairing identifies $R$ perfectly
+with $(U/E)^*$, hence $R=\bigoplus R_i$ dual to the $L_i$.
+Use the product lifts of the $E_i$ just chosen and any lifts of the
+$L_i$. For $i<j$ add to the lifts of $L_i$ the unique linear correction
+in $R_j$ killing their pairing with $L_j$. This affects no other
+cross pairing since $R$ is totally isotropic and perpendicular to $D$.
+Taking each lifted $U_i$ together with $R_i$ gives the desired
+orthogonal splitting. The converse follows by taking radicals
+blockwise: a whole nonzero block cannot be contained in the totally
+isotropic $R$.
+\end{proof}
+
+\begin{proposition}\label{prop:compress}
+For fixed $K$ its indecomposable simultaneous blocks match uniquely
+between any two decompositions by their images in $U$. Corresponding
+blocks are isometric for both forms, giving isomorphic factors with
+the indicated socle generators.
+\end{proposition}
+\begin{proof}
+Proposition~\ref{prop:cubic}, also applied inside each block,
+identifies their images with the finest splitting of $c$. For
+matched projections $P,Q$ on $K$, the projections coincide on the
+quotient $U$. For $x\in PK$, $x-Qx$ lies in $R$ and is orthogonal
+to $QK$. Hence $Q$ on $PK$ preserves $b$ by isotropy and preserves
+$C$ by definition of $R$. By symmetry these injections are bijective.
+Use \eqref{eq:reconstruction}.
+
+For an alternative compression argument, take any three simultaneous
+block projections $P,Q,T$ (not necessarily from the same splitting).
+Then
+\[
+ PQPTP=PQTP .
+\]
+In fact $a=TPx$ and $d=QPy$ belong to $PK$ modulo $R$ by commutation
+on $U$. Thus $Pa-a,Pd-d\in R$, and
+$b(Pa-a,d)=b(Pa-a,Pd)=0$ by self-adjointness and isotropy.
+Pair against arbitrary $y$ to conclude the identity.
+Consequently $PQ_iP$ for a full splitting $(Q_i)$ are mutually
+orthogonal self-adjoint idempotents summing to $P$ and migrating in
+$C$ (the word is palindromic). For primitive $P$ exactly one equals
+$P$, the rest vanish. In the matching case $PQP=P$, and conversely
+$QPQ=Q$ for the primitive match, by the same dichotomy since
+$PQPQP=P$. This is the projection calculation used in the certificates.
+\end{proof}
+
+\section{Changing the quadratic summand}
+All the choices in Proposition~\ref{prop:peel} are graphs of linear
+$\phi:H_0\to R$. Their perpendiculars are graphs over $K$ of
+$\psi:K\to H_0$ defined by
+\[
+ \beta(\psi x,h)=-b(x,\phi h).
+\]
+We identify $H_0$ with $H$. Thus $\psi$ runs through \emph{all} maps
+$K/D\to H$, since $K/D$ pairs perfectly with $R$. Pulling the forms
+on the new core back to $K$ gives
+\begin{equation}\label{eq:variation}
+ C'=C|_K,\qquad b'(x,y)=b(x,y)+\beta(\psi x,\psi y).
+\end{equation}
+In particular $\mu$ is unchanged because its image lies in $D$.
+
+If $2$ is invertible, take $T=\frac12\,1_H$. If $\beta$ is
+alternating in characteristic two, use projection onto one side of
+a symplectic basis. In either case
+$\beta(Tu,v)+\beta(u,Tv)=\beta(u,v)$. The map
+\[
+ x\longmapsto x+\phi T\psi x
+\]
+is an isometry from $(b,C)|_K$ to $(b',C')$: the two cross terms
+cancel the added pairing and the correction has image in $R$ and
+vanishes on $D$, hence squares to zero as an operator.
+Composing with the graph inclusion and using
+Proposition~\ref{prop:compress} proves high uniqueness in these cases.
+In characteristic two the diagonal change in \eqref{eq:variation}
+is $x\mapsto\beta(\psi x,\psi x)$, which need not vanish.
+
+For clarity about total counts, the indecomposable nonsingular
+symmetric forms are lines and, in characteristic two, alternating
+planes. Split off a vector of nonzero norm whenever possible; a
+remaining alternating space splits into hyperbolic planes. In
+characteristic two a nonalternating form can be diagonalized
+completely: a line of norm $e\ne0$ plus an alternating plane is
+isometric to $\langle e,e,e\rangle$, using the basis
+$(111),(110),(011)$ in the diagonal model and scaling a plane vector.
+For nonalternating $\beta$ at most $d$ planes occur, as their sum is
+nonsingular inside $X$. Conversely take any $p\le d$ orthogonal
+hyperbolic planes in $X$ by splitting its alternating form modulo
+its radical. Their perpendicular in $H$ is nonalternating, so can be
+diagonalized. This gives $n-p$ quadratic factors. Every line gives
+$k[w]/(w^3)$ unmarked; every alternating plane gives
+$k[u,v]/(u^2,v^2)$ in characteristic two. This proves the count and
+uniqueness assertions of Theorem~\ref{thm:main}. Already the displayed
+three-vector basis gives counts three and two for the same algebra.
+
+\section{One fixed algebra with infinitely many complements}
+Here $\ch k=2$. Let $U$ be a space with a symmetric trilinear form
+$c$ of zero radical. For $f\in U^*$ form a unital algebra $B_f$ with
+maximal ideal $U\oplus U^*\oplus k\st$, annihilated by $\st$,
+and product
+\begin{equation}\label{eq:family}
+ (x,\alpha)(y,\eta)=c(x,y,-)+
+ \big(\alpha(y)+\eta(x)+f(x)f(y)\big)\st .
+\end{equation}
+Suppose $U\ne0$. Triples are $c(x,y,z)\st$, so the algebra is
+associative, with fourth ideal power zero. Products span
+$U^*\oplus k\st$: pair $U$ with $U^*$, and use the zero radical of
+$c$ to see that the contractions span $U^*$. The socle is precisely
+$k\st$, by pairing first with $U^*$ and then with $U$. Here $W=D=U^*$
+inside $V$. Thus $B_f$ is indecomposable if $c$ is.
+
+All these algebras have the same stabilization:
+\[
+ A=B_{0}\mathbin{\#} k[w]/(w^3)
+   \simeq B_f\mathbin{\#} k[w]/(w^3),\qquad w^2=\st .
+\]
+Indeed in $A$ send $(x,\alpha)$ to $x+\alpha+f(x)w$ and keep $\st$.
+The embedding of the line varies. Its new generator $w+f$ annihilates this image of the maximal
+ideal and squares to $\st$; the images span modulo the socle.
+
+\begin{theorem}\label{thm:infinite}
+Over any infinite field of characteristic two one can take $\dim U=8$
+so that the fixed length-$19$ algebra $A$ above has infinitely many
+pairwise nonisomorphic indecomposable high complements, even as
+unmarked $k$-algebras.
+\end{theorem}
+\begin{proof}
+Let $U=Z\oplus T_1\oplus T_2\oplus T_3$ with $Z=k^2$ of coordinates
+$r,s$, and $T_i$ planes of bases $p_i,q_i$. The only nonzero entries
+up to permutation are specified by
+\[
+ c(z,p_i,q_i)=\ell_i(z),\quad
+ (\ell_1,\ell_2,\ell_3)=(r,s,r+s),\qquad
+ c(p_i,p_i,p_i)=c(q_i,q_i,q_i)=1.
+\]
+Then $Z=\{x:c(x,x,-)=0\}$, since the six diagonal entries detect
+the six plane coordinates after squaring. For $z\in Z$, the form
+$c(z,-,-)$ is zero on $Z$ and has three alternating plane blocks
+with coefficients $\ell_i(z)$. Their common radical as $z$ varies
+is exactly $Z$; no nonzero $z$ kills them all. Thus $c$ has zero
+radical. On $\mathbb P(Z)$ the rank is six except at exactly three
+points, where it is four.
+
+If $U$ split into two nonzero blocks, $Z$ would split accordingly
+by testing in each block. Neither piece could be zero: the other
+summand to a block containing all of $Z$ would lie in the common
+radical $Z$. So $Z$ would split into two lines. The contraction pencil
+would be a direct sum of two fixed forms scaled by the two
+coordinates, with at most two rank drops. This contradicts the
+three exceptional points.
+
+Now take $f=r+t s$, extended by zero on the $T_i$, for $t\in k$.
+An isomorphism of the algebras induces on the tangent space $U$ a
+similitude of $c$ by the triple product. It must preserve $Z$ and
+permute the three exceptional points. Its projective action there
+has at most six possibilities, since three ordered points determine
+a projectivity. For any lift of $z\in Z$ its square is
+$f(z)^2\st$ by \eqref{eq:family}. The line $\ker(f|_Z)$ must
+therefore go to the corresponding line. These lines are distinct
+as $t$ varies, so at most six parameters give any one isomorphism
+type. The lengths are $1+8+8+1=18$ and $18+3-2=19$.
+\end{proof}
+
+\paragraph{Small example.}
+For $U=k^3$ with $c$ the determinant in characteristic two,
+$B_0=k[x,y,z]/(x^2,y^2,z^2)$, identifying $yz,zx,xy$ with the dual
+basis and $xyz$ with $\st$. The tensor is indecomposable since
+two independent vectors have a nonzero contraction together.
+Taking $f$ dual to $x$ replaces the line by $w+yz$ and gives a
+complement generated by $x+w,y,z$. Some radical element now squares
+nontrivially, whereas in $B_0$ all square to zero.
+
+\section{Lifting an isomorphism before gluing}
+For a decomposition let $P$ denote its fibre product before identifying
+socles. Its quotient map induces
+$\mm_P/\soc P\simeq V$, with subspaces $V_i$ from the factors.
+
+\begin{proposition}\label{prop:lift}
+An isomorphism of two such connected sums lifts to an isomorphism
+of their fibre products exactly when its induced map on $V$ permutes
+the indicated factor subspaces onto those of the target.
+\end{proposition}
+\begin{proof}
+For $x\in\mm_P$, $x\mm_P\cap\soc P$ is the sum of the separate
+socle lines indexed by the nonzero components of its class in
+$\bigoplus V_i$. Indeed a nonsocle component multiplies its maximal
+ideal to a nonzero ideal, which contains the socle, and multipliers
+can be chosen independently. The minimal nonzero intersections are
+therefore precisely the individual lines. For each such line the
+classes with intersection contained in it recover the corresponding
+$V_i$. This proves necessity. Conversely the inverse image of $V_i$
+in $\mm$ is exactly the corresponding maximal ideal. Restrict the
+isomorphism to the factors, adjoining $k$, and take their fibre
+product. It descends to the specified map.
+\end{proof}
+
+In particular, for two decompositions into indecomposable high factors,
+an isomorphism can be replaced
+by one that lifts: transport one decomposition to the other algebra,
+then use the socle-preserving matches of Proposition~\ref{prop:compress}.
+The specified map need not lift. On $k[t,u]/(tu,t^3-u^3)$ take
+$t\mapsto t+u^2,\ u\mapsto u-t^2$. This respects both relations and
+is invertible by the tangent map. In the fibre product
+$k[t,u]/(tu,t^4,u^4)$ the mixed product is $u^3-t^3\ne0$, unaffected
+by changing lifts by socle terms.
+
+\section{A counterexample for local rings}\label{sec:mixed}
+In this section we allow all commutative Gorenstein Artin local rings with
+the given residue field, and use \cite[Definitions 2.6, 3.2]{ACLY}:
+a nontrivial splitting has two nonfield inputs neither isomorphic to
+the output. In particular we check possible degree-one inputs, not
+just the displayed factors. Write $\ell$ for composition length.
+The length of a binary connected sum is the sum of the lengths
+minus two: the fibre condition costs one and the socle identification
+one. Both maximal ideals embed as nonunital rings because the
+identifying relation meets either separately in zero.
+
+\begin{theorem}\label{thm:mixed}
+Let $k=\mathbb F_4$, with $\omega^2+\omega+1=0$, and put
+\[
+ C_i=(\mathbb Z/2^i)[v]/(v^2+v+1),\quad
+ L=C_3,\qquad N=C_2[t]/(t^2).
+\]
+There are choices of socle generators with
+$L\#L\#L\simeq L\#N$. All the listed factors are indecomposable
+of socle degree two. Thus the count in \cite[Question 5.2]{ACLY}
+can fail, and neither lift in \cite[Question 5.9]{ACLY} need exist.
+\end{theorem}
+\begin{proof}
+The rings $C_i$ have successive residue layers along $(2)$ and
+length $i$. In fact each nonzero element is $2^r$ times a unit,
+as seen on the two coefficients in the basis $1,v$.
+Any Artin local ring of characteristic $2^i$ with residue $k$
+contains $C_i$: lift $\omega$ to a root by Newton correction (the
+derivative is a unit and the error squares into successively higher
+ideal powers). The induced map is injective since $2^{i-1}\ne0$.
+The rings $L,N$ have lengths three and four, with socles $(4)$
+and $(2t)$, respectively, both one-dimensional over $k$.
+
+For $L$ a splitting would have lengths two and three.
+One input must have characteristic at least eight since the
+characteristic of the output divides the least common multiple
+of those of the inputs. Thus the length-three input already equals
+a copy of $C_3$. For $N$ every element of the maximal ideal squares
+to zero. A pair of length-three Gorenstein inputs is impossible:
+each has principal maximal ideal with nonzero square, as otherwise
+the socle would have length two. In a splitting of lengths two and
+four, the length-four input $B$ has maximal ideal $\mathfrak b$
+with every square of an element zero, so $4=0$ there.
+Moreover $2\notin\mathfrak b^2$: otherwise the image of the double
+of the common unit would lie in the socle of the sum, since the
+length-two contribution is in the socle and
+$\mathfrak b^2$ is killed by $\mathfrak b$ (the cube in $N$ is zero).
+But $2t\ne0$ in $N$. Now $\mathfrak b^2$ is nonzero, since
+$B$ is Gorenstein of length four, so it is the socle.
+Choose $y\in\mathfrak b$ with $2y\ne0$. Then $2,y$ are independent
+modulo $\mathfrak b^2$ by multiplication by $2$ and by $y$, so form
+a basis there. The coefficient copy of $C_2$ and $y$ therefore give
+a surjection $C_2[t]/(t^2)\to B$, an isomorphism by length.
+This proves indecomposability under the stated rule.
+
+In the threefold sum choose the common socle generator
+$\delta=4_1=\omega^2 4_2=\omega^2 4_3$, subscripts denoting
+coordinates. The residue field acts on the socle, and on the maximal
+ideal modulo the socle. There the three coordinate doubles $e_i$
+form a basis, and multiplication in units of $\delta$ has matrix
+$\operatorname{diag}(1,\omega,\omega)$. In the new basis
+\begin{equation}\label{eq:gram}
+ d=e_1+e_2+e_3,\quad h=\omega^2(e_2+e_3),\quad
+ z=\omega^2e_1+e_2,\qquad
+ G=\begin{pmatrix}1&0&1\\0&0&1\\1&1&0\end{pmatrix}
+\end{equation}
+is the Gram matrix (nonsingular). Take $d=2$ itself and any lifts
+of $h,z$. In particular $4=\delta$. Hence the threefold sum is a
+quotient of
+\[
+ P=C_3[h,z]/(h^2,z^2,2h,2z-4,hz-4).
+\]
+Indeed use the diagonal coefficient ring, and the displayed basis
+and $4$ generate the radical over it.
+
+On $L\#N$ identify $4_L=2t_N$, take $h=2_N$ and $z=t_N$ in the
+separate maximal ideals. Use $C_3$ diagonally with its reduction to
+$C_2$ in the second component. Again the relations hold and these
+elements generate: $2-h$ gives the separate double of $L$.
+Both sums have length five. But $P$ has at most $|k|^5$ elements,
+since modulo the additive subgroup of constants it is generated
+over $C_3$ by two classes killed by $2$. Thus both maps are
+isomorphisms. The fibre products before gluing have lengths seven
+and six, so no isomorphism between them is possible.
+\end{proof}
+
+The preceding count obstruction does not by itself settle what
+happens when the two lists have equal size. The next example keeps
+even the quadratic factor fixed.
+
+\begin{theorem}\label{thm:tangent}
+Over residue field $\mathbb F_2$ let $J=\mathbb Z/8$ and
+\[
+ B_a=(\mathbb Z/4)[y,z]/(y^2-2a yz,\ z^2-2a yz),\qquad a=0,1.
+\]
+Then $B_0\#J\simeq B_1\#J$ identifying $2yz$ with $4_J$.
+All three rings are indecomposable but $B_0\not\simeq B_1$.
+\end{theorem}
+\begin{proof}
+The $B_a$ here are unrelated to \eqref{eq:family}.
+They are free on $1,y,z,yz$ over $\mathbb Z/4$:
+$y^2z=2ayz^2=4a^2y^2z=0$, and likewise $yz^2=0$.
+Conversely the resulting table on a free module is associative
+(all triple products of $y,z$ vanish), proving independence.
+Each ring is local of length eight, with maximal ideal
+$\mathfrak n=(2,y,z)$, square $(2y,2z,yz)$, cube $(2yz)$ and fourth
+power zero. On the tangent space with basis $2,y,z$, multiplication
+modulo the cube is the exterior product into the three-dimensional
+second layer. Thus independent tangent vectors have nonzero product.
+The second layer pairs perfectly with the first into the third,
+by the complementary basis monomials. This proves that the socle
+is exactly $(2yz)$ and excludes any splitting with both input
+degrees at least two: their nonzero tangent spaces would sum directly
+since the glued socles are in the squares.
+
+In a remaining splitting with one length-two input, the other
+input $F$ has length eight. Its maximal ideal maps isomorphically
+as a nonunital ring onto $\mathfrak n$, by injectivity and length.
+The image of $2_F$ is $2$ modulo the socle since the length-two
+contribution lies there. Thus $2_F$ is nonzero with square zero.
+The preimages of $y,z$ satisfy the same relations with $2_F$ and
+generate with $2_F$ modulo the square, hence $B_a$ surjects onto
+$F$ by nilpotence and the prime residue field. Equality of lengths
+gives an isomorphism. For $J$, lengths two and three force an input
+of characteristic eight, necessarily $J$.
+
+For a tangent class $(\alpha,\beta,\gamma)$ every lift squares to
+$(a(\beta+\gamma)+\beta\gamma)2yz$, because changes by
+$\mathfrak n^2$ do not affect the square. Exactly two of the eight
+classes give nonzero squares for $a=0$, six for $a=1$.
+This distinguishes the two rings.
+
+In $B_0\#J$ put $e=2_{B_0}$, $u=2_J$, so $2=e+u$ and
+$4=u^2=2yz$. Take
+\[
+ X=u+e(y+z),\qquad Y=y+u,\qquad Z=z+u .
+\]
+Direct multiplication gives
+$X^2=2X=Y^2=Z^2=2YZ=4$ and $XY=XZ=0$; for example
+$XY=4+2yz=0$. These elements and $2$ span the tangent space.
+The same relations and generation hold in $B_1\#J$ using $u,y,z$
+there. Thus both sums are quotients of the polynomial ring over
+$\mathbb Z/8$ on $X,Y,Z$ subject to just those relations.
+Its additive group is generated by $1,X,Y,Z,YZ$; modulo constants
+the last four have orders dividing $2,4,4,2$, respectively
+(use $4Y=X^2Y=0$ and similarly for $Z$). The resulting bound
+$2^9$ is attained by both sums by length. This proves the claim.
+\end{proof}
+
+Even the exclusion of quadratic factors does not restore the
+fixed-field conclusion for general local rings. The obstruction below
+is the distribution of the integer $p$ across the factors.
+
+\begin{theorem}\label{thm:high}
+Fix an odd prime $p$, $r\ge2$ and $d_i\ge3$. For integers $c_i$
+write
+\[
+ F(d_i,c_i)=\mathbb Z[X]/(X^{d_i},p^2-c_i p X^{d_i-1}).
+\]
+These are indecomposable Gorenstein local rings of residue field
+$\mathbb F_p$ and socle degree $d_i$. Identify all the generators
+$pX^{d_i-1}$ in their connected sum. For fixed $d_i$ the resulting
+socle-marked ring is determined up to isomorphism by
+$\sum_i c_i\bmod p$ (sufficiency). In particular:
+\begin{enumerate}
+\item For $r=2$, the lists $(0,0)$ and $(2,-2)$ give the same sum
+but no factor matches across lists, and the fibre products are not
+isomorphic. This holds even with $d_1=d_2$ arbitrarily large.
+\item For $r=2m$ distinct degrees there is a single sum with at least
+$2^m$ different multisets of indecomposable factors.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Write $d=d_i,c=c_i,x=X\bmod (X^d,p^2-cpX^{d-1})$.
+On $1,x,\ldots,x^{d-1}$ the additive relations are $p^2=cp x^{d-1}$
+and $p^2x^j=0$ for $1\le j<d$; these generate all relations by
+polynomial multiplication. The triangular relation matrix has
+determinant $p^{2d}$, and coefficients from $0$ through $p^2-1$
+give unique representatives. The ring is local with radical
+$(p,x)$ since $p^3=x^d=0$. Multiplication by $x$ kills precisely
+the last coefficient subgroup, so the socle is generated by
+$\delta=px^{d-1}$. Length is $2d$ and socle degree $d$, by taking
+powers of $(p,x)$.
+
+Modulo the cube, $px,x^2$ form a basis of the second layer,
+and $p^2$ vanishes there. Thus two independent tangent vectors
+$(a,b),(u,v)$ cannot multiply to zero: $bv=av+bu=0$ forces
+dependence. This excludes two inputs of degree at least two.
+With one length-two input, the other input again has its maximal
+ideal identified with the entire output radical. Its integer $p$
+maps to $p$ modulo the socle, so together with the preimage of $x$
+it satisfies exactly the required defining relations, since socle
+terms kill the radical. As before, these elements generate the
+radical modulo its square and the residue field is prime. A
+surjection from $F(d,c)$ onto that input is an isomorphism by length.
+
+In the sum write $e_i$ for the separate $p$ and $x_i$ for the
+separate variable. Put $s_i=x_i^{d_i-1}$, so
+\[
+ \sum_i e_i=p,\qquad e_i^2=pe_i=c_i\delta,\qquad
+ e_i s_j=[i=j]\delta,\qquad s_i x_j=0.
+\]
+These equalities and the relations
+$e_i e_j=e_i x_j=x_i x_j=0$ for $i\ne j$, with
+$\delta=ps_i$ for all $i$ and $p\delta=0$, present the sum as
+a unital ring over $\mathbb Z$. Indeed they hold and give a
+surjection. For the size bound, modulo constants and the powers
+$x_i^a$ ($1\le a<d_i$) one needs additively at most $r-1$ further
+generators $e_i$ killed in that quotient by $p$. Here
+$e_i x_i=p x_i$. The constant subgroup has order at most $p^2$
+\emph{modulo the powers}, since $p^2=(\sum c_i)\delta$.
+Each power has order dividing $p^2$ and the last powers have their
+$p$-multiples identified, saving $r-1$ powers of $p$. Thus the bound
+is $p^{2+2\sum_i(d_i-1)}$, exactly the size by length.
+
+To reach coefficients $c_i'$ of equal sum modulo $p$, choose over
+$\mathbb F_p$ a matrix $(a_{ij})$ with off-diagonal entries
+skew-symmetric and off-diagonal row sums
+$b_i=(c_i'-c_i)/2$. This is possible since $\sum b_i=0$:
+put $a_{ir}=b_i$ for $i<r$, their negatives in the last row,
+and the other off-diagonal entries zero. Set $a_{ii}=b_i$.
+The column sums vanish; choose integral representatives with
+column sums \emph{exactly} zero. Then
+\[
+ h_i=e_i+\sum_j a_{ij}s_j
+\]
+sum to $p$. Their pairwise cross products vanish by skew-symmetry,
+while $h_i^2=ph_i=(c_i+2b_i)\delta$, and products with $x_j$ are
+unchanged. This realizes the primed presentation in the original
+ring. The $e_i$ can be recovered, so the map is surjective and
+therefore an isomorphism; $\delta$ is unchanged.
+
+Finally $F(d,c)$ has characteristic $p^2$ or $p^3$ according as
+$c$ vanishes modulo $p$ or not. This distinguishes the two lists
+and also their fibre products, where the characteristic is the
+least common multiple. For distinct degrees group the indices in
+pairs and make the two choices independently. Degree and
+characteristic recover each choice.
+\end{proof}
+
+\paragraph{Verification boundary.}
+The accompanying Lean files treat the projection and change-of-lift
+identities, the product calculation for trilinear blocks, compression,
+the finite field basis calculation \eqref{eq:gram} and the tangent
+arithmetic in Theorem~\ref{thm:tangent}, as well as the two-factor
+perturbation identities of Theorem~\ref{thm:high}. They use
+abstract hypotheses as detailed in the companion guide. The Python
+checks include finite core tables, the contraction pencil and the
+mixed-characteristic examples. Neither constitutes a formalization of
+the whole paper. In particular the infinite-family argument and the
+local-ring indecomposability proofs are written arguments.
+
+\begin{thebibliography}{99}
+\bibitem{AAM} H. Ananthnarayan, L. L. Avramov and W. F. Moore,
+\emph{Connected sums of Gorenstein local rings},
+\href{https://arxiv.org/abs/1005.1304v2}{arXiv:1005.1304v2}.
+\bibitem{ACLY} H. Ananthnarayan, E. Celikbas, J. Laxmi and Z. Yang,
+\emph{Decomposing Gorenstein rings as connected sums},
+\href{https://doi.org/10.1016/j.jalgebra.2019.01.036}{J. Algebra
+527 (2019), 241--263}; see also
+\href{https://arxiv.org/abs/1406.7600v2}{arXiv:1406.7600v2}.
+\bibitem{Gr} H. Ananthnarayan, E. Celikbas, J. Laxmi and Z. Yang,
+\emph{Associated graded rings and connected sums},
+\href{https://arxiv.org/abs/1705.01413v1}{arXiv:1705.01413v1}.
+\bibitem{B} M. Bordemann, \emph{Nondegenerate invariant bilinear
+forms on nonassociative algebras}, Acta Math. Univ. Comenianae
+66 (1997), 151--201.
+\bibitem{FK} G. Fels and W. Kaup, \emph{Nilpotent algebras and
+affinely homogeneous surfaces},
+\href{https://arxiv.org/abs/1101.3088v3}{arXiv:1101.3088v3}.
+\bibitem{HLYZ} H.-L. Huang, H. Lu, Y. Ye and C. Zhang,
+\emph{Centers of multilinear forms and applications},
+\href{https://arxiv.org/abs/2110.07915v1}{arXiv:2110.07915v1}.
+\bibitem{HJNY} M. Hoyois, J. Jelisiejew, D. Nardin and M. Yakerson,
+\emph{Hermitian $K$-theory via oriented Gorenstein algebras},
+\href{https://arxiv.org/abs/2103.15474v4}{arXiv:2103.15474v4}.
+\bibitem{IMM} A. Iarrobino and P. Macias Marques,
+\emph{Symmetric decomposition of the associated graded algebra
+of an Artinian Gorenstein algebra},
+\href{https://arxiv.org/abs/1812.03586v4}{arXiv:1812.03586v4}.
+\bibitem{J} J. Jelisiejew, \emph{Deformations of zero-dimensional
+schemes and applications},
+\href{https://arxiv.org/abs/1307.8108v2}{arXiv:1307.8108v2}.
+\end{thebibliography}
+\end{document}

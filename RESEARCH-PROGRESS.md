@@ -10,6 +10,8 @@
 
 ### 已复核 · Checked
 
+- [局部 Gorenstein 环的连通和分解 / Connected factors and cancellation](publications/2027-01-02/geometry/ConnectedFactors/README.md)：固定系数域时，用三线性型分块确定高次因子数，特征 2 下同一个环可有无穷多种不同构的高次补因子。一般局部环中，给出因子数不同和等数不同构的反例；奇素数混合特征下，即使各因子的 socle 次数任意高也会失去唯一性。附 160 项局部 Lean 目标和两套有限复算，不是全文形式化。
+
 - [自然变换能延伸多远 / Delayed lifting of natural operations](publications/2027-01-02/groups/LiftingDuality/README.md)：在非线性限制的自然变换问题中，给出障碍空间的对偶和逐层延伸界，并把持续区间与 Iarrobino 的对称分解对应起来。附 81 项条件性 Lean 检查目标及有限复算；区间基构造和乘法秩分类仍为书面证明。
 
 - [三个对象检测自然变换 / Natural operations on bounded test categories](publications/2027-01-02/groups/NaturalOperations/README.md)：在特征 2 下，对初等阿贝尔 2 群，固定线性方向和局部投射维数界，计算两种非线性限制同调函子间的全部自然变换与复合。有限图上的相容变换唯一扩展到指定子范畴，但不一定延伸到更高的界。附 76 项条件性 Lean 检查目标与 1,024 组有限复算，非全文形式化。
