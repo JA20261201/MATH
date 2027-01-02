@@ -10,6 +10,8 @@
 
 ### 已复核 · Checked
 
+- [限制缺陷的分次模实现问题 / Graded restriction defects](publications/2027-01-02/groups/DefectModules/README.md)：对两个非平凡循环 p 群，给出保留杯积作用的正分次限制余核的实现判据。第一因子阶大于二时，除周期满射外只需检验前三次的端点条件。证明有限反向配对的最小满长块数，附 171 项局部 Lean 目标和三套有限复算。一般混合配对的最小成本未解。
+
 - [奇偶次数的联合限制与满长块共享 / Sharing blocks across cohomological degrees](publications/2027-01-02/groups/JointCost/README.md)：对两个非平凡循环 p 群的直积，刻画同一模在所有正次数的限制缺陷及最小满长块数。两阶均大于二时给出嵌套关系的通用实现与跨域的全幺模最优秩见证；第二因子为二阶且第一因子阶更大时证明两类成本相加。沿用前稿第一因子二阶的结果。附 182 项局部 Lean 检查和四套有限复算，不是全文形式化。
 
 - [限制缺陷能持续多久？ / Sharp block costs for two cyclic groups](publications/2027-01-02/groups/BlockCost/README.md)：把单次限制问题推进到全部奇数次，证明完整序列的满长块最优界与短块障碍，给出第一因子为二阶时的全次数判据。附 102 项局部 Lean 检查及直接解周期复形方程的有限复算。非 Klein 情形尚未解决任意指定第二作用的完整分类。

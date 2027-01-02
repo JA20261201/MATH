@@ -108,6 +108,10 @@
 
 同时指定全部正次数的限制缺陷，求第二因子的最少满长块数。两阶均大于二时由两个最小值决定共享量；只有第二因子为二阶时不能共享。
 
+**[哪些分次模能成为限制缺陷？ / Which graded modules occur as restriction defects?](groups/DefectModules/DefectModules.pdf)** · 9 页 · [TeX](groups/DefectModules/DefectModules.tex) · [复验说明](groups/DefectModules/README.md) · [Lean 清单](groups/DefectModules/manifest.json) · [杯积](groups/DefectModules/check.py) · [配对](groups/DefectModules/diagrams.py) · [最优构造](groups/DefectModules/price.py)
+
+不仅指定每个正次数的维数，还保留杯积映射。给出实现的充要条件、第一因子阶大于二时的四类基本块和重数恢复方法，并证明只看维数可能把所需满长块数低估任意大的倍数。
+
 ## Lean 形式化 · Selected formal proofs
 
 **[第二十批：不变类的提升缺陷 / The range of restriction defects](verification/lean-20/README.md)** · [Lean](verification/lean-20/FixedRange.lean) · [有限复算](verification/lean-20/check.py) · [清单](verification/lean-20/manifest.json)
