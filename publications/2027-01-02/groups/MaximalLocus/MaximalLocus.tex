@@ -1,0 +1,413 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[hmargin=26mm,vmargin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\HH}{\mathrm H}
+\newcommand{\TT}{\widehat{\mathrm H}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\A}{\mathcal A}
+\title{Nonlinear restrictions in characteristic two:\\
+descent of homology and a filtered normal form}
+\author{}
+\date{January 2, 2027\\\small AI-generated mathematical manuscript; independently AI-checked, not human peer-reviewed}
+\begin{document}
+\maketitle
+\begin{abstract}
+For an elementary abelian $2$-group, the homology sheaf of the
+universal augmentation-ideal operator descends from the space of
+linear parts, without a constant-rank assumption. This is not a
+statement about taking homology after specialization. On the locus
+of maximal geometric rank we identify all positive restriction maps
+over arbitrary commutative coefficient rings by ordinary base change.
+Elsewhere a Koszul spectral sequence separates the two operations.
+We give a filtered normal form in which each nonlinear monomial is
+replaced by the corresponding exterior contraction. For every
+$r\ge2$ there is a flat test whose first change from its linear
+part occurs at $d_r$, killing a restriction class.
+\end{abstract}
+
+\section{The comparison problem}
+Fix a field $k$ of characteristic two and write
+\[
+ A=k[(C_2)^d]=k[T_1,\ldots,T_d]/(T_i^2),\quad
+ J=(T_i),\quad S=k[x_1,\ldots,x_d],\quad d\ge1 .
+\]
+Here $T_i=g_i-1$ in a chosen basis. Take a finite-dimensional
+$A$-module $M$. Put $\delta=\sum x_iT_i$ on $S\otimes_k M$, and
+$H=H(M)=\ker\delta/\im\delta$, with the polynomial grading.
+Its degree $m$ part is $\Ext_A^m(k,M)$, with $S$ acting by the usual
+cohomology operators. We will also use the underlying ungraded module,
+or equivalently the homology of this one-periodic complex.
+
+For a nonzero commutative $k$-algebra $R$ write $M_R=R\otimes_k M$
+and take
+\[
+ D=\sum_i a_iT_i+\sum_{|I|\ge2}d_I T_I\in R\otimes J,\qquad
+ T_I=\prod_{i\in I}T_i,\qquad L_D=\ker(D|M_R)/DM_R .
+\]
+Here $I$ ranges over subsets; $D^2=0$. A test means the augmented
+map $R[w]/w^2\to A_R$ sending $w$ to $D$, with $(a_i)=R$.
+This is flat: locally replace one generator having unit coefficient
+by $D$; the resulting endomorphism is invertible on the associated
+graded for the augmentation filtration and hence invertible.
+For $m>0$ the periodic resolution identifies the target of restriction
+with $L_D$. We retain the original source $H_m$ over $k$.
+
+\begin{theorem}\label{thm:overview}
+Write $S\to R$ for $x_i\mapsto a_i$. There is a natural map
+\[
+ \lambda_D:H\otimes_S R\longrightarrow L_D
+\]
+whose composite with $H_m\to H\otimes_S R$ is restriction for every
+test and every $m>0$.
+\begin{enumerate}
+\item On the affine space $J$ with its universal $D$, this is an
+isomorphism for every $M$. On $\mathbf P(J)\setminus\mathbf P(J^2)$
+the homology sheaf is the pullback of the linear homology sheaf on
+$\mathbf P(J/J^2)$.
+\item For arbitrary $R$, if $\Tor^S_p(H,R)=0$ for $p>0$, it is an
+isomorphism. In particular this holds when the linear part lies
+on the maximal geometric rank open of $\delta$ on $M$.
+There the simultaneous positive restrictions are determined by
+graded $H_{>0}$ for tests, with periodicity, module maps on the
+common open and changes of coefficient ring.
+\item In general the comparison is an edge map. In a filtered model
+the degree-$r$ part of $D$ changes the differential first in filtration
+drop $r$; its effect can be nonzero on page $r$ for every $r\ge2$.
+\end{enumerate}
+\end{theorem}
+
+The distinction is between a sheaf and the homology of the operator
+on its fibers. Even an isomorphism of the universal homology sheaves
+does not in general identify the latter. Our comparison is of
+homology and maps, not a simultaneous conjugacy of the actions on $M_R$.
+
+\paragraph{Context.}
+Friedlander--Pevtsova--Suslin \cite[Corollary 1.13 and Remark 1.14]{FPS}
+already give equality of Jordan types after higher-order perturbation
+at geometric maximal rank. Stark \cite[Proposition 6.3]{St} identifies
+the linear homology sheaf in characteristic two through a polynomial
+differential module. Friedlander \cite[Questions 3.5--3.6]{Fr}
+asks about generator dependence and recovery from sections for
+bundles associated to the universal operator. We address the analogous
+problem for the \emph{quotient} of kernel by image, not those questions
+about the individual bundles. Baland--Chan \cite[Theorem 3.4]{BC}
+give pullback of the Jordan bundles for homogeneous embeddings.
+Here we treat nonlinear lifts for the homology quotient and track
+the obstruction to specialization on all strata. We make no claim of
+priority for Koszul base change or the fieldwise rank statement.
+
+\section{Restriction and universal descent}\label{sec:reduction}
+Write $D=\sum_i T_i b_i(T)$ with $b_i\in A_R$ of augmentation $a_i$.
+For a polynomial cycle $z(x)=\sum_\nu x^\nu m_\nu$ set
+\[
+ E_b z=\sum_\nu b(T)^\nu m_\nu.
+\]
+Substitution intertwines $\delta$ and $D$. Moreover
+$T_i z=\delta\,\partial_i z$ by differentiation, so $T_i E_b z$
+is a boundary. Consequently $E_b(x_i z)$ and $a_i E_b z$
+represent the same class. This gives $\lambda_D$.
+
+To verify the formula and independence of $b$, tensor the $d$ cyclic
+resolutions. In degree $m$ this gives basis vectors $u_\nu$ indexed
+by $|\nu|=m$ and differential
+$\sum_{i:\nu_i>0}T_i u_{\nu-\mathbf e_i}$ on $u_\nu$. Applying
+$\Hom_A(-,M)$ gives precisely $\delta$, with multiplication by $x_i$
+induced by lowering the $i$th index on the resolution (zero at index
+zero). After extension to $R$, the map from the periodic resolution
+of $R$ over $R[w]/w^2$ sending its generator to
+$\sum_{|\nu|=m} b^\nu u_\nu$ lifts the identity: the differential
+supplies $\sum T_i b_i=D$. Thus evaluation gives restriction in
+positive degrees. Even without unimodularity the comparison maps
+are homotopic: the source resolution is free and the target remains
+exact as an augmented complex after restriction of scalars.
+In degree zero evaluation is independent directly, projecting
+invariants to homology. This proves independence in all degrees.
+Substitution is compatible with coefficient change and module maps,
+and on the periodic complexes it respects connecting homomorphisms
+by lifting cycles. No flatness of a change $R\to R'$ is required for
+the induced homology map.
+
+\begin{proposition}\label{prop:shear}
+Let $B=C[x_1,\ldots,x_d]$ for any commutative $k$-algebra $C$.
+For $D=\delta+\sum_i T_i h_i(x,T)$ with $h_i\in B\otimes_k J$,
+$\lambda_D:H\otimes_S B\to L_D$ is an isomorphism.
+\end{proposition}
+\begin{proof}
+On $B\otimes_k M$ the additive substitution $F:z(x)\mapsto
+z(x+h(x,T))$ differs from the identity by a map carrying each
+$J^jM_B$ into $J^{j+1}M_B$. Hence it is invertible by a finite
+geometric sum. It intertwines the differentials. On the source
+the homology is $H\otimes_k C$ by flatness over $k$.
+Though $F$ need not be $B$-linear, the induced isomorphism is:
+$T_i$ kills the source homology by differentiation, $F$ commutes
+with $T_i$, and $F x_i=(x_i+h_i)F$. This is the stated map.
+\end{proof}
+
+Take the higher coefficients as independent variables of $C$.
+Giving all coordinates degree one makes the universal substitution
+homogeneous (choose each higher monomial's coefficient in one $b_i$).
+The map is canonical by the comparison above. Sheafifying on the
+projective open gives the pullback assertion: on $x_i\ne0$ localize
+and take degree zero, with coordinates divided by $x_i$.
+Here homology is the kernel of the degree-one operator from the
+trivial bundle to its twist by $1$, modulo the image from twist $-1$.
+The construction also works for every linear section lifting
+$J/J^2$ to $J$ by taking higher coefficients linear in $x$.
+In particular it computes the homology of the section operator itself,
+without assuming general base change for kernels.
+
+\section{Specialization and the edge map}
+Introduce $B=R[x_1,\ldots,x_d]$, $y_i=x_i-a_i$, and
+$q_i=x_i-b_i(T)$ with $b_i$ independent of $x$. On
+$P=B\otimes_k M$ these operators commute with $\delta$ and with each
+other. They are successively injective on terms: dividing out the
+first $i$ replaces the first $i$ variables by commuting endomorphisms
+$b_j$, by monic division. The last quotient is $M_R$ with operator $D$.
+
+\begin{lemma}\label{lem:quot}
+If each $y_i$ is injective on
+$(R\otimes_k H)/(y_1,\ldots,y_{i-1})$, then evaluation induces an
+isomorphism after taking the final quotient. The same proof works
+locally at any prime of $B$ where these injectivities hold.
+\end{lemma}
+\begin{proof}
+At the first step the homology action of $q_1$ is that of $y_1$ by
+differentiation. The homology sequence for quotient by $q_1$ shows
+that the next homology is its cokernel, since the following kernel
+vanishes. The induced surjection commutes with all remaining $q_j$,
+so they still act as $y_j$. Iterate. The map from the initial cycles
+is exactly substitution.
+\end{proof}
+
+At a geometric maximal-rank point a maximal minor is a unit locally,
+and all larger minors vanish as polynomials (extend to the algebraic
+closure). Row and column reduction give split image and kernel, and
+the image splits inside the kernel since it splits in the ambient
+module. Thus $H$ is locally free there, including rank zero cases.
+If $\operatorname{Spec} R$ lands there, the lemma applies locally at
+every prime containing all $y_i$, since these are translated variables
+on a locally free module. Elsewhere both final modules vanish locally:
+on $M_R$ with $x_i$ acting by $b_i$, $y_i^2=0$. This proves the
+maximal-rank assertion even for nonreduced $R$. For a test, replacing
+$H$ by $H_{>0}$ does not change its base change: locally some $x_i$
+acts invertibly and the degree-zero quotient disappears. These
+identifications give the same model for every $D$ above $a$; they
+preserve all the original maps, hence also simultaneous spans over
+any chosen common subalgebra of $R$.
+
+In particular a module of constant geometric Jordan type admits this
+description for all tests. For an augmented algebra map between two
+such group algebras with injective linear part, apply the result on
+the affine charts of the projective space of source directions,
+using $D$ equal to the image of the universal linear combination.
+If the original module has constant Jordan type, the homology bundle
+of its restriction is the pullback along the projectivized linear
+part. Indeed the linear directions stay nonzero, and scaling $D$
+by a unit scales evaluation in degree $m$ by its $m$th power on
+both sides, so the comparisons glue.
+
+\begin{proposition}\label{prop:sharp}
+Over a field extension $K/k$, for any $D$ with $a\ne0$,
+surjectivity of $\lambda_D$ is equivalent to geometric maximal rank at $a$.
+It suffices to use the combined $K$-span of positive
+restrictions.
+\end{proposition}
+\begin{proof}
+For necessity write $h=D-\delta(a)$ and consider the family
+$\Delta=\delta(x)+h$ over $K[x]$. By Proposition~\ref{prop:shear},
+the edge map is evaluation of its polynomial cycles at $a$ modulo
+boundaries. Localize $K[x]$ at $x-a$; denominators here evaluate
+to units. Split off contractible pairs
+until the remaining free complex $(F,d')$ has zero differential modulo
+the maximal ideal $\mathfrak n$. Indeed if a vector $u$ has nonzero
+differential modulo $\mathfrak n$, then $u,\Delta u$ are independent
+there. Choose a functional $\ell$ taking them to $0,1$ respectively;
+$v\mapsto\ell(\Delta v)u+\ell(v)\Delta u$ is a chain projection.
+The image in $F/\mathfrak n F$ of the comparison now consists
+of reductions of actual cycles. Surjectivity forces $\ker d'=F$
+by Nakayama on $F/\ker d'$. Thus the specialized rank equals that
+over the fraction field. The latter equals the geometric maximal
+linear rank $s$, since the generic direction is maximal and the
+already proved comparison there preserves homology dimension,
+hence rank. This argument at the generic direction for each fixed $h$
+also bounds the rank of every augmentation element by $s$, by
+specialization of minors.
+
+Take new algebra generators $T'_1=D$, completing its linear part
+to a basis with linear $T'_2,\ldots,T'_d$. This works by the
+augmentation filtration. Since $D$ has rank $s$, it is maximal
+in these coordinates too. The linear form $\delta(a)$ is $T'_1$
+plus higher terms in the new generators. Applying the maximal-rank
+comparison in those coordinates shows that $\delta(a)$ has rank $s$.
+The converse and the positive-degree assertion follow as before.
+\end{proof}
+
+\section{A normal form for all higher obstructions}
+Use exterior variables $\epsilon_i$ and let $e_i$ be contraction deleting
+$\epsilon_i$. The $e_i$ commute in characteristic two and $e_i^2=0$.
+Write $e_I=\prod_{i\in I} e_i$. Use a central invertible variable $v$
+of degree one to track periodicity: a term $v^j\epsilon_I$ has
+bidegree $(-|I|,j)$ and total degree $j-|I|$, with polynomial variables
+now ungraded. Filter by exterior degree at most $p$.
+
+\begin{theorem}\label{thm:gauge}
+On $P[v,v^{-1}]\otimes_k\Lambda(\epsilon_1,\ldots,\epsilon_d)$
+the following square-zero differentials are filtered isomorphic by
+an $R$-linear change equal to the identity on associated graded:
+\begin{align*}
+ Q_b&=v\delta+\sum_i (x_i-b_i(T))e_i,\\
+ Q_D&=v\delta+\sum_i y_i e_i+
+          \sum_{|I|\ge2}d_I v^{1-|I|}e_I .
+\end{align*}
+Their spectral sequence is finite in the horizontal direction, with
+\[
+ E_2^{-p,j}=\Tor_p^S(H,R)\,v^j
+ \quad\Longrightarrow\quad L_D\,v^{j-p}.
+\]
+The column-zero edge to the abutment is $\lambda_D$.
+\end{theorem}
+\begin{proof}
+For $Q_b$ the horizontal Koszul complexes have homology only at
+exterior degree zero by successive injectivity on terms. Augmentation
+by substitution therefore gives a quasi-isomorphism to
+$(M_R[v,v^{-1}],vD)$. Equivalently, take one quotient at a time,
+using the cone of a termwise injection. In either order the double
+complex has only $d+1$ terms per diagonal. Taking vertical homology
+first gives copies of $R\otimes_k H$, and $q_i$ acts by $y_i$ there.
+The next page is therefore the indicated Tor: the Koszul resolution
+on $y$ resolves $R$ over $B$, and a free $S$-resolution of $H$
+extends to $B$ by flatness. Column zero maps by evaluation as asserted.
+In particular the Tor vanishing in Theorem~\ref{thm:overview} suffices.
+If only the groups in degrees $p\ge2$ vanish, the two surviving
+columns give a short exact sequence
+\[
+ 0\longrightarrow H\otimes_S R
+ \xrightarrow{\lambda_D} L_D\longrightarrow \Tor_1^S(H,R)
+ \longrightarrow0,
+\]
+suppressing powers of $v$.
+
+For the filtered isomorphism, let $Q$ be the current differential.
+Besides $v\delta+\sum y_i e_i$ it has only terms in $T,e,v^{\pm1}$
+over $R$. We move each factor $T_j$ of such a term to $v^{-1}e_j$.
+More precisely, write the term as $E c T_j$ where $E$ is a
+nonempty contraction monomial, and $c$ contains the other $T$'s,
+scalar and power of $v$. Put $P_j=v^{-1}\partial_{x_j}$, $N=EcP_j$.
+Then $1+N$ is a degree-zero involution, strictly unipotent with
+respect to the filtration, since $E^2=0$ and $E$ commutes with
+the other operators. Also $NQN=0$, and
+\[
+ P_j Q+Q P_j=T_j+v^{-1}e_j,\qquad
+ (1+N)Q(1+N)=Q+Ec(T_j+v^{-1}e_j).
+\]
+The old term cancels. Iterate, expanding additively if needed.
+The nonlinear contribution becomes
+$\sum_i (b_i(e/v)-a_i)e_i$, exactly the displayed sum for $Q_D$
+since $\sum T_i b_i=D$. The moving factors are finite in number;
+a repeated contraction gives zero. This proves the normal form.
+
+For clarity the identification of the abutment can also be made
+intrinsic in the normal form. Define
+\[
+ \alpha(m)=\sum_{I}v^{|I|} T_I m\,\epsilon_I
+ \qquad(m\in M_R)
+\]
+and extend by powers of $v$. Since $e_i\alpha(m)=v\alpha(T_i m)$,
+$Q_D\alpha=\alpha vD$. Each conjugation fixes these $x$-independent
+elements. The $Q_b$ augmentation after the inverse change sends
+$\alpha(m)$ to $m$, so $\alpha$ is a quasi-isomorphism. Thus the
+identification on homology does not depend on the chosen factorization.
+\end{proof}
+
+The contraction factor in $Q_D$ is related to the Koszul differential
+modules of Banks--VandeBogert \cite[Section 4]{BV}. The point here
+is how this factor arises from restriction and controls its edge map.
+For example, if two operators have identical coefficients through
+degree $r-1$ for $r\ge2$, their pages through $E_r$ identify, and
+their $d_r$ differ by the action of
+\[
+ v^{1-r}\sum_{|I|=r}(d_I-d'_I)e_I.
+\]
+Indeed a page-$r$ lift with leading exterior degree $p$ must solve
+the equations down through degree $p-r+1$, which are unchanged.
+The next residual changes by the displayed operator on its leading
+term. Equivalently these contractions commute with the differential
+and induce the stated maps on the common page. This does not say
+higher terms are determined by the ranks of earlier pages.
+
+\section{Arbitrarily late failure}
+Fix $r\ge2$, take $d=r+1$, $R=k$, $U=\{2,\ldots,r+1\}$ and
+\[
+ M=A/(T_1),\qquad D_0=T_1,\qquad D=T_1+T_U .
+\]
+Both are tests. The direction is not maximal: $T_1$ kills $M$
+whereas $T_2$ has positive rank. The folded linear complex is the
+cochain Koszul complex on $(x_i)_{i\in U}$, with
+$H=k[x_1]T_U$. Hence the $E_2$ columns have ranks $\binom rp$
+in each row, with generators $T_U\epsilon_I$, $I\subseteq U$,
+up to powers of $v$. In fact $y_1=x_1-1$ is regular on $H$ and the
+other $y_i$ act by zero. For $D_0$ the abutment has dimension $2^r$
+in each total degree, so no differential can be nonzero.
+For $D$ the first change is exactly
+\[
+ d_r(T_U\epsilon_U)=v^{1-r}T_U .
+\]
+Only the top column maps nontrivially. One can see the lift directly:
+\[
+ Z_I=\prod_{i\in I}(1+vT_i\epsilon_i)
+         \prod_{j\in U\setminus I} T_j .
+\]
+Each $Z_I$ is closed for $Q_{D_0}$, by cancellation of the two
+$x_i$ terms. For $Q_D$ the residual is zero except when $I=U$,
+when it is $vT_U$. This agrees with $\dim L_D=2^r-2$, since
+multiplication by the socle has rank one. The class $x_1^m T_U$
+in every positive degree maps to a nonzero class for $D_0$ and to
+zero for $D$. This proves the last assertion of
+Theorem~\ref{thm:overview}. There is no fixed page, independent
+of group rank, that suffices for all such comparisons.
+
+\paragraph{Verification boundary.}
+The accompanying Lean proofs treat the successive quotient argument
+and the algebra of the filtered changes under explicit hypotheses.
+They do not construct the polynomial resolution or formalize the
+spectral sequence. A finite program checks simultaneous evaluations
+and dual pairings in a radical-power example over two coefficient
+rings, and the last displayed lifts for $2\le r\le5$ with $v=1$.
+These computations are not proofs of the general results.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{BC} S. Baland and K. Chan,
+\href{https://arxiv.org/abs/1504.01994}{Modules of constant Jordan
+type, pullbacks of bundles and generic kernel filtrations}, arXiv:1504.01994.
+\bibitem{BV} M. Banks and K. VandeBogert,
+\href{https://arxiv.org/abs/2203.15017}{Differential modules with
+complete intersection homology}, arXiv:2203.15017.
+\bibitem{Fr} E. M. Friedlander,
+\href{https://arxiv.org/abs/1906.06733}{Geometric invariants of
+representations of finite groups}, arXiv:1906.06733.
+\bibitem{FPS} E. M. Friedlander, J. Pevtsova and A. Suslin,
+\href{https://dornsife.usc.edu/ericmfriedlander/wp-content/uploads/sites/233/2023/06/29.pdf}{Generic and maximal Jordan types},
+author preprint, Section 1.
+\bibitem{St} J. Stark,
+\href{https://arxiv.org/abs/1309.1504}{Detecting projectivity in sheaves
+associated to representations of infinitesimal groups}, arXiv:1309.1504.
+\end{thebibliography}
+\end{document}

@@ -78,6 +78,10 @@
 
 固定秩至少为三的初等阿贝尔 2 群和特征 2。在所构造的不可分解模族中，全部正次数限制图同构；保留一次作用的标签后，相邻两个负次数之间的 Tate 乘法能恢复参数。
 
+**[非线性限制的同调层下降与滤过标准形 / Nonlinear restrictions in characteristic two](groups/MaximalLocus/MaximalLocus.pdf)** · 6 页 · [TeX](groups/MaximalLocus/MaximalLocus.tex) · [复验说明](groups/MaximalLocus/README.md) · [Lean 清单](groups/MaximalLocus/manifest.json) · [有限复算](groups/MaximalLocus/check.py)
+
+对初等阿贝尔 2 群，在最大秩区域上，全部正次数限制映射只取决于线性部分。区域外，两种限制的首次差异可以推迟到谱序列中任意指定的第 r 页（r ≥ 2，允许群的秩增长）。
+
 ## Lean 形式化 · Selected formal proofs
 
 **[第十七批：补群作用与不变类提升 / Lifting fixed classes](verification/lean-17/README.md)** · [Lean](verification/lean-17/Compare.lean) · [非互素例子](verification/lean-17/Nonlift.lean) · [有限复算](verification/lean-17/check_compare.py) · [清单](verification/lean-17/manifest.json)
