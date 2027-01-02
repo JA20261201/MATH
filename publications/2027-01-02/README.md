@@ -128,6 +128,10 @@
 
 要求第二作用完全自由。正向或反向同类配对达到秩下界的重数由同一个整数区间决定，每种可行重数都有绝对不可分解的实现。第二群阶为第一群阶两倍时，正向达界还可由重标度矩阵的前两层识别。
 
+**[单个限制配对的代价 / The price of a single restriction pair](groups/FreePrices/FreePrices.pdf)** · 8 页 · [TeX](groups/FreePrices/FreePrices.tex) · [复验说明](groups/FreePrices/README.md) · [Lean 清单](groups/FreePrices/manifest.json) · [系数模](groups/FreePrices/check.py) · [双旗公式](groups/FreePrices/flags.py)
+
+要求第二作用自由，群阶为 r 和 qr。固定 q 时，单个正向配对的最低秩渐近于 √(r/q)，但足够多份合做时每份只需一个单位。再要求第一作用约化为零，q=2 时单个就要 r/2。另给出有限长度模扩张的生成元最小化公式。
+
 ## Lean 形式化 · Selected formal proofs
 
 **[第二十批：不变类的提升缺陷 / The range of restriction defects](verification/lean-20/README.md)** · [Lean](verification/lean-20/FixedRange.lean) · [有限复算](verification/lean-20/check.py) · [清单](verification/lean-20/manifest.json)

@@ -1,0 +1,659 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[hmargin=26mm,vmargin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\HH}{\mathrm H}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\pos}[1]{[#1]_+}
+\title{The price of a single restriction pair:\\ square-root growth and a lattice formula}
+\author{}
+\date{January 2, 2027\\\small AI-generated research manuscript; independently AI-checked, not human peer-reviewed}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For restriction from a product of two cyclic $p$-groups to the
+first, take invariants in the target and require the coefficient
+module to be free over the second factor. If the orders are $r$
+and $qr$, the least free rank for one persistent forward pair
+is asymptotic to $\sqrt{r/q}$ for fixed $q>1$. Yet sufficiently
+many copies together cost one unit per copy. Requiring trivial
+first action modulo the second augmentation ideal changes the
+single price to $r/2$ when $q=2$. For this extra constraint we
+derive a lattice criterion for arbitrary multiplicity. An auxiliary
+minimization for extensions of finite length modules over a discrete
+valuation ring reduces to two flags and has a single breakpoint.
+\end{abstract}
+
+\section{Separate versus joint realization}
+Let $P=C_r$ and $Q=C_s$ with $s=qr$, where $r\ge3$ and $q\ge2$
+are powers of the same prime $p$. Let $k$ be any field of
+characteristic $p$. For finite-dimensional $k[P\times Q]$-modules
+$M$ consider
+\[
+ \mathcal D^j(M)=\coker\bigl(H^j(P\times Q,M)
+       \xrightarrow{\res} H^j(P,M)^Q\bigr),\qquad j>0.
+\]
+The target consists of invariant classes. Write $1+N,1+t$
+for the two generator actions. Throughout, $M$ is free of rank $f$
+over $R=kQ=k[t]/(t^s)$, so $N$ is an $R$-linear matrix with
+$N^r=0$. Call $f$ the price of this realization, and put $n=N\bmod t$.
+
+Right multiplication by the degree-two periodicity generator of
+$H^*(P,k)$ identifies repeated positive parities. Denote the odd
+and even spaces by $O,E$. The degree-one generator gives arrows
+$a:O\to E$, $b:E\to O$. A persistent forward pair means
+$O=E=k$, $a=1$, $b=0$. We ask for exactly $g$ such pairs and
+nothing else. For $g=1$ write $c(r,q)$ for the least price and
+$c_0(r,q)$ for the least price subject also to $n=0$, suppressing
+$k$. A general sharpness result \cite[Theorems 3.1 and 3.2]{FS}
+gives the optimal price $g$ for all sufficiently large $g$, even
+with $n=0$. This does not give a price for one copy.
+
+We prove
+\[
+ \left\lceil\sqrt{r/q}\right\rceil\le c(r,q)
+ \le 2\left\lceil\sqrt{r/q}\right\rceil,\qquad
+ c(r,q)=\sqrt{r/q}+O_q((r/q)^{1/4})\quad(r\to\infty,\ q\text{ fixed}).
+\]
+The lower bound already applies to a nonzero even defect.
+The upper bound uses a cycle with an incoming path.
+In contrast, $c_0(r,2)=r/2$. For instance at $r=64$, $q=2$
+one can pay eight for a single pair, but if $n=0$ one must pay
+thirty-two. With either convention sixty-three pairs together
+cost sixty-three. All prices refer to the rank, not the dimension
+over $k$, which is $sf$.
+
+\paragraph{Context and inputs.}
+The savings in \cite{MC} concern free multiplicity while allowing
+arbitrary shorter blocks; they involve different summands.
+Here every block of $t$ has full length, and we aggregate identical
+summands. We use the free restriction formula of \cite[Theorem 2.1]{FS}:
+for $A=k[[t]]$, any lift $D$ of $N$ to $A$, $K=t^{-s}D^r$ and
+$K_0=K\bmod t$, let $W_B$ denote reduction modulo $t$ of the
+kernel of an $R$-matrix $B$. Then
+\begin{equation}\label{eq:input}
+ \begin{aligned}
+ O&=(\ker n\cap K_0^{-1}(\im n^{r-1}))/W_N,\\
+ E&=(\ker n^{r-1}\cap K_0^{-1}(\im n))/W_{N^{r-1}},
+ \end{aligned}
+\end{equation}
+up to isomorphism, with arrows induced by $1,n^{r-2}$ respectively.
+In particular $\im n\subseteq W_{N^{r-1}}$ and
+$\im n^{r-1}\subseteq W_N$.
+
+We use classical idempotent lifting (compare \cite{Stacks}),
+Cayley--Hamilton, Smith form and an elementary close-product
+estimate related to almost squares \cite{Chan}. For the broader
+submodule problem over truncated polynomial rings see \cite{Sch}.
+Our extension question fixes a map on the quotient and minimizes
+the number of generators of an inverse image; it is not a
+classification of embeddings. We make no claim of priority.
+
+\section{A rank obstruction without a prescribed reduction}
+
+\begin{theorem}\label{thm:growth}
+If $E\ne0$, then $r\le qf^2$.
+\end{theorem}
+\begin{proof}
+The matrix $K$ commutes with $D$. Split the free $A$-module
+into $D$-stable summands on which $K_0$ is invertible and
+nilpotent respectively. Indeed, modulo $t$ the projection onto
+the invertible part is a polynomial in $K_0$, by the relatively
+prime factors of its minimal polynomial. Lift the polynomial
+to obtain $Z$ commuting with $D$. Then $Z^{p^j}$ converges
+$t$-adically to an idempotent: both $Z^p-Z$ and $Z^2-Z$
+are divisible by $t$, and taking $p^j$-th powers raises this
+precision to $p^j$. The two summands are free since $A$ is local.
+On the invertible part, $K_0^{-1}(\im n)=\im n$ by commutation,
+so \eqref{eq:input} gives no even defect.
+
+Restrict to the nilpotent part of rank $l>0$, retaining the symbols
+$D,K$. Put $S=t^{-q}D$ and $\Lambda=A^l$. The lattice
+$\Lambda_*=\sum_{i=0}^{r-1}S^i\Lambda$ is $S$-stable since
+$S^r=K$ is integral. Also $K^l\Lambda\subseteq t\Lambda$;
+commuting with $S$ gives $S^{rl}\Lambda_*\subseteq t\Lambda_*$.
+Consequently the characteristic polynomial of $S$ on this free
+rank-$l$ lattice reduces to $z^l$. Rescaling, the coefficient at
+$z^{l-i}$ in the characteristic polynomial of $D$ is divisible
+by $t^{qi+1}$ for $1\le i\le l$.
+
+It follows that $D^j$ is entrywise divisible on $\Lambda$ by
+$t^{B(j)}$, where
+\[
+ B(j)=q\max(0,j+1-l)+\lfloor j/l\rfloor .
+\]
+For $j<l$ this is integrality. For $j\ge l$, Cayley--Hamilton
+reduces the claim to $B(j)\le qi+1+B(j-i)$, since the floor
+drops by at most one. If $r>ql^2$, then $B(r-1)\ge qr=s$.
+Thus $N^{r-1}=0$ on this part, making its actual kernel the
+entire module and forcing $E=0$. This proves $r\le ql^2\le qf^2$.
+\end{proof}
+
+\section{A cycle and a tail}
+
+
+\begin{theorem}\label{thm:tail}
+For $q\ge2$ one has
+\[
+ c(r,q)\le 2\lceil\sqrt{r/q}\rceil.
+\]
+More precisely, for each positive integer $m$ admitting
+$r=\ell m+h$, with $\ell\ge1$ and $1\le h\le m$,
+if $\ell<qm$, then $c(r,q)\le m+h$.
+\end{theorem}
+\begin{proof}
+Put $\delta=\lceil qh/\ell\rceil$ and $d=qm+\delta$.
+Then
+\[
+ 0\le \ell d-s=\ell\delta-qh<\ell<qm<d.
+\]
+In particular $1+(\ell-1)d<s\le\ell d$.
+On $m+h$ basis vectors $e_1,\ldots,e_m,y_1,\ldots,y_h$
+over $A$, define $D$ by the following cycle and tail:
+\[
+ e_1\xrightarrow{1} e_2\xrightarrow{1}\cdots
+ \xrightarrow{1} e_m\xrightarrow{t^d}e_1,
+ \qquad
+ y_1\xrightarrow{t}y_2\xrightarrow{1}\cdots
+ \xrightarrow{1} y_h\xrightarrow{1} e_1 .
+\]
+For $h=1$ the tail consists of the single arrow
+$y_1\xrightarrow{t}e_1$; for $m=1$ the cycle is a loop of
+weight $t^d$. All coefficients on these paths multiply.
+After $r-1=\ell m+h-1$ steps from any cycle coordinate, the
+path crosses at least $\ell$ closing edges, and hence vanishes
+modulo $t^s$. A path of that length from $y_i$, $i\ge2$,
+first enters $e_1$ in $h-i+1$ steps and traverses at least
+$\ell m$ further edges, so also vanishes. From $y_1$ the
+same path reaches $e_m$ with coefficient $t^{1+(\ell-1)d}$.
+The next step multiplies this by $t^d$, killing it modulo
+$t^{s+1}$. Thus $D^r\in t^s\operatorname{Mat}_{m+h}(A)$.
+Write $K_0=(D^r/t^s)\bmod t$, and reduce $D$ to $N$ modulo
+$t^s$.
+
+The reduction $n$ has a singleton $y_1$ and one chain of length
+$m+h-1$ ending at $e_m$. As $m+h\le r$, we have
+$n^{r-1}=0$. Since the only nonzero column of $N^{r-1}$
+is that of $y_1$, the reduction of its actual kernel is the span
+of all coordinates except $y_1$. The reduction of the actual
+kernel of $N$ is exactly $ke_m$: a kernel lift of $e_m$ is
+$e_m-t^dy_h$ if $h>1$, or $e_m-t^{d-1}y_1$ if $h=1$.
+If $h>1$ the $y_2$ coordinate of $Nx$ forces the $y_1$
+coefficient of any kernel vector into $(t)$; if $h=1$ the
+$e_1$ coordinate gives the same conclusion using $d>1$.
+Together with $\ker n=ke_m+ky_1$ this proves the kernel assertion.
+
+Moreover $K_0y_1=0$. The path $D^re_m$ crosses at least
+$\ell+1$ closing edges (because $h\ge1$), so $K_0e_m=0$.
+As the image of $D^r$ is in the span of the cycle coordinates,
+$\im K_0$ lies in $\im n$ except possibly for an $e_1$
+component when $h=1$. Even in that case there is no such
+component: to end at $e_1$ with $r=\ell m+1$ steps from a cycle
+coordinate requires starting at $e_m$, whose $K_0$ column
+vanishes. The tail column also vanishes. Hence
+$\im K_0\subseteq\im n$ in every case.
+The two formulas of \cite[Theorem 2.1]{FS} yield one-dimensional
+odd and even spaces, both represented by $y_1$.
+Their forward arrow is the identity and the backward arrow is
+zero since $n^{r-2}y_1=0$.
+
+Finally choose $m=\lceil\sqrt{r/q}\rceil$. Since $r\ge3$ and
+$q\ge2$, we have $1\le m\le r-1$. Euclidean division of
+$r-1$ by $m$ gives $\ell\ge1$ and $1\le h\le m$.
+Then $\ell<r/m\le qm$. The asserted bound follows.
+\end{proof}
+
+There are infinitely many parameter choices attaining the
+integer lower bound $\lceil\sqrt{r/q}\rceil$ of
+Theorem~\ref{thm:growth}. Work in characteristic two. Infinitely
+many binary digits of $\sqrt2$ equal one and have successor digit
+zero: otherwise a binary expansion would eventually be constant,
+contradicting irrationality. For each sufficiently large such index
+$v$, let $R_*=2^{2v+1}$ and $m=\lfloor\sqrt{R_*}\rfloor$.
+Then $m$ is odd and the fractional part of $\sqrt{R_*}$ is less
+than $1/2$, whence
+\[
+ m^2<R_*\le m^2+m.
+\]
+Since $2$ is a unit modulo $m$, choose $q=2^u$, $u\ge1$,
+so that $r=qR_*\equiv1\pmod m$.
+Both $r$ and $s=qr$ are powers of two. Take $h=1$,
+$\ell=(r-1)/m$ and $d=qm+1$. The inequalities
+$q\le\ell<q(m+1)$ imply
+$s\le\ell d$ and $1+(\ell-1)d<s$.
+The same coefficient construction therefore has rank
+$m+1=\lceil\sqrt{r/q}\rceil$.
+
+\begin{corollary}\label{cor:asym}
+For each fixed $q$, $c(r,q)=\sqrt{r/q}+O_q((r/q)^{1/4})$.
+\end{corollary}
+\begin{proof}
+Put $z=\sqrt{r/q}$, $u=\lceil z\rceil$ and
+$j=1+\lfloor\sqrt{u^2-z^2}\rfloor$. Then $j=O(\sqrt u)$ and
+\[
+ m=u+j,\qquad \ell=q(u-j),\qquad
+ h=r-\ell m=q(j^2-(u^2-z^2))
+\]
+give $0<h\le q(2j-1)$. For sufficiently large $u$ we have
+$1\le\ell<qm$ and $h\le m$. Apply Theorems~\ref{thm:tail}
+and \ref{thm:growth}.
+\end{proof}
+
+For any $g$ at which the rank bound is attained, separate and
+joint optimal prices thus have ratio $gc(r,q)/g=c(r,q)$.
+For example $g=\lceil(r-1)/(q-1)\rceil$ always works by
+\cite[Theorem 3.2]{FS}. The ratio is unbounded even without
+prescribing $n$. This is not a claim about minimizing over modules
+with short $t$-blocks.
+
+\section{Removing the ambient rank}
+
+Throughout this section $n=0$. Put $A=k[[t]]$, $x=s-r$ and
+$\rho(Y)=\dim_k(Y/tY)$ for any finite $A$-module $Y$; this is its
+least number of generators. For a matrix $B$ over $A$ let $\mu(B)$
+count its Smith exponents strictly below $s$, counting a zero
+diagonal entry as having infinite exponent. Equivalently $\mu(B)$
+is the least number of generators of the image of $B$ modulo $t^s$,
+as is seen in Smith coordinates.
+
+Let $D$ lift $N$ over $A$, and write $K_0=(t^{-s}D^r)\bmod t$.
+This matrix is independent of the lift: in changing $D$ by $t^s$
+times a matrix, each new product contains at least another factor
+of $t$ since $D\equiv0\pmod t$. By \cite[Theorem 2.1]{FS}, both
+parities are quotients of $\ker K_0$ by reductions of actual
+kernels, those of $N$ and $N^{r-1}$ respectively. The forward
+arrow is onto and the reverse arrow zero. For a square matrix $B$
+of size $f$, the reduction of the kernel modulo $t^s$ has dimension
+$f-\mu(B)$: each exponent below $s$ forces the corresponding
+kernel coordinate to vanish modulo $t$. Thus
+\begin{equation}\label{eq:prices}
+ \dim O=\mu(D)-\rk K_0,\qquad
+ \dim E=\mu(D^{r-1})-\rk K_0 .
+\end{equation}
+In particular the defect consists of precisely $g$ forward pairs
+if and only if both dimensions are $g$.
+
+\begin{theorem}\label{thm:lattice}
+Fix $g>0$. A realization of exactly $g$ forward pairs by a $Q$-free module of rank $f$ with
+$n=0$ and $\mu(D)=m$ exists if and only if $g\le m\le f$ and
+there are an endomorphism $L$ of $\Lambda=A^m$, invertible over
+$k((t))$, and a full lattice $\Gamma$ satisfying
+\begin{equation}\label{eq:chain}
+ L\Lambda\subseteq\Gamma\subseteq\Lambda,\qquad
+ L^{r-1}\Gamma\subseteq t^x\Lambda\subseteq L^{r-2}\Gamma,
+\end{equation}
+\begin{equation}\label{eq:generators}
+ \rho(\Gamma/L\Lambda)\le f-m,\qquad
+ \rho(\Lambda/t^{-x}L^{r-1}\Gamma)=g .
+\end{equation}
+In particular each such lattice datum with the prescribed second
+generator number costs exactly $m+\rho(\Gamma/L\Lambda)$ at
+minimum, and all larger ranks work.
+\end{theorem}
+
+\begin{proof}
+Suppose first that the defect consists of $g$ forward pairs.
+Then $\mu(D^{r-1})=\mu(D)=m\ge g$. In a Smith decomposition
+of $D$ discard the diagonal entries divisible by $t^s$ and
+absorb a common $t$ from the remaining entries into the prefactor.
+This replaces the lift, not the module, and gives
+\[
+ D=tFPV,\qquad
+ F:\Lambda\hookrightarrow A^f,\quad V:A^f\twoheadrightarrow\Lambda ,
+\]
+where $F,V$ are split and $P$ is a square matrix of size $m$
+nonsingular over $k((t))$. These are independent left and right
+basis operations; the relative position is retained by
+$C=VF$. Set $L=PC$ and $\Gamma=P\Lambda$. Then
+\[
+ D^j=t^j F L^{j-1}P V\qquad(j\ge1).
+\]
+The split outer maps add only zero Smith entries. Thus
+$\mu(D^{r-1})=m$ means that all Smith exponents of $L^{r-2}P$
+are at most $s-1-(r-1)=x$. This forces $L$ nonsingular since
+$r\ge3$ and gives $t^x\Lambda\subseteq L^{r-2}\Gamma$.
+Divisibility of $D^r$ by $t^s$ gives the other power inclusion.
+Also $L\Lambda\subseteq P\Lambda\subseteq\Lambda$.
+
+Put $J=t^{-x}L^{r-1}P$, integral by the inclusions, and use bars
+for reduction modulo $t$. Then $K_0=\overline F\,\overline J\,\overline V$
+has rank $\rk\overline J$. Hence the second generator number
+in \eqref{eq:generators} equals $m-\rk K_0=g$. Meanwhile
+$P$ identifies $\Lambda/C\Lambda$ with $\Gamma/L\Lambda$.
+A complement of $F\Lambda$ has rank $h=f-m$, and its image under
+$V$ must generate $\Lambda/C\Lambda$. This proves necessity.
+
+Conversely take a basis matrix $P$ of $\Gamma$ and put
+$C=P^{-1}L$, integral by \eqref{eq:chain}. Take $F$ to be the
+first-coordinate inclusion of $A^m$ in $A^{m+h}$. Complete
+$C$ to $V=[C\mid Z]$ by adjoining lifts of a basis of
+$\coker\overline C$ and padding to $h$ extra columns by zeros.
+This is possible by \eqref{eq:generators}; a unit maximal minor
+makes $V$ split surjective. Now $D=tFPV$ satisfies the same power
+identity, so $D^r$ vanishes modulo $t^s$ and
+$\mu(D^{r-1})=m$. Its reduction $N$ has $n=0$.
+Since the image of $N^{r-1}$ is a quotient of the image of $N$
+via $N^{r-2}$, and $N$ factors through a surjection onto $R^m$, we obtain
+$m\le\mu(D)\le m$. Finally $\rk K_0=\rk\overline J=m-g$,
+proving the assertion by \eqref{eq:prices}.
+\end{proof}
+
+\paragraph{Finite precision.}
+One may equivalently search over square matrices $P,C$ of size $m$
+modulo $t^{x+1}$ and set $L=PC$. Test the nullity of $\overline C$,
+the containment of the image of $L^{r-1}P$ in $t^x\Lambda$ and
+the rank of its coefficient of $t^x$, and require $L^{r-2}P$ to
+have $m$ Smith exponents at most $x$. The last condition can be
+tested by asking whether its image contains $t^x\Lambda$ modulo
+$t^{x+1}$: applying Smith form to any lift gives exactly the same
+test and forces both $L$ and $P$ nonsingular over $k((t))$.
+Thus no lifting obstruction remains for this search. Over a finite
+field it is finite at fixed $f$, with no efficiency claim.
+
+\section{An interval at fixed endomorphism}
+
+Fix $m$ and $L$ as in Theorem~\ref{thm:lattice}, but do not yet
+choose $\Gamma$. Set $T=t^{-x}L^{r-1}$ over $k((t))$.
+We consider lattice data only in this section, allowing the
+second generator number to be zero. Define
+\[
+ \Gamma_{\min}=L\Lambda+T^{-1}L\Lambda,\qquad
+ \Gamma_{\max}=\Lambda\cap T^{-1}\Lambda .
+\]
+Since $T$ commutes with $L$, \eqref{eq:chain} says precisely
+$\Gamma_{\min}\subseteq\Gamma\subseteq\Gamma_{\max}$.
+Such a lattice exists if and only if $TL\Lambda$ and
+$T^{-1}L\Lambda$ both lie in $\Lambda$. Suppose henceforth that
+they do, and write
+\[
+ h(\Gamma)=\rho(\Gamma/L\Lambda),\qquad
+ g(\Gamma)=\rho(\Lambda/T\Gamma).
+\]
+
+\begin{theorem}\label{thm:interval}
+The values of $g(\Gamma)$ are all the integers from
+\[
+ g_{\min}=\rho\bigl(\Lambda/(\Lambda\cap T\Lambda)\bigr)
+ \quad\text{to}\quad
+ g_{\max}=\rho\bigl(\Lambda/(TL\Lambda+L\Lambda)\bigr).
+\]
+For such a value $g$, let $h_{\min}(g)$ be the least $h(\Gamma)$
+with $g(\Gamma)=g$. Then
+\[
+ h_{\min}(g_{\max})=g_{\min},\qquad
+ 0\le h_{\min}(g)-h_{\min}(g+1)\le1
+ \quad (g_{\min}\le g<g_{\max}).
+\]
+In particular a budget $h(\Gamma)\le h$ admits no value if
+$h<g_{\min}$, and otherwise admits a final interval ending at
+$g_{\max}$. The common endpoint $h_{\min}(g_{\max})=g_{\min}$
+counts the strictly positive Smith exponents of $T$, allowing
+negative exponents in its Smith form over the fraction field.
+\end{theorem}
+\begin{proof}
+The image of $T\Gamma$ in $\Lambda/t\Lambda$ has codimension
+$g(\Gamma)$. The two extreme lattices give the displayed endpoints
+by applying $T$. In the other direction $h(\Gamma)$ is nondecreasing
+under inclusion: for any finite length $A$-module $Y$, $\rho(Y)$
+equals $\dim_k\ker(t:Y\to Y)$ by rank-nullity.
+Thus $h_{\min}(g_{\max})=h(\Gamma_{\min})$, and
+\[
+ h(\Gamma_{\min})
+ =\rho\bigl((\Lambda+T\Lambda)/T\Lambda\bigr)
+ =\rho\bigl(\Lambda/(\Lambda\cap T\Lambda)\bigr).
+\]
+Here we first cancel $L$, then apply $T$, then use the isomorphism
+theorem. In Smith coordinates $T\Lambda$ has generators
+$t^{a_i}e_i$ for a basis of $\Lambda$ and integers $a_i$;
+the intersection has exponents $\max(a_i,0)$, proving the count.
+
+Whenever $g(\Gamma)>g_{\min}$, choose $v\in\Gamma_{\max}$
+such that $Tv$ gives a new direction modulo $T\Gamma+t\Lambda$.
+Then $\Gamma+Av$ lowers $g(\Gamma)$ by one and adds at most
+one generator to $\Gamma/L\Lambda$. Starting at $\Gamma_{\min}$
+proves there are no gaps; starting at an optimizer for $g+1$
+proves the upper bound on the difference. Conversely, from an
+optimizer for $g<g_{\max}$ descend to $\Gamma_{\min}$ using
+a composition series of the quotient. At each step the image
+in $\Lambda/t\Lambda$ after applying $T$ loses at most one
+dimension, and $h(\Gamma)$ cannot rise. Some step thus attains
+$g+1$ within the same budget, proving the lower bound.
+\end{proof}
+
+\section{Eliminating the intermediate lattice}
+
+The minimum in Theorem~\ref{thm:interval} has only one possible
+change of slope. We prove this for a general extension of finite
+length $A=k[[t]]$-modules
+\[
+ 0\longrightarrow B\longrightarrow U\xrightarrow{\pi}Y
+ \longrightarrow0
+\]
+and a map $\varphi:Y\to Z$ to a finite dimensional $k$-space,
+linear over $A$ with $tZ=0$. Identify $B$ with its image.
+For a submodule $H\subseteq Y$, its cost is
+$\rho(\pi^{-1}H)$, not $\rho(H)$. Write $Y[t^i]=\ker(t^i:Y\to Y)$,
+including $Y[1]=0$. The map
+\[
+ \delta:Y[t]\longrightarrow B/tB,\qquad
+ y\longmapsto t\widetilde y\bmod tB
+\]
+uses any lift to $U$; changing the lift adds a multiple of $t$ in
+$B$. Consider the dimensions
+\[
+ a_i=\dim_k\varphi(Y[t^i])\quad(i\ge0),\qquad
+ b_i=\dim_k\delta(t^{i-1}Y[t^i])\quad(i\ge1).
+\]
+The first images are increasing and the second decreasing, since
+$tY[t^{i+1}]\subseteq Y[t^i]$. Thus the minimum below is finite to
+compute: one need only go through $i=e+1$ if $t^eY=0$.
+
+\begin{theorem}\label{thm:formula}
+Put $c=\min_{i\ge1}(a_{i-1}+b_i)$. For $0\le d\le\rk\varphi$
+one has
+\[
+ \min_{H\subseteq Y,\ \dim_k\varphi(H)=d}\rho(\pi^{-1}H)
+ =\rho(B)+\max(0,d-c),
+\]
+where the minimum ranges over $A$-submodules. This holds over
+every field.
+\end{theorem}
+\begin{proof}
+Put $U_H=\pi^{-1}H$. The sequence
+\[
+ H[t]\xrightarrow{\delta} B/tB\longrightarrow U_H/tU_H
+            \longrightarrow H/tH\longrightarrow0
+\]
+is exact at the last three terms: in particular
+$(B\cap tU_H)/tB$ is precisely $\delta(H[t])$, and
+$\pi^{-1}(tH)\cap U_H=B+tU_H$. Hence
+\[
+ \rho(U_H)=\rho(B)+\rho(H)-\dim_k\delta(H[t]).
+\]
+For the minimum we can replace $H$ by the submodule generated by
+lifts in $H$ of a basis of $\varphi(H)$. This shrinks $U_H$
+and cannot raise its generator number, which equals the dimension
+of $U_H[t]$. Now $\rho(H)=d$ and $H/tH\to Z$ is injective.
+
+Choose generators of a cyclic decomposition of this smaller $H$,
+of lengths $\ell_1,\ldots,\ell_d$. For any $i\ge1$, at most
+$a_{i-1}$ generators have length below $i$, by independence of
+their images under $\varphi$. The socle $H[t]$ has a basis
+formed by multiplying each generator by $t^{\ell_j-1}$. For
+$\ell_j\ge i$ the result lies in $t^{i-1}Y[t^i]$.
+Consequently $\dim_k\delta(H[t])\le a_{i-1}+b_i$, and it is
+also at most $d$. This proves the lower bound.
+
+For attainment put $b=\min(c,d)$. For $1\le j\le b$ choose
+$\ell_j$ least with $a_{\ell_j}\ge j$. These lengths are
+nondecreasing. First choose $y_j\in Y[t^{\ell_j}]$ in increasing
+order with independent $\varphi(y_j)$, possible by the definition
+of $a_{\ell_j}$. Next process $j=b,\ldots,1$, allowing $y_j$ to
+be replaced inside the same space. Require $\varphi(y_j)$ to
+avoid the span of all other current images, and
+$\delta(t^{\ell_j-1}y_j)$ to avoid the span of the corresponding
+vectors already fixed at indices greater than $j$. The first
+forbidden preimage is proper by current independence. The second
+is proper because
+\[
+ b_{\ell_j}\ge c-a_{\ell_j-1}\ge b-j+1.
+\]
+Two proper linear subspaces cannot cover a vector space: if
+neither contains the other, add one vector from each outside the
+other. This also works over $\mathbb F_2$. We therefore obtain
+both independences simultaneously. Extend the list to $d$ vectors
+of $Y$ with independent $\varphi$-images and let $H$ be their
+$A$-span. Then $\rho(H)=d$ and $\dim_k\delta(H[t])\ge b$,
+as required. Empty lists are allowed throughout.
+\end{proof}
+
+For the lattice problem take
+\[
+ U=\Gamma_{\max}/L\Lambda,\quad
+ B=\Gamma_{\min}/L\Lambda,\quad
+ Y=\Gamma_{\max}/\Gamma_{\min},\quad
+ Z=\Lambda/(T\Gamma_{\min}+t\Lambda),
+\]
+with $\varphi$ induced by $T$. Submodules $H=\Gamma/\Gamma_{\min}$
+correspond to all admissible intermediate lattices. Their image
+dimension is $g_{\max}-g(\Gamma)$, and $\rk\varphi=g_{\max}-g_{\min}$.
+Since $\rho(B)=g_{\min}$, the exact budget at fixed $L$ is
+\[
+ \boxed{\displaystyle
+ h_{\min}(g)=g_{\min}+\max(0,g_{\max}-g-c)
+ \qquad(g_{\min}\le g\le g_{\max}).}
+\]
+This removes the choice of $\Gamma$, not the search over $L$.
+
+\paragraph{Why the two filtrations matter.}
+In the abstract theorem let $U=(A/t^2A)^2$ with generators
+$e_1,e_2$ and $B=At e_2$. Then $Y$ has lengths two and one,
+and $\delta$ is nonzero on the second chain but zero on the
+socle of the first. Taking $\varphi$ to read the first coordinate
+modulo $t$ gives $a_1=b_2=0$, hence $c=0$. Reading the second
+instead gives $a_1=b_1=1$, hence $c=1$. Thus the cost at $d=1$
+changes from two to one despite identical ranks of both maps.
+These are examples for the extension statement, not assertions
+about which extensions arise from an $L$.
+
+\paragraph{Scalar extension at fixed $L$.}
+For this same $L$ the interval and its minimum budgets do not
+change on extending $k$ to a field $k'$. Indeed $k'[[t]]$ is
+flat over the discrete valuation ring $A$ by torsion-freeness,
+so sums and intersections of these lattices commute with extension.
+For finite length modules the extension is just extension of the
+underlying vector spaces with their $t$-actions, as seen modulo
+a sufficiently high power of $t$. All ranks in the formula are
+therefore preserved. This does not address new choices of $L$
+over the larger field.
+
+\section{The cost with trivial reduction}
+
+Assume again $n=0$. Here is a uniform obstruction and a family
+where the minimum can be read off without a lattice search.
+\begin{theorem}\label{thm:price}
+Suppose $q<r$. Any realization of exactly $g>0$ forward pairs
+at rank $f$ with $n=0$ satisfies
+\[
+ 2(q-1)f\ge r-2+g+2(q-1)-1.
+\]
+In particular $c_0(r,q)\ge 1+\lceil(r-2)/(2(q-1))\rceil$.
+If $r-2=2(q-1)u$ for a positive integer $u$, then
+\[
+ c_0(r,q)=u+1 .
+\]
+In this family each realization at that single-pair minimum has
+$\mu(D)=u$. At fixed $\mu(D)=u$, the least price for $g$ pairs
+is $u+g$ for every $1\le g\le u$.
+\end{theorem}
+\begin{proof}
+Use the data in Theorem~\ref{thm:lattice}, with
+$h=f-m$, $P\Lambda=\Gamma$, $C=P^{-1}L$ and $J=t^{-x}L^{r-1}P$.
+Here $P$ denotes a matrix, not a group. Write $b=q-1$,
+$d=\nu(\det L)$ and $v=\nu(\det P)$, with $\nu$ the $t$-adic
+valuation. Since $C$ is integral, $0\le v\le d$.
+The inclusions and the nullity $g$ of $\overline J$ give
+\[
+ (r-2)d+v\le mx,\qquad
+ (r-1)d+v\ge mx+g.
+\]
+Indeed the first bounds the sum of Smith exponents of
+$H=L^{r-2}P$ by $mx$; the second uses $\nu(\det J)\ge g$.
+Since $x=rb$ and $v\le d$, we have $d=bm+\eta$ with
+$\eta\ge1$, and
+\[
+ (r-2)\eta+v\le 2bm.
+\]
+Also $L=J(t^x H^{-1})$ with the second factor integral.
+Hence the nullity of $\overline L$ is at least $g$. But $L=PC$,
+so this nullity is at most $v+h$ by \eqref{eq:generators}.
+For $h\ge1$ we obtain
+\[
+ 2bf\ge r-2+g+(2b-1)h.
+\]
+If $h=0$, $C$ is invertible over $A$ and $v=d$, so $bm\ge r-1$.
+In this case $m\ge2$ because $q<r$, whence
+$2bm\ge r-1+m+(b-1)m\ge r-1+g+2(b-1)$.
+Both cases imply the stated bound.
+
+At $r-2=2bu$ we have $m\ge u$. If $m=u$, the inequality
+$(r-2)\eta+v\le2bm$ forces $\eta=1$, $v=0$, and $h\ge g$.
+In particular at $f=u+1$ one cannot have $m=u+1$, since
+$h=0$ would require $bm\ge r-1=2bu+1$. For attainment take
+$\Gamma=\Lambda$ of rank $u$ and let $L$ be a cyclic shift with
+weights $t^{w_i}$ for nonnegative integers $w_i$ summing to
+$bu+1$, of which exactly $g$ are positive. Then
+\[
+ L^{r-2}=(L^u)^{2b}=t^{2b(bu+1)}I=t^x I .
+\]
+Both generator numbers in \eqref{eq:generators} equal
+$\dim_k\coker\overline L=g$. Theorem~\ref{thm:lattice} finishes
+the construction.
+\end{proof}
+
+In particular the theorem applies when $q=2$ to every power
+$r\ge4$ of two. More generally one can take $q=2^j$ and
+$r=2^{1+aj}$ with $a,j\ge1$. For the critical family the first
+positive multiplicity attaining unit price is $2u+1$ by
+\cite[Theorem 3.2]{FS}. The joint rank is then $2u+1$ instead of
+$(2u+1)(u+1)$ under separate realization with trivial reduction.
+Every minimum single-pair coefficient in this family is absolutely
+indecomposable: after any field extension a nontrivial direct sum
+would split the free rank into smaller positive ranks with trivial
+reduction. The defect decomposes additively, so one summand would
+still carry the pair, contradicting the same lower bound there.
+
+\paragraph{Scope.}
+We do not give a general exact single-pair price without the
+reduction constraint, or a closed optimization over all $L$.
+The accompanying Lean files check filtered recurrence estimates,
+path arithmetic, split-map reductions, flag selection and price
+inequalities under explicit hypotheses. They do not formalize
+the group cohomology input, all matrix or module reductions,
+or the whole paper. Separate programs check finite coefficient
+examples and finite extension problems.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{FS} \href{https://github.com/JA20261201/MATH/tree/bec8d15f80cef9ccf0bbb4a5555f4e524b1e2d0a/publications/2027-01-02/groups/FreeSaturation}{When do paired restriction defects attain their dimension bound?}, companion research manuscript, January 2, 2027.
+\bibitem{MC} \href{https://github.com/JA20261201/MATH/tree/a1717bf162f3360fa4599a4d488d8fe9f5ee4b22/publications/2027-01-02/groups/MixedCost}{The cost of multiplication in restriction defects: compression and unbounded savings}, companion research manuscript, January 2, 2027.
+\bibitem{Stacks} The Stacks Project Authors,
+\href{https://stacks.math.columbia.edu/tag/04GE}{Henselian local rings}, Section 10.153.
+\bibitem{Chan} T. H. Chan, \href{https://arxiv.org/abs/math/0502199}{Finding Almost Squares}, arXiv:math/0502199.
+\bibitem{Sch} M. Schmidmeier, \href{https://arxiv.org/abs/math/0408181}{Bounded Submodules of Modules}, arXiv:math/0408181.
+\end{thebibliography}
+\end{document}

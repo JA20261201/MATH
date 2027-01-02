@@ -10,6 +10,8 @@
 
 ### 已复核 · Checked
 
+- [单个限制配对的代价 / The price of a single restriction pair](publications/2027-01-02/groups/FreePrices/README.md)：证明单个配对的平方根渐近律和同类配对合做的无界节省；约化为零时建立格判据、双旗最小化和一族精确成本。附 95 项局部 Lean 目标及两套有限复算，未形式化完整上同调与矩阵推导。
+
 - [配对限制余核何时达到维数下界？ / When do paired restriction defects attain their dimension bound?](publications/2027-01-02/groups/FreeSaturation/README.md)：禁止短块后，给出提升障碍公式、单向配对的达界半群、绝对不可分解实现和两倍阶的双层判据。附 79 项局部 Lean 目标及两套有限复算；绝对不可分解性等仍为书面证明。
 
 - [指定 Jordan 型的有界核心 / A bounded core for restriction defects](publications/2027-01-02/groups/BoundedCore/README.md)：把指定第二范数像上第一作用的问题从最优类型扩展到任意类型。证明线性截断、两类零级修补和统一有限域转移。附 67 项局部 Lean 目标与三套有限复算，算术转移未形式化。
