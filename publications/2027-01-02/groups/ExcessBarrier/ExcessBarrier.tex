@@ -1,0 +1,548 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[hmargin=26mm,vmargin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\HH}{\mathrm H}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\pos}[1]{[#1]_+}
+\title{A change of scale in the excess rank\\ of paired restriction defects}
+\author{}
+\date{January 2, 2027\\\small AI-generated research manuscript; independently AI-checked, not human peer-reviewed}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a product of cyclic groups of orders $r$ and $qr$ in defining
+characteristic, consider coefficients free over the second factor.
+We study the extra free rank beyond the dimension needed for $g$
+persistent forward pairs in the restriction cokernel. At $q=2$
+we prove a square-root lower bound away from saturation, sharp
+at every fixed rational density strictly between zero and one.
+At each fixed $q\ge3$ the worst excess is of square-root order
+but almost every fixed density below saturation admits arbitrarily
+small normalized excess along subsequences. Even bounded excess
+is possible at selected densities. The lower bound uses a pole
+estimate from two layers of the coefficient and a transfer of
+large minors. The constructions replace missing columns of one
+power without adding unmatched classes in the opposite parity.
+\end{abstract}
+
+\section{Measuring the excess}
+
+Let $r\ge3$, $q\ge2$ be powers of the same prime $p$, $s=qr$,
+$P=C_r$, $Q=C_s$, and $k$ any field of characteristic $p$.
+For finite-dimensional $k[P\times Q]$-modules $M$ set
+\[
+ \mathcal D^j(M)=\coker\bigl(H^j(P\times Q,M)
+              \xrightarrow{\res} H^j(P,M)^Q\bigr),\qquad j\ge1 .
+\]
+These are invariant \emph{classes} in the target.
+Throughout $M$ is free of rank $f$ over $R=kQ=k[t]/(t^s)$.
+The generators act by $1+N,1+t$ with $N$ an $R$-linear matrix
+satisfying $N^r=0$.
+
+Right cup multiplication by the degree-two periodicity class of
+$H^*(P,k)$ identifies repeated positive parities. The degree-one
+generator gives two arrows $O\to E\to O$ on the odd and even
+spaces. We require precisely $g$ persistent forward pairs, that is,
+the first arrow is an isomorphism of $g$-dimensional spaces and
+the second is zero. Denote the least $f$ by $c_g=c_g(r,q)$,
+suppressing $k$. Put $c_0=0$ for the empty sum. Direct sums
+give subadditivity in $g$.
+Write $H=f-g$ for the excess of a realization and
+$\Delta_q(r,g)=c_g(r,q)-g$ for the minimum excess.
+By \cite[Theorems 3.1 and 3.2]{FS}, the first positive $g$
+with zero excess is $\lceil(r-1)/(q-1)\rceil$.
+
+\begin{theorem}\label{thm:main}
+Uniformly over the coefficient field, the following hold.
+\begin{enumerate}
+\item At $q=2$, every realization with $g\ge1$ satisfies
+\[
+ r-1-g\le (5H+2)H.
+\]
+For each fixed rational $0<\alpha<1$,
+$\Delta_2(r,\lfloor\alpha r\rfloor)=\Theta_\alpha(\sqrt r)$.
+\item At every fixed $q\ge3$,
+\[
+ \sup_{g\ge1}\Delta_q(r,g)=\Theta_q(\sqrt r),\qquad
+ \liminf_{r\to\infty}\frac{\Delta_q(r,\lfloor\alpha r\rfloor)}
+ {\sqrt r}=0
+ \quad\text{for almost every }0<\alpha<1/(q-1).
+\]
+The limit inferior is along powers of $p$, and the measure is
+Lebesgue measure. At $\alpha=1/(q+1)$ the excess is bounded
+along an infinite subsequence.
+\end{enumerate}
+\end{theorem}
+
+The distinction is not about the average cost per pair:
+at any fixed positive density this already tends to one by
+\cite[Theorem 1.1]{DC}. That paper bounded the excess by
+$O_q(\sqrt r\log\log r)$, and showed that the logarithmic factor
+is necessary at almost every subthreshold density in a specified
+direct-sum model \cite[Theorem 4.1]{DC}. Part 2 escapes that model
+by changing the available blocks, not just by reordering them.
+At $q=2$ we do not settle the general upper bound without the
+logarithmic factor.
+
+\paragraph{Inputs.}
+We recall the calculation in \cite[Theorem 2.1]{FS}. For a lift
+$D$ of $N$ over $A=k[[t]]$, set $K_0=(t^{-s}D^r)\bmod t$,
+$n=N\bmod t$, $X=N^{r-1}$. For an $R$-matrix $B$ write $W_B$
+for reduction modulo $t$ of its actual kernel. Then
+\[
+ O\simeq(\ker n\cap K_0^{-1}(\im n^{r-1}))/W_N,\qquad
+ E\simeq(\ker n^{r-1}\cap K_0^{-1}(\im n))/W_X ,
+\]
+and the arrows are induced by $1,n^{r-2}$ respectively.
+
+In particular, $\dim W_B$ is the number of Smith exponents
+$\ge s$ in any integral lift of $B$, counting zero diagonal
+entries with exponent $+\infty$, as seen in Smith coordinates.
+From \cite[Theorems 1.1 and 2.1]{SC} we use
+\[
+ c_g=O_q(\sqrt r+g),\qquad
+ r\le q f(f-\dim E+1)\quad(\dim E>0).
+\]
+The latter estimate alone gives only a bounded lower bound
+on excess at fixed positive density. For the classical framework
+of nonarchimedean elementary divisors see \cite[Section 3]{Ked}.
+Our argument uses ordinary Smith form, the adjugate identity and
+the stable lattice of \cite{FP,SC}. Its point is that a bound
+on the \emph{total} pole mass, combined with the small complement
+of a large minor, detects the cost of multiplicity. We make no
+priority claim.
+
+\section{Transferring large minors between lattices}
+
+Let $A$ be a discrete valuation ring with uniformizer $t$,
+fraction field $F$ and normalized valuation $v$, with $v(0)=+\infty$.
+For $T$ acting on $F^\ell$ and a full lattice $\Lambda$, write
+$\nu_g(T;\Lambda)$ for the minimum valuation of a $g$-rowed
+minor in a basis of $\Lambda$. By Cauchy--Binet this is independent
+of the basis. For Smith exponents $d_1\le\dots\le d_\ell$
+of $T$ on $\Lambda$ (allowing negative exponents and $+\infty$
+for zero entries), it equals $d_1+\cdots+d_g$. Define the pole mass
+\[
+ B=\sum_{d_i<0}(-d_i)
+   =\operatorname{length}_A\big((\Lambda+T\Lambda)/\Lambda\big).
+\]
+
+\begin{lemma}\label{lem:lattice}
+Suppose $K=T^r$ preserves $\Lambda$ and induces a nilpotent map
+on $\Lambda/t\Lambda$ for some $r\ge1$. For $1\le g\le\ell$
+put $h=\ell-g$. If $m=b\ell+j$ with $b\ge0$ and $0\le j<\ell$, then
+\[
+ \nu_g(T^m;\Lambda)
+ \ \ge\ bg+\max(0,j-h)-\min(g,h)B
+ \ \ge\ m-(b+1+B)h .
+\]
+No invertibility or completeness is required.
+\end{lemma}
+
+\begin{proof}
+The lattice $\Lambda_*=\sum_{i=0}^{r-1}T^i\Lambda$ is $T$-stable.
+Since $K^\ell\Lambda\subseteq t\Lambda$, commutation gives
+$T^{r\ell}\Lambda_*\subseteq t\Lambda_*$. Thus the reduction of $T$
+there is nilpotent, so $T^\ell\Lambda_*\subseteq t\Lambda_*$.
+In particular $\det(I-zT)\in1+zA[z]$ by stability.
+
+To control the change of lattice, compute in a basis of $\Lambda$.
+Every minor of $T$ has valuation at least $-B$ by Smith form.
+The coefficients of every entry of $\operatorname{adj}(I-zT)$
+are signed sums of such minors, including the empty minor.
+Consequently
+\[
+ \sum_{i\ge0} z^i T^i
+ =\frac{\operatorname{adj}(I-zT)}{\det(I-zT)}
+ \ \in\ t^{-B}M_\ell(A[[z]]) ,
+\]
+as the denominator is a unit in $A[[z]]$. This proves
+$\Lambda\subseteq\Lambda_*\subseteq t^{-B}\Lambda$.
+
+On $\Lambda_*$ the matrix $t^{-b}T^m=(t^{-1}T^\ell)^b T^j$
+is integral of rank at most $\ell-j$ modulo $t$, by nilpotence.
+At least $\max(0,j-h)$ of its first $g$ Smith exponents are
+therefore positive, including possible infinities. This gives
+$\nu_g(T^m;\Lambda_*)\ge bg+\max(0,j-h)$.
+
+Choose a basis $e_i$ of $\Lambda_*$ such that $t^{a_i}e_i$ form
+a basis of $\Lambda$, where $0\le a_i\le B$ by the inclusions.
+For row and column sets $I,J$ of size $g$, the minor in the latter
+basis is the former minor multiplied by
+$t^{\sum_{i\in J}a_i-\sum_{i\in I}a_i}$. Only $I\setminus J$
+can cause a loss, and $|I\setminus J|\le\min(g,h)$.
+This proves the first bound; the second uses
+$bg+\max(0,j-h)=m-bh-\min(j,h)$.
+\end{proof}
+
+The loss $\min(g,h)B$ is sharp as a general lattice estimate.
+For $0<h<\ell$, let $T$ shift $e_i$ to $e_{i+1}$, sending
+$e_\ell$ to $te_1$. Take $r=\ell$ and let $\Lambda$ have basis
+$t^{a_i}e_i$ with $a_i=0$ for $i\le g$ and $a_i=B$ thereafter,
+for any integer $B\ge0$. The sole possible pole is at the step
+from $g$ to $g+1$, of mass $B$, and $K=tI$.
+For $m=b\ell+h$, the first $g$ columns mapped to the last $g$ rows
+give valuation $bg-\min(g,h)B$. This example concerns the lemma
+alone, not the additional constraints of a restriction problem.
+
+\section{Two layers bound the pole mass}
+
+\begin{theorem}\label{thm:price}
+Suppose only that $\min(\dim O,\dim E)\ge g\ge1$; we impose no
+arrow conditions. Then at $q=2$ we have $r-1-g\le(5H+2)H$.
+\end{theorem}
+\begin{proof}
+First take any $q$ and any coefficient with these dimensions and
+rank $\ell=g+h<r$. Put $\Lambda=A^\ell$, $T=t^{-q}D$ and
+$K=T^r$, an integral matrix since $N^r=0$.
+We claim that the pole mass of $T$ satisfies
+\begin{equation}\label{eq:mass}
+ B\le(q-2)\ell+3h.
+\end{equation}
+Indeed $n^{r-1}=0$ since $n$ is nilpotent of size $\ell<r$,
+so the odd formula gives $\rk K_0\le h$.
+By the even formula at least $g$ Smith exponents $c_i$
+of $D^{r-1}$ are strictly less than $s$. In Smith bases
+$v_i,w_i$ of $\Lambda$, we therefore have for $i\le g$
+\[
+ D^{r-1}v_i=t^{c_i}w_i,\qquad Dw_i=t^{s-c_i}K v_i .
+\]
+Modulo $t^2$, the $A$-span of these $g$ images is contained in
+$t\im K_0$, meaning the image of $\im K_0$ in
+$t\Lambda/t^2\Lambda$ under multiplication by $t$.
+Its length is at most $h$. The other $h$ images cost at most
+$2h$ in length altogether. Thus for the Smith exponents $a_i$
+of $D$,
+\[
+ \sum_i\max(0,2-a_i)\le3h,\qquad
+ B=\sum_i\max(0,q-a_i)\le(q-2)\ell+3h.
+\]
+This works without any nilpotence assumption on $K_0$.
+
+Now start at rank $f$ and split off the part where $K_0$ is
+invertible, as in \cite[Theorem 2.1]{SC}. Explicitly, lift a
+primary projection polynomial in $K_0$ to the same polynomial
+in $K$, say $Z$. The powers $Z^{p^i}$ converge to an idempotent
+commuting with $D$: the consecutive differences and idempotence
+errors are divisible by $t^{p^i}$, by taking powers of
+$Z^p-Z$ and $Z^2-Z$. On the invertible summand, $K_0$ commutes
+with $n$ and preserves both $\im n$ and $\im n^{r-1}$ bijectively.
+These images lie in $W_X$ and $W_N$, respectively. Thus neither
+parity has any contribution there.
+
+On the remaining summand write $\ell=g+h\le f$ and retain the
+notation above. If $\ell\ge r$, then $r-1-g\le H$ suffices.
+Otherwise $K_0$ is nilpotent and \eqref{eq:mass} applies.
+The first $g$ Smith exponents of $T^{r-1}$ are
+$c_i-q(r-1)\le q-1$. By Lemma~\ref{lem:lattice}, for
+$b=\lfloor(r-1)/\ell\rfloor$,
+\[
+ r-1-(b+1+B)h\le\nu_g(T^{r-1};\Lambda)\le(q-1)g .
+\]
+The row estimate in Section~1 on this very summand yields
+$r\le q\ell(h+1)$, so $b+1\le q(h+1)$. In particular
+\[
+ r-1-(q-1)g\le\bigl(q(h+1)+B\bigr)h.
+\]
+At $q=2$ the term proportional to $\ell$ disappears from
+\eqref{eq:mass}, leaving at most $(5h+2)h\le(5H+2)H$
+on the right.
+\end{proof}
+
+In particular at $q=2$ and $1\le g\le(1-\delta)r$ with fixed
+$\delta>0$ we have $H=\Omega_\delta(\sqrt r)$.
+At $g=\lfloor\alpha r\rfloor$ for fixed rational $0<\alpha<1$,
+the matching upper bound follows from the construction in
+\cite[Theorem 4.1]{DC}. This proves part 1 of
+Theorem~\ref{thm:main}. The obstruction is also additive in
+the following sense: in any decomposition, even after extending
+the field, of a pure forward realization in this range, each
+summand contributing a positive number of pairs costs
+$\Omega_\delta(\sqrt r)$ excess. Indeed the two arrows split,
+the defining linear spaces commute with field extension, and
+each summand is $Q$-free since $R$ is local. Thus if
+$H=O(\sqrt r)$ only boundedly many summands can contribute.
+
+\section{A linear barrier when kernel lifts do not meet the image}
+\begin{proposition}\label{thm:rigid}
+Let $q=2$ and $1\le g\le r-1$. The price under the extra condition
+$W_N\cap\im n=0$ exceeds $g$ by at least $(r-2-g)/5$ and at most
+$r-1-g$. Under the stronger condition $W_N=0$ the lower bound is
+$(r-1-g)/2$. More generally, for any $q$ and positive $g$,
+$W_N=0$ forces $r-1-(q-1)g\le qH$.
+\end{proposition}
+
+\begin{proof}
+Return to pure forward pairs. For the lower bounds we may assume
+$f<r$ (otherwise they are immediate), so $n^{r-1}=0$. Write $H=f-g$.
+In a Smith decomposition of a lift, discard the entries divisible
+by $t^s$ to obtain a lift $D=FPV$ of rank $m=f-\dim W_N$, with
+$F$ a split inclusion, $V$ a split surjection and $P$ a square
+matrix of size $m$ nonsingular over the fraction field. Thus
+$W_N=\ker\overline V$. Put
+\[
+ U=\{\bar v:v\in A^f,\ D^{r-1}v\in t^{s+1} A^f\}.
+\]
+Then $nU\subseteq U$ and $W_N\subseteq U\subseteq W_X\cap\ker K_0$.
+The first inclusion of spaces follows by lifting through $\ker V$.
+By injectivity of the forward arrow we have $U\cap\ker n=W_N$.
+If $nU\ne0$, taking the last nonzero term in the chain
+$nU,n^2U,\dots$ contradicts $W_N\cap\im n=0$. Thus $U=W_N$.
+
+Set $L=PVF$. The equality $D^j=FL^{j-1}PV$ for $j\ge1$ implies
+that $L^{r-2}P$ has all $m$ Smith exponents at most $s$, since
+$\dim U=f-m$. At least $g$ of these are below $s$. In particular
+$L$ is nonsingular over the fraction field. With $d=v_t(\det L)$,
+$v=v_t(\det P)\le d$ we have
+\[
+ (r-2)d+v\le sm-g.
+\]
+On the other hand $J=t^{-s}L^{r-1}P$ is integral, and
+$K_0=\overline F\overline J\overline V$ has rank at most $m-g$
+by the odd formula. Hence $(r-1)d+v\ge sm+g$, so $d\ge qm+1$.
+If $W_N=0$, then $m=f$ and $d=v$, so $(r-1)(qf+1)\le sf-g$,
+as required. Now take $q=2$. The pole bound \eqref{eq:mass} on $t^{-2}D$ gives $v\ge2m-3H$. Substitution
+yields $r-2-g\le 2(m-g)+3H\le5H$. 
+
+For the upper bound set $f=r-1$, $H=f-g$. On a cyclic basis take
+$T$ to shift by one place with multipliers $t^{x_i}$, where $H$
+of the exponents are $-1$, one is $H+1$, and all others are zero.
+Then $T^{r-1}=tI$, $D=t^2T$ has all exponents in $[1,s-1]$,
+$D^{r-1}=t^{s-1}I$ and $K=tT$ is integral of rank $H$ modulo $t$.
+Thus $n=0$, $W_N=W_X=0$ and the two spaces are both $\ker K_0$,
+with arrows the identity and zero.
+\end{proof}
+
+For $n=0$, the stronger lower bound at $q=2$ already follows
+from \cite[Theorem 7.1]{FP}. The intersection criterion identifies
+a necessary incidence for escaping linear cost, even with nonzero
+$n$. In particular, at any fixed subunit rational density and for
+large $r$ every minimum realization at $q=2$ must have a nonzero
+vector of $\im n$ lifting to an actual kernel vector of $N$.
+
+\section{A contrast at larger order ratios}
+
+For $q\ge3$ the unrestricted square-root obstruction fails even
+at certain fixed rational densities. The construction has one
+large weight on a cycle. A parallel path restores missing even
+columns, while unit inputs remove unmatched odd classes.
+
+\begin{theorem}\label{thm:contrast}
+Let $q\ge3$ and take positive integers $a,m,W,d,L$ satisfying
+\[
+ r-1=am+W,\quad a\ge q,\quad m\ge\max(2q,W+1),\quad
+ 1\le L\le W,\qquad d+1\le b_*:=a-dW\le q-1.
+\]
+For $g=m-W+L$ we have
+\[
+ 1\le c_g-g\le 2W-1.
+\]
+The following consequences and variant also hold:
+\begin{enumerate}
+\item If $a\ge q$ divides $r$ and $m=r/a-1\ge\max(4q,a)$,
+every $g$ from $r/a-a+1$ to $r/a-1$ has excess at most $2a-3$.
+\item For every fixed $a\ge q$ and all sufficiently large
+$r\equiv-1\pmod a$, the multiplicity $\lfloor r/a\rfloor$
+has excess at most $2a-5$. In particular $a=q+1$ gives infinitely
+many such $r$ at every $q\ge3$.
+\item If $q\le a\le 2q-3$ and $r\equiv2\pmod a$ is sufficiently
+large, then $c_{\lfloor r/a\rfloor}=\lfloor r/a\rfloor+1$.
+For instance take $q=2^e\ge4$, $a=q+1$ and $r=2^{2ej+1}$
+for large integers $j$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Since $g\le m<(r-1)/(q-1)$, the lower bound follows from
+\cite[Theorems 3.1 and 3.2]{FS}.
+On a cycle with basis $e_i$ indexed modulo $m$, put
+\[
+ De_i=t^{w_i}e_{i+1},\qquad
+ w_i=\begin{cases}
+ q-d & i\ne0,\\
+ q-d+dm+1 & i=0.
+ \end{cases}
+\]
+Use the consecutive representatives $-W+1,\ldots,m-W$.
+Write $I=\{-W+1,\ldots,0\}$ and $J=\{-L+1,\ldots,0\}$.
+Add vectors $z_i$ for $i\in J$ and $y_i$ for
+$i\in I\setminus\{0\}$, setting
+\[
+ Dz_i=t^{q-d}z_{i+1}\quad(i<0),\qquad
+ Dz_0=t^{q-d}e_1,\qquad Dy_i=e_{i+1}.
+\]
+Thus $f=m+L+W-1$. All positive weights are strictly less than
+$s$: their maximum is bounded by the cycle sum $qm+1<s$.
+
+For a path of length $j$, subtract $qj$ from its exponent.
+One cycle contributes $1$ to this adjusted exponent. From
+$e_i$ at length $r-1$ we obtain target $e_{i+W}$ with adjusted
+exponent
+\[
+ B_i=b_*+(dm+1)\mathbf 1_{i\in I},
+\]
+since exactly the length-$W$ windows starting in $I$ use the
+exceptional edge. From $z_i$ we have the same target as from
+$e_i$, but with adjusted exponent $b_*$: the initial segment
+through $e_1$ replaces the exceptional edge once by a light one.
+From $y_i$ we have the same target as from $e_i$, now with
+adjusted exponent $b_*+dm+1-(q-d)\ge q$.
+One further step adds at least $-d$, so every adjusted exponent
+at length $r$ is positive. Thus $N^r=0$ and $K_0=0$.
+At length $r-1$, reduction modulo $t^s$ retains precisely the
+columns $e_i$ with $i\notin I$ and $z_i$ with $i\in J$.
+These have distinct targets. Hence $W_X$ is spanned by
+$e_i$ for $i\in I$ and all $y_i$.
+
+The kernel of $n$ is spanned by all $e_i,z_i$, and $n^2=0$.
+The space $W_N$ is spanned by the $e_i$ with $i\in I$:
+indeed $e_i-t^{q-d}y_i$ for $i\in I\setminus\{0\}$ and
+$e_0-t^{dm+1}z_0$ lift these to actual kernel elements.
+Every other cycle column and every $z_i$ with $i<0$ has its
+own target and nonzero weight below $s$, forcing the coefficient
+in any actual kernel element to vanish modulo $t$.
+For $z_0$ the row of $e_1$ gives the same conclusion after
+factoring out $t^{q-d}$, since the competing column has strictly
+larger weight. Thus \cite[Theorem 2.1]{FS} gives both parities
+with basis represented by $e_i$ for $i\notin I$ and all $z_i$,
+with identity forward arrow and zero backward arrow. This proves
+the claimed upper bound.
+
+The first case uses a periodic variant rather than the numerical
+hypotheses. Set $m=r/a-1$, $W=a-1$, and use arbitrary
+$1\le L\le W$. Define $d_i=0$ at multiples of $W$ and $d_i=1$
+otherwise, using integer indices without reducing modulo $m$.
+For $1\le i<m$ take $w_i=q-d_i$, and take
+$w_0=q+1+\sum_{i=1}^{m-1}d_i$ to preserve the cycle sum.
+On the parallel path use weight $q-d_i$ at $z_i$ for $i\in J$,
+including $z_0$. For $i\notin I$ the first $W$ steps from $e_i$
+have adjusted sum $-(W-1)$, and the same holds from every $z_i$,
+since the periodic pattern continues through position zero.
+The remaining $am$ steps add $a$, giving adjusted exponent $2$
+at length $r-1$, and at least $1$ at length $r$.
+For $i\in I$ the first $W$ steps from $e_i$ instead include
+the exceptional edge, so the adjusted exponent at length $r-1$
+is at least $a+1+\lfloor m/2\rfloor-(W-1)$, since
+$W\ge2$. This is still at least $q$ after replacing the first
+edge by a unit input when $i\ne0$, which loses at most $q$. The same kernel argument
+applies, now using $e_i-t^{w_i}y_i$ for nonzero $i\in I$ and
+$e_0-t^{w_0-q}z_0$. This gives the stated upper bound, with the
+lower bound again following from $g\le m$.
+
+For the second and third cases take respectively
+$W=a-2$, $d=1$, $L=W$;
+and $W=L=1$, $d=a-q+1$.
+In the second case $r=q^{2j+1}$ works for $a=q+1$.
+In the third case one may alternatively set $Dz_0=t^2e_1$.
+Indeed $b_*=q-1$, so the adjusted exponent from $z_0$ at
+length $r-1$ becomes $d+1\le q-1$, and at length $r$ it is
+at least $1$. The kernel calculation is unchanged with
+$e_0-t^{w_0-2}z_0$ and common factor $t^2$ in the row of $e_1$.
+The third example uses $2^{2e}\equiv1\pmod{q+1}$.
+\end{proof}
+
+\section{Digit blocks and the change of scale}
+
+\begin{theorem}\label{thm:dip}
+Part 2 of Theorem~\ref{thm:main} holds. In the limit inferior
+assertion it suffices that every finite base-$p$ digit word
+occur infinitely often in the expansion of $\alpha$.
+\end{theorem}
+\begin{proof}
+Fix $q=p^e\ge3$. The bounded subsequence at $1/(q+1)$ is
+Theorem~\ref{thm:contrast}(2). For the uniform upper bound take
+$r=p^n$ sufficiently large. Multiplicities $g\ge r$ are already
+saturated by \cite[Theorem 3.2]{FS}. Choose $j$ maximal with
+$4p^{2j}\le r$, so $j\ge e$ and $p^j$ is comparable to $\sqrt r$.
+At each $e\le i\le j$, Theorem~\ref{thm:contrast}(1) supplies
+a block with
+\[
+ \text{output }r/p^i-c,\qquad 1\le c\le p^i-1,\qquad
+ \text{excess at most }2p^i-3.
+\]
+Indeed $r/p^j-1\ge4p^j-1\ge\max(4q,p^j)$ for large $j$.
+We use this observation whenever the last size condition holds,
+not just for maximal $j$.
+
+For $0\le g<r$ put $A_0=\lfloor gp^j/r\rfloor$.
+Expand $A_0/p^j=\sum_{i=e}^j d_i/p^i$ with $0\le d_e<q$,
+$0\le d_i<p$ for $i>e$, by successive base-$p$ division.
+Use $d_i$ blocks at level $i$. Their count $M$ is $O_q(j)$,
+and their total excess is at most
+$2\sum_i d_i p^i=O_q(p^j)$ by a geometric sum. With each cut
+$c=1$, the remainder is
+\[
+  0\le g-A_0r/p^j+M<r/p^j+M=O_q(\sqrt r)
+\]
+and if positive it costs $O_q(\sqrt r)$ by the general upper
+bound from \cite[Theorem 1.1]{SC}. The matching worst-case lower
+bound follows already from $g=1$, since $r\le q c_1^2$.
+
+For the limit inferior fix an integer $D\ge1$. Take arbitrarily
+large $j$ such that the $j$th base-$p$ digit after the point is
+zero, the next $D+1$ digits are all $p-1$, and the next digit
+is zero. Use the expansion not ending in an infinite string
+of $p-1$ digits. Almost every $\alpha$ has these occurrences for
+every $D$: disjoint trials for one word of length $D+3$ have
+independent success probability $p^{-D-3}$ on $[0,1)$, by the
+equal lengths of the base-$p$ intervals. The probability of no
+success in a fixed infinite tail is zero. Take countably many
+tails and words, then restrict to our interval.
+
+Now set $r=p^{2j+D}$, $g=\lfloor\alpha r\rfloor$ and
+$A_0=\lceil\alpha p^j\rceil$. The size condition for all blocks
+holds since $r/p^j=p^{j+D}$. The digit at position $j$ ensures
+that the expansion of $A_0/p^j$ has a positive $d_j$; as
+$\alpha<1$ we also have $A_0<p^j$ for large $j$.
+The next digits give
+\[
+ p^{-D-2}\le A_0-\alpha p^j\le p^{-D-1}.
+\]
+Thus $G=A_0r/p^j-g=\lceil(A_0-\alpha p^j)p^{j+D}\rceil$
+lies between $p^{j-2}$ and $p^{j-1}$, inclusive.
+For large $j$ this is at least $M$ and less than $p^j$.
+Give all blocks cut one except for one level-$j$ block,
+whose cut is $G-(M-1)$. The cuts are legal and yield exactly
+$g$, without a remainder. The total excess is at most $C_q p^j$,
+where $C_q$ is independent of $D$, so division by $\sqrt r$
+gives at most $C_q p^{-D/2}$. Let $D$ grow.
+\end{proof}
+
+The distinction from \cite[Theorem 4.1]{DC} is strict: at
+almost every subthreshold density, for $q\ge3$, that paper's
+model needs order $\sqrt r\log\log r$ excess, whereas the
+unrestricted problem admits $O_q(\sqrt r)$ and even the dips
+above. We have not shown that a typical density needs this
+much excess at any scale.
+
+\paragraph{Scope of verification.}
+The accompanying Lean certificates cover selected valuation,
+dimension, nilpotence, path and digit arguments with explicit
+inputs. They do not construct the full DVR and cohomology
+machinery or prove all families and limiting statements.
+The Python checks are finite tests, not substitutes for proofs.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{FS} \href{https://github.com/JA20261201/MATH/tree/bec8d15f80cef9ccf0bbb4a5555f4e524b1e2d0a/publications/2027-01-02/groups/FreeSaturation}{When do paired restriction defects attain their dimension bound?}, companion research manuscript, January 2, 2027.
+\bibitem{SC} \href{https://github.com/JA20261201/MATH/tree/71319472216c18b8c3887eceadedde62bd603641/publications/2027-01-02/groups/SharedCycles}{How many restriction pairs can share the price of one?}, companion research manuscript, January 2, 2027.
+\bibitem{FP} \href{https://github.com/JA20261201/MATH/tree/681b3c69f9bb82424526e5137642c779f01d9f3a/publications/2027-01-02/groups/FreePrices}{The price of a single restriction pair: square-root growth and a lattice formula}, companion research manuscript, January 2, 2027.
+\bibitem{DC} \href{https://github.com/JA20261201/MATH/tree/b2e8cc2c024ac088e40f9a13b9e033fbc8e41e77/publications/2027-01-02/groups/DenseCycles}{When does the average price of a restriction pair approach one?}, companion research manuscript, January 2, 2027.
+\bibitem{Ked} K. S. Kedlaya,
+\href{https://kskedlaya.org/18.787/numerical.pdf}{A little $p$-adic numerical analysis}, MIT 18.787 lecture notes, Fall 2007.
+\end{thebibliography}
+\end{document}

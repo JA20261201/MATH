@@ -140,6 +140,10 @@
 
 固定 q，令 u=√(r/q)。平均秩趋于一当且仅当重数与 u 的比值趋于无穷。一般额外秩有 O_q(u log log r) 上界；几乎处处同阶的下界只适用于文中指定的直和模型。
 
+**[配对限制缺陷的额外秩何时改变尺度？ / A change of scale in the excess rank of paired restriction defects](groups/ExcessBarrier/ExcessBarrier.pdf)** · 7 页 · [TeX](groups/ExcessBarrier/ExcessBarrier.tex) · [复验说明](groups/ExcessBarrier/README.md) · [Lean 清单](groups/ExcessBarrier/manifest.json) · [子式](groups/ExcessBarrier/verify_excess.py) · [路径](groups/ExcessBarrier/contrast.py) · [分块](groups/ExcessBarrier/digits.py)
+
+q = 2 时，固定有理密度 0 < α < 1 的最低额外秩与 √r 同阶。固定 q ≥ 3 时，最坏额外秩仍与 √r 同阶，但几乎每个饱和门槛以下的固定正密度均有归一化额外秩趋零的子序列。
+
 ## Lean 形式化 · Selected formal proofs
 
 **[第二十批：不变类的提升缺陷 / The range of restriction defects](verification/lean-20/README.md)** · [Lean](verification/lean-20/FixedRange.lean) · [有限复算](verification/lean-20/check.py) · [清单](verification/lean-20/manifest.json)
