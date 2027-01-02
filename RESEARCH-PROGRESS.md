@@ -10,6 +10,8 @@
 
 ### 已复核 · Checked
 
+- [对象、映射与周期连接映射能识别什么 / Jets of restrictions](publications/2027-01-02/groups/RestrictionJets/README.md)：对特征 2 的初等阿贝尔 2 群，在局部投射维数受限的模类上，指向平凡模的映射秩就足以判定同调函子是否自然同构，反向映射则只与对象的维数检验等强。另给出不同源、目标界与对偶条件下的判据。附 62 项局部 Lean 声明与有限复算；局部投射维数和一般分类尚未完整形式化。
+
 - [非线性限制何时等同于线性限制 / Descent and filtered obstructions](publications/2027-01-02/groups/MaximalLocus/README.md)：特征 2 下初等阿贝尔 2 群的通用同调层可从线性方向拉回，但特化后再取同调未必相同。给出域值限制像张满目标的充要条件、任意交换系数上的最大秩比较，以及可任意晚出现差异的滤过模型。附 33 项局部 Lean 声明和有限复算，未形式化谱序列或全文。
 
 - [正次数看不见的扩张 / Invisible extensions in positive restriction diagrams](publications/2027-01-02/groups/InvisibleExtensions/README.md)：共享系数的补救办法不适用于所有模。对特征 2、秩至少为三的初等阿贝尔 2 群，给出由 Grassmann 簇参数化的不可分解模族，全部正次数限制映射可以同时对应，负次数的带标记乘法则能区别它们。附特例的 44 项 Lean 声明和有限复算；一般参数恢复未完整形式化。

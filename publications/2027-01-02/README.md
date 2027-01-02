@@ -82,6 +82,10 @@
 
 对初等阿贝尔 2 群，在最大秩区域上，全部正次数限制映射只取决于线性部分。区域外，两种限制的首次差异可以推迟到谱序列中任意指定的第 r 页（r ≥ 2，允许群的秩增长）。
 
+**[从对象、映射与周期连接映射识别限制算子 / Jets of restrictions](groups/RestrictionJets/RestrictionJets.pdf)** · 6 页 · [TeX](groups/RestrictionJets/RestrictionJets.tex) · [复验说明](groups/RestrictionJets/README.md) · [Lean 清单](groups/RestrictionJets/manifest.json) · [有限复算](groups/RestrictionJets/check.py)
+
+在给定局部投射维数上界的模类中，所有对象的同调维数都相同，也可能被指向平凡模的一张映射区分。给出两种检验各自的充要条件，以及保留严格周期连接映射时的判据。
+
 ## Lean 形式化 · Selected formal proofs
 
 **[第十七批：补群作用与不变类提升 / Lifting fixed classes](verification/lean-17/README.md)** · [Lean](verification/lean-17/Compare.lean) · [非互素例子](verification/lean-17/Nonlift.lean) · [有限复算](verification/lean-17/check_compare.py) · [清单](verification/lean-17/manifest.json)

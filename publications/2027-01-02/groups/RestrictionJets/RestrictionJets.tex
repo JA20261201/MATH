@@ -1,0 +1,429 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[hmargin=26mm,vmargin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\HH}{\mathrm H}
+\newcommand{\TT}{\widehat{\mathrm H}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\C}{\mathcal C}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\soc}{\operatorname{soc}}
+\title{Jets of restrictions detected by objects,\\ maps and periodic connecting morphisms}
+\author{}
+\date{January 2, 2027\\\small AI-generated mathematical manuscript; independently AI-checked, not human peer-reviewed}
+\begin{document}
+\maketitle
+\begin{abstract}
+For an elementary abelian $2$-group, we filter the test modules by
+the local projective dimension of their cohomology at a fixed
+nonzero direction. At bound $t$, homology dimensions determine
+the principal ideal of a restriction operator through order
+$\max(1,t)$. The ranks of induced maps to the trivial module
+determine the ideal through order $t+1$, and already classify the
+homology functor up to natural isomorphism. Keeping the connecting
+maps with strict period one determines the element, not merely
+the ideal, through that same order. We prove a two-sided version
+with different bounds on the source and target. The asymmetry is
+witnessed by a regular module and a one-dimensional extension.
+\end{abstract}
+
+\section{What the tests measure}
+Let $k$ be any field of characteristic two. Fix
+\[
+ A=k[(C_2)^d]=k[T_1,\ldots,T_d]/(T_i^2),\quad
+ J=(T_1,\ldots,T_d),\quad S=k[x_1,\ldots,x_d],\quad d\ge1.
+\]
+Use $T_i=g_i-1$ for a group basis and the dual cohomology generators
+$x_i$. Fix $D\in J\setminus J^2$ with linear part $a\in k^d$.
+For every finite-dimensional $A$-module $M$, let
+\[
+ H(M)=\Ext_A^*(k,M),\qquad
+ \LL_D(M)=\ker(D:M\to M)/DM .
+\]
+The latter is positive cohomology after restriction along $w\mapsto D$
+from $k[w]/w^2$, using the periodic resolution. This is a flat test:
+complete $D$ to algebra generators by completing its linear part to
+a basis, and use the augmentation filtration. Every element of $J$
+squares to zero, so $\LL_{D'}$ makes sense also for arbitrary
+$D'\in J$, even when the test is not flat.
+
+Write $k_a$ for the residue field at $x_i=a_i$. Let $\C_t(a)$
+be the full subcategory given by
+\[
+ \Tor_p^S(H(M),k_a)=0\qquad(p>t),\qquad t\ge0.
+\]
+Forget internal degrees when taking Tor. This is the bound $t$ on
+local projective dimension, allowing the zero module: $H(M)$ is
+finite over $S$ by the polynomial complex below, and one can use a
+minimal free resolution at the point. The class is unchanged under
+nonzero rescaling of $a$ by homogeneity. In what follows the classes
+are fixed using $D$, not reselected using $D'$.
+
+For $m\ge1$ write $D\sim_m D'$ if
+$(D)+J^{m+1}=(D')+J^{m+1}$. This means equality of the principal
+ideals through degree $m$, not necessarily equality of coefficients.
+We call this the ideal jet of order $m$. When $m\ge d$ truncation
+does nothing.
+
+\begin{theorem}\label{thm:jets}
+For $s,t\ge0$ and $D'\in J$ the following tests have the indicated
+necessary and sufficient conditions.
+\begin{enumerate}
+\item Equal dimensions of $\LL_D(M)$ and $\LL_{D'}(M)$ for every
+$M\in\C_t(a)$: \quad $D\sim_{\max(1,t)}D'$.
+\item Equal ranks of $\LL_D(f)$ and $\LL_{D'}(f)$ for every
+$A$-map $f:M\to N$ with $M\in\C_t(a)$ and $N\in\C_s(a)$:
+\quad $D\sim_{\max(t+1,s)}D'$.
+\item Natural isomorphism of the two vector-space-valued functors
+on $\C_t(a)$: \quad $D\sim_{t+1}D'$.
+This is already equivalent to equality of ranks on all maps
+$M\to k$ with $M\in\C_t(a)$. In the other direction, ranks on all
+maps $k\to M$ give precisely the test in part 1.
+\item Natural isomorphism as in part 3, also intertwining the
+connecting maps for every short exact sequence with all terms
+in $\C_t(a)$, using the \emph{same} identification in every
+period: \quad $D-D'\in J^{t+2}$.
+\end{enumerate}
+\end{theorem}
+
+For part 4 we use the connecting map on the homology of the
+one-periodic complex: lift a cycle to the middle term and apply
+the operator. We do not require the subcategory to be closed under
+extensions. The periodicity condition matters: replacing $D$ by a
+unit multiple $uD$ leaves every homology space and every induced
+module map unchanged but multiplies the connecting map by $u$ on
+its target. With degree-dependent comparisons this factor could be
+absorbed by multiplication by $u^n$ in degree $n$.
+
+\paragraph{Relation to earlier work.}
+Equivalent $\pi$-points need not give the same Jordan type;
+see Friedlander--Pevtsova--Suslin \cite[Proposition 2.2 and
+Example 2.3]{FPS}, who also give maximal-rank invariance under
+higher perturbations \cite[Corollary 1.13]{FPS}.
+For a rank-two elementary abelian $p$-group,
+\"Ozt\"urk Kaptano\u glu \cite[Theorem 1]{K} proves equality of
+kernels of all powers for directions congruent modulo $J^p$.
+Friedlander--Pevtsova \cite[Remark 5.4 and Proposition 5.10]{FP}
+discuss the behavior of extensions at equivalent points, including
+an odd-characteristic counterexample and a constant-Jordan-type
+invariance result. Here the question is how many terms can be
+detected within each local homological bound, including the effect
+of reversing the arrows. For a flat test the functor here is also
+$\underline{\Hom}_A(A/(D),-)$: maps out of the quotient are cycles,
+and maps factoring through a free module give exactly the boundaries,
+since $\operatorname{ann}_A(D)=(D)$ in coordinates starting with $D$.
+Compare the dependence of point modules on representatives in
+Benson--Iyengar--Krause--Pevtsova \cite[Example 3.5]{BIKP}.
+With unrestricted test modules the ideal is easy to recover:
+$\LL_D(A/(D))$ has full dimension. The issue here is restricted
+testing. We use the filtered model of \cite{N}
+and give a direct proof of the part needed here. We do not claim
+priority for the existence of variation within a single point class.
+
+\section{A filtered model and its truncation}
+Let $\delta=\sum x_i T_i$. The homology of $(S\otimes_k M,\delta)$
+is $H(M)$: tensor the cyclic resolutions with all differentials
+$T_i$ and apply $\Hom_A(-,M)$. The resulting monomials are indexed by
+the multidegrees of the resolutions. Multiplication by $x_i$ is dual
+to lowering the $i$th index by one, with value zero at index zero;
+these shifts represent the cohomology generators.
+
+Take exterior variables $\epsilon_i$ with contractions $e_i$,
+and let $F_p$ consist of terms of exterior degree at most $p$.
+On the space
+$P_M=S\otimes_k M\otimes_k\Lambda(\epsilon_1,\ldots,\epsilon_d)$ put
+\[
+ Q_D=\sum_i x_i(T_i+e_i)+D(e_1,\ldots,e_d).
+\]
+The operators commute and square to zero, so $Q_D^2=0$.
+Use this as a periodic cochain complex by repeating in every degree.
+Here $F_p=0$ for $p<0$ and $F_d=P_M$.
+
+\begin{lemma}\label{lem:model}
+There is a natural quasi-isomorphism
+$\alpha:(M,D)\to(P_M,Q_D)$, compatible with connecting maps.
+The page-two groups for filtration index $p$ in every total degree
+are $\Tor_p^S(H(M),k_a)$. On homology $e_i$ acts as $T_i$ under
+the identification by $\alpha$.
+\end{lemma}
+\begin{proof}
+Let $G=\prod_i(1+T_i\epsilon_i)$ act by multiplication.
+It is its own inverse and $G e_i G=e_i+T_i$. Hence
+\[
+ G Q_D G=\sum_i x_i e_i+D(T+e).
+\]
+Constants in polynomial and exterior degree zero form the subcomplex
+$(M,D)$. To see that inclusion is a quasi-isomorphism, filter this
+conjugated complex by polynomial plus exterior degree. The associated
+graded in degree $n$ has differential $\sum x_i e_i+D(T)$.
+For $n>0$ the homogeneous strand of the Koszul complex on $x$
+is exact and split over $k$; tensor a contracting homotopy with
+the identity on $M$. It still contracts after adding $D(T)$, as
+the two cross terms cancel in characteristic two. Induct up the
+finite stages, then take their union, since every vector has finite
+degree. Thus $\alpha(m)=Gm$ gives the claimed quasi-isomorphism.
+It is natural on the termwise short exact sequences, and
+$e_i\alpha(m)=\alpha(T_i m)$.
+
+Return to the original exterior filtration. The part preserving
+exterior degree is $\delta$, and the drop-one part is
+$\sum(x_i-a_i)e_i$. Vertical homology followed by the Koszul
+differential gives the stated Tor groups. The exterior filtration
+is finite, so the sequence converges even for the repeated complex.
+\end{proof}
+
+\begin{lemma}\label{lem:compression}
+If $M\in\C_t(a)$, every homology class has a representative in
+$F_t$. If $b\in F_l$ is a boundary, it has a primitive in
+$F_{\max(t,l+1)}$.
+\end{lemma}
+\begin{proof}
+Suppose $p>t$, $z\in F_p$, $Q_D z\in F_{p-2}$. Then the leading
+component of $z$ is a $\delta$-cycle closed on the first page.
+By page-two vanishing it is the drop-one differential of a
+$\delta$-cycle of exterior degree $p+1$, modulo a $\delta$-boundary
+from degree $p$. Thus there exists $y\in F_{p+1}$ such that
+$z+Q_D y\in F_{p-1}$. Iterate this reduction on a cycle, or on a
+primitive of $b$ while $p>\max(t,l+1)$. In the latter case the
+differential stays equal to $b$.
+\end{proof}
+
+In particular $J^{t+1}\LL_D(M)=0$, since every product of $t+1$
+contractions vanishes on $F_t$. The estimate is attained when
+$d\ge t+1$: take $D=T_1$ and the regular module on $t$ other
+variables with the rest acting by zero, as computed below.
+
+\section{Sufficiency}
+For tests involving only dimensions, ranks or naturality on module
+maps, multiplying $D$ by a unit changes neither cycles nor boundaries.
+If $D\sim_m D'$ we can therefore assume $D-D'\in J^{m+1}$:
+write $D'=uD$ modulo $J^{m+1}$ and note that $u$ must have nonzero
+constant term. Then $Q_D$ and $Q_{D'}$ agree on $F_m$, and their
+difference lowers filtration by at least $m+1$ everywhere.
+
+For part 1 take $m=\max(1,t)$. A little more than dimension
+equality holds. Filter homology by images of cycles in $F_p$.
+For $t=0$ the comparison in part 3 below suffices. For $t\ge1$,
+the subspace represented in $F_{t-1}$ identifies naturally for both
+operators, since both cycles there and relations from $F_t$ agree.
+The quotient by this subspace also identifies naturally. Indeed use
+the common cycles in $F_t$ and impose the lower cycles and the
+boundaries lying in $F_t$. A boundary $Q_D y$ there can be taken
+with $y\in F_{t+1}$; then $Q_{D'} y$ differs by a vector in
+$F_0\subseteq F_{t-1}$ which is a common cycle since the operators
+agree on $F_t$. Reverse the roles for the other inclusion.
+This gives the same two pieces, but not necessarily the same
+extension of functors.
+
+For part 2 set $m=\max(t+1,s)$. Represent source classes by cycles
+in $F_t$. The common cycles there are the same for both operators.
+The induced map sends such a cycle $z$ to the class of $P_f z$,
+where $P_f$ is the coefficient map. Its image vanishes exactly when
+$P_f z=Q_D y$ for some $y\in F_m$ by Lemma~\ref{lem:compression}
+on the target. This condition is identical for $D'$.
+Thus the linear maps from the common cycle space onto the two
+images have the same kernel, proving rank equality.
+
+For part 3, with $m=t+1$ the cycles in $F_t$ and their boundary
+relations from $F_{t+1}$ are identical, giving a natural comparison
+on every object. For part 4 assume actual congruence of elements,
+without rescaling. Lift a cycle in $F_t$ to $F_t$ of the middle
+complex, possible by termwise exactness on each exterior component.
+Its differential lies in $F_t$ of the subcomplex and is the same
+for both operators. By the naturality of $\alpha$, these are precisely
+the required connecting maps.
+
+\section{Separating directions}\label{sec:witness}
+We prove necessity. First suppose the linear part of $D'$ is not
+a nonzero multiple of $a$. Choose a linear functional $\ell$ taking
+$a$ to $1$ and that other linear part to zero. On $B=k[Y]/Y^2$
+let $T_i$ act by $\ell_iY$. Then $H(B)$ vanishes locally at $a$:
+the differential is multiplication by $Y$ times a unit.
+Thus $B\in\C_0(a)$, but $\LL_D(B)=0$ and $\LL_{D'}(B)=B$.
+Both the socle inclusion from $k$ and the augmentation to $k$
+detect the difference. Here $k\in\C_0(a)$ since $H(k)=S$.
+
+Otherwise use $D$ itself as the first algebra generator $T_1$,
+completing with linear forms. The new point is $(1,0,\ldots,0)$.
+This preserves the local bound: an augmented algebra change identifies
+Ext and its coefficient action by functoriality of Yoneda products,
+and in degree one the identification is dual to the map on $J/J^2$
+by $\Ext_A^1(k,k)=(J/J^2)^*$. This determines the entire polynomial
+ring action. In the new coordinates write uniquely
+\[
+ D'=u(T_1+g),\quad u\in k[T_2,\ldots,T_d]/(T_i^2)
+ \text{ a unit},\qquad g\in(T_2,\ldots,T_d)^2 .
+\]
+Indeed $u$ is the coefficient of $T_1$. Modulo $T_1$ we see that
+$D\sim_m D'$ exactly when $g\in J^{m+1}$.
+
+Suppose $g$ has order $r\ge2$ and fix an $r$-element support of
+a nonzero degree-$r$ monomial. Call these variables $Y_1,\ldots,Y_r$.
+Set all other variables except $T_1$ to zero, so $g=c\sigma$ with
+$c\ne0$ and $\sigma=\prod Y_i$. Use
+\[
+ B=k[Y_1,\ldots,Y_r]/(Y_i^2)
+\]
+with $T_1$ acting by zero. Its polynomial complex is the folded
+cochain Koszul complex on the $r$ corresponding coordinate functions,
+denoted $z_1,\ldots,z_r$. Consequently
+$H(B)=S/(z_1,\ldots,z_r)\cdot\sigma$ has local projective dimension
+$r$, by the Koszul resolution (minimal at the chosen point).
+Now $D$ acts by zero on $B$ whereas $D'$ has image $k\sigma$.
+Hence dimensions differ by two and $k\to B$, $1\mapsto\sigma$,
+has induced ranks one and zero. This proves the dimension and
+incoming-map lower bounds and detects every $r\le s$ in part 2.
+
+\begin{proposition}\label{prop:out}
+There is a module $M$ of local bound exactly $r-1$ with a map
+$M\to k$ inducing ranks zero and one for $D$ and $D'$, respectively.
+\end{proposition}
+\begin{proof}
+Take $M=B\oplus kv$ as a vector space with the same action on
+$B$, $T_1 v=\sigma$, and all other generators killing $v$.
+The actions commute since every generator kills $\sigma$.
+Take the projection to $k$. In the periodic homology sequence
+of polynomial complexes for $0\to B\to M\to k\to0$, the connecting
+map is
+\[
+ S\longrightarrow S/(z_1,\ldots,z_r)\cdot\sigma,\qquad
+ h\longmapsto x_1 h\sigma .
+\]
+It is onto locally at the chosen point. Therefore $H(M)$ there
+is the ideal $(z_1,\ldots,z_r)$, of projective dimension $r-1$
+by the truncated minimal resolution.
+All $D$-cycles lie in $B$. But $v+c^{-1}\cdot1_B$ is a
+$D'$-cycle projecting to $1$, since $g$ kills $v$. This proves
+the assertion.
+\end{proof}
+
+Thus every $r\le t+1$ is detected by outgoing maps, completing
+necessity for parts 2 and 3 since natural isomorphisms preserve
+ranks. Already $d=3$, $t=1$, $D=T_1$ and $D'=T_1+T_2T_3$
+give identical dimensions on the entire class and different ranks
+on a projection from a five-dimensional module. More generally the
+extra order can be seen whenever $1\le t\le d-2$.
+
+\section{What periodicity and duality change}
+\paragraph{Strict connecting maps.}
+Assume the comparison in part 4. By part 3 we may use the above
+coordinates with $g\in J^{t+2}$. If $u-1$ has order $l\le t$
+(including a nonzero constant term at $l=0$), isolate a leading
+monomial on $l$ active variables. Let $B$ be regular on those
+variables, with all others acting by zero, and put
+$P=B[T_1]/T_1^2$, now allowing $T_1$ to act. Consider
+\[
+ 0\longrightarrow B\xrightarrow{\;\times T_1\;}P
+ \longrightarrow B\longrightarrow0 .
+\]
+Here $B\in\C_l(a)$, including $B=k$ when $l=0$. Also $P\in\C_0(a)$,
+since the polynomial differential is exact near $a$ by taking
+$x_1T_1+\sum z_iY_i$ as a generator where $x_1$ is invertible.
+The term $g$ acts by zero. Both end homologies are $B$, with
+connecting maps the identity for $D$ and multiplication by the
+restriction of $u$ for $D'$. The latter is not the identity.
+A single isomorphism on $B$ cannot intertwine these maps.
+Thus $u-1\in J^{t+1}$, proving part 4.
+
+\paragraph{Bounds on both duals.}
+Put $\C_t^\pm=\{M:M,M^*\in\C_t(a)\}$, with transposed action on
+the vector-space dual. This extra condition is real. For example,
+let $Y_i v=w_i$ for $1\le i\le r$ on a basis $v,w_1,\ldots,w_r$,
+all other actions being zero, at the direction $T_1$ distinct
+from the $Y_i$. The polynomial homology is the cokernel of the
+column $(z_i)$, of local projective dimension one. For the dual
+the row map gives a direct summand $S/(z_i)$ of local projective
+dimension $r$, so the gap can be unbounded.
+
+\begin{corollary}\label{cor:balanced}
+For maps $\C_t^\pm\to\C_s^\pm$ (meaning all module maps between
+such objects), equality of induced ranks is equivalent to
+$D\sim_m D'$ with
+\[
+ m=\begin{cases}
+ t+1 & t=s,\\
+ \max(t,s)& t\ne s.
+ \end{cases}
+\]
+\end{corollary}
+\begin{proof}
+Transposing preserves the induced rank by the perfect pairing on
+homology. Apply part 2 in both directions and take the smaller
+sufficient bound. For necessity the linear separation above still
+works because the regular one-variable test is self-dual.
+The regular active quotient $B$ on $r$ variables is likewise
+self-dual by pairing to the socle coefficient. Its socle inclusion
+and augmentation detect order $r$ when respectively $s\ge r$ and
+$t\ge r$: the perturbed cycles lie in the augmentation ideal.
+
+It remains to detect $r=t+1=s+1\ge2$.
+Keep $t$ of the $r$ variables active, denoting the omitted one by
+$Z$. Write $B_0=A/I$ for the regular quotient on just the retained
+variables, so $I$ is generated by the killed variables, including
+$T_1,Z$. Both $I$ and $B_0$ belong to $\C_t^\pm$: use
+$0\to I\to A\to B_0\to0$ and its dual, since the polynomial
+homologies of $A$ and $A^*$ vanish locally at $a$. The resulting
+local connecting isomorphisms are for ungraded homology.
+Define $f:I\to B_0$ by taking the $Z$ coefficient modulo $I^2$;
+this is $A$-linear since $I/I^2$ is free over $B_0$ on the killed
+variables by the squarefree basis. Both operators kill $B_0$
+and are exact on $A$. Via the connecting isomorphisms
+$B_0\to\LL_D(I),\LL_{D'}(I)$, obtained by multiplying lifts by
+the respective operators, the maps induced by $f$ become zero
+and multiplication by $c\,\bar u\prod_{i=1}^{t}Y_i$, respectively
+(after relabelling the retained variables). Only the isolated
+monomial contributes to this coefficient. The second map has rank
+one, as required.
+\end{proof}
+
+\paragraph{Verification boundary.}
+The Lean files prove filtered compression and the natural comparison
+under representative-level assumptions, and the two asymmetric
+witness calculations under scalar and action hypotheses.
+The finite checks use binary rank-four operators with fixed linear
+part and selected module families. They do not verify the general
+Tor computations, the spectral sequence, or the periodic and
+dual refinements. The full classification is a written proof.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{BIKP}
+D. Benson, S. B. Iyengar, H. Krause and J. Pevtsova,
+\href{https://msp.org/akt/2017/2-3/akt-v2-n3-p02-p.pdf}{Colocalising
+subcategories of modules over finite group schemes},
+Ann. K-Theory \textbf{2} (2017).
+\bibitem{FP}
+E. M. Friedlander and J. Pevtsova,
+\href{https://arxiv.org/abs/1106.4354}{Generalized support varieties
+for finite group schemes}, arXiv:1106.4354.
+\bibitem{FPS}
+E. M. Friedlander, J. Pevtsova and A. Suslin,
+\href{https://dornsife.usc.edu/ericmfriedlander/wp-content/uploads/sites/233/2023/06/29.pdf}{Generic and maximal Jordan types},
+author preprint, Sections 1--2.
+\bibitem{K}
+S. \"Ozt\"urk Kaptano\u glu,
+\href{https://nyjm.albany.edu/j/2011/17a-18v.pdf}{Jordan type of a
+$k[C_p\times C_p]$-module}, New York J. Math. \textbf{17a}
+(2011), 307--313.
+\bibitem{N}
+\href{https://github.com/JA20261201/MATH/tree/fdaa12f212fec74a8589eb56e4eb9f6d729470b6/publications/2027-01-02/groups/MaximalLocus}{Nonlinear restrictions in characteristic two: descent of homology and a filtered normal form},
+companion research manuscript, Section 4.
+\end{thebibliography}
+\end{document}
