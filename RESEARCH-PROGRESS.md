@@ -10,6 +10,8 @@
 
 ### 已复核 · Checked
 
+- [正次数看不见的扩张 / Invisible extensions in positive restriction diagrams](publications/2027-01-02/groups/InvisibleExtensions/README.md)：共享系数的补救办法不适用于所有模。对特征 2、秩至少为三的初等阿贝尔 2 群，给出由 Grassmann 簇参数化的不可分解模族，全部正次数限制映射可以同时对应，负次数的带标记乘法则能区别它们。附特例的 44 项 Lean 声明和有限复算；一般参数恢复未完整形式化。
+
 - [有限限制检验的盲点与共享系数 / Limits of finite tests and a shared-scalar remedy](publications/2027-01-02/groups/TriangleMonodromy/README.md)：对秩至少为三的初等阿贝尔 2 群，构造了两种维数相同、但添加投射模后仍不能同构的模。即使遍历全部有限维交换系数代数、增广平坦映射和正次数，它们在原域上的限制余核维数仍相同。共享截断环系数在所构造的模族中可恢复全部初等因子，并非对任意模的分类。附 78 项局部 Lean 声明与三套 Python 复算。
 
 - [从限制余核恢复稳定模 / Recovering stable Klein modules](publications/2027-01-02/groups/RestrictionProfiles/README.md)：对特征 2 的 Klein 四元群模，截断环上的限制余核维数在一个足够高的次数就能确定稳定同构类。任意固定正次数 m 的两点联合检验能区分所有非投射块，唯独长度超过 m 的右奇异块只看到总数。这不是只用三个实际子群的结论。附 63 项局部 Lean 证明及两套 Python 复算；分块公式的上同调推导未形式化。

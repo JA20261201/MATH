@@ -74,6 +74,10 @@
 
 在特征 2 的初等阿贝尔 2 群中，秩从二升到三后，所有正次数的原域限制余核维数也不足以辨认稳定类型。在构造的三角形模族里，让三组测量共用截断环上的系数，可恢复矩阵相似类。
 
+**[正次数看不见的扩张 / Invisible extensions and two negative degrees](groups/InvisibleExtensions/InvisibleExtensions.pdf)** · 5 页 · [TeX](groups/InvisibleExtensions/InvisibleExtensions.tex) · [复验说明](groups/InvisibleExtensions/README.md) · [Lean 清单](groups/InvisibleExtensions/manifest.json) · [有限矩阵检验](groups/InvisibleExtensions/check_extensions.py)
+
+固定秩至少为三的初等阿贝尔 2 群和特征 2。在所构造的不可分解模族中，全部正次数限制图同构；保留一次作用的标签后，相邻两个负次数之间的 Tate 乘法能恢复参数。
+
 ## Lean 形式化 · Selected formal proofs
 
 **[第十七批：补群作用与不变类提升 / Lifting fixed classes](verification/lean-17/README.md)** · [Lean](verification/lean-17/Compare.lean) · [非互素例子](verification/lean-17/Nonlift.lean) · [有限复算](verification/lean-17/check_compare.py) · [清单](verification/lean-17/manifest.json)
