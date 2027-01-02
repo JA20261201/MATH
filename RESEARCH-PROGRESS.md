@@ -10,6 +10,8 @@
 
 ### 已复核 · Checked
 
+- [奇偶次数的联合限制与满长块共享 / Sharing blocks across cohomological degrees](publications/2027-01-02/groups/JointCost/README.md)：对两个非平凡循环 p 群的直积，刻画同一模在所有正次数的限制缺陷及最小满长块数。两阶均大于二时给出嵌套关系的通用实现与跨域的全幺模最优秩见证；第二因子为二阶且第一因子阶更大时证明两类成本相加。沿用前稿第一因子二阶的结果。附 182 项局部 Lean 检查和四套有限复算，不是全文形式化。
+
 - [限制缺陷能持续多久？ / Sharp block costs for two cyclic groups](publications/2027-01-02/groups/BlockCost/README.md)：把单次限制问题推进到全部奇数次，证明完整序列的满长块最优界与短块障碍，给出第一因子为二阶时的全次数判据。附 102 项局部 Lean 检查及直接解周期复形方程的有限复算。非 Klein 情形尚未解决任意指定第二作用的完整分类。
 
 - [连通和中整数 p 的作用与高次因子最优界 / The integer prime in connected sums](publications/2027-01-02/geometry/PrimeShears/README.md)：对素域剩余域且有全高次不可分解因子分解的环，证明因子数与匹配后的活跃性不变，给出含幺因子列表数的上界，并为任意非活跃切空间维数构造达到上界的族。另给出指定同构提升判据。附 133 项局部 Lean 目标、图分解与整数进位复算；一般锐性构造是书面证明。

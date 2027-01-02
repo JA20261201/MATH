@@ -1,0 +1,914 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[hmargin=26mm,vmargin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\HH}{\mathrm H}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\pos}[1]{[#1]_+}
+\title{Sharing blocks across cohomological degrees:\\
+a joint restriction theorem for two cyclic groups}
+\author{}
+\date{January 2, 2027\\\small AI-generated mathematical manuscript; independently AI-checked, not human peer-reviewed}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a product of two nontrivial cyclic $p$-groups,
+we determine the least free multiplicity on the second factor for
+any prescribed dimensions of the cokernels of restriction to the
+first factor, with invariant targets, in every positive degree at
+once. When both orders exceed two, the odd and even subsequences
+may be arbitrary nonincreasing
+sequences of nonnegative integers. Their joint cost need be neither
+the larger separate cost nor the sum. We realize nested linear
+relations by commuting nilpotents and identify the possible saving
+with a maximum rank between two systems of strings. Two elementary
+cuts compute that rank over every field of characteristic $p$.
+When only the second group has order two, the savings vanish.
+\end{abstract}
+
+\section{The joint cost}
+
+Let $P=C_r$, $Q=C_s$, where $r,s\ge2$ are powers of a prime $p$,
+and let $k$ be any field of characteristic $p$. A finite dimensional
+$k[P\times Q]$-module $M$ amounts to two commuting operators $N,T$
+with $N^r=T^s=0$: the generators act as $1+N,1+T$. Put
+\[
+ c_j=\dim_k\operatorname{coker}\bigl(
+ H^j(P\times Q,M)\xrightarrow{\mathrm{res}}H^j(P,M)^Q\bigr),
+ \qquad D_t=c_{2t+1},\quad E_t=c_{2t+2}\quad(t\ge0).
+\]
+We fix only $f=\operatorname{rank} T^{s-1}$, the number of
+size-$s$ Jordan blocks of $T$, equivalently the free multiplicity
+on restriction to $Q$. Shorter blocks are allowed. The question
+is which pairs of profiles $(D,E)$ can occur for this $f$.
+
+\begin{theorem}\label{thm:joint}
+Suppose $r,s\ge3$. Let $D,E$ be nonincreasing sequences of nonnegative integers,
+with limits $d_O,d_E$. Define
+\[
+ o_\ell=D_{\ell-1}-D_\ell,\quad e_\ell=E_{\ell-1}-E_\ell
+ \quad(\ell\ge1),\qquad
+ o=d_O+\sum_\ell\ell o_\ell,\quad e=d_E+\sum_\ell\ell e_\ell .
+\]
+For $j=0,1$ set
+\[
+ \mu_j=\min_{t\ge1}\left(
+      \sum_{h<t}(h-j)e_h + \sum_{\ell\ge t}(\ell-j)o_\ell
+                          \right).
+\]
+The pair is realizable if and only if
+\[
+ \boxed{\displaystyle f\ \ge\
+ o+e-\min\{\mu_0+d_O,\ \mu_1+E_0\}.}
+\]
+There are no other profiles. Whenever realizable, one may impose
+$NT^2=0$ and $\dim M\le(s+5r-2)f$.
+\end{theorem}
+
+For $r,s\ge3$ the answer does not otherwise depend on the group orders or
+on the field. It is a finite calculation: both sequences eventually
+stabilize. The separate minima are $o$ and $e$, by setting the
+other profile to zero and by the two cuts. The smaller of the two
+quantities inside the minimum measures how many blocks can be
+shared.
+
+\paragraph{Three examples.}
+If $D=E=(1,1,\ldots)$, one block suffices. If
+$D=(1,0,0,\ldots)$ and $E=(1,1,\ldots)$, two are necessary:
+a finite odd string cannot share a persistent even coordinate.
+For an intermediate case take
+\[
+ D=(3,3,2,2,\ldots),\qquad E=(2,2,0,0,\ldots).
+\]
+Here $o=e=4$, $\mu_0=2$ and $\mu_1=1$.
+The first cut allows a saving of four but the second allows
+only three. The joint minimum is five.
+
+\paragraph{Relation to earlier results.}
+Restriction here is the usual edge map to invariant classes
+\cite[Chapter III, Section 1]{HS}. For the periodic tensor resolution
+compare \cite[Theorem 1.1]{DP}. The fixed-action problem in degree
+one is treated in \cite{FA}. The companion paper \cite{BC} determines
+the odd profile cost and treats both parities together for $r=2$.
+We treat both remaining regimes: Theorem~\ref{thm:joint}
+for $r,s\ge3$ and Theorem~\ref{thm:binary} for $s=2<r$.
+We recall the result for $r=2$ at the end.
+
+Singular chains of linear relations are classical; compare
+\cite[Section 3]{BSTW}. Our finite-string matrices are the two
+vertex maps between preinjective Kronecker representations,
+with a length-$h$ string corresponding to dimensions $(h,h-1)$
+in large-vertex-first convention. Han \cite[Sections 2.3 and 3.3,
+Proposition 7 and Corollary 8]{Han} gives the two generic ranks,
+including the cut interpretation. See also
+\cite[Theorem 3 and Remark 4]{SS} for field-independent
+monomorphism criteria. We include a direct simultaneous
+zero-one construction below, so do not need to specialize a
+generic point over a finite field. We make no priority claim for
+these rank calculations. Our focus is the joint cohomological
+problem, including the realization of the marked relations and
+the cost of persistent classes.
+
+\section{Two marked relations on the same space}
+Write $X=N^{r-1}$, $Y=T^{s-1}$, $U=YM$. Define linear relations
+on $U$ by
+\[
+\begin{aligned}
+ R&=\{(Xu,Yv):Xu\in U,\ Tu=Nv\},\\
+ S&=\{(Nu,Yv):Nu\in U,\ Tu=Xv\},
+\end{aligned}
+\]
+where $u,v$ range through $M$. Write $B=R(0)$, $B'=S(0)$,
+using $R(0)=\{b:(0,b)\in R\}$, and set
+\[
+ W=Y(\ker N),\qquad W'=Y(\ker X),\qquad C=U\cap N(\ker T).
+\]
+Then $R\subseteq S$: replace $u$ by $N^{r-2}u$ and leave $v$
+unchanged. Also $W\subseteq W'$, $W\subseteq B$, $W'\subseteq B'$
+and $C\subseteq\ker S=\{a:(a,0)\in S\}$. Define increasing filtrations
+\[
+ V_0=0,\quad V_{t+1}=R^{-1}(V_t),\qquad
+ H_0=C,\quad H_{t+1}=S^{-1}(H_t),
+\]
+where $S^{-1}(H)=\{a:\exists b\in H,\ (a,b)\in S\}$. In particular
+the terminal space on the even side need not be zero.
+
+\begin{lemma}\label{lem:profiles}
+The respective restriction cokernels are isomorphic to
+\[
+ B/\bigl(W+(B\cap V_t)\bigr)
+ \quad\text{and}\quad
+ B'/\bigl(W'+(B'\cap H_t)\bigr).
+\]
+Both dimension sequences are therefore nonincreasing.
+\end{lemma}
+\begin{proof}
+The cyclic group algebras are truncated polynomial rings.
+Use the one-generator resolutions alternating multiplication by
+the variable and by the highest nonzero power, starting with
+the variable from degree one to zero. Their tensor product over
+$k$ resolves the trivial module by the K\"unneth formula.
+The inclusion on the first axis is a comparison over $P$,
+so restriction takes the component of bidegree $(m,0)$ in total
+degree $m$. In cochains the outgoing horizontal operator at
+$(i,j)$ is $N$ for even $i$ and $X$ for odd $i$; the outgoing
+vertical operator is $(-1)^i$ times $T$ for even $j$ and $Y$
+for odd $j$.
+
+In degree $2t+1$ the components in increasing vertical degree are
+$u_0,v_1,-u_1,-v_2,u_2,\ldots$ with the indicated repeating
+signs; in degree $2t+2$ they are
+$u_0,-v_1,-u_1,v_2,u_2,\ldots$. Thus the equations are
+\[
+\begin{array}{c|cc}
+ &2t+1&2t+2\\ \hline
+ \text{start}&Xu_0=0&Nu_0=0\\
+ 1\le j\le t+1&Tu_{j-1}=Nv_j&Tu_{j-1}=Xv_j\\
+ \text{continuation}& Yv_j=Xu_j\ (1\le j\le t)
+     &Yv_j=Nu_j\ (1\le j\le t+1)\\
+ \text{end}&Yv_{t+1}=0&Tu_{t+1}=0 .
+\end{array}
+\]
+The first two conditions at the start, including the existence
+of $v_1$, express invariance of the local class of $u_0$ in
+$\ker X/NM$ or $\ker N/XM$, respectively. Send this class to
+$Yv_1$ modulo $W$ or $W'$. This is a linear surjection onto
+$B/W$ or $B'/W'$ by definition. The ambiguity in $v_1$ gives
+exactly the stated mark. Adding a boundary $Nz$ or $Xz$ to
+$u_0$ allows adding $Tz$ to $v_1$, which does not change $Yv_1$.
+
+From $Yv_1$ there remain $t$ relation steps to zero on the odd
+side, or $t$ steps to $C$ on the even side. Thus the class lifts
+if and only if some choice lands in $V_t$ or $H_t$. Dividing
+by these liftable classes gives the formulas, also at $t=0$.
+\end{proof}
+
+Call the data $U,R,S,W,W',C$ with the stated inclusions the
+\emph{marked relation model}; its profiles are the dimensions
+in Lemma~\ref{lem:profiles}.
+
+\section{Simultaneous realization of nested relations}
+
+The inclusions between the two relations and their marked subspaces
+are the only restrictions if we are free to add short $T$-blocks.
+In fact the realization can make $N$ vanish on all of $T^2M$.
+
+\begin{theorem}\label{thm:universal}
+Let $r,s\ge 3$, let $U$ have dimension $f$ over $k$, and prescribe
+linear relations $R\subseteq S\subseteq U\times U$ and subspaces
+$W\subseteq W'$ and $C$ of $U$ satisfying
+\[
+ W\subseteq R(0),\qquad W'\subseteq S(0),\qquad
+ C\subseteq\ker S=\{a:(a,0)\in S\}.
+\]
+There exist commuting operators $N,T$ on a finite dimensional space
+$M$ containing $U$, with $N^r=T^s=NT^2=0$, such that for
+$X=N^{r-1}$ and $Y=T^{s-1}$,
+\[
+ YM=U,\quad NU=0,\quad Y(\ker N)=W,\quad
+ Y(\ker X)=W',\quad U\cap N(\ker T)=C,
+\]
+and the following equalities hold:
+\[
+ \begin{aligned}
+ R&=\{(Xu,Yv):u,v\in M,\ Xu\in U,\ Tu=Nv\},\\
+ S&=\{(Nu,Yv):u,v\in M,\ Nu\in U,\ Tu=Xv\}.
+ \end{aligned}
+\]
+One may take
+\[
+\begin{aligned}
+ \dim M={}&sf+(r-1)(f-\dim W')+\dim W'-\dim W\\
+ &+(r+1)\dim S+(r-2)\dim R+\dim C
+ \ \le\ (s+5r-2)f .
+\end{aligned}
+\]
+The construction is valid over any field.
+\end{theorem}
+
+\begin{proof}
+Choose a basis $\mathcal B$ of $U$ adapted to $W\subseteq W'$.
+All new vectors below are independent basis vectors, except that
+specified endpoints in $U$ are always the actual vectors of $U$,
+possibly zero or repeated. Arrows not specified are zero.
+
+For each $b\in\mathcal B$ take a $T$-string
+$h_b,Th_b,\ldots,T^{s-1}h_b=b$ of length $s$.
+At the same head $h_b$ start an $N$-string of length
+\[
+ m_b=\begin{cases}
+  1 & b\in W,\\
+  2 & b\in W'\setminus W,\\
+  r & b\notin W'.
+ \end{cases}
+\]
+Its $m_b-1$ positive levels are new; $T$ kills these, and $N$
+kills all positive levels of the $T$-string. Extend $b\mapsto h_b$
+linearly to $U$.
+
+Choose a basis of $R$ indexed by $I$ and extend it to a basis
+$(a_i,b_i)$ of $S$ indexed by $J\supseteq I$. For each $i\in J$
+take a new full $N$-string $v_i,Nv_i,\ldots,N^{r-1}v_i$ and put
+\[
+ Tv_i=Th_{b_i},\qquad TN^jv_i=0\quad(1\le j\le r-1).
+\]
+Set $L_i=\{0,\ldots,r-2\}$ for $i\in I$ and $L_i=\{r-2\}$ otherwise.
+Add new vectors $u_{i,j}$ for $j\in L_i$, with
+\[
+ Nu_{i,j}=\begin{cases}
+  u_{i,j+1} & j<r-2,\\
+  a_i & j=r-2,
+ \end{cases}
+ \qquad Tu_{i,j}=N^{j+1}v_i .
+\]
+Finally for a basis $\mathcal C$ of $C$ add $z_c$ with
+$Nz_c=c$, $Tz_c=0$ for $c\in\mathcal C$.
+
+On $u_{i,j}$ both compositions $NT,TN$ give $N^{j+2}v_i$,
+including zero at $j=r-2$; elsewhere both vanish. The string
+lengths and $NU=TU=0$ give $N^r=T^s=0$ and $NT^2=0$.
+Since $s\ge3$, the only basis vectors on which $Y$ can be nonzero
+are $h_b$ and $v_i$, with images $b$ and $b_i$ respectively.
+Hence $YM=U$. For $\xi\in M$, write $\xi[d]$ for its coefficient
+at a basis vector $d$. In $N\xi$ the coordinates at $Nv_i$ and at
+$Nh_b$ for $b\notin W$ recover $\xi[v_i]$ and $\xi[h_b]$ exactly.
+In $X\xi$ the same holds using $Xv_i$ and $Xh_b$ for $b\notin W'$.
+The other heads $h_b$ are killed by the respective operator, so
+$Y(\ker N)=W$ and $Y(\ker X)=W'$.
+
+In $T\xi$ the coefficient at $N^{j+1}v_i$ is precisely
+$\xi[u_{i,j}]$ if $j\in L_i$ and zero otherwise
+($0\le j\le r-2$). Consequently $\xi\in\ker T$ has no
+$u_{i,j}$ components. Only the $z_c$ then contribute to the
+$U$-component of $N\xi$, proving $U\cap N(\ker T)=C$ in view
+of the specified arrows from $z_c$.
+
+Suppose $Xu\in U$ and $Tu=Nv$. Since $r\ge3$, the only
+contributions to $Xu$ in $U$ are from $u_{i,0}$ for $i\in I$.
+The $Nv_i$ coordinates of the equality give
+$v[v_i]=u[u_{i,0}]$ for $i\in I$ and $v[v_i]=0$ otherwise.
+No $Nh_b$ coordinate occurs in $Tu$, so $v[h_b]=0$ for
+$b\notin W$. Thus
+\[
+ (Xu,Yv)=\sum_{i\in I}u[u_{i,0}](a_i,b_i)+(0,w),
+ \qquad w\in W .
+\]
+This belongs to $R$, and each basis edge is attained by
+$(u,v)=(u_{i,0},v_i)$.
+
+Similarly if $Nu\in U$ and $Tu=Xv$, the $Xv_i$ coordinates
+give $v[v_i]=u[u_{i,r-2}]$ for every $i\in J$, and the $Xh_b$
+coordinates give $v[h_b]=0$ for $b\notin W'$. Therefore
+\[
+ (Nu,Yv)=\sum_{i\in J}u[u_{i,r-2}](a_i,b_i)+(c,w'),
+ \qquad c=\sum_{d\in\mathcal C}u[z_d]d\in C,\quad w'\in W'.
+\]
+This belongs to $S$, and $(u_{i,r-2},v_i)$ realizes its $i$th
+basis edge. Neither argument requires independence of the
+endpoints in $U$; the decisive coordinates are in the separate
+$N$-strings of the $v_i$.
+
+Counting the basis vectors gives the asserted dimension, using
+$r|J|$ vectors in the $v_i$ strings and $|J|+(r-2)|I|$ vectors
+$u_{i,j}$. The bound follows from $\dim R,\dim S\le2f$,
+$\dim C\le f$ and $\dim W'-\dim W\le(r-1)\dim W'$.
+\end{proof}
+
+\section{Compressing the two profiles into a single map}
+
+Fix two nonincreasing sequences of nonnegative integers $D_t,E_t$
+indexed by $t\ge0$. Write
+\[
+ o_\ell=D_{\ell-1}-D_\ell,\qquad e_\ell=E_{\ell-1}-E_\ell
+ \quad(\ell\ge1),\qquad d_O=D_\infty,\quad d_E=E_\infty.
+\]
+A finite elementary string of length $\ell$ has basis $x_1,\dots,x_\ell$
+and relation spanned by the individual arrows
+\[
+ 0\longrightarrow x_1\longrightarrow\cdots\longrightarrow x_\ell
+ \longrightarrow 0 .
+\]
+A persistent string has basis $p$ and only the generator $0\to p$.
+Call $x_1$ and $p$ heads. Take the direct sum $O$ of $o_\ell$ finite
+strings of each length $\ell$ and $d_O$ persistent strings; define $E$
+likewise using $e_\ell,d_E$. Denote their relations by $L_O,L_E$ and put
+\[
+ o=\dim O=d_O+\sum_{\ell\ge1}\ell o_\ell,\qquad
+ e=\dim E=d_E+\sum_{\ell\ge1}\ell e_\ell.
+\]
+For either relation $L$, the space $L(0)$ is the span of the heads.
+On a finite string the subspace reaching zero in $t$ steps is spanned
+by its last $\min(t,\ell)$ entries, by induction on $t$; on a persistent
+string it is zero. Thus the elementary relations, with zero marks,
+give the respective profiles.
+
+Call $F:O\to E$ admissible if $(F\times F)L_O\subseteq L_E$.
+For a finite source of length $\ell$ and a finite target of length $h$,
+the corresponding block has entries
+\[
+ F_{ij}=
+ \begin{cases}
+ \lambda_{j-i+1},&1\le j-i+1\le\ell-h+1,\\
+ 0,&\text{otherwise},
+ \end{cases}
+ \qquad 1\le i\le h,\quad 1\le j\le\ell .
+\]
+Indeed, a target edge $(a,b)$ requires precisely $b_i=a_{i-1}$
+for $2\le i\le h$. The incoming edge forces the first column to be
+supported at the head, the intermediate edges propagate diagonals,
+and the outgoing edge forces the last column to vanish above row $h$.
+In particular the block is zero for $h>\ell$. Finite strings map to zero
+in persistent target coordinates since each finite entry has a successor.
+Each persistent source column is arbitrary in the span of all target
+heads. These conditions are also sufficient, with independent choices
+of parameters in distinct blocks.
+
+\begin{theorem}\label{thm:compress}
+The least dimension $f$ of a common space $U$ in the marked relation
+model for $D_t,E_t$ is
+\[
+ f_{\min}=o+e-\max_{F:O\to E\ \mathrm{admissible}}
+                    \operatorname{rank}_k F .
+\]
+Every integer $f\ge f_{\min}$ occurs. For $r,s\ge3$ the same conclusions
+hold for the number of full blocks of $T$.
+\end{theorem}
+\begin{proof}
+Start with any realization on $U$. We construct an injection
+$\iota:O\to U$ and a surjection $\pi:U\to E$ such that $\pi\iota$
+is admissible.
+
+\smallskip\noindent
+\emph{Odd strings.}
+Choose a basis of $B/W$ adapted to the increasing filtration
+$(W+(B\cap V_t))/W$. At step $\ell\ge1$ take the $o_\ell$ new basis
+vectors with representatives in $B\cap V_\ell$. For each follow
+$\ell$ edges of $R$ to zero, using the $\ell$ entries before zero
+as images of the corresponding finite string. For the $d_O$ remaining
+basis vectors choose representatives in $B$ as persistent images.
+This defines $\iota$ carrying $L_O$ into $R$.
+
+To see injectivity, suppose a nontrivial combination of the images
+vanishes, and let $j$ be the largest position with a nonzero coefficient,
+counting persistent heads at position one. Move each entry back
+$j-1$ positions in its chosen string, using zero before the head.
+By linearity each backward step takes the combination to an
+$R$-predecessor, so the resulting combination belongs to $V_{j-1}$.
+But it is precisely the combination of heads with the coefficients
+at position $j$. Their classes in $B/W$ are independent modulo
+$(W+(B\cap V_{j-1}))/W$, a contradiction.
+
+\smallskip\noindent
+\emph{Even coordinates.}
+Put $A_t=W'+(B'\cap H_t)$ and $H_\infty=\bigcup_t H_t$.
+Here $A_0$ need not equal $W'$. Choose a basis of $B'/A_0$ adapted
+to $A_t/A_0$, with new representatives in $B'\cap H_h$ at step
+$h\ge1$ and complementary representatives in $B'$ after stabilization.
+These correspond to the $e_h$ finite heads of length $h$ and the
+$d_E$ persistent heads, respectively.
+
+For each finite head of length $h$, its dual coordinate on $B'$
+annihilates $A_{h-1}$. Extend it to a functional $\lambda_1$ on $U$
+vanishing on $H_{h-1}$; this is possible by agreement on the intersection.
+For $2\le i\le h$ recursively prescribe on the range of $S$
+\[
+ \lambda_i(b)=\lambda_{i-1}(a)\qquad ((a,b)\in S).
+\]
+By induction $\lambda_{i-1}$ kills $H_{h-i+1}$, which contains
+$\ker S\subseteq H_1$, so the prescription is well defined and linear.
+It vanishes on the intersection of the range with $H_{h-i}$, since
+every predecessor there belongs to $H_{h-i+1}$. Extend to $U$ killing
+$H_{h-i}$. In particular $\lambda_i$ kills $B'=S(0)$ for $i\ge2$.
+For each persistent head extend its dual coordinate on $B'$ to $U$
+killing $H_\infty$, possible since it vanishes on every $A_t$.
+
+Together these coordinates define $\pi$. Each chosen representative
+maps exactly to its head. From each finite representative take a path
+of $h$ edges of $S$ ending in $C$. At position $j$ along the path
+(starting at one, $1\le j\le h$), the image is the corresponding
+$j$th basis vector plus terms of positions strictly less than $j$.
+Indeed, in any finite target coordinate of position $i\ge j$ the
+recursion reduces its value to position $i-j+1$ at the representative.
+Persistent coordinates have position one. This triangular system
+proves surjectivity.
+
+The finite coordinates carry every edge of $S$ to an elementary
+edge. The persistent coordinates need not do so: a persistent
+representative in $B'$ may have a successor. Nevertheless every
+finite odd entry maps under $\iota$ into $H_\infty$, since it reaches
+zero along $R\subseteq S$ and $0\in C$. Thus the persistent
+coordinates vanish on all these entries. Persistent odd heads have
+only incoming generators from zero, and their images under $\iota$
+belong to $B\subseteq B'$. Hence $F=\pi\iota$ is admissible and
+\[
+ o-\operatorname{rank} F
+ =\dim(\iota(O)\cap\ker\pi)\le f-e .
+\]
+
+\smallskip\noindent
+\emph{Realizing the overlap.}
+Conversely choose an admissible $F$ of maximum rank and a projection
+$P:O\to\ker F$ identical on $\ker F$. For any auxiliary space $Z$ set
+\[
+ U=E\oplus\ker F\oplus Z,\qquad
+ \pi(y,v,z)=y,\qquad \iota(x)=(Fx,Px,0).
+\]
+Then $\iota$ is injective and $\pi$ surjective. Take
+\[
+ R=(\iota\times\iota)L_O,\qquad S=(\pi\times\pi)^{-1}L_E,
+ \qquad W=W'=0,\qquad C=\ker\pi .
+\]
+Admissibility gives $R\subseteq S$, and $C\subseteq\ker S$.
+Odd paths from $B=\iota(L_O(0))$ to zero correspond exactly to
+elementary odd paths by injectivity. On the even side
+$B'=\pi^{-1}(L_E(0))$ and $H_t$ is the full inverse image of the
+space reaching zero in $t$ elementary even steps: the terminal
+condition is $\pi(a)=0$, and all intermediate vertices lift freely.
+Thus both quotient dimensions give the prescribed profiles.
+The dimension is $o+e-\operatorname{rank}F+\dim Z$, as required.
+The module assertion follows from the relation model and
+Theorem~\ref{thm:universal}.
+\end{proof}
+
+\section{Two cuts and a simultaneous rank construction}
+
+In this section $A,B$ denote numbers, not subspaces,
+and $M$ denotes a matrix. Put $b=d_E+\sum_h e_h$, the dimension of the target head space.
+For positive integral $t$ define
+\[
+ A_t=\sum_{h<t}h e_h+\sum_{\ell\ge t}\ell o_\ell,\qquad
+ B_t=\sum_{h<t}(h-1)e_h+\sum_{\ell\ge t}(\ell-1)o_\ell,
+ \qquad A=\min_t A_t,\quad B=\min_t B_t .
+\]
+All minima are finite computations since both functions stabilize.
+
+\begin{theorem}\label{thm:rank}
+Over every field the maximum admissible rank is
+\[
+ \min\{A+d_O,\ B+b\}.
+\]
+In fact a single finite-string matrix attains rank $A$ and, after
+deleting the first row and column of every string, rank $B$.
+All entries of the maximizing map may be taken in $\{0,1\}$.
+Thus the minimum in Theorem~\ref{thm:compress} is
+$o+e-\min\{A+d_O,B+b\}$, independently of the field.
+\end{theorem}
+
+\begin{proof}
+Write $M$ for the finite-to-finite part and $M^-$ for its indicated
+truncation. Rows in strings of length at least $t$ can use only columns
+in strings of length at least $t$. Counting the remaining rows and
+these eligible columns bounds the two ranks by $A_t$ and $B_t$.
+Modulo the target head space the image of the finite source has
+dimension $\operatorname{rank} M^-$, since its head columns disappear.
+Consequently the best rank for fixed $M$ is
+\[
+ \min\{\operatorname{rank}M+d_O,\ \operatorname{rank}M^-+b\}.
+\]
+Indeed the head basis spans the available quotient modulo the finite
+image, so one can append independent representatives from that basis
+until it or the persistent source is exhausted.
+
+\paragraph{One splitting point.}
+Choose $u\ge2$ minimizing $B_t$; this is possible since $B_1=B_2$.
+For $j\ge u$ we have
+\[
+ A_{j+1}-A_j=\frac{j}{j-1}(B_{j+1}-B_j).
+\]
+The partial sums of the differences on the right before weighting
+are nonnegative, and their weights decrease and are positive. Hence
+$A_v\ge A_u$ for $v>u$ by summation by parts. Set all blocks crossing
+between lengths $<u$ and lengths $\ge u$ to zero. On the long side
+we will obtain full column rank in both matrices; on the short side
+we will obtain full row rank in the truncation and the minimum of
+the short-side $A_t$ cuts in the full matrix. These ranks add to
+$B_u$ and $\min_{t\le u}A_t$, respectively.
+
+\paragraph{Packet operations.}
+On either side arrange the column strings as packets of nonincreasing
+lengths, and process row strings in nonincreasing
+order of length $h$. An eligible packet has length $\ell\ge h$.
+A window puts the $h$ successive rows on $h$ consecutive unit
+coordinates of an eligible packet: this is one allowed diagonal.
+We count a prefix of the concatenated packets as used. In the
+truncation count the same prefix with packet heads removed.
+For the full matrix we maintain independent rows with pivots in
+all used positions. The current partially used packet has clean
+unit rows on its used prefix, supported there alone after row
+operations. Completed packets may have pivots spilling to later
+packets, but all later rows are zero in the completed packets.
+
+A full step advances by $h$ eligible positions. If they lie in one
+packet, use the corresponding window. Otherwise $0<x<h$ positions
+remain in the current packet. Use a right-aligned window there
+\emph{and} a left-aligned window in the next packet, adding their
+contributions row by row. The first $h-x$ rows become clean units
+in the new packet after subtracting the old clean prefix; the last
+$x$ pivot in the old suffix, with possible spill to the new packet.
+Here the old packet was already started since it has length at least
+$h$. An alternative, reduced step advances by $h-1$ if the current
+packet has a nonempty used prefix and at least $h-1$ free positions:
+overlap the first row of the window with the last used position
+and keep rows $2,\ldots,h$. For $h=1$ a reduced step simply skips
+the row anywhere. In all these steps the selected independent rows
+include every nonhead row. Such rows are zero at all packet heads,
+so their independence persists in the truncation.
+
+\paragraph{Short side.}
+For the first $i$ row strings, of lengths $h_1,\ldots,h_i$, put
+\[
+ C_i=\sum_{h_i\le\ell<u}\ell o_\ell,\qquad
+ C_i^-=\sum_{h_i\le\ell<u}(\ell-1)o_\ell .
+\]
+From $B_{h_i}\ge B_u$ we get
+$\sum_{j\le i}(h_j-1)\le C_i^-$. Thus we can always advance
+minimally: starting from zero, use a reduced step when possible,
+otherwise a full step. Indeed for $h_i>1$ this consumes exactly
+the next $h_i-1$ nonhead positions, also using a head if starting
+a packet or crossing into one. The displayed inequality ensures
+these positions are eligible. For $h_i=1$ skip the row.
+This gives a feasible minimal path.
+
+More precisely the attainable prefix sizes after each step form an
+integer interval with lower endpoint given by this path and upper
+endpoint
+\[
+ H_0=0,\qquad H_i=\min\{C_i,H_{i-1}+h_i\}.
+\]
+To see this, from size $s$ first ignore the capacity cutoff. The
+possible endpoints are $s+h_i$ and, when allowed by the overlap rule,
+$s+h_i-1$. For successive $s$ these sets have no intervening integer
+gap, and the smaller endpoint is nondecreasing. Intersect their union
+with $[0,C_i]$; any full step ending within this bound uses only
+eligible packets and crosses at most one boundary. The minimal path
+ensures the intersection is nonempty. This proves the interval claim
+by induction. Unwinding the recurrence gives the minimum of the total
+row length and all $C_i+\sum_{j>i}h_j$. Within each equal-length group
+only its last index matters, giving precisely the short-side minimum
+cut (between row lengths a cut cannot increase as the threshold rises).
+Choosing this upper endpoint gives the required full rank optimum,
+while the retained nonhead rows give full row rank in the truncation.
+
+\paragraph{Long side.}
+Again advance minimally, but if there are fewer than $h-1$ eligible
+nonhead places left, use them all. If their number is $x>0$ they
+lie in the suffix of one started packet, since a fresh eligible
+packet has at least $h-1$ nonhead places. Use a right-aligned
+window, keeping just the last $x$ rows. If $x=0$ do nothing.
+For these long-side operations every used nonhead position has
+a pivot also in the truncation: a reduced step keeps rows
+$2,\ldots,h$, a fresh full step loses only the head, and in a
+crossing step the last $x$ pivots survive in the old suffix and
+rows $2,\ldots,h-x$ give the new clean nonhead prefix. The latter
+clear against the old clean nonhead prefix alone since they vanish
+at heads. This proves the truncated pivot invariant by induction.
+
+The count of used nonhead places therefore follows the same
+upper-endpoint recurrence with lengths decreased by one and
+capacities $\sum_{\ell\ge h_i}(\ell-1)o_\ell$. Its terminal value
+is the minimum long-side truncated cut, namely the total nonhead
+column count since $B_t\ge B_u$ for $t\ge u$. Every long packet has
+a nonhead place, so all columns are used in the full matrix too.
+Empty sides require no operations. All windows used distinct blocks
+within each row string, and the argument uses no field-size
+hypothesis.
+\end{proof}
+
+
+\begin{corollary}\label{cor:tu}
+A single totally unimodular zero-one matrix realizes the optimal
+overlap over every field.
+\end{corollary}
+\begin{proof}
+In the finite part constructed above a row has at most two ones.
+If there are two they lie in adjacent packets on the same side of
+the splitting point. Multiply columns by alternating signs by packet.
+Every square submatrix with a row containing at most one nonzero
+entry has determinant zero or, up to sign, a smaller minor. Otherwise
+each row sums to zero. Induction gives total unimodularity, unchanged
+on restoring column signs. The persistent target rows start as zero,
+and appending unit or zero columns preserves the property by column
+expansion. Make these choices once over the rationals. The rank is
+unchanged over every field since every nonzero minor is a unit.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:joint}]
+Lemma~\ref{lem:profiles} gives the necessary monotonicity and puts
+the problem in the marked relation model. Theorem~\ref{thm:compress}
+identifies its least dimension, and Theorem~\ref{thm:rank} evaluates
+the saving, since $A=\mu_0$, $B=\mu_1$ and $b=E_0$.
+Realize the model of the required size by
+Theorem~\ref{thm:universal}, which also gives the asserted operator
+and dimension bounds.
+\end{proof}
+
+\section{A second factor of order two}
+
+Suppose now that $s=2<r$, so $p=2$, $r\ge4$, $T^2=0$ and
+$U=TM$ has dimension $f$. The profiles no longer admit any
+saving from sharing blocks.
+
+\begin{theorem}\label{thm:binary}
+With the profile notation of Theorem~\ref{thm:joint}, the possible
+pairs are exactly the nonincreasing nonnegative integer sequences
+satisfying
+\[
+ \boxed{\displaystyle f\ge 2o-d_O+2e+\sum_{\ell\ge1}e_\ell.}
+\]
+\end{theorem}
+
+\begin{proof}[Proof of necessity]
+Use two copies $U_0,U_1$ of $U$ and alternating relations
+\[
+ \mathcal D:U_1\longrightarrow U_0,\qquad
+ \mathcal G:U_0\longrightarrow U_1
+\]
+consisting respectively of $(Nv,Tv)$ with $Nv\in U$ and
+$(Xv,Tv)$ with $Xv\in U$, for $v\in M$. Here $X=N^{r-1}$.
+Combine them into a relation $\mathcal H$ on $U_0\oplus U_1$:
+\[
+ ((a,b),(c,d))\in\mathcal H
+ \quad\Longleftrightarrow\quad
+ (a,d)\in\mathcal G,\quad (b,c)\in\mathcal D.
+\]
+Let $Z_j$ be the subspace of inputs reaching zero in $j$ steps,
+with $Z_0=0$. These subspaces increase by padding at zero.
+For a starting vector in one copy we may use paths alternating
+between the copies, by projecting each step onto the corresponding
+track. Define starts
+\[
+ I_O=T(\ker X)\cap NM\ \subseteq U_1,\qquad
+ I_E=T(\ker N)\cap XM\ \subseteq U_0.
+\]
+Both lie in $\mathcal H(0)$. We claim
+\[
+ D_t=\dim\bigl(I_O/(I_O\cap Z_{2t+1})\bigr),\qquad
+ E_t=\dim\bigl(I_E/(I_E\cap Z_{2t+2})\bigr).
+\]
+Indeed, take the invariant representatives $u_0$ in the cochain
+equations of Lemma~\ref{lem:profiles}, now with $Y=T$. Their
+images $Tu_0$ fill the indicated starts. The remaining equations
+in degree $m$ ask exactly for a path of $m$ steps from $Tu_0$
+to zero, beginning with $\mathcal D$ in odd degree and
+$\mathcal G$ in even degree. A boundary $Nz$ or $Xz$ has image
+reaching zero in one step by using $v=Tz$, since $T^2=0$.
+Thus passing from representatives to classes gives precisely the
+claimed quotients. This also proves monotonicity.
+
+Choose bases of the starts adapted to these two filtrations,
+omitting the basis vectors of $I_O\cap Z_1$ and $I_E\cap Z_2$.
+For each $\ell\ge1$ we have $o_\ell$ odd heads first entering at
+the sampled stage $2\ell+1$ and $e_\ell$ even heads first entering
+at $2\ell+2$. The remaining $d_O,d_E$ heads complement the
+respective stable intersections. For each finite head choose an
+alternating path to zero of the indicated length. Number the head
+as entry $1$ and retain entries $1$ through $2\ell$ for odd heads
+and $1$ through $2\ell+1$ for even heads. For persistent odd heads
+retain the head alone; for persistent even heads retain also one
+successor, which exists since $I_E\subseteq XM$.
+
+Identify each copy with $U$ when taking spans. Let $A$ be the
+span of the retained entries in $U_0$ and $L$ that in $U_1$.
+Every retained $U_0$ entry has an outgoing $\mathcal G$ step,
+so $A\subseteq U\cap XM\subseteq U\cap NM\cap\ker N$.
+We show that the entries defining $A$ are independent and those
+defining $L$ are independent even modulo
+$C=\ker\mathcal D=U\cap N(\ker T)$.
+
+Indeed, suppose a nontrivial combination of entries in one copy
+is zero for $U_0$, or belongs to $C$ for $U_1$. Let $q$ be the
+largest entry index used with nonzero coefficient. Follow each
+summand back $q-1$ positions, padding before its head with zeros;
+this is legitimate because every head has zero as a predecessor.
+By linearity the combination of the heads belonging to index $q$
+thus reaches the given combination in $q-1$ steps. Those heads
+have the same starting parity, since the ending copy and $q$ are
+fixed. For $U_0$ they reach zero in $q-1$ steps. For $U_1$ one
+additional $\mathcal D$ step gives zero in $q$ steps. In either
+case the resulting number of steps is odd for odd heads and even
+for even heads. For each participating finite odd head it is at
+most $2\ell-1$, and for each finite even head at most $2\ell$,
+by the retention rule. The adapted basis excludes any such
+nonzero combination in this earlier filtration space (also at
+zero steps). This proves both assertions. Consequently
+\[
+ \dim A=\sum_{\ell\ge1}\ell o_\ell+
+         \sum_{\ell\ge1}(\ell+1)e_\ell+d_E,\qquad
+ \dim L=o+e,\qquad L\cap C=0.
+\]
+
+It remains to compare the two copies without assuming their
+retained entries independent after identification. Put
+$W=T(\ker N)$ and consider
+\[
+ \phi:U\cap NM\longrightarrow U/W,\qquad Nv\longmapsto Tv+W .
+\]
+This is well defined with kernel $C$, which contains $NU$ since
+$TU=0$. Writing $Xv=N(N^{r-2}v)$ shows that $\phi(A)$ lies in
+$(N^{r-2}U+W)/W$. As $r\ge4$,
+\[
+ \dim\phi(A)\le\dim N^2U
+ =\dim NU-\dim(NU\cap\ker N).
+\]
+Since $C$ contains $NU+(A\cap C)$ and $A\subseteq\ker N$, we get
+\[
+ \dim C\ge\dim NU+\dim A-\dim\phi(A)-\dim(NU\cap\ker N)
+ \ge\dim A .
+\]
+Hence $f\ge\dim C+\dim L\ge\dim A+\dim L$, as required.
+\end{proof}
+
+
+\begin{proof}[Proof of sufficiency in Theorem~\ref{thm:binary}]
+We construct four types of modules. Each has $NT=TN=0$.
+Only the specified arrows are nonzero, and indicated endpoints
+are shared rather than repeated basis vectors. The two profiles
+add under direct sums.
+
+\paragraph{One persistent odd unit.}
+Take a single two-string with $N=T$. Then $X=0$, $I_E=0$ and
+$I_O=U$. The first $\mathcal D$ step on $U$ is the identity,
+and no nonzero vector admits a $\mathcal G$ step. Thus this
+unit costs one full block.
+
+\paragraph{One odd drop at $\ell$.}
+Use the construction of \cite[Proposition 4.1]{BC}. For
+$1\le j\le\ell$ take independent length-$r$ strings with
+$Xu_j=y_j$. Add $u_0$ and pairs $v_j,w_j$, setting
+\[
+                   Tv_j=y_j,\qquad Tu_{j-1}=Nv_j=w_j.
+\]
+Here $U$ has basis the $y_j,w_j$ and $T(\ker N)=\langle w_1\rangle$.
+Since $XM$ is spanned by the $y_j$, there is no even start.
+For the odd calculation of Lemma~\ref{lem:profiles},
+$B=\langle y_1,w_1\rangle$ and $W=\langle w_1\rangle$:
+$Tu=Nv$ with $Xu=0$ forces all $v_j$ coefficients of $v$ except
+possibly the first to vanish, as do the $u_i$ coefficients of $v$
+for $i>0$ since $Nu_i$ lies outside $U$.
+The relation $R$ has domain $\langle y_1,\ldots,y_\ell\rangle$
+and sends $y_j$ to $y_{j+1}$ modulo $B$, with $y_{\ell+1}=0$,
+by the witnesses $u_j,v_{j+1}$ or $u_\ell,0$. Thus $y_1$ first
+reaches zero in $\ell$ steps: adding a multiple of $y_1$ cannot
+cancel its leading advance, and $w_1$ has no successor.
+This costs $2\ell$ full blocks.
+
+\paragraph{One persistent even unit.}
+Use one full $N$-string $v_1,\dots,N^{r-1}v_1=w_1$, and add
+$u_0,y_1$ with $Tu_0=w_1$ and $Tv_1=y_1$. Then
+$I_O=I_E=\langle w_1\rangle$ in their respective copies.
+In $\mathcal D$ the vector $w_1$ can reach zero immediately,
+using $N^{r-2}v_1$. In $\mathcal G$ every successor of $w_1$
+equals $y_1$ modulo $\langle w_1\rangle$, and none belongs to
+$NM$. This costs two full blocks.
+
+\paragraph{One even drop at $\ell$.}
+Use $\ell+1$ independent full $N$-strings with $Xv_j=w_j$.
+Add $u_0,\ldots,u_\ell$ and $y_1,\ldots,y_\ell$, setting
+\[
+ Tu_j=w_{j+1}\quad(0\le j\le\ell),\qquad
+ Tv_j=Nu_j=y_j\quad(1\le j\le\ell).
+\]
+Thus $U$ has basis all $w_j,y_j$ and $f=2\ell+1$.
+Now $T(\ker X)=\langle w_1,\ldots,w_{\ell+1}\rangle$ and
+$T(\ker N)=\langle w_1\rangle$. The odd starts are the span
+of the $w_j$, all of which admit a zero $\mathcal D$ successor
+as before. The even starts form the line of $w_1$.
+For $\mathcal G$ the successors of $w_j$ are $y_j$ modulo
+the span of all $w_i$, with $y_{\ell+1}=0$. For $\mathcal D$
+the successors of $y_j$ are $w_{j+1}$ modulo the line of $w_1$,
+and each $w_i$ maps to zero modulo this line. Thus two successive
+steps beginning with $\mathcal G$ shift $w_j$ to $w_{j+1}$
+modulo $\langle w_1\rangle$ for $j\le\ell$; the last $w_{\ell+1}$
+can go to zero. The least \emph{even} number of steps from $w_1$
+to zero is $2\ell+2$. Indeed after $2i$ steps for $i\le\ell$
+the $w_{i+1}$ coefficient is still one. Without corrections we
+reach zero in $2\ell+1$ steps and pad once at zero.
+
+Take the indicated multiplicities. Additional full $T$-blocks
+with $N=0$ do not change either profile.
+\end{proof}
+
+\section{The order-two boundary in the other direction}
+For completeness, if $r=2$ the two subsequences must interlace:
+$D_t\ge E_t\ge D_{t+1}$. Conversely every such pair of
+nonincreasing nonnegative integer sequences occurs. The minimum is
+\[
+ f_{\min}=
+ \begin{cases}
+ o & s>2,\\
+ o+e+D_0-d_O & s=2 .
+ \end{cases}
+\]
+This is the earlier all-degree result \cite[Theorem 6.1]{BC}
+in the present notation, not an additional realization claim.
+Indeed the common limit is $d=d_O=d_E$.
+A drop $c_{j-1}-c_j$ at $j\ge2$ contributes weight
+$\lfloor j/2\rfloor$ to $o-d$ and weight $j-1$ to
+$o+e-2d$, while the total drop is $D_0-d$. Substitution
+in that theorem gives both expressions and allows any larger $f$.
+In particular the asymmetry at order two concerns not just the
+minimum: restricting to a first factor of order two constrains
+the profiles themselves, whereas an order-two second factor with
+$r>2$ permits them independently but charges their separate costs.
+
+\paragraph{What is not fixed.}
+The optimizer concerns full blocks, not minimum total dimension.
+It does not prescribe the entire Jordan type of $T$. In particular
+a prescribed action with only full blocks need not work:
+the odd profile would then be constant by
+\cite[Proposition 7.1]{BC}. The two lower cut bounds on $f$
+hold also when one of the orders is two, since the relation
+inclusions still hold. The simultaneous realization argument
+uses both $r,s\ge3$.
+
+\paragraph{Verification.}
+The companion Lean files check the passage from the two equation
+systems to quotients, marker identities under coordinate hypotheses,
+the window and transport calculations, the packet interval recurrence
+and the backward elimination used at order two. These are
+partial checks, not an end-to-end formalization of the
+cohomological comparison, operator construction or rank theorem.
+Separate finite checks solve the total cocycle equations, enumerate
+small admissible maps and test the simultaneous packet ranks.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{BSTW} T. Berger, H. de Snoo, C. Trunk and H. Winkler,
+\href{https://arxiv.org/abs/2209.14234}{A Jordan-like decomposition
+for linear relations in finite-dimensional spaces},
+arXiv:2209.14234.
+\bibitem{DP} Y. A. Drozd and A. I. Plakosh,
+\href{https://arxiv.org/abs/1709.05616v2}{Cohomologies of finite abelian
+groups}, arXiv:1709.05616v2.
+\bibitem{Han} Y. Han,
+\href{https://arxiv.org/abs/math/0403088v2}{Subrepresentations of
+Kronecker representations}, Linear Algebra Appl. 402 (2005), 150--164.
+Numbering refers to the preprint.
+\bibitem{HS} G. Hochschild and J.-P. Serre,
+\href{https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/hochschild-serre.pdf}{Cohomology of group extensions},
+Trans. Amer. Math. Soc. 74 (1953), 110--134.
+\bibitem{FA} A. Ju,
+\href{https://hexagonmath.org/2701.01340v1}{How many invariant classes
+fail to lift? Restriction in degree one with a fixed cyclic action},
+Hexagon 2701.01340v1.
+\bibitem{BC} \href{https://github.com/JA20261201/MATH/tree/6ebd9c541ea55ca1764e64d4a61edbf41b5f6cae/publications/2027-01-02/groups/BlockCost}{How long can a restriction defect survive?
+Sharp block costs for two cyclic groups}, companion research
+manuscript, January 2, 2027.
+\bibitem{SS} C. Sz\'ant\'o and I. Sz\"oll\H{o}si,
+\href{https://arxiv.org/abs/1309.4710v1}{Preinjective subfactors
+of preinjective Kronecker modules}, arXiv:1309.4710v1.
+\end{thebibliography}
+\end{document}

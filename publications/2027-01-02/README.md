@@ -104,6 +104,10 @@
 
 对两个循环 p 群，刻画所有奇数次限制缺陷及最少满长块数。第一因子为二阶时覆盖全部正次数；没有短块时奇数次缺陷恒定。
 
+**[奇偶次数的联合限制与满长块共享 / Sharing blocks across cohomological degrees](groups/JointCost/JointCost.pdf)** · 12 页 · [TeX](groups/JointCost/JointCost.tex) · [复验说明](groups/JointCost/README.md) · [Lean 清单](groups/JointCost/manifest.json) · [关系](groups/JointCost/check.py) · [粘合](groups/JointCost/glue.py) · [秩](groups/JointCost/packets.py) · [二阶](groups/JointCost/binary.py)
+
+同时指定全部正次数的限制缺陷，求第二因子的最少满长块数。两阶均大于二时由两个最小值决定共享量；只有第二因子为二阶时不能共享。
+
 ## Lean 形式化 · Selected formal proofs
 
 **[第二十批：不变类的提升缺陷 / The range of restriction defects](verification/lean-20/README.md)** · [Lean](verification/lean-20/FixedRange.lean) · [有限复算](verification/lean-20/check.py) · [清单](verification/lean-20/manifest.json)
