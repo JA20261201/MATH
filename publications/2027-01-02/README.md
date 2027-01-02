@@ -100,6 +100,10 @@
 
 在 CW 型单连通空间上，对有限群的有限非空列表（各项是非平凡子群），分别刻画何时能从局部分支唯一恢复全局分支，何时只能保证存在。两个判据都可用有限单连通二维复形检验，证明不要求同伦群有限生成。
 
+**[限制缺陷能持续多久？ / How long can a restriction defect survive?](groups/BlockCost/BlockCost.pdf)** · 8 页 · [TeX](groups/BlockCost/BlockCost.tex) · [复验说明](groups/BlockCost/README.md) · [Lean 清单](groups/BlockCost/manifest.json) · [周期复形](groups/BlockCost/check.py) · [短块检验](groups/BlockCost/short.py)
+
+对两个循环 p 群，刻画所有奇数次限制缺陷及最少满长块数。第一因子为二阶时覆盖全部正次数；没有短块时奇数次缺陷恒定。
+
 ## Lean 形式化 · Selected formal proofs
 
 **[第二十批：不变类的提升缺陷 / The range of restriction defects](verification/lean-20/README.md)** · [Lean](verification/lean-20/FixedRange.lean) · [有限复算](verification/lean-20/check.py) · [清单](verification/lean-20/manifest.json)

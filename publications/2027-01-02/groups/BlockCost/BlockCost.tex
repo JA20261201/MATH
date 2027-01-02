@@ -1,0 +1,656 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[hmargin=26mm,vmargin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\HH}{\mathrm H}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\pos}[1]{[#1]_+}
+\title{How long can a restriction defect survive?\\
+Sharp block costs for two cyclic groups}
+\author{}
+\date{January 2, 2027\\\small AI-generated mathematical manuscript; independently AI-checked, not human peer-reviewed}
+\begin{document}
+\maketitle
+\begin{abstract}
+For two nontrivial cyclic $p$-groups acting on the same finite
+dimensional space in characteristic $p$, consider restriction to
+the first factor, with invariant target. We determine the least
+number of full Jordan blocks of the second factor needed to
+realize a prescribed sequence of cokernel dimensions in all odd
+degrees. Each unit that disappears contributes a cost proportional
+to its lifetime. The price doubles when the second factor has order
+two, with a further exception for persistent units in the Klein case.
+When the first factor has order two we also solve the problem in
+all positive degrees together. A separate obstruction counts short
+blocks: one short block can account for two disappearing units but
+not three. In particular a free second action forces constancy on
+the odd degrees.
+\end{abstract}
+
+\section{The cost of a profile}
+Let $P=C_r$, $Q=C_s$ with $r,s\ge2$ powers of the same prime $p$.
+On a finite dimensional $k[P\times Q]$-module $M$ over any field
+of characteristic $p$, write the two generators as $1+N,1+T$.
+Equivalently $NT=TN$ and $N^r=T^s=0$, with no faithfulness
+requirement. Put
+\[
+ c_j=\dim_k\operatorname{coker}\bigl(H^j(P\times Q,M)
+       \xrightarrow{\mathrm{res}}H^j(P,M)^Q\bigr)\quad(j\ge1),
+ \qquad D_t=c_{2t+1}\quad(t\ge0).
+\]
+We count full blocks of $T$, that is, blocks of size $s$. Their
+number $f=\operatorname{rank}T^{s-1}$ is the free multiplicity
+over $kQ$. In minimizing $f$ we allow shorter blocks without a
+dimension constraint.
+
+\begin{theorem}\label{thm:cost}
+The possible odd profiles are precisely the nonincreasing sequences
+of nonnegative integers. For such a sequence put
+\[
+ d=D_\infty,\quad \Delta_i=D_{i-1}-D_i\ (i\ge1),\quad
+ m=\sum_{i\ge1}\Delta_i,\quad
+ L=\sum_{i\ge1}i\Delta_i=\sum_{t\ge0}(D_t-d).
+\]
+Then the possible numbers of full blocks are exactly the integers
+at least
+\[
+ \begin{cases}
+ d+L & s>2,\\
+ d+2L & s=2<r,\\
+ 2d+2L & r=s=2.
+ \end{cases}
+\]
+\end{theorem}
+
+For example the sequences $(2,0,0,\ldots)$ and $(2,2,0,0,\ldots)$
+have the same degree-one defect but the second costs twice as
+many full blocks. These are minima over modules, not a claim that
+every fixed action with enough full blocks will work. Indeed, with
+no short blocks at all the odd sequence must be constant
+(Proposition~\ref{prop:short}). When $NT=0$ we obtain simultaneous
+sharp bounds for the entire column diagram of $T$
+outside the Klein case (Proposition~\ref{prop:mixed}).
+
+\paragraph{Context.}
+Restriction to invariant classes is the classical edge map
+\cite[Chapter III, Section 1]{HS}; for the tensor resolution compare
+\cite[Theorem 1.1]{DP}. Monotonicity can also be read from
+periodicity on $P$ by cup product with a class inflated to the
+product. The degree-one range with $T$ fixed was studied in
+\cite{FA}. The ordinary Klein formula of \cite{KP}, using the
+classical indecomposables \cite{CM}, already implies the Klein cost
+by counting blocks. We give a direct proof to isolate the role of
+the two periods. We do not claim novelty for singular chains of
+linear relations: compare \cite[Section 3, Theorem 3.2]{BSTW} over
+the complex numbers. Our argument keeps a specified subspace of
+initial ambiguity over the given field. The point is to price the
+whole profile in the original module and realize it by commuting
+actions. We do not assert priority.
+
+\section{The odd edge map as a linear relation}
+Put $X=N^{r-1}$, $Y=T^{s-1}$, $U=YM$ and
+\[
+ V=U\cap\ker N,\qquad W=Y(\ker N)\subseteq V.
+\]
+Define a linear relation $R\subseteq V\times V$ by
+\[
+ (a,b)\in R\quad\Longleftrightarrow\quad
+ \text{there are }u,v\in M\text{ with }Xu=a,\quad Tu=Nv,\quad Yv=b.
+\]
+Here $Xu$ must lie in $U$, whereas $Yv$ automatically belongs to $V$
+since $NYv=YTu=0$. Write $B=R(0)=\{b:(0,b)\in R\}$; taking $u=0$
+shows $W\subseteq B$. Set
+\[
+ V_0=0,\qquad V_{i+1}=R^{-1}(V_i)
+ =\{a\in V:(a,b)\in R\text{ for some }b\in V_i\}.
+\]
+These subspaces increase by monotonicity of inverse image, and stabilize.
+Membership in $V_i$ means that one can reach zero in $i$ steps,
+allowing padding at the end by edges $(0,0)$.
+
+\begin{lemma}\label{lem:edge}
+For $t\ge0$ the restriction cokernel in degree $2t+1$ with invariant
+target is isomorphic to
+\[
+ B/\bigl(W+(B\cap V_t)\bigr).
+\]
+In particular its dimension $D_t$ is nonincreasing and eventually constant.
+\end{lemma}
+\begin{proof}
+Over $kP$ use the free resolution with one generator per degree and
+differentials alternating between the augmentation generator and its
+$(r-1)$st power, starting with the former in degree one. Exactness follows
+from the truncated polynomial description of $kP$; use the analogous
+resolution for $Q$. Their total tensor product over the field $k$
+resolves $k$ over $k[P\times Q]$ by the K\"unneth formula. On restriction
+to $P$ it remains free, and sending the degree $i$ generator for $P$
+to its tensor with the degree zero generator for $Q$ gives an
+augmentation-preserving $P$-linear chain map. Thus restriction evaluates
+a total cochain at its component of bidegree $(i,0)$ in degree $i$.
+
+From bidegree $(i,j)$ the cochain differential acts horizontally by
+$N$ for even $i$ and $X$ for odd $i$, and vertically by $(-1)^i$ times
+$T$ for even $j$ or $Y$ for odd $j$. For $m=2t+1$, write the components
+of a degree $m$ cochain as
+\[
+ \begin{array}{ll}
+ (-1)^j u_j & (m-2j,2j),\quad 0\le j\le t,\\
+ (-1)^{j-1}v_j & (m-2j+1,2j-1),\quad 1\le j\le t+1.
+ \end{array}
+\]
+Consequently the cocycle equations are exactly
+\begin{equation}\label{eq:oddzigzag}
+ \begin{aligned}
+ Xu_0&=0, & Tu_{j-1}&=Nv_j &&(1\le j\le t+1),\\
+ Yv_{t+1}&=0, & Yv_j&=Xu_j &&(1\le j\le t).
+ \end{aligned}
+\end{equation}
+
+Since the factors commute, $Q$ acts on $H^m(P,M)=\ker X/NM$
+through its action on coefficients. Thus $[u_0]$ is invariant precisely
+when $Tu_0=Nv_1$ for some $v_1$. On invariant classes the assignment
+$[u_0]\mapsto Yv_1+W$ surjects onto $B/W$ by definition. It is
+well defined: choices of $v_1$ differ by $\ker N$, and adding $Nz$
+to $u_0$ allows us to add $Tz$ to $v_1$, with $YTz=0$.
+
+By \eqref{eq:oddzigzag} an invariant class lifts exactly when $v_1$
+can be chosen with $Yv_1\in V_t$: the remaining $t$ edges are witnessed
+by $(u_j,v_{j+1})$ for $1\le j\le t$. This includes $t=0$, when
+$Yv_1$ must vanish. All shifts by $W$ are available by altering $v_1$
+in $\ker N$. The image of restriction is therefore the preimage of
+$\bigl(W+(B\cap V_t)\bigr)/W$ under the surjection, as asserted.
+\end{proof}
+
+\section{Independent strings and rank bounds}
+\begin{lemma}\label{lem:strings}
+For any linear relation $R$ on a vector space $V$, use $V_i$ as above
+and let $W$ be any subspace of $R(0)$. Consider finitely many strings
+$a_{\alpha,1},\ldots,a_{\alpha,h_\alpha}$ of positive lengths, with
+$a_{\alpha,1}\in R(0)$ and $(a_{\alpha,j},a_{\alpha,j+1})\in R$
+for $j<h_\alpha$. Suppose that for each $j\ge1$ the first entries
+of strings of length at least $j$ are linearly independent modulo
+$W+V_{j-1}$. Then all entries together are linearly independent modulo
+$W$. No terminal condition is necessary.
+\end{lemma}
+\begin{proof}
+Suppose $\sum_{\alpha,i}c_{\alpha,i}a_{\alpha,i}\in W$ with a nonzero
+coefficient, and let $q$ be the largest index $i$ with such a coefficient.
+Set
+\[
+ z_d=\sum_{\alpha,i>d}c_{\alpha,i}a_{\alpha,i-d}
+ \qquad(0\le d<q),
+\]
+where indices stay within each string. We have $(z_{d+1},z_d)\in R$
+for $0\le d<q-1$, since each first entry has predecessor zero.
+If $q=1$ the hypothesis already gives a contradiction. Otherwise
+subtract $(0,z_0)\in R$ from $(z_1,z_0)$ to get $z_1\in V_1$.
+Inductively $z_{q-1}\in V_{q-1}$, contradicting independence at $j=q$.
+\end{proof}
+
+\begin{proposition}\label{prop:bound}
+Write $D_\infty$ for the eventual value, $\Delta_i=D_{i-1}-D_i$
+for $i\ge1$, and $L=\sum_{i\ge1}i\Delta_i$. Then
+\[
+ f=\dim U\ge D_\infty+L.
+ \qquad\text{If }s=2<r,\quad f\ge D_\infty+2L.
+\]
+\end{proposition}
+\begin{proof}
+In $B/W$ choose a basis adapted to the increasing subspaces
+$F_i=\bigl(W+(B\cap V_i)\bigr)/W$, starting at $F_0=0$.
+By Lemma~\ref{lem:edge}, at stage $i\ge1$ we add $\Delta_i$ vectors,
+represented by first entries in $B\cap V_i$. From each take a path
+of $i$ edges to zero, retaining the $i$ entries before the terminal zero.
+For the $D_\infty$ complementary basis vectors beyond the stable
+subspace, retain just one entry each, represented in $B$.
+For each $j$ the first entries of length at least $j$ are independent
+modulo $W+V_{j-1}$, since $B\cap(W+V_{j-1})=W+(B\cap V_{j-1})$
+and their basis vectors are independent modulo $F_{j-1}$.
+Lemma~\ref{lem:strings} now gives $L+D_\infty$ independent entries
+modulo $W$ in $V$, proving the first inequality.
+
+Suppose $s=2<r$. Then $Y=T$, $T^2=0$ and $r\ge4$ since $p=2$.
+Consider
+\[
+ \phi:U\cap NM\longrightarrow V/W,\qquad Nv\longmapsto Tv+W.
+\]
+Indeed $NTv=TNv=0$ for $Nv\in U$, and the ambiguity is precisely $W$.
+Every retained entry is the second coordinate of an edge of $R$,
+including the first entries via their predecessor zero. Its witness
+$Tu=Nv$ places $Nv$ in the domain of $\phi$, so
+$\operatorname{rank}\phi\ge L+D_\infty$.
+
+Let $A$ span the $L$ entries of the paths to zero, excluding the
+terminal zeros and the complementary singleton strings. They all
+have successors, so $A\subseteq V\cap XM\subseteq U\cap NM$, and
+$\dim A=L$. For $a=Xu\in A$ we have
+$\phi(a)=N^{r-2}Tu+W$, whence
+\[
+ \operatorname{rank}(\phi|_A)\le\dim N^{r-2}U
+ \le\dim N^2U=\dim NU-\dim(NU\cap\ker N).
+\]
+Also $NU\subseteq\ker\phi$ since $TU=0$. As $A\subseteq\ker N$,
+\[
+ \begin{aligned}
+ \dim\ker\phi
+ &\ge\dim\bigl(NU+(A\cap\ker\phi)\bigr)\\
+ &\ge\dim NU+L-\operatorname{rank}(\phi|_A)-\dim(NU\cap\ker N)
+ \ge L.
+ \end{aligned}
+\]
+Adding rank and nullity gives $f\ge\dim(U\cap NM)\ge D_\infty+2L$.
+\end{proof}
+
+
+\section{Realizing the bound outside the Klein case}
+\begin{proposition}\label{prop:realize}
+Suppose $(r,s)\ne(2,2)$. Put $d=D_\infty$, $m=\sum_{i\ge1}\Delta_i$
+and $L=\sum_{i\ge1}i\Delta_i$, where $d,\Delta_i$ are arbitrary
+nonnegative integers with only finitely many nonzero $\Delta_i$.
+One can realize
+\[
+ D_t=d+\sum_{i>t}\Delta_i
+\]
+with $T$ having the following list of Jordan blocks:
+$d+L$ of size $s$, $L$ of size two, and $(r-2)L+m$ of size one.
+Counts of equal sizes are added. More generally any prescribed $T$
+whose block list contains this list admits such an $N$.
+\end{proposition}
+\begin{proof}
+All the relation data $U,V,W,R,B,V_i$ split under direct sums,
+so the defects add. On any extra blocks take $N=0$, giving $W=U$
+and zero defect. For one persistent unit take a single $T$-string of
+length $s$ with head $v$, and set $N=Y$. Here $W=0$, $V=U$.
+The pair $u=T^{s-2}v,v$ witnesses $Yv\in B$: indeed $Tu=Nv$,
+and $Xu=0$ since either $r>2$ or $s>2$. Conversely $Tu\in NM$
+forces $u\in\ker T^2$, hence $Xu=0$ by the same alternatives.
+Thus the domain of $R$ is zero, so all $V_i=0$ and $D_t=1$.
+
+For one drop at $\ell\ge1$, form the strings
+\[
+ v_j,\ Tv_j,\ldots,T^{s-1}v_j=y_j,\qquad
+ u_j,\ Nu_j,\ldots,N^{r-1}u_j=y_j
+ \qquad (1\le j\le\ell).
+\]
+Only the displayed terminals are identified. Add independent basis
+vectors $u_0,w_1,\ldots,w_\ell$ and prescribe
+\[
+ Nv_j=w_j=Tu_{j-1}\quad(1\le j\le\ell).
+\]
+All unlisted arrows vanish. These rules give $TN=NT=0$ and the
+required nilpotence bounds. Besides the $\ell$ long $T$-strings
+there are $\ell$ two-strings and $(r-2)\ell+1$ singletons.
+
+Write $E=\langle y_1,\ldots,y_\ell\rangle$. If $s>2$, then
+$U=E$, $W=0$; if $s=2$, then $U=E+\langle w_1,\ldots,w_\ell\rangle$
+and $W=\langle w_1\rangle$. Indeed the $v_j$ and the nonterminal
+members of the $N$-strings have linearly independent $N$-images;
+only $u_0$ among the remaining basis vectors can have nonzero
+$Y$-image. In either case $V=U$.
+
+Let $S:E\to E$ send $y_j$ to $y_{j+1}$, with $y_{\ell+1}=0$.
+We claim
+\[
+ R=\{(a,Sa+b):a\in E,\ b\in\langle y_1\rangle+W\}.
+\]
+Indeed, for witnesses $u,v$ with $Xu\in U$, write $c_i$ for the
+$u_i$-coefficient of $u$ $(0\le i\le\ell)$. Then
+$Xu=\sum_{i=1}^\ell c_i y_i$: the only possible extra terms,
+$w_j$ when $r=2$, are outside $U$ since then $s>2$.
+Comparing $w_j$-coordinates in $Tu=Nv$ forces the $v_j$-coefficient
+of $v$ to be $c_{j-1}$. For $s=2$ we also have $r\ge4$, so the
+$Nu_i$ for $i\ge1$ are distinct basis vectors outside $TM$.
+Hence all $u_i$-coefficients of $v$ for $i\ge1$ vanish in this case,
+leaving only a possible $w_1$ correction in $Yv$. This proves
+containment. Conversely $(u_i,v_{i+1})$ for $1\le i<\ell$,
+$(u_\ell,0)$ and $(u_0,v_1)$ witness the graph generators and
+$(0,y_1)$, while $W\subseteq B$.
+
+Consequently $B=\langle y_1\rangle+W$, and $V_i$ is the span of
+the last $\min(i,\ell)$ members of $y_1,\ldots,y_\ell$.
+Indeed taking the inverse image in $R$ adds one preceding member
+until all of $E$ is reached, since the freedom in $B$ cannot change
+any $y_2,\ldots,y_\ell$ coordinate. Thus $D_t=1$ for $t<\ell$
+and $D_t=0$ thereafter. Taking the indicated multiplicities proves
+the result.
+\end{proof}
+
+\section{Simultaneous column minima when the mixed product vanishes}
+\begin{proposition}\label{prop:mixed}
+Suppose $(r,s)\ne(2,2)$ and $NT=TN=0$. Use $d,L,m$ as in
+Proposition~\ref{prop:realize}. If $b_j$ counts $T$-blocks of size at
+least $j$, then
+\[
+ b_1\ge rL+d+m,\qquad b_2\ge 2L+d,\qquad b_s\ge L+d.
+\]
+In particular $\dim M\ge (s+r)L+sd+m$. All column minima and the
+dimension minimum hold with equality simultaneously for the construction
+of Proposition~\ref{prop:realize} without extra blocks (for $s=2$ use
+the stronger bound at $j=2$).
+\end{proposition}
+\begin{proof}
+Use the retained entries in Proposition~\ref{prop:bound}, indexed by
+a set $J$ of size $L+d$. Let $I\subset J$ index the $L$ entries of
+the finite paths and $H\subset J$ the $m+d$ first entries.
+Choose witnesses for every incoming edge, including the edges from
+zero, and for the terminal edges to zero. Write
+$a_j=Yv_j$, $w_j=Nv_j$ for the incoming witnesses, so $w_j\in TM$.
+For $i\in I$ write $u_i$ for the outgoing witness, so $Xu_i=a_i$
+and $Tu_i$ is either the next $w_j$ or belongs to $N(\ker Y)$.
+For $h\in H$ write $z_h$ for the starting witness, so $Tz_h=w_h$.
+
+Put $A=\langle a_i:i\in I\rangle$. The $w_j$ are independent modulo
+$A+N(\ker Y)$. Indeed if
+$\sum_j c_j w_j=\sum_i e_i Xu_i+Nv$ with $Yv=0$, then
+$\sum_j c_j v_j-\sum_i e_i N^{r-2}u_i-v\in\ker N$.
+Now $YN^{r-2}u_i=0$: for $r>2$ use $TN=0$, and for $r=2$ use
+$s>2$ and $Tu_i\in NM$. Applying $Y$ gives
+$\sum_j c_j a_j\in W$, forcing every $c_j=0$.
+Since the $w_j$ and $A$ lie in $TM\cap\ker T$, this proves the
+bound for $b_2$.
+
+Let $S$ be the $T$-stable subspace generated by the $v_j$, the
+$u_i$, all their $N$-iterates, and the $z_h$ (no $N$-iterates
+of the $z_h$ are required). In $S/TS$ consider the classes of the vectors
+\[
+ v_j\ (j\in J),\qquad N^q u_i\ (i\in I,\ 0\le q\le r-2).
+\]
+They are independent even modulo $\ker N$: after applying $N$, the
+vectors $N^q u_i$ with $1\le q\le r-1$ form independent strings
+by independence of their terminals $a_i$ (apply descending powers
+of $N$), and their span meets $\ker N$ exactly in $A$. The $w_j$
+lie in $\ker N$ and are independent modulo $A$.
+
+Adjoining the $z_h$ adds at least $m$ further dimensions in $S/TS$.
+In fact, if $\sum_h c_h z_h$ belongs to the preceding span plus $TS$,
+apply $T$. Since $T^2u_i=T^2z_h=0$ and $TN=0$, the contribution
+from $TS$ after applying $T$ lies in the $T$-strings of the $v_j$.
+The same holds for the terms $Tv_j$. All remaining terms lie in
+$\ker T$, so this combined contribution of the strings lies in
+their terminal span $\langle a_j:j\in J\rangle$. Consequently
+\[
+ \sum_h c_h w_h\ \in\
+ \langle w_j:j\in J\setminus H\rangle+N(\ker Y)+
+ A+\langle a_j:j\in J\setminus I\rangle .
+\]
+By the proved independence of the $w_j$ modulo $A+N(\ker Y)$,
+the space of such coefficient vectors has dimension at most
+$|J\setminus I|=d$. This proves the claim. Thus
+\[
+ b_1=\dim\ker T\ge\dim(S\cap\ker T)=\dim S/TS
+ \ge (L+d)+(r-1)L+m .
+\]
+The $b_s$ bound is Proposition~\ref{prop:bound}; summing columns
+using $b_j\ge b_s$ for $3\le j\le s$ proves the dimension bound.
+\end{proof}
+
+\section{All degrees for a first factor of order two}
+
+\begin{theorem}\label{thm:all}
+Suppose $r=2$. Exactly the nonincreasing sequences of nonnegative
+integers occur as $(c_j)_{j\ge1}$. Write $d$ for the eventual value
+and $b_j=c_{j-1}-c_j$ for $j\ge2$ (unrelated to Jordan columns).
+The minimum $f$ is
+\[
+ \begin{cases}
+ d+\sum_{j\ge2}\lfloor j/2\rfloor b_j & s>2,\\
+ 2d+\sum_{j\ge2}j b_j & s=2 .
+ \end{cases}
+\]
+Every larger value occurs.
+\end{theorem}
+\begin{proof}
+First let $s>2$. Now $N=X$ and the characteristic is two.
+As in Lemma~\ref{lem:edge}, in degree $2t$ for $t\ge1$ the
+successive equations start with $Nu_0=0$, continue with
+$Tu_{j-1}=Nv_j$, $Yv_j=Nu_j$ for $1\le j\le t$, and end with
+$Tu_t=0$. Put
+\[
+ C_0=V\cap N(\ker T),\qquad C_{j+1}=R^{-1}(C_j).
+\]
+The same quotient argument gives
+$c_{2t}=\dim\bigl(B/(W+(B\cap C_{t-1}))\bigr)$,
+since the final $Yv_t$
+must belong to $C_0$. Since $0\subseteq C_0\subseteq V_1$ by
+taking the second witness zero, $V_j\subseteq C_j\subseteq V_{j+1}$.
+This interlaces the two parities and proves monotonicity.
+The odd bound applies with $\Delta_i=b_{2i}+b_{2i+1}$.
+
+The persistent module of Proposition~\ref{prop:realize} works by
+interlacing. Its finite string construction for $\ell$ has
+$C_0=\langle y_\ell\rangle$, since among the $u_i$ only $u_\ell$
+is killed by $T$, and the nonzero $T$-arrows have independent
+images. Hence $C_j=V_{j+1}$ and the first zero occurs at $2\ell$.
+To delay it to $2\ell+1$, add two new vectors $w_{\ell+1},v_{\ell+1}$
+and set
+\[
+ Tu_\ell=Nv_{\ell+1}=w_{\ell+1}
+\]
+with all other new arrows zero. The actions still have zero mixed
+product. The former singleton $u_\ell$ starts a two-string, and
+$v_{\ell+1}$ is a new singleton. This does not affect $U$;
+$W$ remains zero. The relation on $U$ is unchanged: the extra
+$w_{\ell+1}$ coordinate of $Tu=Nv$ only determines the new
+$v_{\ell+1}$ coefficient of $v$, invisible under $Y$. Now $C_0=0$,
+hence $C_j=V_j$. Both constructions cost $\ell$ full blocks.
+
+For the Klein case $r=s=2$, use a different relation $R'$ on
+$U=TM$: its edges are $(Nv,Tv)$ with $Nv\in U$.
+Let $Z_0=0$, $Z_{j+1}=(R')^{-1}(Z_j)$ and
+$B'=T(\ker N)\cap NM$. The fixed local class of $u_0\in\ker N$
+gives $Tu_0\in B'$; all such values occur. A cocycle in degree
+$j$ requires $Nu_i=Tu_{i-1}$ for $1\le i\le j$ and $Tu_j=0$.
+Changing $u_0$ by $Nz$ allows changing $u_1$ by $Tz$ without
+altering the endpoint, since $T^2=0$. Consequently
+\[
+                    c_j=\dim\bigl(B'/(B'\cap Z_j)\bigr).
+\]
+Indeed the preimage of $Z_j$ on fixed representatives is exactly
+the liftable subspace and contains the boundaries.
+
+Adapt a basis of $B'$ to $B'\cap Z_j$. For each new first entry at
+$j\ge2$ take the $j$ entries before zero along a path of length $j$.
+Ignore the part in $Z_1$. For the $d$ persistent first entries retain
+two entries each: a successor exists since $B'\subseteq NM$.
+The first entries belong to $R'(0)$ and those retained for length
+at least $i$ are independent modulo $Z_{i-1}$ by the basis choice.
+Lemma~\ref{lem:strings} with zero ambiguity gives the required bound.
+
+For the first zero at $j\ge2$ take independent $u_0,\ldots,u_j$ and
+$w_1,\ldots,w_j$, with arrows
+$Tu_{i-1}=Nu_i=w_i$ for $1\le i\le j$ and all other arrows zero.
+Then $B'=\langle w_1\rangle$. Each $w_i$ goes to $w_{i+1}$ up to a
+multiple of $w_1$, putting $w_{j+1}=0$; hence $w_1$ first reaches
+zero in $j$ steps. For a persistent unit take $u_0,u_1,w_1,w_2$
+with $Tu_0=Nu_1=w_1$, $Tu_1=w_2$, other arrows zero.
+Every successor of $w_1$ has nonzero $w_2$ coefficient and thus
+has no successor and is not zero. These modules have respectively
+$j$ and two full blocks. Direct sums give the assertions in both
+cases; extra full blocks with $N=0$ do not change the profile.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{thm:cost}]
+Outside the Klein case combine Lemma~\ref{lem:edge} and
+Propositions~\ref{prop:bound} and~\ref{prop:realize}.
+For the Klein case Theorem~\ref{thm:all} gives the lower bound by
+$\Delta_i=b_{2i}+b_{2i+1}$. For a prescribed odd profile put every
+drop at the earlier index $2i$, achieving equality.
+\end{proof}
+
+\section{A second budget: short blocks}
+\begin{proposition}\label{prop:short}
+Let $h$ count the Jordan blocks of $T$ of length strictly less than
+$s$, and put $m=\sum_{i\ge1}\Delta_i=D_0-D_\infty$. Then
+\[
+ m\le 2h.
+\]
+In particular a module free over $kQ$ has constant odd defect, for every
+commuting action of $P$. For each $(r,s)\ne(2,2)$ the coefficient two
+is sharp, even if the only short blocks allowed are singletons.
+\end{proposition}
+\begin{proof}
+The last retained entry of each finite path in the proof of
+Proposition~\ref{prop:bound} lies in $V_1$, and these $m$ entries
+are independent modulo $W$. Now
+\[
+ V_1=\{Xu\in U:Tu=Nv\text{ for some }v\in\ker Y\}.
+\]
+For the space of witness pairs $(u,v)$ in this formula, take the
+linear map to $\ker Y/TM$ given by $v$ modulo $TM$. The target has
+dimension $h$, by counting on each block. On its kernel, $v=Tz$,
+so $u-Nz\in\ker T$ and $Xu=X(u-Nz)$. Thus the image of the kernel
+under $(u,v)\mapsto Xu+W$ has dimension at most
+$\dim(\ker T/YM)=h$: indeed $X(YM)=Y(XM)\subseteq W$.
+This bounds $\dim((V_1+W)/W)$ by $2h$.
+
+For sharpness we give two modules with $h=1$. In each, use full
+$T$-blocks with heads $e_j$ and one singleton $z$, write $y_j=Ye_j$,
+and extend the specified $N$ by $k[T]$-linearity. This is legitimate
+since $TNz=0$. We use the test
+\[
+ \sum c_j y_j\in W
+ \quad\Longleftrightarrow\quad
+ \sum c_j Ne_j\in N(\ker Y),
+\]
+obtained by changing a preimage under $Y$ by an element of $\ker Y$.
+
+\smallskip\noindent
+\textit{Case $r\ge3$.}
+Take $r+1$ full blocks and put
+\[
+ Ne_j=e_{j+1}\ (1\le j<r-1),\qquad
+ Ne_{r-1}=Te_r,\qquad Ne_r=y_{r+1},\qquad
+ Ne_{r+1}=0,\qquad Nz=y_1.
+\]
+Then $N^r=0$: the longest possible paths from $e_1$ and $z$ vanish
+by $TY=0$. Here $N(\ker Y)$ is generated over $k[T]$ by
+$Te_2,\ldots,Te_{r-1},T^2e_r,y_1$.
+Hence $y_{r-1},y_r$ are independent modulo $W$. Both lie in
+$B\cap V_1$; the following table lists witnesses $(u,v)$ for the two
+edges of each path:
+\[
+ \begin{array}{c|cc}
+ a&0\to a&a\to0\\ \hline
+ y_{r-1}&(e_r,e_{r-1})&(z,0)\\
+ y_r&(T^{s-2}e_{r+1},e_r)&(T^{s-2}e_1,z)
+ \end{array}
+\]
+In particular $Xz=y_{r-1}$ and $Xe_1=Te_r$. Thus $\Delta_1=2$
+by the bound just proved.
+
+\smallskip\noindent
+\textit{Case $r=2$, $s>2$.}
+Here $s\ge4$. Take four full blocks and put
+\[
+ Ne_1=Te_2,\qquad Ne_2=y_3,\qquad Ne_3=T^2e_4,\qquad
+ Ne_4=0,\qquad Nz=y_1 .
+\]
+Again $TY=0$ gives $N^2=0$. Now $N(\ker Y)$ is generated over
+$k[T]$ by $T^2e_2,T^3e_4,y_1$, so $y_1,y_2,y_3$ are independent
+modulo $W$. We have the paths
+\[
+ 0\longrightarrow y_2\longrightarrow0,
+ \qquad 0\longrightarrow y_3\longrightarrow y_1\longrightarrow0.
+\]
+Indeed the witnesses in order for the first path are
+$(T^{s-2}e_3,e_2),(T^{s-2}e_1,z)$, and for the second they are
+$(Te_4,e_3),(e_2,e_1),(z,0)$.
+Thus $m\ge2$, giving equality. In fact the drops occur at different
+indices: $V_1$ is spanned by $y_1,y_2$ because $X\ker T=\langle y_1\rangle$
+and $\dim(\ker Y/TM)=1$ in the witness argument above.
+So $y_3\notin V_1+W$ and $\Delta_1=\Delta_2=1$.
+
+Taking direct sums gives equality for every $h$ in both cases.
+\end{proof}
+
+
+\begin{corollary}\label{cor:klein}
+For $r=s=2$ the exact criterion for a prescribed $T$ to realize
+a nonincreasing odd profile is
+\[
+                    f\ge 2d+2L,\qquad h\ge m .
+\]
+For a prescribed nonincreasing all-degree profile replace the
+first inequality by the Klein bound in Theorem~\ref{thm:all}.
+Here $m=c_1-d$ in either case.
+\end{corollary}
+\begin{proof}
+For necessity of the second inequality use the ordinary subgroup
+formula in \cite[Section 5]{KP} for the first axis:
+$c_j$ is the persistent term plus the number of summands $R_\ell$
+with $\ell>j$. On $R_\ell$ the two matrices from top to bottom
+are $[I_\ell\ 0]$ and $[0\ I_\ell]$, so $T$ has rank $\ell$ in
+dimension $2\ell+1$, contributing a singleton. Thus the $m$
+disappearing units need at least $m$ singletons.
+
+There is also a proof without the classification. For each retained
+finite Klein string of length $j\ge2$ in Theorem~\ref{thm:all}, let
+$x_\alpha$ be its last entry before zero. These entries are independent
+even modulo $R'(0)$. Indeed, given a combination in $R'(0)$ with
+largest contributing length $q$, shift its terms back one step at
+a time, keeping the same coefficients and using zero predecessors
+before each start. Subtract the edge from zero to the combination
+at the first shift. As $q\ge2$, after $q-1$ shifts the combination
+of first entries of length $q$ belongs to $Z_{q-1}$, contrary to
+adaptation. Write $x_\alpha=Nv_\alpha$ with $Tv_\alpha=0$.
+Since $N(TM)=T(NM)\subseteq T(\ker N)=R'(0)$, these $v_\alpha$
+are independent modulo $TM$, yielding $m\le\dim(\ker T/TM)=h$.
+
+Conversely every
+finite string of length $j$ in the Klein construction of
+Theorem~\ref{thm:all} uses $j$ full blocks and one singleton;
+each persistent unit uses two full blocks and no singleton. For
+odd profiles take the earlier possible indices as before. Pad
+with any remaining blocks using $N=0$ and conjugate to the
+prescribed $T$.
+\end{proof}
+
+\paragraph{Scope and checks.}
+We do not determine which general nonfree $T$ realize a profile
+outside the Klein case. Nor do we classify the joint even and odd
+profiles for $r>2$. The companion Lean files check the relation
+and quotient in the equation model, the string elimination and
+the terminal obstruction under explicit algebraic hypotheses.
+They do not formalize the complete cohomological comparison,
+dimension arguments, constructions or the whole paper.
+Separate finite calculations compare the relation method with
+direct solution of the signed total cocycle equations.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{BSTW} T. Berger, H. de Snoo, C. Trunk and H. Winkler,
+\href{https://arxiv.org/abs/2209.14234}{A Jordan-like decomposition
+for linear relations in finite-dimensional spaces},
+arXiv:2209.14234.
+\bibitem{CM} S. Chebolu and J. Min\'a\v c,
+\href{https://arxiv.org/abs/1209.4074}{Representations of the miraculous
+Klein group}, arXiv:1209.4074.
+\bibitem{DP} Y. A. Drozd and A. I. Plakosh,
+\href{https://arxiv.org/abs/1709.05616v2}{Cohomologies of finite abelian
+groups}, arXiv:1709.05616v2.
+\bibitem{HS} G. Hochschild and J.-P. Serre,
+\href{https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/hochschild-serre.pdf}{Cohomology of group extensions},
+Trans. Amer. Math. Soc. 74 (1953), 110--134.
+\bibitem{KP} A. Ju,
+\href{https://hexagonmath.org/2701.01335v1}{One cohomological degree
+detects stable Klein modules through restrictions over truncated rings},
+Hexagon 2701.01335v1.
+\bibitem{FA} A. Ju,
+\href{https://hexagonmath.org/2701.01340v1}{How many invariant classes
+fail to lift? Restriction in degree one with a fixed cyclic action},
+Hexagon 2701.01340v1.
+\end{thebibliography}
+\end{document}

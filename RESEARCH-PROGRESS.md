@@ -10,6 +10,8 @@
 
 ### 已复核 · Checked
 
+- [限制缺陷能持续多久？ / Sharp block costs for two cyclic groups](publications/2027-01-02/groups/BlockCost/README.md)：把单次限制问题推进到全部奇数次，证明完整序列的满长块最优界与短块障碍，给出第一因子为二阶时的全次数判据。附 102 项局部 Lean 检查及直接解周期复形方程的有限复算。非 Klein 情形尚未解决任意指定第二作用的完整分类。
+
 - [连通和中整数 p 的作用与高次因子最优界 / The integer prime in connected sums](publications/2027-01-02/geometry/PrimeShears/README.md)：对素域剩余域且有全高次不可分解因子分解的环，证明因子数与匹配后的活跃性不变，给出含幺因子列表数的上界，并为任意非活跃切空间维数构造达到上界的族。另给出指定同构提升判据。附 133 项局部 Lean 目标、图分解与整数进位复算；一般锐性构造是书面证明。
 
 - [不变类的提升缺陷 / The range of restriction defects](publications/2027-01-02/verification/lean-20/README.md)：续验 [Hexagon 2701.01340v1](https://hexagonmath.org/2701.01340v1)。Lean 从交叉同态推出限制余核的商空间公式，在给定坐标下证明固定作用及双作用可变的完整取值范围。共 471 项检查目标（含原有 26 项），另附直接枚举交叉方程的有限复算。不含选基、通常维数的对应和后续刚性命题，未经人类同行评审。
